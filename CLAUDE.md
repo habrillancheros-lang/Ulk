@@ -51,7 +51,7 @@ gh run list --workflow=deploy.yml
 
 The `agents/` directory contains specialized AI agents that can be invoked as needed:
 
-**Workflow Agents (00-36):**
+**Workflow Agents (00-37):**
 - `00-godspeed.md` - Entry point: analyzes project state and suggests relevant agents/actions
 - `01-spec-writer.md` - Analyzes projects to generate comprehensive docs/spec.md files (supports all stacks)
 - `02-todo-generator.md` - Creates actionable TODO lists from specifications
@@ -83,6 +83,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `34-gandalf.md` - Context guardian: monitors context usage, enforces session discipline, prevents context rot
 - `35-visual-auditor.md` - Visual audit via Chrome DevTools MCP: screenshots comparison (mobile/tablet/desktop), DOM/CSS analysis, visual performance (LCP/CLS/FCP), console/network errors, baseline management
 - `36-marketing-maestro.md` - Marketing orchestrator for showcase sites: audits, optimizes and improves landing pages, corporate sites, conversion (CRO), copywriting, and digital presence
+- `37-beetlejuice.md` - Markdown to Notion QA: transforms technical Markdown test files into enriched Notion databases with User Stories, emojis, and audience organization
 
 **Stack Analyzers (10-analyze/):**
 - `10-analyze/astro.md` - In-depth Astro analysis (Islands, Content Collections)
@@ -144,6 +145,7 @@ Once installed, invoke agents anywhere with:
 /ulk:agents:pencil-generator
 /ulk:agents:gandalf
 /ulk:agents:marketing-maestro  # Marketing orchestrator for showcase sites
+/ulk:agents:beetlejuice       # Markdown to Notion QA base
 /ulk:analyze:nuxt
 ```
 
@@ -332,6 +334,13 @@ Agents use `AskUserQuestionTool` for interactive information gathering and adapt
 "marketing-maestro express" → quick conversion audit without technical audits
 "marketing-maestro implement" → apply quick wins from audit recommendations
 "marketing-maestro ab-test" → generate prioritized A/B testing hypotheses
+
+# Markdown to Notion QA (beetlejuice)
+"beetlejuice" → full guided import: parse Markdown → transform → preview → create Notion pages
+"beetlejuice docs/todo-debug.md" → direct import of specified file
+"beetlejuice preview" → preview transformation without creating pages
+"beetlejuice sync" → sync updates from modified Markdown file
+"beetlejuice cleanup" → remove old-format pages from Notion base
 
 # Maintenance
 "Sync with Notion and Linear" → "Where are we?"
