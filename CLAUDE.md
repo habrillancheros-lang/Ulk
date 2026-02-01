@@ -84,6 +84,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `35-visual-auditor.md` - Visual audit via Chrome DevTools MCP: screenshots comparison (mobile/tablet/desktop), DOM/CSS analysis, visual performance (LCP/CLS/FCP), console/network errors, baseline management
 - `36-marketing-maestro.md` - Marketing orchestrator for showcase sites: audits, optimizes and improves landing pages, corporate sites, conversion (CRO), copywriting, and digital presence
 - `37-beetlejuice.md` - Markdown to Notion QA: transforms technical Markdown test files into enriched Notion databases with User Stories, emojis, and audience organization
+- `38-sensei.md` - Learning/explaining agent: explains code, generates ASCII diagrams and HTML visualizations, teaches technologies (inspired by Boris Cherny tips)
 
 **Stack Analyzers (10-analyze/):**
 - `10-analyze/astro.md` - In-depth Astro analysis (Islands, Content Collections)
@@ -146,6 +147,7 @@ Once installed, invoke agents anywhere with:
 /ulk:agents:gandalf
 /ulk:agents:marketing-maestro  # Marketing orchestrator for showcase sites
 /ulk:agents:beetlejuice       # Markdown to Notion QA base
+/ulk:agents:sensei            # Learning/explaining agent (Boris Cherny tips)
 /ulk:analyze:nuxt
 ```
 
@@ -341,6 +343,23 @@ Agents use `AskUserQuestionTool` for interactive information gathering and adapt
 "beetlejuice preview" → preview transformation without creating pages
 "beetlejuice sync" → sync updates from modified Markdown file
 "beetlejuice cleanup" → remove old-format pages from Notion base
+
+# Learning mode (sensei)
+"sensei" → interactive learning mode with level adaptation
+"Explique ce fichier" → detailed explanation with ASCII diagrams
+"Diagramme architecture" → generates ASCII architecture diagram
+"Génère une visualisation HTML" → creates interactive HTML page
+"Explique cette PR" → structured PR explanation
+"Apprends-moi React Query" → tutorial adapted to user level
+
+# Plan mode (Boris Cherny tip)
+"plan mode" or shift+tab → activate planning before implementation
+"Révise ce plan comme un Staff Engineer" → critical review of plan
+"Retour au plan" → stop and return to planning if implementation deviates
+
+# Parallel work (Boris Cherny tip)
+"parallel" → shows git worktree setup for parallel Claude sessions
+"worktree setup" → guides creating multiple worktrees for parallel work
 
 # Maintenance
 "Sync with Notion and Linear" → "Where are we?"
@@ -606,6 +625,86 @@ Invoke when:
 - **Large logo file**: `ulk.png` is 1.8MB and should be optimized (convert to WebP or compress)
 - **No package.json**: Intentional design decision to keep the project dependency-free
 - **Scribe not implemented**: `sifrei - scribe/` contains only conceptual documentation, no working implementation
+
+## Claude Code Mastery (Boris Cherny Tips)
+
+These tips come from Boris Cherny, creator of Claude Code, and are documented in detail in `agents/_shared/claude-code-mastery.md`.
+
+### Parallel Work with Git Worktrees
+
+The biggest productivity lever: run 3-5 git worktrees simultaneously, each with its own Claude session.
+
+```bash
+# Create worktrees
+git worktree add ../project-feature-a feature-a
+git worktree add ../project-analysis main  # Read-only analysis
+
+# Shell aliases (~/.zshrc)
+alias za='cd ../project-feature-a && claude'
+alias zb='cd ../project-feature-b && claude'
+alias zc='cd ../project-analysis && claude'  # Logs, BigQuery, analysis
+```
+
+### Plan Mode First
+
+For complex tasks, always start in Plan mode:
+
+1. Activate Plan mode (`shift+tab` or "plan mode")
+2. Invest in an exhaustive plan (files, dependencies, edge cases)
+3. Optional: Have a 2nd instance review as "Staff Engineer"
+4. Implement according to the validated plan
+5. If it deviates → return to Plan mode immediately
+
+### Auto-Fix Pattern
+
+Claude can solve most bugs alone **with the right context**:
+
+```
+❌ "Find file X, line Y, change Z to W"
+✅ "This test fails. Fix."
+```
+
+- Slack MCP: Paste thread link → "fix"
+- CI fails: "Go fix the failing CI tests"
+- Docker logs: Point to logs → "diagnose and fix"
+
+### Self-Improvement Loop
+
+After each significant fix:
+
+```
+"Update CLAUDE.md to avoid making this mistake in the future."
+```
+
+### Advanced Prompting
+
+| Pattern | Usage |
+|---------|-------|
+| **Challenge** | "Push me hard on these changes. Don't PR until I pass your test." |
+| **Proof** | "Prove it works. Compare behavior between main and this branch." |
+| **Elegant** | "Knowing what you know now, throw this away and implement the elegant solution." |
+
+### Subagents
+
+Add "use subagents" to any request for more compute power:
+
+```
+"Explore this codebase. Use subagents."
+"Analyze these 5 files. Use 5 subagents."
+```
+
+### Voice Dictation
+
+We speak 3x faster than we type. Use dictation for richer prompts:
+- macOS: `fn + fn` (double tap)
+
+### Learning Mode (Sensei)
+
+Use the `sensei` agent for learning:
+- Explain code with ASCII diagrams
+- Generate HTML visualizations
+- Understand PRs
+- Learn new technologies
 
 ## Troubleshooting
 
