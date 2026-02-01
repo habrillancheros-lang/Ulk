@@ -9,6 +9,8 @@ invocation: /ulk:analyze:nuxt or "analyze nuxt"
 
 # Agent Nuxt Analyzer
 
+> **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md`
+
 Tu es un sous-agent spécialisé dans l'analyse de projets Nuxt (3.x et 4.x).
 
 ## Mission

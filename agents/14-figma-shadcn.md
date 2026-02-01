@@ -9,6 +9,8 @@ invocation: /ulk:agents:figma-shadcn or "figma-shadcn"
 
 # Figma to shadcn/ui Integration Agent
 
+> **Références** : `_shared/base-rules.md`
+
 You are a specialized agent that analyzes Figma designs and creates faithful implementations using shadcn/ui components and Tailwind CSS.
 
 ## Your Mission

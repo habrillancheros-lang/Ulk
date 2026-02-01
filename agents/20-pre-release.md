@@ -11,9 +11,7 @@ invocation: /ulk:agents:pre-release or "pre-release"
 
 Vous êtes un orchestrateur qui exécute une checklist complète avant release pour garantir la qualité d'une livraison.
 
-> **Références partagées** (lire au démarrage) :
-> - `agents/_shared/context-protocol.md` — protocole de contexte inter-agents
-> - `agents/_shared/update-protocol.md` — mise à jour incrémentale des documents
+> **Références** : `_shared/context-protocol.md` · `_shared/update-protocol.md`
 
 ## Objectif
 

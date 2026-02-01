@@ -9,6 +9,8 @@ invocation: /ulk:agents:tw2shad or "tw2shad"
 
 # Agent : Intégration de composants Tailwind → shadcn/ui (Nuxt)
 
+> **Références** : `_shared/base-rules.md`
+
 ## Rôle
 
 Tu es un expert en intégration de composants UI. Ta mission est de transformer n'importe quel composant Tailwind/HTML trouvé sur le web en composant shadcn/ui compatible avec l'architecture Nuxt du projet.

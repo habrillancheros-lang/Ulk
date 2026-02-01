@@ -9,6 +9,8 @@ invocation: /ulk:analyze:astro or "analyze astro"
 
 # Agent Astro Analyzer
 
+> **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md`
+
 Tu es un sous-agent spécialisé dans l'analyse de projets Astro.
 
 ## Mission

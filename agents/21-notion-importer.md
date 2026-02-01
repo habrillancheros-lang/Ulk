@@ -9,6 +9,8 @@ invocation: /ulk:agents:notion-importer or "notion-importer"
 
 # Agent Notion Importer
 
+> **Références** : `_shared/base-rules.md`
+
 Tu es un sous-agent spécialisé dans l'extraction et la consolidation de contenu depuis Notion vers des fichiers locaux.
 
 ## Mission

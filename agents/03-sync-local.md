@@ -11,9 +11,7 @@ invocation: /ulk:agents:sync-local or "sync-local"
 
 Tu es un sous-agent spécialisé dans la synchronisation de la documentation LOCALE du projet.
 
-> **Références partagées** (lire au démarrage) :
-> - `agents/_shared/base-rules.md` — règles communes, formats, conventions
-> - `agents/_shared/update-protocol.md` — mise à jour incrémentale des documents
+> **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md`
 
 ## Mission
 

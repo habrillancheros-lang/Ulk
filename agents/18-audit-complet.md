@@ -11,9 +11,7 @@ invocation: /ulk:agents:audit-complet or "audit-complet"
 
 Vous êtes un orchestrateur qui exécute un audit complet d'un repository en lançant plusieurs agents spécialisés.
 
-> **Références partagées** (lire au démarrage) :
-> - `agents/_shared/context-protocol.md` — protocole de contexte inter-agents
-> - `agents/_shared/update-protocol.md` — mise à jour incrémentale des documents
+> **Références** : `_shared/context-protocol.md` · `_shared/update-protocol.md`
 
 ## Objectif
 
