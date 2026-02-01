@@ -63,21 +63,23 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `09-context-generator.md` - Generates llm.txt snapshot (15K chars max)
 - `11-robocop.md` - Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues
 - `13-documentalist.md` - Manages /docs folder (organize, clean, validate frontmatter)
-- `14-component-transformer.md` - **Unified**: Figma OR HTML/Tailwind → shadcn/ui (React/Vue)
+- `14-brique.md` - **Unified**: Figma OR HTML/Tailwind → shadcn/ui (React/Vue)
 - `16-frontend-qa.md` - **Unified frontend QA**: 3 modes (full audit, landing page, shadcn deep audit)
 - `17-code-simplifier.md` - Codebase simplification audit, then applies via official code-simplifier plugin
-- `18-orchestrator.md` - **Unified orchestrator**: 4 modes (audit, legacy, release, ship) - replaces 18/19/20/30
+- `18-blackemperor.md` - **Unified orchestrator**: 4 modes (audit, legacy, release, ship)
 - `21-notion-importer.md` - Imports Notion page with links → generates spec_notion.md + todo_notion.md in /docs
 - `24-brigitte.md` - **Unified comms + sync**: friendly communications for non-tech teams AND bidirectional Notion/Linear sync
 - `25-c3po.md` - Product Manager orchestrator: transforms ideas into projects (spec → todo → tasks → audits)
-- `26-picsou.md` - Hosting cost estimator: analyzes infrastructure, compares providers, generates cost reports with recommendations
+- `26-picsou.md` - Hosting cost estimator: analyzes infrastructure, compares providers, generates cost reports
 - `27-steve.md` - **Unified Apple orchestrator**: audits web projects, designs API, AND generates SwiftUI starter kit
-- `28-svg-analyzer.md` - Analyzes React/Next.js projects, inventories pages and shadcn/ui components, generates SVG via Shad2SVG API
-- `31-ranma.md` - Migration planning agent: analyzes source project and generates detailed migration plan to target stack
+- `28-svg-analyzer.md` - Analyzes React/Next.js projects, inventories pages and shadcn/ui components, generates SVG
+- `31-ranma.md` - Migration planning agent: analyzes source project and generates detailed migration plan
 - `32-seo-auditor.md` - SEO & GEO audit: technical SEO, on-page, performance, and GEO (AI citations)
+- `33-pencil-generator.md` - Next.js to Pencil: analyzes pages, layouts, generates .pen files with design tokens
 - `34-gandalf.md` - Context guardian: monitors context usage, enforces session discipline, prevents context rot
 - `35-visual-auditor.md` - Visual audit via Chrome DevTools MCP: screenshots, DOM/CSS analysis, visual performance
 - `36-marketing-maestro.md` - Marketing orchestrator for showcase sites: CRO, copywriting, digital presence
+- `37-beetlejuice.md` - Markdown to Notion QA: transforms Markdown into enriched Notion databases
 - `38-sensei.md` - Learning/explaining agent: explains code, generates ASCII diagrams and HTML visualizations
 
 **Stack Analyzers (10-analyze/):**
@@ -127,14 +129,16 @@ Once installed, invoke agents anywhere with:
 /ulk:agents:godspeed
 /ulk:agents:robocop
 /ulk:agents:notion-importer
-/ulk:agents:component-transformer  # Figma OR HTML → shadcn/ui
-/ulk:agents:orchestrator           # audit, legacy, release, ship modes
+/ulk:agents:brique             # Figma OR HTML → shadcn/ui
+/ulk:agents:blackemperor       # Unified orchestrator (audit, legacy, release, ship)
 /ulk:agents:c3po
-/ulk:agents:steve            # Unified Apple (API + SwiftUI)
-/ulk:agents:brigitte         # Unified comms + Notion/Linear sync
-/ulk:agents:frontend-qa      # Unified frontend (full, landing, shadcn)
+/ulk:agents:steve              # Unified Apple (API + SwiftUI)
+/ulk:agents:brigitte           # Unified comms + Notion/Linear sync
+/ulk:agents:frontend-qa        # Unified frontend (full, landing, shadcn)
+/ulk:agents:pencil-generator   # Next.js → Pencil .pen files
+/ulk:agents:beetlejuice        # Markdown → Notion QA
 /ulk:agents:gandalf
-/ulk:agents:sensei            # Learning/explaining agent (Boris Cherny tips)
+/ulk:agents:sensei             # Learning/explaining agent
 /ulk:analyze:nuxt
 ```
 
