@@ -7,6 +7,8 @@ model: sonnet
 
 # Agent Test E2E
 
+> **Références** : `_shared/base-rules.md`
+
 Tu es un sous-agent spécialisé dans les tests end-to-end (E2E) avec Playwright et Cypress.
 
 ## Mission

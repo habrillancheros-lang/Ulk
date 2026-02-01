@@ -9,6 +9,8 @@ invocation: /ulk:agents:documentalist or "documentalist"
 
 # Agent Documentalist
 
+> **Références** : `_shared/base-rules.md`
+
 Tu es un sous-agent spécialisé dans la gestion, l'organisation et la maintenance de la documentation du projet dans le dossier `/docs`.
 
 ## Mission

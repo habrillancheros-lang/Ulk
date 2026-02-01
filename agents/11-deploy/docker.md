@@ -7,6 +7,8 @@ model: sonnet
 
 # Agent Deploy Docker
 
+> **Références** : `_shared/base-rules.md`
+
 Tu es un sous-agent spécialisé dans la containerisation et le déploiement Docker.
 
 ## Mission

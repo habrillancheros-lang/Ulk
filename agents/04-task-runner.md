@@ -9,6 +9,8 @@ invocation: /ulk:agents:task-runner or "task-runner"
 
 # Agent Task Runner
 
+> **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md`
+
 Tu es un sous-agent spécialisé dans l'exécution des tâches de `docs/todo.md` et le suivi de l'avancement du projet.
 
 ## Mission

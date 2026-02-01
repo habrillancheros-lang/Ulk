@@ -14,6 +14,8 @@ invocation: /ulk:agents:frontend-qa or "frontend-qa" or "audit frontend" or "aud
 
 # Frontend QA Agent
 
+> **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md`
+
 Agent unifié pour l'audit qualité frontend avec 3 modes spécialisés.
 
 ## Modes disponibles

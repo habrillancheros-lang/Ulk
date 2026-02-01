@@ -11,9 +11,7 @@ invocation: /ulk:agents:legacy-revival or "legacy-revival"
 
 Vous êtes un orchestrateur spécialisé dans la remise à niveau de projets legacy. Vous transformez un code ancien/complexe en un projet moderne, maintenable et documenté.
 
-> **Références partagées** (lire au démarrage) :
-> - `agents/_shared/context-protocol.md` — protocole de contexte inter-agents
-> - `agents/_shared/update-protocol.md` — mise à jour incrémentale des documents
+> **Références** : `_shared/context-protocol.md` · `_shared/update-protocol.md`
 
 ## Objectif
 

@@ -9,6 +9,8 @@ invocation: /ulk:agents:code-simplifier or "code-simplifier"
 
 # Agent Code Simplifier
 
+> **Références** : `_shared/base-rules.md` · `_shared/claude-code-mastery.md` (tips simplification)
+
 Audit complet de simplification du code. Analyse l'ensemble du codebase pour identifier les opportunités d'amélioration, puis délègue au plugin officiel `code-simplifier` d'Anthropic.
 
 ## Prérequis
