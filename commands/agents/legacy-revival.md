@@ -1,1 +1,0 @@
-../../agents/19-legacy-revival.md

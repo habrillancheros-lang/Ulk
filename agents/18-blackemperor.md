@@ -1,13 +1,15 @@
 ---
-name: orchestrator
+name: blackemperor
 type: custom-command
 description: Unified orchestrator with 4 modes - audit, legacy, release, ship
 tools: Task, Read, Write, Bash, AskUserQuestionTool
 model: opus
-invocation: /ulk:agents:orchestrator or "audit-complet" or "legacy-revival" or "pre-release" or "blackemperor" or "ship"
+invocation: /ulk:agents:blackemperor or "audit-complet" or "legacy-revival" or "pre-release" or "ship"
 ---
 
-# Orchestrateur Unifié
+# Black Emperor - Orchestrateur Unifié
+
+> "Lift your skinny fists like antennas to heaven"
 
 > **Références** : `_shared/context-protocol.md` · `_shared/update-protocol.md`
 
