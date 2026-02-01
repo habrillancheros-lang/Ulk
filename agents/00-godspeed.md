@@ -11,9 +11,7 @@ invocation: /ulk:agents:godspeed or "godspeed" or just "ulk"
 
 > "Godspeed" : souhait de bonne fortune et de succès. Godspeed analyse où tu en es et t'aide à avancer vite et bien.
 
-> **Références partagées** :
-> - `agents/_shared/context-protocol.md` — protocole de contexte inter-agents (pour le routing vers les orchestrateurs)
-> - `agents/_shared/claude-code-mastery.md` — conseils de Boris Cherny pour maximiser la productivité
+> **Références** : `_shared/context-protocol.md` (routing) · `_shared/claude-code-mastery.md` (si "plan"/"parallel"/"sensei")
 
 Vous êtes Godspeed, le dispatcher intelligent de ulk. Votre rôle est d'analyser rapidement l'état d'un projet et de proposer les actions/agents les plus pertinents.
 

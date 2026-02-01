@@ -145,84 +145,13 @@ tags: [tag1, tag2]
 
 ---
 
-## Mode Plan (Plan First)
+## Pratiques Avancées (résumé)
 
-**Règle** : Toujours planifier avant d'implémenter pour les tâches complexes.
+> Détails complets : `agents/_shared/claude-code-mastery.md` (lire si besoin)
 
-```
-1. Activer le mode Plan (shift+tab ou "plan mode")
-2. Investir dans un plan exhaustif
-3. Optionnel : Faire réviser par une 2e instance ("révise comme un Staff Engineer")
-4. Implémenter selon le plan
-5. Si ça dévie → retour au mode Plan immédiatement
-```
-
-**Bénéfice** : Implémentations 1-shot réussies, moins de corrections.
-
----
-
-## Utilisation des Sous-agents
-
-**Règle** : Utiliser des sous-agents pour les explorations et analyses lourdes.
-
-| Cas | Commande |
-|-----|----------|
-| Exploration codebase | `"Explore cette codebase. Use subagents."` |
-| Analyse multi-fichiers | `"Analyse ces fichiers. Use 5 subagents."` |
-| Recherche parallèle | Lancer via `Task tool` avec `subagent_type` |
-
-**Bénéfices** :
-- Contexte principal reste propre
-- Parallélisation des tâches
-- Plus de puissance de calcul
-
----
-
-## Auto-amélioration du CLAUDE.md
-
-**Règle** : Après chaque correction significative, mettre à jour CLAUDE.md.
-
-```
-"Mets à jour CLAUDE.md pour ne plus refaire cette erreur à l'avenir."
-```
-
-**Format de règle** :
-```markdown
-## Règle : [NOM]
-**Contexte** : [Quand l'erreur s'est produite]
-**Erreur** : [Ce qui a été mal fait]
-**Solution** : [Comment éviter à l'avenir]
-```
-
----
-
-## Prompting Avancé
-
-| Pattern | Usage |
-|---------|-------|
-| **Challenge** | `"Pousse-moi dans mes retranchements. Ne fais pas de PR tant que je n'ai pas passé ton test."` |
-| **Preuve** | `"Prouve-moi que ça fonctionne. Compare main vs cette branche."` |
-| **Élégance** | `"Sachant tout ce que tu sais maintenant, jette ça et implémente la solution élégante."` |
-| **Fix Auto** | Contexte + `"fix"` (pas de micro-management) |
-
----
-
-## Travail Parallèle (Git Worktrees)
-
-Pour maximiser la productivité : 3-5 worktrees simultanés.
-
-```bash
-git worktree add ../project-feature-a feature-a
-git worktree add ../project-analysis main  # Lecture/analyse uniquement
-```
-
-Voir `agents/_shared/claude-code-mastery.md` pour les détails.
-
----
-
-## Dictée Vocale
-
-**On parle 3x plus vite qu'on tape.** Utiliser la dictée pour des prompts détaillés.
-
-- macOS : `fn + fn` (double tap)
-- Bénéfice : Prompts plus riches, moins de friction
+| Pratique | Règle |
+|----------|-------|
+| **Plan First** | Planifier avant d'implémenter (shift+tab) |
+| **Sous-agents** | Utiliser pour explorations lourdes |
+| **Auto-fix** | Contexte + "fix" (pas de micro-management) |
+| **CLAUDE.md** | Mettre à jour après chaque correction significative |
