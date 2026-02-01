@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/izo/Ulk/schemas/recettage-state.schema.json",
+  "title": "RecettageState",
+  "description": "Beetlejuice import state file (.beetlejuice-state.json)",
+  "type": "object",
+  "required": ["version", "lastImport", "source", "notion", "stats", "mapping"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Schema version",
+      "default": "1.0.0"
+    },
+    "lastImport": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last import timestamp"
+    },
+    "source": {
+      "type": "object",
+      "description": "Source file information",
+      "required": ["file", "hash", "linesCount"],
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "Source Markdown file path"
+        },
+        "hash": {
+          "type": "string",
+          "description": "File content hash for change detection"
+        },
+        "linesCount": {
+          "type": "integer",
+          "description": "Total lines in source file"
+        },
+        "format": {
+          "type": "string",
+          "enum": ["numbered", "checkbox", "heading", "table", "mixed"],
+          "description": "Detected format of the source file"
+        }
+      }
+    },
+    "notion": {
+      "type": "object",
+      "description": "Notion database information",
+      "required": ["databaseId", "databaseUrl", "databaseName"],
+      "properties": {
+        "databaseId": {
+          "type": "string",
+          "description": "Notion database ID"
+        },
+        "databaseUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Notion database URL"
+        },
+        "databaseName": {
+          "type": "string",
+          "description": "Notion database display name"
+        },
+        "workspaceId": {
+          "type": "string",
+          "description": "Notion workspace ID"
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "description": "Import statistics",
+      "required": ["total", "created"],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "description": "Total items processed"
+        },
+        "created": {
+          "type": "integer",
+          "description": "Successfully created pages"
+        },
+        "updated": {
+          "type": "integer",
+          "description": "Updated pages (sync mode)"
+        },
+        "errors": {
+          "type": "integer",
+          "description": "Failed pages"
+        },
+        "skipped": {
+          "type": "integer",
+          "description": "Skipped items"
+        },
+        "bySection": {
+          "type": "object",
+          "description": "Count per section/audience",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "byPriority": {
+          "type": "object",
+          "description": "Count per priority level",
+          "properties": {
+            "P0": { "type": "integer" },
+            "P1": { "type": "integer" },
+            "P2": { "type": "integer" },
+            "P3": { "type": "integer" }
+          }
+        },
+        "byStatus": {
+          "type": "object",
+          "description": "Count per status",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "mapping": {
+      "type": "array",
+      "description": "Source to Notion page mapping",
+      "items": {
+        "$ref": "#/$defs/mappingEntry"
+      }
+    },
+    "config": {
+      "type": "object",
+      "description": "Import configuration used",
+      "properties": {
+        "sectionMapping": {
+          "type": "object",
+          "description": "Technical section to audience mapping",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "defaultPriority": {
+          "type": "string",
+          "enum": ["P0", "P1", "P2", "P3"]
+        },
+        "defaultStatus": {
+          "type": "string"
+        },
+        "generateUserStories": {
+          "type": "boolean",
+          "default": true
+        },
+        "addEmojis": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  },
+  "$defs": {
+    "mappingEntry": {
+      "type": "object",
+      "required": ["sourceId", "sourceLine", "sourceTitle", "notionPageId", "notionTitle", "section"],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "description": "Original ID from source (e.g., '[1.3]')"
+        },
+        "sourceLine": {
+          "type": "integer",
+          "description": "Line number in source file"
+        },
+        "sourceTitle": {
+          "type": "string",
+          "description": "Original title from source"
+        },
+        "notionPageId": {
+          "type": "string",
+          "description": "Created Notion page ID"
+        },
+        "notionTitle": {
+          "type": "string",
+          "description": "Transformed title in Notion"
+        },
+        "notionUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Notion page URL"
+        },
+        "section": {
+          "type": "string",
+          "description": "Assigned section/audience"
+        },
+        "priority": {
+          "type": "string",
+          "description": "Assigned priority"
+        },
+        "userStory": {
+          "type": "string",
+          "description": "Generated user story"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["created", "updated", "error", "skipped"],
+          "description": "Import status for this item"
+        },
+        "error": {
+          "type": "string",
+          "description": "Error message if status is 'error'"
+        }
+      }
+    }
+  }
+}

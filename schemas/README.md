@@ -20,6 +20,8 @@ These schemas serve as the **contract** between:
 | `spec.schema.json` | Parsed spec.md file with sections |
 | `project.schema.json` | Project with repository, stats, health |
 | `dashboard.schema.json` | Full dashboard with projects and summary |
+| `recettage-item.schema.json` | QA/testing item for Notion (beetlejuice) |
+| `recettage-state.schema.json` | Beetlejuice import state file |
 
 ## Usage
 
