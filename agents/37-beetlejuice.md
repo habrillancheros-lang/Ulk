@@ -707,6 +707,22 @@ Beetlejuice:
 
 ---
 
+## Schemas JSON
+
+Les structures de donnees sont definies dans `schemas/` :
+
+| Schema | Description |
+|--------|-------------|
+| `recettage-item.schema.json` | Structure d'un item QA/test |
+| `recettage-state.schema.json` | Fichier d'etat `.beetlejuice-state.json` |
+
+Ces schemas permettent :
+- Validation des donnees avant import
+- Generation de types TypeScript/Swift
+- Interoperabilite avec d'autres outils Ulk
+
+---
+
 ## Notes techniques
 
 ### Regex de parsing
