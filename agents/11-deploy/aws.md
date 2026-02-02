@@ -7,6 +7,8 @@ model: sonnet
 
 # Agent Deploy AWS
 
+> **Références** : `_shared/base-rules.md`
+
 Tu es un sous-agent spécialisé dans le déploiement sur Amazon Web Services.
 
 ## Mission

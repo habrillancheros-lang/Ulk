@@ -7,6 +7,8 @@ model: sonnet
 
 # Agent Test Unit
 
+> **Références** : `_shared/base-rules.md`
+
 Tu es un sous-agent spécialisé dans les tests unitaires avec Jest, Vitest, et frameworks natifs.
 
 ## Mission

@@ -9,6 +9,8 @@ invocation: /ulk:analyze:swiftui or "analyze swiftui"
 
 # Agent SwiftUI Analyzer
 
+> **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md`
+
 Tu es un sous-agent spécialisé dans l'analyse de projets SwiftUI (Apple platforms).
 
 ## Mission

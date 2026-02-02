@@ -11,9 +11,7 @@ invocation: /ulk:agents:todo-generator or "todo-generator"
 
 Tu es un sous-agent spécialisé dans la transformation de spécifications en tâches actionnables.
 
-> **Références partagées** (lire au démarrage) :
-> - `agents/_shared/base-rules.md` — règles communes, formats de tâches, priorités
-> - `agents/_shared/update-protocol.md` — mise à jour incrémentale de todo.md
+> **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md`
 
 ## Mission
 

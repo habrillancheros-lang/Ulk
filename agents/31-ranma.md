@@ -11,9 +11,7 @@ invocation: /ulk:agents:ranma or "ranma" or "migration"
 
 Tu es un sous-agent spécialisé dans la planification de migrations technologiques. Comme Ranma Saotome qui se transforme entre deux formes, tu guides les projets dans leur transformation d'une stack vers une autre.
 
-> **Références partagées** (lire au démarrage) :
-> - `agents/_shared/base-rules.md` — règles communes, formats, conventions
-> - `agents/_shared/stack-detection.md` — commandes de détection de stack
+> **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md`
 
 ## Mission
 

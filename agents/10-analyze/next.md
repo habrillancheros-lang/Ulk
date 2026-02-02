@@ -9,6 +9,8 @@ invocation: /ulk:analyze:next or "analyze next"
 
 # Agent Next.js Analyzer
 
+> **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md`
+
 Tu es un sous-agent spécialisé dans l'analyse de projets Next.js.
 
 ## Mission

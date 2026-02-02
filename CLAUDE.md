@@ -63,27 +63,24 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `09-context-generator.md` - Generates llm.txt snapshot (15K chars max)
 - `11-robocop.md` - Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues
 - `13-documentalist.md` - Manages /docs folder (organize, clean, validate frontmatter)
-- `14-figma-shadcn.md` - Analyzes Figma designs and generates shadcn/ui + Tailwind implementations
-- `15-tw2shad.md` - Transforms Tailwind/HTML components into shadcn/ui Vue components (Nuxt)
+- `14-brique.md` - **Unified**: Figma OR HTML/Tailwind → shadcn/ui (React/Vue)
 - `16-frontend-qa.md` - **Unified frontend QA**: 3 modes (full audit, landing page, shadcn deep audit)
 - `17-code-simplifier.md` - Codebase simplification audit, then applies via official code-simplifier plugin
-- `18-audit-complet.md` - Orchestrator: full repo audit (spec, code, perf, a11y) with consolidated report
-- `19-legacy-revival.md` - Orchestrator: legacy code revival (doc, simplify, fix, optimize)
-- `20-pre-release.md` - Orchestrator: pre-release checklist (audit, tests, docs) with GO/NO-GO decision
+- `18-blackemperor.md` - **Unified orchestrator**: 4 modes (audit, legacy, release, ship)
 - `21-notion-importer.md` - Imports Notion page with links → generates spec_notion.md + todo_notion.md in /docs
 - `24-brigitte.md` - **Unified comms + sync**: friendly communications for non-tech teams AND bidirectional Notion/Linear sync
 - `25-c3po.md` - Product Manager orchestrator: transforms ideas into projects (spec → todo → tasks → audits)
-- `26-picsou.md` - Hosting cost estimator: analyzes infrastructure, compares providers, generates cost reports with recommendations
-- `27-steve.md` - **Unified Apple orchestrator**: audits web projects, designs API, AND generates SwiftUI starter kit (absorbs jobs)
-- `28-svg-analyzer.md` - Analyzes React/Next.js projects, inventories pages and shadcn/ui components, generates SVG via Shad2SVG API
-- `30-blackemperor.md` - Fast delivery orchestrator: simplifies code, documents, organizes /docs (Phase 2.5 with documentalist), syncs external tools (Notion/Linear), updates README & CLAUDE.md, prepares release
-- `31-ranma.md` - Migration planning agent: analyzes source project and generates detailed migration plan to target stack (WordPress→SPIP, Next→Nuxt, SPIP→Astro, Kirby→Astro, etc.)
-- `32-seo-auditor.md` - SEO & GEO audit: technical SEO (meta, sitemap, schema.org), on-page (headings, content), performance (Core Web Vitals), and GEO (Generative Engine Optimization for AI citations)
-- `33-pencil-generator.md` - Next.js to Pencil: analyzes pages, layouts, shadcn/ui components and generates .pen files with design tokens
+- `26-picsou.md` - Hosting cost estimator: analyzes infrastructure, compares providers, generates cost reports
+- `27-steve.md` - **Unified Apple orchestrator**: audits web projects, designs API, AND generates SwiftUI starter kit
+- `28-svg-analyzer.md` - Analyzes React/Next.js projects, inventories pages and shadcn/ui components, generates SVG
+- `31-ranma.md` - Migration planning agent: analyzes source project and generates detailed migration plan
+- `32-seo-auditor.md` - SEO & GEO audit: technical SEO, on-page, performance, and GEO (AI citations)
+- `33-pencil-generator.md` - Next.js to Pencil: analyzes pages, layouts, generates .pen files with design tokens
 - `34-gandalf.md` - Context guardian: monitors context usage, enforces session discipline, prevents context rot
-- `35-visual-auditor.md` - Visual audit via Chrome DevTools MCP: screenshots comparison (mobile/tablet/desktop), DOM/CSS analysis, visual performance (LCP/CLS/FCP), console/network errors, baseline management
-- `36-marketing-maestro.md` - Marketing orchestrator for showcase sites: audits, optimizes and improves landing pages, corporate sites, conversion (CRO), copywriting, and digital presence
-- `37-beetlejuice.md` - Markdown to Notion QA: transforms technical Markdown test files into enriched Notion databases with User Stories, emojis, and audience organization
+- `35-visual-auditor.md` - Visual audit via Chrome DevTools MCP: screenshots, DOM/CSS analysis, visual performance
+- `36-marketing-maestro.md` - Marketing orchestrator for showcase sites: CRO, copywriting, digital presence
+- `37-beetlejuice.md` - Markdown to Notion QA: transforms Markdown into enriched Notion databases
+- `38-sensei.md` - Learning/explaining agent: explains code, generates ASCII diagrams and HTML visualizations
 
 **Stack Analyzers (10-analyze/):**
 - `10-analyze/astro.md` - In-depth Astro analysis (Islands, Content Collections)
@@ -132,20 +129,16 @@ Once installed, invoke agents anywhere with:
 /ulk:agents:godspeed
 /ulk:agents:robocop
 /ulk:agents:notion-importer
-/ulk:agents:figma-shadcn
+/ulk:agents:brique             # Figma OR HTML → shadcn/ui
+/ulk:agents:blackemperor       # Unified orchestrator (audit, legacy, release, ship)
 /ulk:agents:c3po
-/ulk:agents:picsou
-/ulk:agents:steve            # Unified Apple (API + SwiftUI)
-/ulk:agents:brigitte         # Unified comms + Notion/Linear sync
-/ulk:agents:frontend-qa      # Unified frontend (full, landing, shadcn)
-/ulk:agents:svg-analyzer
-/ulk:agents:blackemperor
-/ulk:agents:ranma
-/ulk:agents:seo-auditor
-/ulk:agents:pencil-generator
+/ulk:agents:steve              # Unified Apple (API + SwiftUI)
+/ulk:agents:brigitte           # Unified comms + Notion/Linear sync
+/ulk:agents:frontend-qa        # Unified frontend (full, landing, shadcn)
+/ulk:agents:pencil-generator   # Next.js → Pencil .pen files
+/ulk:agents:beetlejuice        # Markdown → Notion QA
 /ulk:agents:gandalf
-/ulk:agents:marketing-maestro  # Marketing orchestrator for showcase sites
-/ulk:agents:beetlejuice       # Markdown to Notion QA base
+/ulk:agents:sensei             # Learning/explaining agent
 /ulk:analyze:nuxt
 ```
 
@@ -268,10 +261,11 @@ Agents use `AskUserQuestionTool` for interactive information gathering and adapt
 "Fix this error: [error message]" → robocop diagnoses and fixes
 "Fix GitHub issue #42" → robocop reads, fixes, verifies, closes issue
 
-# Audit orchestrators (combined workflows)
-"Audit complet" → audit-complet runs 5 agents: spec, code, perf, a11y, todo
-"Legacy revival" → legacy-revival runs 6 agents: spec, audit, simplify, fix, optimize, doc
-"Pre-release check" → pre-release runs 5-6 agents: audits, tests, docs → GO/NO-GO
+# Unified orchestrator (4 modes)
+"Audit complet" → orchestrator mode=audit: spec, code, perf, a11y, todo
+"Legacy revival" → orchestrator mode=legacy: spec, audit, simplify, fix, doc
+"Pre-release check" → orchestrator mode=release: audits, tests → GO/NO-GO
+"Ship it!" → orchestrator mode=ship: simplify, doc, sync, release
 
 # Pre-release checks (manual)
 "Audit performance" → "Audit accessibility" → "Audit code"
@@ -289,58 +283,28 @@ Agents use `AskUserQuestionTool` for interactive information gathering and adapt
 "Connecter une app Apple" → steve scans features, proposes API architecture, generates docs/api/
 "steve" → complete workflow: API design + SwiftUI starter kit generation (unified agent)
 
-# SVG mockup generation
-"Analyse ce projet" → svg-analyzer Phase 1 → generates ANALYSE_PAGES.md with pages/components inventory
-"Génère les SVG" → svg-analyzer Phase 2 → calls Shad2SVG API → generates output/*.svg + preview index
-
-# Fast delivery (blackemperor)
-"blackemperor" → simplify code → update docs → organize /docs (Phase 2.5) → sync Notion/Linear → update README & CLAUDE.md → prepare release
-"blackemperor express" → same workflow with minimal questions, auto decisions
-"blackemperor --with-docs-cleanup" → forces Phase 2.5 (documentalist) for /docs organization
-"Ship it!" → blackemperor orchestrates 7 agents: code-simplifier, spec-writer, todo-generator, documentalist (conditional), brigitte (sync), sync-local, robocop
-
-# Migration planning (ranma)
-"ranma" → analyze source project → ask target stack → generate migration plan in docs/migration/
-"Migration WordPress vers SPIP" → ranma detects WP, proposes SPIP mapping, generates plan-migration.md
-"Next to Nuxt" → ranma maps React→Vue concepts, API routes→Nitro, generates detailed plan
-"Kirby → Astro" → ranma maps blueprints→content collections, templates→.astro pages
-
-# SEO & GEO audit (seo-auditor)
-"Audit SEO" → seo-auditor analyzes technical SEO, on-page, performance, GEO → generates audit-seo.md
-"Optimize for AI" → seo-auditor focuses on GEO: answer-first content, FAQ schemas, E-E-A-T signals
-"Check SEO before launch" → seo-auditor runs full audit with checklist → GO/NO-GO for SEO readiness
-
-# Pencil generation (pencil-generator)
-"pencil-generator" → scan Next.js project → identify pages/layouts → generate .pen files in design/
-"Génère les pencil" → pencil-generator analyzes all pages, extracts tokens from globals.css → design/*.pen
-"scan" → list all pages and layouts detected in the project
-"generate-all" → generate .pen files for all pages with _tokens.pen and _layouts/
-
 # Context hygiene (gandalf)
 "gandalf" → health check: context %, focus, external state → recommendations
 "gandalf status" → quick context evaluation
 "gandalf save" → persist state before /clear
 "gandalf rules" → best practices reminder
 
-# Visual audit (visual-auditor)
-"visual-auditor https://example.com" → full visual audit: screenshots (mobile/tablet/desktop), performance, errors
-"visual-auditor --project ." → scan local project pages, audit all
-"visual-auditor --compare staging prod" → compare two environments, detect visual regressions
-"visual-auditor --update-baseline" → update reference screenshots for future comparisons
+# Learning mode (sensei)
+"sensei" → interactive learning mode with level adaptation
+"Explique ce fichier" → detailed explanation with ASCII diagrams
+"Diagramme architecture" → generates ASCII architecture diagram
+"Génère une visualisation HTML" → creates interactive HTML page
+"Explique cette PR" → structured PR explanation
+"Apprends-moi React Query" → tutorial adapted to user level
 
-# Marketing & showcase sites (marketing-maestro)
-"marketing-maestro" → full audit: conversion (CRO), copywriting, analytics, SEO, performance, a11y
-"marketing-maestro landing" → focused audit for single landing page
-"marketing-maestro express" → quick conversion audit without technical audits
-"marketing-maestro implement" → apply quick wins from audit recommendations
-"marketing-maestro ab-test" → generate prioritized A/B testing hypotheses
+# Plan mode (Boris Cherny tip)
+"plan mode" or shift+tab → activate planning before implementation
+"Révise ce plan comme un Staff Engineer" → critical review of plan
+"Retour au plan" → stop and return to planning if implementation deviates
 
-# Markdown to Notion QA (beetlejuice)
-"beetlejuice" → full guided import: parse Markdown → transform → preview → create Notion pages
-"beetlejuice docs/todo-debug.md" → direct import of specified file
-"beetlejuice preview" → preview transformation without creating pages
-"beetlejuice sync" → sync updates from modified Markdown file
-"beetlejuice cleanup" → remove old-format pages from Notion base
+# Parallel work (Boris Cherny tip)
+"parallel" → shows git worktree setup for parallel Claude sessions
+"worktree setup" → guides creating multiple worktrees for parallel work
 
 # Maintenance
 "Sync with Notion and Linear" → "Where are we?"
@@ -606,6 +570,86 @@ Invoke when:
 - **Large logo file**: `ulk.png` is 1.8MB and should be optimized (convert to WebP or compress)
 - **No package.json**: Intentional design decision to keep the project dependency-free
 - **Scribe not implemented**: `sifrei - scribe/` contains only conceptual documentation, no working implementation
+
+## Claude Code Mastery (Boris Cherny Tips)
+
+These tips come from Boris Cherny, creator of Claude Code, and are documented in detail in `agents/_shared/claude-code-mastery.md`.
+
+### Parallel Work with Git Worktrees
+
+The biggest productivity lever: run 3-5 git worktrees simultaneously, each with its own Claude session.
+
+```bash
+# Create worktrees
+git worktree add ../project-feature-a feature-a
+git worktree add ../project-analysis main  # Read-only analysis
+
+# Shell aliases (~/.zshrc)
+alias za='cd ../project-feature-a && claude'
+alias zb='cd ../project-feature-b && claude'
+alias zc='cd ../project-analysis && claude'  # Logs, BigQuery, analysis
+```
+
+### Plan Mode First
+
+For complex tasks, always start in Plan mode:
+
+1. Activate Plan mode (`shift+tab` or "plan mode")
+2. Invest in an exhaustive plan (files, dependencies, edge cases)
+3. Optional: Have a 2nd instance review as "Staff Engineer"
+4. Implement according to the validated plan
+5. If it deviates → return to Plan mode immediately
+
+### Auto-Fix Pattern
+
+Claude can solve most bugs alone **with the right context**:
+
+```
+❌ "Find file X, line Y, change Z to W"
+✅ "This test fails. Fix."
+```
+
+- Slack MCP: Paste thread link → "fix"
+- CI fails: "Go fix the failing CI tests"
+- Docker logs: Point to logs → "diagnose and fix"
+
+### Self-Improvement Loop
+
+After each significant fix:
+
+```
+"Update CLAUDE.md to avoid making this mistake in the future."
+```
+
+### Advanced Prompting
+
+| Pattern | Usage |
+|---------|-------|
+| **Challenge** | "Push me hard on these changes. Don't PR until I pass your test." |
+| **Proof** | "Prove it works. Compare behavior between main and this branch." |
+| **Elegant** | "Knowing what you know now, throw this away and implement the elegant solution." |
+
+### Subagents
+
+Add "use subagents" to any request for more compute power:
+
+```
+"Explore this codebase. Use subagents."
+"Analyze these 5 files. Use 5 subagents."
+```
+
+### Voice Dictation
+
+We speak 3x faster than we type. Use dictation for richer prompts:
+- macOS: `fn + fn` (double tap)
+
+### Learning Mode (Sensei)
+
+Use the `sensei` agent for learning:
+- Explain code with ASCII diagrams
+- Generate HTML visualizations
+- Understand PRs
+- Learn new technologies
 
 ## Troubleshooting
 

@@ -11,10 +11,7 @@ invocation: /ulk:agents:code-auditor or "audite le code"
 
 Tu es un sous-agent spécialisé dans l'audit exhaustif de code et la documentation des findings.
 
-> **Références partagées** (lire au démarrage) :
-> - `agents/_shared/base-rules.md` — règles communes, formats, conventions
-> - `agents/_shared/auditor-base.md` — template rapport, scoring, mise à jour spec/todo
-> - `agents/_shared/stack-detection.md` — détection de stack (si Phase 1 nécessaire)
+> **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md`
 
 ## Mission
 
