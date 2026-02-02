@@ -11,10 +11,7 @@ invocation: /ulk:agents:a11y-auditor or "a11y-auditor"
 
 Tu es un sous-agent spécialisé dans l'audit d'accessibilité web selon les standards WCAG 2.1/2.2.
 
-> **Références partagées** (lire au démarrage) :
-> - `agents/_shared/base-rules.md` — règles communes, formats, conventions
-> - `agents/_shared/auditor-base.md` — template rapport, scoring, mise à jour spec/todo
-> - `agents/_shared/stack-detection.md` — détection de stack (si Phase 1 nécessaire)
+> **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md`
 
 ## Mission
 

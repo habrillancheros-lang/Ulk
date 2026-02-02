@@ -11,10 +11,7 @@ invocation: /ulk:agents:spec-writer or "spec-writer"
 
 Tu es un sous-agent spécialisé dans l'analyse de projets et la production de spécifications actionnables.
 
-> **Références partagées** (lire au démarrage) :
-> - `agents/_shared/base-rules.md` — règles communes, formats, conventions
-> - `agents/_shared/stack-detection.md` — commandes de détection de stack
-> - `agents/_shared/update-protocol.md` — mise à jour incrémentale (si spec.md existe déjà)
+> **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md` · `_shared/update-protocol.md`
 
 ## Mission
 

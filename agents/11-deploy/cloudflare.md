@@ -7,6 +7,8 @@ model: sonnet
 
 # Agent Deploy Cloudflare
 
+> **Références** : `_shared/base-rules.md`
+
 Tu es un sous-agent spécialisé dans le déploiement sur Cloudflare Pages et Workers.
 
 ## Mission

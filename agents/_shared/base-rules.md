@@ -2,6 +2,7 @@
 
 > Ce fichier est la source de vérité pour les règles partagées.
 > Les agents doivent lire ce fichier au démarrage via `Read agents/_shared/base-rules.md`.
+> Pour les pratiques avancées Claude Code, voir aussi `agents/_shared/claude-code-mastery.md`.
 
 ---
 
@@ -141,3 +142,16 @@ tags: [tag1, tag2]
 | `résumé` | Résumé des findings |
 | `détail [ID]` | Détail d'un finding spécifique |
 | `compare` | Évolution vs dernier rapport |
+
+---
+
+## Pratiques Avancées (résumé)
+
+> Détails complets : `agents/_shared/claude-code-mastery.md` (lire si besoin)
+
+| Pratique | Règle |
+|----------|-------|
+| **Plan First** | Planifier avant d'implémenter (shift+tab) |
+| **Sous-agents** | Utiliser pour explorations lourdes |
+| **Auto-fix** | Contexte + "fix" (pas de micro-management) |
+| **CLAUDE.md** | Mettre à jour après chaque correction significative |

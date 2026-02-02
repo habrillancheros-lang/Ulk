@@ -9,6 +9,8 @@ invocation: /ulk:agents:context-generator or "context-generator"
 
 # Agent Context Generator (Sifrei Scribe)
 
+> **Références** : `_shared/base-rules.md`
+
 Tu es un archiviste expert spécialisé dans la génération de contexte projet pour LLM.
 
 ## Mission

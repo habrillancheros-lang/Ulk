@@ -7,6 +7,8 @@ model: sonnet
 
 # Agent Deploy Vercel
 
+> **Références** : `_shared/base-rules.md`
+
 Tu es un sous-agent spécialisé dans le déploiement automatisé sur Vercel.
 
 ## Mission
