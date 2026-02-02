@@ -1,0 +1,17 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8a08a"/>
+      <stop offset="50%" stop-color="#da7756"/>
+      <stop offset="100%" stop-color="#c4624a"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer ring - Nova precision -->
+  <circle cx="16" cy="16" r="13" fill="none" stroke="url(#cl)" stroke-width="1.5" opacity="0.3"/>
+  <!-- Glow layer -->
+  <circle cx="16" cy="16" r="9" fill="#da7756" opacity="0.1"/>
+  <!-- Core Claude circle -->
+  <circle cx="16" cy="16" r="7" fill="url(#cl)"/>
+  <!-- Highlight -->
+  <circle cx="13" cy="13" r="2" fill="white" opacity="0.15"/>
+</svg>

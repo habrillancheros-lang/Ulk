@@ -1,0 +1,142 @@
+/**
+ * Accessibility Styles - WCAG AA Compliance
+ * Claude Code for Nova
+ */
+
+/* === FOCUS VISIBLE === */
+
+*:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* === SKIP LINK === */
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--accent-color);
+    color: white;
+    padding: 8px 16px;
+    z-index: 100;
+    border-radius: 0 0 4px 0;
+    transition: top 0.2s;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* === SCREEN READER ONLY === */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* === HIGH CONTRAST MODE === */
+
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #666666;
+    }
+
+    .message {
+        border: 1px solid var(--border-color);
+    }
+
+    .code-block-wrapper {
+        border-width: 2px;
+    }
+
+    button {
+        border-width: 2px;
+    }
+
+    #message-input {
+        border-width: 2px;
+    }
+}
+
+/* === REDUCED MOTION === */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .streaming-cursor {
+        animation: none;
+        opacity: 1;
+    }
+
+    .typing-indicator .dot {
+        animation: none;
+        opacity: 0.7;
+    }
+
+    .skeleton-line {
+        animation: none;
+    }
+
+    .skeleton-tool {
+        animation: none;
+    }
+
+    .message {
+        animation: none;
+    }
+}
+
+/* === FOCUS MANAGEMENT === */
+
+/* Ensure all interactive elements are keyboard accessible */
+button,
+input,
+textarea,
+[tabindex]:not([tabindex="-1"]) {
+    outline-offset: 2px;
+}
+
+/* Visible focus for code action buttons */
+.code-action-btn:focus-visible,
+.copy-button:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 1px;
+}
+
+/* === ARIA LIVE REGIONS === */
+
+[role="status"],
+[role="alert"] {
+    /* Ensure live regions are not visually hidden */
+}
+
+/* === COLOR CONTRAST ENHANCEMENTS === */
+
+/* Ensure sufficient contrast for error states */
+.message.error {
+    background: rgba(244, 71, 71, 0.15);
+}
+
+/* Ensure links are distinguishable */
+a {
+    text-decoration: underline;
+}
+
+a:hover,
+a:focus {
+    text-decoration: none;
+}
