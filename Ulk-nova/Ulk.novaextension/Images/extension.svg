@@ -1,0 +1,54 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Claude terracotta gradient -->
+    <linearGradient id="claudeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8a08a"/>
+      <stop offset="50%" stop-color="#da7756"/>
+      <stop offset="100%" stop-color="#c4624a"/>
+    </linearGradient>
+
+    <!-- Nova dark background gradient -->
+    <linearGradient id="novaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2a2e"/>
+      <stop offset="100%" stop-color="#1a1a1c"/>
+    </linearGradient>
+
+    <!-- Glow effect -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <!-- Subtle shadow -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background - Nova style rounded square -->
+  <rect width="128" height="128" rx="28" fill="url(#novaGradient)"/>
+
+  <!-- Subtle inner border - Nova style -->
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+  <!-- Outer orbit ring - combines Nova's precision with Claude warmth -->
+  <circle cx="64" cy="64" r="38" fill="none" stroke="url(#claudeGradient)" stroke-width="2" opacity="0.3"/>
+
+  <!-- Middle glow ring -->
+  <circle cx="64" cy="64" r="28" fill="#da7756" opacity="0.08"/>
+
+  <!-- Core Claude circle with gradient -->
+  <circle cx="64" cy="64" r="20" fill="url(#claudeGradient)" filter="url(#shadow)"/>
+
+  <!-- Inner highlight - adds depth -->
+  <circle cx="58" cy="58" r="6" fill="white" opacity="0.15"/>
+
+  <!-- Subtle center point -->
+  <circle cx="64" cy="64" r="4" fill="white" opacity="0.2"/>
+
+  <!-- Nova-style accent dots around the circle -->
+  <circle cx="64" cy="22" r="3" fill="#da7756" opacity="0.5"/>
+  <circle cx="106" cy="64" r="3" fill="#da7756" opacity="0.5"/>
+  <circle cx="64" cy="106" r="3" fill="#da7756" opacity="0.5"/>
+  <circle cx="22" cy="64" r="3" fill="#da7756" opacity="0.5"/>
+</svg>

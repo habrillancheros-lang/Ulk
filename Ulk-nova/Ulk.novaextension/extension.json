@@ -1,0 +1,149 @@
+{
+  "identifier": "com.izo.ulk",
+  "name": "Ulk",
+  "organization": "izo",
+  "description": "AI-powered coding assistant for Nova with Claude integration. Chat with Claude directly in your sidebar, execute Ulk commands, and get help with code.",
+  "version": "1.0.0",
+  "categories": ["sidebars", "commands", "completions"],
+  "license": "MIT",
+  "repository": "https://github.com/izo/Ulk-nova",
+  "bugs": "https://github.com/izo/Ulk-nova/issues",
+
+  "main": "Scripts/main.js",
+
+  "entitlements": {
+    "process": true,
+    "filesystem": "readwrite",
+    "requests": true,
+    "clipboard": true
+  },
+
+  "sidebars": [
+    {
+      "id": "com.izo.ulk.sidebar",
+      "name": "Ulk",
+      "smallImage": "Images/ulk-small",
+      "largeImage": "Images/ulk-large",
+      "headerCommands": [
+        {
+          "title": "New Chat",
+          "image": "__builtin.plus",
+          "command": "com.izo.ulk.newChat"
+        },
+        {
+          "title": "Settings",
+          "image": "__builtin.gear",
+          "command": "com.izo.ulk.openSettings"
+        }
+      ]
+    }
+  ],
+
+  "commands": {
+    "editor": [
+      {
+        "title": "Ask Ulk about Selection",
+        "command": "com.izo.ulk.askAboutSelection",
+        "when": "editorHasSelection",
+        "shortcut": "cmd-shift-c"
+      },
+      {
+        "title": "Explain Code",
+        "command": "com.izo.ulk.explainCode",
+        "when": "editorHasSelection"
+      },
+      {
+        "title": "Fix Code",
+        "command": "com.izo.ulk.fixCode",
+        "when": "editorHasSelection"
+      },
+      {
+        "title": "Refactor Code",
+        "command": "com.izo.ulk.refactorCode",
+        "when": "editorHasSelection"
+      },
+      {
+        "title": "Ask with Git Context",
+        "command": "com.izo.ulk.askWithGitContext",
+        "when": "editorHasSelection"
+      }
+    ],
+    "extensions": [
+      {
+        "title": "Open Ulk",
+        "command": "com.izo.ulk.open",
+        "shortcut": "cmd-shift-l"
+      },
+      {
+        "title": "New Chat",
+        "command": "com.izo.ulk.newChat",
+        "shortcut": "cmd-k"
+      },
+      {
+        "title": "Stop Generation",
+        "command": "com.izo.ulk.stopGeneration",
+        "shortcut": "escape"
+      },
+      {
+        "title": "Settings",
+        "command": "com.izo.ulk.openSettings"
+      },
+      {
+        "title": "Suggest Commit Message",
+        "command": "com.izo.ulk.suggestCommit"
+      },
+      {
+        "title": "Ulk Commands",
+        "command": "com.izo.ulk.ulkCommands",
+        "shortcut": "cmd-u"
+      }
+    ]
+  },
+
+  "config": [
+    {
+      "key": "com.izo.ulk.model",
+      "title": "Model",
+      "description": "The Claude model to use",
+      "type": "enum",
+      "values": [
+        ["claude-sonnet-4-20250514", "Claude Sonnet 4"],
+        ["claude-opus-4-5-20251101", "Claude Opus 4.5"],
+        ["claude-3-5-haiku-20241022", "Claude 3.5 Haiku"]
+      ],
+      "default": "claude-sonnet-4-20250514"
+    },
+    {
+      "key": "com.izo.ulk.autoSave",
+      "title": "Auto-save after edits",
+      "description": "Automatically save files after Claude makes changes",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "com.izo.ulk.sendContext",
+      "title": "Send file context",
+      "description": "Include the current file content when chatting",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "com.izo.ulk.maxTokens",
+      "title": "Max response tokens",
+      "description": "Maximum number of tokens in Claude's response",
+      "type": "number",
+      "default": 4096,
+      "min": 256,
+      "max": 32768
+    }
+  ],
+
+  "configWorkspace": [
+    {
+      "key": "com.izo.ulk.projectInstructions",
+      "title": "Project Instructions",
+      "description": "Custom instructions for this project (similar to CLAUDE.md)",
+      "type": "text"
+    }
+  ]
+}
