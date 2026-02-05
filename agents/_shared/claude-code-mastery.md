@@ -213,6 +213,7 @@ Agent principal : Synthétise et implémente
 ## 7b. Agent Teams (expérimental)
 
 > Voir `_shared/agent-teams.md` pour la documentation complète.
+> Doc officielle : https://code.claude.com/docs/en/agent-teams
 > Nécessite `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`.
 
 Alternative aux subagents quand les workers doivent **communiquer entre eux**.
@@ -221,21 +222,22 @@ Alternative aux subagents quand les workers doivent **communiquer entre eux**.
 
 | | Subagents | Agent Teams |
 |---|---|---|
-| **Communication** | Rapport au parent uniquement | Teammates communiquent entre eux |
+| **Contexte** | Propre fenêtre, résultat retourné au parent | Propre fenêtre, complètement indépendant |
+| **Communication** | Rapport au parent uniquement | Teammates communiquent entre eux directement |
 | **Coordination** | L'agent principal gère tout | Liste de tâches partagée + auto-coordination |
 | **Meilleur pour** | Tâches ciblées, résultat seul | Travail complexe, discussion, collaboration |
-| **Coût tokens** | Plus bas | Plus élevé (chaque teammate = instance Claude) |
+| **Coût tokens** | Plus bas | Plus élevé (chaque teammate = instance Claude séparée) |
 
 ### Quand utiliser
 
 ```
-✅ Agent Teams :
+Agent Teams :
 - Audit parallèle où les reviewers doivent partager des findings
-- Debug avec hypothèses concurrentes (débat scientifique)
+- Debug avec hypothèses concurrentes (débat scientifique adversarial)
 - Feature multi-layer : frontend + backend + tests en parallèle
 - Code review avec perspectives multiples (sécu, perf, tests)
 
-❌ Rester sur Subagents :
+Rester sur Subagents :
 - Explorations de code (résultat seul compte)
 - Tâches séquentielles
 - Modifications sur les mêmes fichiers
@@ -244,11 +246,42 @@ Alternative aux subagents quand les workers doivent **communiquer entre eux**.
 
 ### Activation
 
+```json
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  }
+}
+```
+
 ```
 "Crée une équipe d'agents pour [tâche]"
 "Spawne 3 teammates pour [travail parallèle]"
 "Mode Agent Team pour les audits"
 ```
+
+### Modes d'affichage
+
+| Mode | Description | Config |
+|------|-------------|--------|
+| **auto** (défaut) | Split si tmux détecté, sinon in-process | — |
+| **in-process** | Tous dans le même terminal | `"teammateMode": "in-process"` |
+| **split panes** | Chaque teammate dans son panneau (tmux/iTerm2) | `"teammateMode": "tmux"` |
+
+CLI : `claude --teammate-mode in-process`
+
+### Contrôle de l'équipe
+
+| Mode | Usage |
+|------|-------|
+| **Delegate** | Lead coordonne uniquement, ne code pas (`shift+tab`) |
+| **Plan Approval** | Teammates planifient d'abord, lead approuve avant implémentation |
+
+**Navigation in-process :**
+- `Shift+Up/Down` : sélectionner un teammate
+- `Enter` : voir la session du teammate
+- `Escape` : interrompre le tour actuel
+- `Ctrl+T` : basculer la liste de tâches
 
 ### Pattern : Audit Collaboratif
 
@@ -266,26 +299,19 @@ Qu'ils partagent leurs findings et se challengent.
 ```
 Spawner 5 teammates pour investiguer ce bug.
 Chacun explore une hypothèse différente.
-Qu'ils discutent entre eux pour invalider les théories.
+Qu'ils discutent entre eux pour invalider les théories,
+comme un débat scientifique.
 Le consensus gagne.
 ```
-
-### Modes importants
-
-| Mode | Usage |
-|------|-------|
-| **Delegate** | Lead coordonne uniquement, ne code pas (shift+tab) |
-| **Plan Approval** | Teammates planifient d'abord, lead approuve avant implémentation |
-| **In-process** | Tous dans le même terminal (Shift+Up/Down) |
-| **Split panes** | Chaque teammate dans son panneau (tmux/iTerm2) |
 
 ### Règles Clés
 
 1. **Jamais** deux teammates sur le même fichier
-2. **Toujours** inclure le CONTEXTE PROJET dans le prompt de spawn
+2. **Toujours** inclure le contexte dans le prompt de spawn (les teammates ne reçoivent pas l'historique du lead)
 3. **Max 5** teammates (au-delà = coordination trop complexe)
 4. **Lead consolide** : spec.md et todo.md écrits par le lead seul
-5. **Cleanup** : le lead nettoie l'équipe à la fin
+5. **Cleanup** : le lead nettoie l'équipe à la fin (vérifier 0 teammates actifs avant)
+6. **Attendre** : dire au lead d'attendre les teammates s'il commence à implémenter lui-même
 
 ---
 

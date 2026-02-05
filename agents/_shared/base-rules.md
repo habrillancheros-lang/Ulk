@@ -162,12 +162,15 @@ tags: [tag1, tag2]
 ## Agent Teams (résumé)
 
 > Détails complets : `agents/_shared/agent-teams.md`
+> Doc officielle : https://code.claude.com/docs/en/agent-teams
 > Nécessite `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`
 
 | Règle | Description |
 |-------|-------------|
 | **Fichiers séparés** | Deux teammates ne modifient JAMAIS le même fichier |
 | **Consolidation par le lead** | Le lead consolide spec.md et todo.md après les teammates |
-| **Contexte au spawn** | Toujours inclure le bloc CONTEXTE PROJET dans le prompt de spawn |
+| **Contexte au spawn** | Inclure les détails de tâche dans le prompt de spawn (l'historique du lead ne se transmet pas) |
 | **Max 5 teammates** | Au-delà, la coordination devient trop complexe |
-| **Cleanup obligatoire** | Le lead nettoie l'équipe quand le travail est terminé |
+| **Cleanup obligatoire** | Le lead nettoie l'équipe après avoir shutdown les teammates |
+| **Mode Delegate** | Les orchestrateurs doivent activer Delegate (`shift+tab`) pour ne pas implémenter eux-mêmes |
+| **Attendre** | Dire au lead d'attendre les teammates s'il commence à implémenter |

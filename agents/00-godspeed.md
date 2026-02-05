@@ -443,22 +443,35 @@ Tu veux que je t'aide à setup les worktrees pour ce projet ?
 Si l'utilisateur demande "team" ou veut du travail parallèle coordonné :
 
 ```
-⚡ AGENT TEAMS - Travail Parallèle Coordonné
+AGENT TEAMS - Travail Parallèle Coordonné
 
-Les Agent Teams sont des équipes de Claude Code qui travaillent
-ensemble, communiquent entre eux, et se coordonnent automatiquement.
+Les Agent Teams coordonnent plusieurs sessions Claude Code qui
+travaillent ensemble, communiquent entre elles directement, et
+se coordonnent via une liste de tâches partagée.
 
-⚠️ Expérimental : nécessite CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
+Expérimental : nécessite CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
+Doc officielle : https://code.claude.com/docs/en/agent-teams
 
 Différences avec les worktrees parallèles :
 - Worktrees : sessions manuelles indépendantes
-- Agent Teams : coordination automatique, communication inter-agents
+- Agent Teams : coordination automatique, communication inter-agents,
+  task list partagée, messages entre teammates
 
 Cas d'usage :
-1. **Audit multi-perspective** - 3 reviewers (sécu, perf, tests)
-2. **Debug adversarial** - Hypothèses concurrentes en débat
+1. **Audit multi-perspective** - 3 reviewers (sécu, perf, tests) partagent findings
+2. **Debug adversarial** - Hypothèses concurrentes, débat scientifique
 3. **Feature multi-layer** - Frontend + Backend + Tests en parallèle
-4. **Code review collaborative** - Plusieurs angles simultanés
+4. **Code review collaborative** - Plusieurs angles, findings croisés
+
+Modes d'affichage :
+- **in-process** (défaut) : tous dans le même terminal (Shift+Up/Down)
+- **split panes** : chaque teammate dans son panneau (tmux/iTerm2)
+  Config : "teammateMode": "in-process" dans settings.json
+  CLI : claude --teammate-mode in-process
+
+Modes de contrôle :
+- **Delegate** : lead coordonne sans coder (shift+tab)
+- **Plan Approval** : teammates planifient, lead approuve avant implémentation
 
 Pour activer :
 \`\`\`json
@@ -469,8 +482,8 @@ Pour activer :
 }
 \`\`\`
 
-Les orchestrateurs ulk (blackemperor, c3po) peuvent utiliser les
-Agent Teams pour leurs phases parallèles.
+Les orchestrateurs ulk (blackemperor, c3po) proposent
+automatiquement le mode Agent Team pour leurs phases parallèles.
 
 Tu veux que je lance un workflow en mode Agent Team ?
 ```
