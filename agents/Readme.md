@@ -1,36 +1,89 @@
 # Agents ulk
 
-Suite d'agents spécialisés pour le développement assisté par IA.
+Suite d'agents specialises pour le developpement assiste par IA.
 
 ---
 
-## 📋 Liste des Agents
+## Liste des Agents
+
+### Point d'Entree
+
+```
+agents/
+└── 00-godspeed.md             # Dispatcher : analyse le projet, propose les agents pertinents
+```
+
+**Usage :**
+```bash
+"godspeed"                     # Diagnostic rapide + suggestions
+"team"                         # Conseils Agent Teams
+"plan"                         # Activer le mode Plan
+"sensei"                       # Mode apprentissage
+```
 
 ### Agents Principaux (01-09)
 
 ```
 agents/
-├── 01-spec-writer.md      # Analyse projet → spec.md (tous stacks)
-├── 02-todo-generator.md   # spec.md → todo.md (tâches priorisées)
-├── 03-sync-local.md       # Sync doc locale (spec, CLAUDE, README)
-├── 04-task-runner.md      # Implémente + track avancement
-├── 05-code-auditor.md     # Audit code (archi, qualité, sécu, dette)
-├── 06-a11y-auditor.md     # Audit accessibilité WCAG 2.1/2.2
-├── 07-perf-auditor.md     # Audit performance (Core Web Vitals, bundle, DB)
-├── 08-external-sync.md    # Sync bidirectionnelle Notion/Linear
-├── 09-context-generator.md # Génère llm.txt (snapshot 15K pour onboarding LLM)
-├── 11-robocop.md          # Détective et fixeur d'erreurs (runtime, compilation, tests, linting)
-├── 13-documentalist.md    # Gère /docs (organise, valide, maintient)
-├── 18-audit-complet.md    # Orchestrateur : audit complet (spec + code + perf + a11y + todo)
-├── 19-legacy-revival.md   # Orchestrateur : revival code legacy (doc + simplify + fix + optimize)
-├── 20-pre-release.md      # Orchestrateur : checklist pre-release + décision GO/NO-GO
-├── 14-figma-shadcn.md     # Analyse Figma → implémentation shadcn/ui + Tailwind
-├── 15-tw2shad.md          # Transforme Tailwind/HTML → composants shadcn/ui Vue (Nuxt)
-├── 16-frontend-qa.md      # Audit frontend complet (UX, UI, Tailwind, shadcn, code)
-├── 17-code-simplifier.md  # Audit simplification codebase + plugin code-simplifier
-├── 21-notion-importer.md  # Import page Notion + liens → spec_notion.md + todo_notion.md
-├── 22-landing-page-auditor.md  # Audit complet landing page (conversion, design, mobile)
-└── 27-steve.md                # Orchestrateur API mobile (audit web → API → doc → parité iOS/Android)
+├── 01-spec-writer.md          # Analyse projet → spec.md (tous stacks)
+├── 02-todo-generator.md       # spec.md → todo.md (taches priorisees)
+├── 03-sync-local.md           # Sync doc locale (spec, CLAUDE, README)
+├── 04-task-runner.md          # Implemente + track avancement
+├── 05-code-auditor.md         # Audit code (archi, qualite, secu, dette)
+├── 06-a11y-auditor.md         # Audit accessibilite WCAG 2.1/2.2
+├── 07-perf-auditor.md         # Audit performance (Core Web Vitals, bundle, DB)
+├── 08-external-sync.md        # Sync bidirectionnelle Notion/Linear
+└── 09-context-generator.md    # Genere llm.txt (snapshot 15K pour onboarding LLM)
+```
+
+### Orchestrateurs
+
+```
+agents/
+├── 18-blackemperor.md         # Orchestrateur unifie 4 modes (audit, legacy, release, ship)
+├── 25-c3po.md                 # Product Manager : idee → spec → todo → tasks → audits
+├── 27-steve.md                # API mobile : audit web → API → doc → parite iOS/Android
+└── 29-jobs.md                 # Implementation Apple : SwiftUI multi-plateforme → starter kit
+```
+
+**Usage :**
+```bash
+# Orchestrateur unifie (4 modes)
+"audit-complet"                # blackemperor mode=audit : spec + code + perf + a11y + todo
+"legacy-revival"               # blackemperor mode=legacy : doc + simplify + fix + optimize
+"pre-release"                  # blackemperor mode=release : audits + tests → GO/NO-GO
+"ship"                         # blackemperor mode=ship : simplify + docs + sync + release
+
+# Product Manager
+"J'ai une idee de projet"      # c3po : accompagne de l'idee a l'implementation
+
+# Mobile API + Apple
+"API mobile pour ce projet"    # steve : audit web → conception API → documentation
+"Implementation Apple"         # jobs : docs/api/ → SwiftUI starter kit
+```
+
+### Agents Specialises (11-39)
+
+```
+agents/
+├── 11-robocop.md              # Detective et fixeur d'erreurs (runtime, compilation, tests, linting)
+├── 13-documentalist.md        # Gere /docs (organise, valide, maintient)
+├── 14-brique.md               # Figma OU HTML/Tailwind → shadcn/ui (React/Vue)
+├── 16-frontend-qa.md          # Audit frontend unifie : full, landing page, shadcn deep
+├── 17-code-simplifier.md      # Audit simplification codebase + plugin code-simplifier
+├── 21-notion-importer.md      # Import page Notion + liens → spec_notion.md + todo_notion.md
+├── 24-brigitte.md             # Communications bienveillantes + sync Notion/Linear
+├── 26-picsou.md               # Estimateur couts hebergement (compare providers)
+├── 28-svg-analyzer.md         # Analyse React/Next.js → inventaire → SVG via Shad2SVG API
+├── 31-ranma.md                # Migration planner (WP→SPIP, Next→Nuxt, etc.)
+├── 32-seo-auditor.md          # Audit SEO & GEO (technique, on-page, citations IA)
+├── 33-pencil-generator.md     # Next.js → fichiers .pen avec design tokens
+├── 34-gandalf.md              # Context guardian (hygiene session, discipline, context rot)
+├── 35-visual-auditor.md       # Audit visuel via Chrome DevTools MCP
+├── 36-marketing-maestro.md    # Orchestrateur marketing showcase (CRO, copywriting)
+├── 37-beetlejuice.md          # Markdown → Notion QA
+├── 38-sensei.md               # Mode apprentissage (explications, diagrammes ASCII, HTML)
+└── 39-backoffice-auditor.md   # Audit coherence Back Office (Next.js + Shadcn)
 ```
 
 ### Stack Analyzers (10-analyze/)
@@ -46,40 +99,18 @@ agents/10-analyze/
 └── swiftui.md    # Analyse SwiftUI (MVVM, TCA, multi-platform)
 ```
 
-**Usage :**
-```bash
-"Analyse approfondie Nuxt"
-"Audit technique Next.js"
-"Inventaire composants SwiftUI"
-```
-
-**Voir** : `10-analyze/README.md` pour la documentation complète
-
 ### Deploy Agents (11-deploy/)
-
-Agents de déploiement automatisé vers différentes plateformes :
 
 ```
 agents/11-deploy/
-├── vercel.md       # Déploiement Vercel (Next.js, frameworks JS)
-├── netlify.md      # Déploiement Netlify (JAMstack, Functions)
+├── vercel.md       # Deploiement Vercel (Next.js, frameworks JS)
+├── netlify.md      # Deploiement Netlify (JAMstack, Functions)
 ├── cloudflare.md   # Cloudflare Pages + Workers (edge computing)
 ├── docker.md       # Containerisation Docker + docker-compose
 └── aws.md          # AWS (S3+CloudFront, ECS, Elastic Beanstalk)
 ```
 
-**Usage :**
-```bash
-"Déploie sur Vercel"
-"Configure Docker pour ce projet"
-"Setup AWS S3 + CloudFront"
-```
-
-**Voir** : `11-deploy/README.md` pour la documentation complète
-
 ### Test Agents (12-test/)
-
-Agents d'automatisation des tests (unitaires, E2E) :
 
 ```
 agents/12-test/
@@ -87,254 +118,181 @@ agents/12-test/
 └── e2e.md      # Tests end-to-end (Playwright, Cypress)
 ```
 
-**Usage :**
+---
+
+## Agent Teams (experimental)
+
+Les orchestrateurs (blackemperor, c3po) supportent les **Agent Teams** comme
+alternative aux subagents pour le travail parallele.
+
+### Qu'est-ce que c'est ?
+
+Les Agent Teams coordonnent plusieurs instances Claude Code qui travaillent
+ensemble, communiquent entre elles et se coordonnent automatiquement.
+
+| | Subagents (defaut) | Agent Teams |
+|---|---|---|
+| **Communication** | Rapport au parent uniquement | Teammates communiquent entre eux |
+| **Coordination** | L'agent principal gere tout | Task list partagee + auto-coordination |
+| **Meilleur pour** | Taches ciblees, resultat seul | Travail complexe, discussion |
+| **Cout tokens** | Plus bas | Plus eleve |
+
+### Cas d'usage
+
+- **Audit parallele** - 3 reviewers (secu, perf, tests) partagent leurs findings
+- **Debug adversarial** - Hypotheses concurrentes, les teammates debattent
+- **Feature multi-layer** - Frontend + Backend + Tests en parallele
+- **Code review** - Perspectives multiples simultanées
+
+### Activation
+
+```json
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  }
+}
+```
+
+### Usage
+
 ```bash
-"Configure Jest pour ce projet"
-"Génère des tests E2E avec Playwright"
-"Setup testing complet"
+# Les orchestrateurs proposent automatiquement le mode Agent Team
+"audit-complet"                # blackemperor propose subagents OU Agent Team
+"Implemente les taches P0"    # c3po propose des teammates par couche
+
+# Invocation directe
+"Cree une equipe d'agents pour auditer ce repo"
+"Spawne 3 teammates pour investiguer ce bug"
 ```
 
-**Voir** : `12-test/README.md` pour la documentation complète
+### Regles cles
 
-### Documentation Management (13)
+1. Deux teammates ne modifient **jamais** le meme fichier
+2. Le lead consolide spec.md et todo.md apres les teammates
+3. Toujours inclure le CONTEXTE PROJET dans le prompt de spawn
+4. Maximum 5 teammates par equipe
+5. Le lead nettoie l'equipe a la fin
 
-Agent de gestion de la documentation :
-
-```
-agents/
-└── 13-documentalist.md    # Gère /docs (organise, valide, maintient)
-```
-
-**Usage :**
-```bash
-"Organise la documentation"
-"Valide le frontmatter des docs"
-"Audit de la documentation"
-```
-
-### Design Integration (14-15)
-
-Agents spécialisés pour l'analyse Figma et l'intégration shadcn/ui :
-
-```
-agents/
-├── 14-figma-shadcn.md    # Analyse Figma Dev Mode → shadcn/ui + Tailwind
-└── 15-tw2shad.md         # Transforme Tailwind/HTML → composants shadcn/ui Vue (Nuxt)
-```
-
-**Usage :**
-```bash
-"Analyse ce composant Figma: [URL]"
-"Implémente ce design avec shadcn/ui"
-"Transforme ce code Tailwind en composant shadcn/ui Vue"
-```
-
-**Fonctionnalités :**
-- Analyse design Figma (Dev Mode)
-- Mapping vers composants shadcn/ui
-- Génération code production-ready
-- Styling Tailwind fidèle au design
-- Code Connect mapping (bonus)
-- Transformation Tailwind → Vue/Nuxt
-
-### Code Simplifier (17)
-
-Agent d'audit de simplification du code :
-
-```
-agents/
-└── 17-code-simplifier.md    # Audit simplification + plugin code-simplifier
-```
-
-**Prérequis :**
-```bash
-claude plugin install code-simplifier
-```
-
-**Usage :**
-```bash
-"Audit de simplification"       # Audit complet du codebase
-"Simplifie le projet"           # Audit + application
-"Quels fichiers simplifier ?"   # Rapport sans modification
-"Score de complexité"           # Métriques rapides
-```
-
-**Fonctionnalités :**
-- Cartographie complète du codebase
-- Détection patterns problématiques (fichiers longs, nesting, ternaires, etc.)
-- Top 10 fichiers à simplifier avec score
-- Application via plugin officiel `code-simplifier` d'Anthropic
-- Validation après chaque simplification (typecheck, lint, tests)
-- Rapport avant/après avec métriques
-
-### Frontend QA (16-frontend-qa/)
-
-Agent d'assurance qualité frontend complet avec checklists de référence :
-
-```
-agents/16-frontend-qa/
-├── code-checklist.md      # Architecture, patterns, state, naming, TypeScript
-├── shadcn-checklist.md    # Installation, usage, theming, accessibilité
-├── tailwind-checklist.md  # Configuration, classes, responsive, performance
-├── ui-checklist.md        # Visual consistency, typography, colors, spacing
-├── ux-checklist.md        # Navigation, user flows, a11y, interactions
-└── README.md              # Documentation des checklists
-```
-
-**Usage :**
-```bash
-"Audit frontend complet"
-"Audit UX uniquement"
-"Vérifie l'intégration shadcn/ui"
-"Audit Tailwind CSS"
-"Audit cohérence du code frontend"
-```
-
-**Fonctionnalités :**
-- Audit UX (navigation, flows, a11y, interactions)
-- Audit UI (visual consistency, typography, colors)
-- Audit Tailwind CSS (config, patterns, v4)
-- Audit shadcn/ui (setup, theming, accessibility)
-- Audit code (architecture, state, TypeScript)
-- Score par catégorie + score global
-- Rapport structuré avec recommandations
+**Voir** : `_shared/agent-teams.md` pour la documentation complete
 
 ---
 
-## 🚀 Workflows Types
+## Workflows Types
 
 ### Setup Nouveau Projet
 
 ```bash
-# Workflow complet
-"Analyse ce projet, génère spec et todo, puis sync la doc"
+"Analyse ce projet, genere spec et todo, puis sync la doc"
 # → 01 → 02 → 03 → 09
 
-# Puis optionnellement
 "Setup dans Linear et Notion"
 # → 08
 ```
 
-**Détail :**
-1. `01-spec-writer` : Analyse le projet, détecte la stack, génère spec.md
-2. `02-todo-generator` : Parse la spec, crée todo.md avec tâches priorisées
-3. `03-sync-local` : Met à jour CLAUDE.md et README.md
-4. `09-context-generator` : Génère llm.txt (snapshot contexte pour LLM)
-5. `08-external-sync` : Pousse vers Linear/Notion (optionnel)
-
----
-
 ### Session Dev
 
 ```bash
-# Démarrer une tâche
-"Quelle est la prochaine tâche ?"
-# → 04 (affiche la prochaine tâche P0/P1)
-
-# Continuer la tâche en cours
-"Continue"
-# → 04 (reprend la tâche marquée en cours)
-
-# Rapport de progression
-"Rapport"
-# → 04 (stats + tâches complétées)
+"Quelle est la prochaine tache ?"    # → 04
+"Continue"                            # → 04
+"Rapport"                             # → 04
 ```
 
----
-
-### Audits Pré-Release
+### Orchestrateurs (workflows complets)
 
 ```bash
-# Audit complet
-"Audit code" → 05
-"Audit accessibilité" → 06
-"Audit performance" → 07
-"Audit simplification" → 17
+"Audit complet"                # blackemperor : spec → [code+perf+a11y] → todo
+"Legacy revival"               # blackemperor : spec → audit → simplify → fix → doc
+"Pre-release check"            # blackemperor : audits + tests → GO/NO-GO
+"Ship it!"                     # blackemperor : simplify → doc → sync → release
 
-# Audits spécifiques
-"Analyse le bundle" → 07 (focus bundle size)
-"Core Web Vitals" → 07 (focus CWV)
-"Score Lighthouse" → 07 (focus Lighthouse)
-"Quick wins perf" → 07 (optimisations rapides)
-"Requêtes lentes" → 07 (focus backend/DB)
+"J'ai une idee de projet"     # c3po : discovery → spec → todo → implementation → audits
+
+"API mobile"                   # steve → docs/api/
+"Implementation Apple"         # jobs → docs/apple-starter-kit/
 ```
 
----
+### Audits Individuels
+
+```bash
+"Audit code" → 05
+"Audit accessibilite" → 06
+"Audit performance" → 07
+"Audit simplification" → 17
+"Audit frontend" → 16
+"Audit SEO" → 32
+"Audit Back Office" → 39
+```
 
 ### Maintenance
 
 ```bash
-# Sync bidirectionnelle externe
-"Synchronise avec Notion et Linear"
-# → 08 (full sync bidirectionnelle)
+"Synchronise avec Notion et Linear"   # → 08
+"Mets a jour la doc"                  # → 03
+"Ou on en est ?"                      # → 04
+"gandalf"                             # Health check contexte/session
+```
 
-# Sync doc locale seulement
-"Mets à jour la doc"
-# → 03
+### Apprentissage
 
-# État du projet
-"Où on en est ?"
-# → 04 (rapport progression)
+```bash
+"sensei"                              # Mode apprentissage interactif
+"Explique ce fichier"                 # Explication detaillee + diagrammes ASCII
+"Diagramme architecture"              # Genere diagramme ASCII
+"Genere une visualisation HTML"       # Page HTML interactive
 ```
 
 ---
 
-## 🎯 Commandes Rapides
+## Commandes Rapides
 
 ### Spec & Todo
 ```
-"Génère une spec"
-"Génère une todo depuis la spec"
-"Analyse ce projet et crée spec + todo"
+"Genere une spec"
+"Genere une todo depuis la spec"
+"Analyse ce projet et cree spec + todo"
 ```
 
-### Documentation
+### Orchestrateurs
 ```
-"Synchronise la doc locale"
-"Mets à jour le README"
-"Mets à jour CLAUDE.md"
-"Génère le contexte du projet"
-"Régénère llm.txt"
-```
-
-### Développement
-```
-"Quelle est la prochaine tâche ?"
-"Continue la tâche en cours"
-"Rapport de progression"
-"Marque la tâche #005 comme terminée"
+"audit-complet"
+"legacy-revival"
+"pre-release"
+"ship"
+"c3po"
+"blackemperor"
 ```
 
 ### Audits
 ```
 "Audit code complet"
 "Audit performance"
-"Audit accessibilité"
+"Audit accessibilite"
 "Audit simplification"
+"Audit SEO"
+"Audit Back Office"
 "Quick wins perf"
 ```
 
-### Sync Externe
+### Erreurs
 ```
-"Synchronise avec Notion et Linear"
-"Push vers Linear"
-"Import depuis Notion"
-"Setup l'espace Notion"
+"Fix this error: [message]"
+"Fix GitHub issue #42"
+"Les tests echouent"
 ```
 
-### Design
+### Context & Session
 ```
-"Analyse ce composant Figma: [URL]"
-"Implémente ce design avec shadcn/ui"
-"Trouve l'équivalent shadcn pour ce composant"
-"Mappe ce composant dans Figma"
+"gandalf"                      # Health check contexte
+"gandalf status"               # Evaluation rapide
+"gandalf save"                 # Persister l'etat avant /clear
 ```
 
 ---
 
-## 🔄 Flow Recommandé
+## Flow Recommande
 
-### 1️⃣ Démarrage Projet
+### 1. Demarrage Projet
 
 ```
 01-spec-writer
@@ -348,89 +306,87 @@ agents/16-frontend-qa/
 08-external-sync (optionnel)
 ```
 
-### 2️⃣ Développement
+### 2. Developpement
 
 ```
 04-task-runner (boucle)
     ↓
-03-sync-local (mise à jour doc)
-    ↓
-09-context-generator (régénère contexte)
+03-sync-local (mise a jour doc)
     ↓
 08-external-sync (optionnel)
 ```
 
-### 3️⃣ Pré-Release
+### 3. Pre-Release
 
 ```
-05-code-auditor
-06-a11y-auditor
-07-perf-auditor
+blackemperor mode=release
+    ↓ (lance automatiquement)
+[code-auditor + perf-auditor + a11y-auditor] (parallele)
     ↓
-Corrections
+robocop (si bloqueurs)
     ↓
-03-sync-local
+Verdict GO/NO-GO
+```
+
+### 4. Raccourci : Audit avec Agent Teams
+
+```
+blackemperor mode=audit + Agent Team
+    ↓ (spawne 3 teammates)
+teammate-code + teammate-perf + teammate-a11y (parallele, communiquent)
+    ↓
+Lead consolide les rapports
+    ↓
+todo-generator
 ```
 
 ---
 
-## 📐 Séparation des Responsabilités
+## Separation des Responsabilites
 
 ### 03-sync-local (Documentation Locale)
-- ✅ Mise à jour spec.md (statut)
-- ✅ Mise à jour CLAUDE.md (stack, commandes)
-- ✅ Mise à jour README.md (quick start, features)
-- ❌ **NE gère PAS** Linear/Notion
+- Met a jour spec.md, CLAUDE.md, README.md
+- NE gere PAS Linear/Notion
 
 ### 08-external-sync (Outils Externes)
-- ✅ Sync bidirectionnelle Linear
-- ✅ Sync bidirectionnelle Notion
-- ✅ Résolution de conflits
-- ✅ Tracking state
-- ❌ **NE gère PAS** la doc locale
+- Sync bidirectionnelle Linear/Notion
+- NE gere PAS la doc locale
 
-**Utiliser les deux ensemble :**
-```
-03-sync-local → 08-external-sync
-```
+### 21-notion-importer (Import Notion)
+- Import unidirectionnel Notion → Local
+- Genere docs/spec_notion.md + docs/todo_notion.md
+- NE sync PAS en retour
 
----
-
-## 🤖 Modèles Utilisés
-
-| Agent | Modèle | Justification |
-|-------|--------|---------------|
-| 01-spec-writer | opus | Analyse complexe multi-stack |
-| 02-todo-generator | sonnet | Parsing et structuration |
-| 03-sync-local | sonnet | Transformation et formatting |
-| 04-task-runner | sonnet | Exécution et suivi |
-| 05-code-auditor | opus | Analyse approfondie |
-| 06-a11y-auditor | sonnet | Tests automatisés + checklist |
-| 07-perf-auditor | sonnet | Mesures et analyse |
-| 08-external-sync | opus | Résolution conflits, bidirectionnalité |
-| 09-context-generator | sonnet | Compilation et synthèse (15K max) |
-| 11-robocop | opus | Diagnostic et résolution d'erreurs (tous types) |
-| 13-documentalist | sonnet | Organisation et validation documentation |
-| 18-audit-complet | opus | Orchestration 5 agents : audit complet repo |
-| 19-legacy-revival | opus | Orchestration 6 agents : revival code legacy |
-| 20-pre-release | opus | Orchestration 5-6 agents : checklist pre-release |
-| 14-figma-shadcn | opus | Analyse design + mapping composants complexes |
-| 15-tw2shad | sonnet | Transformation Tailwind → Vue/shadcn |
-| 16-frontend-qa | sonnet | Audit frontend (UX, UI, Tailwind, shadcn, code) |
-| 17-code-simplifier | opus | Audit simplification codebase + plugin code-simplifier |
-| 27-steve | opus | Orchestrateur API mobile : audit web, conception API, documentation parité |
+### 27-steve + 29-jobs (Mobile → Apple)
+- steve : audit web → conception API → docs/api/
+- jobs : docs/api/ → SwiftUI multi-plateforme → docs/apple-starter-kit/
 
 ---
 
-## 📚 Documentation Complète
+## Architecture Partagee (_shared/)
 
-Voir `CLAUDE.md` pour la documentation détaillée de chaque agent, incluant :
-- Architecture des agents
-- Patterns de détection de stack
-- Création de nouveaux agents
+| Fichier | Role |
+|---------|------|
+| `_shared/base-rules.md` | Regles communes, formats, conventions |
+| `_shared/auditor-base.md` | Template rapport, scoring, protocole update |
+| `_shared/stack-detection.md` | Detection de stack et format sortie |
+| `_shared/context-protocol.md` | Passage de contexte inter-agents |
+| `_shared/update-protocol.md` | Mise a jour incrementale des documents |
+| `_shared/agent-teams.md` | Protocole Agent Teams (experimental) |
+| `_shared/claude-code-mastery.md` | Tips Boris Cherny, productivite |
+
+---
+
+## Documentation Complete
+
+Voir `CLAUDE.md` pour la documentation detaillee de chaque agent, incluant :
+- Architecture des agents et Agent Teams
+- Patterns de detection de stack
+- Creation de nouveaux agents
 - Configuration MCP
+- Protocole de contexte inter-agents
 - Exemples d'utilisation
 
 ---
 
-_Agents ulk · AI-Assisted Development Toolkit_
+_Agents ulk - AI-Assisted Development Toolkit_

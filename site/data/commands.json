@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "2.1.0",
-    "totalCommands": 62,
-    "lastUpdated": "2026-01-31"
+    "version": "2.2.0",
+    "totalCommands": 67,
+    "lastUpdated": "2026-02-05"
   },
   "categories": [
     {
@@ -177,6 +177,31 @@
           "name": "pencil-generator",
           "description": "Analyse Next.js → genere fichiers .pen avec design tokens pour Pencil",
           "icon": "layout"
+        },
+        {
+          "name": "visual-auditor",
+          "description": "Audit visuel via Chrome DevTools MCP : screenshots, DOM/CSS, performance visuelle",
+          "icon": "image"
+        },
+        {
+          "name": "marketing-maestro",
+          "description": "Orchestrateur marketing showcase : CRO, copywriting, presence digitale",
+          "icon": "presentation"
+        },
+        {
+          "name": "beetlejuice",
+          "description": "Markdown → Notion QA : transforme Markdown en databases Notion enrichies",
+          "icon": "file-import"
+        },
+        {
+          "name": "sensei",
+          "description": "Mode apprentissage : explique le code, diagrammes ASCII, visualisations HTML interactives",
+          "icon": "brain"
+        },
+        {
+          "name": "backoffice-auditor",
+          "description": "Audit coherence Back Office : Next.js App Router + Shadcn UI, UX/UI, standardisation",
+          "icon": "component"
         }
       ]
     },
@@ -424,11 +449,30 @@
     {
       "id": "mobile-apple",
       "name": "App Apple native",
-      "description": "API mobile + implémentation SwiftUI multi-plateforme",
+      "description": "API mobile + implementation SwiftUI multi-plateforme",
       "icon": "smartphone",
       "steps": [
         "/ulk:agents:steve",
         "/ulk:agents:jobs"
+      ]
+    },
+    {
+      "id": "agent-teams-audit",
+      "name": "Audit Agent Teams",
+      "description": "Audit parallele avec communication inter-agents (experimental)",
+      "icon": "bot",
+      "steps": [
+        "/ulk:agents:blackemperor",
+        "mode Agent Team"
+      ]
+    },
+    {
+      "id": "product-idea",
+      "name": "Idee → Projet",
+      "description": "Product Manager : idee → spec → todo → implementation → audits",
+      "icon": "bot",
+      "steps": [
+        "/ulk:agents:c3po"
       ]
     }
   ],

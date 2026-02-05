@@ -235,6 +235,7 @@
                 <div class="hidden md:flex items-center gap-6">
                     <a href="#install" class="nav-link text-sm">Installation</a>
                     <a href="#orchestrators" class="nav-link text-sm">Orchestrateurs</a>
+                    <a href="#agent-teams" class="nav-link text-sm">Agent Teams</a>
                     <a href="#commands" class="nav-link text-sm">Commandes</a>
                     <a href="#vps" class="nav-link text-sm">VPS</a>
                     <a href="#workflows" class="nav-link text-sm">Workflows</a>
@@ -332,7 +333,7 @@
                         <span class="font-semibold">Intelligent</span>
                     </div>
                     <p class="text-sm text-zed-muted leading-relaxed">
-                        50 agents specialises pour chaque aspect du developpement et de l'infrastructure.
+                        67 agents specialises pour chaque aspect du developpement et de l'infrastructure.
                     </p>
                 </div>
                 <div class="card p-6">
@@ -441,6 +442,105 @@
                 <p class="text-sm text-zed-muted">
                     + <span class="font-mono font-semibold">robocop</span> pour fixer les erreurs automatiquement
                     <code class="ml-2 text-xs font-mono bg-gray-100 px-2 py-1 rounded">/ulk:agents:robocop</code>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agent Teams -->
+    <section id="agent-teams" class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="section-title mb-3">Experimental</p>
+                <h2 class="text-3xl font-semibold mb-4">Agent Teams</h2>
+                <p class="text-zed-muted max-w-2xl mx-auto">
+                    Coordonnez plusieurs instances Claude Code qui travaillent ensemble,
+                    communiquent entre elles et se coordonnent automatiquement.
+                </p>
+            </div>
+
+            <!-- Subagents vs Agent Teams -->
+            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                <div class="card p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                            <span class="iconify w-5 h-5 text-blue-600" data-icon="fluent:branch-fork-24-regular"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Subagents</h3>
+                            <p class="text-xs text-zed-muted">Mode classique</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-zed-muted">
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Rapide, moins de tokens</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Resultat retourne au parent</li>
+                        <li class="flex items-start gap-2"><span class="text-zed-muted mt-0.5">-</span> Pas de communication inter-agents</li>
+                    </ul>
+                </div>
+                <div class="card p-6 border-purple-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                            <span class="iconify w-5 h-5 text-purple-600" data-icon="fluent:people-team-24-regular"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Agent Teams</h3>
+                            <p class="text-xs text-zed-muted">Experimental</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-zed-muted">
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Teammates communiquent entre eux</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Findings croises et enrichis</li>
+                        <li class="flex items-start gap-2"><span class="text-zed-muted mt-0.5">-</span> Cout tokens plus eleve</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Use cases -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <div class="card p-5">
+                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:search-24-regular"></span>
+                    <h4 class="font-mono text-sm font-semibold mb-1">Audit parallele</h4>
+                    <p class="text-xs text-zed-muted">3 reviewers (secu, perf, tests) qui partagent leurs findings</p>
+                </div>
+                <div class="card p-5">
+                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:bug-24-regular"></span>
+                    <h4 class="font-mono text-sm font-semibold mb-1">Debug adversarial</h4>
+                    <p class="text-xs text-zed-muted">Hypotheses concurrentes, les teammates debattent et invalidant les theories</p>
+                </div>
+                <div class="card p-5">
+                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:layer-24-regular"></span>
+                    <h4 class="font-mono text-sm font-semibold mb-1">Feature multi-layer</h4>
+                    <p class="text-xs text-zed-muted">Frontend + Backend + Tests en parallele, chacun sur ses fichiers</p>
+                </div>
+                <div class="card p-5">
+                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:branch-request-24-regular"></span>
+                    <h4 class="font-mono text-sm font-semibold mb-1">Code review</h4>
+                    <p class="text-xs text-zed-muted">Perspectives multiples (securite, performance, couverture tests)</p>
+                </div>
+            </div>
+
+            <!-- Activation -->
+            <div class="max-w-3xl mx-auto">
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="code-dot bg-red-500"></div>
+                        <div class="code-dot bg-yellow-500"></div>
+                        <div class="code-dot bg-green-500"></div>
+                        <span class="text-gray-400 text-sm ml-2 font-mono">settings.json</span>
+                    </div>
+                    <div class="p-6">
+                        <pre class="text-gray-300 font-mono text-sm"><span class="text-gray-500">// Activer les Agent Teams</span>
+{
+  <span class="text-yellow-300">"env"</span>: {
+    <span class="text-yellow-300">"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"</span>: <span class="text-green-400">"1"</span>
+  }
+}</pre>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-zed-muted mt-6">
+                    Les orchestrateurs <code class="font-mono bg-gray-100 px-2 py-1 rounded">blackemperor</code> et
+                    <code class="font-mono bg-gray-100 px-2 py-1 rounded">c3po</code> proposent automatiquement le mode Agent Team
+                    pour leurs phases paralleles.
                 </p>
             </div>
         </div>
@@ -655,7 +755,9 @@
             'message-circle-heart': 'fluent:chat-sparkle-24-regular',
             'presentation': 'fluent:presenter-24-regular',
             'component': 'fluent:puzzle-piece-24-regular',
-            'flask-conical': 'fluent:beaker-24-regular'
+            'flask-conical': 'fluent:beaker-24-regular',
+            'people-team': 'fluent:people-team-24-regular',
+            'bug': 'fluent:bug-24-regular'
         };
 
         const colorClasses = {
