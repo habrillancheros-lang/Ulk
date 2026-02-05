@@ -400,7 +400,7 @@ Appliquer ces ajustements ? [Oui/Non]
 ## Intégration avec les autres agents
 
 ```
-spec-writer → todo-generator → task-runner → sync-docs/external-sync
+spec-writer → todo-generator → task-runner → sync-local/brigitte
                                     ↑
                               (boucle)
                                     ↓

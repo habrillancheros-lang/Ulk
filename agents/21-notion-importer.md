@@ -458,7 +458,7 @@ tasks_count: [X]
 ## 📌 Notes
 
 - Tâches extraites depuis Notion — les statuts peuvent avoir changé
-- Pour sync bidirectionnelle, utiliser `external-sync` (agent 08)
+- Pour sync bidirectionnelle, utiliser `brigitte` (agent 24)
 - Les IDs (#001, #002) sont locaux, pas liés aux IDs Notion
 
 ---
@@ -564,7 +564,7 @@ Durée          : [X]s
 1. Vérifier les fichiers générés dans /docs
 2. Éditer manuellement si besoin (sections ambiguës)
 3. Utiliser todo_notion.md pour démarrer le travail
-4. Pour sync bidirectionnelle, utiliser external-sync (agent 08)
+4. Pour sync bidirectionnelle, utiliser brigitte (agent 24)
 
 📎 LIENS RAPIDES
 
@@ -644,17 +644,17 @@ L'agent répond à ces intentions :
 
 ---
 
-## Différences avec external-sync (agent 08)
+## Différences avec brigitte (agent 24)
 
-| Critère | notion-importer (21) | external-sync (08) |
+| Critère | notion-importer (21) | brigitte (24) |
 |---------|---------------------|-------------------|
 | Direction | Unidirectionnel (Notion → Local) | Bidirectionnel (↔) |
 | Scope | Une page + ses liens | Workspace complet |
-| Fichiers | `docs/imports/spec_notion.md`, `docs/imports/todo_notion.md` | `spec.md`, `todo.md`, `.claude/sync-state.json` |
+| Fichiers | `docs/imports/spec_notion.md`, `docs/imports/todo_notion.md` | Sync Notion/Linear |
 | Databases | Lecture seule | Lecture + Écriture |
 | Conflits | N/A (import only) | Résolution interactive |
-| Tracking | `.notion-import-meta.json` | `.claude/sync-state.json` |
-| Use case | Import initial/ponctuel | Synchronisation continue |
+| Tracking | `.notion-import-meta.json` | Via MCP servers |
+| Use case | Import initial/ponctuel | Synchronisation continue + communications |
 
 ---
 
@@ -702,7 +702,7 @@ Agent (notion-importer):
 
 User: "Maintenant sync vers Linear"
 
-Agent (external-sync):
+Agent (brigitte):
 1. Lit docs/imports/todo_notion.md
 2. Crée le projet Linear
 3. Push toutes les tâches

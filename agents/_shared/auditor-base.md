@@ -1,6 +1,6 @@
 # Base Auditor — Template partagé
 
-> Ce fichier contient les patterns communs à tous les agents d'audit (05, 06, 07, 16, 22, 23).
+> Ce fichier contient les patterns communs à tous les agents d'audit (05, 06, 07, 16, 32, 35, 39).
 > Les agents d'audit doivent lire ce fichier au démarrage via `Read agents/_shared/auditor-base.md`.
 
 ---

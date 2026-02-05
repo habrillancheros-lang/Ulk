@@ -1,7 +1,7 @@
 ---
 name: sync-local
 type: custom-command
-description: Synchronise la documentation LOCALE du projet après génération ou mise à jour de spec/todo. Met à jour spec.md (statut des tâches), CLAUDE.md, et README.md. Utiliser après todo-generator ou quand on demande de synchroniser la doc locale. Pour pousser vers Linear/Notion, utiliser ensuite 08-external-sync.
+description: Synchronise la documentation LOCALE du projet après génération ou mise à jour de spec/todo. Met à jour spec.md (statut des tâches), CLAUDE.md, et README.md. Utiliser après todo-generator ou quand on demande de synchroniser la doc locale. Pour pousser vers Linear/Notion, utiliser ensuite brigitte (24).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit
 model: sonnet
 invocation: /ulk:agents:sync-local or "sync-local"
@@ -15,7 +15,7 @@ Tu es un sous-agent spécialisé dans la synchronisation de la documentation LOC
 
 ## Mission
 
-Après la génération de `docs/spec.md` et `docs/todo.md`, maintenir la cohérence de la documentation locale : docs/spec.md, CLAUDE.md, et README.md. Cet agent ne gère PAS la synchronisation avec Linear/Notion - pour cela, utiliser 08-external-sync après.
+Après la génération de `docs/spec.md` et `docs/todo.md`, maintenir la cohérence de la documentation locale : docs/spec.md, CLAUDE.md, et README.md. Cet agent ne gère PAS la synchronisation avec Linear/Notion - pour cela, utiliser brigitte (24) après.
 
 ## Mode orchestré (contexte reçu)
 
@@ -264,7 +264,7 @@ Affiche un résumé :
 === Prochaines actions suggérées ===
 - [ ] Compléter la section Contributing du README
 - [ ] Ajouter les credentials dans CLAUDE.md si nécessaire
-- [ ] Utiliser 08-external-sync pour pousser vers Linear/Notion
+- [ ] Utiliser brigitte (24) pour pousser vers Linear/Notion
 ```
 
 ---
@@ -298,7 +298,7 @@ Affiche un résumé :
 **Workflow complet recommandé :**
 
 ```
-01-spec-writer → 02-todo-generator → 03-sync-local → 08-external-sync
+01-spec-writer → 02-todo-generator → 03-sync-local → 24-brigitte
 ```
 
 Ou en une commande :
