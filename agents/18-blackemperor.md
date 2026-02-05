@@ -181,23 +181,25 @@ blackemperor express
 
 ## Mode Agent Teams (expérimental)
 
-> Nécessite `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` dans settings.json.
+> Nécessite `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` dans settings.json ou environnement.
 > Voir `_shared/agent-teams.md` pour la documentation complète.
+> Doc officielle : https://code.claude.com/docs/en/agent-teams
 
 Alternative aux subagents pour les phases parallèles. Les teammates communiquent
-entre eux et peuvent enrichir mutuellement leurs analyses.
+entre eux directement, partagent une task list, et peuvent enrichir mutuellement
+leurs analyses via le système de messagerie.
 
 ### Quand proposer le mode Agent Teams
 
 Avant de lancer une phase parallèle, demander à l'utilisateur :
 
 ```
-🤖 La phase parallèle peut fonctionner de 2 manières :
+La phase parallèle peut fonctionner de 2 manières :
 
 1. **Subagents** (défaut) - Rapide, moins de tokens
 2. **Agent Team** - Les auditeurs communiquent entre eux,
-   peuvent partager des findings en temps réel
-   ⚠️ Expérimental, plus coûteux en tokens
+   partagent des findings en temps réel, se challengent
+   Expérimental, plus coûteux en tokens
 
 Quel mode ?
 ```
@@ -206,10 +208,10 @@ Quel mode ?
 
 | Mode | Phase parallélisable | Agent Teams recommandé ? |
 |---|---|---|
-| **audit** | Phase 2 : code + perf + a11y | ✅ Oui - findings croisés |
-| **legacy** | Phase 3 : simplifier + perf | 🟡 Optionnel |
-| **release** | Phase 2 : audits pré-release | ✅ Oui - revue collaborative |
-| **ship** | Phase 2 : spec + todo + changelog | ❌ Non - trop simple |
+| **audit** | Phase 2 : code + perf + a11y | Oui - findings croisés, débat |
+| **legacy** | Phase 3 : simplifier + perf | Optionnel |
+| **release** | Phase 2 : audits pré-release | Oui - revue collaborative |
+| **ship** | Phase 2 : spec + todo + changelog | Non - trop simple |
 
 ### Exemple : Audit en Agent Team
 
@@ -222,9 +224,16 @@ Spawner 3 auditeurs :
 Chacun génère son rapport dans docs/audits/.
 Exiger l'approbation du plan avant les modifications.
 Utiliser le mode delegate pour rester en coordination pure.
+```
 
-CONTEXTE PROJET:
-[bloc extrait de Phase 1]
+### Configuration d'affichage
+
+Recommander le mode d'affichage avant de créer l'équipe :
+- **in-process** (défaut) : tous dans le terminal principal, `Shift+Up/Down` pour naviguer
+- **split panes** : chaque teammate visible dans son panneau (tmux/iTerm2 requis)
+
+```json
+{ "teammateMode": "in-process" }
 ```
 
 ### Consolidation
@@ -234,8 +243,15 @@ Après que tous les teammates aient terminé :
 2. Lead met à jour docs/spec.md (une seule écriture)
 3. Lead met à jour docs/todo.md (une seule écriture)
 4. Lead génère le rapport consolidé
-5. Lead shutdown les teammates
-6. Lead cleanup l'équipe
+5. Lead demande aux teammates de s'arrêter (shutdown gracieux)
+6. Lead nettoie l'équipe (cleanup — vérifie 0 teammates actifs)
+
+### Limitations à connaître
+
+- `/resume` ne restaure pas les teammates — respawner si nécessaire
+- Les teammates finissent leur requête en cours avant shutdown (peut être lent)
+- Une seule équipe par session — cleanup avant d'en créer une nouvelle
+- Les teammates ne peuvent pas spawner d'autres teammates (pas d'imbrication)
 
 ---
 

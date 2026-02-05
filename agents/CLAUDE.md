@@ -164,14 +164,21 @@ SÉQUENTIEL: todo-generator (02) → consolidates findings
 
 ### Agent Teams (Experimental)
 
+> Official docs: https://code.claude.com/docs/en/agent-teams
+
 Orchestrators can use **Agent Teams** as an alternative to subagents for parallel work.
-Agent Teams are independent Claude Code sessions that communicate with each other.
+Agent Teams are independent Claude Code sessions that communicate with each other
+directly via a mailbox system, with a shared task list for coordination.
 
 **Key differences from subagents:**
-- Teammates communicate between themselves (not just back to parent)
-- Shared task list with self-coordination
-- Better for work requiring discussion and collaboration
-- Higher token cost (each teammate = separate Claude instance)
+
+|                   | Subagents                                        | Agent Teams                                         |
+|:------------------|:-------------------------------------------------|:----------------------------------------------------|
+| **Context**       | Own context window; results return to the caller | Own context window; fully independent               |
+| **Communication** | Report results back to the main agent only       | Teammates message each other directly               |
+| **Coordination**  | Main agent manages all work                      | Shared task list with self-coordination             |
+| **Best for**      | Focused tasks where only the result matters      | Complex work requiring discussion and collaboration |
+| **Token cost**    | Lower: results summarized back to main context   | Higher: each teammate is a separate Claude instance |
 
 **When to use:**
 - Audit with multiple perspectives that should share findings
@@ -179,14 +186,31 @@ Agent Teams are independent Claude Code sessions that communicate with each othe
 - Multi-layer features (frontend + backend + tests in parallel)
 - Code review from multiple angles (security, perf, tests)
 
-**Activation:** Requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in settings.json.
+**Activation:** Requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in settings.json or environment.
+
+**Display modes:**
+- **auto** (default): split panes if tmux detected, otherwise in-process
+- **in-process**: all teammates in main terminal (`Shift+Up/Down` to navigate)
+- **split panes**: each teammate in its own panel (requires tmux or iTerm2)
+- Configure via `"teammateMode"` in settings.json or `claude --teammate-mode`
+
+**Control modes:**
+- **Delegate mode** (`shift+tab`): lead coordinates only, doesn't implement
+- **Plan approval**: teammates plan first, lead approves before implementation
 
 **Critical rules:**
 1. Two teammates must NEVER modify the same file
 2. Lead consolidates shared files (spec.md, todo.md) after teammates finish
-3. Always include CONTEXTE PROJET in spawn prompts
+3. Include task-specific context in spawn prompts (lead's conversation history does NOT transfer)
 4. Maximum 5 teammates per team
-5. Lead cleans up team resources when done
+5. Lead shuts down teammates gracefully, then cleans up team resources
+6. Tell lead to wait for teammates if it starts implementing itself
+
+**Known limitations:**
+- `/resume` does not restore in-process teammates
+- One team per session (cleanup before creating a new one)
+- No nested teams (teammates cannot spawn their own teams)
+- Split panes require tmux or iTerm2
 
 See `_shared/agent-teams.md` for complete documentation, patterns, and anti-patterns.
 
