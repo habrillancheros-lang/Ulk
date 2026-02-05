@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-2.1.1-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-2.3.0-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -50,35 +50,38 @@ Options disponibles :
 | `code-simplifier` | Simplifie et réduit la complexité |
 | `a11y-auditor` | Audit accessibilité WCAG 2.1/2.2 |
 | `perf-auditor` | Audit performance et Core Web Vitals |
-| `external-sync` | Synchronisation Notion/Linear |
 | `context-generator` | Génère llm.txt pour onboarding LLM |
 | `robocop` | Détective et fixeur d'erreurs (all types) |
 | `documentalist` | Gère et organise le dossier /docs |
-| `figma-shadcn` | Convertit designs Figma en shadcn/ui |
-| `tw2shad` | Transforme Tailwind/HTML en shadcn/ui Vue |
-| `frontend-qa` | Audit frontend UX/UI et Tailwind |
+| `brique` | Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue) |
+| `frontend-qa` | Audit frontend UX/UI (full, landing, shadcn) |
+| `blackemperor` | Orchestrateur unifié 4 modes : audit, legacy, release, ship |
+| `notion-importer` | Import Notion → spec_notion.md + todo_notion.md |
+| `brigitte` | Communications bienveillantes + sync Notion/Linear |
+| `c3po` | Product Manager : idée → projet complet |
 | `picsou` | Estimation coûts d'hébergement multi-providers |
-| `steve` | API mobile : audit web → design API iOS/Android |
-| `jobs` | Implémentation Apple : architecture SwiftUI multi-plateforme |
+| `steve` | API mobile + SwiftUI : audit web → API → starter kit |
 | `svg-analyzer` | Analyse React/Next.js → génère SVG via Shad2SVG |
 | `ranma` | Planificateur de migration (WP→SPIP, Next→Nuxt, etc.) |
 | `seo-auditor` | Audit SEO & GEO (technique, on-page, AI citations) |
 | `pencil-generator` | Génère fichiers .pen depuis Next.js |
 | `gandalf` | Context guardian (hygiène de session, discipline) |
-| `visual-auditor` | Audit visuel via Chrome DevTools MCP (screenshots, perf, erreurs) |
-| `blackemperor` | Livraison rapide : simplify → docs → sync → release |
-| `brigitte` | Communications bienveillantes + sync Notion/Linear |
-| `c3po` | Product Manager : idée → projet complet |
+| `visual-auditor` | Audit visuel via Chrome DevTools MCP |
+| `marketing-maestro` | Marketing showcase : CRO, copywriting |
+| `beetlejuice` | Markdown → Notion QA |
+| `sensei` | Mode apprentissage : explications, diagrammes, visualisations |
+| `backoffice-auditor` | Audit cohérence Back Office (Next.js + Shadcn) |
 
-### Orchestrateurs (`/ulk:agents:*`)
+### Orchestrateur blackemperor (`/ulk:agents:blackemperor`)
 
-Workflows automatisés combinant plusieurs agents :
+4 modes de workflow automatisé :
 
-| Commande | Description |
-|----------|-------------|
-| `audit-complet` | Audit complet : spec + code + perf + a11y + todo (5 agents, 15-30min) |
-| `legacy-revival` | Revival code legacy : doc + simplify + fix + optimize (6 agents, 30-60min) |
-| `pre-release` | Checklist pre-release + GO/NO-GO (5-6 agents, 20-45min) |
+| Mode | Invocation | Description |
+|------|-----------|-------------|
+| audit | `"audit-complet"` | spec + code + perf + a11y + todo (5 agents en parallèle) |
+| legacy | `"legacy-revival"` | doc + simplify + fix + optimize (6 agents) |
+| release | `"pre-release"` | Checklist pre-release + GO/NO-GO |
+| ship | `"ship"` | simplify + docs + sync + release |
 
 ### Analyseurs de stack (`/ulk:analyze:*`)
 
@@ -142,27 +145,26 @@ Le site de documentation est disponible sur [izo.github.io/ulk](https://izo.gith
 
 ### Audit complet (automatisé)
 ```
-/ulk:agents:audit-complet
-# Lance automatiquement : spec-writer → code-auditor → perf-auditor → a11y-auditor → todo-generator
+/ulk:agents:blackemperor  # ou "audit-complet"
+# mode=audit : spec-writer → [code-auditor + perf-auditor + a11y-auditor] (parallel) → todo-generator
 ```
 
 ### Code legacy
 ```
-/ulk:agents:legacy-revival
-# Lance automatiquement : spec-writer → code-auditor → code-simplifier → robocop → perf-auditor → sync-local
+/ulk:agents:blackemperor  # ou "legacy-revival"
+# mode=legacy : spec-writer → code-auditor → [code-simplifier + perf-auditor] (parallel) → robocop → sync-local
 ```
 
 ### Pre-release check
 ```
-/ulk:agents:pre-release
-# Lance automatiquement : audits + tests + docs → Verdict GO/NO-GO
+/ulk:agents:blackemperor  # ou "pre-release"
+# mode=release : [audits parallèles] → robocop → tests → Verdict GO/NO-GO
 ```
 
-### App Apple native (Steve → Jobs)
+### API mobile + Apple native
 ```
-/ulk:agents:steve → /ulk:agents:jobs
-# steve : Audit web → design API → docs/api/
-# jobs : Architecture SwiftUI → docs/apple-starter-kit/ (compilable)
+/ulk:agents:steve
+# Audit web → design API → docs/api/ + SwiftUI starter kit
 ```
 
 ### Génération SVG de maquettes

@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "2.1.0",
-    "totalCommands": 62,
-    "lastUpdated": "2026-01-31"
+    "version": "2.3.0",
+    "totalCommands": 59,
+    "lastUpdated": "2026-02-05"
   },
   "categories": [
     {
@@ -59,11 +59,6 @@
           "icon": "gauge"
         },
         {
-          "name": "external-sync",
-          "description": "Synchronisation bidirectionnelle Notion/Linear",
-          "icon": "arrow-left-right"
-        },
-        {
           "name": "notion-importer",
           "description": "Import page Notion + liens → spec_notion.md + todo_notion.md",
           "icon": "file-import"
@@ -84,28 +79,13 @@
           "icon": "folder-open"
         },
         {
-          "name": "figma-shadcn",
-          "description": "Convertit designs Figma en shadcn/ui",
+          "name": "brique",
+          "description": "Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue)",
           "icon": "figma"
         },
         {
-          "name": "tw2shad",
-          "description": "Transforme Tailwind/HTML en shadcn/ui Vue",
-          "icon": "repeat"
-        },
-        {
-          "name": "landing-page-auditor",
-          "description": "Audit landing page 150pts - conversion, design, mobile, GEO (stats 2025-2026)",
-          "icon": "presentation"
-        },
-        {
-          "name": "shadcn-auditor",
-          "description": "Audit shadcn/ui - config, imports, theming, a11y, anti-patterns (scoring 5 categories)",
-          "icon": "component"
-        },
-        {
           "name": "brigitte",
-          "description": "Communications bienveillantes pour equipes non-tech (commits → textes humains)",
+          "description": "Communications bienveillantes + sync bidirectionnelle Notion/Linear",
           "icon": "message-circle-heart"
         },
         {
@@ -120,13 +100,8 @@
         },
         {
           "name": "steve",
-          "description": "API mobile : audit web → design API → documentation iOS/Android avec parité fonctionnelle",
+          "description": "API mobile + SwiftUI : audit web → design API → starter kit iOS/macOS",
           "icon": "smartphone"
-        },
-        {
-          "name": "jobs",
-          "description": "Implémentation Apple : adjoint de Steve → architecture SwiftUI multi-plateforme → starter kit Swift compilable",
-          "icon": "apple"
         },
         {
           "name": "svg-analyzer",
@@ -135,28 +110,13 @@
         },
         {
           "name": "blackemperor",
-          "description": "Livraison rapide : simplify → docs → sync Notion/Linear → README → release",
+          "description": "Orchestrateur unifie 4 modes : audit, legacy, release, ship (invocable via audit-complet, legacy-revival, pre-release, ship)",
           "icon": "zap"
         },
         {
           "name": "frontend-qa",
-          "description": "Audit frontend UX/UI et Tailwind",
+          "description": "Audit frontend unifie : full audit UX/UI, landing page, shadcn deep audit",
           "icon": "layout"
-        },
-        {
-          "name": "audit-complet",
-          "description": "Audit complet : spec + code + perf + a11y + todo (5 agents, 15-30min)",
-          "icon": "clipboard-list"
-        },
-        {
-          "name": "legacy-revival",
-          "description": "Revival code legacy : doc + simplify + fix + optimize (6 agents, 30-60min, Ralph Loop)",
-          "icon": "refresh-ccw"
-        },
-        {
-          "name": "pre-release",
-          "description": "Checklist pre-release + GO/NO-GO (5-6 agents, 20-45min, Ralph Loop)",
-          "icon": "rocket"
         },
         {
           "name": "gandalf",
@@ -177,6 +137,31 @@
           "name": "pencil-generator",
           "description": "Analyse Next.js → genere fichiers .pen avec design tokens pour Pencil",
           "icon": "layout"
+        },
+        {
+          "name": "visual-auditor",
+          "description": "Audit visuel via Chrome DevTools MCP : screenshots, DOM/CSS, performance visuelle",
+          "icon": "image"
+        },
+        {
+          "name": "marketing-maestro",
+          "description": "Orchestrateur marketing showcase : CRO, copywriting, presence digitale",
+          "icon": "presentation"
+        },
+        {
+          "name": "beetlejuice",
+          "description": "Markdown → Notion QA : transforme Markdown en databases Notion enrichies",
+          "icon": "file-import"
+        },
+        {
+          "name": "sensei",
+          "description": "Mode apprentissage : explique le code, diagrammes ASCII, visualisations HTML interactives",
+          "icon": "brain"
+        },
+        {
+          "name": "backoffice-auditor",
+          "description": "Audit coherence Back Office : Next.js App Router + Shadcn UI, UX/UI, standardisation",
+          "icon": "component"
         }
       ]
     },
@@ -423,12 +408,30 @@
     },
     {
       "id": "mobile-apple",
-      "name": "App Apple native",
-      "description": "API mobile + implémentation SwiftUI multi-plateforme",
+      "name": "API mobile",
+      "description": "Audit web → design API → documentation parite iOS/Android",
       "icon": "smartphone",
       "steps": [
-        "/ulk:agents:steve",
-        "/ulk:agents:jobs"
+        "/ulk:agents:steve"
+      ]
+    },
+    {
+      "id": "agent-teams-audit",
+      "name": "Audit Agent Teams",
+      "description": "Audit parallele avec communication inter-agents (experimental)",
+      "icon": "bot",
+      "steps": [
+        "/ulk:agents:blackemperor",
+        "mode Agent Team"
+      ]
+    },
+    {
+      "id": "product-idea",
+      "name": "Idee → Projet",
+      "description": "Product Manager : idee → spec → todo → implementation → audits",
+      "icon": "bot",
+      "steps": [
+        "/ulk:agents:c3po"
       ]
     }
   ],

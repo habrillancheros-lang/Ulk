@@ -235,6 +235,7 @@
                 <div class="hidden md:flex items-center gap-6">
                     <a href="#install" class="nav-link text-sm">Installation</a>
                     <a href="#orchestrators" class="nav-link text-sm">Orchestrateurs</a>
+                    <a href="#agent-teams" class="nav-link text-sm">Agent Teams</a>
                     <a href="#commands" class="nav-link text-sm">Commandes</a>
                     <a href="#vps" class="nav-link text-sm">VPS</a>
                     <a href="#workflows" class="nav-link text-sm">Workflows</a>
@@ -332,7 +333,7 @@
                         <span class="font-semibold">Intelligent</span>
                     </div>
                     <p class="text-sm text-zed-muted leading-relaxed">
-                        50 agents specialises pour chaque aspect du developpement et de l'infrastructure.
+                        59 agents specialises pour chaque aspect du developpement et de l'infrastructure.
                     </p>
                 </div>
                 <div class="card p-6">
@@ -385,62 +386,212 @@
                 <h2 class="text-3xl font-semibold mb-4">Workflows automatises</h2>
                 <p class="text-zed-muted">Combinez plusieurs agents en un seul workflow</p>
             </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Audit Complet -->
-                <div class="card p-6 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
-                            <span class="iconify w-6 h-6 text-purple-600" data-icon="fluent:clipboard-task-list-24-regular"></span>
-                        </div>
-                        <div>
-                            <h3 class="font-mono font-semibold">audit-complet</h3>
-                            <p class="text-xs text-zed-muted">5 agents · 15-30min</p>
+            <!-- Black Emperor - Unified -->
+            <div class="card p-8 mb-8">
+                <div class="flex flex-col md:flex-row items-start gap-6">
+                    <div class="flex-shrink-0">
+                        <div class="w-14 h-14 rounded-xl bg-purple-100 flex items-center justify-center">
+                            <span class="iconify w-7 h-7 text-purple-600" data-icon="fluent:flash-24-filled"></span>
                         </div>
                     </div>
-                    <p class="text-sm text-zed-muted mb-4">
-                        Audit exhaustif : spec + code + perf + a11y + todo
-                    </p>
-                    <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block">/ulk:agents:audit-complet</code>
-                </div>
-
-                <!-- Legacy Revival -->
-                <div class="card p-6 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
-                            <span class="iconify w-6 h-6 text-purple-600" data-icon="fluent:arrow-sync-24-regular"></span>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-2">
+                            <h3 class="font-mono font-bold text-lg">blackemperor</h3>
+                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-medium">orchestrateur unifie</span>
                         </div>
-                        <div>
-                            <h3 class="font-mono font-semibold">legacy-revival</h3>
-                            <p class="text-xs text-zed-muted">6 agents · 30-60min</p>
+                        <p class="text-sm text-zed-muted mb-5">
+                            4 modes en un seul agent. Lance automatiquement les sous-agents necessaires.
+                        </p>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">"audit-complet"</code>
+                                <p class="text-xs text-zed-muted">spec + code + perf + a11y + todo</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">"legacy-revival"</code>
+                                <p class="text-xs text-zed-muted">doc + simplify + fix + optimize</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">"pre-release"</code>
+                                <p class="text-xs text-zed-muted">audits + tests → GO/NO-GO</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">"ship"</code>
+                                <p class="text-xs text-zed-muted">simplify + docs + sync + release</p>
+                            </div>
                         </div>
+                        <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block mt-4">/ulk:agents:blackemperor</code>
                     </div>
-                    <p class="text-sm text-zed-muted mb-4">
-                        Revival code legacy : doc + simplify + fix + optimize
-                    </p>
-                    <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block">/ulk:agents:legacy-revival</code>
-                </div>
-
-                <!-- Pre-Release -->
-                <div class="card p-6 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
-                            <span class="iconify w-6 h-6 text-purple-600" data-icon="fluent:rocket-24-regular"></span>
-                        </div>
-                        <div>
-                            <h3 class="font-mono font-semibold">pre-release</h3>
-                            <p class="text-xs text-zed-muted">5-6 agents · 20-45min</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-zed-muted mb-4">
-                        Checklist pre-release + verdict GO/NO-GO
-                    </p>
-                    <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block">/ulk:agents:pre-release</code>
                 </div>
             </div>
-            <div class="text-center mt-8">
-                <p class="text-sm text-zed-muted">
-                    + <span class="font-mono font-semibold">robocop</span> pour fixer les erreurs automatiquement
-                    <code class="ml-2 text-xs font-mono bg-gray-100 px-2 py-1 rounded">/ulk:agents:robocop</code>
+
+            <!-- Other orchestrators -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- C3PO -->
+                <div class="card p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
+                            <span class="iconify w-6 h-6 text-purple-600" data-icon="fluent:bot-24-regular"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-mono font-semibold">c3po</h3>
+                            <p class="text-xs text-zed-muted">Product Manager</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-zed-muted mb-4">
+                        Idee → spec → todo → implementation → audits
+                    </p>
+                    <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block">/ulk:agents:c3po</code>
+                </div>
+
+                <!-- Steve -->
+                <div class="card p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
+                            <span class="iconify w-6 h-6 text-purple-600" data-icon="fluent:phone-24-regular"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-mono font-semibold">steve</h3>
+                            <p class="text-xs text-zed-muted">API mobile + SwiftUI</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-zed-muted mb-4">
+                        Audit web → design API → starter kit SwiftUI multi-plateforme
+                    </p>
+                    <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block">/ulk:agents:steve</code>
+                </div>
+
+                <!-- Robocop -->
+                <div class="card p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
+                            <span class="iconify w-6 h-6 text-purple-600" data-icon="fluent:bug-24-regular"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-mono font-semibold">robocop</h3>
+                            <p class="text-xs text-zed-muted">Auto-fix erreurs</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-zed-muted mb-4">
+                        Detective et fixeur d'erreurs : runtime, compilation, tests, linting
+                    </p>
+                    <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block">/ulk:agents:robocop</code>
+                </div>
+
+                <!-- Brigitte -->
+                <div class="card p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
+                            <span class="iconify w-6 h-6 text-purple-600" data-icon="fluent:chat-sparkle-24-regular"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-mono font-semibold">brigitte</h3>
+                            <p class="text-xs text-zed-muted">Comms + Sync externe</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-zed-muted mb-4">
+                        Communications non-tech + sync bidirectionnelle Notion/Linear
+                    </p>
+                    <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block">/ulk:agents:brigitte</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agent Teams -->
+    <section id="agent-teams" class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="section-title mb-3">Experimental</p>
+                <h2 class="text-3xl font-semibold mb-4">Agent Teams</h2>
+                <p class="text-zed-muted max-w-2xl mx-auto">
+                    Coordonnez plusieurs instances Claude Code qui travaillent ensemble,
+                    communiquent entre elles et se coordonnent automatiquement.
+                </p>
+            </div>
+
+            <!-- Subagents vs Agent Teams -->
+            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                <div class="card p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                            <span class="iconify w-5 h-5 text-blue-600" data-icon="fluent:branch-fork-24-regular"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Subagents</h3>
+                            <p class="text-xs text-zed-muted">Mode classique</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-zed-muted">
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Rapide, moins de tokens</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Resultat retourne au parent</li>
+                        <li class="flex items-start gap-2"><span class="text-zed-muted mt-0.5">-</span> Pas de communication inter-agents</li>
+                    </ul>
+                </div>
+                <div class="card p-6 border-purple-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                            <span class="iconify w-5 h-5 text-purple-600" data-icon="fluent:people-team-24-regular"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Agent Teams</h3>
+                            <p class="text-xs text-zed-muted">Experimental</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-zed-muted">
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Teammates communiquent entre eux</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Findings croises et enrichis</li>
+                        <li class="flex items-start gap-2"><span class="text-zed-muted mt-0.5">-</span> Cout tokens plus eleve</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Use cases -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <div class="card p-5">
+                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:search-24-regular"></span>
+                    <h4 class="font-mono text-sm font-semibold mb-1">Audit parallele</h4>
+                    <p class="text-xs text-zed-muted">3 reviewers (secu, perf, tests) qui partagent leurs findings</p>
+                </div>
+                <div class="card p-5">
+                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:bug-24-regular"></span>
+                    <h4 class="font-mono text-sm font-semibold mb-1">Debug adversarial</h4>
+                    <p class="text-xs text-zed-muted">Hypotheses concurrentes, les teammates debattent et invalidant les theories</p>
+                </div>
+                <div class="card p-5">
+                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:layer-24-regular"></span>
+                    <h4 class="font-mono text-sm font-semibold mb-1">Feature multi-layer</h4>
+                    <p class="text-xs text-zed-muted">Frontend + Backend + Tests en parallele, chacun sur ses fichiers</p>
+                </div>
+                <div class="card p-5">
+                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:branch-request-24-regular"></span>
+                    <h4 class="font-mono text-sm font-semibold mb-1">Code review</h4>
+                    <p class="text-xs text-zed-muted">Perspectives multiples (securite, performance, couverture tests)</p>
+                </div>
+            </div>
+
+            <!-- Activation -->
+            <div class="max-w-3xl mx-auto">
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="code-dot bg-red-500"></div>
+                        <div class="code-dot bg-yellow-500"></div>
+                        <div class="code-dot bg-green-500"></div>
+                        <span class="text-gray-400 text-sm ml-2 font-mono">settings.json</span>
+                    </div>
+                    <div class="p-6">
+                        <pre class="text-gray-300 font-mono text-sm"><span class="text-gray-500">// Activer les Agent Teams</span>
+{
+  <span class="text-yellow-300">"env"</span>: {
+    <span class="text-yellow-300">"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"</span>: <span class="text-green-400">"1"</span>
+  }
+}</pre>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-zed-muted mt-6">
+                    Les orchestrateurs <code class="font-mono bg-gray-100 px-2 py-1 rounded">blackemperor</code> et
+                    <code class="font-mono bg-gray-100 px-2 py-1 rounded">c3po</code> proposent automatiquement le mode Agent Team
+                    pour leurs phases paralleles.
                 </p>
             </div>
         </div>
@@ -655,7 +806,9 @@
             'message-circle-heart': 'fluent:chat-sparkle-24-regular',
             'presentation': 'fluent:presenter-24-regular',
             'component': 'fluent:puzzle-piece-24-regular',
-            'flask-conical': 'fluent:beaker-24-regular'
+            'flask-conical': 'fluent:beaker-24-regular',
+            'people-team': 'fluent:people-team-24-regular',
+            'bug': 'fluent:bug-24-regular'
         };
 
         const colorClasses = {

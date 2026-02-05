@@ -43,22 +43,28 @@ Dans Claude Code, invoquez les agents avec :
 | `code-auditor` | Audit code complet |
 | `a11y-auditor` | Audit accessibilité WCAG |
 | `perf-auditor` | Audit performance |
-| `external-sync` | Sync Notion/Linear |
 | `context-generator` | Génère llm.txt (15K chars) |
 | `robocop` | Détective et fixeur d'erreurs (runtime, compilation, tests, linting) |
 | `documentalist` | Gère /docs - organisation, nettoyage, frontmatter |
-| `audit-complet` | Orchestrateur : audit complet repo (5 agents) |
-| `legacy-revival` | Orchestrateur : revival code legacy (6 agents) |
-| `pre-release` | Orchestrateur : checklist pre-release + GO/NO-GO |
-| `figma-shadcn` | Analyse Figma → implémentation shadcn/ui + Tailwind |
-| `tw2shad` | Transforme Tailwind/HTML → composants shadcn/ui Vue (Nuxt) |
-| `landing-page-auditor` | Audit complet landing page (conversion, design, mobile) |
+| `brique` | Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue) |
+| `frontend-qa` | Audit frontend UX/UI (full, landing, shadcn) |
+| `code-simplifier` | Simplifie et réduit la complexité |
+| `blackemperor` | Orchestrateur unifié 4 modes : audit, legacy, release, ship |
 | `notion-importer` | Import page Notion + liens → spec_notion.md + todo_notion.md |
+| `brigitte` | Communications bienveillantes + sync Notion/Linear |
+| `c3po` | Product Manager : idée → projet complet |
 | `picsou` | Estimation coûts d'hébergement multi-providers |
-| `steve` | API mobile : audit web → design API → documentation iOS/Android |
-| `jobs` | Implémentation Apple : adjoint de Steve → architecture SwiftUI multi-plateforme → starter kit compilable |
+| `steve` | API mobile + SwiftUI : audit web → API → starter kit |
 | `svg-analyzer` | Analyse React/Next.js → inventaire pages/composants → génère SVG via Shad2SVG |
+| `ranma` | Planificateur de migration (WP→SPIP, Next→Nuxt, etc.) |
+| `seo-auditor` | Audit SEO & GEO (technique, on-page, AI citations) |
 | `pencil-generator` | Analyse Next.js → génère fichiers .pen pour Pencil (pages, layouts, tokens) |
+| `gandalf` | Context guardian (hygiène de session, discipline) |
+| `visual-auditor` | Audit visuel via Chrome DevTools MCP |
+| `marketing-maestro` | Marketing showcase : CRO, copywriting |
+| `beetlejuice` | Markdown → Notion QA |
+| `sensei` | Mode apprentissage : explications, diagrammes, visualisations |
+| `backoffice-auditor` | Audit cohérence Back Office (Next.js + Shadcn) |
 
 ### Analyzers (`/ulk:analyze:*`)
 
@@ -87,64 +93,37 @@ Dans Claude Code, invoquez les agents avec :
 | `unit` | Jest, Vitest - tests unitaires |
 | `e2e` | Playwright, Cypress - tests end-to-end |
 
-## Orchestrateurs
+## Orchestrateur blackemperor
 
-Les orchestrateurs combinent plusieurs agents en un workflow automatisé :
+L'orchestrateur unifié `blackemperor` combine plusieurs agents en 4 modes :
 
-### 🎯 audit-complet
-**Usage :** `/ulk:agents:audit-complet`
+**Usage :** `/ulk:agents:blackemperor` ou via les commandes raccourcies
 
-Audit exhaustif d'un repo en 5 phases :
-1. spec-writer → documentation
-2. code-auditor → audit code
-3. perf-auditor → audit performance
-4. a11y-auditor → audit accessibilité
-5. todo-generator → plan d'action
+### 🎯 mode=audit (`"audit-complet"`)
+spec-writer → [code-auditor + perf-auditor + a11y-auditor] (parallèle) → todo-generator
 
-**Durée :** 15-30 min | **Output :** 6 fichiers incluant rapport consolidé
+### 🔄 mode=legacy (`"legacy-revival"`)
+spec-writer → code-auditor → [code-simplifier + perf-auditor] (parallèle) → robocop → sync-local
 
-### 🔄 legacy-revival
-**Usage :** `/ulk:agents:legacy-revival`
+### 🚀 mode=release (`"pre-release"`)
+[code-auditor + perf-auditor + a11y-auditor] (parallèle) → robocop → tests → GO/NO-GO
 
-Remise à niveau code legacy en 7 phases :
-1. spec-writer → documentation existant
-2. code-auditor → diagnostic complet
-3. code-simplifier → simplification
-4. robocop → correction erreurs
-5. perf-auditor → optimisation
-6. sync-local → mise à jour docs
-7. todo-generator → roadmap modernisation
-
-**Durée :** 30-60 min | **Output :** Métriques avant/après + roadmap
-
-### 🚀 pre-release
-**Usage :** `/ulk:agents:pre-release`
-
-Checklist pre-release avec décision GO/NO-GO :
-1. code-auditor → qualité code
-2. perf-auditor → performance
-3. a11y-auditor → accessibilité
-4. robocop → fix erreurs critiques
-5. test:unit + test:e2e → validation
-6. Docs check → CHANGELOG, version bump
-7. Checklist manuelle → confirmations
-
-**Durée :** 20-45 min | **Output :** Verdict ✅ GO / ⚠️ WARNINGS / ❌ NO-GO
+### 📦 mode=ship (`"ship"`)
+code-simplifier → sync-local → context-generator → release
 
 ## Structure
 
 ```
 commands/
-├── agents/           # Agents workflow
+├── agents/           # Agents workflow (30 agents)
 │   ├── spec-writer.md
 │   ├── todo-generator.md
-│   ├── figma-shadcn.md
-│   ├── tw2shad.md
-│   ├── picsou.md
-│   ├── steve.md
-│   ├── jobs.md
-│   ├── svg-analyzer.md
-│   ├── pencil-generator.md
+│   ├── blackemperor.md    # Unified orchestrator (4 modes)
+│   ├── brique.md          # Figma/HTML → shadcn/ui
+│   ├── c3po.md            # Product Manager
+│   ├── steve.md           # API mobile + SwiftUI
+│   ├── gandalf.md         # Context guardian
+│   ├── sensei.md          # Learning mode
 │   └── ...
 ├── analyze/          # Stack analyzers
 │   ├── nuxt.md
