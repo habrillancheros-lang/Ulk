@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2.2.0",
+    "version": "2.3.0",
     "totalCommands": 59,
     "lastUpdated": "2026-02-05"
   },
@@ -85,7 +85,7 @@
         },
         {
           "name": "brigitte",
-          "description": "Communications bienveillantes pour equipes non-tech (commits → textes humains)",
+          "description": "Communications bienveillantes + sync bidirectionnelle Notion/Linear",
           "icon": "message-circle-heart"
         },
         {
@@ -100,7 +100,7 @@
         },
         {
           "name": "steve",
-          "description": "API mobile : audit web → design API → documentation iOS/Android avec parité fonctionnelle",
+          "description": "API mobile + SwiftUI : audit web → design API → starter kit iOS/macOS",
           "icon": "smartphone"
         },
         {
