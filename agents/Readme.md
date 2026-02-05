@@ -32,7 +32,6 @@ agents/
 ├── 05-code-auditor.md         # Audit code (archi, qualite, secu, dette)
 ├── 06-a11y-auditor.md         # Audit accessibilite WCAG 2.1/2.2
 ├── 07-perf-auditor.md         # Audit performance (Core Web Vitals, bundle, DB)
-├── 08-external-sync.md        # Sync bidirectionnelle Notion/Linear
 └── 09-context-generator.md    # Genere llm.txt (snapshot 15K pour onboarding LLM)
 ```
 
@@ -42,8 +41,7 @@ agents/
 agents/
 ├── 18-blackemperor.md         # Orchestrateur unifie 4 modes (audit, legacy, release, ship)
 ├── 25-c3po.md                 # Product Manager : idee → spec → todo → tasks → audits
-├── 27-steve.md                # API mobile : audit web → API → doc → parite iOS/Android
-└── 29-jobs.md                 # Implementation Apple : SwiftUI multi-plateforme → starter kit
+└── 27-steve.md                # API mobile : audit web → API → doc → parite iOS/Android
 ```
 
 **Usage :**
@@ -57,9 +55,8 @@ agents/
 # Product Manager
 "J'ai une idee de projet"      # c3po : accompagne de l'idee a l'implementation
 
-# Mobile API + Apple
+# Mobile API
 "API mobile pour ce projet"    # steve : audit web → conception API → documentation
-"Implementation Apple"         # jobs : docs/api/ → SwiftUI starter kit
 ```
 
 ### Agents Specialises (11-39)
@@ -209,7 +206,6 @@ ensemble, communiquent entre elles et se coordonnent automatiquement.
 "J'ai une idee de projet"     # c3po : discovery → spec → todo → implementation → audits
 
 "API mobile"                   # steve → docs/api/
-"Implementation Apple"         # jobs → docs/apple-starter-kit/
 ```
 
 ### Audits Individuels
@@ -348,18 +344,13 @@ todo-generator
 - Met a jour spec.md, CLAUDE.md, README.md
 - NE gere PAS Linear/Notion
 
-### 08-external-sync (Outils Externes)
-- Sync bidirectionnelle Linear/Notion
-- NE gere PAS la doc locale
-
 ### 21-notion-importer (Import Notion)
 - Import unidirectionnel Notion → Local
 - Genere docs/spec_notion.md + docs/todo_notion.md
-- NE sync PAS en retour
 
-### 27-steve + 29-jobs (Mobile → Apple)
-- steve : audit web → conception API → docs/api/
-- jobs : docs/api/ → SwiftUI multi-plateforme → docs/apple-starter-kit/
+### 27-steve (API Mobile)
+- Audit web → conception API → docs/api/
+- Documentation parite iOS/Android
 
 ---
 
