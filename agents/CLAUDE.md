@@ -37,26 +37,28 @@ model: opus | sonnet
 | **code-auditor** | `05-code-auditor.md` | opus | Comprehensive code audit (quality, security, architecture) |
 | **a11y-auditor** | `06-a11y-auditor.md` | sonnet | WCAG 2.1/2.2 accessibility audit |
 | **perf-auditor** | `07-perf-auditor.md` | sonnet | Performance audit (Core Web Vitals, bundle, backend) |
-| **external-sync** | `08-external-sync.md` | opus | Bidirectional sync with Notion/Linear ONLY (external tools) |
 | **context-generator** | `09-context-generator.md` | sonnet | Generate llm.txt snapshot (15K chars max) for instant LLM onboarding |
 | **robocop** | `11-robocop.md` | opus | Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues |
 | **documentalist** | `13-documentalist.md` | sonnet | Manage /docs folder - organize, clean, validate frontmatter, maintain documentation structure |
-| **audit-complet** | `18-audit-complet.md` | opus | Orchestrator: full repo audit (spec + code + perf + a11y + todo) with consolidated report |
-| **legacy-revival** | `19-legacy-revival.md` | opus | Orchestrator: legacy code revival (spec + audit + simplify + fix + optimize + doc) |
-| **pre-release** | `20-pre-release.md` | opus | Orchestrator: pre-release checklist (audits + tests + docs) with GO/NO-GO decision |
-| **figma-shadcn** | `14-figma-shadcn.md` | opus | Analyze Figma designs and generate faithful shadcn/ui + Tailwind implementations |
-| **tw2shad** | `15-tw2shad.md` | sonnet | Transform Tailwind/HTML components into shadcn/ui-compatible Vue components for Nuxt projects |
-| **frontend-qa** | `16-frontend-qa.md` | sonnet | Comprehensive frontend QA (UX, UI, Tailwind, shadcn, code coherence) |
+| **brique** | `14-brique.md` | opus | Figma OR HTML/Tailwind → shadcn/ui components (React/Vue) |
+| **frontend-qa** | `16-frontend-qa.md` | sonnet | Unified frontend QA: 3 modes (full audit, landing page, shadcn deep audit) |
 | **code-simplifier** | `17-code-simplifier.md` | opus | Audit de simplification du codebase complet, puis applique via le plugin officiel code-simplifier |
+| **blackemperor** | `18-blackemperor.md` | opus | Unified orchestrator: 4 modes (audit, legacy, release, ship) + Agent Teams support |
 | **notion-importer** | `21-notion-importer.md` | opus | Import Notion page + links → generates spec_notion.md + todo_notion.md in /docs (unidirectional) |
-| **landing-page-auditor** | `22-landing-page-auditor.md` | opus | Comprehensive landing page audit using Chrome DevTools - conversion elements, design, mobile optimization |
-| **shadcn-auditor** | `23-shadcn-auditor.md` | sonnet | Dedicated shadcn/ui audit - configuration, imports, theming, accessibility, anti-patterns with detailed report |
-| **brigitte** | `24-brigitte.md` | sonnet | Transforms commits/changelog into friendly, jargon-free communications for non-technical teams |
+| **brigitte** | `24-brigitte.md` | sonnet | Communications bienveillantes + bidirectional Notion/Linear sync |
 | **c3po** | `25-c3po.md` | opus | Product Manager orchestrator - transforms ideas into structured projects by orchestrating all agents (spec, todo, tasks, audits) |
-| **picsou** | `26-picsou.md` | opus | Hosting cost estimator - analyzes infrastructure, compares providers (Vercel, Netlify, Railway, Hetzner, OVH, etc.), generates cost reports with recommendations |
-| **steve** | `27-steve.md` | opus | Mobile API orchestrator - audits web projects (Next.js, JS, PHP, Swift), designs complete API for iOS/Android connectivity with full web/mobile functional parity |
+| **picsou** | `26-picsou.md` | opus | Hosting cost estimator - analyzes infrastructure, compares providers, generates cost reports |
+| **steve** | `27-steve.md` | opus | Unified Apple orchestrator: audit web → API design → documentation + SwiftUI starter kit |
 | **svg-analyzer** | `28-svg-analyzer.md` | opus | Analyzes React/Next.js projects, inventories all pages and shadcn/ui components, generates SVG mockups via Shad2SVG API |
-| **jobs** | `29-jobs.md` | opus | Apple implementation architect - Steve's mandatory adjoint, designs multi-platform SwiftUI architecture (iOS, macOS, watchOS, tvOS, visionOS), generates compilable starter kit and implementation roadmap |
+| **ranma** | `31-ranma.md` | opus | Migration planner - analyzes source, plans migration to target stack |
+| **seo-auditor** | `32-seo-auditor.md` | opus | SEO & GEO audit - technical, on-page, performance, AI citations |
+| **pencil-generator** | `33-pencil-generator.md` | sonnet | Analyzes Next.js → generates .pen files with design tokens for Pencil |
+| **gandalf** | `34-gandalf.md` | sonnet | Context guardian - session hygiene, discipline, context rot prevention |
+| **visual-auditor** | `35-visual-auditor.md` | opus | Visual audit via Chrome DevTools MCP: screenshots, DOM/CSS, visual performance |
+| **marketing-maestro** | `36-marketing-maestro.md` | opus | Marketing orchestrator for showcase sites: CRO, copywriting, digital presence |
+| **beetlejuice** | `37-beetlejuice.md` | sonnet | Markdown → Notion QA: transforms Markdown into enriched Notion databases |
+| **sensei** | `38-sensei.md` | sonnet | Learning/explaining agent: code explanations, ASCII diagrams, HTML visualizations |
+| **backoffice-auditor** | `39-backoffice-auditor.md` | sonnet | Back Office consistency auditor: Next.js App Router + Shadcn UI, UX/UI standardization |
 
 ### Stack Analyzers (10-analyze/)
 
@@ -126,9 +128,9 @@ The `_shared/` directory contains common templates and protocols used across age
 | File | Purpose | Used By |
 |------|---------|---------|
 | `_shared/base-rules.md` | Common rules, formats, conventions, scoring | All agents |
-| `_shared/auditor-base.md` | Report template, scoring system, spec/todo update protocol | Auditor agents (05, 06, 07, 16, 22, 23) |
+| `_shared/auditor-base.md` | Report template, scoring system, spec/todo update protocol | Auditor agents (05, 06, 07, 16, 32, 35, 39) |
 | `_shared/stack-detection.md` | Stack detection commands and output format | Agents doing project analysis (01, 05, 06, 07) |
-| `_shared/context-protocol.md` | Inter-agent context passing protocol | Orchestrators (18, 19, 20, 25, 27) |
+| `_shared/context-protocol.md` | Inter-agent context passing protocol | Orchestrators (18, 25, 27) |
 | `_shared/update-protocol.md` | Incremental document update rules | All agents modifying spec.md/todo.md |
 | `_shared/agent-teams.md` | Agent Teams patterns and coordination rules | Orchestrators (18, 25), godspeed (00) |
 | `_shared/claude-code-mastery.md` | Boris Cherny tips, productivity patterns | All agents (optional) |
@@ -212,7 +214,6 @@ Agents follow `update-protocol.md` to avoid file conflicts:
 "Generate todo from spec" → todo-generator (02)
 "Sync local documentation" → sync-local (03)
 "Generate context snapshot" → context-generator (09)
-"Setup in Linear/Notion" → external-sync (08) [optional]
 ```
 
 ### Development Session
@@ -229,19 +230,23 @@ Agents follow `update-protocol.md` to avoid file conflicts:
 "Tests are failing" → robocop (11) - investigate and resolve
 ```
 
-### Audit Orchestrators (Combined Workflows)
+### Orchestrators (Combined Workflows)
 ```
-"Audit complet de ce repo" → audit-complet (18)
-  → Runs: spec-writer → code-auditor → perf-auditor → a11y-auditor → todo-generator
+"Audit complet" → blackemperor mode=audit (18)
+  → Runs: spec-writer → [code-auditor + perf-auditor + a11y-auditor] (parallel) → todo-generator
   → Generates: consolidated report + action plan
 
-"Revitaliser ce code legacy" → legacy-revival (19)
-  → Runs: spec-writer → code-auditor → code-simplifier → robocop → perf-auditor → sync-local
+"Legacy revival" → blackemperor mode=legacy (18)
+  → Runs: spec-writer → code-auditor → [code-simplifier + perf-auditor] (parallel) → robocop → sync-local
   → Generates: before/after metrics + modernization roadmap
 
-"Check avant release" → pre-release (20)
-  → Runs: code-auditor → perf-auditor → a11y-auditor → robocop → tests
+"Pre-release check" → blackemperor mode=release (18)
+  → Runs: [code-auditor + perf-auditor + a11y-auditor] (parallel) → robocop → tests
   → Generates: GO/NO-GO decision + quality gates report
+
+"Ship it" → blackemperor mode=ship (18)
+  → Runs: code-simplifier → sync-local → context-generator → release
+  → Generates: clean code + updated docs + release
 
 "J'ai une idée de projet" → c3po (25)
   → Discovery: comprend l'idée, pose des questions
@@ -258,14 +263,7 @@ Agents follow `update-protocol.md` to avoid file conflicts:
   → Audits: web project structure, features, existing API
   → Designs: complete API architecture for mobile connectivity
   → Documents: endpoints, schemas, auth flows, parity matrix
-  → Generates: docs/api/ (full documentation + implementation plan)
-
-"Implémentation Apple" → jobs (29)
-  → Prerequisite: docs/api/ must exist (run steve first)
-  → Analyzes: API endpoints, schemas, auth flows from docs/api/
-  → Designs: multi-platform SwiftUI architecture (iOS, macOS, watchOS, tvOS, visionOS)
-  → Generates: docs/apple-starter-kit/ (compilable Swift code)
-  → Documents: docs/apple-implementation-guide-*.md + docs/apple-roadmap-*.md
+  → Generates: docs/api/ + SwiftUI starter kit
 ```
 
 ### Pre-Release Quality Checks (Manual)
@@ -281,15 +279,15 @@ Agents follow `update-protocol.md` to avoid file conflicts:
   → Reads master page + all linked pages recursively
   → Generates: docs/spec_notion.md + docs/todo_notion.md
 
-"Import + sync to Linear" → notion-importer (21) → external-sync (08)
-  → Import from Notion first, then push to Linear
+"Import + sync to Linear" → notion-importer (21) → brigitte (24)
+  → Import from Notion first, then sync to Linear via brigitte
 ```
 
 ### Documentation Maintenance
 ```
 "Update local documentation" → sync-local (03)
 "Generate context snapshot" → context-generator (09)
-"Sync with Notion and Linear" → external-sync (08)
+"Sync with Notion and Linear" → brigitte (24)
 "Where are we?" → task-runner (04) - status
 ```
 
@@ -359,16 +357,8 @@ Agents adapt their analysis, questions, and output format based on detected stac
 - Keeps LOCAL documentation synchronized: spec.md, CLAUDE.md, README.md
 - Updates spec.md with task progress
 - Extracts info from spec/todo to populate CLAUDE.md and README.md
-- Does NOT handle Linear/Notion (use external-sync for that)
+- Does NOT handle Linear/Notion (use brigitte for that)
 - Run after spec-writer or todo-generator
-
-### external-sync
-- Bidirectional sync EXCLUSIVELY with Notion/Linear (external tools only)
-- Requires MCP servers: `mcp__linear`, `mcp__notion`
-- Asks for target pages/projects via `AskUserQuestionTool`
-- Resolves conflicts, tracks state in `.claude/sync-state.json`
-- Does NOT handle local documentation (use sync-local for that)
-- Run after sync-local for complete workflow
 
 ### notion-importer
 - Unidirectional import (Notion → Local only)
@@ -379,7 +369,7 @@ Agents adapt their analysis, questions, and output format based on detected stac
 - Generates `/docs/todo_notion.md` with all tasks prioritized
 - Tracks import metadata in `.notion-import-meta.json`
 - Use cases: onboarding, backup, migration prep
-- Different from external-sync: no bidirectional sync, focused on one-time import
+- Different from brigitte: no bidirectional sync, focused on one-time import
 
 ### context-generator
 - Generates llm.txt: compact 15K character snapshot of entire project
@@ -398,33 +388,16 @@ Agents adapt their analysis, questions, and output format based on detected stac
 - Uses Task/Explore for complex multi-file errors
 - Supports all stacks: JS/TS, Python, Rust, Swift, Go, etc.
 
-### audit-complet (18)
-- Orchestrator using **hybrid execution** (sequential + parallel)
-- Workflow: spec-writer → **[code-auditor + perf-auditor + a11y-auditor] (parallel)** → todo-generator
-- Uses **context protocol**: extracts CONTEXTE PROJET after spec-writer, passes to all sub-agents
-- Sub-agents skip reconnaissance phase → saves ~30% tokens
-- Orchestrator consolidates spec.md/todo.md writes (single write point, no conflicts)
+### blackemperor (18) — Unified Orchestrator
+- **4 modes** invocable via commands: `audit-complet`, `legacy-revival`, `pre-release`, `ship`
+- Uses **hybrid execution** (sequential + parallel) with **context protocol**
+- Supports **Agent Teams** for parallel phases (experimental)
+- **mode=audit**: spec-writer → [code-auditor + perf-auditor + a11y-auditor] (parallel) → todo-generator
+- **mode=legacy**: spec-writer → code-auditor → [code-simplifier + perf-auditor] (parallel) → robocop → sync-local
+- **mode=release**: [code-auditor + perf-auditor + a11y-auditor] (parallel) → robocop → tests → GO/NO-GO
+- **mode=ship**: code-simplifier → sync-local → context-generator → release
 - Interactive: asks scope, depth, focus before starting
-- Output: 6 files including audit-summary-YYYYMMDD.md
-
-### legacy-revival (19)
-- Orchestrator using **hybrid execution** for legacy modernization
-- Workflow: spec-writer → code-auditor → **[code-simplifier + perf-auditor] (parallel)** → robocop → sync-local → todo-generator
-- Uses **context protocol** throughout all phases
-- Handles risks: tests missing, breaking changes, deprecated dependencies
-- Generates before/after metrics showing transformation impact
-- Interactive: asks about risk tolerance, breaking changes acceptance
-- Output: legacy-revival-YYYYMMDD.md with modernization roadmap
-
-### pre-release (20)
-- Orchestrator using **hybrid execution** for pre-release checks
-- Workflow: context detection → **[code-auditor + perf-auditor + a11y-auditor] (parallel)** → robocop (if blockers) → tests → docs check
-- Skips spec-writer if spec.md exists (fast context detection)
-- Uses **FOCUS PRE-RELEASE** flag: sub-agents report only P0/P1 issues
-- Makes GO/NO-GO decision based on strict criteria
-- Checks documentation: CHANGELOG, version bump, migration guide
-- Interactive: asks manual confirmations (features tested, DB migration ready, etc.)
-- Output: pre-release-YYYYMMDD.md with verdict and blockers list
+- Consolidates spec.md/todo.md writes (single write point)
 
 ### documentalist (13)
 - Manages /docs folder: organizes, cleans, validates all documentation
@@ -445,8 +418,8 @@ Agents adapt their analysis, questions, and output format based on detected stac
 - **AskUserQuestionTool**: Interactive question gathering
 
 ### MCP-Specific Tools
-- **mcp__linear__***: Linear API integration (external-sync, sync-docs)
-- **mcp__notion__***: Notion API integration (external-sync, sync-docs)
+- **mcp__linear__***: Linear API integration (brigitte, notion-importer)
+- **mcp__notion__***: Notion API integration (brigitte, notion-importer)
 
 ## Creating New Agents
 
@@ -509,7 +482,6 @@ Agents generate these standard files in the project root:
 - **README.md**: Updated by 03-sync-local
 - **llm.txt**: Context snapshot for LLM onboarding (from 09-context-generator) - 15K chars max
 - **audit-YYYYMMDD.md**: Audit reports (from 05/06/07-auditor agents)
-- **.claude/sync-state.json**: External sync tracking (from 08-external-sync)
 - **docs/**: Organized documentation folder (managed by 13-documentalist)
   - **docs/spec_notion.md**: Notion import - specifications (from 21-notion-importer)
   - **docs/todo_notion.md**: Notion import - tasks (from 21-notion-importer)
@@ -519,9 +491,7 @@ Agents generate these standard files in the project root:
   - **docs/00-meta/audit-YYYY-MM-DD.md**: Documentation audit reports
   - **docs/reports/estimation-couts-YYYYMMDD.md**: Hosting cost estimation report (from 26-picsou)
   - **docs/api/**: Complete API documentation for mobile connectivity (from 27-steve)
-  - **docs/apple-starter-kit/**: Compilable Swift Package for multi-platform Apple apps (from 29-jobs)
-  - **docs/apple-implementation-guide-YYYYMMDD.md**: SwiftUI architecture documentation (from 29-jobs)
-  - **docs/apple-roadmap-YYYYMMDD.md**: Implementation tasks with #SWIFT-NNN prefix (from 29-jobs)
+  - **docs/apple-starter-kit/**: Compilable SwiftUI starter kit (from 27-steve)
   - **.claude/docs-metrics.json**: Documentation health metrics
 
 ## Separation of Responsibilities
@@ -533,10 +503,10 @@ Agents generate these standard files in the project root:
 - ✅ Extracts info from spec/todo
 - ❌ Does NOT touch Linear/Notion
 
-### 08-external-sync (External Tools)
+### 24-brigitte (External Tools + Communications)
 - ✅ Syncs with Linear/Notion bidirectionally
+- ✅ Transforms commits/changelog into friendly communications
 - ✅ Resolves conflicts
-- ✅ Tracks state
 - ❌ Does NOT touch local documentation files
 
 ### 21-notion-importer (Notion Import Only)
@@ -546,66 +516,43 @@ Agents generate these standard files in the project root:
 - ❌ Does NOT sync back to Notion
 - ❌ Does NOT touch spec.md, todo.md at root (uses _notion suffix in /docs)
 
-**Use together:** `03-sync-local` → `08-external-sync` for complete workflow
-**Or:** `21-notion-importer` → `08-external-sync` for Notion→Linear migration
+**Use together:** `03-sync-local` → `24-brigitte` for complete workflow
+**Or:** `21-notion-importer` → `24-brigitte` for Notion→Linear migration
 
-### 27-steve + 29-jobs (Mobile API → Apple Implementation)
+### 27-steve (Unified Apple Orchestrator)
 
-The Steve → Jobs workflow is the complete path from web project to native Apple app:
+Steve is the complete path from web project to native Apple app:
 
-**Steve (27) - API Design Phase:**
 - ✅ Audits web project (Next.js, Nuxt, Laravel, etc.)
 - ✅ Maps all web features
 - ✅ Designs complete API for mobile connectivity
 - ✅ Generates docs/api/ (endpoints, schemas, auth, parity matrix)
-- ❌ Does NOT generate client-side code
-
-**Jobs (29) - Apple Implementation Phase:**
-- ⚠️ REQUIRES docs/api/ (refuses to start without it)
-- ✅ Parses Steve's API documentation
-- ✅ Designs multi-platform SwiftUI architecture (iOS, macOS, watchOS, tvOS, visionOS)
-- ✅ Generates docs/apple-starter-kit/ (compilable Swift code)
-- ✅ Creates implementation guide + roadmap (#SWIFT-NNN tasks)
-- ❌ Does NOT modify the API or web project
+- ✅ Generates SwiftUI starter kit (docs/apple-starter-kit/)
+- ✅ Creates implementation guide + roadmap
 
 **Complete Workflow:**
 ```
-"API mobile" → steve (27) → docs/api/
+"API mobile" → steve (27) → docs/api/ + docs/apple-starter-kit/
     ↓
-"Implémentation Apple" → jobs (29) → docs/apple-starter-kit/
+task-runner (04) → implement tasks
     ↓
-task-runner (04) → implement #SWIFT-NNN tasks
-    ↓
-robocop (11) → fix Swift compilation errors
+robocop (11) → fix compilation errors
 ```
-
-**Key Outputs:**
-- `docs/api/` - Complete API documentation (Steve)
-- `docs/apple-starter-kit/` - Compilable Swift Package (Jobs)
-- `docs/apple-implementation-guide-*.md` - Architecture documentation (Jobs)
-- `docs/apple-roadmap-*.md` - Implementation tasks (Jobs)
 
 ## Model Distribution
 
-- **opus** (15 agents): Complex analysis requiring deep reasoning
-  - 01-spec-writer: Multi-stack project analysis
-  - 05-code-auditor: Comprehensive code audit
-  - 08-external-sync: Bidirectional conflict resolution
-  - 11-robocop: Error diagnosis and fixing (all error types)
-  - 14-figma-shadcn: Design interpretation and component mapping
-  - 17-code-simplifier: Codebase simplification audit
-  - 18-audit-complet: Orchestration of 5 agents with complex decision making
-  - 19-legacy-revival: Orchestration with risk assessment and modernization strategy
-  - 20-pre-release: Orchestration with GO/NO-GO decision logic
-  - 21-notion-importer: Notion content extraction and consolidation
-  - 25-c3po: Product Manager orchestration from idea to implementation
-  - 26-picsou: Multi-provider hosting cost estimation and comparison
-  - 27-steve: Mobile API orchestrator with architecture design and parity analysis
-  - 28-svg-analyzer: React/Next.js project analysis and SVG mockup generation via Shad2SVG
-  - 29-jobs: Apple implementation architect with multi-platform SwiftUI architecture design
+- **opus** (16 agents): Complex analysis requiring deep reasoning
+  - 01-spec-writer, 05-code-auditor, 11-robocop, 14-brique, 17-code-simplifier
+  - 18-blackemperor (unified orchestrator, 4 modes)
+  - 21-notion-importer, 25-c3po, 26-picsou, 27-steve, 28-svg-analyzer
+  - 31-ranma, 32-seo-auditor, 35-visual-auditor, 36-marketing-maestro
 
-- **sonnet** (25 agents): Structured tasks, automation, performance optimization
-  - All other agents (00, 02-04, 06-07, 09, 10-*, 11-deploy/*, 12-*, 13, 15, 16, 22, 23, 24)
+- **sonnet** (24 agents): Structured tasks, automation, performance optimization
+  - 00-godspeed, 02-todo-generator, 03-sync-local, 04-task-runner
+  - 06-a11y-auditor, 07-perf-auditor, 09-context-generator
+  - All stack analyzers (10-analyze/*), deploy agents (11-deploy/*), test agents (12-test/*)
+  - 13-documentalist, 16-frontend-qa, 24-brigitte
+  - 33-pencil-generator, 34-gandalf, 37-beetlejuice, 38-sensei, 39-backoffice-auditor
 
 ## Agent Invocation
 
@@ -623,13 +570,11 @@ The main Claude instance will use the Task tool to launch the appropriate agent 
 
 ## Notes
 
-- **Model Choice**:
-  - `opus`: Complex analysis (01, 05, 08) - spec-writer, code-auditor, external-sync
-  - `sonnet`: Structured tasks (02, 03, 04, 06, 07, 09) - todo-generator, sync-local, task-runner, auditors, context-generator
+- **Model Choice**: See Model Distribution section above for full breakdown
 - **Phases**: All agents follow clear phase announcements for transparency
 - **Autonomy**: Agents should gather information before generating output
 - **Adaptability**: Stack detection drives agent behavior and output format
-- **Separation**: Local sync (03) and external sync (08) are SEPARATE with clear boundaries
+- **Separation**: Local sync (03) and external sync (brigitte 24) are SEPARATE with clear boundaries
 - **Context Snapshot**: context-generator (09) creates llm.txt - instant project understanding for any LLM
-- **Bidirectionality**: external-sync (08) reads AND writes to external tools with conflict resolution
+- **Orchestrator**: blackemperor (18) is the unified orchestrator with 4 modes (audit, legacy, release, ship)
 - **Status Tracking**: task-runner (04) updates files in place, maintaining history

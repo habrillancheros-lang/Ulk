@@ -64,8 +64,7 @@ ls docs/audits/*.md 2>/dev/null | wc -l | xargs -I {} echo "audits:{}"
 # Tests
 test -d tests || test -d __tests__ || test -d spec && echo "tests:yes" || echo "tests:no"
 
-# Notion/Linear sync
-test -f .claude/sync-state.json && echo "external-sync:yes" || echo "external-sync:no"
+# Notion import
 test -f .notion-import-meta.json && echo "notion-import:yes" || echo "notion-import:no"
 ```
 
@@ -155,7 +154,7 @@ Que veux-tu faire ? [1/2/3/autre]
 
 1. 📋 todo-generator - Créer le plan de tâches
 2. 🔄 sync-local - Mettre à jour la doc
-3. 🔗 external-sync - Pousser vers Notion/Linear
+3. 🔗 brigitte - Pousser vers Notion/Linear
 
 Que veux-tu faire ?
 ```
@@ -209,7 +208,7 @@ Que veux-tu faire ?
 ```
 💡 Actions suggérées :
 
-1. 🔄 legacy-revival - Revival complète (recommandé)
+1. 🔄 blackemperor mode=legacy - Revival complète (recommandé)
 2. 📝 spec-writer - Documenter l'existant d'abord
 3. 🔍 code-auditor - Diagnostic de l'état
 
@@ -223,8 +222,8 @@ Que veux-tu faire ?
 ```
 💡 Actions suggérées :
 
-1. 🚀 pre-release - Check complet GO/NO-GO
-2. 🔍 audit-complet - Audit final
+1. 🚀 blackemperor mode=release - Check complet GO/NO-GO
+2. 🔍 blackemperor mode=audit - Audit final
 3. 📢 brigitte - Préparer la communication
 
 Tâches P0 : ✅ Toutes complétées
@@ -279,8 +278,8 @@ L'utilisateur peut utiliser des raccourcis :
 | `fix` | Lancer robocop |
 | `spec` | Lancer spec-writer |
 | `todo` | Lancer todo-generator |
-| `ship` | Lancer pre-release |
-| `sync` | Lancer external-sync |
+| `ship` | Lancer blackemperor mode=ship |
+| `sync` | Lancer brigitte (sync Notion/Linear) |
 | `gandalf` | Health check contexte/session |
 | `plan` | Activer le mode Plan |
 | `sensei` | Mode apprentissage (explications détaillées) |
@@ -302,24 +301,28 @@ L'utilisateur peut utiliser des raccourcis :
 | Audit code | code-auditor (05) | Qualité, archi, sécu |
 | Audit a11y | a11y-auditor (06) | Accessibilité |
 | Audit perf | perf-auditor (07) | Performance |
-| Sync externe | external-sync (08) | Notion/Linear |
 | Contexte LLM | context-generator (09) | Génère llm.txt |
 | Analyser stack | 10-analyze/* | Analyse spécifique |
 | Fixer erreurs | robocop (11) | Debug et fix |
 | Gérer docs | documentalist (13) | Organise /docs |
-| Figma → Code | figma-shadcn (14) | Design system |
-| HTML → Vue | tw2shad (15) | Conversion |
-| QA Frontend | frontend-qa (16) | Audit UX/UI |
+| Design → Code | brique (14) | Figma OU HTML → shadcn/ui |
+| QA Frontend | frontend-qa (16) | Audit UX/UI (full, landing, shadcn) |
 | Simplifier | code-simplifier (17) | Réduction complexité |
-| Audit complet | audit-complet (18) | Multi-audit |
-| Legacy | legacy-revival (19) | Modernisation |
-| Release | pre-release (20) | GO/NO-GO |
+| Orchestrateur | blackemperor (18) | 4 modes: audit, legacy, release, ship |
 | Import Notion | notion-importer (21) | Notion → local |
-| Audit landing | landing-page-auditor (22) | Conversion |
-| Audit shadcn | shadcn-auditor (23) | shadcn/ui |
-| Communication | brigitte (24) | Non-tech friendly |
+| Communication | brigitte (24) | Non-tech + sync Notion/Linear |
+| Coûts héberg. | picsou (26) | Estimation multi-providers |
+| API mobile | steve (27) | Audit web → API → SwiftUI |
+| SVG maquettes | svg-analyzer (28) | React/Next.js → SVG |
+| Migration | ranma (31) | Planifier migration stack |
+| Audit SEO | seo-auditor (32) | SEO & GEO |
+| Pencil tokens | pencil-generator (33) | Next.js → .pen files |
 | Context hygiene | gandalf (34) | Session discipline |
-| Apprentissage | sensei (38) | Explications, diagrammes, visualisations |
+| Audit visuel | visual-auditor (35) | Chrome DevTools MCP |
+| Marketing | marketing-maestro (36) | CRO, copywriting |
+| MD → Notion | beetlejuice (37) | Markdown → Notion |
+| Apprentissage | sensei (38) | Explications, diagrammes |
+| Back Office | backoffice-auditor (39) | Cohérence Next.js + Shadcn |
 
 ---
 
@@ -331,48 +334,50 @@ Si l'utilisateur demande de l'aide :
 ⚡ GODSPEED - Agents ulk Disponibles
 
 📝 DOCUMENTATION
-   spec-writer    Générer docs/spec.md
-   todo-generator Générer docs/todo.md
-   sync-local     Synchroniser docs locales
+   spec-writer       Générer docs/spec.md
+   todo-generator    Générer docs/todo.md
+   sync-local        Synchroniser docs locales
    context-generator Générer llm.txt
+   documentalist     Organiser /docs
 
 🔨 DÉVELOPPEMENT
-   task-runner    Exécuter les tâches
-   robocop        Fixer les erreurs
-   code-simplifier Simplifier le code
+   task-runner       Exécuter les tâches
+   robocop           Fixer les erreurs
+   code-simplifier   Simplifier le code
+   brique            Figma OU HTML → shadcn/ui
 
 🔍 AUDITS
-   code-auditor   Qualité du code
-   perf-auditor   Performance
-   a11y-auditor   Accessibilité
-   frontend-qa    UX/UI/Tailwind
-   shadcn-auditor shadcn/ui
-   landing-page-auditor Conversion
+   code-auditor      Qualité du code
+   perf-auditor      Performance
+   a11y-auditor      Accessibilité
+   frontend-qa       UX/UI (full, landing, shadcn)
+   seo-auditor       SEO & GEO
+   visual-auditor    Audit visuel (Chrome DevTools)
+   backoffice-auditor Cohérence Back Office
 
 🚀 ORCHESTRATEURS
-   c3po           Idée → Projet complet
-   audit-complet  Multi-audit
-   legacy-revival Modernisation
-   pre-release    GO/NO-GO release
+   blackemperor      4 modes: audit, legacy, release, ship
+   c3po              Idée → Projet complet
+   steve             API mobile + SwiftUI
+   marketing-maestro Marketing showcase
 
 🔗 INTÉGRATIONS
-   external-sync  Notion/Linear
-   notion-importer Import Notion
-   figma-shadcn   Figma → Code
-   brigitte       Communication
+   brigitte          Notion/Linear + communications
+   notion-importer   Import Notion
+   beetlejuice       Markdown → Notion
 
 🧙 HYGIÈNE
-   gandalf        Context guardian (session discipline)
+   gandalf           Context guardian (session discipline)
 
 🎓 APPRENTISSAGE
-   sensei         Mode explicatif (diagrammes, visualisations)
+   sensei            Mode explicatif (diagrammes, visualisations)
 
 📊 ANALYSEURS
-   analyze:nuxt   Nuxt 3/4
-   analyze:next   Next.js 13-15
-   analyze:astro  Astro 3-5
-   analyze:swiftui SwiftUI
-   analyze:spip   SPIP
+   analyze:nuxt      Nuxt 3/4
+   analyze:next      Next.js 13-15
+   analyze:astro     Astro 3-5
+   analyze:swiftui   SwiftUI
+   analyze:spip      SPIP
 
 Tape le nom d'un agent ou décris ce que tu veux faire.
 ```

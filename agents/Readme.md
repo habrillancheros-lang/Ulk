@@ -299,7 +299,7 @@ ensemble, communiquent entre elles et se coordonnent automatiquement.
     ↓
 09-context-generator
     ↓
-08-external-sync (optionnel)
+24-brigitte (optionnel, sync Notion/Linear)
 ```
 
 ### 2. Developpement
@@ -309,7 +309,7 @@ ensemble, communiquent entre elles et se coordonnent automatiquement.
     ↓
 03-sync-local (mise a jour doc)
     ↓
-08-external-sync (optionnel)
+24-brigitte (optionnel, sync Notion/Linear)
 ```
 
 ### 3. Pre-Release
