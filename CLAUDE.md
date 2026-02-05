@@ -647,7 +647,9 @@ Add "use subagents" to any request for more compute power:
 
 ### Agent Teams (Experimental)
 
-Coordinate multiple Claude Code instances working together as a team. One session acts as lead, others as teammates. Unlike subagents, teammates communicate with each other directly.
+> Official docs: https://code.claude.com/docs/en/agent-teams
+
+Coordinate multiple Claude Code instances working together as a team. One session acts as lead, others as teammates. Unlike subagents, teammates communicate with each other directly via a shared mailbox, coordinate through a shared task list, and work independently in their own context windows.
 
 **Activation:** Requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in settings.json or environment.
 
@@ -664,11 +666,24 @@ Have them challenge each other's findings."
 "Create a team: one for backend/API, one for frontend/UI, one for tests."
 ```
 
+**Display modes:** `"teammateMode"` in settings.json or `claude --teammate-mode`
+- **auto** (default): split panes if tmux detected, otherwise in-process
+- **in-process**: all teammates in main terminal (`Shift+Up/Down` to navigate, `Ctrl+T` for task list)
+- **split panes**: each teammate in its own panel (requires tmux or iTerm2)
+
+**Control modes:**
+- **Delegate mode** (`shift+tab`): lead coordinates only, doesn't implement
+- **Plan approval**: teammates plan first, lead approves before implementation
+
 **Key rules:**
 - Two teammates must never modify the same file
 - Lead consolidates shared files after teammates finish
+- Include task-specific context in spawn prompts (lead's conversation history does not transfer)
 - Max 5 teammates per team
-- Use delegate mode for pure coordination (lead doesn't code)
+- Lead shuts down teammates, then cleans up team resources
+- Tell lead to wait for teammates if it starts implementing itself
+
+**Limitations:** No session resumption for teammates, one team per session, no nested teams, split panes require tmux/iTerm2.
 
 Orchestrators (blackemperor, c3po) support Agent Teams for their parallel phases.
 

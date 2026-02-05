@@ -119,27 +119,31 @@ agents/12-test/
 
 ## Agent Teams (experimental)
 
+> Doc officielle : https://code.claude.com/docs/en/agent-teams
+
 Les orchestrateurs (blackemperor, c3po) supportent les **Agent Teams** comme
 alternative aux subagents pour le travail parallele.
 
 ### Qu'est-ce que c'est ?
 
 Les Agent Teams coordonnent plusieurs instances Claude Code qui travaillent
-ensemble, communiquent entre elles et se coordonnent automatiquement.
+ensemble, communiquent entre elles directement via un systeme de messagerie,
+et se coordonnent via une task list partagee.
 
 | | Subagents (defaut) | Agent Teams |
 |---|---|---|
-| **Communication** | Rapport au parent uniquement | Teammates communiquent entre eux |
+| **Contexte** | Propre fenetre, resultat retourne au parent | Propre fenetre, completement independant |
+| **Communication** | Rapport au parent uniquement | Teammates communiquent entre eux directement |
 | **Coordination** | L'agent principal gere tout | Task list partagee + auto-coordination |
-| **Meilleur pour** | Taches ciblees, resultat seul | Travail complexe, discussion |
-| **Cout tokens** | Plus bas | Plus eleve |
+| **Meilleur pour** | Taches ciblees, resultat seul | Travail complexe, discussion, collaboration |
+| **Cout tokens** | Plus bas | Plus eleve (chaque teammate = instance Claude) |
 
 ### Cas d'usage
 
 - **Audit parallele** - 3 reviewers (secu, perf, tests) partagent leurs findings
-- **Debug adversarial** - Hypotheses concurrentes, les teammates debattent
+- **Debug adversarial** - Hypotheses concurrentes, debat scientifique
 - **Feature multi-layer** - Frontend + Backend + Tests en parallele
-- **Code review** - Perspectives multiples simultanées
+- **Code review** - Perspectives multiples, findings croises
 
 ### Activation
 
@@ -150,6 +154,22 @@ ensemble, communiquent entre elles et se coordonnent automatiquement.
   }
 }
 ```
+
+### Modes d'affichage
+
+| Mode | Description | Config |
+|------|-------------|--------|
+| **auto** (defaut) | Split si tmux detecte, sinon in-process | — |
+| **in-process** | Tous dans le terminal principal | `"teammateMode": "in-process"` |
+| **split panes** | Chaque teammate dans son panneau | `"teammateMode": "tmux"` |
+
+CLI : `claude --teammate-mode in-process`
+
+### Controle
+
+- **Delegate** (`shift+tab`) : lead coordonne sans coder
+- **Plan Approval** : teammates planifient, lead approuve avant implementation
+- **Navigation** : `Shift+Up/Down` (in-process), `Enter` pour voir, `Ctrl+T` pour task list
 
 ### Usage
 
@@ -167,9 +187,17 @@ ensemble, communiquent entre elles et se coordonnent automatiquement.
 
 1. Deux teammates ne modifient **jamais** le meme fichier
 2. Le lead consolide spec.md et todo.md apres les teammates
-3. Toujours inclure le CONTEXTE PROJET dans le prompt de spawn
+3. Inclure les details de tache dans le prompt de spawn (l'historique du lead ne se transmet pas)
 4. Maximum 5 teammates par equipe
-5. Le lead nettoie l'equipe a la fin
+5. Le lead shutdown les teammates, puis cleanup l'equipe
+6. Activer le mode Delegate pour les orchestrateurs
+
+### Limitations
+
+- `/resume` ne restaure pas les teammates in-process
+- Une equipe par session (cleanup avant d'en creer une nouvelle)
+- Pas d'imbrication (teammates ne peuvent pas spawner d'autres teammates)
+- Split panes : tmux ou iTerm2 requis
 
 **Voir** : `_shared/agent-teams.md` pour la documentation complete
 
