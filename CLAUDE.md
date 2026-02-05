@@ -51,7 +51,7 @@ gh run list --workflow=deploy.yml
 
 The `agents/` directory contains specialized AI agents that can be invoked as needed:
 
-**Workflow Agents (00-37):**
+**Workflow Agents (00-39):**
 - `00-godspeed.md` - Entry point: analyzes project state and suggests relevant agents/actions
 - `01-spec-writer.md` - Analyzes projects to generate comprehensive docs/spec.md files (supports all stacks)
 - `02-todo-generator.md` - Creates actionable TODO lists from specifications
@@ -81,6 +81,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `36-marketing-maestro.md` - Marketing orchestrator for showcase sites: CRO, copywriting, digital presence
 - `37-beetlejuice.md` - Markdown to Notion QA: transforms Markdown into enriched Notion databases
 - `38-sensei.md` - Learning/explaining agent: explains code, generates ASCII diagrams and HTML visualizations
+- `39-backoffice-auditor.md` - Back Office consistency auditor: Next.js (App Router) + Shadcn UI expert, audits UX/UI coherence, proposes standardization plans
 
 **Stack Analyzers (10-analyze/):**
 - `10-analyze/astro.md` - In-depth Astro analysis (Islands, Content Collections)
@@ -139,6 +140,7 @@ Once installed, invoke agents anywhere with:
 /ulk:agents:beetlejuice        # Markdown → Notion QA
 /ulk:agents:gandalf
 /ulk:agents:sensei             # Learning/explaining agent
+/ulk:agents:backoffice-auditor # Back Office consistency (Next.js + Shadcn)
 /ulk:analyze:nuxt
 ```
 
