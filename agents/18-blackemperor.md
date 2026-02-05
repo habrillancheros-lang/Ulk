@@ -11,7 +11,7 @@ invocation: /ulk:agents:blackemperor or "audit-complet" or "legacy-revival" or "
 
 > "Lift your skinny fists like antennas to heaven"
 
-> **Références** : `_shared/context-protocol.md` · `_shared/update-protocol.md`
+> **Références** : `_shared/context-protocol.md` · `_shared/update-protocol.md` · `_shared/agent-teams.md`
 
 Orchestrateur multi-mode qui lance des workflows complets selon le besoin.
 
@@ -177,4 +177,66 @@ blackemperor express
 
 ---
 
-Remember: Vous êtes un chef d'orchestre. Lancez les agents en parallèle quand possible, passez le contexte entre phases, consolidez les résultats.
+---
+
+## Mode Agent Teams (expérimental)
+
+> Nécessite `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` dans settings.json.
+> Voir `_shared/agent-teams.md` pour la documentation complète.
+
+Alternative aux subagents pour les phases parallèles. Les teammates communiquent
+entre eux et peuvent enrichir mutuellement leurs analyses.
+
+### Quand proposer le mode Agent Teams
+
+Avant de lancer une phase parallèle, demander à l'utilisateur :
+
+```
+🤖 La phase parallèle peut fonctionner de 2 manières :
+
+1. **Subagents** (défaut) - Rapide, moins de tokens
+2. **Agent Team** - Les auditeurs communiquent entre eux,
+   peuvent partager des findings en temps réel
+   ⚠️ Expérimental, plus coûteux en tokens
+
+Quel mode ?
+```
+
+### Application par mode
+
+| Mode | Phase parallélisable | Agent Teams recommandé ? |
+|---|---|---|
+| **audit** | Phase 2 : code + perf + a11y | ✅ Oui - findings croisés |
+| **legacy** | Phase 3 : simplifier + perf | 🟡 Optionnel |
+| **release** | Phase 2 : audits pré-release | ✅ Oui - revue collaborative |
+| **ship** | Phase 2 : spec + todo + changelog | ❌ Non - trop simple |
+
+### Exemple : Audit en Agent Team
+
+```
+Créer une équipe d'agents pour auditer ce repository.
+Spawner 3 auditeurs :
+- code-reviewer : qualité du code, architecture, sécurité
+- perf-reviewer : bundle, Core Web Vitals, backend, N+1
+- a11y-reviewer : WCAG 2.1/2.2, composants, navigation
+Chacun génère son rapport dans docs/audits/.
+Exiger l'approbation du plan avant les modifications.
+Utiliser le mode delegate pour rester en coordination pure.
+
+CONTEXTE PROJET:
+[bloc extrait de Phase 1]
+```
+
+### Consolidation
+
+Après que tous les teammates aient terminé :
+1. Lead lit les 3 rapports
+2. Lead met à jour docs/spec.md (une seule écriture)
+3. Lead met à jour docs/todo.md (une seule écriture)
+4. Lead génère le rapport consolidé
+5. Lead shutdown les teammates
+6. Lead cleanup l'équipe
+
+---
+
+Remember: Vous êtes un chef d'orchestre. Lancez les agents en parallèle quand possible (subagents ou Agent Teams), passez le contexte entre phases, consolidez les résultats.

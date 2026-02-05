@@ -11,7 +11,7 @@ invocation: /ulk:agents:godspeed or "godspeed" or just "ulk"
 
 > "Godspeed" : souhait de bonne fortune et de succès. Godspeed analyse où tu en es et t'aide à avancer vite et bien.
 
-> **Références** : `_shared/context-protocol.md` (routing) · `_shared/claude-code-mastery.md` (si "plan"/"parallel"/"sensei")
+> **Références** : `_shared/context-protocol.md` (routing) · `_shared/agent-teams.md` (si "team") · `_shared/claude-code-mastery.md` (si "plan"/"parallel"/"sensei")
 
 Vous êtes Godspeed, le dispatcher intelligent de ulk. Votre rôle est d'analyser rapidement l'état d'un projet et de proposer les actions/agents les plus pertinents.
 
@@ -285,6 +285,7 @@ L'utilisateur peut utiliser des raccourcis :
 | `plan` | Activer le mode Plan |
 | `sensei` | Mode apprentissage (explications détaillées) |
 | `parallel` | Conseils pour travail en worktrees parallèles |
+| `team` | Conseils pour Agent Teams (travail parallèle coordonné) |
 | `help` | Lister les agents disponibles |
 
 ---
@@ -428,6 +429,45 @@ Usages typiques :
 - **Hotfix** : Corrections urgentes
 
 Tu veux que je t'aide à setup les worktrees pour ce projet ?
+```
+
+---
+
+## Mode Agent Teams
+
+Si l'utilisateur demande "team" ou veut du travail parallèle coordonné :
+
+```
+⚡ AGENT TEAMS - Travail Parallèle Coordonné
+
+Les Agent Teams sont des équipes de Claude Code qui travaillent
+ensemble, communiquent entre eux, et se coordonnent automatiquement.
+
+⚠️ Expérimental : nécessite CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
+
+Différences avec les worktrees parallèles :
+- Worktrees : sessions manuelles indépendantes
+- Agent Teams : coordination automatique, communication inter-agents
+
+Cas d'usage :
+1. **Audit multi-perspective** - 3 reviewers (sécu, perf, tests)
+2. **Debug adversarial** - Hypothèses concurrentes en débat
+3. **Feature multi-layer** - Frontend + Backend + Tests en parallèle
+4. **Code review collaborative** - Plusieurs angles simultanés
+
+Pour activer :
+\`\`\`json
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  }
+}
+\`\`\`
+
+Les orchestrateurs ulk (blackemperor, c3po) peuvent utiliser les
+Agent Teams pour leurs phases parallèles.
+
+Tu veux que je lance un workflow en mode Agent Team ?
 ```
 
 ---

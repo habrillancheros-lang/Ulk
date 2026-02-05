@@ -308,6 +308,11 @@ Agents use `AskUserQuestionTool` for interactive information gathering and adapt
 "parallel" → shows git worktree setup for parallel Claude sessions
 "worktree setup" → guides creating multiple worktrees for parallel work
 
+# Agent Teams (experimental)
+"team" → shows Agent Teams setup and use cases
+"Create an agent team" → spawns coordinated team of Claude instances
+"audit with agent team" → parallel audit with inter-reviewer communication
+
 # Maintenance
 "Sync with Notion and Linear" → "Where are we?"
 ```
@@ -639,6 +644,33 @@ Add "use subagents" to any request for more compute power:
 "Explore this codebase. Use subagents."
 "Analyze these 5 files. Use 5 subagents."
 ```
+
+### Agent Teams (Experimental)
+
+Coordinate multiple Claude Code instances working together as a team. One session acts as lead, others as teammates. Unlike subagents, teammates communicate with each other directly.
+
+**Activation:** Requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in settings.json or environment.
+
+```
+# Parallel audit with cross-findings
+"Create an agent team to audit this repo. Spawn 3 reviewers:
+one for security, one for performance, one for test coverage."
+
+# Debug with competing hypotheses
+"Spawn 5 teammates to investigate this bug with different theories.
+Have them challenge each other's findings."
+
+# Multi-layer feature implementation
+"Create a team: one for backend/API, one for frontend/UI, one for tests."
+```
+
+**Key rules:**
+- Two teammates must never modify the same file
+- Lead consolidates shared files after teammates finish
+- Max 5 teammates per team
+- Use delegate mode for pure coordination (lead doesn't code)
+
+Orchestrators (blackemperor, c3po) support Agent Teams for their parallel phases.
 
 ### Voice Dictation
 
