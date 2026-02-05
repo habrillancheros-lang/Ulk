@@ -1,16 +1,23 @@
 # Protocole Agent Teams
 
-> Ce fichier définit comment les orchestrateurs peuvent utiliser les Agent Teams
-> (équipes d'agents) comme alternative aux subagents pour le travail parallèle.
-> Fonctionnalité expérimentale : nécessite `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`.
+> Ce fichier définit comment les orchestrateurs ulk utilisent les Agent Teams
+> pour le travail parallèle coordonné. Basé sur la documentation officielle :
+> https://code.claude.com/docs/en/agent-teams
+>
+> Fonctionnalité **expérimentale** : nécessite `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`.
 
 ---
 
 ## Qu'est-ce que les Agent Teams ?
 
-Les Agent Teams permettent de coordonner **plusieurs sessions Claude Code indépendantes**
-travaillant ensemble. Une session agit comme **lead** (coordinateur), les autres comme
-**teammates** (coéquipiers).
+Les Agent Teams coordonnent **plusieurs sessions Claude Code indépendantes**
+travaillant ensemble. Une session agit comme **lead** (coordinateur), les autres
+comme **teammates** (coéquipiers). Chaque teammate a sa propre fenêtre de contexte
+et peut communiquer directement avec les autres teammates.
+
+Contrairement aux subagents (qui tournent dans une seule session et ne peuvent
+que rapporter au parent), les teammates échangent entre eux, se challengent,
+et se coordonnent via une liste de tâches partagée.
 
 ### Différences avec les Subagents
 
@@ -19,21 +26,22 @@ travaillant ensemble. Une session agit comme **lead** (coordinateur), les autres
 | **Contexte** | Propre fenêtre, résultat retourné au parent | Propre fenêtre, complètement indépendant |
 | **Communication** | Rapport au parent uniquement | Les teammates communiquent entre eux |
 | **Coordination** | L'agent principal gère tout | Liste de tâches partagée + auto-coordination |
-| **Meilleur pour** | Tâches ciblées où seul le résultat compte | Travail complexe nécessitant discussion |
-| **Coût tokens** | Plus bas : résultats résumés | Plus élevé : chaque teammate = instance Claude |
+| **Meilleur pour** | Tâches ciblées où seul le résultat compte | Travail complexe nécessitant discussion et collaboration |
+| **Coût tokens** | Plus bas : résultats résumés | Plus élevé : chaque teammate = instance Claude séparée |
 
 ### Quand utiliser les Agent Teams
 
 **Cas favorables :**
-- **Recherche et revue** : plusieurs angles d'investigation simultanés
+- **Recherche et revue** : plusieurs angles d'investigation simultanés, findings partagés
 - **Nouveaux modules** : chaque teammate possède une pièce indépendante
-- **Debug multi-hypothèses** : théories concurrentes testées en parallèle
-- **Cross-layer** : frontend, backend, tests, chacun avec son teammate
+- **Debug multi-hypothèses** : théories concurrentes testées en parallèle, débat adversarial
+- **Cross-layer** : frontend, backend, tests — chacun avec son teammate
 
 **Quand NE PAS utiliser :**
 - Tâches séquentielles avec dépendances fortes
 - Modifications sur les mêmes fichiers
 - Tâches simples (overhead de coordination > bénéfice)
+- Budget tokens limité
 
 ---
 
@@ -49,9 +57,156 @@ Ajouter dans `settings.json` :
 }
 ```
 
+Ou dans l'environnement shell :
+
+```bash
+export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
+```
+
 ---
 
-## Architecture d'une équipe
+## Démarrer une équipe
+
+Demander à Claude de créer une équipe en langage naturel. Claude crée l'équipe,
+spawne les teammates et coordonne le travail.
+
+```
+Créer une équipe d'agents pour auditer ce repository.
+Spawner 3 reviewers :
+- Un focalisé sur la qualité du code
+- Un vérifiant la performance
+- Un validant l'accessibilité
+```
+
+Claude peut aussi **proposer** une équipe s'il juge que la tâche bénéficierait
+du travail parallèle. L'utilisateur confirme avant la création.
+
+---
+
+## Modes d'affichage
+
+| Mode | Description | Prérequis |
+|---|---|---|
+| **in-process** | Tous les teammates dans le terminal principal | Aucun |
+| **split panes** | Chaque teammate dans son propre panneau visible | tmux ou iTerm2 |
+| **auto** (défaut) | Split si tmux détecté, sinon in-process | — |
+
+### Configuration
+
+Dans `settings.json` :
+
+```json
+{
+  "teammateMode": "in-process"
+}
+```
+
+Ou en ligne de commande :
+
+```bash
+claude --teammate-mode in-process
+```
+
+### Split panes
+
+Nécessite **tmux** ou **iTerm2** avec le CLI `it2`. Non supporté dans le terminal
+intégré de VS Code, Windows Terminal, ou Ghostty.
+
+---
+
+## Contrôler l'équipe
+
+### Spécifier teammates et modèles
+
+Claude décide du nombre de teammates selon la tâche, ou spécifier explicitement :
+
+```
+Créer une équipe avec 4 teammates pour refactorer ces modules en parallèle.
+Utiliser Sonnet pour chaque teammate.
+```
+
+### Exiger l'approbation du plan
+
+Pour les tâches risquées, exiger l'approbation du plan avant implémentation :
+
+```
+Spawner un teammate architecte pour refactorer le module auth.
+Exiger l'approbation du plan avant de modifier quoi que ce soit.
+```
+
+Le teammate travaille en mode lecture seule (plan) jusqu'à ce que le lead approuve.
+Si le lead rejette, le teammate révise et resoumet. Une fois approuvé, le teammate
+implémente.
+
+Le lead prend les décisions d'approbation de manière autonome. Pour influencer
+son jugement, donner des critères : "n'approuver que les plans incluant des tests"
+ou "rejeter les plans qui modifient le schéma DB".
+
+### Mode Delegate
+
+Sans le mode Delegate, le lead peut parfois implémenter lui-même au lieu d'attendre
+les teammates. Le mode Delegate restreint le lead aux outils de coordination uniquement :
+spawner, messager, gérer les tâches, shutdown.
+
+**Activation** : `shift+tab` après création de l'équipe pour cycler vers le mode Delegate.
+
+Utile pour les gros orchestrateurs (blackemperor, c3po) qui doivent rester en
+pure coordination.
+
+### Parler aux teammates directement
+
+Chaque teammate est une session Claude Code complète et indépendante.
+
+**En mode in-process :**
+- `Shift+Up/Down` : sélectionner un teammate
+- Taper pour envoyer un message au teammate sélectionné
+- `Enter` : voir la session d'un teammate
+- `Escape` : interrompre le tour actuel du teammate
+- `Ctrl+T` : basculer la liste de tâches
+
+**En mode split panes :**
+- Cliquer dans le panneau d'un teammate pour interagir directement
+
+### Assigner et réclamer des tâches
+
+La liste de tâches partagée coordonne le travail. Les tâches ont trois états :
+**pending**, **in progress**, **completed**. Les tâches peuvent dépendre d'autres
+tâches — une tâche pending avec des dépendances non résolues ne peut pas être
+réclamée.
+
+- **Assignation par le lead** : dire au lead quelle tâche donner à quel teammate
+- **Auto-réclamation** : après avoir fini une tâche, un teammate prend la prochaine
+  tâche non assignée et non bloquée
+
+La réclamation de tâches utilise le **file locking** pour éviter les race conditions.
+
+### Arrêter un teammate
+
+```
+Demande au teammate researcher de s'arrêter
+```
+
+Le lead envoie une demande d'arrêt. Le teammate peut accepter (arrêt gracieux) ou
+refuser avec une explication.
+
+### Nettoyer l'équipe
+
+```
+Nettoie l'équipe
+```
+
+Le cleanup vérifie qu'il n'y a plus de teammates actifs — il échoue si des
+teammates tournent encore. Arrêter les teammates d'abord, puis cleanup.
+
+**Important** : Toujours utiliser le **lead** pour nettoyer. Les teammates ne
+doivent pas exécuter le cleanup car leur contexte d'équipe peut ne pas se résoudre
+correctement.
+
+---
+
+## Architecture
+
+### Composants
 
 | Composant | Rôle |
 |---|---|
@@ -65,15 +220,43 @@ Ajouter dans `settings.json` :
 - Config équipe : `~/.claude/teams/{team-name}/config.json`
 - Tâches : `~/.claude/tasks/{team-name}/`
 
----
+Le fichier config contient un tableau `members` avec le nom, l'ID agent et le type
+de chaque teammate. Les teammates peuvent lire ce fichier pour découvrir les autres
+membres.
 
-## Modes d'affichage
+### Permissions
 
-| Mode | Description | Prérequis |
-|---|---|---|
-| **in-process** | Tous les teammates dans le terminal principal, Shift+Up/Down pour naviguer | Aucun |
-| **split panes** | Chaque teammate dans son propre panneau | tmux ou iTerm2 |
-| **auto** (défaut) | Split si tmux détecté, sinon in-process | — |
+Les teammates héritent des permissions du lead au spawn. Si le lead utilise
+`--dangerously-skip-permissions`, tous les teammates aussi. Après le spawn,
+on peut changer le mode d'un teammate individuellement, mais on ne peut pas définir
+des modes par-teammate au moment du spawn.
+
+### Contexte et communication
+
+Chaque teammate a sa **propre fenêtre de contexte**. Au spawn, un teammate charge
+le même contexte projet qu'une session normale : CLAUDE.md, serveurs MCP, skills.
+Il reçoit aussi le prompt de spawn du lead. L'historique de conversation du lead
+ne se transmet **PAS**.
+
+**Partage d'information :**
+- **Livraison automatique** : les messages sont livrés automatiquement aux
+  destinataires (pas de polling)
+- **Notifications idle** : quand un teammate finit et s'arrête, il notifie
+  automatiquement le lead
+- **Liste de tâches partagée** : tous les agents voient le statut des tâches
+
+**Types de messages :**
+- **message** : envoyer à un teammate spécifique
+- **broadcast** : envoyer à tous les teammates simultanément (utiliser avec
+  parcimonie — coût multiplié par N teammates)
+
+### Coût en tokens
+
+Les Agent Teams consomment significativement plus de tokens qu'une session unique.
+Chaque teammate a sa propre fenêtre de contexte, et l'usage scale avec le nombre
+de teammates actifs. Pour la recherche, la revue et les nouvelles features, le
+surplus est généralement justifié. Pour les tâches routinières, une session unique
+est plus efficace.
 
 ---
 
@@ -90,28 +273,37 @@ Spawner 3 reviewers :
 Chacun génère son rapport dans docs/audits/.
 ```
 
-**Avantages vs subagents :** Les auditeurs peuvent se partager des findings
-et ajuster leur analyse en fonction des découvertes des autres.
+**Avantages vs subagents :** Les auditeurs partagent leurs findings en temps réel
+et ajustent leur analyse en fonction des découvertes des autres.
 
 ### Pattern 2 : Debug Multi-Hypothèses (robocop)
 
 ```
-Spawner 3 teammates pour investiguer ce bug.
+Spawner 5 teammates pour investiguer ce bug.
 Chacun explore une hypothèse différente.
-Qu'ils discutent entre eux pour invalider les théories.
+Qu'ils discutent entre eux pour invalider les théories,
+comme un débat scientifique.
 Mettre à jour le diagnostic avec le consensus.
 ```
+
+La structure de débat est le mécanisme clé. L'investigation séquentielle souffre
+d'ancrage : une fois une théorie explorée, l'investigation suivante est biaisée.
+Avec plusieurs investigateurs indépendants qui se challengent mutuellement,
+la théorie survivante a plus de chances d'être la vraie cause.
 
 ### Pattern 3 : Revue de Code Parallèle (pre-release)
 
 ```
-Créer une équipe pour la revue pré-release de la PR #XX.
+Créer une équipe pour la revue de la PR #XX.
 Spawner 3 reviewers :
 - Un focalisé sur les implications sécurité
 - Un vérifiant l'impact performance
 - Un validant la couverture de tests
-Synthétiser les findings en GO/NO-GO.
+Qu'ils rapportent chacun leurs findings.
 ```
+
+Chaque reviewer travaille sur la même PR mais applique un filtre différent.
+Le lead synthétise les findings après qu'ils aient terminé.
 
 ### Pattern 4 : Feature Multi-Layer (c3po)
 
@@ -133,12 +325,12 @@ Chacun travaille sur des fichiers différents, se coordonnent via la task list.
 Quand un orchestrateur détecte un workflow parallélisable, il doit proposer :
 
 ```
-🤖 Ce workflow est parallélisable.
+Ce workflow est parallélisable.
 
 Options :
-1. **Mode subagent** (défaut) - Plus rapide, moins de tokens
-2. **Mode Agent Team** - Coordination inter-agents, discussion
-   ⚠️ Nécessite CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
+1. **Subagents** (défaut) - Plus rapide, moins de tokens
+2. **Agent Team** - Coordination inter-agents, discussion, findings croisés
+   Nécessite CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
 
 Que préférez-vous ?
 ```
@@ -159,23 +351,19 @@ Phase consolidation (Lead seul) :
   lead → met à jour docs/todo.md (une seule écriture)
 ```
 
-### 3. Contexte aux teammates
+### 3. Donner du contexte aux teammates
 
 Les teammates chargent le contexte projet automatiquement (CLAUDE.md, MCP, skills),
-mais ils ne reçoivent PAS l'historique de conversation du lead.
-
-Inclure le contexte dans le prompt de spawn :
+mais ils ne reçoivent **PAS** l'historique de conversation du lead. Inclure les
+détails spécifiques à la tâche dans le prompt de spawn :
 
 ```
 Spawner un teammate security-reviewer avec le prompt :
 "Audite le module d'authentification à src/auth/.
-CONTEXTE PROJET:
-- Stack: Next.js 14 + App Router
-- Langages: TypeScript
-- DB: PostgreSQL via Prisma
-- Auth: JWT + httpOnly cookies
-Concentre-toi sur la validation des inputs, la gestion des tokens,
-et les sessions. Génère ton rapport dans docs/audits/audit-security-YYYYMMDD.md."
+Focus sur la gestion des tokens, les sessions, et la validation des inputs.
+L'app utilise des JWT stockés dans des cookies httpOnly.
+Rapporter les issues avec des niveaux de sévérité.
+Générer le rapport dans docs/audits/audit-security-YYYYMMDD.md."
 ```
 
 ### 4. Dimensionner les tâches
@@ -183,26 +371,24 @@ et les sessions. Génère ton rapport dans docs/audits/audit-security-YYYYMMDD.m
 | Taille | Problème | Solution |
 |---|---|---|
 | Trop petite | Overhead coordination > bénéfice | Utiliser un subagent |
-| Trop grande | Teammates travaillent trop longtemps sans check-in | Découper en 5-6 tâches |
+| Trop grande | Teammates travaillent trop longtemps sans check-in | Découper en 5-6 tâches par teammate |
 | Juste | Unité autonome avec livrable clair | Fonction, fichier test, rapport |
 
-### 5. Mode Delegate
+### 5. Mode Delegate pour les orchestrateurs
 
 Quand le lead doit UNIQUEMENT coordonner (pas implémenter) :
 - Activer le mode Delegate (`shift+tab` après création de l'équipe)
-- Le lead ne peut que : spawner, messager, gérer les tâches
-- Utile pour les gros orchestrateurs (blackemperor, c3po)
+- Le lead ne peut que : spawner, messager, gérer les tâches, shutdown
+- Recommandé pour blackemperor et c3po en mode Agent Team
 
-### 6. Plan Approval
+### 6. Attendre que les teammates finissent
 
-Pour les tâches risquées, exiger l'approbation du plan :
+Le lead peut parfois commencer à implémenter au lieu d'attendre les teammates.
+Si cela arrive :
 
 ```
-Spawner un teammate architecte pour refactorer le module auth.
-Exiger l'approbation du plan avant de modifier quoi que ce soit.
+Attends que tes teammates aient terminé leurs tâches avant de continuer
 ```
-
-Le teammate travaille en mode lecture seule jusqu'à approbation du lead.
 
 ---
 
@@ -213,53 +399,84 @@ Le teammate travaille en mode lecture seule jusqu'à approbation du lead.
 2. SPAWN        : Lead spawne les teammates avec prompts détaillés
 3. TRAVAIL      : Teammates travaillent, communiquent, réclament des tâches
 4. SYNTHÈSE     : Lead rassemble les résultats
-5. SHUTDOWN     : Lead demande aux teammates de s'arrêter
-6. CLEANUP      : Lead nettoie les ressources partagées
+5. SHUTDOWN     : Lead demande aux teammates de s'arrêter (gracieux)
+6. CLEANUP      : Lead nettoie les ressources partagées (vérifie 0 teammates actifs)
 ```
 
 ### Commandes de gestion
 
-| Action | Comment |
-|---|---|
-| Voir les teammates | Shift+Up/Down (in-process) |
-| Messager un teammate | Sélectionner + taper |
-| Messager tous | "broadcast: [message]" |
-| Arrêter un teammate | "Demande à [nom] de s'arrêter" |
-| Nettoyer l'équipe | "Nettoie l'équipe" |
+| Action | Mode in-process | Mode split panes |
+|---|---|---|
+| Voir les teammates | Shift+Up/Down | Voir tous les panneaux |
+| Messager un teammate | Sélectionner + taper | Cliquer dans le panneau |
+| Voir la session | Enter sur le teammate | Cliquer dans le panneau |
+| Interrompre le tour | Escape | Escape dans le panneau |
+| Voir la task list | Ctrl+T | Ctrl+T |
+| Arrêter un teammate | "Demande à [nom] de s'arrêter" | Idem |
+| Broadcast | "broadcast: [message]" | Idem |
+| Nettoyer l'équipe | "Nettoie l'équipe" | Idem |
 
 ---
 
-## Limitations Connues
+## Troubleshooting
 
-1. **Pas de résumé de session** : `/resume` ne restaure pas les teammates in-process
-2. **Statut des tâches** : Peut être en retard, vérifier manuellement si bloqué
-3. **Shutdown lent** : Teammates finissent leur requête en cours avant de s'arrêter
-4. **Une équipe par session** : Nettoyer avant d'en créer une nouvelle
-5. **Pas d'imbrication** : Les teammates ne peuvent pas spawner d'autres teammates
-6. **Lead fixe** : Impossible de changer le lead en cours de session
-7. **Permissions héritées** : Tous les teammates héritent des permissions du lead
+### Teammates non visibles
+
+- En mode in-process, les teammates tournent peut-être sans être visibles.
+  `Shift+Down` pour cycler.
+- Vérifier que la tâche justifie une équipe — Claude décide en fonction de la
+  complexité.
+- En mode split panes, vérifier que tmux est installé : `which tmux`.
+
+### Trop de prompts de permission
+
+Les demandes de permission des teammates remontent au lead. Pré-approuver les
+opérations courantes dans les permissions avant de spawner.
+
+### Teammates qui s'arrêtent sur erreur
+
+Les teammates peuvent s'arrêter après une erreur au lieu de se reprendre.
+- Donner des instructions supplémentaires directement au teammate
+- Spawner un teammate de remplacement pour continuer
+
+### Le lead s'arrête avant la fin du travail
+
+Le lead peut décider que l'équipe a fini avant que toutes les tâches soient
+complètes. Dire au lead de continuer ou d'attendre les teammates.
+
+### Statut des tâches en retard
+
+Les teammates peuvent parfois ne pas marquer une tâche comme terminée, bloquant
+les tâches dépendantes. Vérifier manuellement et mettre à jour le statut.
+
+### Sessions tmux orphelines
+
+Si une session tmux persiste après la fin de l'équipe :
+
+```bash
+tmux ls
+tmux kill-session -t <session-name>
+```
 
 ---
 
-## Intégration avec le protocole de contexte
+## Limitations connues
 
-Les Agent Teams complètent le `context-protocol.md` existant :
-
-```
-AVEC SUBAGENTS (défaut) :
-  orchestrateur → lance subagent avec CONTEXTE PROJET
-  subagent → travaille → retourne résultat
-  orchestrateur → synthétise
-
-AVEC AGENT TEAMS :
-  lead → spawne teammates avec CONTEXTE PROJET
-  teammates → travaillent + communiquent entre eux
-  lead → attend + synthétise
-  lead → consolide fichiers partagés
-```
-
-Le bloc `CONTEXTE PROJET` reste le même format dans les deux cas.
-La différence est que les teammates peuvent enrichir mutuellement leurs analyses.
+1. **Pas de reprise de session** : `/resume` et `/rewind` ne restaurent pas les
+   teammates in-process. Après reprise, le lead peut tenter de messager des
+   teammates qui n'existent plus → spawner de nouveaux teammates.
+2. **Statut des tâches peut être en retard** : vérifier manuellement si bloqué.
+3. **Shutdown lent** : les teammates finissent leur requête en cours avant de
+   s'arrêter.
+4. **Une équipe par session** : nettoyer l'équipe actuelle avant d'en créer une
+   nouvelle.
+5. **Pas d'imbrication** : les teammates ne peuvent pas spawner d'autres
+   teammates. Seul le lead gère l'équipe.
+6. **Lead fixe** : impossible de changer le lead ou de promouvoir un teammate.
+7. **Permissions héritées au spawn** : tous les teammates héritent des permissions
+   du lead. Modifiable individuellement après le spawn.
+8. **Split panes** : nécessite tmux ou iTerm2. Non supporté dans VS Code terminal,
+   Windows Terminal, ou Ghostty.
 
 ---
 
@@ -273,3 +490,4 @@ La différence est que les teammates peuvent enrichir mutuellement leurs analyse
 | Trop de teammates | Coordination exponentiellement complexe | Max 5 teammates |
 | Broadcast excessif | Coût token multiplié par N teammates | Messager directement |
 | Laisser tourner sans supervision | Effort gaspillé si déviation | Check-in régulier |
+| Ignorer le mode Delegate | Lead implémente au lieu de coordonner | Activer Delegate pour les orchestrateurs |
