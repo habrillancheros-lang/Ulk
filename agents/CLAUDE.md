@@ -130,6 +130,8 @@ The `_shared/` directory contains common templates and protocols used across age
 | `_shared/stack-detection.md` | Stack detection commands and output format | Agents doing project analysis (01, 05, 06, 07) |
 | `_shared/context-protocol.md` | Inter-agent context passing protocol | Orchestrators (18, 19, 20, 25, 27) |
 | `_shared/update-protocol.md` | Incremental document update rules | All agents modifying spec.md/todo.md |
+| `_shared/agent-teams.md` | Agent Teams patterns and coordination rules | Orchestrators (18, 25), godspeed (00) |
+| `_shared/claude-code-mastery.md` | Boris Cherny tips, productivity patterns | All agents (optional) |
 
 ### Context Protocol (Token Optimization)
 
@@ -157,6 +159,34 @@ SÉQUENTIEL: todo-generator (02) → consolidates findings
 ```
 
 **Gains:** -40% wall-clock time, -30% tokens via context reuse.
+
+### Agent Teams (Experimental)
+
+Orchestrators can use **Agent Teams** as an alternative to subagents for parallel work.
+Agent Teams are independent Claude Code sessions that communicate with each other.
+
+**Key differences from subagents:**
+- Teammates communicate between themselves (not just back to parent)
+- Shared task list with self-coordination
+- Better for work requiring discussion and collaboration
+- Higher token cost (each teammate = separate Claude instance)
+
+**When to use:**
+- Audit with multiple perspectives that should share findings
+- Debug with competing hypotheses (adversarial investigation)
+- Multi-layer features (frontend + backend + tests in parallel)
+- Code review from multiple angles (security, perf, tests)
+
+**Activation:** Requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in settings.json.
+
+**Critical rules:**
+1. Two teammates must NEVER modify the same file
+2. Lead consolidates shared files (spec.md, todo.md) after teammates finish
+3. Always include CONTEXTE PROJET in spawn prompts
+4. Maximum 5 teammates per team
+5. Lead cleans up team resources when done
+
+See `_shared/agent-teams.md` for complete documentation, patterns, and anti-patterns.
 
 ### Incremental Updates
 

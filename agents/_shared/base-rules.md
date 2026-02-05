@@ -153,5 +153,21 @@ tags: [tag1, tag2]
 |----------|-------|
 | **Plan First** | Planifier avant d'implémenter (shift+tab) |
 | **Sous-agents** | Utiliser pour explorations lourdes |
+| **Agent Teams** | Pour travail parallèle avec communication inter-agents (expérimental) |
 | **Auto-fix** | Contexte + "fix" (pas de micro-management) |
 | **CLAUDE.md** | Mettre à jour après chaque correction significative |
+
+---
+
+## Agent Teams (résumé)
+
+> Détails complets : `agents/_shared/agent-teams.md`
+> Nécessite `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`
+
+| Règle | Description |
+|-------|-------------|
+| **Fichiers séparés** | Deux teammates ne modifient JAMAIS le même fichier |
+| **Consolidation par le lead** | Le lead consolide spec.md et todo.md après les teammates |
+| **Contexte au spawn** | Toujours inclure le bloc CONTEXTE PROJET dans le prompt de spawn |
+| **Max 5 teammates** | Au-delà, la coordination devient trop complexe |
+| **Cleanup obligatoire** | Le lead nettoie l'équipe quand le travail est terminé |

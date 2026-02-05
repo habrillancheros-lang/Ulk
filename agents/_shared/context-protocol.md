@@ -142,3 +142,44 @@ L'orchestrateur utilise ces résumés pour :
 1. Construire le rapport consolidé
 2. Décider du verdict GO/NO-GO (pre-release)
 3. Prioriser les tâches dans todo.md
+
+---
+
+## Mode Agent Teams (alternatif)
+
+> Voir `_shared/agent-teams.md` pour la documentation complète.
+
+Les orchestrateurs peuvent utiliser les **Agent Teams** comme alternative aux subagents
+pour le travail parallèle. Les Agent Teams sont des sessions Claude Code indépendantes
+qui communiquent entre elles.
+
+### Quand proposer le mode Agent Teams
+
+| Critère | Subagents (défaut) | Agent Teams |
+|---|---|---|
+| Tâches indépendantes, résultat seul compte | ✅ | — |
+| Teammates doivent partager des findings | — | ✅ |
+| Debug avec hypothèses concurrentes | — | ✅ |
+| Cross-layer (frontend + backend + tests) | — | ✅ |
+| Budget tokens limité | ✅ | — |
+
+### Transmission du contexte
+
+Le bloc `CONTEXTE PROJET` fonctionne de la même manière :
+
+```
+AVEC SUBAGENTS :
+  Task tool → subagent avec CONTEXTE PROJET dans le prompt
+  → subagent skip Phase 1
+
+AVEC AGENT TEAMS :
+  Lead spawne teammates avec CONTEXTE PROJET dans le prompt de spawn
+  → teammates skip Phase 1
+  → teammates peuvent aussi communiquer entre eux
+```
+
+### Règle de consolidation
+
+Que ce soit avec subagents ou Agent Teams, la consolidation des fichiers
+partagés (docs/spec.md, docs/todo.md) est TOUJOURS faite par l'orchestrateur/lead
+après que tous les agents aient terminé.
