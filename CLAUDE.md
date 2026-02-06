@@ -24,7 +24,7 @@ Like his ancestor who accompanied drakkars across Nordic seas, Ulk accompanies d
 - **@ulk/status-board** - Unified dashboard for project tracking
 - **@ulk/vscode** - VS Code extension (planned)
 - **@ulk/nova** - Nova extension (planned)
-- **@ulk/apple** - iOS/macOS apps via UlkKit (planned)
+- **@ulk/apple** - macOS app (SwiftUI, NavigationSplitView, Nord theme, Claude Code CLI integration)
 
 ### Cross-Platform Contract
 - **schemas/** - JSON Schema definitions for data exchange between JS and Swift packages
@@ -426,10 +426,18 @@ ulk/
 │   │   ├── package.json
 │   │   └── README.md
 │   │
-│   └── apple/                    # UlkKit - Swift framework (planned)
-│       ├── UlkKit/               # Shared Swift code
-│       ├── StatusBoard-iOS/
-│       └── StatusBoard-macOS/
+│   └── apple/                    # @ulk/apple - macOS app (SwiftUI)
+│       ├── project.yml           # XcodeGen configuration
+│       ├── README.md
+│       ├── UlkApp/
+│       │   ├── App/              # @main, menus, keyboard shortcuts
+│       │   ├── Models/           # Agent, ChatMessage
+│       │   ├── ViewModels/       # SidebarViewModel (35 agents), ChatViewModel
+│       │   ├── Views/            # ContentView, Sidebar/, Chat/, Terminal/, Settings/
+│       │   ├── Services/         # ClaudeCodeService, AgentParser
+│       │   ├── Theme/            # NordTheme (Nord palette)
+│       │   └── Resources/        # Assets, entitlements
+│       └── UlkAppTests/
 │
 ├── schemas/                      # JSON Schema (JS ↔ Swift contract)
 │   ├── todo.schema.json
