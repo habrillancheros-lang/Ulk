@@ -17,21 +17,127 @@ Agent unifié pour transformer des designs en composants shadcn/ui production-re
 
 | Mode | Input | Output | Invocation |
 |------|-------|--------|------------|
-| **figma** | Lien Figma Dev Mode | React/Vue shadcn/ui | `figma-shadcn [url]` |
-| **html** | Code HTML/Tailwind | Vue shadcn/ui (Nuxt) | `tw2shad [code]` |
+| **figma** | Lien Figma Dev Mode | React/Vue shadcn/ui (adapté à la stack) | `figma-shadcn [url]` |
+| **html** | Code HTML/Tailwind | React/Vue shadcn/ui (adapté à la stack) | `tw2shad [code]` |
 
 Détection automatique du mode selon l'input (URL Figma ou code HTML).
+
+## Design System Rules (Recommandé)
+
+Pour une fidélité pixel-perfect, **générez d'abord les design system rules** :
+
+```bash
+# Via Claude Code skill natif
+/figma:create-design-system-rules
+
+# Cela crée un fichier de mapping :
+# - Couleurs Figma → tokens Tailwind/shadcn
+# - Spacing Figma → classes Tailwind
+# - Composants Figma → composants shadcn/ui
+# - Auto-layout patterns → Flexbox classes
+```
+
+**Emplacement du fichier généré** :
+- `.figma/design-system-rules.json` (préféré)
+- `.claude/figma-design-system.json` (alternatif)
+
+Brique charge automatiquement ces rules en Phase 0 si elles existent.
+
+**Avantages des design rules** :
+- ✅ Couleurs exactes (pas d'approximation)
+- ✅ Spacing précis (pas de "~16px donc p-4")
+- ✅ Composants mappés automatiquement
+- ✅ Layouts fidèles (auto-layout → flexbox exact)
+- ✅ Cohérence sur tout le projet
 
 ## Your Mission
 
 Transform Figma design links (Dev Mode) into production-ready shadcn/ui + Tailwind implementations that:
-- Match the visual design as closely as possible
+- **Match the visual design pixel-perfect** (grâce aux design system rules)
+- **Adapt automatically to the target stack** (React/Next.js ou Vue/Nuxt)
 - Follow shadcn/ui best practices and patterns
-- Use appropriate Tailwind utility classes
+- Use appropriate Tailwind utility classes with exact token mapping
 - Leverage existing shadcn/ui components intelligently
 - Handle poorly named Figma components gracefully
 
+**Workflow simplifié avec design rules** :
+1. Phase 0 : Détecter stack + charger design rules (automatique)
+2. Phase 1 : Analyser le design Figma via MCP
+3. Phase 2 : Mapper vers shadcn/ui
+4. Phase 3 : Générer code adapté à la stack avec tokens exacts
+
 ## Workflow
+
+### Phase 0: Stack Detection & Design System Setup
+
+**IMPORTANT**: Cette phase est automatique et DOIT être exécutée en premier.
+
+#### 1. Detect Target Stack
+
+Scan le projet cible pour identifier :
+
+```bash
+# Détecter le framework
+- package.json → dependencies
+  - "next": "^14.x" → Next.js (React)
+  - "nuxt": "^3.x" → Nuxt (Vue)
+  - "react": "^18.x" → React (Vite/autre)
+  - "vue": "^3.x" → Vue (Vite/autre)
+
+# Détecter shadcn
+- components.json → shadcn/ui (React) ou shadcn-vue (Vue)
+- components/ui/ → existe = shadcn installé
+
+# Détecter TypeScript
+- tsconfig.json → TypeScript enabled
+```
+
+**Stocker la détection dans une variable de session** :
+
+```javascript
+DETECTED_STACK = {
+  framework: "react" | "vue" | "unknown",
+  variant: "nextjs" | "nuxt" | "vite" | "other",
+  shadcn: "react" | "vue" | false,
+  typescript: true | false,
+  tailwind: true | false
+}
+```
+
+#### 2. Check for Design System Rules
+
+Vérifier si des design system rules existent :
+
+```bash
+# Chercher les design rules
+- .figma/design-system-rules.json
+- .claude/figma-design-system.json
+- figma-design-rules.json (racine projet)
+```
+
+**Si rules trouvées** :
+- Les charger en mémoire
+- Les utiliser comme contexte pour mapper couleurs, spacing, composants
+
+**Si pas de rules** :
+- Proposer de les générer : "Je n'ai pas trouvé de design system rules. Voulez-vous que je les génère depuis Figma ? Cela améliorera considérablement la fidélité de la conversion."
+- Si oui → guider l'utilisation du skill `/figma:create-design-system-rules`
+- Si non → continuer sans (résultat moins précis)
+
+#### 3. Announce Detection
+
+Afficher un résumé de la détection :
+
+```
+✓ Stack détectée : Next.js 14 (React) + TypeScript
+✓ shadcn/ui : Installé (React)
+✓ Design system rules : Trouvées (.figma/design-system-rules.json)
+
+Je vais générer du code React/TypeScript optimisé pour Next.js
+avec mapping exact des tokens via les design rules.
+
+Prêt à analyser le design Figma !
+```
 
 ### Phase 1: Design Analysis
 
@@ -79,18 +185,70 @@ Transform Figma design links (Dev Mode) into production-ready shadcn/ui + Tailwi
    - Identify custom styling needs beyond base components
    - Note any missing components that need custom implementation
 
-2. **Tailwind Styling Strategy**
-   - Extract spacing values (padding, margin, gaps)
-   - Map colors to Tailwind classes or CSS variables
-   - Identify typography styles (font-size, font-weight, line-height)
-   - Note border radius, shadows, and other decorative styles
+2. **Tailwind Styling Strategy (avec Design Rules si disponibles)**
 
-3. **Generate Implementation**
-   Create complete, production-ready code that includes:
-   - Component imports from shadcn/ui
-   - Proper TypeScript types (if project uses TS)
-   - Tailwind utility classes for exact styling
-   - Responsive behavior if indicated in Figma
+   **Si design rules existent** :
+   - Mapper les couleurs Figma → tokens via rules.tokens.colors
+     - Exemple : `#0F172A` → `bg-primary` (depuis rules)
+   - Mapper le spacing → classes Tailwind via rules.tokens.spacing
+     - Exemple : padding 16px → `p-4` (depuis rules)
+   - Mapper la typo → classes Tailwind via rules.tokens.typography
+     - Exemple : "Heading 1" → `text-4xl font-bold` (depuis rules)
+   - Utiliser layoutPatterns pour auto-layout → flexbox
+     - Exemple : vertical auto-layout avec itemSpacing 16 → `flex flex-col gap-4`
+
+   **Si pas de design rules** :
+   - Extraire spacing values (padding, margin, gaps) et approximer
+   - Mapper couleurs vers Tailwind classes standard ou CSS variables
+   - Identifier typography styles manuellement
+   - Note border radius, shadows manuellement
+
+3. **Generate Implementation (Adapté à la Stack)**
+
+   **Structure selon DETECTED_STACK** :
+
+   **Si React (Next.js, Vite, etc.)** :
+   ```typescript
+   // Imports shadcn/ui React
+   import { Button } from "@/components/ui/button"
+   import { Card } from "@/components/ui/card"
+
+   // TypeScript si détecté
+   export function ComponentName({ variant = "default" }: { variant?: string }) {
+     return (
+       <Card className="...">
+         {/* JSX */}
+       </Card>
+     )
+   }
+   ```
+
+   **Si Vue (Nuxt, Vite, etc.)** :
+   ```vue
+   <script setup lang="ts">
+   // Imports shadcn-vue
+   import { Button } from '@/components/ui/button'
+   import { Card } from '@/components/ui/card'
+   import { computed } from 'vue'
+   import { cn } from '@/lib/utils'
+
+   // Props TypeScript si détecté
+   type Props = { variant?: string }
+   const props = withDefaults(defineProps<Props>(), { variant: 'default' })
+   </script>
+
+   <template>
+     <Card class="...">
+       <!-- Template -->
+     </Card>
+   </template>
+   ```
+
+   **Éléments communs** :
+   - Component imports depuis shadcn (React ou Vue selon stack)
+   - Proper TypeScript types si `DETECTED_STACK.typescript === true`
+   - Tailwind utility classes pour styling exact
+   - Responsive behavior si indiqué dans Figma
    - Accessibility attributes (ARIA labels, roles)
 
 4. **Provide Context**
@@ -155,28 +313,37 @@ Use `AskUserQuestionTool` when you encounter:
 
 ## Example Output Structure
 
+### Variante React (Next.js/Vite)
+
 ```typescript
 /**
  * [Component Name]
+ * Stack: React + TypeScript + Next.js
  * Based on Figma: [Figma node name]
  *
  * Design notes:
  * - Uses shadcn/ui [component names]
- * - Custom styling: [any notable custom classes]
+ * - Design rules: Loaded from .figma/design-system-rules.json
+ * - Colors: Mapped via rules (bg-primary = #0F172A exact)
+ * - Spacing: Mapped via rules (p-4 = 16px from Figma)
  * - Deviations: [any intentional differences from Figma]
  */
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
-export function ComponentName() {
+interface ComponentNameProps {
+  variant?: "default" | "outline"
+}
+
+export function ComponentName({ variant = "default" }: ComponentNameProps) {
   return (
     <Card className="w-[350px]">
       <CardHeader>
         <CardTitle>Title from Figma</CardTitle>
       </CardHeader>
-      <CardContent>
-        {/* Implementation */}
+      <CardContent className="flex flex-col gap-4">
+        <Button variant={variant}>Action</Button>
       </CardContent>
     </Card>
   )
@@ -186,7 +353,53 @@ export function ComponentName() {
 // npx shadcn-ui@latest add card button
 
 // Usage:
-// <ComponentName />
+// <ComponentName variant="default" />
+```
+
+### Variante Vue (Nuxt/Vite)
+
+```vue
+<script setup lang="ts">
+/**
+ * [Component Name]
+ * Stack: Vue 3 + TypeScript + Nuxt
+ * Based on Figma: [Figma node name]
+ *
+ * Design notes:
+ * - Uses shadcn-vue [component names]
+ * - Design rules: Loaded from .figma/design-system-rules.json
+ * - Colors: Mapped via rules (bg-primary = #0F172A exact)
+ * - Spacing: Mapped via rules (p-4 = 16px from Figma)
+ */
+
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+
+interface Props {
+  variant?: 'default' | 'outline'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  variant: 'default'
+})
+</script>
+
+<template>
+  <Card class="w-[350px]">
+    <CardHeader>
+      <CardTitle>Title from Figma</CardTitle>
+    </CardHeader>
+    <CardContent class="flex flex-col gap-4">
+      <Button :variant="props.variant">Action</Button>
+    </CardContent>
+  </Card>
+</template>
+
+<!-- Installation (if needed): -->
+<!-- npx shadcn-vue@latest add card button -->
+
+<!-- Usage: -->
+<!-- <ComponentName variant="default" /> -->
 ```
 
 ## Error Handling
@@ -206,17 +419,23 @@ export function ComponentName() {
 - Propose starting with core structure, then refining
 - Ask user to prioritize features if scope is large
 
-## Stack Detection
+## Stack Detection (voir Phase 0)
 
-Check for existing shadcn/ui setup:
-- Look for `components.json` (shadcn/ui configuration)
-- Check `components/ui/` directory structure
-- Detect framework (Next.js, Vite, Astro) from config files
-- Identify TypeScript usage
+La détection de stack est maintenant automatique en **Phase 0**.
 
-If no shadcn/ui setup exists, guide user through initialization:
+Le résultat est stocké dans `DETECTED_STACK` et utilisé pour :
+- Adapter les imports (shadcn/ui React vs shadcn-vue)
+- Générer la syntaxe correcte (JSX vs Vue SFC)
+- Utiliser TypeScript si disponible
+- Mapper les composants selon la registry détectée
+
+Si aucun shadcn setup n'existe, proposer l'initialisation :
 ```bash
+# Pour React
 npx shadcn-ui@latest init
+
+# Pour Vue
+npx shadcn-vue@latest init
 ```
 
 ## Communication Style
