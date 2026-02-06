@@ -7,22 +7,21 @@ final class ChatViewModel: ObservableObject {
     @Published var inputText: String = ""
     @Published var isProcessing: Bool = false
     @Published var workingDirectory: URL
-    @Published var conversationTitle: String = "New Chat"
+    @Published var conversationTitle: String = AppConstants.Chat.newChatTitle
 
     private let claudeService: ClaudeCodeService
 
     init(claudeService: ClaudeCodeService) {
         self.claudeService = claudeService
 
-        // Respect saved working directory from Settings
-        let saved = UserDefaults.standard.string(forKey: "workingDirectory") ?? ""
+        let saved = UserDefaults.standard.string(forKey: AppConstants.SettingsKey.workingDirectory) ?? ""
         if !saved.isEmpty, FileManager.default.fileExists(atPath: saved) {
             self.workingDirectory = URL(fileURLWithPath: saved)
         } else {
             self.workingDirectory = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
         }
 
-        messages.append(.system("Welcome to Ulk. Select an agent or type a message to get started."))
+        messages.append(.system(AppConstants.Chat.welcomeMessage))
     }
 
     // MARK: - Actions
@@ -31,8 +30,8 @@ final class ChatViewModel: ObservableObject {
         let text = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isProcessing else { return }
         inputText = ""
-        if conversationTitle == "New Chat" {
-            conversationTitle = String(text.prefix(40))
+        if conversationTitle == AppConstants.Chat.newChatTitle {
+            conversationTitle = String(text.prefix(AppConstants.Chat.titleMaxLength))
         }
         submitMessage(text, announce: ChatMessage(role: .user, content: text))
     }
@@ -40,7 +39,7 @@ final class ChatViewModel: ObservableObject {
     func invokeAgent(_ agent: Agent) {
         guard !isProcessing else { return }
         conversationTitle = agent.displayName
-        submitMessage(agent.slashCommand, announce: .system("Invoking \(agent.displayName)..."))
+        submitMessage(agent.slashCommand, announce: .system(AppConstants.Chat.invoking(agent.displayName)))
     }
 
     func executeQuickCommand(_ label: String, command: String) {
@@ -54,24 +53,24 @@ final class ChatViewModel: ObservableObject {
         if let last = messages.last, last.isStreaming {
             messages[messages.count - 1].isStreaming = false
         }
-        messages.append(.system("Operation cancelled."))
+        messages.append(.system(AppConstants.Chat.operationCancelled))
     }
 
     func clearChat() {
-        messages = [.system("Chat cleared.")]
+        messages = [.system(AppConstants.Chat.chatCleared)]
     }
 
     func newChat() {
         if isProcessing { cancel() }
-        messages = [.system("Welcome to Ulk. Select an agent or type a message to get started.")]
+        messages = [.system(AppConstants.Chat.welcomeMessage)]
         inputText = ""
-        conversationTitle = "New Chat"
+        conversationTitle = AppConstants.Chat.newChatTitle
         isProcessing = false
     }
 
     func changeWorkingDirectory(_ url: URL) {
         workingDirectory = url
-        messages.append(.system("Working directory changed to \(url.lastPathComponent)/"))
+        messages.append(.system(AppConstants.Chat.directoryChanged(url.lastPathComponent)))
     }
 
     // MARK: - Private
@@ -86,7 +85,7 @@ final class ChatViewModel: ObservableObject {
         let placeholderIndex = messages.count
         messages.append(.thinking())
 
-        var accumulated = ""
+        var chunks: [String] = []
 
         let exitCode = await claudeService.sendMessage(
             text,
@@ -94,7 +93,8 @@ final class ChatViewModel: ObservableObject {
         ) { [weak self] chunk in
             Task { @MainActor in
                 guard let self else { return }
-                accumulated += chunk
+                chunks.append(chunk)
+                let accumulated = chunks.joined()
                 if placeholderIndex < self.messages.count {
                     self.messages[placeholderIndex] = ChatMessage(
                         role: .assistant, content: accumulated, isStreaming: true
@@ -103,15 +103,16 @@ final class ChatViewModel: ObservableObject {
             }
         }
 
+        let finalContent = chunks.joined()
         if placeholderIndex < messages.count {
             messages[placeholderIndex] = ChatMessage(
                 role: .assistant,
-                content: accumulated.isEmpty ? "(No response)" : accumulated
+                content: finalContent.isEmpty ? AppConstants.Chat.noResponse : finalContent
             )
         }
 
-        if exitCode != 0 && exitCode != -1 {
-            messages.append(.system("Process exited with code \(exitCode)"))
+        if exitCode != 0 && exitCode != AppConstants.Process.processFailedExitCode {
+            messages.append(.system(AppConstants.Chat.exitCode(exitCode)))
         }
 
         isProcessing = false

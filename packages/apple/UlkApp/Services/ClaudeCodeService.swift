@@ -22,34 +22,19 @@ final class ClaudeCodeService: ObservableObject {
 
     private var process: Process?
 
-    /// Well-known installation paths for Claude Code on macOS.
-    private static let knownPaths: [String] = {
-        let home = FileManager.default.homeDirectoryForCurrentUser.path
-        return [
-            "/usr/local/bin/claude",
-            "/opt/homebrew/bin/claude",
-            "\(home)/.npm-global/bin/claude",
-            "\(home)/.local/bin/claude",
-            "\(home)/.claude/local/claude",
-            // nvm / fnm managed global installs
-            "\(home)/.nvm/versions/node",  // placeholder, checked via which below
-        ]
-    }()
-
     // MARK: - Status & Updates
 
     func checkStatus() async {
         status.state = .checking
 
-        // Check custom binary path from Settings first
-        let customPath = UserDefaults.standard.string(forKey: "claudeBinaryPath") ?? ""
+        let customPath = UserDefaults.standard.string(forKey: AppConstants.SettingsKey.claudeBinaryPath) ?? ""
         if let path = !customPath.isEmpty ? customPath : await findBinary() {
             status.binaryPath = path
             if let version = await getVersion(binaryPath: path) {
                 status.currentVersion = version
                 status.state = .installed
             } else {
-                status.state = .error("Binary found but could not determine version")
+                status.state = .error(AppConstants.Error.binaryNoVersion)
             }
             if let latest = await fetchLatestVersion() {
                 status.latestVersion = latest
@@ -64,11 +49,11 @@ final class ClaudeCodeService: ObservableObject {
 
     func updateClaudeCode() async {
         status.state = .updating
-        let result = await runBatch("/usr/bin/env", arguments: ["npm", "install", "-g", "@anthropic-ai/claude-code"])
+        let result = await runBatch(AppConstants.Process.envPath, arguments: ["npm", "install", "-g", AppConstants.packageName])
         if result.exitCode == 0 {
             await checkStatus()
         } else {
-            status.state = .error("Update failed")
+            status.state = .error(AppConstants.Error.updateFailed)
         }
     }
 
@@ -94,7 +79,7 @@ final class ClaudeCodeService: ObservableObject {
         let escaped = directory.path.replacingOccurrences(of: "'", with: "'\\''")
         let script = "tell application \"Terminal\"\ndo script \"cd '\(escaped)'\"\nactivate\nend tell"
         let proc = Process()
-        proc.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+        proc.executableURL = URL(fileURLWithPath: AppConstants.Process.osascriptPath)
         proc.arguments = ["-e", script]
         try? proc.run()
     }
@@ -102,16 +87,15 @@ final class ClaudeCodeService: ObservableObject {
     // MARK: - Private
 
     private func findBinary() async -> String? {
-        // 1. Check well-known paths directly (works even in sandboxed apps)
         let fm = FileManager.default
-        for path in Self.knownPaths {
+        for path in AppConstants.Paths.knownBinaryPaths {
             if fm.isExecutableFile(atPath: path) {
                 return path
             }
         }
 
-        // 2. Fall back to `which` using a login shell so PATH is fully populated
-        let r = await runBatch("/bin/zsh", arguments: ["-l", "-c", "which claude"])
+        // Fall back to `which` using a login shell so PATH is fully populated
+        let r = await runBatch(AppConstants.Process.shellPath, arguments: ["-l", "-c", "which claude"])
         let path = r.output.trimmingCharacters(in: .whitespacesAndNewlines)
         if r.exitCode == 0, !path.isEmpty, fm.isExecutableFile(atPath: path) {
             return path
@@ -127,7 +111,7 @@ final class ClaudeCodeService: ObservableObject {
     }
 
     private func fetchLatestVersion() async -> String? {
-        let r = await runBatch("/usr/bin/env", arguments: ["npm", "view", "@anthropic-ai/claude-code", "version"])
+        let r = await runBatch(AppConstants.Process.envPath, arguments: ["npm", "view", AppConstants.packageName, "version"])
         let v = r.output.trimmingCharacters(in: .whitespacesAndNewlines)
         return r.exitCode == 0 && !v.isEmpty ? v : nil
     }
@@ -141,7 +125,7 @@ final class ClaudeCodeService: ObservableObject {
         return proc
     }
 
-    /// Batch mode: collect all output at termination (no data race).
+    /// Batch mode: collect all output at termination.
     private func runBatch(_ executable: String, arguments: [String]) async -> (output: String, exitCode: Int32) {
         await withCheckedContinuation { continuation in
             let proc = makeProcess(executable, arguments: arguments)
@@ -154,11 +138,11 @@ final class ClaudeCodeService: ObservableObject {
                 continuation.resume(returning: (output, proc.terminationStatus))
             }
             do { try proc.run() }
-            catch { continuation.resume(returning: (error.localizedDescription, -1)) }
+            catch { continuation.resume(returning: (error.localizedDescription, AppConstants.Process.processFailedExitCode)) }
         }
     }
 
-    /// Streaming mode: forward chunks via callback, don't track output internally.
+    /// Streaming mode: forward chunks via callback.
     private func runStreaming(
         _ executable: String,
         arguments: [String],
@@ -186,7 +170,7 @@ final class ClaudeCodeService: ObservableObject {
                 try proc.run()
                 self.process = proc
             } catch {
-                continuation.resume(returning: -1)
+                continuation.resume(returning: AppConstants.Process.processFailedExitCode)
             }
         }
     }
