@@ -6,6 +6,7 @@ struct AgentListSection: View {
     let agents: [Agent]
     let selectedAgent: Agent?
     let onSelect: (Agent) -> Void
+    let onDetail: (Agent) -> Void
 
     @State private var isExpanded = true
 
@@ -52,6 +53,28 @@ struct AgentListSection: View {
                         isSelected: selectedAgent?.id == agent.id
                     ) {
                         onSelect(agent)
+                    }
+                    .contextMenu {
+                        Button {
+                            onDetail(agent)
+                        } label: {
+                            Label("About \(agent.displayName)", systemImage: "info.circle")
+                        }
+
+                        Button {
+                            onSelect(agent)
+                        } label: {
+                            Label("Invoke", systemImage: "play.fill")
+                        }
+
+                        Divider()
+
+                        Button {
+                            NSPasteboard.general.clearContents()
+                            NSPasteboard.general.setString(agent.slashCommand, forType: .string)
+                        } label: {
+                            Label("Copy Command", systemImage: "doc.on.doc")
+                        }
                     }
                 }
             }

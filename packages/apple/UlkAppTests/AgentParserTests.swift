@@ -65,6 +65,45 @@ final class AgentParserTests: XCTestCase {
         XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "godspeed", num: 0))?.category, .entryPoint)
     }
 
+    func testAuditorCategorization() {
+        // Agents 5-8 are auditors
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "code-auditor", num: 5))?.category, .auditor)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "a11y-auditor", num: 6))?.category, .auditor)
+        // Agent 16 (frontend-qa), 32 (seo), 35 (visual), 39 (backoffice) are also auditors
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "frontend-qa", num: 16))?.category, .auditor)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "seo-auditor", num: 32))?.category, .auditor)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "visual-auditor", num: 35))?.category, .auditor)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "backoffice-auditor", num: 39))?.category, .auditor)
+    }
+
+    func testWorkflowCategorization() {
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "spec-writer", num: 1))?.category, .workflow)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "todo-generator", num: 2))?.category, .workflow)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "context-generator", num: 9))?.category, .workflow)
+    }
+
+    func testSpecialistCategorization() {
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "robocop", num: 11))?.category, .specialist)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "brique", num: 14))?.category, .specialist)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "blackemperor", num: 18))?.category, .specialist)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "sensei", num: 38))?.category, .specialist)
+    }
+
+    func testAgentSlashCommand() {
+        let agent = AgentParser.parseAgentFile(makeTempAgent(name: "bruce", num: 25))
+        XCTAssertEqual(agent?.slashCommand, "/ulk:agents:bruce")
+    }
+
+    func testAgentIconName() {
+        let agent = AgentParser.parseAgentFile(makeTempAgent(name: "bruce", num: 25))
+        XCTAssertEqual(agent?.iconName, "pawprint.fill")
+    }
+
+    func testUnknownAgentDefaultIcon() {
+        let agent = AgentParser.parseAgentFile(makeTempAgent(name: "unknown-new-agent", num: 99))
+        XCTAssertEqual(agent?.iconName, "cpu")
+    }
+
     private func makeTempAgent(name: String, num: Int) -> URL {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(String(format: "%02d", num))-\(name).md")
         try? "---\nname: \(name)\ndescription: Test\nmodel: opus\n---".write(to: file, atomically: true, encoding: .utf8)

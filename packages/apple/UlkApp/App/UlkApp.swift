@@ -9,7 +9,60 @@ struct UlkApp: App {
         .windowStyle(.titleBar)
         .defaultSize(width: 1100, height: 700)
         .commands {
-            CommandGroup(replacing: .newItem) {}
+            CommandGroup(replacing: .newItem) {
+                Button("New Chat") {
+                    NotificationCenter.default.post(name: .newChat, object: nil)
+                }
+                .keyboardShortcut("n", modifiers: .command)
+
+                Button("Open Project...") {
+                    NotificationCenter.default.post(name: .openProject, object: nil)
+                }
+                .keyboardShortcut("o", modifiers: .command)
+            }
+
+            CommandMenu("Chat") {
+                Button("Clear Chat") {
+                    NotificationCenter.default.post(name: .clearChat, object: nil)
+                }
+                .keyboardShortcut("k", modifiers: .command)
+
+                Divider()
+
+                Button("Cancel Process") {
+                    NotificationCenter.default.post(name: .cancelProcess, object: nil)
+                }
+                .keyboardShortcut(".", modifiers: .command)
+            }
+
+            CommandGroup(after: .sidebar) {
+                Divider()
+
+                Button("Show Chat") {
+                    NotificationCenter.default.post(name: .showChat, object: nil)
+                }
+                .keyboardShortcut("1", modifiers: .command)
+
+                Button("Show Terminal") {
+                    NotificationCenter.default.post(name: .showTerminal, object: nil)
+                }
+                .keyboardShortcut("2", modifiers: .command)
+            }
+        }
+
+        Settings {
+            SettingsView()
         }
     }
+}
+
+// MARK: - Menu Notifications
+
+extension Notification.Name {
+    static let newChat = Notification.Name("ulk.newChat")
+    static let openProject = Notification.Name("ulk.openProject")
+    static let clearChat = Notification.Name("ulk.clearChat")
+    static let cancelProcess = Notification.Name("ulk.cancelProcess")
+    static let showChat = Notification.Name("ulk.showChat")
+    static let showTerminal = Notification.Name("ulk.showTerminal")
 }
