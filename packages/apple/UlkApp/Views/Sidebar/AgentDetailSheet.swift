@@ -61,6 +61,12 @@ struct AgentDetailSheet: View {
                             .background(colorScheme == .dark ? Nord.nord0 : Nord.nord5)
                             .cornerRadius(6)
                     }
+
+                    // Source
+                    HStack(spacing: 6) {
+                        Text("SOURCE").font(.system(size: 10, weight: .semibold)).foregroundColor(Nord.nord3)
+                        sourceBadge
+                    }
                 }
                 .padding(20)
             }
@@ -109,5 +115,21 @@ struct AgentDetailSheet: View {
             Text(agent.category.rawValue).font(.system(size: 9, weight: .medium))
         }
         .foregroundColor(Nord.nord3)
+    }
+
+    private var sourceBadge: some View {
+        let (label, icon): (String, String) = {
+            switch agent.source {
+            case .repository: return ("Repository", "folder.fill")
+            case .installed: return ("Installed (~/.claude/commands/ulk)", "checkmark.circle.fill")
+            case .custom: return ("Custom Command", "person.fill")
+            case .bundled: return ("Built-in", "cube.fill")
+            }
+        }()
+        return HStack(spacing: 4) {
+            Image(systemName: icon).font(.system(size: 9))
+            Text(label).font(.system(size: 10))
+        }
+        .foregroundColor(Nord.nord9)
     }
 }

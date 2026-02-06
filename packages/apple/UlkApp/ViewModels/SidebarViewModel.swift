@@ -7,6 +7,9 @@ final class SidebarViewModel: ObservableObject {
     @Published var searchText: String = ""
     @Published var selectedAgent: Agent?
 
+    /// Number of agents loaded from disk (vs bundled fallback)
+    var loadedFromDisk: Bool { agents.first?.source != .bundled }
+
     var groupedAgents: [(category: AgentCategory, agents: [Agent])] {
         let filtered: [Agent]
         if searchText.isEmpty {
@@ -28,25 +31,34 @@ final class SidebarViewModel: ObservableObject {
     }
 
     func loadAgents() {
+        // Try to find the repository root
         let candidates = [
             URL(fileURLWithPath: FileManager.default.currentDirectoryPath),
             FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Developer/ulk"),
             FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Projects/ulk"),
         ]
 
+        var repositoryRoot: URL?
         for candidate in candidates {
             if FileManager.default.fileExists(atPath: candidate.appendingPathComponent("agents").path) {
-                agents = AgentParser.loadAgents(from: candidate)
-                return
+                repositoryRoot = candidate
+                break
             }
         }
 
-        agents = Self.bundledAgents
+        // Load from all sources (repo + installed + custom commands)
+        let loaded = AgentParser.loadAllAgents(repositoryRoot: repositoryRoot)
+
+        if loaded.isEmpty {
+            agents = Self.bundledAgents
+        } else {
+            agents = loaded
+        }
     }
 
-    // MARK: - Complete bundled agent list (fallback when agents/ directory not found)
+    // MARK: - Complete bundled agent list (fallback when no sources found)
 
-    private static let bundledAgents: [Agent] = [
+    static let bundledAgents: [Agent] = [
         // Entry Points
         Agent(id: "bruce", displayName: "Bruce", description: "Product Manager orchestrator — starts, resumes, or accompanies any project", model: .opus, category: .entryPoint),
         Agent(id: "godspeed", displayName: "Godspeed", description: "Diagnostic sub-agent — scans project, detects stack, classifies state", model: .sonnet, category: .entryPoint),
@@ -92,5 +104,35 @@ final class SidebarViewModel: ObservableObject {
         Agent(id: "analyze-nuxt", displayName: "Analyze Nuxt", description: "In-depth Nuxt analysis: SSR, hydration, Nuxt UI migration", model: .sonnet, category: .analyzer),
         Agent(id: "analyze-spip", displayName: "Analyze SPIP", description: "In-depth SPIP analysis: squelettes, boucles, CVT, plugins", model: .sonnet, category: .analyzer),
         Agent(id: "analyze-swiftui", displayName: "Analyze SwiftUI", description: "In-depth SwiftUI analysis: MVVM, TCA, multi-platform", model: .sonnet, category: .analyzer),
+
+        // Deployment
+        Agent(id: "deploy-vercel", displayName: "Deploy Vercel", description: "Auto-deploy to Vercel: config, env vars, previews, production", model: .sonnet, category: .deploy),
+        Agent(id: "deploy-netlify", displayName: "Deploy Netlify", description: "Auto-deploy to Netlify: config, redirects, headers, serverless functions", model: .sonnet, category: .deploy),
+        Agent(id: "deploy-cloudflare", displayName: "Deploy Cloudflare", description: "Deploy to Cloudflare Pages or Workers with Wrangler", model: .sonnet, category: .deploy),
+        Agent(id: "deploy-docker", displayName: "Deploy Docker", description: "Create Dockerfile and docker-compose.yml, build and deploy containers", model: .sonnet, category: .deploy),
+        Agent(id: "deploy-aws", displayName: "Deploy AWS", description: "Deploy to AWS: S3 + CloudFront or ECS/Elastic Beanstalk", model: .sonnet, category: .deploy),
+
+        // Testing
+        Agent(id: "test-unit", displayName: "Test Unit", description: "Configure and generate unit tests with Jest, Vitest, or native framework", model: .sonnet, category: .test),
+        Agent(id: "test-e2e", displayName: "Test E2E", description: "Configure and run end-to-end tests with Playwright or Cypress", model: .sonnet, category: .test),
+
+        // VPS Infrastructure
+        Agent(id: "orchestrateur-vps", displayName: "Orchestrateur VPS", description: "Coordinates all VPS agents, analyzes requests and delegates", model: .opus, category: .vps),
+        Agent(id: "audit-vps", displayName: "Audit VPS", description: "Complete server analysis: OS, services, resources, security, performance", model: .opus, category: .vps),
+        Agent(id: "securite-vps", displayName: "Securite VPS", description: "Server hardening: SSH, firewall, fail2ban, permissions, updates", model: .opus, category: .vps),
+        Agent(id: "monitoring-vps", displayName: "Monitoring VPS", description: "Install and configure monitoring: uptime, metrics, alerts, dashboards", model: .opus, category: .vps),
+        Agent(id: "docker-vps", displayName: "Docker VPS", description: "Container infrastructure: docker-compose, networks, volumes, images", model: .opus, category: .vps),
+        Agent(id: "reseau-vps", displayName: "Reseau VPS", description: "Network management: DNS, reverse-proxy, TLS certificates, redirects", model: .opus, category: .vps),
+        Agent(id: "backups-vps", displayName: "Backups VPS", description: "Backup setup and verification: auto, rotation, restore tests", model: .opus, category: .vps),
+        Agent(id: "deploiement-vps", displayName: "Deploiement VPS", description: "Application deployment: build, run, update, rollback, migrations", model: .opus, category: .vps),
+        Agent(id: "cicd-vps", displayName: "CI/CD VPS", description: "Continuous integration/deployment: GitHub Actions, GitLab CI, secrets", model: .opus, category: .vps),
+        Agent(id: "incidents-vps", displayName: "Incidents VPS", description: "Incident diagnosis and resolution: services down, 502/503, crashes", model: .opus, category: .vps),
+        Agent(id: "cleanup-vps", displayName: "Cleanup VPS", description: "Server maintenance: Docker images, logs, volumes, caches", model: .opus, category: .vps),
+        Agent(id: "installateur-vps", displayName: "Installateur VPS", description: "Service installation: Ollama, PostgreSQL, MongoDB, Redis, Minio", model: .opus, category: .vps),
+        Agent(id: "migration-vps", displayName: "Migration VPS", description: "Infrastructure transfers: server migration, IP/DNS changes", model: .opus, category: .vps),
+        Agent(id: "documentation-vps", displayName: "Documentation VPS", description: "Technical docs: runbooks, architecture diagrams, service inventory", model: .opus, category: .vps),
+        Agent(id: "environnements-vps", displayName: "Environnements VPS", description: "Environment management: prod/staging/test isolation, .env, access", model: .opus, category: .vps),
+        Agent(id: "couts-ressources-vps", displayName: "Couts Ressources VPS", description: "Resource monitoring: CPU, RAM, disk optimization, saturation alerts", model: .opus, category: .vps),
+        Agent(id: "compliance-vps", displayName: "Compliance VPS", description: "Compliance: GDPR, access audit, traceability, log retention, encryption", model: .opus, category: .vps),
     ]
 }
