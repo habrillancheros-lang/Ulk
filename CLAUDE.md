@@ -51,8 +51,11 @@ gh run list --workflow=deploy.yml
 
 The `agents/` directory contains specialized AI agents that can be invoked as needed:
 
-**Workflow Agents (00-39):**
-- `00-godspeed.md` - Entry point: analyzes project state and suggests relevant agents/actions
+**Primary Entry Point:**
+- `25-bruce.md` - **Main entry point** (`/ulk:agents:bruce` or just `"bruce"`): Product Manager orchestrator that starts, resumes, or accompanies any project. Diagnoses state via Godspeed, then orchestrates all agents.
+
+**Sub-Agents & Specialists (00-39):**
+- `00-godspeed.md` - Diagnostic sub-agent: scans project, detects stack, classifies state, returns structured report. Called by Bruce automatically.
 - `01-spec-writer.md` - Analyzes projects to generate comprehensive docs/spec.md files (supports all stacks)
 - `02-todo-generator.md` - Creates actionable TODO lists from specifications
 - `03-sync-local.md` - Synchronizes LOCAL documentation (spec, CLAUDE, README)
@@ -69,7 +72,6 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `18-blackemperor.md` - **Unified orchestrator**: 4 modes (audit, legacy, release, ship)
 - `21-notion-importer.md` - Imports Notion page with links → generates spec_notion.md + todo_notion.md in /docs
 - `24-brigitte.md` - **Unified comms + sync**: friendly communications for non-tech teams AND bidirectional Notion/Linear sync
-- `25-c3po.md` - Product Manager orchestrator: transforms ideas into projects (spec → todo → tasks → audits)
 - `26-picsou.md` - Hosting cost estimator: analyzes infrastructure, compares providers, generates cost reports
 - `27-steve.md` - **Unified Apple orchestrator**: audits web projects, designs API, AND generates SwiftUI starter kit
 - `28-svg-analyzer.md` - Analyzes React/Next.js projects, inventories pages and shadcn/ui components, generates SVG
@@ -82,6 +84,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `37-beetlejuice.md` - Markdown to Notion QA: transforms Markdown into enriched Notion databases
 - `38-sensei.md` - Learning/explaining agent: explains code, generates ASCII diagrams and HTML visualizations
 - `39-backoffice-auditor.md` - Back Office consistency auditor: Next.js (App Router) + Shadcn UI expert, audits UX/UI coherence, proposes standardization plans
+- `40-astride.md` - Snobisme de combat: sarcastic code review, real-life advice with bad faith, consultant parody. Always gives excellent advice wrapped in contempt.
 
 **Stack Analyzers (10-analyze/):**
 - `10-analyze/astro.md` - In-depth Astro analysis (Islands, Content Collections)
@@ -123,16 +126,18 @@ The uninstaller removes:
 - `~/.claude/commands/woodman` - Legacy installation (if present)
 - `~/.claude/commands/wm` - Legacy installation (if present)
 
-Once installed, invoke agents anywhere with:
+Once installed, invoke the main entry point anywhere:
+```
+/ulk:agents:bruce              # Main entry point — start, resume, or manage any project
+```
+
+Bruce can route to any specialist. You can also invoke agents directly:
 ```
 /ulk:agents:spec-writer
 /ulk:agents:todo-generator
-/ulk:agents:godspeed
 /ulk:agents:robocop
-/ulk:agents:notion-importer
 /ulk:agents:brique             # Figma OR HTML → shadcn/ui
 /ulk:agents:blackemperor       # Unified orchestrator (audit, legacy, release, ship)
-/ulk:agents:c3po
 /ulk:agents:steve              # Unified Apple (API + SwiftUI)
 /ulk:agents:brigitte           # Unified comms + Notion/Linear sync
 /ulk:agents:frontend-qa        # Unified frontend (full, landing, shadcn)
@@ -251,70 +256,65 @@ The `agents/` directory contains markdown-based agent definitions with:
 
 Agents use `AskUserQuestionTool` for interactive information gathering and adapt their approach based on detected project patterns.
 
-**Common Workflows**:
+**Primary Workflow — Bruce as entry point**:
 ```bash
-# Setup new project
-"Generate a spec" → "Generate todo" → "Sync with Linear"
+# Start any session (Bruce auto-detects project state via Godspeed diagnostic)
+"bruce" → scans project → adapts: Start (new) / Resume (existing) / Revival (legacy) / Ship (ready)
 
-# Development session
-"What's the next task?" → "Continue" → "Report progress"
+# New project: idea → production
+"bruce" → Discovery → spec-writer → todo-generator → task-runner → audits → sync → finalize
 
+# Resume existing project
+"bruce" → diagnostic → shows status + progress → "next" to continue tasks
+
+# Quick commands via Bruce
+"go"        → launch most logical action based on context
+"status"    → re-run Godspeed diagnostic
+"next"      → next task
+"fix"       → robocop
+"audit"     → code-auditor
+"audit all" → parallel audits (code + perf + a11y + seo)
+"ship"      → blackemperor mode=ship
+"gogogo"    → blackemperor turbo mode
+"sync"      → brigitte (Notion/Linear)
+"help"      → list all available agents
+```
+
+**Direct agent invocation (bypassing Bruce)**:
+```bash
 # Error fixing
 "Fix this error: [error message]" → robocop diagnoses and fixes
 "Fix GitHub issue #42" → robocop reads, fixes, verifies, closes issue
 
 # Unified orchestrator (4 modes)
-"Audit complet" → orchestrator mode=audit: spec, code, perf, a11y, todo
-"Legacy revival" → orchestrator mode=legacy: spec, audit, simplify, fix, doc
-"Pre-release check" → orchestrator mode=release: audits, tests → GO/NO-GO
-"Ship it!" → orchestrator mode=ship: simplify, doc, sync, release
-
-# Pre-release checks (manual)
-"Audit performance" → "Audit accessibility" → "Audit code"
+"Audit complet" → blackemperor mode=audit
+"Legacy revival" → blackemperor mode=legacy
+"Pre-release check" → blackemperor mode=release → GO/NO-GO
+"Ship it!" → blackemperor mode=ship
 
 # Import from Notion
-"Import from Notion" → notion-importer extracts page + links → generates spec_notion.md + todo_notion.md
-"Import + sync to Linear" → notion-importer then brigitte sync
+"Import from Notion" → notion-importer extracts page + links
 
 # Hosting cost estimation
-"Combien ça coûte ?" → picsou scans infrastructure, compares providers, generates report
-"Estime les coûts" → picsou analyzes stack + DB + services → docs/reports/estimation-couts.md
+"Combien ça coûte ?" → picsou scans infrastructure, compares providers
 
 # Apple API
-"API Apple" → steve audits web project, designs API, documents endpoints for Apple platforms parity
-"Connecter une app Apple" → steve scans features, proposes API architecture, generates docs/api/
-"steve" → complete workflow: API design + SwiftUI starter kit generation (unified agent)
+"steve" → API design + SwiftUI starter kit generation
 
-# Context hygiene (gandalf)
-"gandalf" → health check: context %, focus, external state → recommendations
-"gandalf status" → quick context evaluation
-"gandalf save" → persist state before /clear
-"gandalf rules" → best practices reminder
+# Context hygiene
+"gandalf" → health check: context %, focus, external state
 
-# Learning mode (sensei)
-"sensei" → interactive learning mode with level adaptation
-"Explique ce fichier" → detailed explanation with ASCII diagrams
-"Diagramme architecture" → generates ASCII architecture diagram
-"Génère une visualisation HTML" → creates interactive HTML page
-"Explique cette PR" → structured PR explanation
-"Apprends-moi React Query" → tutorial adapted to user level
+# Learning mode
+"sensei" → interactive learning with ASCII diagrams and HTML visualizations
 
-# Plan mode (Boris Cherny tip)
-"plan mode" or shift+tab → activate planning before implementation
-"Révise ce plan comme un Staff Engineer" → critical review of plan
-"Retour au plan" → stop and return to planning if implementation deviates
+# Plan mode
+"plan" → activate planning before implementation
 
-# Parallel work (Boris Cherny tip)
-"parallel" → shows git worktree setup for parallel Claude sessions
-"worktree setup" → guides creating multiple worktrees for parallel work
+# Parallel work
+"parallel" → git worktree setup for parallel Claude sessions
 
 # Agent Teams (experimental)
-"team" → shows Agent Teams setup and use cases
-"Create an agent team" → spawns coordinated team of Claude instances
-"audit with agent team" → parallel audit with inter-reviewer communication
-
-# Maintenance
-"Sync with Notion and Linear" → "Where are we?"
+"team" → coordinated team of Claude instances
 ```
 
 ## Key Files & Responsibilities
@@ -685,7 +685,7 @@ Have them challenge each other's findings."
 
 **Limitations:** No session resumption for teammates, one team per session, no nested teams, split panes require tmux/iTerm2.
 
-Orchestrators (blackemperor, c3po) support Agent Teams for their parallel phases.
+Orchestrators (blackemperor, bruce) support Agent Teams for their parallel phases.
 
 ### Voice Dictation
 

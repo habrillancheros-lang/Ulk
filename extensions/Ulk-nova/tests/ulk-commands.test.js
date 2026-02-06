@@ -128,11 +128,11 @@ describe('UlkCommandsManager', () => {
             const calls = [];
             ulkCommands.onExecute((data) => calls.push(data));
 
-            ulkCommands.executeCommand('c3po');
+            ulkCommands.executeCommand('bruce');
 
             expect(calls.length).toBe(1);
-            expect(calls[0].id).toBe('c3po');
-            expect(calls[0].cmdString).toBe('/ulk:agents:c3po');
+            expect(calls[0].id).toBe('bruce');
+            expect(calls[0].cmdString).toBe('/ulk:agents:bruce');
         });
 
         it('devrait permettre de désinscrire un callback', () => {
@@ -194,7 +194,7 @@ describe('UlkCommandsManager', () => {
             'task-runner',
             'code-auditor',
             'robocop',
-            'c3po',
+            'bruce',
             'godspeed',
             'pre-release'
         ];

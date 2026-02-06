@@ -46,7 +46,7 @@ model: opus | sonnet
 | **blackemperor** | `18-blackemperor.md` | opus | Unified orchestrator: 4 modes (audit, legacy, release, ship) + Agent Teams support |
 | **notion-importer** | `21-notion-importer.md` | opus | Import Notion page + links → generates spec_notion.md + todo_notion.md in /docs (unidirectional) |
 | **brigitte** | `24-brigitte.md` | sonnet | Communications bienveillantes + bidirectional Notion/Linear sync |
-| **c3po** | `25-c3po.md` | opus | Product Manager orchestrator - transforms ideas into structured projects by orchestrating all agents (spec, todo, tasks, audits) |
+| **bruce** | `25-bruce.md` | opus | Point d'entrée principal ulk - Product Manager orchestrator that starts, resumes, or accompanies any project via Godspeed diagnostic |
 | **picsou** | `26-picsou.md` | opus | Hosting cost estimator - analyzes infrastructure, compares providers, generates cost reports |
 | **steve** | `27-steve.md` | opus | Unified Apple orchestrator: audit web → API design → documentation + SwiftUI starter kit |
 | **svg-analyzer** | `28-svg-analyzer.md` | opus | Analyzes React/Next.js projects, inventories all pages and shadcn/ui components, generates SVG mockups via Shad2SVG API |
@@ -272,7 +272,7 @@ Agents follow `update-protocol.md` to avoid file conflicts:
   → Runs: code-simplifier → sync-local → context-generator → release
   → Generates: clean code + updated docs + release
 
-"J'ai une idée de projet" → c3po (25)
+"J'ai une idée de projet" → bruce (25)
   → Discovery: comprend l'idée, pose des questions
   → Runs: spec-writer → todo-generator → task-runner → audits
   → Accompanies: from idea to implementation with checkpoints
@@ -568,7 +568,7 @@ robocop (11) → fix compilation errors
 - **opus** (16 agents): Complex analysis requiring deep reasoning
   - 01-spec-writer, 05-code-auditor, 11-robocop, 14-brique, 17-code-simplifier
   - 18-blackemperor (unified orchestrator, 4 modes)
-  - 21-notion-importer, 25-c3po, 26-picsou, 27-steve, 28-svg-analyzer
+  - 21-notion-importer, 25-bruce, 26-picsou, 27-steve, 28-svg-analyzer
   - 31-ranma, 32-seo-auditor, 35-visual-auditor, 36-marketing-maestro
 
 - **sonnet** (24 agents): Structured tasks, automation, performance optimization
