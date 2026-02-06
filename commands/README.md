@@ -46,8 +46,6 @@ Dans Claude Code, invoquez les agents avec :
 | `context-generator` | Génère llm.txt (15K chars) |
 | `robocop` | Détective et fixeur d'erreurs (runtime, compilation, tests, linting) |
 | `documentalist` | Gère /docs - organisation, nettoyage, frontmatter |
-| `brique` | Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue) |
-| `frontend-qa` | Audit frontend UX/UI (full, landing, shadcn) |
 | `code-simplifier` | Simplifie et réduit la complexité |
 | `blackemperor` | Orchestrateur unifié 5 modes : audit, legacy, release, review, ship |
 | `notion-importer` | Import page Notion + liens → spec_notion.md + todo_notion.md |
@@ -56,16 +54,12 @@ Dans Claude Code, invoquez les agents avec :
 | `godspeed` | Sous-agent diagnostic : scan projet, détecte stack, classifie état |
 | `picsou` | Estimation coûts d'hébergement multi-providers |
 | `steve` | API mobile + SwiftUI : audit web → API → starter kit |
-| `svg-analyzer` | Analyse React/Next.js → inventaire pages/composants → génère SVG via Shad2SVG |
 | `ranma` | Planificateur de migration (WP→SPIP, Next→Nuxt, etc.) |
 | `seo-auditor` | Audit SEO & GEO (technique, on-page, AI citations) |
-| `pencil-generator` | Analyse Next.js → génère fichiers .pen pour Pencil (pages, layouts, tokens) |
 | `gandalf` | Context guardian (hygiène de session, discipline) |
-| `visual-auditor` | Audit visuel via Chrome DevTools MCP |
 | `marketing-maestro` | Marketing showcase : CRO, copywriting |
 | `beetlejuice` | Markdown → Notion QA |
 | `sensei` | Mode apprentissage : explications, diagrammes, visualisations |
-| `backoffice-auditor` | Audit cohérence Back Office (Next.js + Shadcn) |
 | `astride` | Snobisme de combat : code review sarcastique, conseils en vraie vie |
 
 ### Analyzers (`/ulk:analyze:*`)
@@ -87,6 +81,18 @@ Dans Claude Code, invoquez les agents avec :
 | `cloudflare` | Cloudflare Pages + Workers |
 | `docker` | Docker containerization + docker-compose |
 | `aws` | AWS (S3+CloudFront, ECS, Elastic Beanstalk) |
+
+### Frontend (`/ulk:frontend:*`)
+
+| Agent | Description |
+|-------|-------------|
+| `orchestrateur` | Orchestrateur frontend - route vers le bon agent |
+| `brique` | Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue) |
+| `frontend-qa` | Audit frontend UX/UI (full, landing, shadcn) |
+| `visual-auditor` | Audit visuel via Chrome DevTools MCP |
+| `backoffice-auditor` | Audit cohérence Back Office (Next.js + Shadcn) |
+| `svg-analyzer` | Analyse React/Next.js → inventaire pages/composants → génère SVG via Shad2SVG |
+| `pencil-generator` | Analyse Next.js → génère fichiers .pen pour Pencil (pages, layouts, tokens) |
 
 ### Test (`/ulk:test:*`)
 
@@ -120,29 +126,36 @@ code-simplifier → sync-local → context-generator → release
 
 ```
 commands/
-├── agents/           # Agents workflow (31 agents)
+├── agents/           # Agents workflow (25 agents)
 │   ├── spec-writer.md
 │   ├── todo-generator.md
 │   ├── blackemperor.md    # Unified orchestrator (5 modes)
-│   ├── brique.md          # Figma/HTML → shadcn/ui
 │   ├── bruce.md           # Point d'entrée principal ulk
 │   ├── steve.md           # API mobile + SwiftUI
 │   ├── gandalf.md         # Context guardian
 │   ├── sensei.md          # Learning mode
 │   └── ...
-├── analyze/          # Stack analyzers
+├── analyze/          # Stack analyzers (5)
 │   ├── nuxt.md
 │   ├── next.md
 │   ├── astro.md
 │   ├── spip.md
 │   └── swiftui.md
-├── deploy/           # Deployment agents
+├── deploy/           # Deployment agents (5)
 │   ├── vercel.md
 │   ├── netlify.md
 │   ├── cloudflare.md
 │   ├── docker.md
 │   └── aws.md
-├── test/             # Test agents
+├── frontend/         # Frontend agents (7)
+│   ├── orchestrateur.md   # Frontend orchestrator
+│   ├── brique.md          # Figma/HTML → shadcn/ui
+│   ├── frontend-qa.md     # Audit frontend UX/UI
+│   ├── visual-auditor.md  # Audit visuel Chrome DevTools
+│   ├── backoffice-auditor.md  # Audit cohérence BO
+│   ├── svg-analyzer.md    # SVG mockup generator
+│   └── pencil-generator.md    # Next.js → .pen files
+├── test/             # Test agents (2)
 │   ├── unit.md
 │   └── e2e.md
 └── README.md

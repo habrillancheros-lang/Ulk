@@ -40,8 +40,6 @@ model: opus | sonnet
 | **context-generator** | `09-context-generator.md` | sonnet | Generate llm.txt snapshot (15K chars max) for instant LLM onboarding |
 | **robocop** | `11-robocop.md` | opus | Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues |
 | **documentalist** | `13-documentalist.md` | sonnet | Manage /docs folder - organize, clean, validate frontmatter, maintain documentation structure |
-| **brique** | `14-brique.md` | opus | Figma OR HTML/Tailwind → shadcn/ui components (React/Vue) |
-| **frontend-qa** | `16-frontend-qa.md` | sonnet | Unified frontend QA: 3 modes (full audit, landing page, shadcn deep audit) |
 | **code-simplifier** | `17-code-simplifier.md` | opus | Audit de simplification du codebase complet, puis applique via le plugin officiel code-simplifier |
 | **blackemperor** | `18-blackemperor.md` | opus | Unified orchestrator: 4 modes (audit, legacy, release, ship) + Agent Teams support |
 | **notion-importer** | `21-notion-importer.md` | opus | Import Notion page + links → generates spec_notion.md + todo_notion.md in /docs (unidirectional) |
@@ -49,16 +47,24 @@ model: opus | sonnet
 | **bruce** | `25-bruce.md` | opus | Point d'entrée principal ulk - Product Manager orchestrator that starts, resumes, or accompanies any project via Godspeed diagnostic |
 | **picsou** | `26-picsou.md` | opus | Hosting cost estimator - analyzes infrastructure, compares providers, generates cost reports |
 | **steve** | `27-steve.md` | opus | Unified Apple orchestrator: audit web → API design → documentation + SwiftUI starter kit |
-| **svg-analyzer** | `28-svg-analyzer.md` | opus | Analyzes React/Next.js projects, inventories all pages and shadcn/ui components, generates SVG mockups via Shad2SVG API |
 | **ranma** | `31-ranma.md` | opus | Migration planner - analyzes source, plans migration to target stack |
 | **seo-auditor** | `32-seo-auditor.md` | opus | SEO & GEO audit - technical, on-page, performance, AI citations |
-| **pencil-generator** | `33-pencil-generator.md` | sonnet | Analyzes Next.js → generates .pen files with design tokens for Pencil |
 | **gandalf** | `34-gandalf.md` | sonnet | Context guardian - session hygiene, discipline, context rot prevention |
-| **visual-auditor** | `35-visual-auditor.md` | opus | Visual audit via Chrome DevTools MCP: screenshots, DOM/CSS, visual performance |
 | **marketing-maestro** | `36-marketing-maestro.md` | opus | Marketing orchestrator for showcase sites: CRO, copywriting, digital presence |
 | **beetlejuice** | `37-beetlejuice.md` | sonnet | Markdown → Notion QA: transforms Markdown into enriched Notion databases |
 | **sensei** | `38-sensei.md` | sonnet | Learning/explaining agent: code explanations, ASCII diagrams, HTML visualizations |
-| **backoffice-auditor** | `39-backoffice-auditor.md` | sonnet | Back Office consistency auditor: Next.js App Router + Shadcn UI, UX/UI standardization |
+
+### Frontend Agents (15-frontend/)
+
+| Agent | File | Model | Purpose |
+|-------|------|-------|---------|
+| **frontend-orchestrateur** | `15-frontend/00-orchestrateur.md` | sonnet | Frontend orchestrator - coordinates all frontend agents, provides unified entry point |
+| **brique** | `15-frontend/01-brique.md` | opus | Figma OR HTML/Tailwind → shadcn/ui components (React/Vue) |
+| **frontend-qa** | `15-frontend/02-frontend-qa.md` | sonnet | Unified frontend QA: 3 modes (full audit, landing page, shadcn deep audit) |
+| **visual-auditor** | `15-frontend/03-visual-auditor.md` | opus | Visual audit via Chrome DevTools MCP: screenshots, DOM/CSS, visual performance |
+| **backoffice-auditor** | `15-frontend/04-backoffice-auditor.md` | sonnet | Back Office consistency auditor: Next.js App Router + Shadcn UI, UX/UI standardization |
+| **svg-analyzer** | `15-frontend/05-svg-analyzer.md` | opus | Analyzes React/Next.js projects, inventories all pages and shadcn/ui components, generates SVG mockups via Shad2SVG API |
+| **pencil-generator** | `15-frontend/06-pencil-generator.md` | sonnet | Analyzes Next.js → generates .pen files with design tokens for Pencil |
 
 ### Stack Analyzers (10-analyze/)
 
@@ -105,19 +111,19 @@ Test automation agents for unit and E2E testing:
 
 **See**: `12-test/README.md` for complete documentation.
 
-### Frontend QA Checklists (16-frontend-qa/)
+### Frontend QA Checklists (15-frontend/checklists/)
 
 Reference checklists for comprehensive frontend quality assurance:
 
 | Checklist | File | Focus |
 |-----------|------|-------|
-| **ux-checklist** | `16-frontend-qa/ux-checklist.md` | Navigation, user flows, accessibility, interactions, mobile |
-| **ui-checklist** | `16-frontend-qa/ui-checklist.md` | Visual consistency, typography, colors, spacing, dark mode |
-| **tailwind-checklist** | `16-frontend-qa/tailwind-checklist.md` | Configuration, class patterns, responsive, performance, v4 |
-| **shadcn-checklist** | `16-frontend-qa/shadcn-checklist.md` | Setup, component usage, theming, accessibility compliance |
-| **code-checklist** | `16-frontend-qa/code-checklist.md` | Architecture, components, state, naming, TypeScript, patterns |
+| **ux-checklist** | `15-frontend/checklists/ux-checklist.md` | Navigation, user flows, accessibility, interactions, mobile |
+| **ui-checklist** | `15-frontend/checklists/ui-checklist.md` | Visual consistency, typography, colors, spacing, dark mode |
+| **tailwind-checklist** | `15-frontend/checklists/tailwind-checklist.md` | Configuration, class patterns, responsive, performance, v4 |
+| **shadcn-checklist** | `15-frontend/checklists/shadcn-checklist.md` | Setup, component usage, theming, accessibility compliance |
+| **code-checklist** | `15-frontend/checklists/code-checklist.md` | Architecture, components, state, naming, TypeScript, patterns |
 
-**See**: `16-frontend-qa/README.md` for complete documentation.
+**See**: `15-frontend/checklists/README.md` for complete documentation.
 
 ## Shared Architecture (_shared/)
 
@@ -128,7 +134,7 @@ The `_shared/` directory contains common templates and protocols used across age
 | File | Purpose | Used By |
 |------|---------|---------|
 | `_shared/base-rules.md` | Common rules, formats, conventions, scoring | All agents |
-| `_shared/auditor-base.md` | Report template, scoring system, spec/todo update protocol | Auditor agents (05, 06, 07, 16, 32, 35, 39) |
+| `_shared/auditor-base.md` | Report template, scoring system, spec/todo update protocol | Auditor agents (05, 06, 07, 15-frontend/02, 15-frontend/03, 15-frontend/04, 32) |
 | `_shared/stack-detection.md` | Stack detection commands and output format | Agents doing project analysis (01, 05, 06, 07) |
 | `_shared/context-protocol.md` | Inter-agent context passing protocol | Orchestrators (18, 25, 27) |
 | `_shared/update-protocol.md` | Incremental document update rules | All agents modifying spec.md/todo.md |

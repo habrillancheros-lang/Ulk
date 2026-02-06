@@ -305,31 +305,31 @@ Generate report in docs/audits/audit-seo-YYYYMMDD.md.
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
-#### visual-auditor (35) — Audit visuel
+#### visual-auditor (15-frontend/03) — Audit visuel
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/35-visual-auditor.md then follow its instructions
+Prompt: "Read agents/15-frontend/03-visual-auditor.md then follow its instructions
 to perform a visual audit via Chrome DevTools MCP.
 Generate report in docs/audits/audit-visual-YYYYMMDD.md.
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
-#### frontend-qa (16) — QA frontend
+#### frontend-qa (15-frontend/02) — QA frontend
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/16-frontend-qa.md then follow its instructions
+Prompt: "Read agents/15-frontend/02-frontend-qa.md then follow its instructions
 to perform a frontend QA audit. Mode: [full/landing/shadcn].
 Generate report in docs/audits/audit-frontend-YYYYMMDD.md.
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
-#### backoffice-auditor (39) — Cohérence Back Office
+#### backoffice-auditor (15-frontend/04) — Cohérence Back Office
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/39-backoffice-auditor.md then follow its instructions
+Prompt: "Read agents/15-frontend/04-backoffice-auditor.md then follow its instructions
 to audit Back Office consistency (Next.js + Shadcn UI).
 Generate report in docs/audits/audit-backoffice-YYYYMMDD.md.
 CONTEXTE PROJET: [bloc contexte]"
@@ -355,11 +355,11 @@ to audit code complexity and propose simplifications.
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
-#### brique (14) — Design → Code
+#### brique (15-frontend/01) — Design → Code
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/14-brique.md then follow its instructions
+Prompt: "Read agents/15-frontend/01-brique.md then follow its instructions
 to convert [Figma/HTML/Tailwind] to shadcn/ui components.
 Source: [URL ou fichier]. Target framework: [React/Vue].
 CONTEXTE PROJET: [bloc contexte]"
@@ -474,20 +474,20 @@ From: [stack source]. To: [stack cible].
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
-#### svg-analyzer (28) — Maquettes SVG
+#### svg-analyzer (15-frontend/05) — Maquettes SVG
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/28-svg-analyzer.md then follow its instructions
+Prompt: "Read agents/15-frontend/05-svg-analyzer.md then follow its instructions
 to inventory pages and components, generate SVG maquettes.
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
-#### pencil-generator (33) — Next.js → Pencil
+#### pencil-generator (15-frontend/06) — Next.js → Pencil
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/33-pencil-generator.md then follow its instructions
+Prompt: "Read agents/15-frontend/06-pencil-generator.md then follow its instructions
 to analyze Next.js pages/layouts and generate .pen files with design tokens.
 CONTEXTE PROJET: [bloc contexte]"
 ```

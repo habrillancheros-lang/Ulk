@@ -42,8 +42,8 @@ Agents modifiés : 4 agents principaux + 7 agents VPS = **11 agents opus → son
 | 09 | context-generator | sonnet | **OK** | Synthèse 15K chars. Travail de compression, pas de raisonnement profond. |
 | 11 | robocop | opus | **OK** | Diagnostic et correction de bugs variés. Requiert du raisonnement causal, compréhension de contexte, et capacité à écrire des correctifs fiables. |
 | 13 | documentalist | sonnet | **OK** | Organisation et nettoyage de docs. Tâche structurée. |
-| 14 | brique | opus | **OK** | Transformation Figma/HTML → composants shadcn/ui. Requiert compréhension de design systems et mapping intelligent. |
-| 16 | frontend-qa | sonnet | **DISCUTABLE** | 3 modes d'audit dont "shadcn deep audit" qui demande une expertise pointue. Le mode full audit requiert aussi une vision systémique. Opus améliorerait la qualité des recommandations. |
+| 15-frontend/01 | brique | opus | **OK** | Transformation Figma/HTML → composants shadcn/ui. Requiert compréhension de design systems et mapping intelligent. |
+| 15-frontend/02 | frontend-qa | sonnet | **DISCUTABLE** | 3 modes d'audit dont "shadcn deep audit" qui demande une expertise pointue. Le mode full audit requiert aussi une vision systémique. Opus améliorerait la qualité des recommandations. |
 | 17 | code-simplifier | opus | **OK** | Identification d'opportunités de simplification. Requiert jugement architectural. |
 | 18 | blackemperor | opus | **OK** | Orchestrateur 5 modes. Décisions de routage et coordination complexes. |
 | 21 | notion-importer | sonnet | **OK** | Import unidirectionnel, transformation structurée. |
@@ -51,16 +51,16 @@ Agents modifiés : 4 agents principaux + 7 agents VPS = **11 agents opus → son
 | 25 | bruce | opus | **OK** | Orchestrateur principal, diagnostic d'état, routing entre agents. Cerveau du système. |
 | 26 | picsou | ~~opus~~ **sonnet** | **CHANGÉ** | Estimation de coûts basée sur des grilles de prix connues. Comparaison structurée entre providers. Lookup + calcul, pas de raisonnement profond. |
 | 27 | steve | opus | **OK** | Design d'API multi-plateforme Apple + génération SwiftUI. Requiert expertise architecturale. |
-| 28 | svg-analyzer | ~~opus~~ **sonnet** | **CHANGÉ** | Inventaire de pages/composants + appels API Shad2SVG. Scan structuré + construction de payloads API. |
 | 31 | ranma | opus | **OK** | Planification de migration technologique. Requiert une compréhension profonde de deux écosystèmes et des stratégies de migration. |
 | 32 | seo-auditor | sonnet | **OK** | Audit basé sur des critères normés (meta, schema.org, Core Web Vitals). Checklists objectives. |
-| 33 | pencil-generator | ~~opus~~ **sonnet** | **CHANGÉ** | Scan Next.js + génération de fichiers .pen. Cartographie et mapping structuré. |
 | 34 | gandalf | sonnet | **OK** | Monitoring de contexte, rappels de bonnes pratiques. Tâche simple et bien définie. |
-| 35 | visual-auditor | opus | **OK** | Audit visuel via Chrome DevTools MCP. Requiert interprétation de screenshots et analyse DOM/CSS croisée. |
+| 15-frontend/03 | visual-auditor | opus | **OK** | Audit visuel via Chrome DevTools MCP. Requiert interprétation de screenshots et analyse DOM/CSS croisée. |
 | 36 | marketing-maestro | opus | **DISCUTABLE** | CRO + copywriting + analytics. Le copywriting et l'analyse conversion bénéficient d'opus, mais le setup analytics et l'audit technique pourraient être sonnet. Opus reste justifiable pour la qualité du copywriting. |
 | 37 | beetlejuice | sonnet | **OK** | Transformation MD → Notion. Mapping structuré. |
 | 38 | sensei | opus | **DISCUTABLE** | Explication pédagogique. La qualité pédagogique d'opus est supérieure (meilleurs analogies, meilleures visualisations), mais pour des explications basiques sonnet suffit. Opus se justifie si on veut une pédagogie de haut niveau. |
-| 39 | backoffice-auditor | opus | **OK** | Audit de cohérence UX/UI nécessitant une vision systémique sur l'ensemble du back-office. |
+| 15-frontend/04 | backoffice-auditor | opus | **OK** | Audit de cohérence UX/UI nécessitant une vision systémique sur l'ensemble du back-office. |
+| 15-frontend/05 | svg-analyzer | ~~opus~~ **sonnet** | **CHANGÉ** | Inventaire de pages/composants + appels API Shad2SVG. Scan structuré + construction de payloads API. |
+| 15-frontend/06 | pencil-generator | ~~opus~~ **sonnet** | **CHANGÉ** | Scan Next.js + génération de fichiers .pen. Cartographie et mapping structuré. |
 | 40 | astride | ~~opus~~ **sonnet** | **CHANGÉ** | Code review sarcastique en français. Les conseils techniques sont structurés, sonnet avec un bon prompt produit des résultats comparables. |
 
 ### Stack Analyzers (10-analyze/)
@@ -127,8 +127,8 @@ Agents modifiés : 4 agents principaux + 7 agents VPS = **11 agents opus → son
 
 **Agents principaux (4) :**
 - `26-picsou.md` — lookup structuré, pas de raisonnement profond
-- `28-svg-analyzer.md` — scan + appels API = workflow mécanique
-- `33-pencil-generator.md` — cartographie + mapping structuré
+- `15-frontend/05-svg-analyzer.md` — scan + appels API = workflow mécanique
+- `15-frontend/06-pencil-generator.md` — cartographie + mapping structuré
 - `40-astride.md` — conseils techniques structurés, sonnet suffit
 
 **Agents VPS (7) :**
@@ -147,7 +147,7 @@ Agents modifiés : 4 agents principaux + 7 agents VPS = **11 agents opus → son
 | Agent | Modèle | Raison de ne pas changer |
 |-------|--------|--------------------------|
 | **04-task-runner** | sonnet | Volume élevé d'utilisation justifie sonnet |
-| **16-frontend-qa** | sonnet | 2/3 modes OK en sonnet |
+| **15-frontend/02-frontend-qa** | sonnet | 2/3 modes OK en sonnet |
 | **36-marketing-maestro** | opus | Copywriting CRO bénéficie d'opus |
 | **38-sensei** | opus | Pédagogie de haut niveau bénéficie d'opus |
 

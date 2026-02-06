@@ -47,7 +47,7 @@ docs/
 | 05-code-auditor | audit-code-*.md | `docs/audits/` |
 | 06-a11y-auditor | audit-a11y-*.md | `docs/audits/` |
 | 07-perf-auditor | audit-perf-*.md | `docs/audits/` |
-| 16-frontend-qa | audit-frontend-*.md | `docs/audits/` |
+| 15-frontend/02-frontend-qa | audit-frontend-*.md | `docs/audits/` |
 | 17-code-simplifier | simplifier-*.md | `docs/reports/` |
 | 18-audit-complet | (via sous-agents) | `docs/audits/` |
 | 19-legacy-revival | legacy-revival-*.md | `docs/reports/` |

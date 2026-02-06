@@ -80,7 +80,7 @@
 | 10-analyze/ | 6 | 56 KB | ~14,000 |
 | 11-deploy/ | 6 | 34 KB | ~8,500 |
 | 12-test/ | 3 | 26 KB | ~6,500 |
-| 16-frontend-qa/ | 5 | 37 KB | ~9,250 |
+| 15-frontend/checklists/ | 5 | 37 KB | ~9,250 |
 
 ---
 

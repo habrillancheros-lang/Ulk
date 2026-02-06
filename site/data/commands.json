@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "3.0.1",
-    "totalCommands": 60,
+    "version": "3.0.2",
+    "totalCommands": 61,
     "lastUpdated": "2026-02-06"
   },
   "categories": [
@@ -84,11 +84,6 @@
           "icon": "folder-open"
         },
         {
-          "name": "brique",
-          "description": "Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue)",
-          "icon": "figma"
-        },
-        {
           "name": "brigitte",
           "description": "Communications bienveillantes + sync bidirectionnelle Notion/Linear",
           "icon": "message-circle-heart"
@@ -104,19 +99,9 @@
           "icon": "smartphone"
         },
         {
-          "name": "svg-analyzer",
-          "description": "Analyse React/Next.js → inventaire pages/composants → génère SVG via Shad2SVG API",
-          "icon": "image"
-        },
-        {
           "name": "blackemperor",
           "description": "Orchestrateur unifié 5 modes : audit, legacy, release, review, ship (invocable via audit-complet, legacy-revival, pre-release, review, ship)",
           "icon": "zap"
-        },
-        {
-          "name": "frontend-qa",
-          "description": "Audit frontend unifie : full audit UX/UI, landing page, shadcn deep audit",
-          "icon": "layout"
         },
         {
           "name": "gandalf",
@@ -134,16 +119,6 @@
           "icon": "search"
         },
         {
-          "name": "pencil-generator",
-          "description": "Analyse Next.js → genere fichiers .pen avec design tokens pour Pencil",
-          "icon": "layout"
-        },
-        {
-          "name": "visual-auditor",
-          "description": "Audit visuel via Chrome DevTools MCP : screenshots, DOM/CSS, performance visuelle",
-          "icon": "image"
-        },
-        {
           "name": "marketing-maestro",
           "description": "Orchestrateur marketing showcase : CRO, copywriting, presence digitale",
           "icon": "presentation"
@@ -157,11 +132,6 @@
           "name": "sensei",
           "description": "Mode apprentissage : explique le code, diagrammes ASCII, visualisations HTML interactives",
           "icon": "brain"
-        },
-        {
-          "name": "backoffice-auditor",
-          "description": "Audit coherence Back Office : Next.js App Router + Shadcn UI, UX/UI, standardisation",
-          "icon": "component"
         },
         {
           "name": "astride",
@@ -237,6 +207,51 @@
           "name": "aws",
           "description": "Déploie sur AWS S3/CloudFront/ECS",
           "icon": "server"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend",
+      "prefix": "/ulk:frontend",
+      "description": "Agents frontend et design UI",
+      "icon": "palette",
+      "color": "purple",
+      "commands": [
+        {
+          "name": "orchestrateur",
+          "description": "Orchestrateur frontend - route vers le bon agent selon l'intention",
+          "icon": "workflow"
+        },
+        {
+          "name": "brique",
+          "description": "Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue)",
+          "icon": "figma"
+        },
+        {
+          "name": "frontend-qa",
+          "description": "Audit frontend unifié : full audit UX/UI, landing page, shadcn deep audit",
+          "icon": "layout"
+        },
+        {
+          "name": "visual-auditor",
+          "description": "Audit visuel via Chrome DevTools MCP : screenshots, DOM/CSS, performance visuelle",
+          "icon": "image"
+        },
+        {
+          "name": "backoffice-auditor",
+          "description": "Audit cohérence Back Office : Next.js App Router + Shadcn UI, UX/UI, standardisation",
+          "icon": "component"
+        },
+        {
+          "name": "svg-analyzer",
+          "description": "Analyse React/Next.js → inventaire pages/composants → génère SVG via Shad2SVG API",
+          "icon": "image"
+        },
+        {
+          "name": "pencil-generator",
+          "description": "Analyse Next.js → génère fichiers .pen avec design tokens pour Pencil",
+          "icon": "layout"
         }
       ]
     },
