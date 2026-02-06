@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "3.0.2",
+    "version": "3.1.0",
     "totalCommands": 61,
     "lastUpdated": "2026-02-06"
   },
@@ -225,7 +225,7 @@
         },
         {
           "name": "brique",
-          "description": "Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue)",
+          "description": "Figma/HTML → shadcn/ui pixel-perfect : détecte automatiquement la stack (React/Vue, Next/Nuxt), utilise design system rules pour conversion exacte (95-100% fidélité)",
           "icon": "figma"
         },
         {
