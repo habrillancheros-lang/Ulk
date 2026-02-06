@@ -12,11 +12,13 @@ enum Nord {
     static let nord5 = Color(hex: 0xE5E9F0)
     static let nord6 = Color(hex: 0xECEFF4)
     // Frost
+    static let nord7 = Color(hex: 0x8FBCBB)
     static let nord8 = Color(hex: 0x88C0D0)
     static let nord9 = Color(hex: 0x81A1C1)
     static let nord10 = Color(hex: 0x5E81AC)
     // Aurora
     static let nord11 = Color(hex: 0xBF616A)
+    static let nord12 = Color(hex: 0xD08770)
     static let nord13 = Color(hex: 0xEBCB8B)
     static let nord14 = Color(hex: 0xA3BE8C)
     static let nord15 = Color(hex: 0xB48EAD)

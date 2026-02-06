@@ -34,83 +34,57 @@ struct Agent: Identifiable, Hashable {
     }
 
     var iconName: String {
-        switch id {
-        // Entry Points
-        case "godspeed": return "bolt.circle.fill"
-        case "bruce": return "pawprint.fill"
-        // Workflow
-        case "spec-writer": return "doc.text.fill"
-        case "todo-generator": return "checklist"
-        case "sync-local": return "arrow.triangle.2.circlepath"
-        case "task-runner": return "play.circle.fill"
-        case "context-generator": return "text.document"
-        // Auditors
-        case "code-auditor": return "magnifyingglass.circle.fill"
-        case "a11y-auditor": return "accessibility"
-        case "perf-auditor": return "gauge.with.dots.needle.33percent"
-        case "frontend-qa": return "checkmark.seal.fill"
-        case "seo-auditor": return "globe"
-        case "visual-auditor": return "eye.fill"
-        case "backoffice-auditor": return "tablecells.fill"
-        // Specialists
-        case "robocop": return "shield.checkered"
-        case "documentalist": return "folder.fill"
-        case "brique": return "square.grid.2x2.fill"
-        case "code-simplifier": return "scissors"
-        case "blackemperor": return "crown.fill"
-        case "notion-importer": return "square.and.arrow.down.fill"
-        case "brigitte": return "bubble.left.and.bubble.right.fill"
-        case "picsou": return "dollarsign.circle.fill"
-        case "steve": return "apple.logo"
-        case "svg-analyzer": return "photo.artframe"
-        case "ranma": return "arrow.right.arrow.left"
-        case "pencil-generator": return "pencil.and.outline"
-        case "gandalf": return "brain.head.profile"
-        case "marketing-maestro": return "megaphone.fill"
-        case "beetlejuice": return "text.badge.checkmark"
-        case "sensei": return "graduationcap.fill"
-        case "astride": return "theatermask.and.paintbrush.fill"
-        // Stack Analyzers (each stack gets a unique icon)
-        case "analyze-astro": return "sparkles"
-        case "analyze-next": return "arrowshape.right.fill"
-        case "analyze-nuxt": return "leaf.fill"
-        case "analyze-spip": return "globe.europe.africa.fill"
-        case "analyze-swiftui": return "swift"
-        case _ where id.hasPrefix("analyze-"): return "waveform.and.magnifyingglass"
-        // Deployment (each provider gets a unique icon)
-        case "deploy-vercel": return "triangle.fill"
-        case "deploy-netlify": return "link.circle.fill"
-        case "deploy-cloudflare": return "bolt.shield.fill"
-        case "deploy-docker": return "shippingbox.fill"
-        case "deploy-aws": return "cloud.fill"
-        case _ where id.hasPrefix("deploy-"): return "icloud.and.arrow.up.fill"
-        // Testing
-        case "test-unit": return "testtube.2"
-        case "test-e2e": return "rectangle.on.rectangle.angled"
-        case _ where id.hasPrefix("test-"): return "checkmark.circle.fill"
-        // VPS (each role gets a unique icon)
-        case "orchestrateur-vps": return "gearshape.2.fill"
-        case "audit-vps": return "stethoscope"
-        case "securite-vps": return "lock.shield.fill"
-        case "monitoring-vps": return "chart.xyaxis.line"
-        case "docker-vps": return "cube.fill"
-        case "reseau-vps": return "network"
-        case "backups-vps": return "externaldrive.fill"
-        case "deploiement-vps": return "arrow.up.doc.fill"
-        case "cicd-vps": return "arrow.triangle.branch"
-        case "incidents-vps": return "exclamationmark.triangle.fill"
-        case "cleanup-vps": return "trash.circle.fill"
-        case "installateur-vps": return "wrench.and.screwdriver.fill"
-        case "migration-vps": return "airplane"
-        case "documentation-vps": return "book.closed.fill"
-        case "environnements-vps": return "square.stack.3d.up.fill"
-        case "couts-ressources-vps": return "chart.bar.fill"
-        case "compliance-vps": return "checkmark.shield.fill"
-        case _ where id.hasSuffix("-vps"): return "server.rack"
-        // Default
-        default: return "command.square.fill"
-        }
+        if let icon = Self.iconMap[id] { return icon }
+        if id.hasPrefix("analyze-") { return "waveform.and.magnifyingglass" }
+        if id.hasPrefix("deploy-") { return "icloud.and.arrow.up.fill" }
+        if id.hasPrefix("test-") { return "checkmark.circle.fill" }
+        if id.hasSuffix("-vps") { return "server.rack" }
+        return "command.square.fill"
     }
+
+    // swiftlint:disable:next line_length
+    private static let iconMap: [String: String] = [
+        // Entry Points
+        "godspeed": "bolt.circle.fill", "bruce": "pawprint.fill",
+        // Workflow
+        "spec-writer": "doc.text.fill", "todo-generator": "checklist",
+        "sync-local": "arrow.triangle.2.circlepath", "task-runner": "play.circle.fill",
+        "context-generator": "text.document",
+        // Auditors
+        "code-auditor": "magnifyingglass.circle.fill", "a11y-auditor": "accessibility",
+        "perf-auditor": "gauge.with.dots.needle.33percent", "frontend-qa": "checkmark.seal.fill",
+        "seo-auditor": "globe", "visual-auditor": "eye.fill", "backoffice-auditor": "tablecells.fill",
+        // Specialists
+        "robocop": "shield.checkered", "documentalist": "folder.fill",
+        "brique": "square.grid.2x2.fill", "code-simplifier": "scissors",
+        "blackemperor": "crown.fill", "notion-importer": "square.and.arrow.down.fill",
+        "brigitte": "bubble.left.and.bubble.right.fill", "picsou": "dollarsign.circle.fill",
+        "steve": "apple.logo", "svg-analyzer": "photo.artframe",
+        "ranma": "arrow.right.arrow.left", "pencil-generator": "pencil.and.outline",
+        "gandalf": "brain.head.profile", "marketing-maestro": "megaphone.fill",
+        "beetlejuice": "text.badge.checkmark", "sensei": "graduationcap.fill",
+        "astride": "theatermask.and.paintbrush.fill",
+        // Stack Analyzers
+        "analyze-astro": "sparkles", "analyze-next": "arrowshape.right.fill",
+        "analyze-nuxt": "leaf.fill", "analyze-spip": "globe.europe.africa.fill",
+        "analyze-swiftui": "swift",
+        // Deployment
+        "deploy-vercel": "triangle.fill", "deploy-netlify": "link.circle.fill",
+        "deploy-cloudflare": "bolt.shield.fill", "deploy-docker": "shippingbox.fill",
+        "deploy-aws": "cloud.fill",
+        // Testing
+        "test-unit": "testtube.2", "test-e2e": "rectangle.on.rectangle.angled",
+        // VPS
+        "orchestrateur-vps": "gearshape.2.fill", "audit-vps": "stethoscope",
+        "securite-vps": "lock.shield.fill", "monitoring-vps": "chart.xyaxis.line",
+        "docker-vps": "cube.fill", "reseau-vps": "network",
+        "backups-vps": "externaldrive.fill", "deploiement-vps": "arrow.up.doc.fill",
+        "cicd-vps": "arrow.triangle.branch", "incidents-vps": "exclamationmark.triangle.fill",
+        "cleanup-vps": "trash.circle.fill", "installateur-vps": "wrench.and.screwdriver.fill",
+        "migration-vps": "airplane", "documentation-vps": "book.closed.fill",
+        "environnements-vps": "square.stack.3d.up.fill", "couts-ressources-vps": "chart.bar.fill",
+        "compliance-vps": "checkmark.shield.fill",
+    ]
 }
 
 enum AgentModel: String {

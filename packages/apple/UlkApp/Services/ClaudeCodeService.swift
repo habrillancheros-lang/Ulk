@@ -110,11 +110,7 @@ final class ClaudeCodeService: ObservableObject {
         proc.executableURL = URL(fileURLWithPath: executable)
         proc.arguments = arguments
         proc.currentDirectoryURL = workingDirectory
-        var env = ProcessInfo.processInfo.environment
-        let home = env["HOME"] ?? ""
-        let extra = ["/usr/local/bin", "/opt/homebrew/bin", "\(home)/.npm-global/bin"]
-        env["PATH"] = (extra + [env["PATH"] ?? "/usr/bin:/bin"]).joined(separator: ":")
-        proc.environment = env
+        proc.environment = ShellExecutor.configuredEnvironment()
         return proc
     }
 

@@ -8,43 +8,8 @@ struct FileTab: Identifiable, Hashable {
 
     var filename: String { url.lastPathComponent }
 
-    var languageHint: String {
-        switch url.pathExtension.lowercased() {
-        case "swift": return "Swift"
-        case "ts", "tsx": return "TypeScript"
-        case "js", "jsx": return "JavaScript"
-        case "py": return "Python"
-        case "md": return "Markdown"
-        case "json": return "JSON"
-        case "yml", "yaml": return "YAML"
-        case "html": return "HTML"
-        case "css": return "CSS"
-        case "sh", "bash", "zsh": return "Shell"
-        case "rs": return "Rust"
-        case "go": return "Go"
-        case "rb": return "Ruby"
-        case "vue": return "Vue"
-        case "toml": return "TOML"
-        case "xml": return "XML"
-        case "sql": return "SQL"
-        default: return url.pathExtension.uppercased()
-        }
-    }
-
-    var iconName: String {
-        switch url.pathExtension.lowercased() {
-        case "swift": return "swift"
-        case "ts", "tsx", "js", "jsx": return "chevron.left.forwardslash.chevron.right"
-        case "py": return "text.word.spacing"
-        case "md": return "doc.richtext"
-        case "json", "yml", "yaml", "toml": return "doc.badge.gearshape"
-        case "html": return "globe"
-        case "css": return "paintbrush"
-        case "sh", "bash", "zsh": return "terminal"
-        case "png", "jpg", "jpeg", "gif", "svg", "webp": return "photo"
-        default: return "doc"
-        }
-    }
+    var languageHint: String { url.fileLanguage }
+    var iconName: String { url.fileIcon }
 
     init(url: URL, content: String = "") {
         self.id = UUID()

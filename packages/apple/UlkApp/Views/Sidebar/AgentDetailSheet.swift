@@ -99,15 +99,7 @@ struct AgentDetailSheet: View {
         .background(colorScheme == .dark ? Nord.nord1 : Color(.windowBackgroundColor))
     }
 
-    private var modelBadge: some View {
-        Text(agent.model.displayName)
-            .font(.system(size: 9, weight: .bold, design: .monospaced))
-            .foregroundColor(agent.model == .opus ? Nord.nord15 : Nord.nord14)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background((agent.model == .opus ? Nord.nord15 : Nord.nord14).opacity(0.15))
-            .cornerRadius(4)
-    }
+    private var modelBadge: some View { ModelBadge(model: agent.model, size: 9) }
 
     private var categoryBadge: some View {
         HStack(spacing: 3) {
