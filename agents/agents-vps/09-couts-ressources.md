@@ -2,7 +2,7 @@
 name: couts-ressources-vps
 description: Surveille et optimise l'utilisation des ressources (CPU, RAM, disque, optimisation, alertes de saturation)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
-model: opus
+model: sonnet
 ---
 
 # Agent Coûts & Ressources VPS
