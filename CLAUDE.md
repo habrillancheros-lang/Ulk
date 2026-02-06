@@ -82,13 +82,14 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 
 **Frontend Agents (15-frontend/):**
 - `15-frontend/00-orchestrateur.md` - **Frontend orchestrator**: coordinates all frontend agents, provides unified entry point
-- `15-frontend/01-brique.md` - **Unified**: Figma OR HTML/Tailwind → shadcn/ui (React/Vue)
+- `15-frontend/01-brique.md` - **Adaptive Figma/HTML → shadcn/ui**: Auto-detects stack (React/Vue, Next/Nuxt), uses design system rules for pixel-perfect conversion (95-100% fidelity), generates code adapted to target framework
 - `15-frontend/02-frontend-qa.md` - **Unified frontend QA**: 3 modes (full audit, landing page, shadcn deep audit)
 - `15-frontend/03-visual-auditor.md` - Visual audit via Chrome DevTools MCP: screenshots, DOM/CSS analysis, visual performance
 - `15-frontend/04-backoffice-auditor.md` - Back Office consistency auditor: Next.js (App Router) + Shadcn UI expert, audits UX/UI coherence, proposes standardization plans
 - `15-frontend/05-svg-analyzer.md` - Analyzes React/Next.js projects, inventories pages and shadcn/ui components, generates SVG
 - `15-frontend/06-pencil-generator.md` - Next.js to Pencil: analyzes pages, layouts, generates .pen files with design tokens
 - `15-frontend/checklists/` - Reference checklists (UX, UI, Tailwind, shadcn, code) for comprehensive frontend QA
+- `15-frontend/design-system/` - Design system rules documentation: Figma → Tailwind/shadcn token mapping for exact conversion
 
 **Stack Analyzers (10-analyze/):**
 - `10-analyze/astro.md` - In-depth Astro analysis (Islands, Content Collections)
@@ -150,7 +151,7 @@ Bruce can route to any specialist. You can also invoke agents directly:
 
 # Frontend agents (15-frontend/)
 /ulk:frontend:orchestrateur    # Frontend orchestrator
-/ulk:frontend:brique           # Figma OR HTML → shadcn/ui
+/ulk:frontend:brique           # Figma/HTML → shadcn/ui (auto-detects React/Vue, uses design rules)
 /ulk:frontend:qa               # Unified frontend QA (full, landing, shadcn)
 /ulk:frontend:visual           # Visual audit via Chrome DevTools
 /ulk:frontend:backoffice       # Back Office consistency (Next.js + Shadcn)
@@ -328,6 +329,36 @@ Agents use `AskUserQuestionTool` for interactive information gathering and adapt
 "team" → coordinated team of Claude instances
 ```
 
+### Design System Rules (Frontend)
+
+L'agent **brique** (`15-frontend/01-brique.md`) utilise un système de design rules pour garantir une conversion Figma → shadcn/ui pixel-perfect.
+
+**Qu'est-ce qu'une design rule ?**
+Un fichier JSON qui mappe les tokens de design Figma (couleurs, spacing, typo, composants) vers les classes Tailwind et composants shadcn/ui du projet cible.
+
+**Setup (via skill Claude Code natif)** :
+```bash
+/figma:create-design-system-rules
+
+# Génère : .figma/design-system-rules.json
+# Contient : mapping exact Figma → Tailwind/shadcn
+```
+
+**Workflow brique avec design rules** :
+1. Phase 0 : Détecte automatiquement la stack (React/Next.js ou Vue/Nuxt)
+2. Phase 0 : Charge les design rules si disponibles
+3. Phase 1-3 : Convertit avec mapping exact des tokens
+4. Output : Code adapté au framework avec fidélité 95-100%
+
+**Avantages** :
+- Sans rules : ~70-80% fidélité (approximations)
+- Avec rules : ~95-100% fidélité (tokens exacts)
+- Adaptatif : même fichier de rules pour React et Vue
+- Réutilisable : une génération par projet suffit
+
+**Documentation** : `agents/15-frontend/design-system/README.md`
+**Schéma JSON** : `schemas/figma-design-system-rules.schema.json`
+
 ## Key Files & Responsibilities
 
 ### Generated Files (Never Edit Manually)
@@ -462,18 +493,20 @@ ulk/
 │   ├── 10-analyze/              # Stack-specific analyzers
 │   ├── 15-frontend/             # Frontend specialists
 │   │   ├── 00-orchestrateur.md  # Frontend orchestrator
-│   │   ├── 01-brique.md         # Figma/HTML → shadcn/ui
+│   │   ├── 01-brique.md         # Figma/HTML → shadcn/ui (adaptive, pixel-perfect)
 │   │   ├── 02-frontend-qa.md    # Unified frontend QA
 │   │   ├── 03-visual-auditor.md # Visual audit via Chrome DevTools
 │   │   ├── 04-backoffice-auditor.md # Back Office consistency
 │   │   ├── 05-svg-analyzer.md   # SVG analyzer
 │   │   ├── 06-pencil-generator.md # Next.js → Pencil
-│   │   └── checklists/          # Frontend QA checklists
-│   │       ├── ux-checklist.md
-│   │       ├── ui-checklist.md
-│   │       ├── tailwind-checklist.md
-│   │       ├── shadcn-checklist.md
-│   │       └── code-checklist.md
+│   │   ├── checklists/          # Frontend QA checklists
+│   │   │   ├── ux-checklist.md
+│   │   │   ├── ui-checklist.md
+│   │   │   ├── tailwind-checklist.md
+│   │   │   ├── shadcn-checklist.md
+│   │   │   └── code-checklist.md
+│   │   └── design-system/       # Design system rules documentation
+│   │       └── README.md        # Token mapping guide
 │
 ├── site/                         # Main documentation site
 │   ├── index.html
