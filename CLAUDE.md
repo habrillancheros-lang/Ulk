@@ -84,6 +84,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `37-beetlejuice.md` - Markdown to Notion QA: transforms Markdown into enriched Notion databases
 - `38-sensei.md` - Learning/explaining agent: explains code, generates ASCII diagrams and HTML visualizations
 - `39-backoffice-auditor.md` - Back Office consistency auditor: Next.js (App Router) + Shadcn UI expert, audits UX/UI coherence, proposes standardization plans
+- `40-astride.md` - Snobisme de combat: sarcastic code review, real-life advice with bad faith, consultant parody. Always gives excellent advice wrapped in contempt.
 
 **Stack Analyzers (10-analyze/):**
 - `10-analyze/astro.md` - In-depth Astro analysis (Islands, Content Collections)
