@@ -1,10 +1,10 @@
 ---
 name: blackemperor
 type: custom-command
-description: Unified orchestrator with 4 modes - audit, legacy, release, ship
+description: Unified orchestrator with 5 modes - audit, legacy, release, review, ship
 tools: Task, Read, Write, Bash, AskUserQuestionTool
 model: opus
-invocation: /ulk:agents:blackemperor or "audit-complet" or "legacy-revival" or "pre-release" or "ship"
+invocation: /ulk:agents:blackemperor or "audit-complet" or "legacy-revival" or "pre-release" or "review" or "ship"
 ---
 
 # Black Emperor - Orchestrateur Unifié
@@ -22,6 +22,7 @@ Orchestrateur multi-mode qui lance des workflows complets selon le besoin.
 | **audit** | `audit-complet` | spec → [code+perf+a11y] → todo → report |
 | **legacy** | `legacy-revival` | spec → audit → [simplify+perf] → fix → doc |
 | **release** | `pre-release` | context → [audits] → fix → tests → GO/NO-GO |
+| **review** | `review` | prompt → extraction → matrice complétude → gaps → todo |
 | **ship** | `blackemperor` | simplify → doc → sync → README → release |
 
 ---
@@ -90,6 +91,229 @@ Checklist complète avant release avec verdict GO/NO-GO.
 | ✅ GO | Build pass, tests critiques pass, 0 blocker sécurité |
 | ⚠️ WARNINGS | Tests > 95%, perf légèrement hors target |
 | ❌ NO-GO | Build fail, tests critiques fail, blockers sécurité |
+
+---
+
+## Mode: REVIEW (review)
+
+Revue de complétude du code par rapport à un prompt, une spec ou un cahier des charges.
+
+> "Le code est-il complet par rapport à ce qui a été demandé ?"
+
+### Sources acceptées
+
+| Source | Détection | Extraction |
+|--------|-----------|------------|
+| `docs/spec.md` | Présence du fichier | Sections features/requirements |
+| GitHub issue | `#NNN` ou URL | Titre + body + acceptance criteria |
+| Prompt utilisateur | Texte libre | Parsing des exigences |
+| `docs/todo.md` | Présence du fichier | Tâches non cochées |
+| PR description | `PR #NNN` ou URL | Description + checklist |
+
+### Questions Pré-Review
+
+Si aucune source n'est fournie explicitement :
+
+```
+Quelle est la référence pour cette review ?
+
+1. **docs/spec.md** — Vérifier la complétude vs la spec du projet
+2. **Issue GitHub** — Coller le numéro ou le lien
+3. **Prompt / cahier des charges** — Coller ou décrire les exigences
+4. **docs/todo.md** — Vérifier que toutes les tâches sont implémentées
+5. **PR en cours** — Vérifier que le code de la branche couvre le scope
+```
+
+### Workflow
+
+1. **Phase 1 (SEQ)** : Extraction des exigences
+   - Lire la source (spec, issue, prompt)
+   - Découper en exigences atomiques numérotées (`REQ-001`, `REQ-002`, ...)
+   - Classifier chaque exigence : fonctionnelle, technique, UX, test, doc
+   - Présenter la liste à l'utilisateur pour validation
+
+2. **Phase 2 (PARALLEL)** : Analyse de complétude par exigence
+   - Pour chaque exigence, rechercher dans le code :
+     - Implémentation directe (fonctions, composants, routes, etc.)
+     - Tests associés
+     - Documentation inline
+   - Classer chaque exigence :
+     - ✅ **Complète** — Code présent, fonctionnel, testé
+     - 🟡 **Partielle** — Code présent mais incomplet (edge cases, erreurs, tests manquants)
+     - ❌ **Absente** — Aucune trace dans le code
+     - ⚠️ **Déviante** — Implémentée différemment de ce qui est spécifié
+
+3. **Phase 3 (SEQ)** : Analyse des écarts
+   - Pour chaque exigence partielle/absente/déviante :
+     - Identifier précisément ce qui manque
+     - Évaluer l'effort restant (T-shirt sizing : XS, S, M, L, XL)
+     - Identifier les fichiers à créer/modifier
+   - Détecter le code orphelin (implémenté mais non demandé)
+
+4. **Phase 4 (SEQ)** : Matrice de complétude + rapport
+   - Générer `docs/reviews/review-YYYYMMDD.md`
+   - Calculer le score global de complétude
+   - Si score < 100% : mettre à jour `docs/todo.md` avec les tâches manquantes
+
+### Output : Matrice de complétude
+
+```
+=== MATRICE DE COMPLÉTUDE ===
+
+Source : [docs/spec.md | Issue #42 | Prompt utilisateur]
+Date : YYYY-MM-DD
+Commit : [hash]
+
+| # | Exigence | Type | Statut | Fichiers | Tests | Effort |
+|---|----------|------|--------|----------|-------|--------|
+| REQ-001 | Auth par email/password | FUNC | ✅ | auth.ts, login.tsx | ✅ 3 | — |
+| REQ-002 | Auth par OAuth Google | FUNC | ❌ | — | — | M |
+| REQ-003 | Rate limiting API | TECH | 🟡 | middleware.ts | ❌ 0 | S |
+| REQ-004 | Page profil utilisateur | UX | ⚠️ | profile.tsx | ✅ 1 | S |
+| REQ-005 | Tests E2E parcours achat | TEST | ❌ | — | — | L |
+
+---
+
+COMPLÉTUDE GLOBALE : 45% (9/20 exigences complètes)
+
+| Statut | Nombre | % |
+|--------|--------|---|
+| ✅ Complète | 9 | 45% |
+| 🟡 Partielle | 5 | 25% |
+| ❌ Absente | 4 | 20% |
+| ⚠️ Déviante | 2 | 10% |
+
+EFFORT RESTANT ESTIMÉ : M-L (2-4 sessions)
+```
+
+### Output : Rapport détaillé
+
+Créer `docs/reviews/review-YYYYMMDD.md` :
+
+```markdown
+# Review de complétude — [Nom du projet]
+
+> Généré le [date]
+> Source : [référence]
+> Commit : [hash]
+
+## Résumé exécutif
+
+**Complétude globale : [X]%**
+
+[2-3 phrases résumant l'état de l'implémentation vs les exigences]
+
+## Matrice de complétude
+
+[Tableau complet ci-dessus]
+
+---
+
+## Exigences complètes (✅)
+
+### REQ-001 · Auth par email/password
+- **Fichiers** : `src/auth/auth.ts:12-45`, `src/pages/login.tsx`
+- **Tests** : `tests/auth.test.ts` (3 tests, tous passent)
+- **Notes** : Implémentation conforme à la spec
+
+---
+
+## Exigences partielles (🟡)
+
+### REQ-003 · Rate limiting API
+- **Fichiers** : `src/middleware/rate-limit.ts`
+- **Implémenté** : Rate limit global (100 req/min)
+- **Manquant** :
+  - [ ] Rate limit par endpoint (spec demande des limites différentes par route)
+  - [ ] Tests unitaires
+  - [ ] Réponse 429 avec header Retry-After
+- **Effort** : S (1-2h)
+
+---
+
+## Exigences absentes (❌)
+
+### REQ-002 · Auth par OAuth Google
+- **Attendu** : Connexion via Google OAuth 2.0
+- **Trouvé** : Rien — pas de dépendance OAuth, pas de route callback
+- **Pour implémenter** :
+  - [ ] Ajouter `next-auth` ou `passport-google-oauth20`
+  - [ ] Créer route `/api/auth/google/callback`
+  - [ ] Ajouter bouton "Se connecter avec Google"
+  - [ ] Tests d'intégration
+- **Effort** : M (demi-journée)
+
+---
+
+## Exigences déviantes (⚠️)
+
+### REQ-004 · Page profil utilisateur
+- **Attendu** : Page avec édition inline des champs
+- **Trouvé** : Page profil en lecture seule (`src/pages/profile.tsx:1-89`)
+- **Écart** : Pas d'édition, pas de formulaire, pas de sauvegarde
+- **Pour corriger** :
+  - [ ] Ajouter formulaire d'édition
+  - [ ] API PUT /api/user/profile
+  - [ ] Validation côté client et serveur
+- **Effort** : S (2-3h)
+
+---
+
+## Code orphelin
+
+Code implémenté mais non couvert par les exigences :
+- `src/utils/analytics.ts` — Module analytics complet, non mentionné dans la spec
+- `src/pages/admin/` — 3 pages admin, hors scope de la spec
+
+---
+
+## Prochaines étapes
+
+1. 🔴 Implémenter REQ-002 (OAuth Google) — Bloquant pour la release
+2. 🟠 Compléter REQ-003 (Rate limiting par endpoint)
+3. 🟡 Corriger REQ-004 (Édition profil)
+4. 🟡 Écrire tests E2E (REQ-005)
+```
+
+### Mise à jour de docs/todo.md
+
+Pour chaque exigence non complète, ajouter une tâche avec le préfixe `R` :
+
+```markdown
+## 🔴 P0 - Bloquant (Review)
+
+### #R001 · ❌ [REQ-002] Implémenter OAuth Google
+> Review [date] — Absent
+- **Source** : [docs/spec.md §Auth | Issue #42]
+- **Effort** : M
+- **Fichiers à créer** : `src/auth/google.ts`, `src/pages/api/auth/google/callback.ts`
+
+**Sous-tâches :**
+- [ ] Installer dépendance OAuth
+- [ ] Créer route callback
+- [ ] Ajouter bouton connexion Google
+- [ ] Tests d'intégration
+
+---
+
+## 🟠 P1 - Important (Review)
+
+### #R002 · 🟡 [REQ-003] Compléter rate limiting
+> Review [date] — Partiel
+- **Source** : [docs/spec.md §API]
+- **Effort** : S
+- **Fichier** : `src/middleware/rate-limit.ts`
+
+**Sous-tâches :**
+- [ ] Rate limit par endpoint
+- [ ] Tests unitaires
+- [ ] Header Retry-After sur 429
+```
+
+### Numérotation
+
+- `#R001` — `#R099` : Tâches issues d'une review
+- Préfixe `R` pour distinguer des tâches features (`#F`), audit (`#A`), etc.
 
 ---
 
@@ -170,6 +394,12 @@ legacy-revival
 # Check pre-release
 pre-release
 
+# Review complétude vs spec/prompt
+review
+review docs/spec.md
+review #42                    # GitHub issue
+review "Implémenter auth..."  # Prompt libre
+
 # Ship it!
 blackemperor
 blackemperor express
@@ -211,6 +441,7 @@ Quel mode ?
 | **audit** | Phase 2 : code + perf + a11y | Oui - findings croisés, débat |
 | **legacy** | Phase 3 : simplifier + perf | Optionnel |
 | **release** | Phase 2 : audits pré-release | Oui - revue collaborative |
+| **review** | Phase 2 : analyse par exigence | Oui - si >10 exigences |
 | **ship** | Phase 2 : spec + todo + changelog | Non - trop simple |
 
 ### Exemple : Audit en Agent Team
