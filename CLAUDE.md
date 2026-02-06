@@ -69,7 +69,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `14-brique.md` - **Unified**: Figma OR HTML/Tailwind → shadcn/ui (React/Vue)
 - `16-frontend-qa.md` - **Unified frontend QA**: 3 modes (full audit, landing page, shadcn deep audit)
 - `17-code-simplifier.md` - Codebase simplification audit, then applies via official code-simplifier plugin
-- `18-blackemperor.md` - **Unified orchestrator**: 4 modes (audit, legacy, release, ship)
+- `18-blackemperor.md` - **Unified orchestrator**: 5 modes (audit, legacy, release, review, ship)
 - `21-notion-importer.md` - Imports Notion page with links → generates spec_notion.md + todo_notion.md in /docs
 - `24-brigitte.md` - **Unified comms + sync**: friendly communications for non-tech teams AND bidirectional Notion/Linear sync
 - `26-picsou.md` - Hosting cost estimator: analyzes infrastructure, compares providers, generates cost reports
@@ -137,7 +137,7 @@ Bruce can route to any specialist. You can also invoke agents directly:
 /ulk:agents:todo-generator
 /ulk:agents:robocop
 /ulk:agents:brique             # Figma OR HTML → shadcn/ui
-/ulk:agents:blackemperor       # Unified orchestrator (audit, legacy, release, ship)
+/ulk:agents:blackemperor       # Unified orchestrator (audit, legacy, release, review, ship)
 /ulk:agents:steve              # Unified Apple (API + SwiftUI)
 /ulk:agents:brigitte           # Unified comms + Notion/Linear sync
 /ulk:agents:frontend-qa        # Unified frontend (full, landing, shadcn)
@@ -274,6 +274,7 @@ Agents use `AskUserQuestionTool` for interactive information gathering and adapt
 "fix"       → robocop
 "audit"     → code-auditor
 "audit all" → parallel audits (code + perf + a11y + seo)
+"review"    → blackemperor mode=review (complétude vs spec/prompt)
 "ship"      → blackemperor mode=ship
 "gogogo"    → blackemperor turbo mode
 "sync"      → brigitte (Notion/Linear)
@@ -286,10 +287,11 @@ Agents use `AskUserQuestionTool` for interactive information gathering and adapt
 "Fix this error: [error message]" → robocop diagnoses and fixes
 "Fix GitHub issue #42" → robocop reads, fixes, verifies, closes issue
 
-# Unified orchestrator (4 modes)
+# Unified orchestrator (5 modes)
 "Audit complet" → blackemperor mode=audit
 "Legacy revival" → blackemperor mode=legacy
 "Pre-release check" → blackemperor mode=release → GO/NO-GO
+"Review mon code" → blackemperor mode=review → matrice complétude
 "Ship it!" → blackemperor mode=ship
 
 # Import from Notion
