@@ -7,7 +7,7 @@ struct UlkApp: App {
             ContentView()
         }
         .windowStyle(.titleBar)
-        .defaultSize(width: 1100, height: 700)
+        .defaultSize(width: 1400, height: 750)
         .commands {
             CommandGroup(replacing: .newItem) {
                 Button("New Chat") {
@@ -38,15 +38,20 @@ struct UlkApp: App {
             CommandGroup(after: .sidebar) {
                 Divider()
 
-                Button("Show Chat") {
-                    NotificationCenter.default.post(name: .showChat, object: nil)
+                Button("Show Browser") {
+                    NotificationCenter.default.post(name: .showBrowser, object: nil)
                 }
                 .keyboardShortcut("1", modifiers: .command)
+
+                Button("Show Editor") {
+                    NotificationCenter.default.post(name: .showEditor, object: nil)
+                }
+                .keyboardShortcut("2", modifiers: .command)
 
                 Button("Show Terminal") {
                     NotificationCenter.default.post(name: .showTerminal, object: nil)
                 }
-                .keyboardShortcut("2", modifiers: .command)
+                .keyboardShortcut("3", modifiers: .command)
             }
         }
 
@@ -63,6 +68,7 @@ extension Notification.Name {
     static let openProject = Notification.Name("ulk.openProject")
     static let clearChat = Notification.Name("ulk.clearChat")
     static let cancelProcess = Notification.Name("ulk.cancelProcess")
-    static let showChat = Notification.Name("ulk.showChat")
+    static let showBrowser = Notification.Name("ulk.showBrowser")
+    static let showEditor = Notification.Name("ulk.showEditor")
     static let showTerminal = Notification.Name("ulk.showTerminal")
 }

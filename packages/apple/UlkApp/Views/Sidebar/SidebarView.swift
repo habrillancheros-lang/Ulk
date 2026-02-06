@@ -4,7 +4,6 @@ struct SidebarView: View {
     @ObservedObject var sidebarVM: SidebarViewModel
     @ObservedObject var claudeService: ClaudeCodeService
     @ObservedObject var chatVM: ChatViewModel
-    let onOpenTerminal: () -> Void
     let onShowAgentDetail: (Agent) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -133,21 +132,8 @@ struct SidebarView: View {
 
     private var sidebarFooter: some View {
         VStack(spacing: 8) {
+            GitHubBar(workingDirectory: chatVM.workingDirectory)
             StatusButton(service: claudeService)
-
-            Button(action: onOpenTerminal) {
-                HStack(spacing: 6) {
-                    Image(systemName: "terminal.fill").font(.caption)
-                    Text("Open Terminal").font(.caption)
-                    Spacer()
-                    Image(systemName: "arrow.up.right.square").font(.caption2).foregroundColor(Nord.nord3)
-                }
-                .padding(.horizontal, 12).padding(.vertical, 8)
-                .background(colorScheme == .dark ? Nord.nord2 : Nord.nord6)
-                .cornerRadius(6)
-            }
-            .buttonStyle(.plain)
-            .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
         }
         .padding(12)
     }
