@@ -2,7 +2,7 @@
 name: documentation-vps
 description: Produit et maintient la documentation technique (runbooks, schémas d'architecture, inventaire services, changelog)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
-model: opus
+model: sonnet
 ---
 
 # Agent Documentation VPS
