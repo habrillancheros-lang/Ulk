@@ -163,10 +163,10 @@ echo ""
 
 print_box "Usage"
 echo ""
+echo -e "  ${DIM}Point d'entrée${NC}   ${CYAN}/ulk:agents:bruce${NC}"
 echo -e "  ${DIM}Générer spec${NC}     ${CYAN}/ulk:agents:spec-writer${NC}"
 echo -e "  ${DIM}Fixer erreurs${NC}    ${CYAN}/ulk:agents:robocop${NC}"
-echo -e "  ${DIM}Audit complet${NC}    ${CYAN}/ulk:agents:audit-complet${NC}"
-echo -e "  ${DIM}Pre-release${NC}      ${CYAN}/ulk:agents:pre-release${NC}"
+echo -e "  ${DIM}Orchestrateur${NC}    ${CYAN}/ulk:agents:blackemperor${NC}"
 echo -e "  ${DIM}Mise à jour${NC}      ${CYAN}/ulk:update${NC}"
 echo ""
 
