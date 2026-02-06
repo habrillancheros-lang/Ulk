@@ -127,31 +127,10 @@ final class GitStatusModel: ObservableObject {
     }
 
     func runGH(_ command: String, at dir: URL) {
-        Task {
-            lastOutput = await shell("gh \(command)", at: dir)
-        }
+        Task { lastOutput = (await ShellExecutor.run("gh \(command)", at: dir)).output }
     }
 
     private func shell(_ command: String, at dir: URL) async -> String {
-        await withCheckedContinuation { continuation in
-            let proc = Process()
-            proc.executableURL = URL(fileURLWithPath: "/bin/zsh")
-            proc.arguments = ["-c", command]
-            proc.currentDirectoryURL = dir
-            var env = ProcessInfo.processInfo.environment
-            let home = env["HOME"] ?? ""
-            let extra = ["/usr/local/bin", "/opt/homebrew/bin", "\(home)/.npm-global/bin"]
-            env["PATH"] = (extra + [env["PATH"] ?? "/usr/bin:/bin"]).joined(separator: ":")
-            proc.environment = env
-            let pipe = Pipe()
-            proc.standardOutput = pipe
-            proc.standardError = pipe
-            proc.terminationHandler = { _ in
-                let data = pipe.fileHandleForReading.readDataToEndOfFile()
-                continuation.resume(returning: String(data: data, encoding: .utf8) ?? "")
-            }
-            do { try proc.run() }
-            catch { continuation.resume(returning: "") }
-        }
+        (await ShellExecutor.run(command, at: dir)).output
     }
 }

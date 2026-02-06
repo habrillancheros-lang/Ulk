@@ -87,19 +87,6 @@ final class TerminalSession: ObservableObject {
     func clear() { lines = [""] }
 
     private func runShell(_ command: String) async -> String {
-        await withCheckedContinuation { continuation in
-            let proc = Process()
-            proc.executableURL = URL(fileURLWithPath: "/bin/zsh")
-            proc.arguments = ["-c", command]
-            let pipe = Pipe()
-            proc.standardOutput = pipe
-            proc.standardError = pipe
-            proc.terminationHandler = { _ in
-                let data = pipe.fileHandleForReading.readDataToEndOfFile()
-                continuation.resume(returning: (String(data: data, encoding: .utf8) ?? "").trimmingCharacters(in: .newlines))
-            }
-            do { try proc.run() }
-            catch { continuation.resume(returning: "Error: \(error.localizedDescription)") }
-        }
+        (await ShellExecutor.run(command)).output
     }
 }

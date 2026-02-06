@@ -72,36 +72,13 @@ struct FileNode: Identifiable {
     var children: [FileNode] = []
 
     var iconName: String {
-        if isDirectory {
-            return isExpanded ? "folder.fill" : "folder"
-        }
-        switch url.pathExtension.lowercased() {
-        case "swift": return "swift"
-        case "ts", "tsx", "js", "jsx": return "chevron.left.forwardslash.chevron.right"
-        case "md": return "doc.richtext"
-        case "json", "yml", "yaml": return "doc.badge.gearshape"
-        case "html": return "globe"
-        case "css": return "paintbrush"
-        case "py": return "text.word.spacing"
-        case "sh", "zsh": return "terminal"
-        case "png", "jpg", "jpeg", "gif", "svg", "webp": return "photo"
-        default: return "doc"
-        }
+        if isDirectory { return isExpanded ? "folder.fill" : "folder" }
+        return url.fileIcon
     }
 
     var iconColor: Color {
         if isDirectory { return Nord.nord9 }
-        switch url.pathExtension.lowercased() {
-        case "swift": return Nord.nord15
-        case "ts", "tsx": return Nord.nord10
-        case "js", "jsx": return Nord.nord13
-        case "md": return Nord.nord8
-        case "json", "yml", "yaml": return Nord.nord14
-        case "html": return Nord.nord11
-        case "css": return Nord.nord7
-        case "py": return Nord.nord13
-        default: return Nord.nord3
-        }
+        return url.fileIconColor
     }
 }
 

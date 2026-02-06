@@ -51,20 +51,7 @@ struct AgentRow: View {
         }
     }
 
-    // MARK: - Model Badge
-
-    private var modelBadge: some View {
-        Text(agent.model.displayName)
-            .font(.system(size: 8, weight: .bold, design: .monospaced))
-            .foregroundColor(agent.model == .opus ? Nord.nord15 : Nord.nord14)
-            .padding(.horizontal, 5)
-            .padding(.vertical, 2)
-            .background(
-                (agent.model == .opus ? Nord.nord15 : Nord.nord14)
-                    .opacity(0.15)
-            )
-            .cornerRadius(3)
-    }
+    private var modelBadge: some View { ModelBadge(model: agent.model) }
 
     // MARK: - Background
 
