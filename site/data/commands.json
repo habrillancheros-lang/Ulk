@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2.4.0",
+    "version": "3.0.1",
     "totalCommands": 60,
     "lastUpdated": "2026-02-06"
   },
@@ -110,7 +110,7 @@
         },
         {
           "name": "blackemperor",
-          "description": "Orchestrateur unifie 4 modes : audit, legacy, release, ship (invocable via audit-complet, legacy-revival, pre-release, ship)",
+          "description": "Orchestrateur unifié 5 modes : audit, legacy, release, review, ship (invocable via audit-complet, legacy-revival, pre-release, review, ship)",
           "icon": "zap"
         },
         {
