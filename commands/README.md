@@ -53,6 +53,7 @@ Dans Claude Code, invoquez les agents avec :
 | `notion-importer` | Import page Notion + liens → spec_notion.md + todo_notion.md |
 | `brigitte` | Communications bienveillantes + sync Notion/Linear |
 | `bruce` | Point d'entrée principal ulk : idée → projet complet |
+| `godspeed` | Sous-agent diagnostic : scan projet, détecte stack, classifie état |
 | `picsou` | Estimation coûts d'hébergement multi-providers |
 | `steve` | API mobile + SwiftUI : audit web → API → starter kit |
 | `svg-analyzer` | Analyse React/Next.js → inventaire pages/composants → génère SVG via Shad2SVG |

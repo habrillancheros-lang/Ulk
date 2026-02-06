@@ -5,6 +5,15 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.1] - 2026-02-06
+
+### Fixed
+
+- **Documentation**: Added missing `godspeed` agent to README files
+- **Documentation**: Corrected `blackemperor` description in root README (4→5 modes)
+
+---
+
 ## [3.0.0] - 2026-02-06
 
 ### Breaking Changes
@@ -431,6 +440,7 @@ curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | ba
 
 ---
 
+[3.0.1]: https://github.com/izo/ulk/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/izo/ulk/compare/v2.1.1...v3.0.0
 [2.1.1]: https://github.com/izo/ulk/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/izo/ulk/compare/v2.0.0...v2.1.0

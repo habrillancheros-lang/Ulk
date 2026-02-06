@@ -55,10 +55,11 @@ Options disponibles :
 | `documentalist` | Gère et organise le dossier /docs |
 | `brique` | Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue) |
 | `frontend-qa` | Audit frontend UX/UI (full, landing, shadcn) |
-| `blackemperor` | Orchestrateur unifié 4 modes : audit, legacy, release, ship |
+| `blackemperor` | Orchestrateur unifié 5 modes : audit, legacy, release, review, ship |
 | `notion-importer` | Import Notion → spec_notion.md + todo_notion.md |
 | `brigitte` | Communications bienveillantes + sync Notion/Linear |
 | `bruce` | Point d'entrée principal ulk : idée → projet complet |
+| `godspeed` | Diagnostic sous-agent : scan, détection stack, classification |
 | `picsou` | Estimation coûts d'hébergement multi-providers |
 | `steve` | API mobile + SwiftUI : audit web → API → starter kit |
 | `svg-analyzer` | Analyse React/Next.js → génère SVG via Shad2SVG |
