@@ -150,7 +150,7 @@ spawner, messager, gérer les tâches, shutdown.
 
 **Activation** : `shift+tab` après création de l'équipe pour cycler vers le mode Delegate.
 
-Utile pour les gros orchestrateurs (blackemperor, c3po) qui doivent rester en
+Utile pour les gros orchestrateurs (blackemperor, bruce) qui doivent rester en
 pure coordination.
 
 ### Parler aux teammates directement
@@ -305,7 +305,7 @@ Qu'ils rapportent chacun leurs findings.
 Chaque reviewer travaille sur la même PR mais applique un filtre différent.
 Le lead synthétise les findings après qu'ils aient terminé.
 
-### Pattern 4 : Feature Multi-Layer (c3po)
+### Pattern 4 : Feature Multi-Layer (bruce)
 
 ```
 Créer une équipe pour implémenter [feature].
@@ -379,7 +379,7 @@ Générer le rapport dans docs/audits/audit-security-YYYYMMDD.md."
 Quand le lead doit UNIQUEMENT coordonner (pas implémenter) :
 - Activer le mode Delegate (`shift+tab` après création de l'équipe)
 - Le lead ne peut que : spawner, messager, gérer les tâches, shutdown
-- Recommandé pour blackemperor et c3po en mode Agent Team
+- Recommandé pour blackemperor et bruce en mode Agent Team
 
 ### 6. Attendre que les teammates finissent
 

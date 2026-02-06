@@ -52,10 +52,10 @@ gh run list --workflow=deploy.yml
 The `agents/` directory contains specialized AI agents that can be invoked as needed:
 
 **Primary Entry Point:**
-- `25-c3po.md` - **Main entry point** (`/ulk:agents:c3po` or just `"c3po"`): Product Manager orchestrator that starts, resumes, or accompanies any project. Diagnoses state via Godspeed, then orchestrates all agents.
+- `25-bruce.md` - **Main entry point** (`/ulk:agents:bruce` or just `"bruce"`): Product Manager orchestrator that starts, resumes, or accompanies any project. Diagnoses state via Godspeed, then orchestrates all agents.
 
 **Sub-Agents & Specialists (00-39):**
-- `00-godspeed.md` - Diagnostic sub-agent: scans project, detects stack, classifies state, returns structured report. Called by C3PO automatically.
+- `00-godspeed.md` - Diagnostic sub-agent: scans project, detects stack, classifies state, returns structured report. Called by Bruce automatically.
 - `01-spec-writer.md` - Analyzes projects to generate comprehensive docs/spec.md files (supports all stacks)
 - `02-todo-generator.md` - Creates actionable TODO lists from specifications
 - `03-sync-local.md` - Synchronizes LOCAL documentation (spec, CLAUDE, README)
@@ -128,10 +128,10 @@ The uninstaller removes:
 
 Once installed, invoke the main entry point anywhere:
 ```
-/ulk:agents:c3po               # Main entry point — start, resume, or manage any project
+/ulk:agents:bruce              # Main entry point — start, resume, or manage any project
 ```
 
-C3PO can route to any specialist. You can also invoke agents directly:
+Bruce can route to any specialist. You can also invoke agents directly:
 ```
 /ulk:agents:spec-writer
 /ulk:agents:todo-generator
@@ -256,18 +256,18 @@ The `agents/` directory contains markdown-based agent definitions with:
 
 Agents use `AskUserQuestionTool` for interactive information gathering and adapt their approach based on detected project patterns.
 
-**Primary Workflow — C3PO as entry point**:
+**Primary Workflow — Bruce as entry point**:
 ```bash
-# Start any session (C3PO auto-detects project state via Godspeed diagnostic)
-"c3po" → scans project → adapts: Start (new) / Resume (existing) / Revival (legacy) / Ship (ready)
+# Start any session (Bruce auto-detects project state via Godspeed diagnostic)
+"bruce" → scans project → adapts: Start (new) / Resume (existing) / Revival (legacy) / Ship (ready)
 
 # New project: idea → production
-"c3po" → Discovery → spec-writer → todo-generator → task-runner → audits → sync → finalize
+"bruce" → Discovery → spec-writer → todo-generator → task-runner → audits → sync → finalize
 
 # Resume existing project
-"c3po" → diagnostic → shows status + progress → "next" to continue tasks
+"bruce" → diagnostic → shows status + progress → "next" to continue tasks
 
-# Quick commands via C3PO
+# Quick commands via Bruce
 "go"        → launch most logical action based on context
 "status"    → re-run Godspeed diagnostic
 "next"      → next task
@@ -280,7 +280,7 @@ Agents use `AskUserQuestionTool` for interactive information gathering and adapt
 "help"      → list all available agents
 ```
 
-**Direct agent invocation (bypassing C3PO)**:
+**Direct agent invocation (bypassing Bruce)**:
 ```bash
 # Error fixing
 "Fix this error: [error message]" → robocop diagnoses and fixes
@@ -685,7 +685,7 @@ Have them challenge each other's findings."
 
 **Limitations:** No session resumption for teammates, one team per session, no nested teams, split panes require tmux/iTerm2.
 
-Orchestrators (blackemperor, c3po) support Agent Teams for their parallel phases.
+Orchestrators (blackemperor, bruce) support Agent Teams for their parallel phases.
 
 ### Voice Dictation
 

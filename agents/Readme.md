@@ -40,7 +40,7 @@ agents/
 ```
 agents/
 ├── 18-blackemperor.md         # Orchestrateur unifie 4 modes (audit, legacy, release, ship)
-├── 25-c3po.md                 # Product Manager : idee → spec → todo → tasks → audits
+├── 25-bruce.md                # Point d'entree principal ulk : idee → spec → todo → tasks → audits
 └── 27-steve.md                # API mobile : audit web → API → doc → parite iOS/Android
 ```
 
@@ -53,7 +53,7 @@ agents/
 "ship"                         # blackemperor mode=ship : simplify + docs + sync + release
 
 # Product Manager
-"J'ai une idee de projet"      # c3po : accompagne de l'idee a l'implementation
+"J'ai une idee de projet"      # bruce : accompagne de l'idee a l'implementation
 
 # Mobile API
 "API mobile pour ce projet"    # steve : audit web → conception API → documentation
@@ -121,7 +121,7 @@ agents/12-test/
 
 > Doc officielle : https://code.claude.com/docs/en/agent-teams
 
-Les orchestrateurs (blackemperor, c3po) supportent les **Agent Teams** comme
+Les orchestrateurs (blackemperor, bruce) supportent les **Agent Teams** comme
 alternative aux subagents pour le travail parallele.
 
 ### Qu'est-ce que c'est ?
@@ -176,7 +176,7 @@ CLI : `claude --teammate-mode in-process`
 ```bash
 # Les orchestrateurs proposent automatiquement le mode Agent Team
 "audit-complet"                # blackemperor propose subagents OU Agent Team
-"Implemente les taches P0"    # c3po propose des teammates par couche
+"Implemente les taches P0"    # bruce propose des teammates par couche
 
 # Invocation directe
 "Cree une equipe d'agents pour auditer ce repo"
@@ -231,7 +231,7 @@ CLI : `claude --teammate-mode in-process`
 "Pre-release check"            # blackemperor : audits + tests → GO/NO-GO
 "Ship it!"                     # blackemperor : simplify → doc → sync → release
 
-"J'ai une idee de projet"     # c3po : discovery → spec → todo → implementation → audits
+"J'ai une idee de projet"     # bruce : discovery → spec → todo → implementation → audits
 
 "API mobile"                   # steve → docs/api/
 ```
@@ -283,7 +283,7 @@ CLI : `claude --teammate-mode in-process`
 "legacy-revival"
 "pre-release"
 "ship"
-"c3po"
+"bruce"
 "blackemperor"
 ```
 

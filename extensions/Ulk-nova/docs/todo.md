@@ -225,4 +225,4 @@
 | 2026-01-31 | ✅ Complété | Git awareness (git-utils.js, 16 tests, 2 nouvelles commandes) |
 | 2026-01-31 | ✅ Complété | Tests `commands.js` (23 tests) + Timeout configurable |
 | 2026-01-31 | ✅ Complété | Setup Jest + 28 tests pour `claude-process.js` |
-| 2026-01-31 | Création | Document initial généré par C3PO |
+| 2026-01-31 | Création | Document initial généré par Bruce |
