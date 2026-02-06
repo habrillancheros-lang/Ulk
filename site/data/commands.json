@@ -89,9 +89,9 @@
           "icon": "message-circle-heart"
         },
         {
-          "name": "c3po",
-          "description": "Product Manager - idée → projet complet (spec, todo, tasks, audits, Notion, Linear)",
-          "icon": "bot"
+          "name": "bruce",
+          "description": "Point d'entrée principal ulk - diagnostic, spec, todo, tasks, audits, sync",
+          "icon": "dog"
         },
         {
           "name": "picsou",
@@ -431,7 +431,7 @@
       "description": "Product Manager : idee → spec → todo → implementation → audits",
       "icon": "bot",
       "steps": [
-        "/ulk:agents:c3po"
+        "/ulk:agents:bruce"
       ]
     }
   ],

@@ -1,10 +1,10 @@
 ---
 name: godspeed
 type: custom-command
-description: Sous-agent diagnostic - scanne un projet, détecte la stack, classifie l'état, retourne un rapport structuré. Appelé par C3PO et les orchestrateurs.
+description: Sous-agent diagnostic - scanne un projet, détecte la stack, classifie l'état, retourne un rapport structuré. Appelé par Bruce et les orchestrateurs.
 tools: Read, Glob, Grep, Bash
 model: sonnet
-invocation: Utilisé comme sous-agent par C3PO (25). Peut être invoqué seul pour un diagnostic rapide.
+invocation: Utilisé comme sous-agent par Bruce (25). Peut être invoqué seul pour un diagnostic rapide.
 ---
 
 # Godspeed - Diagnostic Projet
