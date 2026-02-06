@@ -38,3 +38,14 @@ build/
 # Status Board
 packages/status-board/public/data/
 packages/status-board/status-board.config.json
+
+# Xcode
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+*.xcodeproj/
+*.pbxuser
+*.perspectivev3
+!default.pbxuser
+!default.perspectivev3
