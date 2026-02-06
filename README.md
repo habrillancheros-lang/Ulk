@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-2.3.0-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-3.0.0-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -71,16 +71,18 @@ Options disponibles :
 | `beetlejuice` | Markdown → Notion QA |
 | `sensei` | Mode apprentissage : explications, diagrammes, visualisations |
 | `backoffice-auditor` | Audit cohérence Back Office (Next.js + Shadcn) |
+| `astride` | Snobisme de combat : code review sarcastique, conseils en vraie vie |
 
 ### Orchestrateur blackemperor (`/ulk:agents:blackemperor`)
 
-4 modes de workflow automatisé :
+5 modes de workflow automatisé :
 
 | Mode | Invocation | Description |
 |------|-----------|-------------|
 | audit | `"audit-complet"` | spec + code + perf + a11y + todo (5 agents en parallèle) |
 | legacy | `"legacy-revival"` | doc + simplify + fix + optimize (6 agents) |
 | release | `"pre-release"` | Checklist pre-release + GO/NO-GO |
+| review | `"review"` | Complétude code vs spec/prompt/issue |
 | ship | `"ship"` | simplify + docs + sync + release |
 
 ### Analyseurs de stack (`/ulk:analyze:*`)

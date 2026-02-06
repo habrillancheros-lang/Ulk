@@ -5,6 +5,88 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-02-06
+
+### Breaking Changes
+
+- **Entry point renamed**: Bruce replaces Godspeed as the primary entry point (`/ulk:agents:bruce`)
+- **Agent renamed**: C3PO → Bruce — the Viking dog becomes the main orchestrator
+- **Godspeed demoted**: Now a diagnostic sub-agent called by Bruce automatically
+- **Agent consolidation**: Niche agents removed, unified agents introduced
+
+### Added
+
+- **macOS App** (`packages/apple/`) — Complete SwiftUI macOS application
+  - NavigationSplitView with sidebar agent browser (31 agents, unique SF Symbol icons)
+  - Chat interface with Claude Code CLI integration
+  - 3-panel layout: sidebar, file editor, repo browser
+  - Multi-source agent loading: installed, repo, custom, bundled
+  - Nord theme (dark/light), keyboard shortcuts, GitHub bar
+  - XcodeGen workflow (`project.yml`)
+
+- **New Agent: Astride (40)** — Snobisme de combat
+  - Sarcastic code reviews with real-life advice wrapped in contempt
+  - Consultant parody with genuinely excellent advice
+
+- **New Agent: Backoffice Auditor (39)** — Back Office consistency
+  - Next.js (App Router) + Shadcn UI expert
+  - UX/UI coherence audit, standardization plans
+
+- **New Agent: Beetlejuice (37)** — Markdown to Notion QA
+  - Transforms Markdown test files into enriched Notion databases
+  - Smart conversion: technical tasks → User Stories with emojis
+
+- **New Agent: Marketing Maestro (36)** — Marketing orchestrator
+  - CRO, copywriting, digital presence for showcase sites
+
+- **New Agent: Visual Auditor (35)** — Chrome DevTools MCP audit
+  - Screenshots, DOM/CSS analysis, visual performance (LCP/CLS/FCP)
+
+- **Black Emperor mode: review** — Code completeness vs spec/prompt
+  - Extracts requirements from spec, issues, prompts, or PRs
+  - Generates completeness matrix (REQ-001, REQ-002...)
+  - Effort estimation (T-shirt sizing) for gaps
+  - Output: `docs/reviews/review-YYYYMMDD.md`
+
+- **Agent Teams support** — Experimental collaborative mode
+  - Multiple Claude instances working as a coordinated team
+  - Shared mailbox, task list, and independent context windows
+  - Supported by Bruce, Black Emperor, and other orchestrators
+
+- **Boris Cherny Claude Code tips** integrated across all agents
+  - Parallel work with git worktrees
+  - Plan mode first, auto-fix patterns, self-improvement loop
+  - Subagents, voice dictation, advanced prompting patterns
+
+- **Status Board** (`packages/status-board/`) — Unified project dashboard
+  - Things/Apple minimal design with Google Sans Flex font
+  - Admin interface for repository management
+
+- **Nova extension** (`extensions/Ulk-nova/`) — Claude Code extension for Panic Nova
+
+- **JSON Schemas** (`schemas/`) — Cross-platform contracts (JS ↔ Swift)
+  - `todo.schema.json`, `project.schema.json`, `dashboard.schema.json`
+
+### Changed
+
+- 11 agents downgraded from opus → sonnet (cost optimization)
+- Model choice evaluation documented (`docs/evaluation-model-choice.md`)
+- All agent references standardized across 41 agents
+- Token usage optimized for shared tips/protocols
+- Ghost agent references removed from all documentation
+
+### Fixed
+
+- **Installation audit**: 8 corrections to install procedure
+  - Broken symlink `c3po.md` removed
+  - Missing symlinks created: `bruce.md`, `astride.md`
+  - 3 standalone files converted to symlinks (visual-auditor, beetlejuice, marketing-maestro)
+  - Ghost commands fixed in `install-remote.sh`
+  - Entry point updated in `install.sh` (godspeed → bruce)
+- Site content consistency audit and fixes
+
+---
+
 ## [2.1.1] - 2026-01-31
 
 ### Improved
@@ -349,6 +431,8 @@ curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | ba
 
 ---
 
+[3.0.0]: https://github.com/izo/ulk/compare/v2.1.1...v3.0.0
+[2.1.1]: https://github.com/izo/ulk/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/izo/ulk/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/izo/ulk/compare/v1.14.0...v2.0.0
 [1.14.0]: https://github.com/izo/ulk/compare/v1.13.0...v1.14.0
