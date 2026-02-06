@@ -112,7 +112,6 @@ struct AgentDetailSheet: View {
             case .repository: return ("Repository", "folder.fill")
             case .installed: return ("Installed (~/.claude/commands/ulk)", "checkmark.circle.fill")
             case .custom: return ("Custom Command", "person.fill")
-            case .bundled: return ("Built-in", "cube.fill")
             }
         }()
         return HStack(spacing: DS.Spacing.xs) {

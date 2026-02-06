@@ -53,7 +53,7 @@ final class AgentParserTests: XCTestCase {
         let repoRoot = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
         guard FileManager.default.fileExists(atPath: repoRoot.appendingPathComponent("agents").path) else { return }
 
-        let agents = AgentParser.loadAgents(from: repoRoot)
+        let agents = AgentParser.loadAllAgents(repositoryRoot: repoRoot)
         XCTAssertGreaterThan(agents.count, 0)
 
         let bruce = agents.first { $0.id == "bruce" }
@@ -129,18 +129,18 @@ final class AgentParserTests: XCTestCase {
     }
 
     func testVPSAgentIconNames() {
-        XCTAssertEqual(Agent(id: "securite-vps", displayName: "Securite VPS", description: "Test", model: .opus, category: .vps).iconName, "lock.shield.fill")
-        XCTAssertEqual(Agent(id: "orchestrateur-vps", displayName: "Orchestrateur VPS", description: "Test", model: .opus, category: .vps).iconName, "gearshape.2.fill")
-        XCTAssertEqual(Agent(id: "docker-vps", displayName: "Docker VPS", description: "Test", model: .opus, category: .vps).iconName, "cube.fill")
-        XCTAssertEqual(Agent(id: "audit-vps", displayName: "Audit VPS", description: "Test", model: .opus, category: .vps).iconName, "stethoscope")
-        XCTAssertEqual(Agent(id: "migration-vps", displayName: "Migration VPS", description: "Test", model: .opus, category: .vps).iconName, "airplane")
+        XCTAssertEqual(Agent(id: "securite-vps", displayName: "Securite VPS", description: "Test", model: .opus, category: .vps, source: .repository).iconName, "lock.shield.fill")
+        XCTAssertEqual(Agent(id: "orchestrateur-vps", displayName: "Orchestrateur VPS", description: "Test", model: .opus, category: .vps, source: .repository).iconName, "gearshape.2.fill")
+        XCTAssertEqual(Agent(id: "docker-vps", displayName: "Docker VPS", description: "Test", model: .opus, category: .vps, source: .repository).iconName, "cube.fill")
+        XCTAssertEqual(Agent(id: "audit-vps", displayName: "Audit VPS", description: "Test", model: .opus, category: .vps, source: .repository).iconName, "stethoscope")
+        XCTAssertEqual(Agent(id: "migration-vps", displayName: "Migration VPS", description: "Test", model: .opus, category: .vps, source: .repository).iconName, "airplane")
     }
 
     func testDeployAgentIconNames() {
-        XCTAssertEqual(Agent(id: "deploy-docker", displayName: "Deploy Docker", description: "Test", model: .sonnet, category: .deploy).iconName, "shippingbox.fill")
-        XCTAssertEqual(Agent(id: "deploy-vercel", displayName: "Deploy Vercel", description: "Test", model: .sonnet, category: .deploy).iconName, "triangle.fill")
-        XCTAssertEqual(Agent(id: "deploy-netlify", displayName: "Deploy Netlify", description: "Test", model: .sonnet, category: .deploy).iconName, "link.circle.fill")
-        XCTAssertEqual(Agent(id: "deploy-cloudflare", displayName: "Deploy Cloudflare", description: "Test", model: .sonnet, category: .deploy).iconName, "bolt.shield.fill")
+        XCTAssertEqual(Agent(id: "deploy-docker", displayName: "Deploy Docker", description: "Test", model: .sonnet, category: .deploy, source: .repository).iconName, "shippingbox.fill")
+        XCTAssertEqual(Agent(id: "deploy-vercel", displayName: "Deploy Vercel", description: "Test", model: .sonnet, category: .deploy, source: .repository).iconName, "triangle.fill")
+        XCTAssertEqual(Agent(id: "deploy-netlify", displayName: "Deploy Netlify", description: "Test", model: .sonnet, category: .deploy, source: .repository).iconName, "link.circle.fill")
+        XCTAssertEqual(Agent(id: "deploy-cloudflare", displayName: "Deploy Cloudflare", description: "Test", model: .sonnet, category: .deploy, source: .repository).iconName, "bolt.shield.fill")
     }
 
     func testUnknownAgentDefaultIcon() {
@@ -149,15 +149,15 @@ final class AgentParserTests: XCTestCase {
     }
 
     func testAnalyzerAgentIcons() {
-        let astro = Agent(id: "analyze-astro", displayName: "Analyze Astro", description: "Test", model: .sonnet, category: .analyzer)
+        let astro = Agent(id: "analyze-astro", displayName: "Analyze Astro", description: "Test", model: .sonnet, category: .analyzer, source: .repository)
         XCTAssertEqual(astro.iconName, "sparkles")
-        let next = Agent(id: "analyze-next", displayName: "Analyze Next", description: "Test", model: .sonnet, category: .analyzer)
+        let next = Agent(id: "analyze-next", displayName: "Analyze Next", description: "Test", model: .sonnet, category: .analyzer, source: .repository)
         XCTAssertEqual(next.iconName, "arrowshape.right.fill")
-        let nuxt = Agent(id: "analyze-nuxt", displayName: "Analyze Nuxt", description: "Test", model: .sonnet, category: .analyzer)
+        let nuxt = Agent(id: "analyze-nuxt", displayName: "Analyze Nuxt", description: "Test", model: .sonnet, category: .analyzer, source: .repository)
         XCTAssertEqual(nuxt.iconName, "leaf.fill")
-        let spip = Agent(id: "analyze-spip", displayName: "Analyze SPIP", description: "Test", model: .sonnet, category: .analyzer)
+        let spip = Agent(id: "analyze-spip", displayName: "Analyze SPIP", description: "Test", model: .sonnet, category: .analyzer, source: .repository)
         XCTAssertEqual(spip.iconName, "globe.europe.africa.fill")
-        let swiftui = Agent(id: "analyze-swiftui", displayName: "Analyze SwiftUI", description: "Test", model: .sonnet, category: .analyzer)
+        let swiftui = Agent(id: "analyze-swiftui", displayName: "Analyze SwiftUI", description: "Test", model: .sonnet, category: .analyzer, source: .repository)
         XCTAssertEqual(swiftui.iconName, "swift")
     }
 

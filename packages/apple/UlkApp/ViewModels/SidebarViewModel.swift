@@ -34,32 +34,31 @@ final class SidebarViewModel: ObservableObject {
     }
 
     func loadAgents(workingDirectory: URL? = nil) {
-        // Try to find the repository root
-        var candidates = [
-            FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Developer/ulk"),
-            FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Projects/ulk"),
-        ]
+        let home = FileManager.default.homeDirectoryForCurrentUser
 
-        // Prioritize the current working directory
+        var candidates: [URL] = []
+        candidates.append(URL(fileURLWithPath: FileManager.default.currentDirectoryPath))
         if let wd = workingDirectory {
             candidates.insert(wd, at: 0)
         }
-        candidates.insert(URL(fileURLWithPath: FileManager.default.currentDirectoryPath), at: 0)
+        for suffix in AppConstants.Paths.repoCandidateSuffixes {
+            candidates.append(home.appendingPathComponent(suffix))
+        }
 
         var repoRoot: URL?
         for candidate in candidates {
-            if FileManager.default.fileExists(atPath: candidate.appendingPathComponent("agents").path) {
+            let agentsPath = candidate.appendingPathComponent(AppConstants.Paths.agentsDirectory)
+            var isDir: ObjCBool = false
+            if FileManager.default.fileExists(atPath: agentsPath.path, isDirectory: &isDir), isDir.boolValue {
                 repoRoot = candidate
                 break
             }
         }
         repositoryRoot = repoRoot
 
-        // Load from all sources (repo + installed + custom commands)
         let loaded = AgentParser.loadAllAgents(repositoryRoot: repoRoot)
 
         if loaded.isEmpty {
-            // No agents found anywhere — commands not installed
             agents = []
             commandsInstalled = false
         } else {
@@ -71,16 +70,16 @@ final class SidebarViewModel: ObservableObject {
     /// Check if install.sh exists in the detected repository root.
     var canInstallFromRepo: Bool {
         guard let root = repositoryRoot else { return false }
-        return FileManager.default.fileExists(atPath: root.appendingPathComponent("install.sh").path)
+        return FileManager.default.fileExists(atPath: root.appendingPathComponent(AppConstants.Paths.installScript).path)
     }
 
-    /// Run install.sh to install ulk commands globally.
+    /// Run install.sh to install ulk commands globally (uses direct exec to avoid shell injection).
     func installCommands() async -> Bool {
         guard let root = repositoryRoot else { return false }
-        let installScript = root.appendingPathComponent("install.sh").path
-        guard FileManager.default.isExecutableFile(atPath: installScript) else { return false }
+        let scriptPath = root.appendingPathComponent(AppConstants.Paths.installScript).path
+        guard FileManager.default.isExecutableFile(atPath: scriptPath) else { return false }
 
-        let result = await ShellExecutor.run("bash \"\(installScript)\"", at: root)
+        let result = await ShellExecutor.runDirect(AppConstants.Process.shellPath, arguments: [scriptPath], at: root)
         if result.exitCode == 0 {
             loadAgents()
             return true

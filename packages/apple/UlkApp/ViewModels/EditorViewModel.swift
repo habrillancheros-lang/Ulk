@@ -24,6 +24,7 @@ final class EditorViewModel: ObservableObject {
 
     @Published var tabs: [FileTab] = []
     @Published var activeTabID: UUID?
+    @Published var lastError: String?
 
     var activeTab: FileTab? {
         guard let id = activeTabID else { return nil }
@@ -42,11 +43,15 @@ final class EditorViewModel: ObservableObject {
             return
         }
 
-        // Read file content
-        guard let content = try? String(contentsOf: url, encoding: .utf8) else { return }
-        let tab = FileTab(url: url, content: content)
-        tabs.append(tab)
-        activeTabID = tab.id
+        do {
+            let content = try String(contentsOf: url, encoding: .utf8)
+            let tab = FileTab(url: url, content: content)
+            tabs.append(tab)
+            activeTabID = tab.id
+            lastError = nil
+        } catch {
+            lastError = "Cannot open \(url.lastPathComponent): \(error.localizedDescription)"
+        }
     }
 
     func closeTab(_ id: UUID) {
@@ -73,8 +78,9 @@ final class EditorViewModel: ObservableObject {
         do {
             try tab.content.write(to: tab.url, atomically: true, encoding: .utf8)
             tabs[index].isModified = false
+            lastError = nil
         } catch {
-            // Silently fail — could surface in UI later
+            lastError = "Cannot save \(tab.filename): \(error.localizedDescription)"
         }
     }
 }
