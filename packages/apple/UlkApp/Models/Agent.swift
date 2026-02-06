@@ -70,23 +70,30 @@ struct Agent: Identifiable, Hashable {
         case "beetlejuice": return "text.badge.checkmark"
         case "sensei": return "graduationcap.fill"
         case "astride": return "theatermask.and.paintbrush.fill"
-        // Stack Analyzers
-        case _ where id.hasPrefix("analyze-"): return "cpu"
-        // Deployment
-        case "deploy-vercel": return "arrow.up.to.line"
-        case "deploy-netlify": return "arrow.up.to.line"
-        case "deploy-cloudflare": return "cloud.fill"
+        // Stack Analyzers (each stack gets a unique icon)
+        case "analyze-astro": return "sparkles"
+        case "analyze-next": return "arrowshape.right.fill"
+        case "analyze-nuxt": return "leaf.fill"
+        case "analyze-spip": return "globe.europe.africa.fill"
+        case "analyze-swiftui": return "swift"
+        case _ where id.hasPrefix("analyze-"): return "waveform.and.magnifyingglass"
+        // Deployment (each provider gets a unique icon)
+        case "deploy-vercel": return "triangle.fill"
+        case "deploy-netlify": return "link.circle.fill"
+        case "deploy-cloudflare": return "bolt.shield.fill"
         case "deploy-docker": return "shippingbox.fill"
         case "deploy-aws": return "cloud.fill"
+        case _ where id.hasPrefix("deploy-"): return "icloud.and.arrow.up.fill"
         // Testing
         case "test-unit": return "testtube.2"
         case "test-e2e": return "rectangle.on.rectangle.angled"
-        // VPS
-        case "orchestrateur-vps": return "cpu"
-        case "audit-vps": return "magnifyingglass.circle.fill"
+        case _ where id.hasPrefix("test-"): return "checkmark.circle.fill"
+        // VPS (each role gets a unique icon)
+        case "orchestrateur-vps": return "gearshape.2.fill"
+        case "audit-vps": return "stethoscope"
         case "securite-vps": return "lock.shield.fill"
         case "monitoring-vps": return "chart.xyaxis.line"
-        case "docker-vps": return "shippingbox.fill"
+        case "docker-vps": return "cube.fill"
         case "reseau-vps": return "network"
         case "backups-vps": return "externaldrive.fill"
         case "deploiement-vps": return "arrow.up.doc.fill"
@@ -94,14 +101,14 @@ struct Agent: Identifiable, Hashable {
         case "incidents-vps": return "exclamationmark.triangle.fill"
         case "cleanup-vps": return "trash.circle.fill"
         case "installateur-vps": return "wrench.and.screwdriver.fill"
-        case "migration-vps": return "arrow.right.arrow.left"
-        case "documentation-vps": return "doc.text.fill"
+        case "migration-vps": return "airplane"
+        case "documentation-vps": return "book.closed.fill"
         case "environnements-vps": return "square.stack.3d.up.fill"
-        case "couts-ressources-vps": return "dollarsign.circle.fill"
+        case "couts-ressources-vps": return "chart.bar.fill"
         case "compliance-vps": return "checkmark.shield.fill"
         case _ where id.hasSuffix("-vps"): return "server.rack"
         // Default
-        default: return "cpu"
+        default: return "command.square.fill"
         }
     }
 }
