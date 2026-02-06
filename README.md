@@ -58,7 +58,7 @@ Options disponibles :
 | `blackemperor` | Orchestrateur unifié 4 modes : audit, legacy, release, ship |
 | `notion-importer` | Import Notion → spec_notion.md + todo_notion.md |
 | `brigitte` | Communications bienveillantes + sync Notion/Linear |
-| `c3po` | Product Manager : idée → projet complet |
+| `bruce` | Point d'entrée principal ulk : idée → projet complet |
 | `picsou` | Estimation coûts d'hébergement multi-providers |
 | `steve` | API mobile + SwiftUI : audit web → API → starter kit |
 | `svg-analyzer` | Analyse React/Next.js → génère SVG via Shad2SVG |

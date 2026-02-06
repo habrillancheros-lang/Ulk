@@ -28,7 +28,7 @@ class UlkCommandsManager {
             ],
             "🚀 Orchestrateurs": [
                 { id: "godspeed", name: "Godspeed", desc: "Point d'entrée - analyse et suggère", icon: "⚡" },
-                { id: "c3po", name: "C3PO", desc: "PM orchestrateur - idée → projet", icon: "🤖" },
+                { id: "bruce", name: "Bruce", desc: "Point d'entrée ulk - PM orchestrateur", icon: "🐺" },
                 { id: "audit-complet", name: "Audit Complet", desc: "Combine 5 agents (15-30 min)", icon: "🔍" },
                 { id: "legacy-revival", name: "Legacy Revival", desc: "Modernise code legacy (30-60 min)", icon: "🧓" },
                 { id: "pre-release", name: "Pre-Release", desc: "Checklist GO/NO-GO release", icon: "🚀" },

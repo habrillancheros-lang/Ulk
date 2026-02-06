@@ -52,7 +52,7 @@ Dans Claude Code, invoquez les agents avec :
 | `blackemperor` | Orchestrateur unifié 4 modes : audit, legacy, release, ship |
 | `notion-importer` | Import page Notion + liens → spec_notion.md + todo_notion.md |
 | `brigitte` | Communications bienveillantes + sync Notion/Linear |
-| `c3po` | Product Manager : idée → projet complet |
+| `bruce` | Point d'entrée principal ulk : idée → projet complet |
 | `picsou` | Estimation coûts d'hébergement multi-providers |
 | `steve` | API mobile + SwiftUI : audit web → API → starter kit |
 | `svg-analyzer` | Analyse React/Next.js → inventaire pages/composants → génère SVG via Shad2SVG |
@@ -120,7 +120,7 @@ commands/
 │   ├── todo-generator.md
 │   ├── blackemperor.md    # Unified orchestrator (4 modes)
 │   ├── brique.md          # Figma/HTML → shadcn/ui
-│   ├── c3po.md            # Product Manager
+│   ├── bruce.md           # Point d'entrée principal ulk
 │   ├── steve.md           # API mobile + SwiftUI
 │   ├── gandalf.md         # Context guardian
 │   ├── sensei.md          # Learning mode

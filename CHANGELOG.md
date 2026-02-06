@@ -201,7 +201,7 @@ curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | ba
 
 ### Added
 
-- **New Agent: C3PO (25)** - Product Manager orchestrator
+- **New Agent: Bruce (25)** - Product Manager orchestrator (formerly C3PO)
   - Transforms ideas into structured projects through conversational workflow
   - Orchestrates all agents: spec-writer → todo-generator → task-runner → audits → external-sync
   - Synchronizes with Notion (documentation) and Linear (tasks) at the end
