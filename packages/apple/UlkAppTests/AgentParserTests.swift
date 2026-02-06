@@ -129,18 +129,46 @@ final class AgentParserTests: XCTestCase {
     }
 
     func testVPSAgentIconNames() {
-        let agent = Agent(id: "securite-vps", displayName: "Securite VPS", description: "Test", model: .opus, category: .vps)
-        XCTAssertEqual(agent.iconName, "lock.shield.fill")
+        XCTAssertEqual(Agent(id: "securite-vps", displayName: "Securite VPS", description: "Test", model: .opus, category: .vps).iconName, "lock.shield.fill")
+        XCTAssertEqual(Agent(id: "orchestrateur-vps", displayName: "Orchestrateur VPS", description: "Test", model: .opus, category: .vps).iconName, "gearshape.2.fill")
+        XCTAssertEqual(Agent(id: "docker-vps", displayName: "Docker VPS", description: "Test", model: .opus, category: .vps).iconName, "cube.fill")
+        XCTAssertEqual(Agent(id: "audit-vps", displayName: "Audit VPS", description: "Test", model: .opus, category: .vps).iconName, "stethoscope")
+        XCTAssertEqual(Agent(id: "migration-vps", displayName: "Migration VPS", description: "Test", model: .opus, category: .vps).iconName, "airplane")
     }
 
     func testDeployAgentIconNames() {
-        let agent = Agent(id: "deploy-docker", displayName: "Deploy Docker", description: "Test", model: .sonnet, category: .deploy)
-        XCTAssertEqual(agent.iconName, "shippingbox.fill")
+        XCTAssertEqual(Agent(id: "deploy-docker", displayName: "Deploy Docker", description: "Test", model: .sonnet, category: .deploy).iconName, "shippingbox.fill")
+        XCTAssertEqual(Agent(id: "deploy-vercel", displayName: "Deploy Vercel", description: "Test", model: .sonnet, category: .deploy).iconName, "triangle.fill")
+        XCTAssertEqual(Agent(id: "deploy-netlify", displayName: "Deploy Netlify", description: "Test", model: .sonnet, category: .deploy).iconName, "link.circle.fill")
+        XCTAssertEqual(Agent(id: "deploy-cloudflare", displayName: "Deploy Cloudflare", description: "Test", model: .sonnet, category: .deploy).iconName, "bolt.shield.fill")
     }
 
     func testUnknownAgentDefaultIcon() {
         let agent = AgentParser.parseAgentFile(makeTempAgent(name: "unknown-new-agent", num: 99))
-        XCTAssertEqual(agent?.iconName, "cpu")
+        XCTAssertEqual(agent?.iconName, "command.square.fill")
+    }
+
+    func testEveryBundledAgentHasUniqueIcon() {
+        let bundled = SidebarViewModel.bundledAgents
+        var iconToAgents: [String: [String]] = [:]
+        for agent in bundled {
+            iconToAgents[agent.iconName, default: []].append(agent.id)
+        }
+        let duplicates = iconToAgents.filter { $0.value.count > 1 }
+        XCTAssertTrue(duplicates.isEmpty, "Duplicate icons: \(duplicates)")
+    }
+
+    func testAnalyzerAgentIcons() {
+        let astro = Agent(id: "analyze-astro", displayName: "Analyze Astro", description: "Test", model: .sonnet, category: .analyzer)
+        XCTAssertEqual(astro.iconName, "sparkles")
+        let next = Agent(id: "analyze-next", displayName: "Analyze Next", description: "Test", model: .sonnet, category: .analyzer)
+        XCTAssertEqual(next.iconName, "arrowshape.right.fill")
+        let nuxt = Agent(id: "analyze-nuxt", displayName: "Analyze Nuxt", description: "Test", model: .sonnet, category: .analyzer)
+        XCTAssertEqual(nuxt.iconName, "leaf.fill")
+        let spip = Agent(id: "analyze-spip", displayName: "Analyze SPIP", description: "Test", model: .sonnet, category: .analyzer)
+        XCTAssertEqual(spip.iconName, "globe.europe.africa.fill")
+        let swiftui = Agent(id: "analyze-swiftui", displayName: "Analyze SwiftUI", description: "Test", model: .sonnet, category: .analyzer)
+        XCTAssertEqual(swiftui.iconName, "swift")
     }
 
     // MARK: - Multi-source loading
