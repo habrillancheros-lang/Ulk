@@ -88,7 +88,7 @@ struct AgentParser {
         if let num = Int(prefix) {
             switch num {
             case 0...4, 9: return .workflow
-            case 5...8: return .auditor
+            case 5...8, 16, 32, 35, 39: return .auditor
             default: return .specialist
             }
         }

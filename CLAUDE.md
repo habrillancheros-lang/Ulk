@@ -428,10 +428,10 @@ ulk/
 │       ├── project.yml           # XcodeGen configuration
 │       ├── README.md
 │       ├── UlkApp/
-│       │   ├── App/              # @main entry point
+│       │   ├── App/              # @main, menus, keyboard shortcuts
 │       │   ├── Models/           # Agent, ChatMessage
-│       │   ├── ViewModels/       # SidebarViewModel, ChatViewModel
-│       │   ├── Views/            # ContentView, Sidebar/, Chat/, Terminal/
+│       │   ├── ViewModels/       # SidebarViewModel (35 agents), ChatViewModel
+│       │   ├── Views/            # ContentView, Sidebar/, Chat/, Terminal/, Settings/
 │       │   ├── Services/         # ClaudeCodeService, AgentParser
 │       │   ├── Theme/            # NordTheme (Nord palette)
 │       │   └── Resources/        # Assets, entitlements

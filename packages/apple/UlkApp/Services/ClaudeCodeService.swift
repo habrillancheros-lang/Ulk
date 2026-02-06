@@ -27,7 +27,9 @@ final class ClaudeCodeService: ObservableObject {
     func checkStatus() async {
         status.state = .checking
 
-        if let path = await findBinary() {
+        // Check custom binary path from Settings first
+        let customPath = UserDefaults.standard.string(forKey: "claudeBinaryPath") ?? ""
+        if let path = !customPath.isEmpty ? customPath : await findBinary() {
             status.binaryPath = path
             if let version = await getVersion(binaryPath: path) {
                 status.currentVersion = version

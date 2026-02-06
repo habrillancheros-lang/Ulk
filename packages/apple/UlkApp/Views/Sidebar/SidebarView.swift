@@ -5,6 +5,7 @@ struct SidebarView: View {
     @ObservedObject var claudeService: ClaudeCodeService
     @ObservedObject var chatVM: ChatViewModel
     let onOpenTerminal: () -> Void
+    let onShowAgentDetail: (Agent) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -54,6 +55,15 @@ struct SidebarView: View {
                 Text("AI Toolkit").font(.caption).foregroundColor(Nord.nord3)
             }
             Spacer()
+            Button {
+                NotificationCenter.default.post(name: .newChat, object: nil)
+            } label: {
+                Image(systemName: "plus.message.fill")
+                    .font(.system(size: 16))
+                    .foregroundColor(Nord.nord9)
+            }
+            .buttonStyle(.plain)
+            .help("New Chat (Cmd+N)")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -64,6 +74,12 @@ struct SidebarView: View {
             Image(systemName: "magnifyingglass").foregroundColor(Nord.nord3).font(.caption)
             TextField("Search agents...", text: $sidebarVM.searchText)
                 .textFieldStyle(.plain).font(.caption)
+            if !sidebarVM.searchText.isEmpty {
+                Button { sidebarVM.searchText = "" } label: {
+                    Image(systemName: "xmark.circle.fill").font(.caption2).foregroundColor(Nord.nord3)
+                }
+                .buttonStyle(.plain)
+            }
         }
         .padding(8)
         .background(colorScheme == .dark ? Nord.nord0 : Nord.nord6)
@@ -109,6 +125,8 @@ struct SidebarView: View {
             ) { agent in
                 sidebarVM.selectedAgent = agent
                 chatVM.invokeAgent(agent)
+            } onDetail: { agent in
+                onShowAgentDetail(agent)
             }
         }
     }

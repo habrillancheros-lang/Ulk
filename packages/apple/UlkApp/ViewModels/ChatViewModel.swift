@@ -7,13 +7,22 @@ final class ChatViewModel: ObservableObject {
     @Published var inputText: String = ""
     @Published var isProcessing: Bool = false
     @Published var workingDirectory: URL
+    @Published var conversationTitle: String = "New Chat"
 
     private let claudeService: ClaudeCodeService
 
     init(claudeService: ClaudeCodeService) {
         self.claudeService = claudeService
-        self.workingDirectory = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-        messages.append(.system("Welcome to Ulk. Select an agent or type a message."))
+
+        // Respect saved working directory from Settings
+        let saved = UserDefaults.standard.string(forKey: "workingDirectory") ?? ""
+        if !saved.isEmpty, FileManager.default.fileExists(atPath: saved) {
+            self.workingDirectory = URL(fileURLWithPath: saved)
+        } else {
+            self.workingDirectory = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+        }
+
+        messages.append(.system("Welcome to Ulk. Select an agent or type a message to get started."))
     }
 
     // MARK: - Actions
@@ -22,11 +31,15 @@ final class ChatViewModel: ObservableObject {
         let text = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isProcessing else { return }
         inputText = ""
+        if conversationTitle == "New Chat" {
+            conversationTitle = String(text.prefix(40))
+        }
         submitMessage(text, announce: ChatMessage(role: .user, content: text))
     }
 
     func invokeAgent(_ agent: Agent) {
         guard !isProcessing else { return }
+        conversationTitle = agent.displayName
         submitMessage(agent.slashCommand, announce: .system("Invoking \(agent.displayName)..."))
     }
 
@@ -46,6 +59,19 @@ final class ChatViewModel: ObservableObject {
 
     func clearChat() {
         messages = [.system("Chat cleared.")]
+    }
+
+    func newChat() {
+        if isProcessing { cancel() }
+        messages = [.system("Welcome to Ulk. Select an agent or type a message to get started.")]
+        inputText = ""
+        conversationTitle = "New Chat"
+        isProcessing = false
+    }
+
+    func changeWorkingDirectory(_ url: URL) {
+        workingDirectory = url
+        messages.append(.system("Working directory changed to \(url.lastPathComponent)/"))
     }
 
     // MARK: - Private
