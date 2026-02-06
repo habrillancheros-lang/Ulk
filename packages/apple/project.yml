@@ -1,0 +1,44 @@
+name: UlkApp
+options:
+  bundleIdPrefix: com.ulk
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "15.0"
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    GENERATE_INFOPLIST_FILE: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: 1
+    PRODUCT_BUNDLE_IDENTIFIER: com.ulk.app
+
+targets:
+  UlkApp:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: UlkApp
+        excludes:
+          - "**/*.xcassets/Contents.json"
+    settings:
+      base:
+        PRODUCT_NAME: Ulk
+        INFOPLIST_KEY_CFBundleDisplayName: Ulk
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright 2025 Ulk contributors"
+        CODE_SIGN_ENTITLEMENTS: UlkApp/Resources/Ulk.entitlements
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.developer-tools"
+    resources:
+      - path: UlkApp/Resources/Assets.xcassets
+
+  UlkAppTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: UlkAppTests
+    dependencies:
+      - target: UlkApp
