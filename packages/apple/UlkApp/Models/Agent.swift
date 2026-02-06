@@ -1,22 +1,14 @@
 import Foundation
 
-/// Represents a single Ulk agent parsed from the agents/ directory.
 struct Agent: Identifiable, Hashable {
     let id: String
-    let name: String
     let displayName: String
     let description: String
     let model: AgentModel
     let category: AgentCategory
-    let filePath: String
-    let commandSlug: String
 
-    /// The slash command to invoke this agent in Claude Code.
-    var slashCommand: String {
-        "/ulk:agents:\(commandSlug)"
-    }
+    var slashCommand: String { "/ulk:agents:\(id)" }
 
-    /// SF Symbol name based on agent purpose.
     var iconName: String {
         switch id {
         case "godspeed": return "bolt.circle.fill"
@@ -55,28 +47,10 @@ struct Agent: Identifiable, Hashable {
     }
 }
 
-// MARK: - Agent Model
-
-enum AgentModel: String, CaseIterable {
-    case opus
-    case sonnet
-
-    var displayName: String {
-        switch self {
-        case .opus: return "Opus"
-        case .sonnet: return "Sonnet"
-        }
-    }
-
-    var badgeColor: String {
-        switch self {
-        case .opus: return "nord10"   // Blue
-        case .sonnet: return "nord14"  // Green
-        }
-    }
+enum AgentModel: String {
+    case opus, sonnet
+    var displayName: String { rawValue.capitalized }
 }
-
-// MARK: - Agent Category
 
 enum AgentCategory: String, CaseIterable, Identifiable {
     case entryPoint = "Entry Points"
@@ -86,7 +60,6 @@ enum AgentCategory: String, CaseIterable, Identifiable {
     case analyzer = "Stack Analyzers"
     case deploy = "Deployment"
     case test = "Testing"
-    case vps = "VPS / Infra"
 
     var id: String { rawValue }
 
@@ -99,20 +72,6 @@ enum AgentCategory: String, CaseIterable, Identifiable {
         case .analyzer: return "cpu"
         case .deploy: return "icloud.and.arrow.up.fill"
         case .test: return "testtube.2"
-        case .vps: return "server.rack"
-        }
-    }
-
-    var sortOrder: Int {
-        switch self {
-        case .entryPoint: return 0
-        case .workflow: return 1
-        case .auditor: return 2
-        case .specialist: return 3
-        case .analyzer: return 4
-        case .deploy: return 5
-        case .test: return 6
-        case .vps: return 7
         }
     }
 }
