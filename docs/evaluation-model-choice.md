@@ -7,12 +7,21 @@
 
 ## Vue d'ensemble
 
+**Avant** (47 agents) :
+
 | Modèle | Agents | % |
 |--------|--------|---|
 | **opus** | 21 | 45% |
 | **sonnet** | 26 | 55% |
 
-Aucun agent ne manque de déclaration `model:`.
+**Après** (changements appliqués) :
+
+| Modèle | Agents | % |
+|--------|--------|---|
+| **opus** | 14 | 30% |
+| **sonnet** | 33 | 70% |
+
+Agents modifiés : 4 agents principaux + 7 agents VPS = **11 agents opus → sonnet**.
 
 ---
 
@@ -40,19 +49,19 @@ Aucun agent ne manque de déclaration `model:`.
 | 21 | notion-importer | sonnet | **OK** | Import unidirectionnel, transformation structurée. |
 | 24 | brigitte | sonnet | **OK** | Communication non-tech + sync. Sonnet gère bien la rédaction simple. |
 | 25 | bruce | opus | **OK** | Orchestrateur principal, diagnostic d'état, routing entre agents. Cerveau du système. |
-| 26 | picsou | opus | **SURCOTÉ** | Estimation de coûts basée sur des grilles de prix connues. Comparaison structurée entre providers. Sonnet suffirait — le travail est principalement du lookup + calcul, pas du raisonnement profond. |
+| 26 | picsou | ~~opus~~ **sonnet** | **CHANGÉ** | Estimation de coûts basée sur des grilles de prix connues. Comparaison structurée entre providers. Lookup + calcul, pas de raisonnement profond. |
 | 27 | steve | opus | **OK** | Design d'API multi-plateforme Apple + génération SwiftUI. Requiert expertise architecturale. |
-| 28 | svg-analyzer | opus | **SURCOTÉ** | Inventaire de pages/composants + appels API Shad2SVG. Le travail est essentiellement du scan structuré + construction de payloads API. Sonnet suffirait. |
+| 28 | svg-analyzer | ~~opus~~ **sonnet** | **CHANGÉ** | Inventaire de pages/composants + appels API Shad2SVG. Scan structuré + construction de payloads API. |
 | 31 | ranma | opus | **OK** | Planification de migration technologique. Requiert une compréhension profonde de deux écosystèmes et des stratégies de migration. |
 | 32 | seo-auditor | sonnet | **OK** | Audit basé sur des critères normés (meta, schema.org, Core Web Vitals). Checklists objectives. |
-| 33 | pencil-generator | opus | **SURCOTÉ** | Scan Next.js + génération de fichiers .pen. Travail de cartographie et de mapping structuré, similaire à svg-analyzer. Sonnet suffirait. |
+| 33 | pencil-generator | ~~opus~~ **sonnet** | **CHANGÉ** | Scan Next.js + génération de fichiers .pen. Cartographie et mapping structuré. |
 | 34 | gandalf | sonnet | **OK** | Monitoring de contexte, rappels de bonnes pratiques. Tâche simple et bien définie. |
 | 35 | visual-auditor | opus | **OK** | Audit visuel via Chrome DevTools MCP. Requiert interprétation de screenshots et analyse DOM/CSS croisée. |
 | 36 | marketing-maestro | opus | **DISCUTABLE** | CRO + copywriting + analytics. Le copywriting et l'analyse conversion bénéficient d'opus, mais le setup analytics et l'audit technique pourraient être sonnet. Opus reste justifiable pour la qualité du copywriting. |
 | 37 | beetlejuice | sonnet | **OK** | Transformation MD → Notion. Mapping structuré. |
 | 38 | sensei | opus | **DISCUTABLE** | Explication pédagogique. La qualité pédagogique d'opus est supérieure (meilleurs analogies, meilleures visualisations), mais pour des explications basiques sonnet suffit. Opus se justifie si on veut une pédagogie de haut niveau. |
 | 39 | backoffice-auditor | opus | **OK** | Audit de cohérence UX/UI nécessitant une vision systémique sur l'ensemble du back-office. |
-| 40 | astride | opus | **SURCOTÉ** | Code review sarcastique en français. Le style littéraire bénéficie d'opus, mais les conseils techniques sous-jacents sont structurés. Sonnet avec un bon prompt produirait des résultats comparables. L'argument "qualité littéraire" est faible vs le surcoût. |
+| 40 | astride | ~~opus~~ **sonnet** | **CHANGÉ** | Code review sarcastique en français. Les conseils techniques sont structurés, sonnet avec un bon prompt produit des résultats comparables. |
 
 ### Stack Analyzers (10-analyze/)
 
@@ -81,50 +90,66 @@ Aucun agent ne manque de déclaration `model:`.
 | test-unit | sonnet | **OK** | Génération de tests structurés. |
 | test-e2e | sonnet | **OK** | Idem. |
 
-### VPS Agents (agents-vps/)
+### VPS Agents (agents-vps/) — 17 agents
 
-| Agent | Modèle actuel | Verdict | Commentaire |
-|-------|---------------|---------|-------------|
-| orchestrateur-vps | opus | **OK** | Coordination de 15 agents, décisions de routage. |
-| audit-vps | opus | **DISCUTABLE** | Inventaire système (OS, users, ports, services). Essentiellement du scan + rapport. Sonnet suffirait pour la partie inventaire, mais l'analyse de vulnérabilités justifie opus. |
-| securite-vps | opus | **OK** | Hardening de sécurité. Les erreurs coûtent cher. Opus est justifié. |
-| docker-vps | opus | **DISCUTABLE** | Gestion docker-compose. La partie infrastructure est critique, mais beaucoup de tâches sont structurées (créer des fichiers compose, gérer des volumes). Sonnet suffirait pour la majorité des cas. |
-| *Autres VPS agents* | opus | **VARIABLE** | Tous les 16 agents VPS sont en opus. Pour les tâches mécaniques (backup, monitoring, DNS), sonnet suffirait. Pour les tâches critiques (sécurité, migration), opus est justifié. |
+**Conservés en opus (10 agents critiques) :**
+
+| Agent | Modèle | Raison |
+|-------|--------|--------|
+| orchestrateur-vps | opus | Coordination de 15 agents, décisions de routage |
+| audit-vps | opus | Analyse de vulnérabilités, jugement de risques |
+| securite-vps | opus | Hardening sécurité — les erreurs coûtent cher |
+| reseau-vps | opus | DNS, reverse proxy, TLS — config critique |
+| docker-vps | opus | Infrastructure conteneurisée, conséquences critiques |
+| deploiement-vps | opus | Déploiements, rollbacks, migrations DB |
+| cicd-vps | opus | Pipelines CI/CD, impact sur toute la chaîne |
+| incidents-vps | opus | Diagnostic de pannes en prod |
+| migration-vps | opus | Transferts d'infrastructure, zéro perte |
+| compliance-vps | opus | RGPD, audit d'accès, traçabilité |
+
+**Changés vers sonnet (7 agents mécaniques) :**
+
+| Agent | Modèle | Raison du changement |
+|-------|--------|----------------------|
+| monitoring-vps | ~~opus~~ **sonnet** | Installation d'outils + config dashboards = workflow structuré |
+| backups-vps | ~~opus~~ **sonnet** | Scripts de backup + rotation = automatisation template |
+| couts-ressources-vps | ~~opus~~ **sonnet** | Surveillance CPU/RAM/disk = lecture de métriques |
+| documentation-vps | ~~opus~~ **sonnet** | Rédaction de runbooks = travail structuré |
+| cleanup-vps | ~~opus~~ **sonnet** | Nettoyage images/logs/volumes = commandes mécaniques |
+| environnements-vps | ~~opus~~ **sonnet** | Gestion .env et isolation = config structurée |
+| installateur-vps | ~~opus~~ **sonnet** | Installation de services = procédures connues |
 
 ---
 
-## Synthèse des recommandations
+## Changements appliqués
 
-### Agents à downgrader vers sonnet (économie directe)
+### 11 agents opus → sonnet
 
-| Agent | Raison |
-|-------|--------|
-| **26-picsou** | Comparaison de prix = lookup structuré, pas de raisonnement profond |
-| **28-svg-analyzer** | Scan + appels API = workflow mécanique |
-| **33-pencil-generator** | Cartographie + génération de fichiers = mapping structuré |
-| **40-astride** | Le style littéraire ne justifie pas le surcoût d'opus |
+**Agents principaux (4) :**
+- `26-picsou.md` — lookup structuré, pas de raisonnement profond
+- `28-svg-analyzer.md` — scan + appels API = workflow mécanique
+- `33-pencil-generator.md` — cartographie + mapping structuré
+- `40-astride.md` — conseils techniques structurés, sonnet suffit
 
-### Agents où opus est discutable mais défendable
+**Agents VPS (7) :**
+- `07-monitoring.md` — installation d'outils + dashboards
+- `08-backups.md` — scripts de backup + rotation
+- `09-couts-ressources.md` — lecture de métriques
+- `12-documentation.md` — rédaction structurée
+- `14-cleanup.md` — commandes de nettoyage
+- `15-environnements.md` — gestion .env + isolation
+- `16-installateur.md` — procédures d'installation connues
 
-| Agent | Raison de garder opus |
-|-------|----------------------|
-| **04-task-runner** (sonnet) | Pourrait bénéficier d'opus pour les tâches M/L/XL mais le volume d'utilisation justifie sonnet |
-| **16-frontend-qa** (sonnet) | Le mode "shadcn deep audit" bénéficierait d'opus mais les 2 autres modes sont OK en sonnet |
-| **36-marketing-maestro** (opus) | Le copywriting de qualité justifie opus marginalement |
-| **38-sensei** (opus) | La pédagogie de haut niveau justifie opus marginalement |
+**Fichiers commands/ synchronisés :** 7 fichiers dans `commands/vps/` mis à jour.
 
-### Agents VPS à réévaluer
+### Agents discutables non modifiés
 
-Sur les 16 agents VPS en opus, environ 5-6 pourraient passer en sonnet :
-- Agents de backup/restore
-- Agents de monitoring/alerting
-- Agents de gestion DNS
-- Agents de gestion de logs
-
-À conserver en opus :
-- Orchestrateur VPS
-- Sécurité VPS
-- Migration VPS
+| Agent | Modèle | Raison de ne pas changer |
+|-------|--------|--------------------------|
+| **04-task-runner** | sonnet | Volume élevé d'utilisation justifie sonnet |
+| **16-frontend-qa** | sonnet | 2/3 modes OK en sonnet |
+| **36-marketing-maestro** | opus | Copywriting CRO bénéficie d'opus |
+| **38-sensei** | opus | Pédagogie de haut niveau bénéficie d'opus |
 
 ---
 
@@ -148,9 +173,10 @@ Un agent peut rester en **sonnet** quand :
 
 ## Impact estimé
 
-En passant les 4 agents "surcotés" de opus à sonnet :
-- **Réduction de coût** : ~40-60% sur ces agents spécifiques
-- **Gain de vitesse** : réponses ~2-3x plus rapides
-- **Perte de qualité** : marginale pour ces cas d'usage
+En passant 11 agents de opus à sonnet :
+- **Réduction de coût** : ~40-60% sur ces 11 agents
+- **Gain de vitesse** : réponses ~2-3x plus rapides pour ces agents
+- **Perte de qualité** : marginale pour ces cas d'usage (workflows structurés/mécaniques)
+- **Distribution finale** : 14 opus (30%) / 33 sonnet (70%)
 
-Les agents discutables sont laissés à l'appréciation du mainteneur selon l'usage réel observé.
+Les agents discutables (task-runner, frontend-qa, marketing-maestro, sensei) sont laissés en l'état.

@@ -3,7 +3,7 @@ name: pencil-generator
 type: custom-command
 description: Analyse un projet Next.js et génère des fichiers .pen (Pencil) pour chaque page, incluant layouts, composants shadcn/ui et design tokens depuis globals.css
 tools: Task, View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
-model: opus
+model: sonnet
 invocation: /ulk:agents:pencil-generator or "pencil-generator" or "génère les pencil"
 ---
 

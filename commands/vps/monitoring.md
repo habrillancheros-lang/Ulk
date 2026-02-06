@@ -2,7 +2,7 @@
 name: monitoring-vps
 description: Installe et configure la supervision (uptime, métriques, alertes, dashboards)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
-model: opus
+model: sonnet
 ---
 
 # Agent Monitoring VPS
