@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "2.3.0",
-    "totalCommands": 59,
-    "lastUpdated": "2026-02-05"
+    "version": "2.4.0",
+    "totalCommands": 60,
+    "lastUpdated": "2026-02-06"
   },
   "categories": [
     {
@@ -14,8 +14,13 @@
       "color": "violet",
       "commands": [
         {
+          "name": "bruce",
+          "description": "Point d'entrée principal ulk - diagnostic, spec, todo, tasks, audits, sync",
+          "icon": "dog"
+        },
+        {
           "name": "godspeed",
-          "description": "Point d'entrée - analyse le projet et propose les agents pertinents",
+          "description": "Sous-agent diagnostic - scanne le projet, classifie l'état, retourne un rapport structuré",
           "icon": "rocket"
         },
         {
@@ -89,11 +94,6 @@
           "icon": "message-circle-heart"
         },
         {
-          "name": "bruce",
-          "description": "Point d'entrée principal ulk - diagnostic, spec, todo, tasks, audits, sync",
-          "icon": "dog"
-        },
-        {
           "name": "picsou",
           "description": "Estimateur coûts hébergement - compare providers, génère rapports avec recommandations",
           "icon": "coins"
@@ -162,6 +162,11 @@
           "name": "backoffice-auditor",
           "description": "Audit coherence Back Office : Next.js App Router + Shadcn UI, UX/UI, standardisation",
           "icon": "component"
+        },
+        {
+          "name": "astride",
+          "description": "Snobisme de combat : code review sarcastique, conseils vraie vie, parodie consultant. Toujours d'excellents conseils emballés dans du mépris.",
+          "icon": "crown"
         }
       ]
     },
