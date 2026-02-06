@@ -22,6 +22,20 @@ final class ClaudeCodeService: ObservableObject {
 
     private var process: Process?
 
+    /// Well-known installation paths for Claude Code on macOS.
+    private static let knownPaths: [String] = {
+        let home = FileManager.default.homeDirectoryForCurrentUser.path
+        return [
+            "/usr/local/bin/claude",
+            "/opt/homebrew/bin/claude",
+            "\(home)/.npm-global/bin/claude",
+            "\(home)/.local/bin/claude",
+            "\(home)/.claude/local/claude",
+            // nvm / fnm managed global installs
+            "\(home)/.nvm/versions/node",  // placeholder, checked via which below
+        ]
+    }()
+
     // MARK: - Status & Updates
 
     func checkStatus() async {
@@ -35,7 +49,7 @@ final class ClaudeCodeService: ObservableObject {
                 status.currentVersion = version
                 status.state = .installed
             } else {
-                status.state = .error("Could not determine version")
+                status.state = .error("Binary found but could not determine version")
             }
             if let latest = await fetchLatestVersion() {
                 status.latestVersion = latest
@@ -88,9 +102,22 @@ final class ClaudeCodeService: ObservableObject {
     // MARK: - Private
 
     private func findBinary() async -> String? {
-        let r = await runBatch("/usr/bin/which", arguments: ["claude"])
+        // 1. Check well-known paths directly (works even in sandboxed apps)
+        let fm = FileManager.default
+        for path in Self.knownPaths {
+            if fm.isExecutableFile(atPath: path) {
+                return path
+            }
+        }
+
+        // 2. Fall back to `which` using a login shell so PATH is fully populated
+        let r = await runBatch("/bin/zsh", arguments: ["-l", "-c", "which claude"])
         let path = r.output.trimmingCharacters(in: .whitespacesAndNewlines)
-        return r.exitCode == 0 && !path.isEmpty ? path : nil
+        if r.exitCode == 0, !path.isEmpty, fm.isExecutableFile(atPath: path) {
+            return path
+        }
+
+        return nil
     }
 
     private func getVersion(binaryPath: String) async -> String? {

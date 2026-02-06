@@ -5,8 +5,6 @@ struct SettingsView: View {
     @AppStorage("claudeBinaryPath") private var claudeBinaryPath: String = ""
     @AppStorage("showModelBadges") private var showModelBadges: Bool = true
 
-    @Environment(\.colorScheme) private var colorScheme
-
     var body: some View {
         TabView {
             generalTab.tabItem { Label("General", systemImage: "gear") }

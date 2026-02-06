@@ -18,7 +18,6 @@ struct RightPanelView: View {
     @Binding var activeTab: RightPanelTab
     let rootURL: URL
     @ObservedObject var editorVM: EditorViewModel
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(spacing: 0) {
@@ -37,7 +36,6 @@ struct RightPanelView: View {
                 TerminalView()
             }
         }
-        .background(colorScheme == .dark ? Nord.nord0 : Color.white)
     }
 
     private var panelTabs: some View {
@@ -50,10 +48,8 @@ struct RightPanelView: View {
                     }
                     .padding(.horizontal, 14)
                     .padding(.vertical, 6)
-                    .background(activeTab == tab
-                        ? (colorScheme == .dark ? Nord.nord2 : Nord.nord6)
-                        : Color.clear)
-                    .foregroundColor(activeTab == tab ? Nord.nord8 : Nord.nord3)
+                    .background(activeTab == tab ? .quaternary : .clear)
+                    .foregroundStyle(activeTab == tab ? Color.accentColor : .secondary)
                     .cornerRadius(4)
                 }
                 .buttonStyle(.plain)
@@ -65,14 +61,14 @@ struct RightPanelView: View {
             if !editorVM.tabs.isEmpty {
                 Text("\(editorVM.tabs.count)")
                     .font(.system(size: 9, weight: .bold, design: .monospaced))
-                    .foregroundColor(Nord.nord8)
+                    .foregroundStyle(.accent)
                     .padding(.horizontal, 6).padding(.vertical, 2)
-                    .background(Nord.nord8.opacity(0.15))
+                    .background(Color.accentColor.opacity(0.15))
                     .cornerRadius(8)
             }
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
-        .background(colorScheme == .dark ? Nord.nord1 : Nord.nord5)
+        .background(.bar)
     }
 }

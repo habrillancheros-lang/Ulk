@@ -2,7 +2,6 @@ import SwiftUI
 
 struct MessageView: View {
     let message: ChatMessage
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         switch message.role {
@@ -14,12 +13,11 @@ struct MessageView: View {
 
     private var userMessage: some View {
         HStack(alignment: .top, spacing: 10) {
-            avatar(icon: "person.fill", bg: Nord.nord10, fg: .white)
+            avatar(icon: "person.fill", bg: .blue, fg: .white)
             VStack(alignment: .leading, spacing: 4) {
-                header("You", color: colorScheme == .dark ? Nord.nord4 : Nord.nord1)
+                header("You")
                 Text(message.content)
                     .font(.system(size: 13))
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
                     .textSelection(.enabled)
             }
             Spacer(minLength: 40)
@@ -29,15 +27,15 @@ struct MessageView: View {
 
     private var assistantMessage: some View {
         HStack(alignment: .top, spacing: 10) {
-            avatar(icon: "pawprint.fill", bg: Nord.nord8, fg: Nord.nord0)
+            avatar(icon: "pawprint.fill", bg: Color.accentColor, fg: .white)
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    Text("Ulk").font(.system(size: 11, weight: .semibold)).foregroundColor(Nord.nord8)
+                    Text("Ulk").font(.system(size: 11, weight: .semibold)).foregroundStyle(.accent)
                     if message.isStreaming {
-                        Circle().fill(Nord.nord14).frame(width: 4, height: 4)
-                        Text("Streaming").font(.system(size: 9)).foregroundColor(Nord.nord14)
+                        Circle().fill(.green).frame(width: 4, height: 4)
+                        Text("Streaming").font(.system(size: 9)).foregroundStyle(.green)
                     } else {
-                        Text(message.timestamp, style: .time).font(.system(size: 9)).foregroundColor(Nord.nord3)
+                        Text(message.timestamp, style: .time).font(.system(size: 9)).foregroundStyle(.secondary)
                     }
                 }
 
@@ -50,13 +48,13 @@ struct MessageView: View {
             Spacer(minLength: 20)
         }
         .padding(.horizontal, 16).padding(.vertical, 8)
-        .background((colorScheme == .dark ? Nord.nord1 : Nord.nord6).opacity(0.4))
+        .background(.quinary.opacity(0.5))
     }
 
     private var systemMessage: some View {
         HStack(spacing: 8) {
-            Image(systemName: "info.circle.fill").font(.system(size: 10)).foregroundColor(Nord.nord9)
-            Text(message.content).font(.system(size: 11)).foregroundColor(Nord.nord3).italic()
+            Image(systemName: "info.circle.fill").font(.system(size: 10)).foregroundStyle(.accent)
+            Text(message.content).font(.system(size: 11)).foregroundStyle(.secondary).italic()
         }
         .padding(.horizontal, 16).padding(.vertical, 6)
     }
@@ -65,20 +63,20 @@ struct MessageView: View {
 
     private func avatar(icon: String, bg: Color, fg: Color) -> some View {
         Circle().fill(bg).frame(width: 24, height: 24)
-            .overlay(Image(systemName: icon).font(.system(size: 11)).foregroundColor(fg))
+            .overlay(Image(systemName: icon).font(.system(size: 11)).foregroundStyle(fg))
     }
 
-    private func header(_ name: String, color: Color) -> some View {
+    private func header(_ name: String) -> some View {
         HStack(spacing: 6) {
-            Text(name).font(.system(size: 11, weight: .semibold)).foregroundColor(color)
-            Text(message.timestamp, style: .time).font(.system(size: 9)).foregroundColor(Nord.nord3)
+            Text(name).font(.system(size: 11, weight: .semibold))
+            Text(message.timestamp, style: .time).font(.system(size: 9)).foregroundStyle(.secondary)
         }
     }
 
     private var thinkingDots: some View {
         HStack(spacing: 4) {
             ForEach(0..<3, id: \.self) { i in
-                Circle().fill(Nord.nord8).frame(width: 6, height: 6)
+                Circle().fill(Color.accentColor).frame(width: 6, height: 6)
                     .opacity(0.4)
                     .animation(
                         .easeInOut(duration: 0.6).repeatForever().delay(Double(i) * 0.2),
@@ -117,7 +115,7 @@ struct MessageView: View {
             if !language.isEmpty {
                 Text(language)
                     .font(.system(size: 9, weight: .medium, design: .monospaced))
-                    .foregroundColor(Nord.nord3)
+                    .foregroundStyle(.secondary)
                     .padding(.horizontal, 10)
                     .padding(.top, 6)
                     .padding(.bottom, 2)
@@ -125,22 +123,20 @@ struct MessageView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 Text(content)
                     .font(.system(size: 12, design: .monospaced))
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
                     .padding(.horizontal, 10)
                     .padding(.vertical, language.isEmpty ? 10 : 6)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(colorScheme == .dark ? Nord.nord0 : Nord.nord5)
+        .background(.quinary)
         .cornerRadius(6)
-        .overlay(RoundedRectangle(cornerRadius: 6).stroke(Nord.nord3.opacity(0.3), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 6).stroke(.quaternary, lineWidth: 1))
     }
 
     private func headingView(level: Int, content: String) -> some View {
         let fontSize: CGFloat = level == 1 ? 18 : level == 2 ? 16 : 14
         return inlineMarkdown(content)
             .font(.system(size: fontSize, weight: .bold))
-            .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
             .padding(.top, level == 1 ? 8 : 4)
     }
 
@@ -148,10 +144,9 @@ struct MessageView: View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             Text("\u{2022}")
                 .font(.system(size: 13))
-                .foregroundColor(Nord.nord9)
+                .foregroundStyle(.accent)
             inlineMarkdown(content)
                 .font(.system(size: 13))
-                .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
         }
         .padding(.leading, 8)
     }
@@ -159,7 +154,6 @@ struct MessageView: View {
     private func paragraphView(content: String) -> some View {
         inlineMarkdown(content)
             .font(.system(size: 13))
-            .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
     }
 
     /// Uses SwiftUI's built-in Markdown support for inline formatting (**bold**, *italic*, `code`, [links])

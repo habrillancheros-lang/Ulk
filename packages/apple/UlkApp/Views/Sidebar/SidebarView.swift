@@ -6,8 +6,6 @@ struct SidebarView: View {
     @ObservedObject var chatVM: ChatViewModel
     let onShowAgentDetail: (Agent) -> Void
 
-    @Environment(\.colorScheme) private var colorScheme
-
     private static let quickCommands: [(label: String, icon: String, command: String, tip: String)] = [
         ("Go",     "play.fill",                   "go",     "Launch most logical action"),
         ("Status", "chart.bar.fill",              "status", "Run Godspeed diagnostic"),
@@ -27,6 +25,9 @@ struct SidebarView: View {
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 16) {
+                    if !sidebarVM.commandsInstalled {
+                        installBanner
+                    }
                     commandsGrid
                     Divider().padding(.horizontal)
                     agentsList
@@ -38,7 +39,6 @@ struct SidebarView: View {
             sidebarFooter
         }
         .frame(minWidth: 240, idealWidth: 280, maxWidth: 320)
-        .background(colorScheme == .dark ? Nord.nord1 : Nord.nord5)
     }
 
     // MARK: - Sections
@@ -47,11 +47,10 @@ struct SidebarView: View {
         HStack(spacing: 10) {
             Image(systemName: "pawprint.fill")
                 .font(.title2)
-                .foregroundColor(Nord.nord8)
+                .foregroundStyle(.accent)
             VStack(alignment: .leading, spacing: 1) {
                 Text("Ulk").font(.headline)
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
-                Text("AI Toolkit").font(.caption).foregroundColor(Nord.nord3)
+                Text("AI Toolkit").font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
             Button {
@@ -59,7 +58,7 @@ struct SidebarView: View {
             } label: {
                 Image(systemName: "plus.message.fill")
                     .font(.system(size: 16))
-                    .foregroundColor(Nord.nord9)
+                    .foregroundStyle(.accent)
             }
             .buttonStyle(.plain)
             .help("New Chat (Cmd+N)")
@@ -70,28 +69,59 @@ struct SidebarView: View {
 
     private var searchField: some View {
         HStack(spacing: 6) {
-            Image(systemName: "magnifyingglass").foregroundColor(Nord.nord3).font(.caption)
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary).font(.caption)
             TextField("Search agents...", text: $sidebarVM.searchText)
                 .textFieldStyle(.plain).font(.caption)
             if !sidebarVM.searchText.isEmpty {
                 Button { sidebarVM.searchText = "" } label: {
-                    Image(systemName: "xmark.circle.fill").font(.caption2).foregroundColor(Nord.nord3)
+                    Image(systemName: "xmark.circle.fill").font(.caption2).foregroundStyle(.tertiary)
                 }
                 .buttonStyle(.plain)
             }
         }
         .padding(8)
-        .background(colorScheme == .dark ? Nord.nord0 : Nord.nord6)
+        .background(.quinary)
         .cornerRadius(6)
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
+    }
+
+    private var installBanner: some View {
+        VStack(spacing: 8) {
+            HStack(spacing: 6) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.yellow)
+                Text("Ulk commands not found")
+                    .font(.caption).fontWeight(.medium)
+            }
+
+            Text("Commands are loaded dynamically from the ulk repository or ~/.claude/commands/ulk/.")
+                .font(.caption2).foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+
+            if sidebarVM.canInstallFromRepo {
+                Button("Install Commands") {
+                    Task { _ = await sidebarVM.installCommands() }
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.small)
+            } else {
+                Text("Clone the ulk repo and run ./install.sh")
+                    .font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity)
+        .background(.yellow.opacity(0.1))
+        .cornerRadius(8)
+        .padding(.horizontal, 12)
     }
 
     private var commandsGrid: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Quick Commands")
                 .font(.caption).fontWeight(.semibold)
-                .foregroundColor(Nord.nord3).textCase(.uppercase)
+                .foregroundStyle(.secondary).textCase(.uppercase)
                 .padding(.horizontal, 16)
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
@@ -100,9 +130,9 @@ struct SidebarView: View {
                         chatVM.executeQuickCommand(cmd.label, command: cmd.command)
                     } label: {
                         VStack(spacing: 4) {
-                            Image(systemName: cmd.icon).font(.system(size: 16)).foregroundColor(Nord.nord9)
+                            Image(systemName: cmd.icon).font(.system(size: 16)).foregroundStyle(.accent)
                             Text(cmd.label).font(.system(size: 9, weight: .medium))
-                                .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
+                                .foregroundStyle(.primary)
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)

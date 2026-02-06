@@ -17,27 +17,27 @@ struct AgentListSection: View {
                 HStack(spacing: 6) {
                     Image(systemName: isExpanded ? "chevron.down" : "chevron.right")
                         .font(.system(size: 8, weight: .bold))
-                        .foregroundColor(Nord.nord3)
+                        .foregroundStyle(.tertiary)
                         .frame(width: 10)
 
                     Image(systemName: category.iconName)
                         .font(.caption2)
-                        .foregroundColor(Nord.nord9)
+                        .foregroundStyle(.accent)
 
                     Text(category.rawValue)
                         .font(.caption)
                         .fontWeight(.semibold)
-                        .foregroundColor(Nord.nord3)
+                        .foregroundStyle(.secondary)
                         .textCase(.uppercase)
 
                     Spacer()
 
                     Text("\(agents.count)")
                         .font(.system(size: 9, weight: .medium, design: .monospaced))
-                        .foregroundColor(Nord.nord3)
+                        .foregroundStyle(.secondary)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
-                        .background(Nord.nord2.opacity(0.5))
+                        .background(.quaternary)
                         .cornerRadius(4)
                 }
                 .padding(.horizontal, 16)

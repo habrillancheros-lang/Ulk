@@ -5,7 +5,6 @@ struct AgentDetailSheet: View {
     let onInvoke: () -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -13,15 +12,14 @@ struct AgentDetailSheet: View {
             HStack(spacing: 12) {
                 Image(systemName: agent.iconName)
                     .font(.system(size: 28))
-                    .foregroundColor(Nord.nord8)
+                    .foregroundStyle(.accent)
                     .frame(width: 44, height: 44)
-                    .background(Nord.nord8.opacity(0.15))
+                    .background(Color.accentColor.opacity(0.15))
                     .cornerRadius(10)
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(agent.displayName)
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
 
                     HStack(spacing: 8) {
                         modelBadge
@@ -34,7 +32,7 @@ struct AgentDetailSheet: View {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 18))
-                        .foregroundColor(Nord.nord3)
+                        .foregroundStyle(.tertiary)
                 }
                 .buttonStyle(.plain)
             }
@@ -47,24 +45,23 @@ struct AgentDetailSheet: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(agent.description)
                         .font(.system(size: 13))
-                        .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
                         .fixedSize(horizontal: false, vertical: true)
 
                     // Slash command
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("COMMAND").font(.system(size: 10, weight: .semibold)).foregroundColor(Nord.nord3)
+                        Text("COMMAND").font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
                         Text(agent.slashCommand)
                             .font(.system(size: 12, design: .monospaced))
-                            .foregroundColor(Nord.nord8)
+                            .foregroundStyle(.accent)
                             .padding(8)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(colorScheme == .dark ? Nord.nord0 : Nord.nord5)
+                            .background(.quinary)
                             .cornerRadius(6)
                     }
 
                     // Source
                     HStack(spacing: 6) {
-                        Text("SOURCE").font(.system(size: 10, weight: .semibold)).foregroundColor(Nord.nord3)
+                        Text("SOURCE").font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
                         sourceBadge
                     }
                 }
@@ -91,12 +88,10 @@ struct AgentDetailSheet: View {
                 }
                 .keyboardShortcut(.return, modifiers: [])
                 .buttonStyle(.borderedProminent)
-                .tint(Nord.nord10)
             }
             .padding(16)
         }
         .frame(width: 420, height: 320)
-        .background(colorScheme == .dark ? Nord.nord1 : Color(.windowBackgroundColor))
     }
 
     private var modelBadge: some View { ModelBadge(model: agent.model, size: 9) }
@@ -106,7 +101,7 @@ struct AgentDetailSheet: View {
             Image(systemName: agent.category.iconName).font(.system(size: 8))
             Text(agent.category.rawValue).font(.system(size: 9, weight: .medium))
         }
-        .foregroundColor(Nord.nord3)
+        .foregroundStyle(.secondary)
     }
 
     private var sourceBadge: some View {
@@ -122,6 +117,6 @@ struct AgentDetailSheet: View {
             Image(systemName: icon).font(.system(size: 9))
             Text(label).font(.system(size: 10))
         }
-        .foregroundColor(Nord.nord9)
+        .foregroundStyle(.accent)
     }
 }
