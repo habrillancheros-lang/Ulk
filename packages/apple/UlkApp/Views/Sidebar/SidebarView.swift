@@ -1,82 +1,69 @@
 import SwiftUI
 
-/// Main sidebar view with agents, commands, status, and terminal button.
 struct SidebarView: View {
     @ObservedObject var sidebarVM: SidebarViewModel
-    @ObservedObject var statusVM: StatusViewModel
+    @ObservedObject var claudeService: ClaudeCodeService
     @ObservedObject var chatVM: ChatViewModel
     let onOpenTerminal: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
 
+    private static let quickCommands: [(label: String, icon: String, command: String, tip: String)] = [
+        ("Go",     "play.fill",                   "go",     "Launch most logical action"),
+        ("Status", "chart.bar.fill",              "status", "Run Godspeed diagnostic"),
+        ("Next",   "forward.fill",                "next",   "Next task"),
+        ("Fix",    "wrench.fill",                 "fix",    "Run Robocop fixer"),
+        ("Audit",  "magnifyingglass",             "audit",  "Run code auditor"),
+        ("Ship",   "shippingbox.fill",            "ship",   "BlackEmperor ship mode"),
+        ("Sync",   "arrow.triangle.2.circlepath", "sync",   "Brigitte sync"),
+        ("Plan",   "map.fill",                    "plan",   "Activate plan mode"),
+    ]
+
     var body: some View {
         VStack(spacing: 0) {
-            // Header
             sidebarHeader
-
             Divider()
-
-            // Search
             searchField
 
-            // Scrollable content
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 16) {
-                    // Quick Commands Grid
                     commandsGrid
-
-                    Divider()
-                        .padding(.horizontal)
-
-                    // Agents by category
+                    Divider().padding(.horizontal)
                     agentsList
                 }
                 .padding(.vertical, 8)
             }
 
             Divider()
-
-            // Footer: Status + Terminal
             sidebarFooter
         }
         .frame(minWidth: 240, idealWidth: 280, maxWidth: 320)
         .background(colorScheme == .dark ? Nord.nord1 : Nord.nord5)
     }
 
-    // MARK: - Header
+    // MARK: - Sections
 
     private var sidebarHeader: some View {
         HStack(spacing: 10) {
             Image(systemName: "pawprint.fill")
                 .font(.title2)
                 .foregroundColor(Nord.nord8)
-
             VStack(alignment: .leading, spacing: 1) {
-                Text("Ulk")
-                    .font(.headline)
+                Text("Ulk").font(.headline)
                     .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
-                Text("AI Toolkit")
-                    .font(.caption)
-                    .foregroundColor(Nord.nord3)
+                Text("AI Toolkit").font(.caption).foregroundColor(Nord.nord3)
             }
-
             Spacer()
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
     }
 
-    // MARK: - Search
-
     private var searchField: some View {
         HStack(spacing: 6) {
-            Image(systemName: "magnifyingglass")
-                .foregroundColor(Nord.nord3)
-                .font(.caption)
-
+            Image(systemName: "magnifyingglass").foregroundColor(Nord.nord3).font(.caption)
             TextField("Search agents...", text: $sidebarVM.searchText)
-                .textFieldStyle(.plain)
-                .font(.caption)
+                .textFieldStyle(.plain).font(.caption)
         }
         .padding(8)
         .background(colorScheme == .dark ? Nord.nord0 : Nord.nord6)
@@ -85,37 +72,33 @@ struct SidebarView: View {
         .padding(.vertical, 8)
     }
 
-    // MARK: - Commands Grid
-
     private var commandsGrid: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Quick Commands")
-                .font(.caption)
-                .fontWeight(.semibold)
-                .foregroundColor(Nord.nord3)
-                .textCase(.uppercase)
+                .font(.caption).fontWeight(.semibold)
+                .foregroundColor(Nord.nord3).textCase(.uppercase)
                 .padding(.horizontal, 16)
 
-            LazyVGrid(
-                columns: [
-                    GridItem(.flexible(), spacing: 8),
-                    GridItem(.flexible(), spacing: 8),
-                    GridItem(.flexible(), spacing: 8),
-                    GridItem(.flexible(), spacing: 8),
-                ],
-                spacing: 8
-            ) {
-                ForEach(sidebarVM.quickCommands) { cmd in
-                    CommandButton(command: cmd) {
-                        chatVM.executeCommand(cmd)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                ForEach(Self.quickCommands, id: \.command) { cmd in
+                    Button {
+                        chatVM.executeQuickCommand(cmd.label, command: cmd.command)
+                    } label: {
+                        VStack(spacing: 4) {
+                            Image(systemName: cmd.icon).font(.system(size: 16)).foregroundColor(Nord.nord9)
+                            Text(cmd.label).font(.system(size: 9, weight: .medium))
+                                .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
                     }
+                    .buttonStyle(.plain)
+                    .help(cmd.tip)
                 }
             }
             .padding(.horizontal, 12)
         }
     }
-
-    // MARK: - Agents List
 
     private var agentsList: some View {
         ForEach(sidebarVM.groupedAgents, id: \.category) { group in
@@ -130,27 +113,18 @@ struct SidebarView: View {
         }
     }
 
-    // MARK: - Footer
-
     private var sidebarFooter: some View {
         VStack(spacing: 8) {
-            // Claude Code Status
-            StatusButton(viewModel: statusVM)
+            StatusButton(service: claudeService)
 
-            // Open Terminal
             Button(action: onOpenTerminal) {
                 HStack(spacing: 6) {
-                    Image(systemName: "terminal.fill")
-                        .font(.caption)
-                    Text("Open Terminal")
-                        .font(.caption)
+                    Image(systemName: "terminal.fill").font(.caption)
+                    Text("Open Terminal").font(.caption)
                     Spacer()
-                    Image(systemName: "arrow.up.right.square")
-                        .font(.caption2)
-                        .foregroundColor(Nord.nord3)
+                    Image(systemName: "arrow.up.right.square").font(.caption2).foregroundColor(Nord.nord3)
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.horizontal, 12).padding(.vertical, 8)
                 .background(colorScheme == .dark ? Nord.nord2 : Nord.nord6)
                 .cornerRadius(6)
             }
@@ -158,43 +132,5 @@ struct SidebarView: View {
             .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
         }
         .padding(12)
-    }
-}
-
-// MARK: - Command Button
-
-struct CommandButton: View {
-    let command: QuickCommand
-    let action: () -> Void
-
-    @Environment(\.colorScheme) private var colorScheme
-    @State private var isHovered = false
-
-    var body: some View {
-        Button(action: action) {
-            VStack(spacing: 4) {
-                Image(systemName: command.iconName)
-                    .font(.system(size: 16))
-                    .foregroundColor(isHovered ? Nord.nord8 : Nord.nord9)
-
-                Text(command.label)
-                    .font(.system(size: 9, weight: .medium))
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 8)
-            .background(
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(isHovered
-                        ? (colorScheme == .dark ? Nord.nord2 : Nord.nord6)
-                        : Color.clear
-                    )
-            )
-        }
-        .buttonStyle(.plain)
-        .onHover { hovering in
-            isHovered = hovering
-        }
-        .help(command.tooltip)
     }
 }

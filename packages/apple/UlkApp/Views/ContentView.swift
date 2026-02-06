@@ -1,10 +1,9 @@
 import SwiftUI
 
-/// Root view — NavigationSplitView with sidebar and chat/terminal content area.
 struct ContentView: View {
     @StateObject private var claudeService = ClaudeCodeService()
     @StateObject private var sidebarVM = SidebarViewModel()
-
+    @State private var chatVM: ChatViewModel?
     @State private var contentMode: ContentMode = .chat
 
     @Environment(\.colorScheme) private var colorScheme
@@ -15,45 +14,41 @@ struct ContentView: View {
     }
 
     var body: some View {
-        let statusVM = StatusViewModel(claudeService: claudeService)
-        let chatVM = ChatViewModel(claudeService: claudeService)
+        let vm = resolvedChatVM
 
         NavigationSplitView {
             SidebarView(
                 sidebarVM: sidebarVM,
-                statusVM: statusVM,
-                chatVM: chatVM,
-                onOpenTerminal: {
-                    claudeService.openTerminal(at: chatVM.workingDirectory)
-                }
+                claudeService: claudeService,
+                chatVM: vm,
+                onOpenTerminal: { claudeService.openTerminal(at: vm.workingDirectory) }
             )
         } detail: {
             VStack(spacing: 0) {
-                // Mode switcher
                 modeSwitcher
-
-                // Content area
                 switch contentMode {
-                case .chat:
-                    ChatView(viewModel: chatVM)
-                case .terminal:
-                    TerminalView()
+                case .chat: ChatView(viewModel: vm)
+                case .terminal: TerminalView()
                 }
             }
         }
         .navigationSplitViewStyle(.balanced)
         .frame(minWidth: 900, minHeight: 600)
-        .onAppear {
-            sidebarVM.loadAgents()
-        }
+        .onAppear { sidebarVM.loadAgents() }
     }
 
-    // MARK: - Mode Switcher
+    /// Lazily create ChatViewModel once, then reuse.
+    private var resolvedChatVM: ChatViewModel {
+        if let existing = chatVM { return existing }
+        let vm = ChatViewModel(claudeService: claudeService)
+        DispatchQueue.main.async { chatVM = vm }
+        return vm
+    }
 
     private var modeSwitcher: some View {
         HStack(spacing: 0) {
             ForEach(ContentMode.allCases, id: \.self) { mode in
-                Button(action: { contentMode = mode }) {
+                Button { contentMode = mode } label: {
                     HStack(spacing: 4) {
                         Image(systemName: mode == .chat ? "bubble.left.fill" : "terminal.fill")
                             .font(.caption2)
@@ -62,21 +57,12 @@ struct ContentView: View {
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 6)
-                    .background(
-                        contentMode == mode
-                            ? (colorScheme == .dark ? Nord.nord2 : Nord.nord6)
-                            : Color.clear
-                    )
-                    .foregroundColor(
-                        contentMode == mode
-                            ? Nord.nord8
-                            : Nord.nord3
-                    )
+                    .background(contentMode == mode ? (colorScheme == .dark ? Nord.nord2 : Nord.nord6) : Color.clear)
+                    .foregroundColor(contentMode == mode ? Nord.nord8 : Nord.nord3)
                     .cornerRadius(4)
                 }
                 .buttonStyle(.plain)
             }
-
             Spacer()
         }
         .padding(.horizontal, 8)
