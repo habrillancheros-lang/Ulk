@@ -95,7 +95,7 @@ struct ChatView: View {
             HStack(spacing: 12) {
                 shortcutHint("Cmd+N", "New Chat")
                 shortcutHint("Cmd+O", "Open Project")
-                shortcutHint("Cmd+1/2", "Chat/Terminal")
+                shortcutHint("Cmd+1/2/3", "Browser/Editor/Terminal")
             }
             .padding(.top, 8)
 
