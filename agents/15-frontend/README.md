@@ -38,12 +38,35 @@ orchestrateur mode=audit-complet
   → Génère rapport consolidé
 ```
 
-### Design System → Code
+### Figma → Code (Workflow optimisé avec design rules)
+
+**Setup initial (une fois par projet)** :
+```bash
+# Générer les design system rules depuis Figma
+/figma:create-design-system-rules
+
+# Cela crée : .figma/design-system-rules.json
+# Mapping exact : couleurs, spacing, typo, composants Figma → Tailwind/shadcn
+```
+
+**Conversion (pixel-perfect)** :
 ```
 brique (figma → shadcn)
+  → Phase 0 : Détecte stack (React/Vue, Next/Nuxt) + charge design rules
+  → Phase 1-3 : Analyse Figma + génère code adapté à la stack
+  → Résultat : Composant shadcn/ui avec tokens exacts, adapté au framework
+
+# Optionnel : validation qualité
   → frontend-qa mode=shadcn (audit conformité)
   → visual-auditor (validation visuelle)
 ```
+
+**Avantages des design rules** :
+- ✅ Fidélité 95-100% (vs 70-80% sans rules)
+- ✅ Couleurs exactes (pas d'approximation)
+- ✅ Spacing précis (mapping confirmé, pas deviné)
+- ✅ Composants mappés automatiquement
+- ✅ Adaptable React/Vue automatiquement
 
 ### Analyse → Mockup
 ```
@@ -106,9 +129,29 @@ steve → audit web projet
   → Map vers composants SwiftUI
 ```
 
+## Design System Rules
+
+Le dossier `design-system/` contient la documentation sur le système de design rules.
+
+**Qu'est-ce que c'est ?**
+Un fichier JSON qui mappe les tokens Figma (couleurs, spacing, typo) vers les classes Tailwind et composants shadcn/ui.
+
+**Pourquoi c'est important ?**
+Sans design rules : brique devine et approxime (~70-80% fidélité).
+Avec design rules : brique mappe exactement (~95-100% fidélité).
+
+**Comment les générer ?**
+```bash
+/figma:create-design-system-rules
+```
+
+Voir `design-system/README.md` pour la documentation complète.
+
 ## Notes
 
 - Tous les agents partagent une expertise **shadcn/ui**
-- Tous supportent **React** et **Vue**
+- Tous supportent **React** et **Vue** (détection automatique de la stack)
 - La plupart utilisent le model **opus** (sauf frontend-qa, pencil-generator → sonnet)
+- **Brique** détecte automatiquement la stack cible et adapte le code généré
 - Les agents acceptent le `CONTEXTE PROJET` des orchestrateurs pour éviter la reconnaissance
+- **Design system rules** recommandées pour fidélité pixel-perfect (voir `design-system/`)

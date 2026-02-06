@@ -1,0 +1,310 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/izo/ulk/schemas/figma-design-system-rules.schema.json",
+  "title": "Figma Design System Rules",
+  "description": "Schema for Figma design system rules - framework-agnostic mapping between Figma designs and code",
+  "type": "object",
+  "required": ["version", "metadata", "tokens", "components"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Schema version (semantic versioning)",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "default": "1.0.0"
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["figmaFileUrl", "generatedAt"],
+      "properties": {
+        "figmaFileUrl": {
+          "type": "string",
+          "description": "URL of the Figma file these rules were generated from"
+        },
+        "figmaFileName": {
+          "type": "string",
+          "description": "Name of the Figma file"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp of generation"
+        },
+        "generatedBy": {
+          "type": "string",
+          "description": "Tool/agent that generated these rules",
+          "default": "ulk:frontend:brique"
+        },
+        "targetFrameworks": {
+          "type": "array",
+          "description": "Frameworks these rules support",
+          "items": {
+            "type": "string",
+            "enum": ["react", "vue", "svelte", "solid", "angular"]
+          }
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "description": "Design tokens extracted from Figma",
+      "properties": {
+        "colors": {
+          "type": "object",
+          "description": "Color palette with semantic names",
+          "patternProperties": {
+            "^[a-zA-Z0-9-_]+$": {
+              "type": "object",
+              "required": ["value", "tailwind"],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "Hex color value from Figma",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                },
+                "tailwind": {
+                  "type": "string",
+                  "description": "Tailwind class (e.g., 'bg-primary', 'text-muted-foreground')"
+                },
+                "cssVar": {
+                  "type": "string",
+                  "description": "CSS custom property (e.g., '--primary', '--background')"
+                },
+                "figmaVariable": {
+                  "type": "string",
+                  "description": "Original Figma variable name"
+                }
+              }
+            }
+          }
+        },
+        "spacing": {
+          "type": "object",
+          "description": "Spacing scale",
+          "patternProperties": {
+            "^[a-zA-Z0-9-_]+$": {
+              "type": "object",
+              "required": ["value", "tailwind"],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "description": "Spacing value in pixels"
+                },
+                "tailwind": {
+                  "type": "string",
+                  "description": "Tailwind spacing class (e.g., 'p-4', 'gap-2')"
+                }
+              }
+            }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "description": "Typography scale",
+          "patternProperties": {
+            "^[a-zA-Z0-9-_]+$": {
+              "type": "object",
+              "properties": {
+                "fontFamily": {
+                  "type": "string",
+                  "description": "Font family name"
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Font size (e.g., '16px', '1rem')"
+                },
+                "fontWeight": {
+                  "type": ["string", "number"],
+                  "description": "Font weight (e.g., '400', 'normal', 'bold')"
+                },
+                "lineHeight": {
+                  "type": ["string", "number"],
+                  "description": "Line height"
+                },
+                "letterSpacing": {
+                  "type": "string",
+                  "description": "Letter spacing"
+                },
+                "tailwind": {
+                  "type": "string",
+                  "description": "Tailwind typography class (e.g., 'text-sm font-medium')"
+                }
+              }
+            }
+          }
+        },
+        "radii": {
+          "type": "object",
+          "description": "Border radius scale",
+          "patternProperties": {
+            "^[a-zA-Z0-9-_]+$": {
+              "type": "object",
+              "required": ["value", "tailwind"],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "Border radius value (e.g., '8px', '0.5rem')"
+                },
+                "tailwind": {
+                  "type": "string",
+                  "description": "Tailwind border radius class (e.g., 'rounded-lg')"
+                }
+              }
+            }
+          }
+        },
+        "shadows": {
+          "type": "object",
+          "description": "Shadow scale",
+          "patternProperties": {
+            "^[a-zA-Z0-9-_]+$": {
+              "type": "object",
+              "required": ["value", "tailwind"],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "Box shadow CSS value"
+                },
+                "tailwind": {
+                  "type": "string",
+                  "description": "Tailwind shadow class (e.g., 'shadow-md')"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "description": "Component mappings from Figma to code",
+      "patternProperties": {
+        "^[a-zA-Z0-9-_/]+$": {
+          "type": "object",
+          "required": ["figmaComponent", "codeComponent"],
+          "properties": {
+            "figmaComponent": {
+              "type": "string",
+              "description": "Figma component name (e.g., 'Button/Primary', 'Card/Default')"
+            },
+            "codeComponent": {
+              "type": "object",
+              "description": "Code component mapping (framework-specific)",
+              "properties": {
+                "react": {
+                  "type": "object",
+                  "properties": {
+                    "import": {
+                      "type": "string",
+                      "description": "Import statement (e.g., '@/components/ui/button')"
+                    },
+                    "component": {
+                      "type": "string",
+                      "description": "Component name (e.g., 'Button')"
+                    },
+                    "defaultProps": {
+                      "type": "object",
+                      "description": "Default props to apply"
+                    }
+                  }
+                },
+                "vue": {
+                  "type": "object",
+                  "properties": {
+                    "import": {
+                      "type": "string",
+                      "description": "Import statement (e.g., '@/components/ui/button')"
+                    },
+                    "component": {
+                      "type": "string",
+                      "description": "Component name (e.g., 'Button')"
+                    },
+                    "defaultProps": {
+                      "type": "object",
+                      "description": "Default props to apply"
+                    }
+                  }
+                }
+              }
+            },
+            "variants": {
+              "type": "object",
+              "description": "Variant mappings",
+              "patternProperties": {
+                "^[a-zA-Z0-9-_]+$": {
+                  "type": "object",
+                  "properties": {
+                    "figmaProperty": {
+                      "type": "string",
+                      "description": "Figma property name"
+                    },
+                    "codeProperty": {
+                      "type": "string",
+                      "description": "Code prop name"
+                    },
+                    "valueMapping": {
+                      "type": "object",
+                      "description": "Value mapping (Figma value → code value)",
+                      "patternProperties": {
+                        "^.*$": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "layoutPatterns": {
+      "type": "object",
+      "description": "Common layout patterns detected in Figma",
+      "properties": {
+        "autoLayout": {
+          "type": "object",
+          "description": "Auto-layout to Flexbox/Grid mapping",
+          "properties": {
+            "vertical": {
+              "type": "string",
+              "description": "Tailwind classes for vertical auto-layout",
+              "default": "flex flex-col"
+            },
+            "horizontal": {
+              "type": "string",
+              "description": "Tailwind classes for horizontal auto-layout",
+              "default": "flex flex-row"
+            }
+          }
+        },
+        "spacing": {
+          "type": "object",
+          "description": "Spacing pattern detection",
+          "properties": {
+            "itemSpacing": {
+              "type": "object",
+              "description": "Figma itemSpacing → Tailwind gap mapping",
+              "patternProperties": {
+                "^\\d+$": {
+                  "type": "string",
+                  "description": "Tailwind gap class (e.g., 'gap-4')"
+                }
+              }
+            },
+            "padding": {
+              "type": "object",
+              "description": "Figma padding → Tailwind padding mapping",
+              "patternProperties": {
+                "^\\d+$": {
+                  "type": "string",
+                  "description": "Tailwind padding class (e.g., 'p-4')"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
