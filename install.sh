@@ -224,7 +224,7 @@ echo ""
 
 print_box "Usage"
 echo ""
-echo -e "  ${DIM}Point d'entree${NC}   ${CYAN}/ulk:agents:godspeed${NC}"
+echo -e "  ${DIM}Point d'entree${NC}   ${CYAN}/ulk:agents:bruce${NC}"
 echo -e "  ${DIM}Generer spec${NC}     ${CYAN}/ulk:agents:spec-writer${NC}"
 echo -e "  ${DIM}Fixer erreurs${NC}    ${CYAN}/ulk:agents:robocop${NC}"
 echo -e "  ${DIM}Orchestrateur${NC}    ${CYAN}/ulk:agents:blackemperor${NC}"
