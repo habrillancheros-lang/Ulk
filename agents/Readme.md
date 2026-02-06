@@ -65,22 +65,35 @@ agents/
 agents/
 ├── 11-robocop.md              # Detective et fixeur d'erreurs (runtime, compilation, tests, linting)
 ├── 13-documentalist.md        # Gere /docs (organise, valide, maintient)
-├── 14-brique.md               # Figma OU HTML/Tailwind → shadcn/ui (React/Vue)
-├── 16-frontend-qa.md          # Audit frontend unifie : full, landing page, shadcn deep
 ├── 17-code-simplifier.md      # Audit simplification codebase + plugin code-simplifier
 ├── 21-notion-importer.md      # Import page Notion + liens → spec_notion.md + todo_notion.md
 ├── 24-brigitte.md             # Communications bienveillantes + sync Notion/Linear
 ├── 26-picsou.md               # Estimateur couts hebergement (compare providers)
-├── 28-svg-analyzer.md         # Analyse React/Next.js → inventaire → SVG via Shad2SVG API
 ├── 31-ranma.md                # Migration planner (WP→SPIP, Next→Nuxt, etc.)
 ├── 32-seo-auditor.md          # Audit SEO & GEO (technique, on-page, citations IA)
-├── 33-pencil-generator.md     # Next.js → fichiers .pen avec design tokens
 ├── 34-gandalf.md              # Context guardian (hygiene session, discipline, context rot)
-├── 35-visual-auditor.md       # Audit visuel via Chrome DevTools MCP
 ├── 36-marketing-maestro.md    # Orchestrateur marketing showcase (CRO, copywriting)
 ├── 37-beetlejuice.md          # Markdown → Notion QA
-├── 38-sensei.md               # Mode apprentissage (explications, diagrammes ASCII, HTML)
-└── 39-backoffice-auditor.md   # Audit coherence Back Office (Next.js + Shadcn)
+└── 38-sensei.md               # Mode apprentissage (explications, diagrammes ASCII, HTML)
+```
+
+### Frontend Agents (15-frontend/)
+
+```
+agents/15-frontend/
+├── 00-orchestrateur.md        # Orchestrateur frontend unifie (point d'entree)
+├── 01-brique.md               # Figma OU HTML/Tailwind → shadcn/ui (React/Vue)
+├── 02-frontend-qa.md          # Audit frontend unifie : full, landing page, shadcn deep
+├── 03-visual-auditor.md       # Audit visuel via Chrome DevTools MCP
+├── 04-backoffice-auditor.md   # Audit coherence Back Office (Next.js + Shadcn)
+├── 05-svg-analyzer.md         # Analyse React/Next.js → inventaire → SVG via Shad2SVG API
+├── 06-pencil-generator.md     # Next.js → fichiers .pen avec design tokens
+└── checklists/                # Checklists de reference QA frontend
+    ├── ux-checklist.md        # Navigation, user flows, interactions
+    ├── ui-checklist.md        # Visual consistency, typography, colors
+    ├── tailwind-checklist.md  # Tailwind config, patterns, v4
+    ├── shadcn-checklist.md    # shadcn/ui setup, usage, theming
+    └── code-checklist.md      # Architecture, components, TypeScript
 ```
 
 ### Stack Analyzers (10-analyze/)
@@ -243,9 +256,19 @@ CLI : `claude --teammate-mode in-process`
 "Audit accessibilite" → 06
 "Audit performance" → 07
 "Audit simplification" → 17
-"Audit frontend" → 16
 "Audit SEO" → 32
-"Audit Back Office" → 39
+```
+
+### Frontend (15-frontend/)
+
+```bash
+"Audit frontend" → 15-frontend/02               # Frontend QA unifie
+"Audit visuel" → 15-frontend/03                 # Chrome DevTools MCP
+"Audit Back Office" → 15-frontend/04            # Coherence Next.js + Shadcn
+"Figma → shadcn" → 15-frontend/01               # brique
+"HTML → shadcn" → 15-frontend/01                # brique
+"Genere SVG" → 15-frontend/05                   # SVG analyzer
+"Next.js → Pencil" → 15-frontend/06             # Pencil generator
 ```
 
 ### Maintenance

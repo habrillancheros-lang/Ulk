@@ -1,6 +1,6 @@
 # Frontend QA Checklists
 
-Reference checklists for the Frontend QA Agent (`16-frontend-qa.md`).
+Reference checklists for the Frontend QA Agent (`15-frontend/02-frontend-qa.md`).
 
 ## Checklists Overview
 

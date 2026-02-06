@@ -206,6 +206,7 @@ fi
 AGENT_COUNT=$(find "$COMMANDS_SOURCE/agents" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 ANALYZE_COUNT=$(find "$COMMANDS_SOURCE/analyze" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 DEPLOY_COUNT=$(find "$COMMANDS_SOURCE/deploy" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+FRONTEND_COUNT=$(find "$COMMANDS_SOURCE/frontend" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 TEST_COUNT=$(find "$COMMANDS_SOURCE/test" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 VPS_COUNT=$(find "$COMMANDS_SOURCE/vps" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 
@@ -214,6 +215,7 @@ echo ""
 print_stats "Agents" "$AGENT_COUNT" "$GREEN"
 print_stats "Analyze" "$ANALYZE_COUNT" "$GREEN"
 print_stats "Deploy" "$DEPLOY_COUNT" "$GREEN"
+print_stats "Frontend" "$FRONTEND_COUNT" "$GREEN"
 print_stats "Test" "$TEST_COUNT" "$GREEN"
 if [ "$INSTALL_VPS" == "true" ]; then
     print_stats "VPS" "$VPS_COUNT" "$GREEN"
@@ -232,7 +234,7 @@ echo -e "  ${DIM}  → audit${NC}        ${DIM}\"audit-complet\"${NC}"
 echo -e "  ${DIM}  → legacy${NC}       ${DIM}\"legacy-revival\"${NC}"
 echo -e "  ${DIM}  → release${NC}      ${DIM}\"pre-release\"${NC}"
 echo -e "  ${DIM}  → ship${NC}         ${DIM}\"ship\"${NC}"
-echo -e "  ${DIM}Composants UI${NC}    ${CYAN}/ulk:agents:brique${NC}"
+echo -e "  ${DIM}Composants UI${NC}    ${CYAN}/ulk:frontend:brique${NC}"
 echo -e "  ${DIM}Sync Notion${NC}      ${CYAN}/ulk:agents:brigitte${NC}"
 echo -e "  ${DIM}Apprentissage${NC}    ${CYAN}/ulk:agents:sensei${NC}"
 echo -e "  ${DIM}Analyse Nuxt${NC}     ${CYAN}/ulk:analyze:nuxt${NC}"
