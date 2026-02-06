@@ -6,7 +6,6 @@ struct AgentRow: View {
     let isSelected: Bool
     let action: () -> Void
 
-    @Environment(\.colorScheme) private var colorScheme
     @State private var isHovered = false
 
     var body: some View {
@@ -15,23 +14,19 @@ struct AgentRow: View {
                 // Agent icon
                 Image(systemName: agent.iconName)
                     .font(.system(size: 14))
-                    .foregroundColor(isSelected ? Nord.nord8 : Nord.nord9)
+                    .foregroundStyle(isSelected ? Color.accentColor : .secondary)
                     .frame(width: 22)
 
                 // Name + description
                 VStack(alignment: .leading, spacing: 1) {
                     Text(agent.displayName)
                         .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(
-                            isSelected
-                                ? Nord.nord8
-                                : (colorScheme == .dark ? Nord.nord4 : Nord.nord1)
-                        )
+                        .foregroundStyle(isSelected ? Color.accentColor : .primary)
                         .lineLimit(1)
 
                     Text(agent.description)
                         .font(.system(size: 10))
-                        .foregroundColor(Nord.nord3)
+                        .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
 
@@ -59,10 +54,10 @@ struct AgentRow: View {
         Group {
             if isSelected {
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(colorScheme == .dark ? Nord.nord2 : Nord.nord6)
+                    .fill(.quaternary)
             } else if isHovered {
                 RoundedRectangle(cornerRadius: 4)
-                    .fill((colorScheme == .dark ? Nord.nord2 : Nord.nord6).opacity(0.5))
+                    .fill(.quinary)
             } else {
                 Color.clear
             }

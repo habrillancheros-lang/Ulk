@@ -2,7 +2,6 @@ import SwiftUI
 
 struct FileEditorView: View {
     @ObservedObject var editorVM: EditorViewModel
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(spacing: 0) {
@@ -23,13 +22,12 @@ struct FileEditorView: View {
             Spacer()
             Image(systemName: "doc.text.magnifyingglass")
                 .font(.system(size: 36))
-                .foregroundColor(Nord.nord3.opacity(0.4))
+                .foregroundStyle(.quaternary)
             Text("No file open")
                 .font(.system(size: 14, weight: .medium))
-                .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
             Text("Select a file from the browser\nor use Cmd+O to open a project")
                 .font(.system(size: 12))
-                .foregroundColor(Nord.nord3)
+                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Spacer()
         }
@@ -46,7 +44,7 @@ struct FileEditorView: View {
                 }
             }
         }
-        .background(colorScheme == .dark ? Nord.nord1 : Nord.nord5)
+        .background(.bar)
     }
 
     private func tabButton(_ tab: FileTab) -> some View {
@@ -54,17 +52,15 @@ struct FileEditorView: View {
         return HStack(spacing: 6) {
             Image(systemName: tab.iconName)
                 .font(.system(size: 10))
-                .foregroundColor(isActive ? Nord.nord8 : Nord.nord3)
+                .foregroundStyle(isActive ? Color.accentColor : .secondary)
 
             Text(tab.filename)
                 .font(.system(size: 11, weight: isActive ? .semibold : .regular))
-                .foregroundColor(isActive
-                    ? (colorScheme == .dark ? Nord.nord4 : Nord.nord0)
-                    : Nord.nord3)
+                .foregroundStyle(isActive ? .primary : .secondary)
                 .lineLimit(1)
 
             if tab.isModified {
-                Circle().fill(Nord.nord13).frame(width: 6, height: 6)
+                Circle().fill(.yellow).frame(width: 6, height: 6)
             }
 
             Button {
@@ -72,15 +68,13 @@ struct FileEditorView: View {
             } label: {
                 Image(systemName: "xmark")
                     .font(.system(size: 8, weight: .bold))
-                    .foregroundColor(Nord.nord3)
+                    .foregroundStyle(.tertiary)
             }
             .buttonStyle(.plain)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
-        .background(isActive
-            ? (colorScheme == .dark ? Nord.nord0 : Color.white)
-            : Color.clear)
+        .background(isActive ? .quinary : .clear)
         .onTapGesture { editorVM.activeTabID = tab.id }
     }
 
@@ -101,14 +95,14 @@ struct FileEditorView: View {
             HStack(spacing: 8) {
                 Text(tab.languageHint)
                     .font(.system(size: 9, weight: .bold, design: .monospaced))
-                    .foregroundColor(Nord.nord8)
+                    .foregroundStyle(.accent)
                     .padding(.horizontal, 6).padding(.vertical, 2)
-                    .background(Nord.nord8.opacity(0.15))
+                    .background(Color.accentColor.opacity(0.15))
                     .cornerRadius(3)
 
                 Text(tab.url.path)
                     .font(.system(size: 10, design: .monospaced))
-                    .foregroundColor(Nord.nord3)
+                    .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .truncationMode(.head)
 
@@ -116,7 +110,7 @@ struct FileEditorView: View {
 
                 Text("\(tab.content.components(separatedBy: "\n").count) lines")
                     .font(.system(size: 10, design: .monospaced))
-                    .foregroundColor(Nord.nord3)
+                    .foregroundStyle(.secondary)
 
                 Button {
                     editorVM.saveActiveTab()
@@ -125,14 +119,14 @@ struct FileEditorView: View {
                         Image(systemName: "square.and.arrow.down").font(.system(size: 10))
                         Text("Save").font(.system(size: 10))
                     }
-                    .foregroundColor(tab.isModified ? Nord.nord8 : Nord.nord3)
+                    .foregroundStyle(tab.isModified ? Color.accentColor : .secondary)
                 }
                 .buttonStyle(.plain)
                 .disabled(!tab.isModified)
                 .keyboardShortcut("s", modifiers: .command)
             }
             .padding(.horizontal, 12).padding(.vertical, 6)
-            .background(colorScheme == .dark ? Nord.nord1 : Nord.nord5)
+            .background(.bar)
 
             Divider()
 
@@ -151,7 +145,6 @@ struct FileEditorView: View {
 
 struct LineNumberedEditor: View {
     @Binding var text: String
-    @Environment(\.colorScheme) private var colorScheme
 
     private var lineCount: Int { text.components(separatedBy: "\n").count }
 
@@ -163,7 +156,7 @@ struct LineNumberedEditor: View {
                     ForEach(1...max(lineCount, 1), id: \.self) { num in
                         Text("\(num)")
                             .font(.system(size: 12, design: .monospaced))
-                            .foregroundColor(Nord.nord3.opacity(0.5))
+                            .foregroundStyle(.tertiary)
                             .frame(height: 18)
                     }
                 }
@@ -171,16 +164,14 @@ struct LineNumberedEditor: View {
                 .padding(.horizontal, 8)
             }
             .frame(width: 50)
-            .background(colorScheme == .dark ? Nord.nord0.opacity(0.5) : Nord.nord6)
+            .background(.quinary)
 
             Divider()
 
             // Text editor
             TextEditor(text: $text)
                 .font(.system(size: 12, design: .monospaced))
-                .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
                 .scrollContentBackground(.hidden)
-                .background(colorScheme == .dark ? Nord.nord0 : Color.white)
         }
     }
 }

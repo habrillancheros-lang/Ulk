@@ -5,25 +5,23 @@ struct RepoBrowserView: View {
     let onOpenFile: (URL) -> Void
 
     @StateObject private var tree = FileTreeModel()
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(spacing: 0) {
             // Header
             HStack(spacing: 8) {
-                Image(systemName: "folder.fill").font(.caption).foregroundColor(Nord.nord9)
+                Image(systemName: "folder.fill").font(.caption).foregroundStyle(.accent)
                 Text(rootURL.lastPathComponent)
                     .font(.system(size: 11, weight: .semibold))
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
                     .lineLimit(1)
                 Spacer()
                 Button { tree.load(rootURL) } label: {
-                    Image(systemName: "arrow.clockwise").font(.caption2).foregroundColor(Nord.nord3)
+                    Image(systemName: "arrow.clockwise").font(.caption2).foregroundStyle(.tertiary)
                 }
                 .buttonStyle(.plain).help("Refresh")
             }
             .padding(.horizontal, 12).padding(.vertical, 8)
-            .background(colorScheme == .dark ? Nord.nord1 : Nord.nord5)
+            .background(.bar)
 
             Divider()
 
@@ -32,9 +30,9 @@ struct RepoBrowserView: View {
                 VStack(spacing: 8) {
                     Spacer()
                     Image(systemName: "folder.badge.questionmark")
-                        .font(.system(size: 32)).foregroundColor(Nord.nord3.opacity(0.5))
+                        .font(.system(size: 32)).foregroundStyle(.quaternary)
                     Text("No files loaded")
-                        .font(.caption).foregroundColor(Nord.nord3)
+                        .font(.caption).foregroundStyle(.secondary)
                     Spacer()
                 }
                 .frame(maxWidth: .infinity)
@@ -77,7 +75,7 @@ struct FileNode: Identifiable {
     }
 
     var iconColor: Color {
-        if isDirectory { return Nord.nord9 }
+        if isDirectory { return .accent }
         return url.fileIconColor
     }
 }
@@ -89,7 +87,6 @@ struct FileNodeRow: View {
     let onTap: () -> Void
 
     @State private var isHovered = false
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         Button(action: onTap) {
@@ -101,7 +98,7 @@ struct FileNodeRow: View {
                 if node.isDirectory {
                     Image(systemName: node.isExpanded ? "chevron.down" : "chevron.right")
                         .font(.system(size: 8, weight: .bold))
-                        .foregroundColor(Nord.nord3)
+                        .foregroundStyle(.tertiary)
                         .frame(width: 12)
                 } else {
                     Spacer().frame(width: 12)
@@ -109,12 +106,11 @@ struct FileNodeRow: View {
 
                 Image(systemName: node.iconName)
                     .font(.system(size: 11))
-                    .foregroundColor(node.iconColor)
+                    .foregroundStyle(node.iconColor)
                     .frame(width: 16)
 
                 Text(node.name)
                     .font(.system(size: 12))
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
                     .lineLimit(1)
                     .truncationMode(.middle)
 
@@ -122,7 +118,7 @@ struct FileNodeRow: View {
             }
             .padding(.vertical, 3)
             .padding(.horizontal, 8)
-            .background(isHovered ? (colorScheme == .dark ? Nord.nord2 : Nord.nord6) : Color.clear)
+            .background(isHovered ? AnyShapeStyle(.quaternary) : AnyShapeStyle(.clear))
             .cornerRadius(4)
         }
         .buttonStyle(.plain)

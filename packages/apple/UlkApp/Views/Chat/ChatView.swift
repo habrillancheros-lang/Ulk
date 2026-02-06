@@ -2,7 +2,6 @@ import SwiftUI
 
 struct ChatView: View {
     @ObservedObject var viewModel: ChatViewModel
-    @Environment(\.colorScheme) private var colorScheme
     @FocusState private var inputFocused: Bool
 
     var body: some View {
@@ -19,7 +18,6 @@ struct ChatView: View {
             Divider()
             inputBar
         }
-        .background(colorScheme == .dark ? Nord.nord0 : Color.white)
     }
 
     // MARK: - Toolbar
@@ -29,12 +27,11 @@ struct ChatView: View {
             // Working directory with picker
             Button { pickDirectory() } label: {
                 HStack(spacing: 4) {
-                    Image(systemName: "folder.fill").font(.caption2).foregroundColor(Nord.nord9)
+                    Image(systemName: "folder.fill").font(.caption2).foregroundStyle(.accent)
                     Text(viewModel.workingDirectory.lastPathComponent)
                         .font(.system(size: 11, design: .monospaced))
-                        .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
                         .lineLimit(1)
-                    Image(systemName: "chevron.down").font(.system(size: 8)).foregroundColor(Nord.nord3)
+                    Image(systemName: "chevron.down").font(.system(size: 8)).foregroundStyle(.tertiary)
                 }
             }
             .buttonStyle(.plain)
@@ -45,7 +42,7 @@ struct ChatView: View {
             // Conversation title
             Text(viewModel.conversationTitle)
                 .font(.system(size: 11, weight: .medium))
-                .foregroundColor(Nord.nord3)
+                .foregroundStyle(.secondary)
                 .lineLimit(1)
 
             Spacer()
@@ -53,24 +50,24 @@ struct ChatView: View {
             if viewModel.isProcessing {
                 HStack(spacing: 4) {
                     ProgressView().controlSize(.mini)
-                    Text("Processing...").font(.caption2).foregroundColor(Nord.nord13)
+                    Text("Processing...").font(.caption2).foregroundStyle(.yellow)
                 }
             }
 
             Button(action: viewModel.clearChat) {
-                Image(systemName: "trash").font(.caption).foregroundColor(Nord.nord3)
+                Image(systemName: "trash").font(.caption).foregroundStyle(.tertiary)
             }
             .buttonStyle(.plain).help("Clear chat (Cmd+K)")
 
             if viewModel.isProcessing {
                 Button(action: viewModel.cancel) {
-                    Image(systemName: "stop.circle.fill").font(.caption).foregroundColor(Nord.nord11)
+                    Image(systemName: "stop.circle.fill").font(.caption).foregroundStyle(.red)
                 }
                 .buttonStyle(.plain).help("Cancel (Cmd+.)")
             }
         }
         .padding(.horizontal, 16).padding(.vertical, 8)
-        .background(colorScheme == .dark ? Nord.nord1 : Nord.nord6)
+        .background(.bar)
     }
 
     // MARK: - Empty State
@@ -81,15 +78,14 @@ struct ChatView: View {
 
             Image(systemName: "pawprint.fill")
                 .font(.system(size: 48))
-                .foregroundColor(Nord.nord8.opacity(0.4))
+                .foregroundStyle(.quaternary)
 
             Text("Welcome to Ulk")
                 .font(.system(size: 18, weight: .semibold))
-                .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
 
             Text("Select an agent from the sidebar, use a quick command,\nor type a message below to get started.")
                 .font(.system(size: 13))
-                .foregroundColor(Nord.nord3)
+                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
 
             HStack(spacing: 12) {
@@ -108,14 +104,14 @@ struct ChatView: View {
         VStack(spacing: 4) {
             Text(key)
                 .font(.system(size: 10, weight: .medium, design: .monospaced))
-                .foregroundColor(Nord.nord8)
+                .foregroundStyle(.accent)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
-                .background(colorScheme == .dark ? Nord.nord2 : Nord.nord5)
+                .background(.quaternary)
                 .cornerRadius(4)
             Text(label)
                 .font(.system(size: 10))
-                .foregroundColor(Nord.nord3)
+                .foregroundStyle(.secondary)
         }
     }
 
@@ -148,36 +144,34 @@ struct ChatView: View {
             ZStack(alignment: .topLeading) {
                 if viewModel.inputText.isEmpty {
                     Text("Message Ulk...")
-                        .font(.system(size: 13)).foregroundColor(Nord.nord3)
+                        .font(.system(size: 13)).foregroundStyle(.tertiary)
                         .padding(.horizontal, 4).padding(.top, 8)
                 }
                 TextEditor(text: $viewModel.inputText)
                     .font(.system(size: 13))
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
                     .scrollContentBackground(.hidden)
                     .focused($inputFocused)
                     .frame(minHeight: 36, maxHeight: 120)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(8)
-            .background(colorScheme == .dark ? Nord.nord1 : Nord.nord6)
+            .background(.quinary)
             .cornerRadius(8)
             .overlay(
                 RoundedRectangle(cornerRadius: 8)
-                    .stroke(inputFocused ? Nord.nord8 : Nord.nord3.opacity(0.3), lineWidth: inputFocused ? 1.5 : 1)
+                    .stroke(inputFocused ? Color.accentColor : Color.secondary.opacity(0.3), lineWidth: inputFocused ? 1.5 : 1)
             )
 
             Button(action: viewModel.isProcessing ? viewModel.cancel : viewModel.send) {
                 Image(systemName: viewModel.isProcessing ? "stop.fill" : "arrow.up.circle.fill")
                     .font(.system(size: 24))
-                    .foregroundColor(canSend || viewModel.isProcessing ? Nord.nord8 : Nord.nord3.opacity(0.5))
+                    .foregroundStyle(canSend || viewModel.isProcessing ? Color.accentColor : Color.secondary.opacity(0.5))
             }
             .buttonStyle(.plain)
             .disabled(!canSend && !viewModel.isProcessing)
             .keyboardShortcut(.return, modifiers: [])
         }
         .padding(.horizontal, 16).padding(.vertical, 12)
-        .background(colorScheme == .dark ? Nord.nord0 : Color.white)
         .onAppear { inputFocused = true }
     }
 

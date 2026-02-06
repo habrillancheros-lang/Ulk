@@ -3,7 +3,6 @@ import SwiftUI
 struct GitHubBar: View {
     let workingDirectory: URL
     @StateObject private var git = GitStatusModel()
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(spacing: 6) {
@@ -11,17 +10,16 @@ struct GitHubBar: View {
             HStack(spacing: 6) {
                 Image(systemName: "arrow.triangle.branch")
                     .font(.system(size: 10))
-                    .foregroundColor(Nord.nord14)
-                Text(git.branch.isEmpty ? "—" : git.branch)
+                    .foregroundStyle(.green)
+                Text(git.branch.isEmpty ? "\u{2014}" : git.branch)
                     .font(.system(size: 10, weight: .semibold, design: .monospaced))
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
                     .lineLimit(1)
                 Spacer()
                 if git.isLoading {
                     ProgressView().controlSize(.mini)
                 } else {
                     Button { git.refresh(workingDirectory) } label: {
-                        Image(systemName: "arrow.clockwise").font(.system(size: 9)).foregroundColor(Nord.nord3)
+                        Image(systemName: "arrow.clockwise").font(.system(size: 9)).foregroundStyle(.tertiary)
                     }
                     .buttonStyle(.plain)
                 }
@@ -31,16 +29,16 @@ struct GitHubBar: View {
             if git.hasStats {
                 HStack(spacing: 10) {
                     if git.ahead > 0 {
-                        statBadge("↑\(git.ahead)", color: Nord.nord14)
+                        statBadge("\u{2191}\(git.ahead)", color: .green)
                     }
                     if git.behind > 0 {
-                        statBadge("↓\(git.behind)", color: Nord.nord13)
+                        statBadge("\u{2193}\(git.behind)", color: .yellow)
                     }
                     if git.modified > 0 {
-                        statBadge("M \(git.modified)", color: Nord.nord13)
+                        statBadge("M \(git.modified)", color: .yellow)
                     }
                     if git.untracked > 0 {
-                        statBadge("? \(git.untracked)", color: Nord.nord3)
+                        statBadge("? \(git.untracked)", color: .secondary)
                     }
                     Spacer()
                 }
@@ -61,7 +59,7 @@ struct GitHubBar: View {
             }
         }
         .padding(10)
-        .background(colorScheme == .dark ? Nord.nord2 : Nord.nord6)
+        .background(.quinary)
         .cornerRadius(8)
         .onAppear { git.refresh(workingDirectory) }
         .onChange(of: workingDirectory) { _, newURL in git.refresh(newURL) }
@@ -70,7 +68,7 @@ struct GitHubBar: View {
     private func statBadge(_ text: String, color: Color) -> some View {
         Text(text)
             .font(.system(size: 9, weight: .medium, design: .monospaced))
-            .foregroundColor(color)
+            .foregroundStyle(color)
     }
 
     private func ghButton(_ label: String, icon: String, action: @escaping () -> Void) -> some View {
@@ -79,9 +77,9 @@ struct GitHubBar: View {
                 Image(systemName: icon).font(.system(size: 9))
                 Text(label).font(.system(size: 9, weight: .medium))
             }
-            .foregroundColor(Nord.nord9)
+            .foregroundStyle(.accent)
             .padding(.horizontal, 8).padding(.vertical, 4)
-            .background(colorScheme == .dark ? Nord.nord1 : Nord.nord5)
+            .background(.quaternary)
             .cornerRadius(4)
         }
         .buttonStyle(.plain)

@@ -148,16 +148,6 @@ final class AgentParserTests: XCTestCase {
         XCTAssertEqual(agent?.iconName, "command.square.fill")
     }
 
-    func testEveryBundledAgentHasUniqueIcon() {
-        let bundled = SidebarViewModel.bundledAgents
-        var iconToAgents: [String: [String]] = [:]
-        for agent in bundled {
-            iconToAgents[agent.iconName, default: []].append(agent.id)
-        }
-        let duplicates = iconToAgents.filter { $0.value.count > 1 }
-        XCTAssertTrue(duplicates.isEmpty, "Duplicate icons: \(duplicates)")
-    }
-
     func testAnalyzerAgentIcons() {
         let astro = Agent(id: "analyze-astro", displayName: "Analyze Astro", description: "Test", model: .sonnet, category: .analyzer)
         XCTAssertEqual(astro.iconName, "sparkles")
@@ -199,19 +189,17 @@ final class AgentParserTests: XCTestCase {
         XCTAssertNil(AgentParser.parseAgentFile(file))
     }
 
-    func testBundledAgentCount() {
-        // Bundled list should have all agent categories
-        let bundled = SidebarViewModel.bundledAgents
-        let categories = Set(bundled.map(\.category))
-        XCTAssertTrue(categories.contains(.entryPoint))
-        XCTAssertTrue(categories.contains(.workflow))
-        XCTAssertTrue(categories.contains(.auditor))
-        XCTAssertTrue(categories.contains(.specialist))
-        XCTAssertTrue(categories.contains(.analyzer))
-        XCTAssertTrue(categories.contains(.deploy))
-        XCTAssertTrue(categories.contains(.test))
-        XCTAssertTrue(categories.contains(.vps))
-        XCTAssertGreaterThan(bundled.count, 55)
+    func testDynamicAgentLoading() throws {
+        // Verify that SidebarViewModel loads agents dynamically (no bundled fallback)
+        let vm = SidebarViewModel()
+        vm.loadAgents()
+        // With no repo or installed commands, agents should be empty
+        // (unless running from within the ulk repo)
+        let repoRoot = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+        if !FileManager.default.fileExists(atPath: repoRoot.appendingPathComponent("agents").path) {
+            XCTAssertTrue(vm.agents.isEmpty)
+            XCTAssertFalse(vm.commandsInstalled)
+        }
     }
 
     // MARK: - Helpers
