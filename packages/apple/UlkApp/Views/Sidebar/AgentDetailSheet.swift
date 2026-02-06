@@ -9,20 +9,20 @@ struct AgentDetailSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             // Header
-            HStack(spacing: 12) {
+            HStack(spacing: DS.Spacing.md) {
                 Image(systemName: agent.iconName)
-                    .font(.system(size: 28))
+                    .font(.system(size: DS.Icon.accent))
                     .foregroundStyle(.accent)
-                    .frame(width: 44, height: 44)
+                    .frame(width: DS.Layout.detailIconSize, height: DS.Layout.detailIconSize)
                     .background(Color.accentColor.opacity(0.15))
-                    .cornerRadius(10)
+                    .cornerRadius(DS.Radius.xl)
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                     Text(agent.displayName)
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(size: DS.Font.title, weight: .semibold))
 
-                    HStack(spacing: 8) {
-                        modelBadge
+                    HStack(spacing: DS.Spacing.sm) {
+                        ModelBadge(model: agent.model, size: DS.Font.tiny)
                         categoryBadge
                     }
                 }
@@ -31,41 +31,45 @@ struct AgentDetailSheet: View {
 
                 Button { dismiss() } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 18))
+                        .font(.system(size: DS.Font.heading))
                         .foregroundStyle(.tertiary)
                 }
                 .buttonStyle(.plain)
             }
-            .padding(20)
+            .padding(DS.Spacing.xl)
 
             Divider()
 
             // Description
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                     Text(agent.description)
-                        .font(.system(size: 13))
+                        .font(.system(size: DS.Font.body))
                         .fixedSize(horizontal: false, vertical: true)
 
                     // Slash command
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("COMMAND").font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        Text("COMMAND")
+                            .font(.system(size: DS.Font.small, weight: .semibold))
+                            .foregroundStyle(.secondary)
                         Text(agent.slashCommand)
-                            .font(.system(size: 12, design: .monospaced))
+                            .font(.system(size: DS.Font.code, design: .monospaced))
                             .foregroundStyle(.accent)
-                            .padding(8)
+                            .padding(DS.Spacing.sm)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .background(.quinary)
-                            .cornerRadius(6)
+                            .cornerRadius(DS.Radius.md)
                     }
 
                     // Source
-                    HStack(spacing: 6) {
-                        Text("SOURCE").font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
+                    HStack(spacing: DS.Spacing.xs) {
+                        Text("SOURCE")
+                            .font(.system(size: DS.Font.small, weight: .semibold))
+                            .foregroundStyle(.secondary)
                         sourceBadge
                     }
                 }
-                .padding(20)
+                .padding(DS.Spacing.xl)
             }
 
             Divider()
@@ -81,25 +85,23 @@ struct AgentDetailSheet: View {
                     dismiss()
                     onInvoke()
                 }) {
-                    HStack(spacing: 4) {
-                        Image(systemName: "play.fill").font(.caption)
+                    HStack(spacing: DS.Spacing.xs) {
+                        Image(systemName: "play.fill").font(.system(size: DS.Font.caption))
                         Text("Invoke Agent")
                     }
                 }
                 .keyboardShortcut(.return, modifiers: [])
                 .buttonStyle(.borderedProminent)
             }
-            .padding(16)
+            .padding(DS.Spacing.lg)
         }
-        .frame(width: 420, height: 320)
+        .frame(width: DS.Layout.detailSheetWidth, height: DS.Layout.detailSheetHeight)
     }
 
-    private var modelBadge: some View { ModelBadge(model: agent.model, size: 9) }
-
     private var categoryBadge: some View {
-        HStack(spacing: 3) {
-            Image(systemName: agent.category.iconName).font(.system(size: 8))
-            Text(agent.category.rawValue).font(.system(size: 9, weight: .medium))
+        HStack(spacing: DS.Spacing.xs) {
+            Image(systemName: agent.category.iconName).font(.system(size: DS.Icon.micro))
+            Text(agent.category.rawValue).font(.system(size: DS.Font.tiny, weight: .medium))
         }
         .foregroundStyle(.secondary)
     }
@@ -113,9 +115,9 @@ struct AgentDetailSheet: View {
             case .bundled: return ("Built-in", "cube.fill")
             }
         }()
-        return HStack(spacing: 4) {
-            Image(systemName: icon).font(.system(size: 9))
-            Text(label).font(.system(size: 10))
+        return HStack(spacing: DS.Spacing.xs) {
+            Image(systemName: icon).font(.system(size: DS.Font.tiny))
+            Text(label).font(.system(size: DS.Font.small))
         }
         .foregroundStyle(.accent)
     }

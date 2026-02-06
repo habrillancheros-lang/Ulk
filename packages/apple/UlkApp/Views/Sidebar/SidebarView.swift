@@ -24,7 +24,7 @@ struct SidebarView: View {
             searchField
 
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 16) {
+                LazyVStack(alignment: .leading, spacing: DS.Spacing.lg) {
                     if !sidebarVM.commandsInstalled {
                         installBanner
                     }
@@ -32,71 +32,81 @@ struct SidebarView: View {
                     Divider().padding(.horizontal)
                     agentsList
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, DS.Spacing.sm)
             }
 
             Divider()
             sidebarFooter
         }
-        .frame(minWidth: 240, idealWidth: 280, maxWidth: 320)
+        .frame(
+            minWidth: DS.Layout.sidebarMinWidth,
+            idealWidth: DS.Layout.sidebarIdealWidth,
+            maxWidth: DS.Layout.sidebarMaxWidth
+        )
     }
 
     // MARK: - Sections
 
     private var sidebarHeader: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: DS.Spacing.sm) {
             Image(systemName: "pawprint.fill")
                 .font(.title2)
                 .foregroundStyle(.accent)
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: DS.Spacing.xxxs) {
                 Text("Ulk").font(.headline)
-                Text("AI Toolkit").font(.caption).foregroundStyle(.secondary)
+                Text("AI Toolkit").font(.system(size: DS.Font.caption)).foregroundStyle(.secondary)
             }
             Spacer()
             Button {
                 NotificationCenter.default.post(name: .newChat, object: nil)
             } label: {
                 Image(systemName: "plus.message.fill")
-                    .font(.system(size: 16))
+                    .font(.system(size: DS.Icon.medium))
                     .foregroundStyle(.accent)
             }
             .buttonStyle(.plain)
             .help("New Chat (Cmd+N)")
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.md)
     }
 
     private var searchField: some View {
-        HStack(spacing: 6) {
-            Image(systemName: "magnifyingglass").foregroundStyle(.secondary).font(.caption)
+        HStack(spacing: DS.Spacing.xs) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+                .font(.system(size: DS.Font.caption))
             TextField("Search agents...", text: $sidebarVM.searchText)
-                .textFieldStyle(.plain).font(.caption)
+                .textFieldStyle(.plain)
+                .font(.system(size: DS.Font.caption))
             if !sidebarVM.searchText.isEmpty {
                 Button { sidebarVM.searchText = "" } label: {
-                    Image(systemName: "xmark.circle.fill").font(.caption2).foregroundStyle(.tertiary)
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: DS.Icon.tiny))
+                        .foregroundStyle(.tertiary)
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(8)
+        .padding(DS.Spacing.sm)
         .background(.quinary)
-        .cornerRadius(6)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .cornerRadius(DS.Radius.md)
+        .padding(.horizontal, DS.Spacing.md)
+        .padding(.vertical, DS.Spacing.sm)
     }
 
     private var installBanner: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 6) {
+        VStack(spacing: DS.Spacing.sm) {
+            HStack(spacing: DS.Spacing.xs) {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(.yellow)
                 Text("Ulk commands not found")
-                    .font(.caption).fontWeight(.medium)
+                    .font(.system(size: DS.Font.caption, weight: .medium))
             }
 
             Text("Commands are loaded dynamically from the ulk repository or ~/.claude/commands/ulk/.")
-                .font(.caption2).foregroundStyle(.secondary)
+                .font(.system(size: DS.Font.small))
+                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
 
             if sidebarVM.canInstallFromRepo {
@@ -107,41 +117,49 @@ struct SidebarView: View {
                 .controlSize(.small)
             } else {
                 Text("Clone the ulk repo and run ./install.sh")
-                    .font(.caption2).foregroundStyle(.secondary)
+                    .font(.system(size: DS.Font.small))
+                    .foregroundStyle(.secondary)
             }
         }
-        .padding(12)
+        .padding(DS.Spacing.md)
         .frame(maxWidth: .infinity)
         .background(.yellow.opacity(0.1))
-        .cornerRadius(8)
-        .padding(.horizontal, 12)
+        .cornerRadius(DS.Radius.lg)
+        .padding(.horizontal, DS.Spacing.md)
     }
 
     private var commandsGrid: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
             Text("Quick Commands")
-                .font(.caption).fontWeight(.semibold)
-                .foregroundStyle(.secondary).textCase(.uppercase)
-                .padding(.horizontal, 16)
+                .font(.system(size: DS.Font.caption, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .textCase(.uppercase)
+                .padding(.horizontal, DS.Spacing.lg)
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+            LazyVGrid(
+                columns: Array(repeating: GridItem(.flexible(), spacing: DS.Spacing.sm), count: DS.Layout.quickCommandColumns),
+                spacing: DS.Spacing.sm
+            ) {
                 ForEach(Self.quickCommands, id: \.command) { cmd in
                     Button {
                         chatVM.executeQuickCommand(cmd.label, command: cmd.command)
                     } label: {
-                        VStack(spacing: 4) {
-                            Image(systemName: cmd.icon).font(.system(size: 16)).foregroundStyle(.accent)
-                            Text(cmd.label).font(.system(size: 9, weight: .medium))
+                        VStack(spacing: DS.Spacing.xs) {
+                            Image(systemName: cmd.icon)
+                                .font(.system(size: DS.Icon.medium))
+                                .foregroundStyle(.accent)
+                            Text(cmd.label)
+                                .font(.system(size: DS.Font.tiny, weight: .medium))
                                 .foregroundStyle(.primary)
                         }
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 8)
+                        .padding(.vertical, DS.Spacing.sm)
                     }
                     .buttonStyle(.plain)
                     .help(cmd.tip)
                 }
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, DS.Spacing.md)
         }
     }
 
@@ -161,10 +179,10 @@ struct SidebarView: View {
     }
 
     private var sidebarFooter: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: DS.Spacing.sm) {
             GitHubBar(workingDirectory: chatVM.workingDirectory)
             StatusButton(service: claudeService)
         }
-        .padding(12)
+        .padding(DS.Spacing.md)
     }
 }

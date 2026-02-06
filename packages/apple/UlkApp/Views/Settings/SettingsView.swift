@@ -10,7 +10,7 @@ struct SettingsView: View {
             generalTab.tabItem { Label("General", systemImage: "gear") }
             appearanceTab.tabItem { Label("Appearance", systemImage: "paintbrush") }
         }
-        .frame(width: 480, height: 320)
+        .frame(width: DS.Layout.settingsWidth, height: DS.Layout.settingsHeight)
     }
 
     // MARK: - General
@@ -21,7 +21,7 @@ struct SettingsView: View {
                 HStack {
                     TextField("Default project path", text: $workingDirectoryPath)
                         .textFieldStyle(.roundedBorder)
-                        .font(.system(size: 12, design: .monospaced))
+                        .font(.system(size: DS.Font.code, design: .monospaced))
 
                     Button("Browse...") { pickDirectory() }
                 }
@@ -34,7 +34,7 @@ struct SettingsView: View {
                 HStack {
                     TextField("Auto-detected", text: $claudeBinaryPath)
                         .textFieldStyle(.roundedBorder)
-                        .font(.system(size: 12, design: .monospaced))
+                        .font(.system(size: DS.Font.code, design: .monospaced))
 
                     Button("Browse...") { pickBinary() }
                 }

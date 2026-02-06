@@ -42,15 +42,15 @@ struct RightPanelView: View {
         HStack(spacing: 0) {
             ForEach(RightPanelTab.allCases, id: \.self) { tab in
                 Button { activeTab = tab } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: tab.icon).font(.system(size: 10))
-                        Text(tab.rawValue).font(.system(size: 11, weight: .medium))
+                    HStack(spacing: DS.Spacing.xs) {
+                        Image(systemName: tab.icon).font(.system(size: DS.Icon.tiny))
+                        Text(tab.rawValue).font(.system(size: DS.Font.caption, weight: .medium))
                     }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 6)
+                    .padding(.horizontal, DS.Spacing.md)
+                    .padding(.vertical, DS.Spacing.xs)
                     .background(activeTab == tab ? .quaternary : .clear)
                     .foregroundStyle(activeTab == tab ? Color.accentColor : .secondary)
-                    .cornerRadius(4)
+                    .cornerRadius(DS.Radius.sm)
                 }
                 .buttonStyle(.plain)
             }
@@ -60,15 +60,15 @@ struct RightPanelView: View {
             // Badge: open tabs count
             if !editorVM.tabs.isEmpty {
                 Text("\(editorVM.tabs.count)")
-                    .font(.system(size: 9, weight: .bold, design: .monospaced))
+                    .font(.system(size: DS.Font.tiny, weight: .bold, design: .monospaced))
                     .foregroundStyle(.accent)
-                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .padding(.horizontal, DS.Spacing.xs).padding(.vertical, DS.Spacing.xxs)
                     .background(Color.accentColor.opacity(0.15))
-                    .cornerRadius(8)
+                    .cornerRadius(DS.Radius.lg)
             }
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
+        .padding(.horizontal, DS.Spacing.sm)
+        .padding(.vertical, DS.Spacing.xs)
         .background(.bar)
     }
 }

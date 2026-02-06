@@ -5,21 +5,23 @@ struct GitHubBar: View {
     @StateObject private var git = GitStatusModel()
 
     var body: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: DS.Spacing.xs) {
             // Branch + status
-            HStack(spacing: 6) {
+            HStack(spacing: DS.Spacing.xs) {
                 Image(systemName: "arrow.triangle.branch")
-                    .font(.system(size: 10))
+                    .font(.system(size: DS.Icon.tiny))
                     .foregroundStyle(.green)
                 Text(git.branch.isEmpty ? "\u{2014}" : git.branch)
-                    .font(.system(size: 10, weight: .semibold, design: .monospaced))
+                    .font(.system(size: DS.Font.small, weight: .semibold, design: .monospaced))
                     .lineLimit(1)
                 Spacer()
                 if git.isLoading {
                     ProgressView().controlSize(.mini)
                 } else {
                     Button { git.refresh(workingDirectory) } label: {
-                        Image(systemName: "arrow.clockwise").font(.system(size: 9)).foregroundStyle(.tertiary)
+                        Image(systemName: "arrow.clockwise")
+                            .font(.system(size: DS.Font.tiny))
+                            .foregroundStyle(.tertiary)
                     }
                     .buttonStyle(.plain)
                 }
@@ -27,25 +29,17 @@ struct GitHubBar: View {
 
             // Stats row
             if git.hasStats {
-                HStack(spacing: 10) {
-                    if git.ahead > 0 {
-                        statBadge("\u{2191}\(git.ahead)", color: .green)
-                    }
-                    if git.behind > 0 {
-                        statBadge("\u{2193}\(git.behind)", color: .yellow)
-                    }
-                    if git.modified > 0 {
-                        statBadge("M \(git.modified)", color: .yellow)
-                    }
-                    if git.untracked > 0 {
-                        statBadge("? \(git.untracked)", color: .secondary)
-                    }
+                HStack(spacing: DS.Spacing.sm) {
+                    if git.ahead > 0 { statBadge("\u{2191}\(git.ahead)", color: .green) }
+                    if git.behind > 0 { statBadge("\u{2193}\(git.behind)", color: .yellow) }
+                    if git.modified > 0 { statBadge("M \(git.modified)", color: .yellow) }
+                    if git.untracked > 0 { statBadge("? \(git.untracked)", color: .secondary) }
                     Spacer()
                 }
             }
 
             // Quick actions
-            HStack(spacing: 6) {
+            HStack(spacing: DS.Spacing.xs) {
                 ghButton("Issues", icon: "exclamationmark.circle") {
                     git.runGH("issue list", at: workingDirectory)
                 }
@@ -58,29 +52,30 @@ struct GitHubBar: View {
                 Spacer()
             }
         }
-        .padding(10)
+        .padding(DS.Spacing.sm)
         .background(.quinary)
-        .cornerRadius(8)
+        .cornerRadius(DS.Radius.lg)
         .onAppear { git.refresh(workingDirectory) }
         .onChange(of: workingDirectory) { _, newURL in git.refresh(newURL) }
     }
 
     private func statBadge(_ text: String, color: Color) -> some View {
         Text(text)
-            .font(.system(size: 9, weight: .medium, design: .monospaced))
+            .font(.system(size: DS.Font.tiny, weight: .medium, design: .monospaced))
             .foregroundStyle(color)
     }
 
     private func ghButton(_ label: String, icon: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: 3) {
-                Image(systemName: icon).font(.system(size: 9))
-                Text(label).font(.system(size: 9, weight: .medium))
+            HStack(spacing: DS.Spacing.xs) {
+                Image(systemName: icon).font(.system(size: DS.Font.tiny))
+                Text(label).font(.system(size: DS.Font.tiny, weight: .medium))
             }
             .foregroundStyle(.accent)
-            .padding(.horizontal, 8).padding(.vertical, 4)
+            .padding(.horizontal, DS.Spacing.sm)
+            .padding(.vertical, DS.Spacing.xs)
             .background(.quaternary)
-            .cornerRadius(4)
+            .cornerRadius(DS.Radius.sm)
         }
         .buttonStyle(.plain)
     }
@@ -103,18 +98,15 @@ final class GitStatusModel: ObservableObject {
     func refresh(_ dir: URL) {
         isLoading = true
         Task {
-            // Get current branch
             branch = await shell("git rev-parse --abbrev-ref HEAD", at: dir)
                 .trimmingCharacters(in: .whitespacesAndNewlines)
 
-            // Ahead/behind
             let ab = await shell("git rev-list --left-right --count HEAD...@{u} 2>/dev/null", at: dir)
                 .trimmingCharacters(in: .whitespacesAndNewlines)
             let parts = ab.split(separator: "\t")
             ahead = parts.count >= 1 ? Int(parts[0]) ?? 0 : 0
             behind = parts.count >= 2 ? Int(parts[1]) ?? 0 : 0
 
-            // Status counts
             let status = await shell("git status --porcelain 2>/dev/null", at: dir)
             let lines = status.components(separatedBy: "\n").filter { !$0.isEmpty }
             modified = lines.filter { $0.hasPrefix(" M") || $0.hasPrefix("M ") || $0.hasPrefix("MM") }.count

@@ -12,30 +12,38 @@ struct MessageView: View {
     }
 
     private var userMessage: some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: DS.Spacing.sm) {
             avatar(icon: "person.fill", bg: .blue, fg: .white)
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
                 header("You")
                 Text(message.content)
-                    .font(.system(size: 13))
+                    .font(.system(size: DS.Font.body))
                     .textSelection(.enabled)
             }
             Spacer(minLength: 40)
         }
-        .padding(.horizontal, 16).padding(.vertical, 8)
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.sm)
     }
 
     private var assistantMessage: some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: DS.Spacing.sm) {
             avatar(icon: "pawprint.fill", bg: Color.accentColor, fg: .white)
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Text("Ulk").font(.system(size: 11, weight: .semibold)).foregroundStyle(.accent)
+            VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                HStack(spacing: DS.Spacing.xs) {
+                    Text("Ulk")
+                        .font(.system(size: DS.Font.caption, weight: .semibold))
+                        .foregroundStyle(.accent)
                     if message.isStreaming {
-                        Circle().fill(.green).frame(width: 4, height: 4)
-                        Text("Streaming").font(.system(size: 9)).foregroundStyle(.green)
+                        Circle().fill(.green)
+                            .frame(width: DS.Layout.streamingDot, height: DS.Layout.streamingDot)
+                        Text("Streaming")
+                            .font(.system(size: DS.Font.tiny))
+                            .foregroundStyle(.green)
                     } else {
-                        Text(message.timestamp, style: .time).font(.system(size: 9)).foregroundStyle(.secondary)
+                        Text(message.timestamp, style: .time)
+                            .font(.system(size: DS.Font.tiny))
+                            .foregroundStyle(.secondary)
                     }
                 }
 
@@ -45,38 +53,53 @@ struct MessageView: View {
                     richMarkdown(message.content).textSelection(.enabled)
                 }
             }
-            Spacer(minLength: 20)
+            Spacer(minLength: DS.Spacing.xl)
         }
-        .padding(.horizontal, 16).padding(.vertical, 8)
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.sm)
         .background(.quinary.opacity(0.5))
     }
 
     private var systemMessage: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "info.circle.fill").font(.system(size: 10)).foregroundStyle(.accent)
-            Text(message.content).font(.system(size: 11)).foregroundStyle(.secondary).italic()
+        HStack(spacing: DS.Spacing.sm) {
+            Image(systemName: "info.circle.fill")
+                .font(.system(size: DS.Icon.tiny))
+                .foregroundStyle(.accent)
+            Text(message.content)
+                .font(.system(size: DS.Font.caption))
+                .foregroundStyle(.secondary)
+                .italic()
         }
-        .padding(.horizontal, 16).padding(.vertical, 6)
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.xs)
     }
 
     // MARK: - Components
 
     private func avatar(icon: String, bg: Color, fg: Color) -> some View {
-        Circle().fill(bg).frame(width: 24, height: 24)
-            .overlay(Image(systemName: icon).font(.system(size: 11)).foregroundStyle(fg))
+        Circle().fill(bg)
+            .frame(width: DS.Layout.avatarSize, height: DS.Layout.avatarSize)
+            .overlay(
+                Image(systemName: icon)
+                    .font(.system(size: DS.Icon.small))
+                    .foregroundStyle(fg)
+            )
     }
 
     private func header(_ name: String) -> some View {
-        HStack(spacing: 6) {
-            Text(name).font(.system(size: 11, weight: .semibold))
-            Text(message.timestamp, style: .time).font(.system(size: 9)).foregroundStyle(.secondary)
+        HStack(spacing: DS.Spacing.xs) {
+            Text(name).font(.system(size: DS.Font.caption, weight: .semibold))
+            Text(message.timestamp, style: .time)
+                .font(.system(size: DS.Font.tiny))
+                .foregroundStyle(.secondary)
         }
     }
 
     private var thinkingDots: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: DS.Spacing.xs) {
             ForEach(0..<3, id: \.self) { i in
-                Circle().fill(Color.accentColor).frame(width: 6, height: 6)
+                Circle().fill(Color.accentColor)
+                    .frame(width: DS.Layout.modifiedDot, height: DS.Layout.modifiedDot)
                     .opacity(0.4)
                     .animation(
                         .easeInOut(duration: 0.6).repeatForever().delay(Double(i) * 0.2),
@@ -84,7 +107,7 @@ struct MessageView: View {
                     )
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, DS.Spacing.xs)
     }
 
     // MARK: - Rich Markdown Rendering
@@ -92,7 +115,7 @@ struct MessageView: View {
     @ViewBuilder
     private func richMarkdown(_ text: String) -> some View {
         let blocks = parseBlocks(text)
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: DS.Spacing.xs) {
             ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
                 switch block {
                 case .code(let lang, let content):
@@ -104,7 +127,7 @@ struct MessageView: View {
                 case .paragraph(let content):
                     paragraphView(content: content)
                 case .divider:
-                    Divider().padding(.vertical, 4)
+                    Divider().padding(.vertical, DS.Spacing.xs)
                 }
             }
         }
@@ -114,51 +137,49 @@ struct MessageView: View {
         VStack(alignment: .leading, spacing: 0) {
             if !language.isEmpty {
                 Text(language)
-                    .font(.system(size: 9, weight: .medium, design: .monospaced))
+                    .font(.system(size: DS.Font.tiny, weight: .medium, design: .monospaced))
                     .foregroundStyle(.secondary)
-                    .padding(.horizontal, 10)
-                    .padding(.top, 6)
-                    .padding(.bottom, 2)
+                    .padding(.horizontal, DS.Spacing.sm)
+                    .padding(.top, DS.Spacing.xs)
+                    .padding(.bottom, DS.Spacing.xxs)
             }
             ScrollView(.horizontal, showsIndicators: false) {
                 Text(content)
-                    .font(.system(size: 12, design: .monospaced))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, language.isEmpty ? 10 : 6)
+                    .font(.system(size: DS.Font.code, design: .monospaced))
+                    .padding(.horizontal, DS.Spacing.sm)
+                    .padding(.vertical, language.isEmpty ? DS.Spacing.sm : DS.Spacing.xs)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.quinary)
-        .cornerRadius(6)
-        .overlay(RoundedRectangle(cornerRadius: 6).stroke(.quaternary, lineWidth: 1))
+        .cornerRadius(DS.Radius.md)
+        .overlay(RoundedRectangle(cornerRadius: DS.Radius.md).stroke(.quaternary, lineWidth: 1))
     }
 
     private func headingView(level: Int, content: String) -> some View {
-        let fontSize: CGFloat = level == 1 ? 18 : level == 2 ? 16 : 14
+        let fontSize: CGFloat = level == 1 ? DS.Font.heading : level == 2 ? DS.Font.title : DS.Font.subtitle
         return inlineMarkdown(content)
             .font(.system(size: fontSize, weight: .bold))
-            .padding(.top, level == 1 ? 8 : 4)
+            .padding(.top, level == 1 ? DS.Spacing.sm : DS.Spacing.xs)
     }
 
     private func listItemView(content: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
+        HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
             Text("\u{2022}")
-                .font(.system(size: 13))
+                .font(.system(size: DS.Font.body))
                 .foregroundStyle(.accent)
             inlineMarkdown(content)
-                .font(.system(size: 13))
+                .font(.system(size: DS.Font.body))
         }
-        .padding(.leading, 8)
+        .padding(.leading, DS.Spacing.sm)
     }
 
     private func paragraphView(content: String) -> some View {
         inlineMarkdown(content)
-            .font(.system(size: 13))
+            .font(.system(size: DS.Font.body))
     }
 
-    /// Uses SwiftUI's built-in Markdown support for inline formatting (**bold**, *italic*, `code`, [links])
     private func inlineMarkdown(_ text: String) -> Text {
-        // SwiftUI Text supports Markdown natively since macOS 12
         if let attributed = try? AttributedString(markdown: text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)) {
             return Text(attributed)
         }
@@ -184,69 +205,43 @@ struct MessageView: View {
             let line = lines[i]
             let trimmed = line.trimmingCharacters(in: .whitespaces)
 
-            // Code block
             if trimmed.hasPrefix("```") {
                 let lang = String(trimmed.dropFirst(3)).trimmingCharacters(in: .whitespaces)
                 var codeLines: [String] = []
                 i += 1
                 while i < lines.count {
                     let cl = lines[i]
-                    if cl.trimmingCharacters(in: .whitespaces).hasPrefix("```") {
-                        i += 1
-                        break
-                    }
+                    if cl.trimmingCharacters(in: .whitespaces).hasPrefix("```") { i += 1; break }
                     codeLines.append(cl)
                     i += 1
                 }
                 let code = codeLines.joined(separator: "\n").trimmingCharacters(in: .newlines)
-                if !code.isEmpty {
-                    blocks.append(.code(language: lang, content: code))
-                }
+                if !code.isEmpty { blocks.append(.code(language: lang, content: code)) }
                 continue
             }
 
-            // Heading
             if trimmed.hasPrefix("#") {
                 let hashes = trimmed.prefix(while: { $0 == "#" })
                 let level = min(hashes.count, 3)
                 let content = String(trimmed.dropFirst(level)).trimmingCharacters(in: .whitespaces)
-                if !content.isEmpty {
-                    blocks.append(.heading(level: level, content: content))
-                }
-                i += 1
-                continue
+                if !content.isEmpty { blocks.append(.heading(level: level, content: content)) }
+                i += 1; continue
             }
 
-            // Divider
             if trimmed == "---" || trimmed == "***" || trimmed == "___" {
-                blocks.append(.divider)
-                i += 1
-                continue
+                blocks.append(.divider); i += 1; continue
             }
 
-            // List item
             if trimmed.hasPrefix("- ") || trimmed.hasPrefix("* ") || trimmed.hasPrefix("+ ") {
-                let content = String(trimmed.dropFirst(2))
-                blocks.append(.listItem(content: content))
-                i += 1
-                continue
+                blocks.append(.listItem(content: String(trimmed.dropFirst(2)))); i += 1; continue
             }
 
-            // Numbered list
             if let range = trimmed.range(of: #"^\d+\.\s"#, options: .regularExpression) {
-                let content = String(trimmed[range.upperBound...])
-                blocks.append(.listItem(content: content))
-                i += 1
-                continue
+                blocks.append(.listItem(content: String(trimmed[range.upperBound...]))); i += 1; continue
             }
 
-            // Empty line — skip
-            if trimmed.isEmpty {
-                i += 1
-                continue
-            }
+            if trimmed.isEmpty { i += 1; continue }
 
-            // Paragraph — collect consecutive non-empty lines
             var paraLines: [String] = [trimmed]
             i += 1
             while i < lines.count {
@@ -254,9 +249,7 @@ struct MessageView: View {
                 if next.isEmpty || next.hasPrefix("#") || next.hasPrefix("```") ||
                    next.hasPrefix("- ") || next.hasPrefix("* ") || next.hasPrefix("+ ") ||
                    next == "---" || next == "***" || next == "___" ||
-                   next.range(of: #"^\d+\.\s"#, options: .regularExpression) != nil {
-                    break
-                }
+                   next.range(of: #"^\d+\.\s"#, options: .regularExpression) != nil { break }
                 paraLines.append(next)
                 i += 1
             }

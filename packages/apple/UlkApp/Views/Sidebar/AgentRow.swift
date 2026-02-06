@@ -10,22 +10,22 @@ struct AgentRow: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 10) {
+            HStack(spacing: DS.Spacing.sm) {
                 // Agent icon
                 Image(systemName: agent.iconName)
-                    .font(.system(size: 14))
+                    .font(.system(size: DS.Icon.caption))
                     .foregroundStyle(isSelected ? Color.accentColor : .secondary)
-                    .frame(width: 22)
+                    .frame(width: DS.Layout.agentIconFrame)
 
                 // Name + description
-                VStack(alignment: .leading, spacing: 1) {
+                VStack(alignment: .leading, spacing: DS.Spacing.xxxs) {
                     Text(agent.displayName)
-                        .font(.system(size: 12, weight: .medium))
+                        .font(.system(size: DS.Font.code, weight: .medium))
                         .foregroundStyle(isSelected ? Color.accentColor : .primary)
                         .lineLimit(1)
 
                     Text(agent.description)
-                        .font(.system(size: 10))
+                        .font(.system(size: DS.Font.small))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
@@ -33,30 +33,26 @@ struct AgentRow: View {
                 Spacer()
 
                 // Model badge
-                modelBadge
+                ModelBadge(model: agent.model)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 6)
+            .padding(.horizontal, DS.Spacing.lg)
+            .padding(.vertical, DS.Spacing.xs)
             .background(backgroundFill)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .onHover { hovering in
-            isHovered = hovering
-        }
+        .onHover { isHovered = $0 }
     }
-
-    private var modelBadge: some View { ModelBadge(model: agent.model) }
 
     // MARK: - Background
 
     private var backgroundFill: some View {
         Group {
             if isSelected {
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: DS.Radius.sm)
                     .fill(.quaternary)
             } else if isHovered {
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: DS.Radius.sm)
                     .fill(.quinary)
             } else {
                 Color.clear

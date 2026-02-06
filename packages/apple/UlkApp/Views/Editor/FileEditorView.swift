@@ -18,15 +18,15 @@ struct FileEditorView: View {
     // MARK: - Empty State
 
     private var emptyState: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: DS.Spacing.md) {
             Spacer()
             Image(systemName: "doc.text.magnifyingglass")
-                .font(.system(size: 36))
+                .font(.system(size: DS.Icon.hero))
                 .foregroundStyle(.quaternary)
             Text("No file open")
-                .font(.system(size: 14, weight: .medium))
+                .font(.system(size: DS.Font.subtitle, weight: .medium))
             Text("Select a file from the browser\nor use Cmd+O to open a project")
-                .font(.system(size: 12))
+                .font(.system(size: DS.Font.code))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Spacer()
@@ -49,31 +49,31 @@ struct FileEditorView: View {
 
     private func tabButton(_ tab: FileTab) -> some View {
         let isActive = editorVM.activeTabID == tab.id
-        return HStack(spacing: 6) {
+        return HStack(spacing: DS.Spacing.xs) {
             Image(systemName: tab.iconName)
-                .font(.system(size: 10))
+                .font(.system(size: DS.Icon.tiny))
                 .foregroundStyle(isActive ? Color.accentColor : .secondary)
 
             Text(tab.filename)
-                .font(.system(size: 11, weight: isActive ? .semibold : .regular))
+                .font(.system(size: DS.Font.caption, weight: isActive ? .semibold : .regular))
                 .foregroundStyle(isActive ? .primary : .secondary)
                 .lineLimit(1)
 
             if tab.isModified {
-                Circle().fill(.yellow).frame(width: 6, height: 6)
+                Circle().fill(.yellow).frame(width: DS.Layout.modifiedDot, height: DS.Layout.modifiedDot)
             }
 
             Button {
                 editorVM.closeTab(tab.id)
             } label: {
                 Image(systemName: "xmark")
-                    .font(.system(size: 8, weight: .bold))
+                    .font(.system(size: DS.Icon.micro, weight: .bold))
                     .foregroundStyle(.tertiary)
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
+        .padding(.horizontal, DS.Spacing.md)
+        .padding(.vertical, DS.Spacing.xs)
         .background(isActive ? .quinary : .clear)
         .onTapGesture { editorVM.activeTabID = tab.id }
     }
@@ -92,16 +92,16 @@ struct FileEditorView: View {
     private func editorBody(for tab: FileTab, at index: Int) -> some View {
         VStack(spacing: 0) {
             // File info bar
-            HStack(spacing: 8) {
+            HStack(spacing: DS.Spacing.sm) {
                 Text(tab.languageHint)
-                    .font(.system(size: 9, weight: .bold, design: .monospaced))
+                    .font(.system(size: DS.Font.tiny, weight: .bold, design: .monospaced))
                     .foregroundStyle(.accent)
-                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .padding(.horizontal, DS.Spacing.xs).padding(.vertical, DS.Spacing.xxs)
                     .background(Color.accentColor.opacity(0.15))
-                    .cornerRadius(3)
+                    .cornerRadius(DS.Radius.sm)
 
                 Text(tab.url.path)
-                    .font(.system(size: 10, design: .monospaced))
+                    .font(.system(size: DS.Font.small, design: .monospaced))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .truncationMode(.head)
@@ -109,15 +109,15 @@ struct FileEditorView: View {
                 Spacer()
 
                 Text("\(tab.content.components(separatedBy: "\n").count) lines")
-                    .font(.system(size: 10, design: .monospaced))
+                    .font(.system(size: DS.Font.small, design: .monospaced))
                     .foregroundStyle(.secondary)
 
                 Button {
                     editorVM.saveActiveTab()
                 } label: {
-                    HStack(spacing: 3) {
-                        Image(systemName: "square.and.arrow.down").font(.system(size: 10))
-                        Text("Save").font(.system(size: 10))
+                    HStack(spacing: DS.Spacing.xxs) {
+                        Image(systemName: "square.and.arrow.down").font(.system(size: DS.Icon.tiny))
+                        Text("Save").font(.system(size: DS.Font.small))
                     }
                     .foregroundStyle(tab.isModified ? Color.accentColor : .secondary)
                 }
@@ -125,7 +125,7 @@ struct FileEditorView: View {
                 .disabled(!tab.isModified)
                 .keyboardShortcut("s", modifiers: .command)
             }
-            .padding(.horizontal, 12).padding(.vertical, 6)
+            .padding(.horizontal, DS.Spacing.md).padding(.vertical, DS.Spacing.xs)
             .background(.bar)
 
             Divider()
@@ -155,22 +155,22 @@ struct LineNumberedEditor: View {
                 VStack(alignment: .trailing, spacing: 0) {
                     ForEach(1...max(lineCount, 1), id: \.self) { num in
                         Text("\(num)")
-                            .font(.system(size: 12, design: .monospaced))
+                            .font(.system(size: DS.Font.code, design: .monospaced))
                             .foregroundStyle(.tertiary)
-                            .frame(height: 18)
+                            .frame(height: DS.Layout.lineHeight)
                     }
                 }
-                .padding(.top, 8)
-                .padding(.horizontal, 8)
+                .padding(.top, DS.Spacing.sm)
+                .padding(.horizontal, DS.Spacing.sm)
             }
-            .frame(width: 50)
+            .frame(width: DS.Layout.gutterWidth)
             .background(.quinary)
 
             Divider()
 
             // Text editor
             TextEditor(text: $text)
-                .font(.system(size: 12, design: .monospaced))
+                .font(.system(size: DS.Font.code, design: .monospaced))
                 .scrollContentBackground(.hidden)
         }
     }
