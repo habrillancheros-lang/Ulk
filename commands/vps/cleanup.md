@@ -2,7 +2,7 @@
 name: cleanup-vps
 description: Maintient le serveur propre et optimisé (images Docker, logs, volumes, utilisateurs inactifs, caches)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
-model: opus
+model: sonnet
 ---
 
 # Agent Cleanup VPS
