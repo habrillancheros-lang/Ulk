@@ -49,7 +49,7 @@ Dans Claude Code, invoquez les agents avec :
 | `brique` | Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue) |
 | `frontend-qa` | Audit frontend UX/UI (full, landing, shadcn) |
 | `code-simplifier` | Simplifie et réduit la complexité |
-| `blackemperor` | Orchestrateur unifié 4 modes : audit, legacy, release, ship |
+| `blackemperor` | Orchestrateur unifié 5 modes : audit, legacy, release, review, ship |
 | `notion-importer` | Import page Notion + liens → spec_notion.md + todo_notion.md |
 | `brigitte` | Communications bienveillantes + sync Notion/Linear |
 | `bruce` | Point d'entrée principal ulk : idée → projet complet |
@@ -65,6 +65,7 @@ Dans Claude Code, invoquez les agents avec :
 | `beetlejuice` | Markdown → Notion QA |
 | `sensei` | Mode apprentissage : explications, diagrammes, visualisations |
 | `backoffice-auditor` | Audit cohérence Back Office (Next.js + Shadcn) |
+| `astride` | Snobisme de combat : code review sarcastique, conseils en vraie vie |
 
 ### Analyzers (`/ulk:analyze:*`)
 
@@ -95,7 +96,7 @@ Dans Claude Code, invoquez les agents avec :
 
 ## Orchestrateur blackemperor
 
-L'orchestrateur unifié `blackemperor` combine plusieurs agents en 4 modes :
+L'orchestrateur unifié `blackemperor` combine plusieurs agents en 5 modes :
 
 **Usage :** `/ulk:agents:blackemperor` ou via les commandes raccourcies
 
@@ -108,6 +109,9 @@ spec-writer → code-auditor → [code-simplifier + perf-auditor] (parallèle) �
 ### 🚀 mode=release (`"pre-release"`)
 [code-auditor + perf-auditor + a11y-auditor] (parallèle) → robocop → tests → GO/NO-GO
 
+### 🔍 mode=review (`"review"`)
+extraction exigences → analyse complétude → matrice → gaps → todo
+
 ### 📦 mode=ship (`"ship"`)
 code-simplifier → sync-local → context-generator → release
 
@@ -115,10 +119,10 @@ code-simplifier → sync-local → context-generator → release
 
 ```
 commands/
-├── agents/           # Agents workflow (30 agents)
+├── agents/           # Agents workflow (31 agents)
 │   ├── spec-writer.md
 │   ├── todo-generator.md
-│   ├── blackemperor.md    # Unified orchestrator (4 modes)
+│   ├── blackemperor.md    # Unified orchestrator (5 modes)
 │   ├── brique.md          # Figma/HTML → shadcn/ui
 │   ├── bruce.md           # Point d'entrée principal ulk
 │   ├── steve.md           # API mobile + SwiftUI
