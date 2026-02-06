@@ -28,7 +28,7 @@ struct ContentView: View {
             )
         }
         .navigationSplitViewStyle(.balanced)
-        .frame(minWidth: 1200, minHeight: 650)
+        .frame(minWidth: DS.Layout.windowMinWidth, minHeight: DS.Layout.windowMinHeight)
         .onAppear { sidebarVM.loadAgents(workingDirectory: vm.workingDirectory) }
         .onChange(of: vm.workingDirectory) { _, newDir in
             sidebarVM.loadAgents(workingDirectory: newDir)

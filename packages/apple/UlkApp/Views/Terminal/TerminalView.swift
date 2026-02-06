@@ -6,21 +6,21 @@ struct TerminalView: View {
     var body: some View {
         VStack(spacing: 0) {
             // Header
-            HStack(spacing: 8) {
-                HStack(spacing: 6) {
-                    Circle().fill(.red).frame(width: 10, height: 10)
-                    Circle().fill(.yellow).frame(width: 10, height: 10)
-                    Circle().fill(.green).frame(width: 10, height: 10)
+            HStack(spacing: DS.Spacing.sm) {
+                HStack(spacing: DS.Spacing.xs) {
+                    Circle().fill(.red).frame(width: DS.Layout.trafficLight, height: DS.Layout.trafficLight)
+                    Circle().fill(.yellow).frame(width: DS.Layout.trafficLight, height: DS.Layout.trafficLight)
+                    Circle().fill(.green).frame(width: DS.Layout.trafficLight, height: DS.Layout.trafficLight)
                 }
                 Spacer()
-                Text("Terminal").font(.system(size: 11, weight: .medium)).foregroundStyle(.secondary)
+                Text("Terminal").font(.system(size: DS.Font.caption, weight: .medium)).foregroundStyle(.secondary)
                 Spacer()
                 Button(action: terminal.clear) {
-                    Image(systemName: "trash").font(.caption).foregroundStyle(.tertiary)
+                    Image(systemName: "trash").font(.system(size: DS.Font.caption)).foregroundStyle(.tertiary)
                 }
                 .buttonStyle(.plain)
             }
-            .padding(.horizontal, 12).padding(.vertical, 8)
+            .padding(.horizontal, DS.Spacing.md).padding(.vertical, DS.Spacing.sm)
             .background(.bar)
 
             // Output
@@ -29,13 +29,13 @@ struct TerminalView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         ForEach(Array(terminal.lines.enumerated()), id: \.offset) { index, line in
                             Text(line)
-                                .font(.system(size: 12, design: .monospaced))
+                                .font(.system(size: DS.Font.code, design: .monospaced))
                                 .textSelection(.enabled)
                                 .id(index)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(12)
+                    .padding(DS.Spacing.md)
                 }
                 .onChange(of: terminal.lines.count) { _, _ in
                     withAnimation(.easeOut(duration: 0.1)) {
@@ -45,16 +45,16 @@ struct TerminalView: View {
             }
 
             // Input
-            HStack(spacing: 6) {
+            HStack(spacing: DS.Spacing.xs) {
                 Text(terminal.prompt)
-                    .font(.system(size: 12, weight: .medium, design: .monospaced))
+                    .font(.system(size: DS.Font.code, weight: .medium, design: .monospaced))
                     .foregroundStyle(.accent)
                 TextField("", text: $terminal.input)
                     .textFieldStyle(.plain)
-                    .font(.system(size: 12, design: .monospaced))
+                    .font(.system(size: DS.Font.code, design: .monospaced))
                     .onSubmit { terminal.execute() }
             }
-            .padding(.horizontal, 12).padding(.vertical, 8)
+            .padding(.horizontal, DS.Spacing.md).padding(.vertical, DS.Spacing.sm)
             .background(.quinary)
         }
     }

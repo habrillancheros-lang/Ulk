@@ -11,37 +11,36 @@ struct AgentListSection: View {
     @State private var isExpanded = true
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: DS.Spacing.xxs) {
             // Category header
             Button(action: { withAnimation(.easeInOut(duration: 0.2)) { isExpanded.toggle() } }) {
-                HStack(spacing: 6) {
+                HStack(spacing: DS.Spacing.xs) {
                     Image(systemName: isExpanded ? "chevron.down" : "chevron.right")
-                        .font(.system(size: 8, weight: .bold))
+                        .font(.system(size: DS.Icon.micro, weight: .bold))
                         .foregroundStyle(.tertiary)
-                        .frame(width: 10)
+                        .frame(width: DS.Icon.tiny)
 
                     Image(systemName: category.iconName)
-                        .font(.caption2)
+                        .font(.system(size: DS.Icon.tiny))
                         .foregroundStyle(.accent)
 
                     Text(category.rawValue)
-                        .font(.caption)
-                        .fontWeight(.semibold)
+                        .font(.system(size: DS.Font.caption, weight: .semibold))
                         .foregroundStyle(.secondary)
                         .textCase(.uppercase)
 
                     Spacer()
 
                     Text("\(agents.count)")
-                        .font(.system(size: 9, weight: .medium, design: .monospaced))
+                        .font(.system(size: DS.Font.tiny, weight: .medium, design: .monospaced))
                         .foregroundStyle(.secondary)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
+                        .padding(.horizontal, DS.Spacing.xs)
+                        .padding(.vertical, DS.Spacing.xxs)
                         .background(.quaternary)
-                        .cornerRadius(4)
+                        .cornerRadius(DS.Radius.sm)
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 4)
+                .padding(.horizontal, DS.Spacing.lg)
+                .padding(.vertical, DS.Spacing.xs)
             }
             .buttonStyle(.plain)
 
