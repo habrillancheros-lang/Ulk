@@ -173,6 +173,16 @@ echo -e "  ${DIM}Figma → Code${NC}     ${CYAN}/ulk:frontend:brique${NC}"
 echo -e "  ${DIM}Mise à jour${NC}      ${CYAN}/ulk:update${NC}"
 echo ""
 
+print_box "Agent Teams"
+echo ""
+echo -e "  ${DIM}Coordonnez plusieurs instances Claude Code${NC}"
+echo -e "  ${DIM}qui travaillent ensemble en parallèle.${NC}"
+echo ""
+echo -e "  ${DIM}Activer :${NC}"
+echo -e "    ${CYAN}Ajouter dans ~/.claude/settings.json :${NC}"
+echo -e "    ${DIM}{ \"env\": { \"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS\": \"1\" } }${NC}"
+echo ""
+
 # Footer
 echo -e "${DIM}─────────────────────────────────────────────────${NC}"
 echo ""

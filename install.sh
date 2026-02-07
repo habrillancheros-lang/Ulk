@@ -13,6 +13,9 @@
 # Installation globale avec agents VPS:
 #   ./install.sh --global --with-vps
 #
+# Avec Agent Teams (swarm multi-agents):
+#   ./install.sh --with-teams
+#
 # Installation one-liner depuis GitHub:
 #   curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash
 
@@ -37,6 +40,8 @@ NC='\033[0m'
 MODE="symlink"
 INSTALL_VPS=false
 
+INSTALL_TEAMS=false
+
 for arg in "$@"; do
     case "$arg" in
         --global|-g)
@@ -44,6 +49,9 @@ for arg in "$@"; do
             ;;
         --with-vps)
             INSTALL_VPS=true
+            ;;
+        --with-teams)
+            INSTALL_TEAMS=true
             ;;
     esac
 done
@@ -127,9 +135,15 @@ else
 fi
 
 if [ "$INSTALL_VPS" == "true" ]; then
-    echo -e "  ${DIM}VPS:${NC}  ${GREEN}inclus${NC}"
+    echo -e "  ${DIM}VPS:${NC}   ${GREEN}inclus${NC}"
 else
-    echo -e "  ${DIM}VPS:${NC}  ${DIM}non inclus${NC}"
+    echo -e "  ${DIM}VPS:${NC}   ${DIM}non inclus${NC}"
+fi
+
+if [ "$INSTALL_TEAMS" == "true" ]; then
+    echo -e "  ${DIM}Teams:${NC} ${GREEN}activé${NC}"
+else
+    echo -e "  ${DIM}Teams:${NC} ${DIM}non activé${NC} ${DIM}(--with-teams)${NC}"
 fi
 
 # Vérifier que le dossier commands existe
@@ -202,6 +216,26 @@ else
     print_item ok "Fichiers copiés"
 fi
 
+# Activer Agent Teams si demandé
+if [ "$INSTALL_TEAMS" == "true" ]; then
+    SETTINGS_FILE="$HOME/.claude/settings.json"
+    python3 -c "
+import json, os
+path = os.path.expanduser('$SETTINGS_FILE')
+try:
+    with open(path) as f:
+        data = json.load(f)
+except:
+    data = {}
+if 'env' not in data:
+    data['env'] = {}
+data['env']['CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS'] = '1'
+with open(path, 'w') as f:
+    json.dump(data, f, indent=2)
+    f.write('\n')
+" 2>/dev/null && print_item ok "Agent Teams activé (~/.claude/settings.json)" || print_item warn "Agent Teams: activation manuelle requise"
+fi
+
 # Compter les commandes
 AGENT_COUNT=$(find "$COMMANDS_SOURCE/agents" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 ANALYZE_COUNT=$(find "$COMMANDS_SOURCE/analyze" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
@@ -238,6 +272,9 @@ echo -e "  ${DIM}Composants UI${NC}    ${CYAN}/ulk:frontend:brique${NC}"
 echo -e "  ${DIM}Sync Notion${NC}      ${CYAN}/ulk:agents:brigitte${NC}"
 echo -e "  ${DIM}Apprentissage${NC}    ${CYAN}/ulk:agents:sensei${NC}"
 echo -e "  ${DIM}Analyse Nuxt${NC}     ${CYAN}/ulk:analyze:nuxt${NC}"
+if [ "$INSTALL_TEAMS" == "true" ]; then
+echo -e "  ${DIM}Agent Teams${NC}      ${GREEN}activé${NC} ${DIM}(swarm multi-agents)${NC}"
+fi
 echo ""
 
 # Footer
