@@ -5,8 +5,10 @@ struct AgentListSection: View {
     let category: AgentCategory
     let agents: [Agent]
     let selectedAgent: Agent?
+    let favoriteIDs: Set<String>
     let onSelect: (Agent) -> Void
     let onDetail: (Agent) -> Void
+    let onToggleFavorite: (Agent) -> Void
 
     @State private var isExpanded = true
 
@@ -22,7 +24,7 @@ struct AgentListSection: View {
 
                     Image(systemName: category.iconName)
                         .font(.system(size: DS.Icon.tiny))
-                        .foregroundStyle(.accent)
+                        .foregroundStyle(Color.accentColor)
 
                     Text(category.rawValue)
                         .font(.system(size: DS.Font.caption, weight: .semibold))
@@ -54,6 +56,17 @@ struct AgentListSection: View {
                         onSelect(agent)
                     }
                     .contextMenu {
+                        Button {
+                            onToggleFavorite(agent)
+                        } label: {
+                            Label(
+                                favoriteIDs.contains(agent.id) ? "Remove from Favorites" : "Add to Favorites",
+                                systemImage: favoriteIDs.contains(agent.id) ? "star.slash" : "star.fill"
+                            )
+                        }
+
+                        Divider()
+
                         Button {
                             onDetail(agent)
                         } label: {

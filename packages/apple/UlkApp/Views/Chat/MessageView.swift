@@ -33,7 +33,7 @@ struct MessageView: View {
                 HStack(spacing: DS.Spacing.xs) {
                     Text("Ulk")
                         .font(.system(size: DS.Font.caption, weight: .semibold))
-                        .foregroundStyle(.accent)
+                        .foregroundStyle(Color.accentColor)
                     if message.isStreaming {
                         Circle().fill(.green)
                             .frame(width: DS.Layout.streamingDot, height: DS.Layout.streamingDot)
@@ -64,7 +64,7 @@ struct MessageView: View {
         HStack(spacing: DS.Spacing.sm) {
             Image(systemName: "info.circle.fill")
                 .font(.system(size: DS.Icon.tiny))
-                .foregroundStyle(.accent)
+                .foregroundStyle(Color.accentColor)
             Text(message.content)
                 .font(.system(size: DS.Font.caption))
                 .foregroundStyle(.secondary)
@@ -157,7 +157,7 @@ struct MessageView: View {
         HStack(alignment: .firstTextBaseline, spacing: DS.Spacing.xs) {
             Text("\u{2022}")
                 .font(.system(size: DS.Font.body))
-                .foregroundStyle(.accent)
+                .foregroundStyle(Color.accentColor)
             inlineMarkdown(content)
                 .font(.system(size: DS.Font.body))
         }

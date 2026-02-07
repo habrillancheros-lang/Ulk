@@ -6,6 +6,7 @@ final class SidebarViewModel: ObservableObject {
     @Published var agents: [Agent] = []
     @Published var searchText: String = ""
     @Published var selectedAgent: Agent?
+    @Published var favoriteIDs: Set<String> = []
 
     /// Whether ulk commands are installed (either in repo or ~/.claude/commands/ulk).
     @Published var commandsInstalled: Bool = true
@@ -36,6 +37,27 @@ final class SidebarViewModel: ObservableObject {
         let total: Int
     }
 
+    // MARK: - Favorites
+
+    func loadFavorites() {
+        if let saved = UserDefaults.standard.array(forKey: AppConstants.SettingsKey.favoriteAgents) as? [String] {
+            favoriteIDs = Set(saved)
+        }
+    }
+
+    func toggleFavorite(_ agent: Agent) {
+        if favoriteIDs.contains(agent.id) {
+            favoriteIDs.remove(agent.id)
+        } else {
+            favoriteIDs.insert(agent.id)
+        }
+        UserDefaults.standard.set(Array(favoriteIDs), forKey: AppConstants.SettingsKey.favoriteAgents)
+    }
+
+    var favoriteAgents: [Agent] {
+        agents.filter { favoriteIDs.contains($0.id) }
+    }
+
     var groupedAgents: [(category: AgentCategory, agents: [Agent])] {
         let filtered: [Agent]
         if searchText.isEmpty {
@@ -59,6 +81,7 @@ final class SidebarViewModel: ObservableObject {
     // MARK: - Load Agents
 
     func loadAgents(workingDirectory: URL? = nil) {
+        loadFavorites()
         let home = FileManager.default.homeDirectoryForCurrentUser
 
         var candidates: [URL] = []

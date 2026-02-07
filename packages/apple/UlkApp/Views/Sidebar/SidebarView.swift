@@ -6,6 +6,8 @@ struct SidebarView: View {
     @ObservedObject var chatVM: ChatViewModel
     let onShowAgentDetail: (Agent) -> Void
 
+    @State private var showTeamLauncher = false
+
     private static let quickCommands: [(label: String, icon: String, command: String, tip: String)] = [
         ("Go",     "play.fill",                   "go",     "Launch most logical action"),
         ("Status", "chart.bar.fill",              "status", "Run Godspeed diagnostic"),
@@ -31,6 +33,11 @@ struct SidebarView: View {
                         updateSection
                     }
                     commandsGrid
+
+                    if !sidebarVM.favoriteAgents.isEmpty {
+                        favoritesSection
+                    }
+
                     Divider().padding(.horizontal)
                     agentsList
                 }
@@ -45,6 +52,9 @@ struct SidebarView: View {
             idealWidth: DS.Layout.sidebarIdealWidth,
             maxWidth: DS.Layout.sidebarMaxWidth
         )
+        .sheet(isPresented: $showTeamLauncher) {
+            TeamLauncherSheet(chatVM: chatVM)
+        }
     }
 
     // MARK: - Sections
@@ -53,7 +63,7 @@ struct SidebarView: View {
         HStack(spacing: DS.Spacing.sm) {
             Image(systemName: "pawprint.fill")
                 .font(.title2)
-                .foregroundStyle(.accent)
+                .foregroundStyle(Color.accentColor)
             VStack(alignment: .leading, spacing: DS.Spacing.xxxs) {
                 Text("Ulk").font(.headline)
                 if let stats = sidebarVM.agentStats {
@@ -67,6 +77,15 @@ struct SidebarView: View {
                 }
             }
             Spacer()
+            Button {
+                showTeamLauncher = true
+            } label: {
+                Image(systemName: "person.3.fill")
+                    .font(.system(size: DS.Icon.medium))
+                    .foregroundStyle(Color.accentColor)
+            }
+            .buttonStyle(.plain)
+            .help("Launch Agent Team")
             Button {
                 Task { await sidebarVM.checkForUpdates() }
             } label: {
@@ -88,7 +107,7 @@ struct SidebarView: View {
             } label: {
                 Image(systemName: "plus.message.fill")
                     .font(.system(size: DS.Icon.medium))
-                    .foregroundStyle(.accent)
+                    .foregroundStyle(Color.accentColor)
             }
             .buttonStyle(.plain)
             .help("New Chat (Cmd+N)")
@@ -151,9 +170,9 @@ struct SidebarView: View {
             case .pulling, .installing:
                 updateBanner(
                     icon: "arrow.down.circle",
-                    iconColor: .accent,
+                    iconColor: .accentColor,
                     text: sidebarVM.updateState == .pulling ? "Pulling latest changes..." : "Installing commands...",
-                    background: .accent.opacity(0.08)
+                    background: Color.accentColor.opacity(0.08)
                 )
 
             case .error(let message):
@@ -197,7 +216,7 @@ struct SidebarView: View {
         VStack(spacing: DS.Spacing.sm) {
             HStack(spacing: DS.Spacing.xs) {
                 Image(systemName: "arrow.down.circle.fill")
-                    .foregroundStyle(.accent)
+                    .foregroundStyle(Color.accentColor)
                 Text(AppConstants.Update.commitsAvailable(commits))
                     .font(.system(size: DS.Font.caption, weight: .medium))
                 Spacer()
@@ -205,7 +224,7 @@ struct SidebarView: View {
 
             if let stats = sidebarVM.agentStats {
                 HStack(spacing: DS.Spacing.sm) {
-                    statBadge(count: stats.repoCount, label: "repo", color: .accent)
+                    statBadge(count: stats.repoCount, label: "repo", color: .accentColor)
                     statBadge(count: stats.installedCount, label: "installed", color: .green)
                     if stats.customCount > 0 {
                         statBadge(count: stats.customCount, label: "custom", color: .orange)
@@ -228,7 +247,7 @@ struct SidebarView: View {
             .controlSize(.small)
         }
         .padding(DS.Spacing.md)
-        .background(.accent.opacity(0.06))
+        .background(Color.accentColor.opacity(0.06))
         .cornerRadius(DS.Radius.lg)
         .padding(.horizontal, DS.Spacing.md)
     }
@@ -300,7 +319,7 @@ struct SidebarView: View {
                         VStack(spacing: DS.Spacing.xs) {
                             Image(systemName: cmd.icon)
                                 .font(.system(size: DS.Icon.medium))
-                                .foregroundStyle(.accent)
+                                .foregroundStyle(Color.accentColor)
                             Text(cmd.label)
                                 .font(.system(size: DS.Font.tiny, weight: .medium))
                                 .foregroundStyle(.primary)
@@ -316,6 +335,54 @@ struct SidebarView: View {
         }
     }
 
+    // MARK: - Favorites Section
+
+    private var favoritesSection: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            HStack(spacing: DS.Spacing.xs) {
+                Image(systemName: "star.fill")
+                    .font(.system(size: DS.Icon.tiny))
+                    .foregroundStyle(.yellow)
+                Text("Favorites")
+                    .font(.system(size: DS.Font.caption, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .textCase(.uppercase)
+                Spacer()
+                Text("\(sidebarVM.favoriteAgents.count)")
+                    .font(.system(size: DS.Font.tiny, weight: .medium, design: .monospaced))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, DS.Spacing.xs)
+                    .padding(.vertical, DS.Spacing.xxs)
+                    .background(.quaternary)
+                    .cornerRadius(DS.Radius.sm)
+            }
+            .padding(.horizontal, DS.Spacing.lg)
+
+            ForEach(sidebarVM.favoriteAgents) { agent in
+                AgentRow(
+                    agent: agent,
+                    isSelected: sidebarVM.selectedAgent?.id == agent.id
+                ) {
+                    sidebarVM.selectedAgent = agent
+                    chatVM.invokeAgent(agent)
+                }
+                .contextMenu {
+                    Button {
+                        sidebarVM.toggleFavorite(agent)
+                    } label: {
+                        Label("Remove from Favorites", systemImage: "star.slash")
+                    }
+                    Divider()
+                    Button {
+                        onShowAgentDetail(agent)
+                    } label: {
+                        Label("About \(agent.displayName)", systemImage: "info.circle")
+                    }
+                }
+            }
+        }
+    }
+
     // MARK: - Agents List
 
     private var agentsList: some View {
@@ -323,12 +390,15 @@ struct SidebarView: View {
             AgentListSection(
                 category: group.category,
                 agents: group.agents,
-                selectedAgent: sidebarVM.selectedAgent
+                selectedAgent: sidebarVM.selectedAgent,
+                favoriteIDs: sidebarVM.favoriteIDs
             ) { agent in
                 sidebarVM.selectedAgent = agent
                 chatVM.invokeAgent(agent)
             } onDetail: { agent in
                 onShowAgentDetail(agent)
+            } onToggleFavorite: { agent in
+                sidebarVM.toggleFavorite(agent)
             }
         }
     }

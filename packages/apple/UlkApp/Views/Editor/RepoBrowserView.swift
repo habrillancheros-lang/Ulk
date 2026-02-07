@@ -10,7 +10,7 @@ struct RepoBrowserView: View {
         VStack(spacing: 0) {
             // Header
             HStack(spacing: DS.Spacing.sm) {
-                Image(systemName: "folder.fill").font(.system(size: DS.Font.caption)).foregroundStyle(.accent)
+                Image(systemName: "folder.fill").font(.system(size: DS.Font.caption)).foregroundStyle(Color.accentColor)
                 Text(rootURL.lastPathComponent)
                     .font(.system(size: DS.Font.caption, weight: .semibold))
                     .lineLimit(1)
@@ -76,7 +76,7 @@ struct FileNode: Identifiable {
     }
 
     var iconColor: Color {
-        if isDirectory { return .accent }
+        if isDirectory { return .accentColor }
         return url.fileIconColor
     }
 }

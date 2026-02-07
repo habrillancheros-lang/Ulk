@@ -48,10 +48,15 @@ struct UlkApp: App {
                 }
                 .keyboardShortcut("2", modifiers: .command)
 
+                Button("Show Project") {
+                    NotificationCenter.default.post(name: .showProject, object: nil)
+                }
+                .keyboardShortcut("3", modifiers: .command)
+
                 Button("Show Terminal") {
                     NotificationCenter.default.post(name: .showTerminal, object: nil)
                 }
-                .keyboardShortcut("3", modifiers: .command)
+                .keyboardShortcut("4", modifiers: .command)
             }
         }
 
@@ -70,5 +75,6 @@ extension Notification.Name {
     static let cancelProcess = Notification.Name("ulk.cancelProcess")
     static let showBrowser = Notification.Name("ulk.showBrowser")
     static let showEditor = Notification.Name("ulk.showEditor")
+    static let showProject = Notification.Name("ulk.showProject")
     static let showTerminal = Notification.Name("ulk.showTerminal")
 }

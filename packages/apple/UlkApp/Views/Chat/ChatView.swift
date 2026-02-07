@@ -28,7 +28,7 @@ struct ChatView: View {
                 HStack(spacing: DS.Spacing.xs) {
                     Image(systemName: "folder.fill")
                         .font(.system(size: DS.Icon.tiny))
-                        .foregroundStyle(.accent)
+                        .foregroundStyle(Color.accentColor)
                     Text(viewModel.workingDirectory.lastPathComponent)
                         .font(.system(size: DS.Font.caption, design: .monospaced))
                         .lineLimit(1)
@@ -113,7 +113,7 @@ struct ChatView: View {
         VStack(spacing: DS.Spacing.xs) {
             Text(key)
                 .font(.system(size: DS.Font.small, weight: .medium, design: .monospaced))
-                .foregroundStyle(.accent)
+                .foregroundStyle(Color.accentColor)
                 .padding(.horizontal, DS.Spacing.sm)
                 .padding(.vertical, DS.Spacing.xs)
                 .background(.quaternary)

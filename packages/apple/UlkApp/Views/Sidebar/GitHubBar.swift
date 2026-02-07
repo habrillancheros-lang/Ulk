@@ -71,7 +71,7 @@ struct GitHubBar: View {
                 Image(systemName: icon).font(.system(size: DS.Font.tiny))
                 Text(label).font(.system(size: DS.Font.tiny, weight: .medium))
             }
-            .foregroundStyle(.accent)
+            .foregroundStyle(Color.accentColor)
             .padding(.horizontal, DS.Spacing.sm)
             .padding(.vertical, DS.Spacing.xs)
             .background(.quaternary)

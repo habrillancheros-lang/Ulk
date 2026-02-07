@@ -74,7 +74,7 @@ struct FileEditorView: View {
         }
         .padding(.horizontal, DS.Spacing.md)
         .padding(.vertical, DS.Spacing.xs)
-        .background(isActive ? .quinary : .clear)
+        .background(isActive ? AnyShapeStyle(.quinary) : AnyShapeStyle(.clear))
         .onTapGesture { editorVM.activeTabID = tab.id }
     }
 
@@ -95,7 +95,7 @@ struct FileEditorView: View {
             HStack(spacing: DS.Spacing.sm) {
                 Text(tab.languageHint)
                     .font(.system(size: DS.Font.tiny, weight: .bold, design: .monospaced))
-                    .foregroundStyle(.accent)
+                    .foregroundStyle(Color.accentColor)
                     .padding(.horizontal, DS.Spacing.xs).padding(.vertical, DS.Spacing.xxs)
                     .background(Color.accentColor.opacity(0.15))
                     .cornerRadius(DS.Radius.sm)
