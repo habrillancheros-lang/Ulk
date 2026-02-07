@@ -143,35 +143,137 @@ struct FileEditorView: View {
 
 // MARK: - Line-Numbered Editor
 
-struct LineNumberedEditor: View {
+struct LineNumberedEditor: NSViewRepresentable {
     @Binding var text: String
 
-    private var lineCount: Int { text.components(separatedBy: "\n").count }
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
 
-    var body: some View {
-        HStack(alignment: .top, spacing: 0) {
-            // Line numbers gutter
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(alignment: .trailing, spacing: 0) {
-                    ForEach(1...max(lineCount, 1), id: \.self) { num in
-                        Text("\(num)")
-                            .font(.system(size: DS.Font.code, design: .monospaced))
-                            .foregroundStyle(.tertiary)
-                            .frame(height: DS.Layout.lineHeight)
-                    }
-                }
-                .padding(.top, DS.Spacing.sm)
-                .padding(.horizontal, DS.Spacing.sm)
-            }
-            .frame(width: DS.Layout.gutterWidth)
-            .background(.quinary)
+    func makeNSView(context: Context) -> NSScrollView {
+        let scrollView = NSScrollView()
+        scrollView.hasVerticalScroller = true
+        scrollView.hasHorizontalScroller = false
+        scrollView.borderType = .noBorder
 
-            Divider()
+        let textView = LineNumberTextView()
+        textView.isEditable = true
+        textView.isSelectable = true
+        textView.allowsUndo = true
+        textView.isRichText = false
+        textView.font = NSFont.monospacedSystemFont(ofSize: DS.Font.code, weight: .regular)
+        textView.textColor = .labelColor
+        textView.backgroundColor = .clear
+        textView.isVerticallyResizable = true
+        textView.isHorizontallyResizable = false
+        textView.autoresizingMask = [.width]
+        textView.textContainerInset = NSSize(width: DS.Spacing.sm, height: DS.Spacing.sm)
+        textView.textContainer?.widthTracksTextView = true
+        textView.delegate = context.coordinator
+        textView.string = text
 
-            // Text editor
-            TextEditor(text: $text)
-                .font(.system(size: DS.Font.code, design: .monospaced))
-                .scrollContentBackground(.hidden)
+        scrollView.documentView = textView
+
+        // Line number ruler
+        let ruler = LineNumberRulerView(textView: textView)
+        scrollView.verticalRulerView = ruler
+        scrollView.hasVerticalRuler = true
+        scrollView.rulersVisible = true
+
+        return scrollView
+    }
+
+    func updateNSView(_ scrollView: NSScrollView, context: Context) {
+        guard let textView = scrollView.documentView as? NSTextView else { return }
+        if textView.string != text {
+            let selection = textView.selectedRanges
+            textView.string = text
+            textView.selectedRanges = selection
+        }
+    }
+
+    final class Coordinator: NSObject, NSTextViewDelegate {
+        let parent: LineNumberedEditor
+
+        init(_ parent: LineNumberedEditor) { self.parent = parent }
+
+        func textDidChange(_ notification: Notification) {
+            guard let textView = notification.object as? NSTextView else { return }
+            parent.text = textView.string
+        }
+    }
+}
+
+// MARK: - NSTextView subclass that notifies ruler on layout
+
+final class LineNumberTextView: NSTextView {
+    override func didChangeText() {
+        super.didChangeText()
+        enclosingScrollView?.verticalRulerView?.needsDisplay = true
+    }
+
+    override func setFrameSize(_ newSize: NSSize) {
+        super.setFrameSize(newSize)
+        enclosingScrollView?.verticalRulerView?.needsDisplay = true
+    }
+}
+
+// MARK: - Line Number Ruler
+
+final class LineNumberRulerView: NSRulerView {
+    private weak var textView: NSTextView?
+
+    init(textView: NSTextView) {
+        self.textView = textView
+        super.init(scrollView: textView.enclosingScrollView, orientation: .verticalRuler)
+        self.ruleThickness = DS.Layout.gutterWidth
+        self.clientView = textView
+
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(textDidChange), name: NSView.boundsDidChangeNotification,
+            object: textView.enclosingScrollView?.contentView
+        )
+    }
+
+    @available(*, unavailable)
+    required init(coder: NSCoder) { fatalError() }
+
+    @objc private func textDidChange(_ notification: Notification) { needsDisplay = true }
+
+    override func drawHashMarksAndLabels(in rect: NSRect) {
+        guard let textView,
+              let layoutManager = textView.layoutManager,
+              let container = textView.textContainer else { return }
+
+        let visibleRect = scrollView?.contentView.bounds ?? .zero
+        let attrs: [NSAttributedString.Key: Any] = [
+            .font: NSFont.monospacedSystemFont(ofSize: DS.Font.code, weight: .regular),
+            .foregroundColor: NSColor.tertiaryLabelColor,
+        ]
+
+        let text = textView.string as NSString
+        let glyphRange = layoutManager.glyphRange(forBoundingRect: visibleRect, in: container)
+        let charRange = layoutManager.characterRange(forGlyphRange: glyphRange, actualGlyphRange: nil)
+
+        var lineNumber = 1
+        // Count newlines before visible range
+        text.substring(to: charRange.location).enumerateLines { _, _ in lineNumber += 1 }
+
+        var index = charRange.location
+        while index < NSMaxRange(charRange) {
+            let lineRange = text.lineRange(for: NSRange(location: index, length: 0))
+            let glyphRange = layoutManager.glyphRange(forCharacterRange: lineRange, actualCharacterRange: nil)
+            var lineRect = layoutManager.boundingRect(forGlyphRange: glyphRange, in: container)
+            lineRect.origin.y += textView.textContainerInset.height - visibleRect.origin.y
+
+            let numStr = "\(lineNumber)" as NSString
+            let strSize = numStr.size(withAttributes: attrs)
+            let drawPoint = NSPoint(
+                x: ruleThickness - strSize.width - DS.Spacing.sm,
+                y: lineRect.origin.y + (lineRect.height - strSize.height) / 2
+            )
+            numStr.draw(at: drawPoint, withAttributes: attrs)
+
+            lineNumber += 1
+            index = NSMaxRange(lineRange)
         }
     }
 }

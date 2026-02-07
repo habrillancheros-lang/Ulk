@@ -68,6 +68,7 @@ struct FileNode: Identifiable {
     let depth: Int
     var isExpanded: Bool = false
     var children: [FileNode] = []
+    var childrenLoaded: Bool = false
 
     var iconName: String {
         if isDirectory { return isExpanded ? "folder.fill" : "folder" }
@@ -140,7 +141,7 @@ final class FileTreeModel: ObservableObject {
     ]
 
     func load(_ root: URL) {
-        nodes = buildTree(root, depth: 0)
+        nodes = loadChildren(of: root, depth: 0)
     }
 
     var visibleNodes: [FileNode] {
@@ -154,7 +155,7 @@ final class FileTreeModel: ObservableObject {
 
     // MARK: - Private
 
-    private func buildTree(_ dir: URL, depth: Int) -> [FileNode] {
+    private func loadChildren(of dir: URL, depth: Int) -> [FileNode] {
         guard let entries = try? FileManager.default.contentsOfDirectory(
             at: dir, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles]
         ) else { return [] }
@@ -170,16 +171,14 @@ final class FileTreeModel: ObservableObject {
             FileManager.default.fileExists(atPath: entry.path, isDirectory: &isDir)
 
             if isDir.boolValue {
-                var node = FileNode(url: entry, name: name, isDirectory: true, depth: depth)
-                node.children = buildTree(entry, depth: depth + 1)
-                // Skip empty directories
-                if !node.children.isEmpty { dirs.append(node) }
+                // Only create the node, don't recurse into children yet
+                let node = FileNode(url: entry, name: name, isDirectory: true, depth: depth)
+                dirs.append(node)
             } else {
                 files.append(FileNode(url: entry, name: name, isDirectory: false, depth: depth))
             }
         }
 
-        // Directories first, then files, both alphabetical
         dirs.sort { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         files.sort { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
 
@@ -201,9 +200,14 @@ final class FileTreeModel: ObservableObject {
         for i in nodes.indices {
             if nodes[i].id == target {
                 nodes[i].isExpanded.toggle()
+                // Lazy load children on first expansion
+                if nodes[i].isExpanded && !nodes[i].childrenLoaded {
+                    nodes[i].children = loadChildren(of: nodes[i].url, depth: nodes[i].depth + 1)
+                    nodes[i].childrenLoaded = true
+                }
                 return
             }
-            if nodes[i].isDirectory {
+            if nodes[i].isDirectory && nodes[i].isExpanded {
                 toggleInPlace(&nodes[i].children, target: target)
             }
         }

@@ -117,7 +117,14 @@ final class GitStatusModel: ObservableObject {
     }
 
     func runGH(_ command: String, at dir: URL) {
-        Task { lastOutput = (await ShellExecutor.run("gh \(command)", at: dir)).output }
+        let args = command.split(separator: " ").map(String.init)
+        Task {
+            lastOutput = (await ShellExecutor.runDirect(
+                AppConstants.Process.envPath,
+                arguments: ["gh"] + args,
+                at: dir
+            )).output
+        }
     }
 
     private func shell(_ command: String, at dir: URL) async -> String {

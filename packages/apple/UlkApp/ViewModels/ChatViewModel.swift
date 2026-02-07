@@ -8,12 +8,12 @@ final class ChatViewModel: ObservableObject {
     @Published var isProcessing: Bool = false
     @Published var workingDirectory: URL
     @Published var conversationTitle: String = AppConstants.Chat.newChatTitle
+    @Published var savedSessions: [ChatSession] = []
 
-    private let claudeService: ClaudeCodeService
+    private var claudeService: ClaudeCodeService?
+    private var currentSessionID: UUID?
 
-    init(claudeService: ClaudeCodeService) {
-        self.claudeService = claudeService
-
+    init() {
         let saved = UserDefaults.standard.string(forKey: AppConstants.SettingsKey.workingDirectory) ?? ""
         if !saved.isEmpty, FileManager.default.fileExists(atPath: saved) {
             self.workingDirectory = URL(fileURLWithPath: saved)
@@ -22,6 +22,11 @@ final class ChatViewModel: ObservableObject {
         }
 
         messages.append(.system(AppConstants.Chat.welcomeMessage))
+        savedSessions = ChatSessionStore.loadAll()
+    }
+
+    func setClaudeService(_ service: ClaudeCodeService) {
+        self.claudeService = service
     }
 
     // MARK: - Actions
@@ -48,7 +53,7 @@ final class ChatViewModel: ObservableObject {
     }
 
     func cancel() {
-        claudeService.cancelCurrentProcess()
+        claudeService?.cancelCurrentProcess()
         isProcessing = false
         if let last = messages.last, last.isStreaming {
             messages[messages.count - 1].isStreaming = false
@@ -62,10 +67,27 @@ final class ChatViewModel: ObservableObject {
 
     func newChat() {
         if isProcessing { cancel() }
+        saveCurrentSession()
+        currentSessionID = nil
         messages = [.system(AppConstants.Chat.welcomeMessage)]
         inputText = ""
         conversationTitle = AppConstants.Chat.newChatTitle
         isProcessing = false
+    }
+
+    func restoreSession(_ session: ChatSession) {
+        saveCurrentSession()
+        currentSessionID = session.id
+        messages = session.messages
+        conversationTitle = session.title
+        if FileManager.default.fileExists(atPath: session.workingDirectory) {
+            workingDirectory = URL(fileURLWithPath: session.workingDirectory)
+        }
+    }
+
+    func deleteSession(_ id: UUID) {
+        ChatSessionStore.delete(id)
+        savedSessions = ChatSessionStore.loadAll()
     }
 
     func changeWorkingDirectory(_ url: URL) {
@@ -87,6 +109,7 @@ final class ChatViewModel: ObservableObject {
 
         var chunks: [String] = []
 
+        guard let claudeService else { return }
         let exitCode = await claudeService.sendMessage(
             text,
             workingDirectory: workingDirectory
@@ -116,5 +139,63 @@ final class ChatViewModel: ObservableObject {
         }
 
         isProcessing = false
+        saveCurrentSession()
+    }
+
+    // MARK: - Session Persistence
+
+    private func saveCurrentSession() {
+        // Don't save empty or welcome-only sessions
+        let meaningful = messages.filter { $0.role != .system }
+        guard !meaningful.isEmpty else { return }
+
+        if let sessionID = currentSessionID {
+            let session = ChatSession(id: sessionID, title: conversationTitle, messages: messages, workingDirectory: workingDirectory, updatedAt: Date())
+            ChatSessionStore.save(session)
+        } else {
+            let session = ChatSession(title: conversationTitle, messages: messages, workingDirectory: workingDirectory)
+            currentSessionID = session.id
+            ChatSessionStore.save(session)
+        }
+        savedSessions = ChatSessionStore.loadAll()
+    }
+}
+
+// MARK: - Chat Session Store
+
+enum ChatSessionStore {
+    private static var sessionsDirectory: URL {
+        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+        return appSupport.appendingPathComponent("Ulk/sessions", isDirectory: true)
+    }
+
+    static func loadAll() -> [ChatSession] {
+        let dir = sessionsDirectory
+        guard let files = try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) else {
+            return []
+        }
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return files
+            .filter { $0.pathExtension == "json" }
+            .compactMap { try? decoder.decode(ChatSession.self, from: Data(contentsOf: $0)) }
+            .sorted { $0.updatedAt > $1.updatedAt }
+    }
+
+    static func save(_ session: ChatSession) {
+        let dir = sessionsDirectory
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let file = dir.appendingPathComponent("\(session.id.uuidString).json")
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        encoder.outputFormatting = .prettyPrinted
+        if let data = try? encoder.encode(session) {
+            try? data.write(to: file)
+        }
+    }
+
+    static func delete(_ id: UUID) {
+        let file = sessionsDirectory.appendingPathComponent("\(id.uuidString).json")
+        try? FileManager.default.removeItem(at: file)
     }
 }

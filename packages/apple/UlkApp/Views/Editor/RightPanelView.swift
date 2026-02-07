@@ -33,7 +33,7 @@ struct RightPanelView: View {
             case .editor:
                 FileEditorView(editorVM: editorVM)
             case .terminal:
-                TerminalView()
+                TerminalView(workingDirectory: rootURL)
             }
         }
     }

@@ -6,6 +6,7 @@ struct AgentRow: View {
     let isSelected: Bool
     let action: () -> Void
 
+    @AppStorage("showModelBadges") private var showModelBadges = true
     @State private var isHovered = false
 
     var body: some View {
@@ -33,7 +34,9 @@ struct AgentRow: View {
                 Spacer()
 
                 // Model badge
-                ModelBadge(model: agent.model)
+                if showModelBadges {
+                    ModelBadge(model: agent.model)
+                }
             }
             .padding(.horizontal, DS.Spacing.lg)
             .padding(.vertical, DS.Spacing.xs)
