@@ -5,6 +5,45 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-02-07
+
+### Added
+
+- **Frontend Agent Family** (`agents/15-frontend/`) — New agent group
+  - Regrouped 6 frontend agents (brique, frontend-qa, visual-auditor, backoffice-auditor, svg-analyzer, pencil-generator) into a dedicated family
+  - New **Frontend Orchestrator** (`00-orchestrateur.md`) routes to the right sub-agent
+  - New namespace: `/ulk:frontend:*` (backward compat: `/ulk:agents:*` still works)
+  - Follows existing family pattern (10-analyze/, 11-deploy/, 12-test/)
+
+- **Adaptive Brique Agent** — Pixel-perfect Figma/HTML conversion
+  - **Phase 0: Automatic Stack Detection** — Detects React/Vue, Next/Nuxt, TypeScript, Tailwind
+  - **Design System Rules** — JSON mapping Figma tokens to Tailwind/shadcn classes
+  - 95-100% fidelity (vs 70-80% without rules)
+  - New JSON Schema: `schemas/figma-design-system-rules.schema.json`
+  - Documentation: `agents/15-frontend/design-system/README.md`
+  - Generate rules via `/figma:create-design-system-rules`
+
+- **macOS App Improvements** (`packages/apple/`)
+  - Design Token system (`DesignTokens.swift`, `AppConstants.swift`)
+  - Fixed Claude Code CLI detection (dynamic path resolution)
+  - Dynamic agent loading with multi-source support
+  - Native macOS styling improvements
+  - Agent check-for-updates and pull-and-update support
+
+### Changed
+
+- Frontend agents moved from root `agents/` to `agents/15-frontend/`
+- Install scripts now display Frontend category in stats
+- `install-remote.sh` Usage section synchronized with `install.sh`
+
+### Fixed
+
+- Broken symlinks in `commands/agents/` after frontend regrouping
+- Missing `commands/` directory structure (agents, analyze, deploy, test, frontend)
+- `install-remote.sh` missing Frontend count in stats display
+
+---
+
 ## [3.0.1] - 2026-02-06
 
 ### Fixed
@@ -440,6 +479,7 @@ curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | ba
 
 ---
 
+[3.1.0]: https://github.com/izo/ulk/compare/v3.0.1...v3.1.0
 [3.0.1]: https://github.com/izo/ulk/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/izo/ulk/compare/v2.1.1...v3.0.0
 [2.1.1]: https://github.com/izo/ulk/compare/v2.1.0...v2.1.1

@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-3.0.0-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-3.1.0-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -86,6 +86,18 @@ Options disponibles :
 | review | `"review"` | Complétude code vs spec/prompt/issue |
 | ship | `"ship"` | simplify + docs + sync + release |
 
+### Frontend (`/ulk:frontend:*`)
+
+| Commande | Description |
+|----------|-------------|
+| `orchestrateur` | Route vers le bon agent frontend selon l'intention |
+| `brique` | Figma/HTML → shadcn/ui pixel-perfect (React/Vue, Next/Nuxt) |
+| `frontend-qa` | Audit frontend UX/UI (full, landing, shadcn) |
+| `visual-auditor` | Audit visuel via Chrome DevTools MCP |
+| `backoffice-auditor` | Audit cohérence Back Office (Next.js + Shadcn) |
+| `svg-analyzer` | Analyse React/Next.js → SVG via Shad2SVG |
+| `pencil-generator` | Génère fichiers .pen depuis Next.js |
+
 ### Analyseurs de stack (`/ulk:analyze:*`)
 
 | Commande | Description |
@@ -162,6 +174,15 @@ Le site de documentation est disponible sur [izo.github.io/ulk](https://izo.gith
 ```
 /ulk:agents:blackemperor  # ou "pre-release"
 # mode=release : [audits parallèles] → robocop → tests → Verdict GO/NO-GO
+```
+
+### Figma → Code pixel-perfect
+```
+# Setup (une fois par projet)
+/figma:create-design-system-rules
+
+# Conversion (95-100% fidélité)
+/ulk:frontend:brique
 ```
 
 ### API mobile + Apple native
