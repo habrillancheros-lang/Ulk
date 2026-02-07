@@ -109,8 +109,11 @@ Install agents globally to use them in any project:
 # Install with VPS agents
 ./install.sh --with-vps
 
-# Global install (copy instead of symlink)
-./install.sh --global
+# Install with Agent Teams (swarm multi-agents)
+./install.sh --with-teams
+
+# Combine flags
+./install.sh --global --with-vps --with-teams
 ```
 
 #### Uninstallation
@@ -716,7 +719,8 @@ Add "use subagents" to any request for more compute power:
 
 Coordinate multiple Claude Code instances working together as a team. One session acts as lead, others as teammates. Unlike subagents, teammates communicate with each other directly via a shared mailbox, coordinate through a shared task list, and work independently in their own context windows.
 
-**Activation:** Requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in settings.json or environment.
+**Activation:** `./install.sh --with-teams` or add `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in settings.json.
+**Status:** Activated in this project via `.claude/settings.local.json`.
 
 ```
 # Parallel audit with cross-findings
