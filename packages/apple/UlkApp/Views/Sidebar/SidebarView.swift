@@ -6,8 +6,6 @@ struct SidebarView: View {
     @ObservedObject var chatVM: ChatViewModel
     let onShowAgentDetail: (Agent) -> Void
 
-    @Environment(\.colorScheme) private var colorScheme
-
     private static let quickCommands: [(label: String, icon: String, command: String, tip: String)] = [
         ("Go",     "play.fill",                   "go",     "Launch most logical action"),
         ("Status", "chart.bar.fill",              "status", "Run Godspeed diagnostic"),
@@ -26,94 +24,299 @@ struct SidebarView: View {
             searchField
 
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 16) {
+                LazyVStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                    if !sidebarVM.commandsInstalled {
+                        installBanner
+                    } else {
+                        updateSection
+                    }
                     commandsGrid
                     Divider().padding(.horizontal)
                     agentsList
                 }
-                .padding(.vertical, 8)
+                .padding(.vertical, DS.Spacing.sm)
             }
 
             Divider()
             sidebarFooter
         }
-        .frame(minWidth: 240, idealWidth: 280, maxWidth: 320)
-        .background(colorScheme == .dark ? Nord.nord1 : Nord.nord5)
+        .frame(
+            minWidth: DS.Layout.sidebarMinWidth,
+            idealWidth: DS.Layout.sidebarIdealWidth,
+            maxWidth: DS.Layout.sidebarMaxWidth
+        )
     }
 
     // MARK: - Sections
 
     private var sidebarHeader: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: DS.Spacing.sm) {
             Image(systemName: "pawprint.fill")
                 .font(.title2)
-                .foregroundColor(Nord.nord8)
-            VStack(alignment: .leading, spacing: 1) {
+                .foregroundStyle(.accent)
+            VStack(alignment: .leading, spacing: DS.Spacing.xxxs) {
                 Text("Ulk").font(.headline)
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
-                Text("AI Toolkit").font(.caption).foregroundColor(Nord.nord3)
+                if let stats = sidebarVM.agentStats {
+                    Text("\(stats.total) agents")
+                        .font(.system(size: DS.Font.caption))
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("AI Toolkit")
+                        .font(.system(size: DS.Font.caption))
+                        .foregroundStyle(.secondary)
+                }
             }
             Spacer()
+            Button {
+                Task { await sidebarVM.checkForUpdates() }
+            } label: {
+                Image(systemName: "arrow.clockwise")
+                    .font(.system(size: DS.Icon.tiny))
+                    .foregroundStyle(.secondary)
+                    .rotationEffect(sidebarVM.updateState == .checking ? .degrees(360) : .zero)
+                    .animation(
+                        sidebarVM.updateState == .checking
+                            ? .linear(duration: 1).repeatForever(autoreverses: false)
+                            : .default,
+                        value: sidebarVM.updateState
+                    )
+            }
+            .buttonStyle(.plain)
+            .help("Check for updates")
             Button {
                 NotificationCenter.default.post(name: .newChat, object: nil)
             } label: {
                 Image(systemName: "plus.message.fill")
-                    .font(.system(size: 16))
-                    .foregroundColor(Nord.nord9)
+                    .font(.system(size: DS.Icon.medium))
+                    .foregroundStyle(.accent)
             }
             .buttonStyle(.plain)
             .help("New Chat (Cmd+N)")
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.md)
     }
 
     private var searchField: some View {
-        HStack(spacing: 6) {
-            Image(systemName: "magnifyingglass").foregroundColor(Nord.nord3).font(.caption)
+        HStack(spacing: DS.Spacing.xs) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+                .font(.system(size: DS.Font.caption))
             TextField("Search agents...", text: $sidebarVM.searchText)
-                .textFieldStyle(.plain).font(.caption)
+                .textFieldStyle(.plain)
+                .font(.system(size: DS.Font.caption))
             if !sidebarVM.searchText.isEmpty {
                 Button { sidebarVM.searchText = "" } label: {
-                    Image(systemName: "xmark.circle.fill").font(.caption2).foregroundColor(Nord.nord3)
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: DS.Icon.tiny))
+                        .foregroundStyle(.tertiary)
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(8)
-        .background(colorScheme == .dark ? Nord.nord0 : Nord.nord6)
-        .cornerRadius(6)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(DS.Spacing.sm)
+        .background(.quinary)
+        .cornerRadius(DS.Radius.md)
+        .padding(.horizontal, DS.Spacing.md)
+        .padding(.vertical, DS.Spacing.sm)
     }
 
-    private var commandsGrid: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Quick Commands")
-                .font(.caption).fontWeight(.semibold)
-                .foregroundColor(Nord.nord3).textCase(.uppercase)
-                .padding(.horizontal, 16)
+    // MARK: - Update Section
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+    private var updateSection: some View {
+        Group {
+            switch sidebarVM.updateState {
+            case .idle:
+                EmptyView()
+
+            case .checking:
+                updateBanner(
+                    icon: "arrow.clockwise",
+                    iconColor: .secondary,
+                    text: AppConstants.Update.checking,
+                    background: .quaternary
+                )
+
+            case .upToDate:
+                updateBanner(
+                    icon: "checkmark.circle.fill",
+                    iconColor: .green,
+                    text: AppConstants.Update.upToDate,
+                    background: .green.opacity(0.08)
+                )
+
+            case .updateAvailable(let commits):
+                updateAvailableBanner(commits: commits)
+
+            case .pulling, .installing:
+                updateBanner(
+                    icon: "arrow.down.circle",
+                    iconColor: .accent,
+                    text: sidebarVM.updateState == .pulling ? "Pulling latest changes..." : "Installing commands...",
+                    background: .accent.opacity(0.08)
+                )
+
+            case .error(let message):
+                updateBanner(
+                    icon: "exclamationmark.triangle.fill",
+                    iconColor: .red,
+                    text: message,
+                    background: .red.opacity(0.08)
+                )
+            }
+        }
+    }
+
+    private func updateBanner(icon: String, iconColor: Color, text: String, background: some ShapeStyle) -> some View {
+        HStack(spacing: DS.Spacing.sm) {
+            Image(systemName: icon)
+                .font(.system(size: DS.Font.caption))
+                .foregroundStyle(iconColor)
+            Text(text)
+                .font(.system(size: DS.Font.small))
+                .foregroundStyle(.secondary)
+            Spacer()
+            if sidebarVM.updateState != .checking && sidebarVM.updateState != .pulling && sidebarVM.updateState != .installing {
+                Button {
+                    sidebarVM.updateState = .idle
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: DS.Icon.micro))
+                        .foregroundStyle(.tertiary)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(DS.Spacing.sm)
+        .background(background)
+        .cornerRadius(DS.Radius.md)
+        .padding(.horizontal, DS.Spacing.md)
+    }
+
+    private func updateAvailableBanner(commits: Int) -> some View {
+        VStack(spacing: DS.Spacing.sm) {
+            HStack(spacing: DS.Spacing.xs) {
+                Image(systemName: "arrow.down.circle.fill")
+                    .foregroundStyle(.accent)
+                Text(AppConstants.Update.commitsAvailable(commits))
+                    .font(.system(size: DS.Font.caption, weight: .medium))
+                Spacer()
+            }
+
+            if let stats = sidebarVM.agentStats {
+                HStack(spacing: DS.Spacing.sm) {
+                    statBadge(count: stats.repoCount, label: "repo", color: .accent)
+                    statBadge(count: stats.installedCount, label: "installed", color: .green)
+                    if stats.customCount > 0 {
+                        statBadge(count: stats.customCount, label: "custom", color: .orange)
+                    }
+                }
+            }
+
+            Button {
+                Task { await sidebarVM.pullAndUpdate() }
+            } label: {
+                HStack(spacing: DS.Spacing.xs) {
+                    Image(systemName: "arrow.down.to.line")
+                        .font(.system(size: DS.Font.small))
+                    Text("Pull & Update")
+                        .font(.system(size: DS.Font.small, weight: .medium))
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.small)
+        }
+        .padding(DS.Spacing.md)
+        .background(.accent.opacity(0.06))
+        .cornerRadius(DS.Radius.lg)
+        .padding(.horizontal, DS.Spacing.md)
+    }
+
+    private func statBadge(count: Int, label: String, color: Color) -> some View {
+        HStack(spacing: DS.Spacing.xxs) {
+            Text("\(count)")
+                .font(.system(size: DS.Font.tiny, weight: .bold, design: .monospaced))
+                .foregroundStyle(color)
+            Text(label)
+                .font(.system(size: DS.Font.tiny))
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    // MARK: - Install Banner
+
+    private var installBanner: some View {
+        VStack(spacing: DS.Spacing.sm) {
+            HStack(spacing: DS.Spacing.xs) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.yellow)
+                Text("Ulk commands not found")
+                    .font(.system(size: DS.Font.caption, weight: .medium))
+            }
+
+            Text("Commands are loaded dynamically from the ulk repository or ~/.claude/commands/ulk/.")
+                .font(.system(size: DS.Font.small))
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+
+            if sidebarVM.canInstallFromRepo {
+                Button("Install Commands") {
+                    Task { _ = await sidebarVM.installCommands() }
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.small)
+            } else {
+                Text("Clone the ulk repo and run ./install.sh")
+                    .font(.system(size: DS.Font.small))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(DS.Spacing.md)
+        .frame(maxWidth: .infinity)
+        .background(.yellow.opacity(0.1))
+        .cornerRadius(DS.Radius.lg)
+        .padding(.horizontal, DS.Spacing.md)
+    }
+
+    // MARK: - Commands Grid
+
+    private var commandsGrid: some View {
+        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+            Text("Quick Commands")
+                .font(.system(size: DS.Font.caption, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .textCase(.uppercase)
+                .padding(.horizontal, DS.Spacing.lg)
+
+            LazyVGrid(
+                columns: Array(repeating: GridItem(.flexible(), spacing: DS.Spacing.sm), count: DS.Layout.quickCommandColumns),
+                spacing: DS.Spacing.sm
+            ) {
                 ForEach(Self.quickCommands, id: \.command) { cmd in
                     Button {
                         chatVM.executeQuickCommand(cmd.label, command: cmd.command)
                     } label: {
-                        VStack(spacing: 4) {
-                            Image(systemName: cmd.icon).font(.system(size: 16)).foregroundColor(Nord.nord9)
-                            Text(cmd.label).font(.system(size: 9, weight: .medium))
-                                .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
+                        VStack(spacing: DS.Spacing.xs) {
+                            Image(systemName: cmd.icon)
+                                .font(.system(size: DS.Icon.medium))
+                                .foregroundStyle(.accent)
+                            Text(cmd.label)
+                                .font(.system(size: DS.Font.tiny, weight: .medium))
+                                .foregroundStyle(.primary)
                         }
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 8)
+                        .padding(.vertical, DS.Spacing.sm)
                     }
                     .buttonStyle(.plain)
                     .help(cmd.tip)
                 }
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, DS.Spacing.md)
         }
     }
+
+    // MARK: - Agents List
 
     private var agentsList: some View {
         ForEach(sidebarVM.groupedAgents, id: \.category) { group in
@@ -130,11 +333,13 @@ struct SidebarView: View {
         }
     }
 
+    // MARK: - Footer
+
     private var sidebarFooter: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: DS.Spacing.sm) {
             GitHubBar(workingDirectory: chatVM.workingDirectory)
             StatusButton(service: claudeService)
         }
-        .padding(12)
+        .padding(DS.Spacing.md)
     }
 }

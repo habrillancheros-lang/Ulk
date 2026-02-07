@@ -7,7 +7,7 @@ struct UlkApp: App {
             ContentView()
         }
         .windowStyle(.titleBar)
-        .defaultSize(width: 1400, height: 750)
+        .defaultSize(width: AppConstants.defaultWindowWidth, height: AppConstants.defaultWindowHeight)
         .commands {
             CommandGroup(replacing: .newItem) {
                 Button("New Chat") {

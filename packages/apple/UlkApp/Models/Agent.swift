@@ -12,10 +12,9 @@ struct Agent: Identifiable, Hashable {
         case repository     // From agents/ directory in repo
         case installed      // From ~/.claude/commands/ulk/
         case custom         // From ~/.claude/commands/ (non-ulk)
-        case bundled        // Hardcoded fallback
     }
 
-    init(id: String, displayName: String, description: String, model: AgentModel, category: AgentCategory, source: Source = .bundled) {
+    init(id: String, displayName: String, description: String, model: AgentModel, category: AgentCategory, source: Source) {
         self.id = id
         self.displayName = displayName
         self.description = description
@@ -33,13 +32,15 @@ struct Agent: Identifiable, Hashable {
         }
     }
 
+    private static let fallbackIcon = "command.square.fill"
+
     var iconName: String {
         if let icon = Self.iconMap[id] { return icon }
         if id.hasPrefix("analyze-") { return "waveform.and.magnifyingglass" }
         if id.hasPrefix("deploy-") { return "icloud.and.arrow.up.fill" }
         if id.hasPrefix("test-") { return "checkmark.circle.fill" }
         if id.hasSuffix("-vps") { return "server.rack" }
-        return "command.square.fill"
+        return Self.fallbackIcon
     }
 
     // swiftlint:disable:next line_length

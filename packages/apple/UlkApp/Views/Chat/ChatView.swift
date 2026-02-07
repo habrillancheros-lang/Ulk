@@ -2,7 +2,6 @@ import SwiftUI
 
 struct ChatView: View {
     @ObservedObject var viewModel: ChatViewModel
-    @Environment(\.colorScheme) private var colorScheme
     @FocusState private var inputFocused: Bool
 
     var body: some View {
@@ -19,22 +18,23 @@ struct ChatView: View {
             Divider()
             inputBar
         }
-        .background(colorScheme == .dark ? Nord.nord0 : Color.white)
     }
 
     // MARK: - Toolbar
 
     private var chatToolbar: some View {
-        HStack(spacing: 12) {
-            // Working directory with picker
+        HStack(spacing: DS.Spacing.md) {
             Button { pickDirectory() } label: {
-                HStack(spacing: 4) {
-                    Image(systemName: "folder.fill").font(.caption2).foregroundColor(Nord.nord9)
+                HStack(spacing: DS.Spacing.xs) {
+                    Image(systemName: "folder.fill")
+                        .font(.system(size: DS.Icon.tiny))
+                        .foregroundStyle(.accent)
                     Text(viewModel.workingDirectory.lastPathComponent)
-                        .font(.system(size: 11, design: .monospaced))
-                        .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
+                        .font(.system(size: DS.Font.caption, design: .monospaced))
                         .lineLimit(1)
-                    Image(systemName: "chevron.down").font(.system(size: 8)).foregroundColor(Nord.nord3)
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: DS.Icon.micro))
+                        .foregroundStyle(.tertiary)
                 }
             }
             .buttonStyle(.plain)
@@ -42,62 +42,67 @@ struct ChatView: View {
 
             Spacer()
 
-            // Conversation title
             Text(viewModel.conversationTitle)
-                .font(.system(size: 11, weight: .medium))
-                .foregroundColor(Nord.nord3)
+                .font(.system(size: DS.Font.caption, weight: .medium))
+                .foregroundStyle(.secondary)
                 .lineLimit(1)
 
             Spacer()
 
             if viewModel.isProcessing {
-                HStack(spacing: 4) {
+                HStack(spacing: DS.Spacing.xs) {
                     ProgressView().controlSize(.mini)
-                    Text("Processing...").font(.caption2).foregroundColor(Nord.nord13)
+                    Text("Processing...")
+                        .font(.system(size: DS.Font.small))
+                        .foregroundStyle(.yellow)
                 }
             }
 
             Button(action: viewModel.clearChat) {
-                Image(systemName: "trash").font(.caption).foregroundColor(Nord.nord3)
+                Image(systemName: "trash")
+                    .font(.system(size: DS.Font.caption))
+                    .foregroundStyle(.tertiary)
             }
             .buttonStyle(.plain).help("Clear chat (Cmd+K)")
 
             if viewModel.isProcessing {
                 Button(action: viewModel.cancel) {
-                    Image(systemName: "stop.circle.fill").font(.caption).foregroundColor(Nord.nord11)
+                    Image(systemName: "stop.circle.fill")
+                        .font(.system(size: DS.Font.caption))
+                        .foregroundStyle(.red)
                 }
                 .buttonStyle(.plain).help("Cancel (Cmd+.)")
             }
         }
-        .padding(.horizontal, 16).padding(.vertical, 8)
-        .background(colorScheme == .dark ? Nord.nord1 : Nord.nord6)
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.sm)
+        .background(.bar)
     }
 
     // MARK: - Empty State
 
     private var emptyState: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: DS.Spacing.lg) {
             Spacer()
 
             Image(systemName: "pawprint.fill")
-                .font(.system(size: 48))
-                .foregroundColor(Nord.nord8.opacity(0.4))
+                .font(.system(size: DS.Icon.hero))
+                .foregroundStyle(.quaternary)
 
             Text("Welcome to Ulk")
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
+                .font(.system(size: DS.Font.heading, weight: .semibold))
 
             Text("Select an agent from the sidebar, use a quick command,\nor type a message below to get started.")
-                .font(.system(size: 13))
-                .foregroundColor(Nord.nord3)
+                .font(.system(size: DS.Font.body))
+                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
 
-            HStack(spacing: 12) {
+            HStack(spacing: DS.Spacing.md) {
                 shortcutHint("Cmd+N", "New Chat")
                 shortcutHint("Cmd+O", "Open Project")
                 shortcutHint("Cmd+1/2/3", "Browser/Editor/Terminal")
             }
-            .padding(.top, 8)
+            .padding(.top, DS.Spacing.sm)
 
             Spacer()
         }
@@ -105,17 +110,17 @@ struct ChatView: View {
     }
 
     private func shortcutHint(_ key: String, _ label: String) -> some View {
-        VStack(spacing: 4) {
+        VStack(spacing: DS.Spacing.xs) {
             Text(key)
-                .font(.system(size: 10, weight: .medium, design: .monospaced))
-                .foregroundColor(Nord.nord8)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(colorScheme == .dark ? Nord.nord2 : Nord.nord5)
-                .cornerRadius(4)
+                .font(.system(size: DS.Font.small, weight: .medium, design: .monospaced))
+                .foregroundStyle(.accent)
+                .padding(.horizontal, DS.Spacing.sm)
+                .padding(.vertical, DS.Spacing.xs)
+                .background(.quaternary)
+                .cornerRadius(DS.Radius.sm)
             Text(label)
-                .font(.system(size: 10))
-                .foregroundColor(Nord.nord3)
+                .font(.system(size: DS.Font.small))
+                .foregroundStyle(.secondary)
         }
     }
 
@@ -124,12 +129,12 @@ struct ChatView: View {
     private var messagesArea: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 2) {
+                LazyVStack(alignment: .leading, spacing: DS.Spacing.xxs) {
                     ForEach(viewModel.messages) { message in
                         MessageView(message: message).id(message.id)
                     }
                 }
-                .padding(.vertical, 12)
+                .padding(.vertical, DS.Spacing.md)
             }
             .onChange(of: viewModel.messages.count) { _, _ in
                 if let lastID = viewModel.messages.last?.id {
@@ -144,40 +149,41 @@ struct ChatView: View {
     // MARK: - Input Bar
 
     private var inputBar: some View {
-        HStack(alignment: .bottom, spacing: 10) {
+        HStack(alignment: .bottom, spacing: DS.Spacing.sm) {
             ZStack(alignment: .topLeading) {
                 if viewModel.inputText.isEmpty {
                     Text("Message Ulk...")
-                        .font(.system(size: 13)).foregroundColor(Nord.nord3)
-                        .padding(.horizontal, 4).padding(.top, 8)
+                        .font(.system(size: DS.Font.body))
+                        .foregroundStyle(.tertiary)
+                        .padding(.horizontal, DS.Spacing.xs)
+                        .padding(.top, DS.Spacing.sm)
                 }
                 TextEditor(text: $viewModel.inputText)
-                    .font(.system(size: 13))
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
+                    .font(.system(size: DS.Font.body))
                     .scrollContentBackground(.hidden)
                     .focused($inputFocused)
-                    .frame(minHeight: 36, maxHeight: 120)
+                    .frame(minHeight: DS.Layout.inputMinHeight, maxHeight: DS.Layout.inputMaxHeight)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(8)
-            .background(colorScheme == .dark ? Nord.nord1 : Nord.nord6)
-            .cornerRadius(8)
+            .padding(DS.Spacing.sm)
+            .background(.quinary)
+            .cornerRadius(DS.Radius.lg)
             .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(inputFocused ? Nord.nord8 : Nord.nord3.opacity(0.3), lineWidth: inputFocused ? 1.5 : 1)
+                RoundedRectangle(cornerRadius: DS.Radius.lg)
+                    .stroke(inputFocused ? Color.accentColor : Color.secondary.opacity(0.3), lineWidth: inputFocused ? 1.5 : 1)
             )
 
             Button(action: viewModel.isProcessing ? viewModel.cancel : viewModel.send) {
                 Image(systemName: viewModel.isProcessing ? "stop.fill" : "arrow.up.circle.fill")
-                    .font(.system(size: 24))
-                    .foregroundColor(canSend || viewModel.isProcessing ? Nord.nord8 : Nord.nord3.opacity(0.5))
+                    .font(.system(size: DS.Icon.large))
+                    .foregroundStyle(canSend || viewModel.isProcessing ? Color.accentColor : Color.secondary.opacity(0.5))
             }
             .buttonStyle(.plain)
             .disabled(!canSend && !viewModel.isProcessing)
             .keyboardShortcut(.return, modifiers: [])
         }
-        .padding(.horizontal, 16).padding(.vertical, 12)
-        .background(colorScheme == .dark ? Nord.nord0 : Color.white)
+        .padding(.horizontal, DS.Spacing.lg)
+        .padding(.vertical, DS.Spacing.md)
         .onAppear { inputFocused = true }
     }
 
