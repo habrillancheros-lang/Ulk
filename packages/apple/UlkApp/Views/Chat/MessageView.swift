@@ -96,18 +96,8 @@ struct MessageView: View {
     }
 
     private var thinkingDots: some View {
-        HStack(spacing: DS.Spacing.xs) {
-            ForEach(0..<3, id: \.self) { i in
-                Circle().fill(Color.accentColor)
-                    .frame(width: DS.Layout.modifiedDot, height: DS.Layout.modifiedDot)
-                    .opacity(0.4)
-                    .animation(
-                        .easeInOut(duration: 0.6).repeatForever().delay(Double(i) * 0.2),
-                        value: message.isStreaming
-                    )
-            }
-        }
-        .padding(.vertical, DS.Spacing.xs)
+        ThinkingDotsView()
+            .padding(.vertical, DS.Spacing.xs)
     }
 
     // MARK: - Rich Markdown Rendering
@@ -257,5 +247,26 @@ struct MessageView: View {
         }
 
         return blocks
+    }
+}
+
+// MARK: - Thinking Dots (pulsating animation)
+
+private struct ThinkingDotsView: View {
+    @State private var isAnimating = false
+
+    var body: some View {
+        HStack(spacing: DS.Spacing.xs) {
+            ForEach(0..<3, id: \.self) { i in
+                Circle().fill(Color.accentColor)
+                    .frame(width: DS.Layout.modifiedDot, height: DS.Layout.modifiedDot)
+                    .opacity(isAnimating ? 1.0 : 0.3)
+                    .animation(
+                        .easeInOut(duration: 0.6).repeatForever(autoreverses: true).delay(Double(i) * 0.2),
+                        value: isAnimating
+                    )
+            }
+        }
+        .onAppear { isAnimating = true }
     }
 }

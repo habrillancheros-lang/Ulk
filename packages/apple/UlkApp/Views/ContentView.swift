@@ -4,52 +4,53 @@ struct ContentView: View {
     @StateObject private var claudeService = ClaudeCodeService()
     @StateObject private var sidebarVM = SidebarViewModel()
     @StateObject private var editorVM = EditorViewModel()
-    @State private var chatVM: ChatViewModel?
+    @StateObject private var chatVM = ChatViewModel()
     @State private var detailAgent: Agent?
     @State private var rightPanelTab: RightPanelTab = .browser
 
     var body: some View {
-        let vm = resolvedChatVM
-
         NavigationSplitView {
             SidebarView(
                 sidebarVM: sidebarVM,
                 claudeService: claudeService,
-                chatVM: vm,
+                chatVM: chatVM,
                 onShowAgentDetail: { agent in detailAgent = agent }
             )
         } content: {
-            ChatView(viewModel: vm)
+            ChatView(viewModel: chatVM)
         } detail: {
             RightPanelView(
                 activeTab: $rightPanelTab,
-                rootURL: vm.workingDirectory,
+                rootURL: chatVM.workingDirectory,
                 editorVM: editorVM
             )
         }
         .navigationSplitViewStyle(.balanced)
         .frame(minWidth: DS.Layout.windowMinWidth, minHeight: DS.Layout.windowMinHeight)
-        .onAppear { sidebarVM.loadAgents(workingDirectory: vm.workingDirectory) }
-        .onChange(of: vm.workingDirectory) { _, newDir in
+        .onAppear {
+            chatVM.setClaudeService(claudeService)
+            sidebarVM.loadAgents(workingDirectory: chatVM.workingDirectory)
+        }
+        .onChange(of: chatVM.workingDirectory) { _, newDir in
             sidebarVM.loadAgents(workingDirectory: newDir)
         }
         .sheet(item: $detailAgent) { agent in
             AgentDetailSheet(agent: agent) {
-                vm.invokeAgent(agent)
+                chatVM.invokeAgent(agent)
             }
         }
         // Menu handlers
         .onReceive(NotificationCenter.default.publisher(for: .newChat)) { _ in
-            vm.newChat()
+            chatVM.newChat()
         }
         .onReceive(NotificationCenter.default.publisher(for: .openProject)) { _ in
-            pickProjectDirectory(vm: vm)
+            pickProjectDirectory()
         }
         .onReceive(NotificationCenter.default.publisher(for: .clearChat)) { _ in
-            vm.clearChat()
+            chatVM.clearChat()
         }
         .onReceive(NotificationCenter.default.publisher(for: .cancelProcess)) { _ in
-            if vm.isProcessing { vm.cancel() }
+            if chatVM.isProcessing { chatVM.cancel() }
         }
         .onReceive(NotificationCenter.default.publisher(for: .showBrowser)) { _ in
             rightPanelTab = .browser
@@ -62,22 +63,14 @@ struct ContentView: View {
         }
     }
 
-    /// Lazily create ChatViewModel once, then reuse.
-    private var resolvedChatVM: ChatViewModel {
-        if let existing = chatVM { return existing }
-        let vm = ChatViewModel(claudeService: claudeService)
-        DispatchQueue.main.async { chatVM = vm }
-        return vm
-    }
-
-    private func pickProjectDirectory(vm: ChatViewModel) {
+    private func pickProjectDirectory() {
         let panel = NSOpenPanel()
         panel.title = "Open Project"
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
         if panel.runModal() == .OK, let url = panel.url {
-            vm.changeWorkingDirectory(url)
+            chatVM.changeWorkingDirectory(url)
         }
     }
 }

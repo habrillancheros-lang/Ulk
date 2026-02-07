@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct TerminalView: View {
+    let workingDirectory: URL
     @StateObject private var terminal = TerminalSession()
 
     var body: some View {
@@ -52,11 +53,13 @@ struct TerminalView: View {
                 TextField("", text: $terminal.input)
                     .textFieldStyle(.plain)
                     .font(.system(size: DS.Font.code, design: .monospaced))
-                    .onSubmit { terminal.execute() }
+                    .onSubmit { terminal.execute(at: workingDirectory) }
             }
             .padding(.horizontal, DS.Spacing.md).padding(.vertical, DS.Spacing.sm)
             .background(.quinary)
         }
+        .onAppear { terminal.updateDirectory(workingDirectory) }
+        .onChange(of: workingDirectory) { _, newDir in terminal.updateDirectory(newDir) }
     }
 }
 
@@ -64,26 +67,25 @@ struct TerminalView: View {
 final class TerminalSession: ObservableObject {
     @Published var lines: [String] = ["Welcome to Ulk Terminal.", ""]
     @Published var input: String = ""
+    @Published var directoryName: String = "~"
 
-    var prompt: String {
-        "\((FileManager.default.currentDirectoryPath as NSString).lastPathComponent) $"
+    var prompt: String { "\(directoryName) $" }
+
+    func updateDirectory(_ url: URL) {
+        directoryName = url.lastPathComponent
     }
 
-    func execute() {
+    func execute(at directory: URL) {
         let command = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !command.isEmpty else { return }
         lines.append("\(prompt) \(command)")
         input = ""
         Task {
-            let result = await runShell(command)
-            lines.append(contentsOf: result.components(separatedBy: "\n"))
+            let result = await ShellExecutor.run(command, at: directory)
+            lines.append(contentsOf: result.output.components(separatedBy: "\n"))
             lines.append("")
         }
     }
 
     func clear() { lines = [""] }
-
-    private func runShell(_ command: String) async -> String {
-        (await ShellExecutor.run(command)).output
-    }
 }
