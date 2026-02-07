@@ -111,4 +111,19 @@ enum AppConstants {
         static let binaryNoVersion = "Binary found but could not determine version"
         static let updateFailed = "Update failed"
     }
+
+    // MARK: Update Strings
+
+    enum Update {
+        static let checking = "Checking for updates..."
+        static let upToDate = "Agents are up to date"
+        static let pullFailed = "Pull failed. Check your network or repository."
+        static let installFailed = "Install failed. Run ./install.sh manually."
+        static let updated = "Agents updated successfully"
+        static let notAGitRepo = "Repository is not a git repo"
+
+        static func commitsAvailable(_ count: Int) -> String {
+            count == 1 ? "1 update available" : "\(count) updates available"
+        }
+    }
 }
