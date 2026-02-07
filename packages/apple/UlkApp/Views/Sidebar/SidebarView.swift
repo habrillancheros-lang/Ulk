@@ -27,6 +27,8 @@ struct SidebarView: View {
                 LazyVStack(alignment: .leading, spacing: DS.Spacing.lg) {
                     if !sidebarVM.commandsInstalled {
                         installBanner
+                    } else {
+                        updateSection
                     }
                     commandsGrid
                     Divider().padding(.horizontal)
@@ -54,9 +56,33 @@ struct SidebarView: View {
                 .foregroundStyle(.accent)
             VStack(alignment: .leading, spacing: DS.Spacing.xxxs) {
                 Text("Ulk").font(.headline)
-                Text("AI Toolkit").font(.system(size: DS.Font.caption)).foregroundStyle(.secondary)
+                if let stats = sidebarVM.agentStats {
+                    Text("\(stats.total) agents")
+                        .font(.system(size: DS.Font.caption))
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("AI Toolkit")
+                        .font(.system(size: DS.Font.caption))
+                        .foregroundStyle(.secondary)
+                }
             }
             Spacer()
+            Button {
+                Task { await sidebarVM.checkForUpdates() }
+            } label: {
+                Image(systemName: "arrow.clockwise")
+                    .font(.system(size: DS.Icon.tiny))
+                    .foregroundStyle(.secondary)
+                    .rotationEffect(sidebarVM.updateState == .checking ? .degrees(360) : .zero)
+                    .animation(
+                        sidebarVM.updateState == .checking
+                            ? .linear(duration: 1).repeatForever(autoreverses: false)
+                            : .default,
+                        value: sidebarVM.updateState
+                    )
+            }
+            .buttonStyle(.plain)
+            .help("Check for updates")
             Button {
                 NotificationCenter.default.post(name: .newChat, object: nil)
             } label: {
@@ -95,6 +121,131 @@ struct SidebarView: View {
         .padding(.vertical, DS.Spacing.sm)
     }
 
+    // MARK: - Update Section
+
+    private var updateSection: some View {
+        Group {
+            switch sidebarVM.updateState {
+            case .idle:
+                EmptyView()
+
+            case .checking:
+                updateBanner(
+                    icon: "arrow.clockwise",
+                    iconColor: .secondary,
+                    text: AppConstants.Update.checking,
+                    background: .quaternary
+                )
+
+            case .upToDate:
+                updateBanner(
+                    icon: "checkmark.circle.fill",
+                    iconColor: .green,
+                    text: AppConstants.Update.upToDate,
+                    background: .green.opacity(0.08)
+                )
+
+            case .updateAvailable(let commits):
+                updateAvailableBanner(commits: commits)
+
+            case .pulling, .installing:
+                updateBanner(
+                    icon: "arrow.down.circle",
+                    iconColor: .accent,
+                    text: sidebarVM.updateState == .pulling ? "Pulling latest changes..." : "Installing commands...",
+                    background: .accent.opacity(0.08)
+                )
+
+            case .error(let message):
+                updateBanner(
+                    icon: "exclamationmark.triangle.fill",
+                    iconColor: .red,
+                    text: message,
+                    background: .red.opacity(0.08)
+                )
+            }
+        }
+    }
+
+    private func updateBanner(icon: String, iconColor: Color, text: String, background: some ShapeStyle) -> some View {
+        HStack(spacing: DS.Spacing.sm) {
+            Image(systemName: icon)
+                .font(.system(size: DS.Font.caption))
+                .foregroundStyle(iconColor)
+            Text(text)
+                .font(.system(size: DS.Font.small))
+                .foregroundStyle(.secondary)
+            Spacer()
+            if sidebarVM.updateState != .checking && sidebarVM.updateState != .pulling && sidebarVM.updateState != .installing {
+                Button {
+                    sidebarVM.updateState = .idle
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: DS.Icon.micro))
+                        .foregroundStyle(.tertiary)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(DS.Spacing.sm)
+        .background(background)
+        .cornerRadius(DS.Radius.md)
+        .padding(.horizontal, DS.Spacing.md)
+    }
+
+    private func updateAvailableBanner(commits: Int) -> some View {
+        VStack(spacing: DS.Spacing.sm) {
+            HStack(spacing: DS.Spacing.xs) {
+                Image(systemName: "arrow.down.circle.fill")
+                    .foregroundStyle(.accent)
+                Text(AppConstants.Update.commitsAvailable(commits))
+                    .font(.system(size: DS.Font.caption, weight: .medium))
+                Spacer()
+            }
+
+            if let stats = sidebarVM.agentStats {
+                HStack(spacing: DS.Spacing.sm) {
+                    statBadge(count: stats.repoCount, label: "repo", color: .accent)
+                    statBadge(count: stats.installedCount, label: "installed", color: .green)
+                    if stats.customCount > 0 {
+                        statBadge(count: stats.customCount, label: "custom", color: .orange)
+                    }
+                }
+            }
+
+            Button {
+                Task { await sidebarVM.pullAndUpdate() }
+            } label: {
+                HStack(spacing: DS.Spacing.xs) {
+                    Image(systemName: "arrow.down.to.line")
+                        .font(.system(size: DS.Font.small))
+                    Text("Pull & Update")
+                        .font(.system(size: DS.Font.small, weight: .medium))
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.small)
+        }
+        .padding(DS.Spacing.md)
+        .background(.accent.opacity(0.06))
+        .cornerRadius(DS.Radius.lg)
+        .padding(.horizontal, DS.Spacing.md)
+    }
+
+    private func statBadge(count: Int, label: String, color: Color) -> some View {
+        HStack(spacing: DS.Spacing.xxs) {
+            Text("\(count)")
+                .font(.system(size: DS.Font.tiny, weight: .bold, design: .monospaced))
+                .foregroundStyle(color)
+            Text(label)
+                .font(.system(size: DS.Font.tiny))
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    // MARK: - Install Banner
+
     private var installBanner: some View {
         VStack(spacing: DS.Spacing.sm) {
             HStack(spacing: DS.Spacing.xs) {
@@ -127,6 +278,8 @@ struct SidebarView: View {
         .cornerRadius(DS.Radius.lg)
         .padding(.horizontal, DS.Spacing.md)
     }
+
+    // MARK: - Commands Grid
 
     private var commandsGrid: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
@@ -163,6 +316,8 @@ struct SidebarView: View {
         }
     }
 
+    // MARK: - Agents List
+
     private var agentsList: some View {
         ForEach(sidebarVM.groupedAgents, id: \.category) { group in
             AgentListSection(
@@ -177,6 +332,8 @@ struct SidebarView: View {
             }
         }
     }
+
+    // MARK: - Footer
 
     private var sidebarFooter: some View {
         VStack(spacing: DS.Spacing.sm) {

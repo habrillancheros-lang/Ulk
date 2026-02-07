@@ -13,6 +13,29 @@ final class SidebarViewModel: ObservableObject {
     /// Path to the detected ulk repository root, if any.
     @Published var repositoryRoot: URL?
 
+    /// Current update state for the agent repository.
+    @Published var updateState: UpdateState = .idle
+
+    /// Summary of what the repo vs installed looks like.
+    @Published var agentStats: AgentStats?
+
+    enum UpdateState: Equatable {
+        case idle
+        case checking
+        case upToDate
+        case updateAvailable(commits: Int)
+        case pulling
+        case installing
+        case error(String)
+    }
+
+    struct AgentStats: Equatable {
+        let repoCount: Int
+        let installedCount: Int
+        let customCount: Int
+        let total: Int
+    }
+
     var groupedAgents: [(category: AgentCategory, agents: [Agent])] {
         let filtered: [Agent]
         if searchText.isEmpty {
@@ -32,6 +55,8 @@ final class SidebarViewModel: ObservableObject {
             return (category: cat, agents: items)
         }
     }
+
+    // MARK: - Load Agents
 
     func loadAgents(workingDirectory: URL? = nil) {
         let home = FileManager.default.homeDirectoryForCurrentUser
@@ -61,11 +86,82 @@ final class SidebarViewModel: ObservableObject {
         if loaded.isEmpty {
             agents = []
             commandsInstalled = false
+            agentStats = nil
         } else {
             agents = loaded
             commandsInstalled = true
+            agentStats = AgentStats(
+                repoCount: loaded.filter { $0.source == .repository }.count,
+                installedCount: loaded.filter { $0.source == .installed }.count,
+                customCount: loaded.filter { $0.source == .custom }.count,
+                total: loaded.count
+            )
         }
     }
+
+    // MARK: - Check for Updates
+
+    /// Check if the repo has new commits on remote.
+    func checkForUpdates() async {
+        guard let root = repositoryRoot else {
+            updateState = .error(AppConstants.Update.notAGitRepo)
+            return
+        }
+
+        // Verify it's a git repo
+        let gitDir = root.appendingPathComponent(".git")
+        guard FileManager.default.fileExists(atPath: gitDir.path) else {
+            updateState = .error(AppConstants.Update.notAGitRepo)
+            return
+        }
+
+        updateState = .checking
+
+        // Fetch latest from remote
+        let fetch = await ShellExecutor.run("git fetch", at: root)
+        guard fetch.exitCode == 0 else {
+            updateState = .error(AppConstants.Update.pullFailed)
+            return
+        }
+
+        // Count commits behind
+        let result = await ShellExecutor.run("git rev-list --count HEAD..@{u}", at: root)
+        if result.exitCode == 0, let count = Int(result.output.trimmingCharacters(in: .whitespacesAndNewlines)), count > 0 {
+            updateState = .updateAvailable(commits: count)
+        } else {
+            updateState = .upToDate
+        }
+    }
+
+    // MARK: - Pull & Update
+
+    /// Pull latest changes and re-install commands.
+    func pullAndUpdate() async {
+        guard let root = repositoryRoot else { return }
+
+        updateState = .pulling
+        let pull = await ShellExecutor.run("git pull", at: root)
+        guard pull.exitCode == 0 else {
+            updateState = .error(AppConstants.Update.pullFailed)
+            return
+        }
+
+        // Re-install if install.sh exists
+        if canInstallFromRepo {
+            updateState = .installing
+            let success = await installCommands()
+            if !success {
+                updateState = .error(AppConstants.Update.installFailed)
+                return
+            }
+        }
+
+        // Reload agents and mark up-to-date
+        loadAgents()
+        updateState = .upToDate
+    }
+
+    // MARK: - Install
 
     /// Check if install.sh exists in the detected repository root.
     var canInstallFromRepo: Bool {
@@ -74,6 +170,7 @@ final class SidebarViewModel: ObservableObject {
     }
 
     /// Run install.sh to install ulk commands globally (uses direct exec to avoid shell injection).
+    @discardableResult
     func installCommands() async -> Bool {
         guard let root = repositoryRoot else { return false }
         let scriptPath = root.appendingPathComponent(AppConstants.Paths.installScript).path
