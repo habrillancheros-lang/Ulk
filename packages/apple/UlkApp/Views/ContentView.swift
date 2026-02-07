@@ -8,8 +8,6 @@ struct ContentView: View {
     @State private var detailAgent: Agent?
     @State private var rightPanelTab: RightPanelTab = .browser
 
-    @Environment(\.colorScheme) private var colorScheme
-
     var body: some View {
         let vm = resolvedChatVM
 
@@ -30,8 +28,11 @@ struct ContentView: View {
             )
         }
         .navigationSplitViewStyle(.balanced)
-        .frame(minWidth: 1200, minHeight: 650)
-        .onAppear { sidebarVM.loadAgents() }
+        .frame(minWidth: DS.Layout.windowMinWidth, minHeight: DS.Layout.windowMinHeight)
+        .onAppear { sidebarVM.loadAgents(workingDirectory: vm.workingDirectory) }
+        .onChange(of: vm.workingDirectory) { _, newDir in
+            sidebarVM.loadAgents(workingDirectory: newDir)
+        }
         .sheet(item: $detailAgent) { agent in
             AgentDetailSheet(agent: agent) {
                 vm.invokeAgent(agent)

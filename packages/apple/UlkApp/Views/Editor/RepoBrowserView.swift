@@ -5,36 +5,34 @@ struct RepoBrowserView: View {
     let onOpenFile: (URL) -> Void
 
     @StateObject private var tree = FileTreeModel()
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(spacing: 0) {
             // Header
-            HStack(spacing: 8) {
-                Image(systemName: "folder.fill").font(.caption).foregroundColor(Nord.nord9)
+            HStack(spacing: DS.Spacing.sm) {
+                Image(systemName: "folder.fill").font(.system(size: DS.Font.caption)).foregroundStyle(.accent)
                 Text(rootURL.lastPathComponent)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord0)
+                    .font(.system(size: DS.Font.caption, weight: .semibold))
                     .lineLimit(1)
                 Spacer()
                 Button { tree.load(rootURL) } label: {
-                    Image(systemName: "arrow.clockwise").font(.caption2).foregroundColor(Nord.nord3)
+                    Image(systemName: "arrow.clockwise").font(.system(size: DS.Font.tiny)).foregroundStyle(.tertiary)
                 }
                 .buttonStyle(.plain).help("Refresh")
             }
-            .padding(.horizontal, 12).padding(.vertical, 8)
-            .background(colorScheme == .dark ? Nord.nord1 : Nord.nord5)
+            .padding(.horizontal, DS.Spacing.md).padding(.vertical, DS.Spacing.sm)
+            .background(.bar)
 
             Divider()
 
             // Tree
             if tree.nodes.isEmpty {
-                VStack(spacing: 8) {
+                VStack(spacing: DS.Spacing.sm) {
                     Spacer()
                     Image(systemName: "folder.badge.questionmark")
-                        .font(.system(size: 32)).foregroundColor(Nord.nord3.opacity(0.5))
+                        .font(.system(size: DS.Icon.hero)).foregroundStyle(.quaternary)
                     Text("No files loaded")
-                        .font(.caption).foregroundColor(Nord.nord3)
+                        .font(.system(size: DS.Font.caption)).foregroundStyle(.secondary)
                     Spacer()
                 }
                 .frame(maxWidth: .infinity)
@@ -51,7 +49,7 @@ struct RepoBrowserView: View {
                             })
                         }
                     }
-                    .padding(.vertical, 4)
+                    .padding(.vertical, DS.Spacing.xs)
                 }
             }
         }
@@ -77,7 +75,7 @@ struct FileNode: Identifiable {
     }
 
     var iconColor: Color {
-        if isDirectory { return Nord.nord9 }
+        if isDirectory { return .accent }
         return url.fileIconColor
     }
 }
@@ -89,41 +87,39 @@ struct FileNodeRow: View {
     let onTap: () -> Void
 
     @State private var isHovered = false
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 4) {
+            HStack(spacing: DS.Spacing.xs) {
                 // Indent
-                Spacer().frame(width: CGFloat(node.depth) * 16)
+                Spacer().frame(width: CGFloat(node.depth) * DS.Layout.fileTreeIndent)
 
                 // Chevron for directories
                 if node.isDirectory {
                     Image(systemName: node.isExpanded ? "chevron.down" : "chevron.right")
-                        .font(.system(size: 8, weight: .bold))
-                        .foregroundColor(Nord.nord3)
-                        .frame(width: 12)
+                        .font(.system(size: DS.Icon.micro, weight: .bold))
+                        .foregroundStyle(.tertiary)
+                        .frame(width: DS.Layout.chevronFrame)
                 } else {
-                    Spacer().frame(width: 12)
+                    Spacer().frame(width: DS.Layout.chevronFrame)
                 }
 
                 Image(systemName: node.iconName)
-                    .font(.system(size: 11))
-                    .foregroundColor(node.iconColor)
-                    .frame(width: 16)
+                    .font(.system(size: DS.Icon.small))
+                    .foregroundStyle(node.iconColor)
+                    .frame(width: DS.Layout.iconFrame)
 
                 Text(node.name)
-                    .font(.system(size: 12))
-                    .foregroundColor(colorScheme == .dark ? Nord.nord4 : Nord.nord1)
+                    .font(.system(size: DS.Font.code))
                     .lineLimit(1)
                     .truncationMode(.middle)
 
                 Spacer()
             }
-            .padding(.vertical, 3)
-            .padding(.horizontal, 8)
-            .background(isHovered ? (colorScheme == .dark ? Nord.nord2 : Nord.nord6) : Color.clear)
-            .cornerRadius(4)
+            .padding(.vertical, DS.Spacing.xxs)
+            .padding(.horizontal, DS.Spacing.sm)
+            .background(isHovered ? AnyShapeStyle(.quaternary) : AnyShapeStyle(.clear))
+            .cornerRadius(DS.Radius.sm)
         }
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }

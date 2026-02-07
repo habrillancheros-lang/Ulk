@@ -6,63 +6,54 @@ struct AgentRow: View {
     let isSelected: Bool
     let action: () -> Void
 
-    @Environment(\.colorScheme) private var colorScheme
     @State private var isHovered = false
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 10) {
+            HStack(spacing: DS.Spacing.sm) {
                 // Agent icon
                 Image(systemName: agent.iconName)
-                    .font(.system(size: 14))
-                    .foregroundColor(isSelected ? Nord.nord8 : Nord.nord9)
-                    .frame(width: 22)
+                    .font(.system(size: DS.Icon.caption))
+                    .foregroundStyle(isSelected ? Color.accentColor : .secondary)
+                    .frame(width: DS.Layout.agentIconFrame)
 
                 // Name + description
-                VStack(alignment: .leading, spacing: 1) {
+                VStack(alignment: .leading, spacing: DS.Spacing.xxxs) {
                     Text(agent.displayName)
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(
-                            isSelected
-                                ? Nord.nord8
-                                : (colorScheme == .dark ? Nord.nord4 : Nord.nord1)
-                        )
+                        .font(.system(size: DS.Font.code, weight: .medium))
+                        .foregroundStyle(isSelected ? Color.accentColor : .primary)
                         .lineLimit(1)
 
                     Text(agent.description)
-                        .font(.system(size: 10))
-                        .foregroundColor(Nord.nord3)
+                        .font(.system(size: DS.Font.small))
+                        .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
 
                 Spacer()
 
                 // Model badge
-                modelBadge
+                ModelBadge(model: agent.model)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 6)
+            .padding(.horizontal, DS.Spacing.lg)
+            .padding(.vertical, DS.Spacing.xs)
             .background(backgroundFill)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .onHover { hovering in
-            isHovered = hovering
-        }
+        .onHover { isHovered = $0 }
     }
-
-    private var modelBadge: some View { ModelBadge(model: agent.model) }
 
     // MARK: - Background
 
     private var backgroundFill: some View {
         Group {
             if isSelected {
-                RoundedRectangle(cornerRadius: 4)
-                    .fill(colorScheme == .dark ? Nord.nord2 : Nord.nord6)
+                RoundedRectangle(cornerRadius: DS.Radius.sm)
+                    .fill(.quaternary)
             } else if isHovered {
-                RoundedRectangle(cornerRadius: 4)
-                    .fill((colorScheme == .dark ? Nord.nord2 : Nord.nord6).opacity(0.5))
+                RoundedRectangle(cornerRadius: DS.Radius.sm)
+                    .fill(.quinary)
             } else {
                 Color.clear
             }

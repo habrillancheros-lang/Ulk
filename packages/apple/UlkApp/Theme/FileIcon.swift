@@ -25,16 +25,16 @@ extension URL {
     /// Color tint for this file's icon.
     var fileIconColor: Color {
         switch pathExtension.lowercased() {
-        case "swift": return Nord.nord15
-        case "ts", "tsx": return Nord.nord10
-        case "js", "jsx": return Nord.nord13
-        case "md": return Nord.nord8
-        case "json", "yml", "yaml", "toml": return Nord.nord14
-        case "html": return Nord.nord11
-        case "css": return Nord.nord7
-        case "py": return Nord.nord13
-        case "sh", "bash", "zsh": return Nord.nord14
-        default: return Nord.nord3
+        case "swift": return .orange
+        case "ts", "tsx": return .blue
+        case "js", "jsx": return .yellow
+        case "md": return .cyan
+        case "json", "yml", "yaml", "toml": return .green
+        case "html": return .red
+        case "css": return .teal
+        case "py": return .yellow
+        case "sh", "bash", "zsh": return .green
+        default: return .secondary
         }
     }
 
