@@ -24,7 +24,7 @@ Like his ancestor who accompanied drakkars across Nordic seas, Ulk accompanies d
 - **@ulk/status-board** - Unified dashboard for project tracking
 - **@ulk/vscode** - VS Code extension (planned)
 - **@ulk/nova** - Nova extension (planned)
-- **@ulk/apple** - macOS app (SwiftUI, NavigationSplitView, Nord theme, Claude Code CLI integration)
+- **@ulk/apple** - macOS app (SwiftUI, NavigationSplitView, Nord theme, Claude Code CLI integration, favorites, todo viewer, Agent Teams launcher)
 
 ### Cross-Platform Contract
 - **schemas/** - JSON Schema definitions for data exchange between JS and Swift packages
@@ -212,6 +212,34 @@ Exports:
 - `parseTodoFile()` / `parseSpecFile()` - Parse markdown files
 - `GitHubClient` - GitHub API wrapper
 - TypeScript types for all data structures
+
+### macOS App (`packages/apple/`)
+
+Native SwiftUI app for managing ulk agents and projects. MVVM architecture with `NavigationSplitView` (3-column layout).
+
+```bash
+cd packages/apple
+xcodegen generate
+xcodebuild -project UlkApp.xcodeproj -scheme UlkApp -destination 'platform=macOS' build
+```
+
+**Features:**
+- **Agent sidebar** — 35+ agents loaded from repo, installed, and custom sources
+- **Favorites** — Pin/unpin agents via context menu, dedicated section at top of sidebar (persisted via UserDefaults)
+- **Quick commands** — 8-button grid (Go, Status, Next, Fix, Audit, Ship, Sync, Plan)
+- **Chat** — Streaming CLI interaction via `claude --print`
+- **Right panel** — 4 tabs: Browser, Editor, Project, Terminal (Cmd+1/2/3/4)
+- **Project tab** — Parses `docs/todo.md`, displays todos with stats, progress bar, status filters
+- **Agent Teams launcher** — 4 predefined templates (Full Audit, Feature Build, Bug Hunt, Code Review), modal with member preview
+- **Session persistence** — JSON files in `~/Library/Application Support/Ulk/sessions/`
+- **Auto-update** — Git fetch/pull from ulk repo, re-install commands
+
+**Key models:**
+- `Agent` / `AgentCategory` — Agent definitions with SF Symbol icons
+- `TodoItem` / `TodoFile` / `ProjectData` — Codable models matching `schemas/*.schema.json`
+- `TeamTemplate` / `TeamMember` — Predefined Agent Teams configurations
+
+**Build requirements:** macOS 14.0+, Swift 5.9, Xcode 15+, XcodeGen
 
 ## Architecture
 
@@ -474,17 +502,18 @@ ulk/
 │       ├── README.md
 │       ├── UlkApp/
 │       │   ├── App/              # @main, menus, keyboard shortcuts
-│       │   ├── Models/           # Agent, ChatMessage
-│       │   ├── ViewModels/       # SidebarViewModel (35 agents), ChatViewModel
-│       │   ├── Views/            # ContentView, Sidebar/, Chat/, Terminal/, Settings/
-│       │   ├── Services/         # ClaudeCodeService, AgentParser
-│       │   ├── Theme/            # NordTheme (Nord palette)
+│       │   ├── Models/           # Agent, ChatMessage, ProjectData, AgentTeam
+│       │   ├── ViewModels/       # SidebarViewModel (favorites), ChatViewModel, ProjectViewModel
+│       │   ├── Views/            # ContentView, Sidebar/, Chat/, Editor/, Teams/, Terminal/, Settings/
+│       │   ├── Services/         # ClaudeCodeService, AgentParser, TodoParser
+│       │   ├── Theme/            # NordTheme (Nord palette), AppConstants, DesignTokens
 │       │   └── Resources/        # Assets, entitlements
 │       └── UlkAppTests/
 │
 ├── schemas/                      # JSON Schema (JS ↔ Swift contract)
-│   ├── todo.schema.json
-│   ├── project.schema.json
+│   ├── todo.schema.json          # → Swift: TodoItem (in ProjectData.swift)
+│   ├── todo-file.schema.json     # → Swift: TodoFile (in ProjectData.swift)
+│   ├── project.schema.json       # → Swift: ProjectData (in ProjectData.swift)
 │   ├── dashboard.schema.json
 │   └── README.md
 │
