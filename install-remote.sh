@@ -149,6 +149,7 @@ echo "https://github.com/$REPO" > "$ULK_DIR/.source"
 AGENT_COUNT=$(find "$ULK_DIR/agents" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 ANALYZE_COUNT=$(find "$ULK_DIR/analyze" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 DEPLOY_COUNT=$(find "$ULK_DIR/deploy" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+FRONTEND_COUNT=$(find "$ULK_DIR/frontend" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 TEST_COUNT=$(find "$ULK_DIR/test" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 VPS_COUNT=$(find "$ULK_DIR/vps" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 
@@ -157,6 +158,7 @@ echo ""
 print_stats "Agents" "$AGENT_COUNT" "$GREEN"
 print_stats "Analyze" "$ANALYZE_COUNT" "$GREEN"
 print_stats "Deploy" "$DEPLOY_COUNT" "$GREEN"
+print_stats "Frontend" "$FRONTEND_COUNT" "$GREEN"
 print_stats "Test" "$TEST_COUNT" "$GREEN"
 print_stats "VPS" "$VPS_COUNT" "$GREEN"
 echo ""
@@ -167,6 +169,7 @@ echo -e "  ${DIM}Point d'entrée${NC}   ${CYAN}/ulk:agents:bruce${NC}"
 echo -e "  ${DIM}Générer spec${NC}     ${CYAN}/ulk:agents:spec-writer${NC}"
 echo -e "  ${DIM}Fixer erreurs${NC}    ${CYAN}/ulk:agents:robocop${NC}"
 echo -e "  ${DIM}Orchestrateur${NC}    ${CYAN}/ulk:agents:blackemperor${NC}"
+echo -e "  ${DIM}Figma → Code${NC}     ${CYAN}/ulk:frontend:brique${NC}"
 echo -e "  ${DIM}Mise à jour${NC}      ${CYAN}/ulk:update${NC}"
 echo ""
 
