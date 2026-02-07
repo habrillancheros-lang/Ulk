@@ -12,7 +12,7 @@ struct AgentDetailSheet: View {
             HStack(spacing: DS.Spacing.md) {
                 Image(systemName: agent.iconName)
                     .font(.system(size: DS.Icon.accent))
-                    .foregroundStyle(.accent)
+                    .foregroundStyle(Color.accentColor)
                     .frame(width: DS.Layout.detailIconSize, height: DS.Layout.detailIconSize)
                     .background(Color.accentColor.opacity(0.15))
                     .cornerRadius(DS.Radius.xl)
@@ -54,7 +54,7 @@ struct AgentDetailSheet: View {
                             .foregroundStyle(.secondary)
                         Text(agent.slashCommand)
                             .font(.system(size: DS.Font.code, design: .monospaced))
-                            .foregroundStyle(.accent)
+                            .foregroundStyle(Color.accentColor)
                             .padding(DS.Spacing.sm)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .background(.quinary)
@@ -118,6 +118,6 @@ struct AgentDetailSheet: View {
             Image(systemName: icon).font(.system(size: DS.Font.tiny))
             Text(label).font(.system(size: DS.Font.small))
         }
-        .foregroundStyle(.accent)
+        .foregroundStyle(Color.accentColor)
     }
 }

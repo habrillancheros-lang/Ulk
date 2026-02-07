@@ -49,7 +49,7 @@ struct TerminalView: View {
             HStack(spacing: DS.Spacing.xs) {
                 Text(terminal.prompt)
                     .font(.system(size: DS.Font.code, weight: .medium, design: .monospaced))
-                    .foregroundStyle(.accent)
+                    .foregroundStyle(Color.accentColor)
                 TextField("", text: $terminal.input)
                     .textFieldStyle(.plain)
                     .font(.system(size: DS.Font.code, design: .monospaced))

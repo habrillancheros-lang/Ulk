@@ -103,6 +103,14 @@ enum AppConstants {
     enum SettingsKey {
         static let workingDirectory = "workingDirectory"
         static let claudeBinaryPath = "claudeBinaryPath"
+        static let favoriteAgents = "favoriteAgents"
+    }
+
+    // MARK: Teams
+
+    enum Teams {
+        static let launchingTeam = "Launching team"
+        static func teamLaunched(_ name: String) -> String { "Launching team: \(name)..." }
     }
 
     // MARK: Error Messages

@@ -5,6 +5,7 @@ struct ContentView: View {
     @StateObject private var sidebarVM = SidebarViewModel()
     @StateObject private var editorVM = EditorViewModel()
     @StateObject private var chatVM = ChatViewModel()
+    @StateObject private var projectVM = ProjectViewModel()
     @State private var detailAgent: Agent?
     @State private var rightPanelTab: RightPanelTab = .browser
 
@@ -22,7 +23,8 @@ struct ContentView: View {
             RightPanelView(
                 activeTab: $rightPanelTab,
                 rootURL: chatVM.workingDirectory,
-                editorVM: editorVM
+                editorVM: editorVM,
+                projectVM: projectVM
             )
         }
         .navigationSplitViewStyle(.balanced)
@@ -30,9 +32,11 @@ struct ContentView: View {
         .onAppear {
             chatVM.setClaudeService(claudeService)
             sidebarVM.loadAgents(workingDirectory: chatVM.workingDirectory)
+            projectVM.loadTodos(from: chatVM.workingDirectory)
         }
         .onChange(of: chatVM.workingDirectory) { _, newDir in
             sidebarVM.loadAgents(workingDirectory: newDir)
+            projectVM.loadTodos(from: newDir)
         }
         .sheet(item: $detailAgent) { agent in
             AgentDetailSheet(agent: agent) {
@@ -57,6 +61,9 @@ struct ContentView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .showEditor)) { _ in
             rightPanelTab = .editor
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .showProject)) { _ in
+            rightPanelTab = .project
         }
         .onReceive(NotificationCenter.default.publisher(for: .showTerminal)) { _ in
             rightPanelTab = .terminal
