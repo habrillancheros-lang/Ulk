@@ -1,1 +1,1 @@
-../../agents/35-visual-auditor.md
+../../agents/15-frontend/03-visual-auditor.md

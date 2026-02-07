@@ -1,0 +1,1 @@
+../../agents/24-brigitte.md

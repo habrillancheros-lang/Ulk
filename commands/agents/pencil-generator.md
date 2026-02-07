@@ -1,1 +1,1 @@
-../../agents/33-pencil-generator.md
+../../agents/15-frontend/06-pencil-generator.md
