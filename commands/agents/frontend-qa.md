@@ -1,1 +1,1 @@
-../../agents/16-frontend-qa.md
+../../agents/15-frontend/02-frontend-qa.md

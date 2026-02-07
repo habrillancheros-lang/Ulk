@@ -1,1 +1,1 @@
-../../agents/39-backoffice-auditor.md
+../../agents/15-frontend/04-backoffice-auditor.md

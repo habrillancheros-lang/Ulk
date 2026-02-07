@@ -1,0 +1,1 @@
+../../agents/32-seo-auditor.md
