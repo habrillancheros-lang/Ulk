@@ -2,7 +2,7 @@
 name: incidents-vps
 description: Guide le diagnostic et la résolution des problèmes (services down, erreurs 502/503/504, certificats expirés, crashs)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
-model: opus
+model: sonnet
 ---
 
 # Agent Incidents VPS

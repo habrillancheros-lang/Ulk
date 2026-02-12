@@ -30,27 +30,27 @@ model: opus | sonnet
 | Agent | File | Model | Purpose |
 |-------|------|-------|---------|
 | **godspeed** | `00-godspeed.md` | sonnet | Entry point - analyzes project state and suggests relevant agents/actions |
-| **spec-writer** | `01-spec-writer.md` | opus | Analyze projects and generate spec.md (all stacks) |
+| **spec-writer** | `01-spec-writer.md` | sonnet | Analyze projects and generate spec.md (all stacks) |
 | **todo-generator** | `02-todo-generator.md` | sonnet | Convert spec.md into actionable todo.md |
 | **sync-local** | `03-sync-local.md` | sonnet | Sync LOCAL documentation (spec, CLAUDE, README) |
 | **task-runner** | `04-task-runner.md` | sonnet | Execute tasks from todo.md with progress tracking |
-| **code-auditor** | `05-code-auditor.md` | opus | Comprehensive code audit (quality, security, architecture) |
+| **code-auditor** | `05-code-auditor.md` | sonnet | Comprehensive code audit (quality, security, architecture) |
 | **a11y-auditor** | `06-a11y-auditor.md` | sonnet | WCAG 2.1/2.2 accessibility audit |
 | **perf-auditor** | `07-perf-auditor.md` | sonnet | Performance audit (Core Web Vitals, bundle, backend) |
 | **context-generator** | `09-context-generator.md` | sonnet | Generate llm.txt snapshot (15K chars max) for instant LLM onboarding |
 | **robocop** | `11-robocop.md` | opus | Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues |
 | **documentalist** | `13-documentalist.md` | sonnet | Manage /docs folder - organize, clean, validate frontmatter, maintain documentation structure |
-| **code-simplifier** | `17-code-simplifier.md` | opus | Audit de simplification du codebase complet, puis applique via le plugin officiel code-simplifier |
+| **code-simplifier** | `17-code-simplifier.md` | sonnet | Audit de simplification du codebase complet, puis applique via le plugin officiel code-simplifier |
 | **blackemperor** | `18-blackemperor.md` | opus | Unified orchestrator: 4 modes (audit, legacy, release, ship) + Agent Teams support |
-| **notion-importer** | `21-notion-importer.md` | opus | Import Notion page + links → generates spec_notion.md + todo_notion.md in /docs (unidirectional) |
+| **notion-importer** | `21-notion-importer.md` | sonnet | Import Notion page + links → generates spec_notion.md + todo_notion.md in /docs (unidirectional) |
 | **brigitte** | `24-brigitte.md` | sonnet | Communications bienveillantes + bidirectional Notion/Linear sync |
 | **bruce** | `25-bruce.md` | opus | Point d'entrée principal ulk - Product Manager orchestrator that starts, resumes, or accompanies any project via Godspeed diagnostic |
-| **picsou** | `26-picsou.md` | opus | Hosting cost estimator - analyzes infrastructure, compares providers, generates cost reports |
-| **steve** | `27-steve.md` | opus | Unified Apple orchestrator: audit web → API design → documentation + SwiftUI starter kit |
-| **ranma** | `31-ranma.md` | opus | Migration planner - analyzes source, plans migration to target stack |
-| **seo-auditor** | `32-seo-auditor.md` | opus | SEO & GEO audit - technical, on-page, performance, AI citations |
+| **picsou** | `26-picsou.md` | sonnet | Hosting cost estimator - analyzes infrastructure, compares providers, generates cost reports |
+| **steve** | `27-steve.md` | sonnet | Unified Apple orchestrator: audit web → API design → documentation + SwiftUI starter kit |
+| **ranma** | `31-ranma.md` | sonnet | Migration planner - analyzes source, plans migration to target stack |
+| **seo-auditor** | `32-seo-auditor.md` | sonnet | SEO & GEO audit - technical, on-page, performance, AI citations |
 | **gandalf** | `34-gandalf.md` | sonnet | Context guardian - session hygiene, discipline, context rot prevention |
-| **marketing-maestro** | `36-marketing-maestro.md` | opus | Marketing orchestrator for showcase sites: CRO, copywriting, digital presence |
+| **marketing-maestro** | `36-marketing-maestro.md` | sonnet | Marketing orchestrator for showcase sites: CRO, copywriting, digital presence |
 | **beetlejuice** | `37-beetlejuice.md` | sonnet | Markdown → Notion QA: transforms Markdown into enriched Notion databases |
 | **sensei** | `38-sensei.md` | sonnet | Learning/explaining agent: code explanations, ASCII diagrams, HTML visualizations |
 
@@ -59,11 +59,11 @@ model: opus | sonnet
 | Agent | File | Model | Purpose |
 |-------|------|-------|---------|
 | **frontend-orchestrateur** | `15-frontend/00-orchestrateur.md` | sonnet | Frontend orchestrator - coordinates all frontend agents, provides unified entry point |
-| **brique** | `15-frontend/01-brique.md` | opus | Figma OR HTML/Tailwind → shadcn/ui components (React/Vue) |
+| **brique** | `15-frontend/01-brique.md` | sonnet | Figma OR HTML/Tailwind → shadcn/ui components (React/Vue) |
 | **frontend-qa** | `15-frontend/02-frontend-qa.md` | sonnet | Unified frontend QA: 3 modes (full audit, landing page, shadcn deep audit) |
-| **visual-auditor** | `15-frontend/03-visual-auditor.md` | opus | Visual audit via Chrome DevTools MCP: screenshots, DOM/CSS, visual performance |
+| **visual-auditor** | `15-frontend/03-visual-auditor.md` | sonnet | Visual audit via Chrome DevTools MCP: screenshots, DOM/CSS, visual performance |
 | **backoffice-auditor** | `15-frontend/04-backoffice-auditor.md` | sonnet | Back Office consistency auditor: Next.js App Router + Shadcn UI, UX/UI standardization |
-| **svg-analyzer** | `15-frontend/05-svg-analyzer.md` | opus | Analyzes React/Next.js projects, inventories all pages and shadcn/ui components, generates SVG mockups via Shad2SVG API |
+| **svg-analyzer** | `15-frontend/05-svg-analyzer.md` | sonnet | Analyzes React/Next.js projects, inventories all pages and shadcn/ui components, generates SVG mockups via Shad2SVG API |
 | **pencil-generator** | `15-frontend/06-pencil-generator.md` | sonnet | Analyzes Next.js → generates .pen files with design tokens for Pencil |
 
 ### Stack Analyzers (10-analyze/)
@@ -571,18 +571,16 @@ robocop (11) → fix compilation errors
 
 ## Model Distribution
 
-- **opus** (16 agents): Complex analysis requiring deep reasoning
-  - 01-spec-writer, 05-code-auditor, 11-robocop, 14-brique, 17-code-simplifier
-  - 18-blackemperor (unified orchestrator, 4 modes)
-  - 21-notion-importer, 25-bruce, 26-picsou, 27-steve, 28-svg-analyzer
-  - 31-ranma, 32-seo-auditor, 35-visual-auditor, 36-marketing-maestro
+- **opus** (3 agents): Complex orchestration and deep reasoning where it's truly indispensable
+  - 11-robocop (deep debugging, multi-file investigation, root cause analysis)
+  - 18-blackemperor (unified orchestrator, 5 modes, parallel workflow coordination)
+  - 25-bruce (main entry point, project state machine, multi-agent routing)
 
-- **sonnet** (24 agents): Structured tasks, automation, performance optimization
-  - 00-godspeed, 02-todo-generator, 03-sync-local, 04-task-runner
-  - 06-a11y-auditor, 07-perf-auditor, 09-context-generator
+- **sonnet** (all other agents): Structured tasks, audits, automation, checklists
+  - All specialist agents (01-spec-writer, 05-code-auditor, 17-code-simplifier, etc.)
+  - All frontend agents (15-frontend/*)
   - All stack analyzers (10-analyze/*), deploy agents (11-deploy/*), test agents (12-test/*)
-  - 13-documentalist, 16-frontend-qa, 24-brigitte
-  - 33-pencil-generator, 34-gandalf, 37-beetlejuice, 38-sensei, 39-backoffice-auditor
+  - All VPS agents (agents-vps/*)
 
 ## Agent Invocation
 
