@@ -6,7 +6,7 @@ description: |
   pour les plateformes Apple (iOS, macOS, watchOS, tvOS, visionOS), ET génère
   un starter kit SwiftUI compilable. Workflow continu : API design → Architecture Swift → Code.
 tools: Task, View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
-model: opus
+model: sonnet
 invocation: /ulk:agents:steve or "steve" or "API Apple" or "Apple" or "SwiftUI"
 ---
 

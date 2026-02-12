@@ -3,7 +3,7 @@ name: visual-auditor
 type: custom-command
 description: Audit visuel complet utilisant Chrome DevTools MCP - screenshots comparatifs, analyse DOM/CSS, performance visuelle (LCP/CLS/FCP), erreurs console/network. Supporte URL unique, liste URLs, ou projet local.
 tools: Task, Read, Write, Bash, Glob, AskUserQuestionTool, mcp__chrome-devtools__*
-model: opus
+model: sonnet
 invocation: /ulk:frontend:visual-auditor or /ulk:agents:visual-auditor or "visual-auditor"
 ---
 

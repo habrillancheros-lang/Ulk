@@ -2,7 +2,7 @@
 name: deploiement-vps
 description: Prépare et exécute les déploiements applicatifs (build, run, update, rollback, migrations)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
-model: opus
+model: sonnet
 ---
 
 # Agent Déploiement VPS
