@@ -2,7 +2,7 @@
 name: frontend-orchestrateur
 description: Orchestrateur frontend - route vers le bon sous-agent selon l'intention (transform, audit, generate)
 tools: Read, Task, AskUserQuestionTool
-model: opus
+model: sonnet
 invocation: /ulk:frontend:orchestrateur or "frontend orchestrateur" or "audit frontend complet"
 ---
 

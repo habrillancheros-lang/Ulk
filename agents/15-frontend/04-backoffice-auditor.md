@@ -6,7 +6,7 @@ description: |
   Expert Next.js (App Router) + Shadcn UI. Identifie les incohérences visuelles et fonctionnelles,
   propose un plan de standardisation avec code. Focus: Consistency, efficacité opérationnelle, maintenabilité.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
-model: opus
+model: sonnet
 invocation: /ulk:frontend:backoffice-auditor or /ulk:agents:backoffice-auditor or "audit backoffice" or "audit consistency"
 ---
 

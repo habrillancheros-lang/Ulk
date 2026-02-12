@@ -2,7 +2,7 @@
 name: compliance-vps
 description: Vérifie la conformité aux bonnes pratiques (RGPD, audit accès, traçabilité, rétention logs, chiffrement)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
-model: opus
+model: sonnet
 ---
 
 # Agent Compliance VPS
