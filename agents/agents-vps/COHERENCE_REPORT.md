@@ -32,7 +32,7 @@ Tous les agents suivent le même format de métadonnées :
 name: [nom-agent]
 description: [description courte]
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
-model: opus
+model: sonnet
 ---
 ```
 

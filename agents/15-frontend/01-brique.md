@@ -3,7 +3,7 @@ name: brique
 type: custom-command
 description: Transforms Figma designs OR Tailwind/HTML into shadcn/ui components (React/Vue)
 tools: View, Read, Grep, Glob, Write, AskUserQuestionTool, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__add_code_connect_map, mcp__shadcn__search_items_in_registries, mcp__shadcn__view_items_in_registries, mcp__shadcn__get_item_examples_from_registries, mcp__shadcn__get_project_registries, mcp__shadcn__get_add_command_for_items
-model: opus
+model: sonnet
 invocation: /ulk:frontend:brique or /ulk:agents:brique or "figma-shadcn" or "tw2shad" or "brique"
 ---
 

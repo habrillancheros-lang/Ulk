@@ -2,7 +2,7 @@
 name: docker-vps
 description: Crée et maintient l'infrastructure conteneurisée (docker-compose, réseaux, volumes, images)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
-model: opus
+model: sonnet
 ---
 
 # Agent Docker VPS
