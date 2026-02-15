@@ -75,6 +75,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `31-ranma.md` - Migration planning agent: analyzes source project and generates detailed migration plan
 - `32-seo-auditor.md` - SEO & GEO audit: technical SEO, on-page, performance, and GEO (AI citations)
 - `34-gandalf.md` - Context guardian: monitors context usage, enforces session discipline, prevents context rot
+- `35-project-decomposer.md` - Project decomposer: analyzes documents (specs, PRD, briefs) and generates step-by-step Claude Code prompts in docs/prompt/
 - `36-marketing-maestro.md` - Marketing orchestrator for showcase sites: CRO, copywriting, digital presence
 - `37-beetlejuice.md` - Markdown to Notion QA: transforms Markdown into enriched Notion databases
 - `38-sensei.md` - Learning/explaining agent: explains code, generates ASCII diagrams and HTML visualizations
@@ -149,6 +150,7 @@ Bruce can route to any specialist. You can also invoke agents directly:
 /ulk:agents:brigitte           # Unified comms + Notion/Linear sync
 /ulk:agents:beetlejuice        # Markdown → Notion QA
 /ulk:agents:gandalf
+/ulk:agents:project-decomposer # Decompose project into Claude Code prompts
 /ulk:agents:sensei             # Learning/explaining agent
 /ulk:analyze:nuxt
 
@@ -346,6 +348,9 @@ Agents use `AskUserQuestionTool` for interactive information gathering and adapt
 
 # Context hygiene
 "gandalf" → health check: context %, focus, external state
+
+# Project decomposition
+"decompose" → analyze docs and generate Claude Code prompts in docs/prompt/
 
 # Learning mode
 "sensei" → interactive learning with ASCII diagrams and HTML visualizations
