@@ -11,18 +11,26 @@ use ratatui::{
 use crate::app::App;
 use crate::diagnostic::Status;
 
-// Nord theme colors
-const NORD0: Color = Color::Rgb(46, 52, 64);
-const NORD1: Color = Color::Rgb(59, 66, 82);
-const NORD3: Color = Color::Rgb(76, 86, 106);
-const NORD4: Color = Color::Rgb(216, 222, 233);
-const NORD6: Color = Color::Rgb(236, 239, 244);
-const NORD7: Color = Color::Rgb(143, 188, 187);
-const NORD8: Color = Color::Rgb(136, 192, 208);
-const NORD11: Color = Color::Rgb(191, 97, 106);
-const NORD13: Color = Color::Rgb(235, 203, 139);
-const NORD14: Color = Color::Rgb(163, 190, 140);
+// Nord theme colors - https://www.nordtheme.com/
+const NORD0: Color = Color::Rgb(46, 52, 64);   // Polar Night - Background
+const NORD1: Color = Color::Rgb(59, 66, 82);   // Polar Night - Selection
+const NORD3: Color = Color::Rgb(76, 86, 106);  // Polar Night - Borders
+const NORD4: Color = Color::Rgb(216, 222, 233); // Snow Storm - Text
+const NORD8: Color = Color::Rgb(136, 192, 208); // Frost - Blue Accent
+const NORD11: Color = Color::Rgb(191, 97, 106); // Aurora - Red Error
+const NORD13: Color = Color::Rgb(235, 203, 139); // Aurora - Yellow Warning
+const NORD14: Color = Color::Rgb(163, 190, 140); // Aurora - Green Success
 
+/// Returns the icon and color for a given status
+fn status_icon_and_color(status: &Status) -> (&'static str, Color) {
+    match status {
+        Status::Healthy => ("✓", NORD14),
+        Status::Warning => ("⚠", NORD13),
+        Status::Error => ("✗", NORD11),
+    }
+}
+
+/// Main UI rendering function - splits the screen into header, main content, and footer
 pub fn ui(f: &mut Frame, app: &mut App) {
     let chunks = Layout::default()
         .direction(Direction::Vertical)
@@ -38,18 +46,9 @@ pub fn ui(f: &mut Frame, app: &mut App) {
     render_footer(f, chunks[2]);
 }
 
+/// Renders the header with logo, status icon, and skill count
 fn render_header(f: &mut Frame, area: Rect, app: &App) {
-    let status_icon = match app.status.overall_status {
-        Status::Healthy => "✓",
-        Status::Warning => "⚠",
-        Status::Error => "✗",
-    };
-
-    let status_color = match app.status.overall_status {
-        Status::Healthy => NORD14,
-        Status::Warning => NORD13,
-        Status::Error => NORD11,
-    };
+    let (status_icon, status_color) = status_icon_and_color(&app.status.overall_status);
 
     let header = Paragraph::new(Line::from(vec![
         Span::raw("🐺 "),
@@ -76,6 +75,7 @@ fn render_header(f: &mut Frame, area: Rect, app: &App) {
     f.render_widget(header, area);
 }
 
+/// Renders the main content area - splits horizontally into categories and activity
 fn render_main(f: &mut Frame, area: Rect, app: &App) {
     let chunks = Layout::default()
         .direction(Direction::Horizontal)
@@ -89,6 +89,7 @@ fn render_main(f: &mut Frame, area: Rect, app: &App) {
     render_activity(f, chunks[1], app);
 }
 
+/// Renders the categories panel with progress bars and selection highlight
 fn render_categories(f: &mut Frame, area: Rect, app: &App) {
     let items: Vec<ListItem> = app
         .status
@@ -137,23 +138,14 @@ fn render_categories(f: &mut Frame, area: Rect, app: &App) {
     f.render_widget(list, area);
 }
 
+/// Renders the recent activity panel with timestamped events
 fn render_activity(f: &mut Frame, area: Rect, app: &App) {
     let items: Vec<ListItem> = app
         .status
         .recent_activity
         .iter()
         .map(|activity| {
-            let icon = match activity.status {
-                Status::Healthy => "✓",
-                Status::Warning => "⚠",
-                Status::Error => "✗",
-            };
-
-            let color = match activity.status {
-                Status::Healthy => NORD14,
-                Status::Warning => NORD13,
-                Status::Error => NORD11,
-            };
+            let (icon, color) = status_icon_and_color(&activity.status);
 
             let line = Line::from(vec![
                 Span::styled(activity.timestamp.clone(), Style::default().fg(NORD3)),
@@ -178,6 +170,7 @@ fn render_activity(f: &mut Frame, area: Rect, app: &App) {
     f.render_widget(list, area);
 }
 
+/// Renders the footer with keyboard shortcuts help
 fn render_footer(f: &mut Frame, area: Rect) {
     let footer = Paragraph::new(Line::from(vec![
         Span::styled("[r]", Style::default().fg(NORD8).add_modifier(Modifier::BOLD)),
