@@ -1,0 +1,15 @@
+[package]
+name = "ulk-tui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ratatui = "0.28"
+crossterm = "0.28"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+anyhow = "1"
+
+[[bin]]
+name = "ulk-tui"
+path = "src/main.rs"
