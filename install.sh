@@ -39,8 +39,8 @@ NC='\033[0m'
 # Options
 MODE="symlink"
 INSTALL_VPS=false
-
 INSTALL_TEAMS=false
+VERIFY_ONLY=false
 
 for arg in "$@"; do
     case "$arg" in
@@ -52,6 +52,30 @@ for arg in "$@"; do
             ;;
         --with-teams)
             INSTALL_TEAMS=true
+            ;;
+        --verify|-v)
+            VERIFY_ONLY=true
+            ;;
+        --help|-h)
+            cat << 'EOF'
+Usage: ./install.sh [OPTIONS]
+
+Options:
+  --global, -g       Installation globale (copie) au lieu de symlinks
+  --with-vps         Inclure les agents VPS
+  --with-teams       Activer Agent Teams (swarm multi-agents)
+  --verify, -v       Vérifier l'installation existante
+  --help, -h         Afficher cette aide
+
+Examples:
+  ./install.sh                    # Installation locale (symlinks)
+  ./install.sh --global           # Installation globale (copie)
+  ./install.sh --with-vps         # Avec agents VPS
+  ./install.sh --with-teams       # Activer Agent Teams
+  ./install.sh --verify           # Vérifier installation
+
+EOF
+            exit 0
             ;;
     esac
 done
@@ -123,6 +147,25 @@ spinner() {
 # ═══════════════════════════════════════════════════════════════
 # Main
 # ═══════════════════════════════════════════════════════════════
+
+# Mode vérification uniquement
+if [ "$VERIFY_ONLY" == "true" ]; then
+    clear
+    print_header
+    echo -e "  ${CYAN}Mode: Vérification${NC}"
+    echo ""
+
+    if [ ! -x "./diagnostic-skills.sh" ]; then
+        print_box "Erreur"
+        print_item error "Script diagnostic-skills.sh non trouvé ou non exécutable"
+        echo ""
+        echo -e "  ${DIM}→${NC} Assurez-vous d'être dans le dossier ulk/"
+        echo ""
+        exit 1
+    fi
+
+    exec ./diagnostic-skills.sh
+fi
 
 clear
 print_header
@@ -216,10 +259,23 @@ else
     print_item ok "Fichiers copiés"
 fi
 
+# Vérification post-installation
+INSTALLED_COUNT=$(find -L "$ULK_DIR/agents" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+if [ "$INSTALLED_COUNT" -gt 20 ]; then
+    print_item ok "Vérification: $INSTALLED_COUNT fichiers agents détectés"
+else
+    print_item warn "Vérification: seulement $INSTALLED_COUNT fichiers détectés (vérifiez l'installation)"
+fi
+
 # Activer Agent Teams si demandé
 if [ "$INSTALL_TEAMS" == "true" ]; then
     SETTINGS_FILE="$HOME/.claude/settings.json"
-    python3 -c "
+
+    # Vérifier que Python est disponible
+    if ! command -v python3 &> /dev/null; then
+        print_item warn "Agent Teams: python3 non trouvé, activation manuelle requise"
+    else
+        python3 -c "
 import json, os
 path = os.path.expanduser('$SETTINGS_FILE')
 try:
@@ -234,15 +290,16 @@ with open(path, 'w') as f:
     json.dump(data, f, indent=2)
     f.write('\n')
 " 2>/dev/null && print_item ok "Agent Teams activé (~/.claude/settings.json)" || print_item warn "Agent Teams: activation manuelle requise"
+    fi
 fi
 
-# Compter les commandes
-AGENT_COUNT=$(find "$COMMANDS_SOURCE/agents" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
-ANALYZE_COUNT=$(find "$COMMANDS_SOURCE/analyze" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
-DEPLOY_COUNT=$(find "$COMMANDS_SOURCE/deploy" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
-FRONTEND_COUNT=$(find "$COMMANDS_SOURCE/frontend" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
-TEST_COUNT=$(find "$COMMANDS_SOURCE/test" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
-VPS_COUNT=$(find "$COMMANDS_SOURCE/vps" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+# Compter les commandes (suivre les symlinks avec -L)
+AGENT_COUNT=$(find -L "$COMMANDS_SOURCE/agents" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+ANALYZE_COUNT=$(find -L "$COMMANDS_SOURCE/analyze" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+DEPLOY_COUNT=$(find -L "$COMMANDS_SOURCE/deploy" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+FRONTEND_COUNT=$(find -L "$COMMANDS_SOURCE/frontend" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+TEST_COUNT=$(find -L "$COMMANDS_SOURCE/test" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+VPS_COUNT=$(find -L "$COMMANDS_SOURCE/vps" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 
 print_box "Commandes installées"
 echo ""
@@ -260,18 +317,18 @@ echo ""
 
 print_box "Usage"
 echo ""
-echo -e "  ${DIM}Point d'entree${NC}   ${CYAN}/ulk:agents:bruce${NC}"
-echo -e "  ${DIM}Generer spec${NC}     ${CYAN}/ulk:agents:spec-writer${NC}"
-echo -e "  ${DIM}Fixer erreurs${NC}    ${CYAN}/ulk:agents:robocop${NC}"
-echo -e "  ${DIM}Orchestrateur${NC}    ${CYAN}/ulk:agents:blackemperor${NC}"
+echo -e "  ${DIM}Point d'entree${NC}   ${CYAN}ulk:agents:25-bruce${NC} ${DIM}ou \"bruce\"${NC}"
+echo -e "  ${DIM}Generer spec${NC}     ${CYAN}ulk:agents:spec-writer${NC}"
+echo -e "  ${DIM}Fixer erreurs${NC}    ${CYAN}ulk:agents:robocop${NC}"
+echo -e "  ${DIM}Orchestrateur${NC}    ${CYAN}ulk:agents:18-blackemperor${NC}"
 echo -e "  ${DIM}  → audit${NC}        ${DIM}\"audit-complet\"${NC}"
 echo -e "  ${DIM}  → legacy${NC}       ${DIM}\"legacy-revival\"${NC}"
 echo -e "  ${DIM}  → release${NC}      ${DIM}\"pre-release\"${NC}"
 echo -e "  ${DIM}  → ship${NC}         ${DIM}\"ship\"${NC}"
-echo -e "  ${DIM}Composants UI${NC}    ${CYAN}/ulk:frontend:brique${NC}"
-echo -e "  ${DIM}Sync Notion${NC}      ${CYAN}/ulk:agents:brigitte${NC}"
-echo -e "  ${DIM}Apprentissage${NC}    ${CYAN}/ulk:agents:sensei${NC}"
-echo -e "  ${DIM}Analyse Nuxt${NC}     ${CYAN}/ulk:analyze:nuxt${NC}"
+echo -e "  ${DIM}Composants UI${NC}    ${CYAN}ulk:frontend:brique${NC}"
+echo -e "  ${DIM}Sync Notion${NC}      ${CYAN}ulk:agents:24-brigitte${NC}"
+echo -e "  ${DIM}Apprentissage${NC}    ${CYAN}ulk:agents:sensei${NC}"
+echo -e "  ${DIM}Analyse Nuxt${NC}     ${CYAN}ulk:analyze:nuxt${NC}"
 if [ "$INSTALL_TEAMS" == "true" ]; then
 echo -e "  ${DIM}Agent Teams${NC}      ${GREEN}activé${NC} ${DIM}(swarm multi-agents)${NC}"
 fi
@@ -286,6 +343,9 @@ echo ""
 if [ "$MODE" == "symlink" ]; then
     echo -e "  ${DIM}Mise à jour:${NC} git pull"
 else
-    echo -e "  ${DIM}Mise à jour:${NC} /ulk:update"
+    echo -e "  ${DIM}Mise à jour:${NC} ulk:update"
 fi
+echo ""
+echo -e "  ${DIM}Vérifier:${NC}    ./diagnostic-skills.sh"
+echo -e "  ${DIM}Aide:${NC}        ${CYAN}CLAUDE.md${NC} ${DIM}→ Skill Invocation Reference${NC}"
 echo ""
