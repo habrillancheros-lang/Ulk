@@ -137,8 +137,30 @@ The uninstaller removes:
 
 Once installed, invoke the main entry point anywhere:
 ```
-/ulk:agents:bruce              # Main entry point — start, resume, or manage any project
+/ulk:agents:25-bruce           # Main entry point — start, resume, or manage any project
 ```
+
+**Note**: Le nom exact du skill est `ulk:agents:25-bruce` (avec le préfixe numérique). Vous pouvez aussi invoquer via langage naturel : "bruce", "lance bruce", etc.
+
+#### Référence Rapide des Skills
+
+| Agent | Skill Name (exact) | Invocation Naturelle |
+|-------|-------------------|----------------------|
+| **Bruce** | `ulk:agents:25-bruce` | "bruce", "ulk" |
+| **Godspeed** | `ulk:agents:00-godspeed` | "diagnostic", "où commencer" |
+| **Spec Writer** | `ulk:agents:spec-writer` | "génère spec", "documentation" |
+| **Todo Generator** | `ulk:agents:todo-generator` | "créer todo", "liste de tâches" |
+| **Task Runner** | `ulk:agents:04-task-runner` | "prochaine tâche", "continuer" |
+| **Robocop** | `ulk:agents:robocop` | "fix this error", "répare ça" |
+| **Blackemperor** | `ulk:agents:18-blackemperor` | "audit complet", "pre-release" |
+| **Code Auditor** | `ulk:agents:05-code-auditor` | "audit code" |
+| **A11y Auditor** | `ulk:agents:06-a11y-auditor` | "audit accessibilité" |
+| **Perf Auditor** | `ulk:agents:perf-auditor` | "audit performance" |
+| **Brigitte** | `ulk:agents:24-brigitte` | "sync notion", "sync linear" |
+| **Steve** | `ulk:agents:27-steve` | "API mobile", "SwiftUI" |
+| **Gandalf** | `ulk:agents:gandalf` | "context check", "hygiene" |
+| **Picsou** | `ulk:agents:picsou` | "coûts hébergement" |
+| **Sensei** | `ulk:agents:sensei` | "explique ce code" |
 
 Bruce can route to any specialist. You can also invoke agents directly:
 ```
