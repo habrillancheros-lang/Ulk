@@ -2,6 +2,15 @@ use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use std::process::Command;
 
+// Thresholds for overall health status
+const HEALTHY_THRESHOLD: usize = 50;
+const WARNING_THRESHOLD: usize = 20;
+
+// Category health thresholds (as percentages)
+const CATEGORY_HEALTHY_PERCENT: usize = 70;
+const CATEGORY_WARNING_PERCENT: usize = 30;
+
+/// Result of a diagnostic scan of the ulk installation
 #[derive(Debug, Serialize, Deserialize)]
 pub struct DiagnosticResult {
     pub overall_status: Status,
@@ -10,6 +19,7 @@ pub struct DiagnosticResult {
     pub recent_activity: Vec<Activity>,
 }
 
+/// Health status indicator
 #[derive(Debug, Serialize, Deserialize)]
 pub enum Status {
     Healthy,
@@ -17,6 +27,7 @@ pub enum Status {
     Error,
 }
 
+/// Represents a category of skills (agents, frontend, etc.)
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Category {
     pub name: String,
@@ -25,6 +36,7 @@ pub struct Category {
     pub status: Status,
 }
 
+/// Represents a recent activity event
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Activity {
     pub timestamp: String,
@@ -32,8 +44,11 @@ pub struct Activity {
     pub message: String,
 }
 
+/// Runs a diagnostic scan of the ulk installation
+///
+/// Counts skills in ~/.claude/commands/ulk/* and determines health status
 pub fn run_diagnostic() -> Result<DiagnosticResult> {
-    // Run the actual diagnostic script
+    // Count agents in the main directory
     let output = Command::new("bash")
         .arg("-c")
         .arg("find -L ~/.claude/commands/ulk/agents -name '*.md' 2>/dev/null | wc -l")
@@ -44,10 +59,10 @@ pub fn run_diagnostic() -> Result<DiagnosticResult> {
         .parse::<usize>()
         .unwrap_or(0);
 
-    // Check if installation is healthy
-    let overall_status = if skills_count > 50 {
+    // Determine overall health status based on skill count
+    let overall_status = if skills_count > HEALTHY_THRESHOLD {
         Status::Healthy
-    } else if skills_count > 20 {
+    } else if skills_count > WARNING_THRESHOLD {
         Status::Warning
     } else {
         Status::Error
@@ -61,13 +76,14 @@ pub fn run_diagnostic() -> Result<DiagnosticResult> {
             max: 59,
             status: if skills_count >= 50 { Status::Healthy } else { Status::Warning },
         },
-        get_category_count("frontend", 10),
-        get_category_count("analyze", 10),
-        get_category_count("deploy", 10),
-        get_category_count("test", 10),
+        get_category_count("Frontend", "frontend", 10),
+        get_category_count("Analyze", "analyze", 10),
+        get_category_count("Deploy", "deploy", 10),
+        get_category_count("Test", "test", 10),
     ];
 
-    // Mock recent activity
+    // TODO: Replace with real activity data from ulk logs
+    // Mock recent activity (temporary)
     let recent_activity = vec![
         Activity {
             timestamp: "10:42".to_string(),
@@ -99,12 +115,13 @@ pub fn run_diagnostic() -> Result<DiagnosticResult> {
     })
 }
 
-fn get_category_count(category: &str, max: usize) -> Category {
+/// Counts skills in a specific category directory and determines its health
+fn get_category_count(display_name: &str, dir_name: &str, max: usize) -> Category {
     let output = Command::new("bash")
         .arg("-c")
         .arg(format!(
             "find -L ~/.claude/commands/ulk/{} -name '*.md' 2>/dev/null | wc -l",
-            category
+            dir_name
         ))
         .output();
 
@@ -117,16 +134,16 @@ fn get_category_count(category: &str, max: usize) -> Category {
         0
     };
 
-    let status = if count >= max * 7 / 10 {
+    let status = if count >= max * CATEGORY_HEALTHY_PERCENT / 100 {
         Status::Healthy
-    } else if count >= max * 3 / 10 {
+    } else if count >= max * CATEGORY_WARNING_PERCENT / 100 {
         Status::Warning
     } else {
         Status::Error
     };
 
     Category {
-        name: category.to_string(),
+        name: display_name.to_string(),
         count,
         max,
         status,
