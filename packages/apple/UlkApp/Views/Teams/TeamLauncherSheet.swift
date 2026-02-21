@@ -37,6 +37,13 @@ struct TeamLauncherSheet: View {
                 .foregroundStyle(Color.accentColor)
             Text("Launch Agent Team")
                 .font(.system(size: DS.Font.title, weight: .semibold))
+            Text("Beta")
+                .font(.system(size: DS.Font.tiny, weight: .bold))
+                .foregroundStyle(.orange)
+                .padding(.horizontal, DS.Spacing.xs)
+                .padding(.vertical, DS.Spacing.xxs)
+                .background(.orange.opacity(0.15))
+                .cornerRadius(DS.Radius.sm)
             Spacer()
             Button { dismiss() } label: {
                 Image(systemName: "xmark.circle.fill")
@@ -145,13 +152,18 @@ struct TeamLauncherSheet: View {
     // MARK: - Footer
 
     private var sheetFooter: some View {
-        HStack {
-            Button("Cancel") { dismiss() }
-                .keyboardShortcut(.cancelAction)
+        VStack(spacing: DS.Spacing.sm) {
+            Text("Requires Agent Teams: install.sh --with-teams")
+                .font(.system(size: DS.Font.tiny))
+                .foregroundStyle(.secondary)
 
-            Spacer()
+            HStack {
+                Button("Cancel") { dismiss() }
+                    .keyboardShortcut(.cancelAction)
 
-            Button {
+                Spacer()
+
+                Button {
                 guard let template = selectedTemplate else { return }
                 launchTeam(template)
                 dismiss()
@@ -166,6 +178,7 @@ struct TeamLauncherSheet: View {
             .buttonStyle(.borderedProminent)
             .disabled(selectedTemplate == nil)
             .keyboardShortcut(.defaultAction)
+            }
         }
         .padding(DS.Spacing.lg)
     }
