@@ -33,6 +33,13 @@ struct UlkApp: App {
                     NotificationCenter.default.post(name: .cancelProcess, object: nil)
                 }
                 .keyboardShortcut(".", modifiers: .command)
+
+                Divider()
+
+                Button("Launch Agent Team...") {
+                    NotificationCenter.default.post(name: .showTeams, object: nil)
+                }
+                .keyboardShortcut("t", modifiers: [.command, .shift])
             }
 
             CommandGroup(after: .sidebar) {
@@ -77,4 +84,5 @@ extension Notification.Name {
     static let showEditor = Notification.Name("ulk.showEditor")
     static let showProject = Notification.Name("ulk.showProject")
     static let showTerminal = Notification.Name("ulk.showTerminal")
+    static let showTeams = Notification.Name("ulk.showTeams")
 }

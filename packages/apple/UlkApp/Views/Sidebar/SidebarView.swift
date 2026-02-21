@@ -55,6 +55,9 @@ struct SidebarView: View {
         .sheet(isPresented: $showTeamLauncher) {
             TeamLauncherSheet(chatVM: chatVM)
         }
+        .onReceive(NotificationCenter.default.publisher(for: .showTeams)) { _ in
+            showTeamLauncher = true
+        }
     }
 
     // MARK: - Sections
