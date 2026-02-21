@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "3.1.0",
-    "totalCommands": 62,
+    "totalCommands": 63,
     "lastUpdated": "2026-02-21"
   },
   "categories": [
@@ -137,6 +137,11 @@
           "name": "sensei",
           "description": "Mode apprentissage : explique le code, diagrammes ASCII, visualisations HTML interactives",
           "icon": "brain"
+        },
+        {
+          "name": "kanban-converter",
+          "description": "Convertit tout todo.md vers format Monoboard Kanban : détecte le format source, mappe vers colonnes Kanban, génère IDs PREFIX-NNN, backup + dry-run",
+          "icon": "list-checks"
         },
         {
           "name": "astride",
