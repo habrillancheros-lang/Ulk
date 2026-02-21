@@ -50,6 +50,7 @@ Options disponibles :
 | `code-simplifier` | Simplifie et réduit la complexité |
 | `a11y-auditor` | Audit accessibilité WCAG 2.1/2.2 |
 | `perf-auditor` | Audit performance et Core Web Vitals |
+| `2b3` | Routine fin de session : vérif code → docs → todo → simplify → commit |
 | `context-generator` | Génère llm.txt pour onboarding LLM |
 | `robocop` | Détective et fixeur d'erreurs (all types) |
 | `documentalist` | Gère et organise le dossier /docs |
