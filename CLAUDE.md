@@ -91,6 +91,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `15-frontend/04-backoffice-auditor.md` - Back Office consistency auditor: Next.js (App Router) + Shadcn UI expert, audits UX/UI coherence, proposes standardization plans
 - `15-frontend/05-svg-analyzer.md` - Analyzes React/Next.js projects, inventories pages and shadcn/ui components, generates SVG
 - `15-frontend/06-pencil-generator.md` - Next.js to Pencil: analyzes pages, layouts, generates .pen files with design tokens
+- `15-frontend/07-shadcn-migrator.md` - **shadcn/ui migration planner**: analyzes URL + local codebase, inventories existing UI components, generates prioritized migration plan to pure shadcn/ui
 - `15-frontend/checklists/` - Reference checklists (UX, UI, Tailwind, shadcn, code) for comprehensive frontend QA
 - `15-frontend/design-system/` - Design system rules documentation: Figma → Tailwind/shadcn token mapping for exact conversion
 
@@ -186,6 +187,7 @@ Bruce can route to any specialist. You can also invoke agents directly:
 /ulk:frontend:backoffice       # Back Office consistency (Next.js + Shadcn)
 /ulk:frontend:svg              # SVG analyzer
 /ulk:frontend:pencil           # Next.js → Pencil .pen files
+/ulk:frontend:shadcn-migrator  # URL + code → plan migration shadcn/ui
 ```
 
 The `commands/` directory contains the installable version of agents formatted for Claude Code Custom Commands.

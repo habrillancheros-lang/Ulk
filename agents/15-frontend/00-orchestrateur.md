@@ -20,6 +20,7 @@ Orchestrateur léger pour la famille d'agents frontend. Détecte l'intention de 
 | **backoffice-auditor** | `agents/15-frontend/04-backoffice-auditor.md` | Audit cohérence Back Office |
 | **svg-analyzer** | `agents/15-frontend/05-svg-analyzer.md` | Génération SVG mockups |
 | **pencil-generator** | `agents/15-frontend/06-pencil-generator.md` | Next.js → .pen files |
+| **shadcn-migrator** | `agents/15-frontend/07-shadcn-migrator.md` | URL + code → plan migration shadcn/ui |
 
 ## Détection d'intention
 
@@ -33,6 +34,7 @@ Orchestrateur léger pour la famille d'agents frontend. Détecte l'intention de 
 | audit backoffice, audit bo, back office | **backoffice-auditor** (04) | backoffice |
 | svg, maquette, mockup, inventaire composants | **svg-analyzer** (05) | generate |
 | pencil, .pen, pen files | **pencil-generator** (06) | generate |
+| migration shadcn, convertir shadcn, plan migration UI, url→shadcn | **shadcn-migrator** (07) | analyze + plan |
 | **audit complet frontend** | **Workflow parallèle** | 02 + 03 + 04 |
 
 ## Workflow
