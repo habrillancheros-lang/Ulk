@@ -295,6 +295,16 @@ Generate report in docs/audits/audit-perf-YYYYMMDD.md.
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
+#### 2b3 (08) — Checkpoint fin de session
+
+```
+Task tool → subagent_type: "general-purpose"
+Prompt: "Read agents/08-2b3.md then follow its instructions
+to run the end-of-session checkpoint:
+verify code (git diff scope only), update docs, update todo, simplify, commit.
+Non-interactive — work autonomously."
+```
+
 #### seo-auditor (32) — SEO & GEO
 
 ```
@@ -733,6 +743,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "explique-moi [X]" / "c'est quoi [X] ?" / "comment ça marche ?" | **Learn** | Mode Sensei → explication avec diagrammes |
 | "combien ça coûte ?" / "hosting ?" | **Costs** | Lancer picsou |
 | "synchro" / "pousse sur Notion" / "update Linear" | **Sync** | Lancer brigitte |
+| "checkpoint" / "on commit" / "wrap up" / "c'est bon" / "fin de session" / "je ferme" | **Checkpoint** | Lancer 2b3 — routine de fin de session (vérif + docs + todo + simplification + commit) |
 | "c'est nul" / "sois honnête" / "roast" / "critique" | **Roast** | Lancer astride mode=roast |
 | "astride" / "snob" / "avis d'expert" | **Review snob** | Lancer astride mode=review |
 | "consultant" / "McKinsey" / "combien de consultants" | **Parodie** | Lancer astride mode=consultant |
@@ -794,6 +805,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `notion import` | notion-importer (21) | Import depuis Notion |
 | `md to notion` | beetlejuice (37) | Markdown → Notion |
 | `astride` | astride (40) | Revue de code snob |
+| `checkpoint` | 2b3 (08) | Routine fin de session : vérif + docs + todo + simplify + commit |
 | `roast` | astride (40) mode=roast | Critique sans filtre |
 | `consultant` | astride (40) mode=consultant | Parodie McKinsey |
 
@@ -822,6 +834,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | **Intégrations** | sync-local (03), brigitte (24), notion-importer (21), beetlejuice (37) |
 | **Utilitaires** | context-generator (09), documentalist (13), picsou (26), ranma (31), svg-analyzer (28), pencil-generator (33) |
 | **Analyseurs** | analyze:nuxt, analyze:next, analyze:astro, analyze:swiftui, analyze:spip (10) |
+| **Checkpoint** | 2b3 (08) |
 | **Hygiène** | gandalf (34), sensei (38) |
 | **Reality Check** | astride (40) |
 

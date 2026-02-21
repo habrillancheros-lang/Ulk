@@ -63,6 +63,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `05-code-auditor.md` - Performs code quality and architecture audits
 - `06-a11y-auditor.md` - Performs WCAG 2.1/2.2 accessibility audits
 - `07-perf-auditor.md` - Performs performance audits (Core Web Vitals, bundle analysis, etc.)
+- `08-2b3.md` - End-of-session checkpoint (non-interactive): verify code → update docs → update todo → simplify → commit. Works on git diff only.
 - `09-context-generator.md` - Generates llm.txt snapshot (15K chars max)
 - `11-robocop.md` - Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues
 - `13-documentalist.md` - Manages /docs folder (organize, clean, validate frontmatter)
@@ -156,6 +157,7 @@ Once installed, invoke the main entry point anywhere:
 | **Code Auditor** | `ulk:agents:05-code-auditor` | "audit code" |
 | **A11y Auditor** | `ulk:agents:06-a11y-auditor` | "audit accessibilité" |
 | **Perf Auditor** | `ulk:agents:perf-auditor` | "audit performance" |
+| **2b3** | `ulk:agents:2b3` | "checkpoint", "on commit", "wrap up", "fin de session" |
 | **Brigitte** | `ulk:agents:24-brigitte` | "sync notion", "sync linear" |
 | **Steve** | `ulk:agents:27-steve` | "API mobile", "SwiftUI" |
 | **Gandalf** | `ulk:agents:gandalf` | "context check", "hygiene" |
