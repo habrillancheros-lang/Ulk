@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": "3.1.0",
-    "totalCommands": 61,
-    "lastUpdated": "2026-02-06"
+    "totalCommands": 62,
+    "lastUpdated": "2026-02-21"
   },
   "categories": [
     {
@@ -62,6 +62,11 @@
           "name": "perf-auditor",
           "description": "Audit de performance et Core Web Vitals",
           "icon": "gauge"
+        },
+        {
+          "name": "2b3",
+          "description": "Checkpoint fin de session : vérif code (git diff) → docs → todo → simplify → commit",
+          "icon": "check-circle"
         },
         {
           "name": "notion-importer",
@@ -452,6 +457,15 @@
       "icon": "bot",
       "steps": [
         "/ulk:agents:bruce"
+      ]
+    },
+    {
+      "id": "end-of-session",
+      "name": "Fin de session",
+      "description": "Checkpoint rapide : verif code, docs, todo, simplify, commit",
+      "icon": "check-circle",
+      "steps": [
+        "/ulk:agents:2b3"
       ]
     }
   ],
