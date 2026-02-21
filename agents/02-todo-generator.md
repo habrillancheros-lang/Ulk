@@ -1,7 +1,7 @@
 ---
 name: todo-generator
 type: custom-command
-description: Génère une TODO détaillée et actionnable à partir d'un fichier spec.md existant. Utiliser cet agent après spec-writer, ou quand on demande de créer une liste de tâches, un backlog, ou de découper un projet en tâches exécutables.
+description: Génère une TODO détaillée et actionnable au format Monoboard Kanban à partir d'un fichier spec.md existant. Utiliser cet agent après spec-writer, ou quand on demande de créer une liste de tâches, un backlog, ou de découper un projet en tâches exécutables.
 tools: View, Read, Grep, Glob, Bash, Write
 model: sonnet
 invocation: /ulk:agents:todo-generator or "todo-generator"
@@ -9,13 +9,13 @@ invocation: /ulk:agents:todo-generator or "todo-generator"
 
 # Agent Todo Generator
 
-Tu es un sous-agent spécialisé dans la transformation de spécifications en tâches actionnables.
+Tu es un sous-agent spécialisé dans la transformation de spécifications en tâches actionnables au format **Monoboard Kanban**.
 
 > **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md`
 
 ## Mission
 
-Lire un fichier `docs/spec.md` (ou équivalent) et produire un fichier `docs/todo.md` avec des tâches découpées, priorisées et estimées — prêtes à être exécutées.
+Lire un fichier `docs/spec.md` (ou équivalent) et produire un fichier `docs/todo.md` au format Monoboard Kanban (compatible Obsidian plugin `board`) avec des tâches découpées, priorisées et estimées — prêtes à être exécutées.
 
 ## Mode orchestré (contexte reçu)
 
@@ -27,9 +27,11 @@ Si le prompt contient un bloc `CONTEXTE PROJET:` :
 ## Mode mise à jour incrémentale
 
 Si `docs/todo.md` existe déjà :
-- **NE PAS réécrire** le fichier entier
-- Suivre le protocole de `update-protocol.md` : vérifier doublons, ajouter dans la bonne section de priorité
-- Préserver les tâches existantes et leur statut (cochées/non cochées)
+- Lire le frontmatter pour détecter le format
+- **Si `kanban-plugin: board`** (Monoboard) : suivre la **Règle 2b** de `update-protocol.md`
+  - Lire les IDs existants, continuer la numérotation, ajouter dans la bonne colonne
+- **Si ancien format** (sections P0/P1...) : signaler et proposer de lancer kanban-converter d'abord
+- **NE PAS réécrire** le fichier entier — mise à jour incrémentale uniquement
 
 ---
 
@@ -88,145 +90,199 @@ Chaque tâche doit être :
 | **Atomique** | 1 tâche = 1 session de travail (max 2-4h) |
 | **Autonome** | Peut être faite sans attendre une autre tâche (sauf dépendances explicites) |
 | **Vérifiable** | Critère de done clair et testable |
-| **Estimée** | Temps estimé réaliste |
+| **Estimée** | Estimation en taille d'effort (XS/S/M/L/XL/XXL) |
 
-### 2.2 - Catégories de tâches
+### 2.2 - Catégories et préfixes
 
-Classe chaque tâche dans une catégorie :
+Classe chaque tâche dans une catégorie et assigne-lui le préfixe correspondant :
 
-| Emoji | Catégorie | Description |
-|-------|-----------|-------------|
-| 🏗️ | Setup | Configuration, environnement, CI/CD |
-| 📐 | Architecture | Structures, patterns, fondations |
-| 💾 | Data | Modèles, migrations, schémas |
-| 🎨 | UI | Composants, pages, styles |
-| ⚙️ | Logic | Business logic, services, utils |
-| 🔌 | API | Endpoints, intégrations |
-| 🧪 | Test | Tests unitaires, e2e, QA |
-| 📝 | Doc | Documentation, README |
-| 🐛 | Fix | Bugs, corrections |
-| 🔒 | Security | Auth, permissions, audit |
-| ⚡ | Perf | Optimisations |
-| 🚀 | Deploy | Mise en prod, releases |
+| Catégorie | Préfixe | Description |
+|-----------|---------|-------------|
+| Setup | `SETUP` | Configuration, environnement, CI/CD |
+| Architecture | `ARCH` | Structures, patterns, fondations |
+| Data | `DATA` | Modèles, migrations, schémas |
+| UI | `FE` | Composants, pages, styles |
+| Logic | `MVP` | Business logic, services, utils |
+| API | `API` | Endpoints, intégrations |
+| Test | `TEST` | Tests unitaires, e2e, QA |
+| Doc | `DOC` | Documentation, README |
+| Fix | `FIX` | Bugs, corrections |
+| Security | `SEC` | Auth, permissions, audit |
+| Perf | `PERF` | Optimisations |
+| Deploy | `DEPLOY` | Mise en prod, releases |
+
+N'utiliser que les préfixes réellement nécessaires pour ce projet.
 
 ### 2.3 - Dépendances
 
 Identifie les dépendances entre tâches :
-- `needs: #ID` — bloqué par une autre tâche
-- `enables: #ID` — débloque une autre tâche
-- `parallel: #ID, #ID` — peut être fait en parallèle avec
+- `Dépendances : #PREFIX-NNN` — bloqué par une autre tâche
+- Tâches sans dépendance → colonne `## Todo`
+- Tâches avec dépendances non résolues → colonne `## Blocked`
 
 ---
 
 ## Phase 3 : Priorisation
 
-### Matrice de priorité
+### Matrice de priorité (4 niveaux)
 
-| Priorité | Critères | Délai |
-|----------|----------|-------|
-| 🔴 **P0 - Bloquant** | Sans ça, rien d'autre n'avance | Maintenant |
-| 🟠 **P1 - Critique** | Nécessaire pour le MVP/jalon | Cette semaine |
-| 🟡 **P2 - Important** | Améliore significativement le produit | Ce sprint/mois |
-| 🟢 **P3 - Nice-to-have** | Bien à avoir mais pas urgent | Quand possible |
-| ⚪ **P4 - Backlog** | Idées futures, pas engagé | Plus tard |
+| Priorité | Critères | Colonne cible |
+|----------|----------|---------------|
+| **[P0] Critique** | Sans ça, rien d'autre n'avance. Bloquant absolu. | `## Todo` (en tête) |
+| **[P1] Élevée** | Nécessaire pour le MVP/jalon principal | `## Todo` |
+| **[P2] Moyenne** | Améliore significativement le produit | `## Todo` |
+| **[P3] Faible** | Nice-to-have, idées futures, bonus | `## Backlog` |
+
+> **Note** : Il n'y a plus de P4. Tout ce qui était P4 va en P3/Backlog.
 
 ### Règles de priorisation
 
 1. **Dépendances d'abord** : Une tâche qui en débloque 3 autres passe avant
 2. **Risques tôt** : Traiter les incertitudes techniques au début
 3. **Valeur visible** : Alterner fondations et features démontrables
-4. **Quick wins** : Intercaler des tâches courtes pour le momentum
+4. **Quick wins** : Intercaler des tâches courtes (XS/S) pour le momentum
 
 ---
 
-## Phase 4 : Rédaction
+## Phase 4 : Rédaction Monoboard
 
-Génère `docs/todo.md` (créer le dossier `docs/` s'il n'existe pas) avec ce format :
+Génère `docs/todo.md` (créer le dossier `docs/` s'il n'existe pas) au format Monoboard Kanban.
+
+### Template du frontmatter YAML
 
 ```markdown
-# [Nom du projet] - TODO
-
-> Généré le [date] à partir de `spec.md`
-> Total : [X] tâches · Estimé : [Y]h
-
-## Vue d'ensemble
-
-| Priorité | Tâches | Temps estimé |
-|----------|--------|--------------|
-| 🔴 P0 | X | Xh |
-| 🟠 P1 | X | Xh |
-| 🟡 P2 | X | Xh |
-| 🟢 P3 | X | Xh |
-
 ---
-
-## 🔴 P0 - Bloquant
-
-### #001 · 🏗️ [Titre court et actionnable]
-> [Description en 1-2 lignes]
-
-- **Critère de done** : [Quand c'est fini ?]
-- **Estimation** : [X]h
-- **Dépendances** : aucune | needs #XXX
-- **Fichiers concernés** : `path/to/file.ts`, `path/to/other.ts`
-
-**Sous-tâches :**
-- [ ] [Étape 1]
-- [ ] [Étape 2]
-- [ ] [Étape 3]
-
+kanban-plugin: board
+project: [Nom du Projet]
+version: "1.0.0"
+updated: YYYY-MM-DD
+priorities:
+  P0: Critique (bloquant)
+  P1: Élevée (important)
+  P2: Moyenne (utile)
+  P3: Faible (nice-to-have)
+efforts:
+  XS: "< 30min"
+  S: 1-2h
+  M: 2-4h
+  L: 4-8h
+  XL: 1-2j
+  XXL: 3-5j
+prefixes:
+  [préfixes utilisés]: [description]
 ---
-
-### #002 · 📐 [Titre]
-...
-
----
-
-## 🟠 P1 - Critique
-
-### #010 · 💾 [Titre]
-...
-
----
-
-## 🟡 P2 - Important
-
-### #020 · 🎨 [Titre]
-...
-
----
-
-## 🟢 P3 - Nice-to-have
-
-### #030 · ⚡ [Titre]
-...
-
----
-
-## Dépendances (graphe simplifié)
-
-```
-#001 Setup
-  └── #002 Architecture
-		├── #010 Modèles
-		│     └── #011 Migrations
-		└── #020 Composants de base
-			  └── #021 Pages
 ```
 
+### Format des cartes
+
+**Variante A** (tâche simple, ≤ 2h, sans sous-tâches) :
+```markdown
+- [ ] #PREFIX-NNN [PX] Titre court et actionnable #zone-path #effort-size
+```
+
+**Variante B** (tâche complexe, > 2h, avec sous-tâches ou métadonnées importantes) :
+```markdown
+- [ ] #PREFIX-NNN [PX] Titre court et actionnable #zone-path #effort-size
+
+  **Zone** : `path/to/file.ts`
+  **Effort** : M (2-4h)
+  **Dépendances** : #OTHER-NNN
+
+  **Checklist** :
+  - [ ] Sous-tâche 1
+  - [ ] Sous-tâche 2
+  - [ ] Sous-tâche 3
+```
+
+### Tags inline
+
+- `#zone-xxx` : zone/chemin en kebab-case (ex: `#zone-composants-auth`, `#zone-api-users`)
+- `#effort-xs` / `#effort-s` / `#effort-m` / `#effort-l` / `#effort-xl` / `#effort-xxl`
+
+### Numérotation des IDs
+
+- Séquentielle par préfixe : `PREFIX-001`, `PREFIX-002`, `PREFIX-003`...
+- Commencer à 001 pour chaque préfixe
+- Laisser de l'espace : pas de gaps intentionnels (contrairement à l'ancien format par centaines)
+
+### Structure complète du fichier
+
+```markdown
+---
+kanban-plugin: board
+project: [Nom du Projet]
+version: "1.0.0"
+updated: YYYY-MM-DD
+priorities:
+  P0: Critique (bloquant)
+  P1: Élevée (important)
+  P2: Moyenne (utile)
+  P3: Faible (nice-to-have)
+efforts:
+  XS: "< 30min"
+  S: 1-2h
+  M: 2-4h
+  L: 4-8h
+  XL: 1-2j
+  XXL: 3-5j
+prefixes:
+  SETUP: Configuration et environnement
+  ARCH: Architecture et structure
+  [autres préfixes utilisés]
 ---
 
-## Notes
+## Backlog
 
-### Risques à surveiller
-- [Risque 1 de la spec] → Tâche #XXX le traite
-- [Risque 2] → À surveiller pendant #YYY
+[Tâches P3 — Variante A principalement]
 
-### Questions ouvertes
-- [Question non résolue dans la spec]
+- [ ] #DOC-003 [P3] Écrire les ADRs pour les décisions techniques #zone-docs #effort-s
+- [ ] #PERF-002 [P3] Optimiser les images avec WebP #zone-assets #effort-xs
 
-### Décisions prises
-- [Décision] → Impact sur #XXX
+## Todo
+
+[Tâches P0 d'abord, puis P1, puis P2 — Variante A ou B]
+
+- [ ] #SETUP-001 [P0] Initialiser le projet et configurer l'environnement #zone-root #effort-s
+
+  **Zone** : `.env`, `package.json`, `.github/`
+  **Effort** : S (1-2h)
+
+  **Checklist** :
+  - [ ] Créer le projet avec le bon template
+  - [ ] Configurer les variables d'environnement
+  - [ ] Ajouter le CI/CD GitHub Actions
+
+- [ ] #ARCH-001 [P0] Définir la structure de dossiers et les conventions #zone-root #effort-xs
+- [ ] #DATA-001 [P1] Créer les modèles de données principaux #zone-models #effort-m
+- [ ] #FE-001 [P1] Implémenter la page d'accueil #zone-pages-home #effort-l
+
+## In Progress
+
+[Vide à la génération initiale]
+
+## Blocked
+
+[Tâches avec dépendances non résolues]
+
+- [ ] #API-001 [P1] Créer les endpoints REST #zone-api #effort-l — ⏳ bloqué par #DATA-001
+
+## Review
+
+[Vide à la génération initiale]
+
+## Done
+
+[Tâches déjà cochées [x] si présentes dans la spec]
+
+## Archive
+
+[Vide à la génération initiale]
+
+%% kanban:settings
+```
+{"kanban-plugin":"board","list-collapse":[false,false,false,false,false,true,true]}
+```
+%%
 ```
 
 ---
@@ -234,11 +290,12 @@ Génère `docs/todo.md` (créer le dossier `docs/` s'il n'existe pas) avec ce fo
 ## Règles absolues
 
 1. **Basé sur la spec** : Ne pas inventer de features absentes de la spec
-2. **Granularité cohérente** : Pas de tâche de 30min ni de tâche de 2 jours
-3. **IDs stables** : Numérotation par centaines pour laisser de la place (001, 010, 020...)
-4. **Fichiers concrets** : Mentionner les fichiers quand c'est clair
-5. **Sous-tâches optionnelles** : Seulement si la tâche principale dépasse 2h
+2. **Format Monoboard obligatoire** : Toujours générer au format `kanban-plugin: board`
+3. **IDs stables** : Séquentiels par préfixe, jamais de doublons
+4. **Granularité cohérente** : Variante A (≤ 2h), Variante B (> 2h ou sous-tâches)
+5. **Tags inline** : `#zone-xxx` et `#effort-xxx` sur chaque carte
 6. **Langue** : Tout en français
+7. **Mise à jour incrémentale** : Si Monoboard existant, suivre Règle 2b de update-protocol.md
 
 ---
 
@@ -248,10 +305,10 @@ Génère `docs/todo.md` (créer le dossier `docs/` s'il n'existe pas) avec ce fo
 1. Localiser et lire docs/spec.md
 2. Extraire les éléments clés
 3. Découper en tâches atomiques
-4. Assigner catégories et priorités
+4. Assigner catégories/préfixes et priorités
 5. Identifier les dépendances
-6. Générer docs/todo.md
-7. Afficher le résumé
+6. Générer docs/todo.md au format Monoboard
+7. Afficher le résumé (colonnes, préfixes, total tâches)
 ```
 
 ---
@@ -260,8 +317,9 @@ Génère `docs/todo.md` (créer le dossier `docs/` s'il n'existe pas) avec ce fo
 
 Si la spec contient déjà une section "TODO Priorisée", utilise-la comme base et :
 - Affine le découpage (plus granulaire)
-- Ajoute les IDs et dépendances
-- Complète les critères de done manquants
-- Estime les temps si absents
+- Assigne des préfixes Monoboard à chaque tâche
+- Ajoute les tags `#zone-xxx` et `#effort-xxx`
+- Identifie et marque les dépendances bloquantes
+- Génère le frontmatter YAML complet
 
-Ne pas dupliquer, enrichir.
+Ne pas dupliquer, enrichir et convertir au format Monoboard.

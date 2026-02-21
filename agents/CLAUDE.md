@@ -31,7 +31,7 @@ model: opus | sonnet
 |-------|------|-------|---------|
 | **godspeed** | `00-godspeed.md` | sonnet | Entry point - analyzes project state and suggests relevant agents/actions |
 | **spec-writer** | `01-spec-writer.md` | sonnet | Analyze projects and generate spec.md (all stacks) |
-| **todo-generator** | `02-todo-generator.md` | sonnet | Convert spec.md into actionable todo.md |
+| **todo-generator** | `02-todo-generator.md` | sonnet | Convert spec.md into actionable todo.md in Monoboard Kanban format (kanban-plugin: board, PREFIX-NNN IDs, effort/zone tags) |
 | **sync-local** | `03-sync-local.md` | sonnet | Sync LOCAL documentation (spec, CLAUDE, README) |
 | **task-runner** | `04-task-runner.md` | sonnet | Execute tasks from todo.md with progress tracking |
 | **code-auditor** | `05-code-auditor.md` | sonnet | Comprehensive code audit (quality, security, architecture) |
@@ -50,6 +50,7 @@ model: opus | sonnet
 | **steve** | `27-steve.md` | sonnet | Unified Apple orchestrator: audit web → API design → documentation + SwiftUI starter kit |
 | **ranma** | `31-ranma.md` | sonnet | Migration planner - analyzes source, plans migration to target stack |
 | **seo-auditor** | `32-seo-auditor.md` | sonnet | SEO & GEO audit - technical, on-page, performance, AI citations |
+| **kanban-converter** | `33-kanban-converter.md` | sonnet | Convert any todo.md to Monoboard Kanban format - detects source format, maps to Kanban columns, generates PREFIX-NNN IDs, backup + dry-run |
 | **gandalf** | `34-gandalf.md` | sonnet | Context guardian - session hygiene, discipline, context rot prevention |
 | **marketing-maestro** | `36-marketing-maestro.md` | sonnet | Marketing orchestrator for showcase sites: CRO, copywriting, digital presence |
 | **beetlejuice** | `37-beetlejuice.md` | sonnet | Markdown → Notion QA: transforms Markdown into enriched Notion databases |

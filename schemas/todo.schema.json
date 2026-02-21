@@ -31,7 +31,7 @@
     "tags": {
       "type": "array",
       "items": { "type": "string" },
-      "description": "Associated tags"
+      "description": "Associated tags (excludes zone-xxx, effort-xxx, and card ID tags)"
     },
     "assignee": {
       "type": "string",
@@ -63,6 +63,41 @@
         "line": { "type": "integer" }
       },
       "required": ["file", "line"]
+    },
+    "cardId": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]+-\\d+$",
+      "description": "Structured card ID for Monoboard format (e.g., MVP-007, A11Y-016)"
+    },
+    "kanbanColumn": {
+      "type": "string",
+      "enum": ["backlog", "todo", "in_progress", "blocked", "review", "done", "archive"],
+      "description": "Kanban column for Monoboard format"
+    },
+    "effort": {
+      "type": "string",
+      "enum": ["xs", "s", "m", "l", "xl", "xxl"],
+      "description": "Effort estimation tag (xs=<30min, s=1-2h, m=2-4h, l=4-8h, xl=1-2j, xxl=3-5j)"
+    },
+    "zone": {
+      "type": "string",
+      "description": "Zone tag in kebab-case (e.g., composants-member-profile)"
+    },
+    "completionDate": {
+      "type": "string",
+      "description": "Completion date text appended to done items (e.g., 21 fev 2026)"
+    },
+    "subtasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "isCompleted"],
+        "properties": {
+          "title": { "type": "string" },
+          "isCompleted": { "type": "boolean" }
+        }
+      },
+      "description": "Subtasks from card body (Variante B cards)"
     }
   }
 }

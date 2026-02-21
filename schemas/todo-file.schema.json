@@ -26,6 +26,34 @@
         "lastUpdated": {
           "type": "string",
           "format": "date-time"
+        },
+        "kanbanPlugin": {
+          "type": "string",
+          "enum": ["basic", "board"],
+          "description": "Kanban plugin type — 'board' indicates Monoboard format"
+        },
+        "project": {
+          "type": "string",
+          "description": "Project name from Monoboard frontmatter"
+        },
+        "version": {
+          "type": "string",
+          "description": "Version string from Monoboard frontmatter (e.g., 1.0.0)"
+        },
+        "priorities": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Priority definitions map (e.g., P0: Critique, P1: Elevée)"
+        },
+        "efforts": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Effort level definitions (e.g., XS: < 30min, S: 1-2h)"
+        },
+        "prefixes": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Card ID prefix definitions (e.g., MVP: General, ARCH: Architecture)"
         }
       }
     }

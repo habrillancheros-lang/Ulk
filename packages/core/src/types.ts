@@ -10,6 +10,13 @@
 
 export type TodoPriority = 'critical' | 'high' | 'medium' | 'low';
 export type TodoStatus = 'pending' | 'in_progress' | 'done' | 'blocked';
+export type KanbanColumn = 'backlog' | 'todo' | 'in_progress' | 'blocked' | 'review' | 'done' | 'archive';
+export type EffortSize = 'xs' | 's' | 'm' | 'l' | 'xl' | 'xxl';
+
+export interface Subtask {
+  title: string;
+  isCompleted: boolean;
+}
 
 export interface Todo {
   id: string;
@@ -29,6 +36,20 @@ export interface Todo {
     file: string;
     line: number;
   };
+
+  // Monoboard Kanban fields (optional — backward compatible)
+  /** Structured card ID (e.g., MVP-007, A11Y-016) */
+  cardId?: string;
+  /** Kanban column for Monoboard format */
+  kanbanColumn?: KanbanColumn;
+  /** Effort estimation (xs=<30min, s=1-2h, m=2-4h, l=4-8h, xl=1-2j, xxl=3-5j) */
+  effort?: EffortSize;
+  /** Zone tag in kebab-case (e.g., composants-member-profile) */
+  zone?: string;
+  /** Completion date text appended to done items */
+  completionDate?: string;
+  /** Subtasks from Variante B card body */
+  subtasks?: Subtask[];
 }
 
 export interface TodoFile {
@@ -39,6 +60,17 @@ export interface TodoFile {
     title?: string;
     description?: string;
     lastUpdated?: string;
+    // Monoboard Kanban metadata (optional — backward compatible)
+    /** 'board' indicates Monoboard format, 'basic' = standard Obsidian Kanban */
+    kanbanPlugin?: 'basic' | 'board';
+    project?: string;
+    version?: string;
+    /** Priority definitions (P0-P3) */
+    priorities?: Record<string, string>;
+    /** Effort level definitions (XS-XXL) */
+    efforts?: Record<string, string>;
+    /** Card ID prefix definitions */
+    prefixes?: Record<string, string>;
   };
 }
 
