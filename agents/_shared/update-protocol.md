@@ -108,6 +108,79 @@ grep -n "#A001\|#A11Y-001\|#PERF-001" docs/todo.md
 
 ---
 
+## Règle 2b : Mise à jour incrémentale de docs/todo.md (format Monoboard)
+
+### Détection du format
+
+Si le frontmatter contient `kanban-plugin: board`, utiliser ce protocole à la place de la Règle 2.
+
+```bash
+grep -n "kanban-plugin: board" docs/todo.md
+```
+
+### Procédure Monoboard
+
+```
+1. Lire docs/todo.md entier
+2. Pour chaque nouvelle tâche à ajouter :
+   a. Chercher si #PREFIX-NNN existe dans toutes les colonnes
+   b. SI existe : mettre à jour la carte (déplacer de colonne si statut change)
+   c. SI n'existe pas :
+      - Identifier le préfixe (SETUP, ARCH, FE, MVP, API, TEST, DOC, FIX, SEC, PERF, DEPLOY)
+      - Trouver le max ID du préfixe dans toutes les colonnes
+      - Incrémenter : MAX+1
+      - Ajouter dans la bonne colonne (voir table ci-dessous)
+3. Pour les tâches résolues :
+   → Déplacer la carte vers ## Done
+   → Ajouter " — Done DATE" en fin de ligne de la carte
+4. Garder les cartes d'autres sources intactes
+```
+
+### Colonnes cibles
+
+| Condition | Colonne |
+|-----------|---------|
+| P0 sans bloqueur | `## Todo` (en haut de la colonne) |
+| P1-P2 sans bloqueur | `## Todo` |
+| P3 / idées | `## Backlog` |
+| Dépendances non résolues | `## Blocked` |
+| Statut `[x]` (done) | `## Done` |
+| En cours `[~]` | `## In Progress` |
+
+### Colonnes disponibles
+
+```
+## Backlog / ## Todo / ## In Progress / ## Blocked / ## Review / ## Done / ## Archive
+```
+
+### Détection de doublons
+
+```bash
+grep -n "#PREFIX-NNN" docs/todo.md
+```
+
+### Format des nouvelles cartes
+
+**Variante A** (tâche simple) :
+```markdown
+- [ ] #PREFIX-NNN [PX] Titre #zone-xxx #effort-size
+```
+
+**Variante B** (tâche avec sous-tâches) :
+```markdown
+- [ ] #PREFIX-NNN [PX] Titre #zone-xxx #effort-size
+
+  **Zone** : `path/to/file.ts`
+  **Effort** : M (2-4h)
+  **Dépendances** : #OTHER-NNN
+
+  **Checklist** :
+  - [ ] Sous-tâche 1
+  - [ ] Sous-tâche 2
+```
+
+---
+
 ## Règle 3 : Coordination inter-agents (exécution parallèle)
 
 Quand des agents sont lancés en parallèle par un orchestrateur :

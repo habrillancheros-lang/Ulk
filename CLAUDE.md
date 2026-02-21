@@ -57,7 +57,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 **Sub-Agents & Specialists (00-39):**
 - `00-godspeed.md` - Diagnostic sub-agent: scans project, detects stack, classifies state, returns structured report. Called by Bruce automatically.
 - `01-spec-writer.md` - Analyzes projects to generate comprehensive docs/spec.md files (supports all stacks)
-- `02-todo-generator.md` - Creates actionable TODO lists from specifications
+- `02-todo-generator.md` - Creates actionable TODO lists from specifications in **Monoboard Kanban format** (kanban-plugin: board, structured PREFIX-NNN IDs, effort/zone tags, Obsidian board compatible)
 - `03-sync-local.md` - Synchronizes LOCAL documentation (spec, CLAUDE, README)
 - `04-task-runner.md` - Executes and tracks development tasks
 - `05-code-auditor.md` - Performs code quality and architecture audits
@@ -75,6 +75,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `27-steve.md` - **Unified Apple orchestrator**: audits web projects, designs API, AND generates SwiftUI starter kit
 - `31-ranma.md` - Migration planning agent: analyzes source project and generates detailed migration plan
 - `32-seo-auditor.md` - SEO & GEO audit: technical SEO, on-page, performance, and GEO (AI citations)
+- `33-kanban-converter.md` - **Kanban converter**: converts any todo.md (ulk priority format, Obsidian basic, free sections) to Monoboard Kanban format with PREFIX-NNN IDs, inline tags, backup, dry-run mode
 - `34-gandalf.md` - Context guardian: monitors context usage, enforces session discipline, prevents context rot
 - `35-project-decomposer.md` - Project decomposer: analyzes documents (specs, PRD, briefs) and generates step-by-step Claude Code prompts in docs/prompt/
 - `36-marketing-maestro.md` - Marketing orchestrator for showcase sites: CRO, copywriting, digital presence
@@ -138,30 +139,29 @@ The uninstaller removes:
 
 Once installed, invoke the main entry point anywhere:
 ```
-/ulk:agents:25-bruce           # Main entry point — start, resume, or manage any project
+/ulk:agents:bruce           # Main entry point — start, resume, or manage any project
 ```
-
-**Note**: Le nom exact du skill est `ulk:agents:25-bruce` (avec le préfixe numérique). Vous pouvez aussi invoquer via langage naturel : "bruce", "lance bruce", etc.
 
 #### Référence Rapide des Skills
 
 | Agent | Skill Name (exact) | Invocation Naturelle |
 |-------|-------------------|----------------------|
-| **Bruce** | `ulk:agents:25-bruce` | "bruce", "ulk" |
-| **Godspeed** | `ulk:agents:00-godspeed` | "diagnostic", "où commencer" |
+| **Bruce** | `ulk:agents:bruce` | "bruce", "ulk" |
+| **Godspeed** | `ulk:agents:godspeed` | "diagnostic", "où commencer" |
 | **Spec Writer** | `ulk:agents:spec-writer` | "génère spec", "documentation" |
 | **Todo Generator** | `ulk:agents:todo-generator` | "créer todo", "liste de tâches" |
-| **Task Runner** | `ulk:agents:04-task-runner` | "prochaine tâche", "continuer" |
+| **Task Runner** | `ulk:agents:task-runner` | "prochaine tâche", "continuer" |
 | **Robocop** | `ulk:agents:robocop` | "fix this error", "répare ça" |
-| **Blackemperor** | `ulk:agents:18-blackemperor` | "audit complet", "pre-release" |
-| **Code Auditor** | `ulk:agents:05-code-auditor` | "audit code" |
-| **A11y Auditor** | `ulk:agents:06-a11y-auditor` | "audit accessibilité" |
+| **Blackemperor** | `ulk:agents:blackemperor` | "audit complet", "pre-release" |
+| **Code Auditor** | `ulk:agents:code-auditor` | "audit code" |
+| **A11y Auditor** | `ulk:agents:a11y-auditor` | "audit accessibilité" |
 | **Perf Auditor** | `ulk:agents:perf-auditor` | "audit performance" |
 | **2b3** | `ulk:agents:2b3` | "checkpoint", "on commit", "wrap up", "fin de session" |
-| **Brigitte** | `ulk:agents:24-brigitte` | "sync notion", "sync linear" |
-| **Steve** | `ulk:agents:27-steve` | "API mobile", "SwiftUI" |
+| **Brigitte** | `ulk:agents:brigitte` | "sync notion", "sync linear" |
+| **Steve** | `ulk:agents:steve` | "API mobile", "SwiftUI" |
 | **Gandalf** | `ulk:agents:gandalf` | "context check", "hygiene" |
 | **Picsou** | `ulk:agents:picsou` | "coûts hébergement" |
+| **Kanban Converter** | `ulk:agents:kanban-converter` | "convertir todo", "monoboard" |
 | **Sensei** | `ulk:agents:sensei` | "explique ce code" |
 
 Bruce can route to any specialist. You can also invoke agents directly:
