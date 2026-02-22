@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "3.1.0",
-    "totalCommands": 63,
-    "lastUpdated": "2026-02-21"
+    "version": "3.2.0",
+    "totalCommands": 64,
+    "lastUpdated": "2026-02-22"
   },
   "categories": [
     {
@@ -262,6 +262,11 @@
           "name": "pencil-generator",
           "description": "Analyse Next.js → génère fichiers .pen avec design tokens pour Pencil",
           "icon": "layout"
+        },
+        {
+          "name": "shadcn-migrator",
+          "description": "Audit UI + plan migration shadcn/ui : inventorie composants/pages, score cohérence, priorités HAUTE/MOYENNE/CONFORME, mode YOLO pour fix automatique",
+          "icon": "component"
         }
       ]
     },
