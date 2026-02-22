@@ -55,7 +55,69 @@ shadcn/ui: [installé / non installé]
 Démarrage de l'analyse...
 ```
 
-### 0.3 — Vérification MCP
+### 0.3 — Audit de configuration (si shadcn/ui ou Tailwind déjà présents)
+
+> Exécuter systématiquement quand shadcn/ui **et/ou** Tailwind sont détectés — même partiellement.
+
+#### shadcn/ui — Vérification `components.json`
+
+Lire `components.json` (ou `components.json` à la racine) et vérifier :
+
+| Champ | Valeur attendue | Problème si absent/incorrect |
+|-------|----------------|------------------------------|
+| `style` | `"default"` ou `"new-york"` | Style non défini = composants incohérents |
+| `tailwind.config` | chemin vers `tailwind.config.*` | Tailwind non lié à shadcn |
+| `tailwind.css` | chemin vers le fichier CSS global | Variables CSS non chargées |
+| `tailwind.baseColor` | ex: `"slate"`, `"zinc"`, `"neutral"` | Couleur de base non définie |
+| `aliases.components` | ex: `"@/components"` | Mauvais chemin d'import des composants |
+| `aliases.utils` | ex: `"@/lib/utils"` | `cn()` introuvable |
+| `rsc` | `true` si Next.js App Router | Directives `"use client"` manquantes |
+
+Vérifier aussi :
+- `lib/utils.ts` existe et exporte `cn()` (fonction `clsx` + `tailwind-merge`)
+- Le fichier CSS global importe bien les variables : `@layer base { :root { --background: ... } }`
+- Les variables CSS sont définies pour `:root` ET `.dark` (si dark mode activé)
+
+#### Tailwind — Vérification de la configuration
+
+Lire `tailwind.config.js` / `tailwind.config.ts` et vérifier :
+
+| Point | Attendu | Problème |
+|-------|---------|---------|
+| `content` | inclut tous les chemins de composants et pages | Classes purgées en prod |
+| `darkMode` | `"class"` (recommandé avec shadcn) | Dark mode non fonctionnel |
+| `theme.extend.colors` | variables CSS `hsl(var(--...))` | Couleurs shadcn non disponibles via Tailwind |
+| `theme.extend.borderRadius` | `var(--radius)` mappé | Coins non cohérents |
+| `plugins` | `tailwindcss-animate` présent | Animations shadcn cassées |
+
+Vérifier aussi :
+- `tailwindcss-animate` dans `package.json` dependencies
+- `@tailwind base/components/utilities` présents dans le CSS global
+
+#### Sortie intermédiaire — Configuration
+
+```
+⚙️  Configuration shadcn/ui
+  components.json : [trouvé / MANQUANT]
+  style           : [default / new-york / NON DÉFINI]
+  baseColor       : [valeur / NON DÉFINI]
+  aliases OK      : [oui / problème détecté]
+  lib/utils.ts    : [ok / MANQUANT]
+  CSS variables   : [ok / INCOMPLET — détails]
+  dark mode vars  : [ok / ABSENT]
+
+⚙️  Configuration Tailwind
+  tailwind.config : [trouvé / MANQUANT]
+  content paths   : [ok / INCOMPLET — chemins manquants]
+  darkMode        : [class / autre / NON DÉFINI]
+  CSS variables   : [liées / NON LIÉES]
+  tailwindcss-animate : [installé / MANQUANT]
+  @tailwind directives : [ok / MANQUANTS dans CSS]
+```
+
+Les problèmes de configuration détectés ici alimentent directement les priorités du rapport final (section 🔴 ou 🟡 selon la criticité).
+
+### 0.4 — Vérification MCP
 
 Confirmer la disponibilité des MCP :
 - `shadcn` (jpisnice) : source code composants, blocs, démos → `list_components`, `get_component`, `get_component_demo`, `list_blocks`
@@ -247,11 +309,20 @@ npm install [package-manquant]
 ```
 Score = (composants_conformes / total_composants_ui) × 100
 
-Pondération :
+Pondération composants :
   +10 pts si shadcn/ui installé
   +5 pts par bloc shadcn utilisé
   -5 pts par dépendance manquante critique
   -10 pts par lib UI tierce lourde (MUI, Ant Design)
+
+Pondération configuration (Phase 0.3) :
+  +5 pts si components.json valide et complet
+  +5 pts si tailwind.config correct (content paths, darkMode, animate plugin)
+  +5 pts si CSS variables définies pour :root ET .dark
+  -10 pts si components.json absent ou style non défini
+  -5 pts si lib/utils.ts manquant (cn() introuvable)
+  -5 pts si tailwindcss-animate absent
+  -5 pts par chemin manquant dans content[] (classes purgées en prod)
 ```
 
 ### 4.2 — Mode AUDIT → Générer `audit-ui.md`
@@ -268,8 +339,31 @@ Scope : [portée]
 - À aligner : X (priorité moyenne)
 - Blocs shadcn suggérés : X
 - Dépendances manquantes : X
+- Problèmes de configuration : X
 
 ## Score de cohérence UI : XX/100
+
+---
+
+## ⚙️ Configuration — Problèmes détectés
+
+### shadcn/ui
+| Élément | Statut | Action |
+|---------|--------|--------|
+| `components.json` | ✓ / ❌ MANQUANT | `npx shadcn init` |
+| style | default / new-york / ❌ | Définir dans `components.json` |
+| `lib/utils.ts` (cn) | ✓ / ❌ MANQUANT | Créer avec clsx + tailwind-merge |
+| CSS variables `:root` | ✓ / ⚠️ INCOMPLET | Ajouter variables manquantes |
+| CSS variables `.dark` | ✓ / ❌ ABSENT | Ajouter block `.dark { ... }` |
+
+### Tailwind
+| Élément | Statut | Action |
+|---------|--------|--------|
+| `tailwind.config.*` | ✓ / ❌ MANQUANT | `npx tailwindcss init` |
+| `content` paths | ✓ / ⚠️ INCOMPLET | Ajouter `[chemin manquant]` |
+| `darkMode: "class"` | ✓ / ❌ | Ajouter `darkMode: "class"` |
+| `tailwindcss-animate` | ✓ / ❌ MANQUANT | `npm install tailwindcss-animate` |
+| `@tailwind` directives | ✓ / ❌ MANQUANT dans CSS | Ajouter base/components/utilities |
 
 ---
 
@@ -431,7 +525,8 @@ Activé quand l'utilisateur demande : *"audite et corrige"*, *"fix automatique"*
 | MCP shadcn absent | Signaler, faire le mapping manuellement |
 | Pas de code source local | STOP — chemin source requis |
 | Lib UI non reconnue | Analyser les classes CSS manuellement, catégoriser "custom" |
-| shadcn/ui déjà installé | Signaler, adapter (audit partiel / migration partielle) |
+| shadcn/ui installé mais mal configuré | Traiter comme priorité HAUTE dans le rapport |
+| shadcn/ui déjà installé et bien configuré | Audit partiel — focus sur composants non migrés |
 | +50 composants | Proposer un audit par module |
 | Composant ambigu | Noter "à vérifier manuellement" |
 
