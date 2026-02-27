@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-3.1.0-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-3.3.0-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -74,6 +74,7 @@ Options disponibles :
 | `sensei` | Mode apprentissage : explications, diagrammes, visualisations |
 | `backoffice-auditor` | Audit cohérence Back Office (Next.js + Shadcn) |
 | `astride` | Snobisme de combat : code review sarcastique, conseils en vraie vie |
+| `obsidian-vault` | Transforme /docs en vault Obsidian + todos → Kanban boards |
 
 ### Orchestrateur blackemperor (`/ulk:agents:blackemperor`)
 
@@ -197,6 +198,13 @@ Le site de documentation est disponible sur [izo.github.io/ulk](https://izo.gith
 /svg-analyzer
 # Phase 1 : Analyse projet → ANALYSE_PAGES.md
 # Phase 2 : Génération SVG → output/*.svg + index.html
+```
+
+### /docs → Vault Obsidian
+```
+/ulk:agents:obsidian-vault
+# Setup .obsidian/ + frontmatter + wikilinks + MOC
+# Todos → boards Kanban Obsidian (kanban-plugin: board)
 ```
 
 ### Audit manuel (pas à pas)

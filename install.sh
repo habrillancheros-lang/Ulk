@@ -333,6 +333,7 @@ echo -e "  ${DIM}  → yolo${NC}         ${DIM}\"audite et corrige\" (fix auto)$
 echo -e "  ${DIM}Checkpoint${NC}       ${CYAN}ulk:agents:2b3${NC} ${DIM}(fin de session)${NC}"
 echo -e "  ${DIM}Sync Notion${NC}      ${CYAN}ulk:agents:24-brigitte${NC}"
 echo -e "  ${DIM}Apprentissage${NC}    ${CYAN}ulk:agents:sensei${NC}"
+echo -e "  ${DIM}Vault Obsidian${NC}   ${CYAN}ulk:agents:obsidian-vault${NC} ${DIM}(docs → vault + kanban)${NC}"
 echo -e "  ${DIM}Analyse Nuxt${NC}     ${CYAN}ulk:analyze:nuxt${NC}"
 if [ "$INSTALL_TEAMS" == "true" ]; then
 echo -e "  ${DIM}Agent Teams${NC}      ${GREEN}activé${NC} ${DIM}(swarm multi-agents)${NC}"

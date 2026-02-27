@@ -74,7 +74,8 @@ agents/
 ├── 34-gandalf.md              # Context guardian (hygiene session, discipline, context rot)
 ├── 36-marketing-maestro.md    # Orchestrateur marketing showcase (CRO, copywriting)
 ├── 37-beetlejuice.md          # Markdown → Notion QA
-└── 38-sensei.md               # Mode apprentissage (explications, diagrammes ASCII, HTML)
+├── 38-sensei.md               # Mode apprentissage (explications, diagrammes ASCII, HTML)
+└── 39-obsidian-vault.md       # /docs → vault Obsidian + todos → Kanban boards
 ```
 
 ### Frontend Agents (15-frontend/)
@@ -287,6 +288,14 @@ CLI : `claude --teammate-mode in-process`
 "Explique ce fichier"                 # Explication detaillee + diagrammes ASCII
 "Diagramme architecture"              # Genere diagramme ASCII
 "Genere une visualisation HTML"       # Page HTML interactive
+```
+
+### Obsidian Vault
+
+```bash
+"obsidian vault"                      # /docs → vault Obsidian complet
+"obsidian kanban only"                # Todos uniquement → boards Kanban
+"obsidian moc"                        # Regenerer le MOC (_HOME.md)
 ```
 
 ---

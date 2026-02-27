@@ -81,6 +81,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `36-marketing-maestro.md` - Marketing orchestrator for showcase sites: CRO, copywriting, digital presence
 - `37-beetlejuice.md` - Markdown to Notion QA: transforms Markdown into enriched Notion databases
 - `38-sensei.md` - Learning/explaining agent: explains code, generates ASCII diagrams and HTML visualizations
+- `39-obsidian-vault.md` - Obsidian vault generator: transforms /docs into a complete Obsidian vault (.obsidian setup, YAML frontmatter, wikilinks), converts all todo files to Obsidian Kanban boards, generates a Map of Content (_HOME.md)
 - `40-astride.md` - Snobisme de combat: sarcastic code review, real-life advice with bad faith, consultant parody. Always gives excellent advice wrapped in contempt.
 
 **Frontend Agents (15-frontend/):**
@@ -164,6 +165,7 @@ Once installed, invoke the main entry point anywhere:
 | **Picsou** | `ulk:agents:picsou` | "coûts hébergement" |
 | **Kanban Converter** | `ulk:agents:kanban-converter` | "convertir todo", "monoboard" |
 | **Sensei** | `ulk:agents:sensei` | "explique ce code" |
+| **Obsidian Vault** | `ulk:agents:obsidian-vault` | "obsidian vault", "docs obsidian" |
 
 Bruce can route to any specialist. You can also invoke agents directly:
 ```
@@ -177,6 +179,7 @@ Bruce can route to any specialist. You can also invoke agents directly:
 /ulk:agents:gandalf
 /ulk:agents:project-decomposer # Decompose project into Claude Code prompts
 /ulk:agents:sensei             # Learning/explaining agent
+/ulk:agents:obsidian-vault    # /docs → Obsidian vault + todos → Kanban boards
 /ulk:analyze:nuxt
 
 # Frontend agents (15-frontend/)
