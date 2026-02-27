@@ -55,6 +55,7 @@ model: opus | sonnet
 | **marketing-maestro** | `36-marketing-maestro.md` | sonnet | Marketing orchestrator for showcase sites: CRO, copywriting, digital presence |
 | **beetlejuice** | `37-beetlejuice.md` | sonnet | Markdown → Notion QA: transforms Markdown into enriched Notion databases |
 | **sensei** | `38-sensei.md` | sonnet | Learning/explaining agent: code explanations, ASCII diagrams, HTML visualizations |
+| **obsidian-vault** | `39-obsidian-vault.md` | sonnet | Transform /docs into a complete Obsidian vault: .obsidian setup, frontmatter, wikilinks, MOC, todos → Kanban boards |
 
 ### Frontend Agents (15-frontend/)
 

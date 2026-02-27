@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "3.2.0",
-    "totalCommands": 64,
-    "lastUpdated": "2026-02-22"
+    "version": "3.3.0",
+    "totalCommands": 65,
+    "lastUpdated": "2026-02-27"
   },
   "categories": [
     {
@@ -147,6 +147,11 @@
           "name": "astride",
           "description": "Snobisme de combat : code review sarcastique, conseils vraie vie, parodie consultant. Toujours d'excellents conseils emballés dans du mépris.",
           "icon": "crown"
+        },
+        {
+          "name": "obsidian-vault",
+          "description": "Transforme /docs en vault Obsidian : .obsidian setup, frontmatter YAML, wikilinks [[...]], MOC _HOME.md — et convertit tous les todo.md en boards Kanban Obsidian",
+          "icon": "notebook"
         }
       ]
     },
@@ -476,6 +481,16 @@
       "icon": "check-circle",
       "steps": [
         "/ulk:agents:2b3"
+      ]
+    },
+    {
+      "id": "obsidian-docs",
+      "name": "Docs → Obsidian",
+      "description": "Transforme /docs en vault Obsidian avec boards Kanban",
+      "icon": "notebook",
+      "steps": [
+        "/ulk:agents:documentalist",
+        "/ulk:agents:obsidian-vault"
       ]
     }
   ],
