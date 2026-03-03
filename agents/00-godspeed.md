@@ -76,8 +76,17 @@ Si `docs/spec.md` existe :
 - Vérifier la date de dernière modification
 
 Si `docs/todo.md` existe :
-- Compter les tâches par statut : `[ ]`, `[x]`, `[~]`
-- Identifier les P0 restantes
+- Détecter le format : chercher `kanban-plugin: board` dans le frontmatter (5 premières lignes)
+  - Présent → format `kanban`
+  - Absent → format `legacy`
+- Si format **kanban** : compter les tâches par colonne
+  - `## Backlog` : `- [ ]` dedans
+  - `## Todo` : `- [ ]` dedans
+  - `## In Progress` : `- [ ]` ou `- [~]` dedans
+  - `## Blocked` : `- [ ]` dedans
+  - `## Done` : `- [x]` dedans
+- Si format **legacy** : compter par statut `[ ]`, `[x]`, `[~]`
+- Dans les deux cas : identifier les P0 restantes (lignes contenant `[P0]` sans `[x]`)
 
 Si `.git` existe :
 - Dernier commit : `git log -1 --format="%ar - %s"`
@@ -121,7 +130,8 @@ etat_label: [label lisible]
 
 documentation:
   spec: [yes/no] [date si existe]
-  todo: [yes/no] [stats si existe: X/Y tâches, Z P0 restantes]
+  todo: [yes/no] [format: kanban|legacy] [X/Y tâches, Z P0 restantes]
+  todo_colonnes: backlog:X todo:X in_progress:X blocked:X done:X  (si format kanban, sinon omis)
   claude_md: [yes/no]
   docs_dir: [yes/no] [X fichiers]
   audits: [nombre de rapports]
