@@ -52,15 +52,15 @@ Options disponibles :
 | `perf-auditor` | Audit performance et Core Web Vitals |
 | `2b3` | Routine fin de session : vérif code → docs → todo → simplify → commit |
 | `context-generator` | Génère llm.txt pour onboarding LLM |
-| `robocop` | Détective et fixeur d'erreurs (all types) |
+| `robocop` | Détective et fixeur d'erreurs (all types) — vérifie et met à jour docs/todo.md (marque done ou crée carte #FIX-NNN kanban) |
 | `documentalist` | Gère et organise le dossier /docs |
 | `brique` | Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue) |
 | `frontend-qa` | Audit frontend UX/UI (full, landing, shadcn) |
-| `blackemperor` | Orchestrateur unifié 5 modes : audit, legacy, release, review, ship |
+| `blackemperor` | Orchestrateur unifié 5 modes : audit, legacy, release, review, ship — Phase 0 universelle : vérifie docs/todo.md (format kanban) dans tous les modes |
 | `notion-importer` | Import Notion → spec_notion.md + todo_notion.md |
 | `brigitte` | Communications bienveillantes + sync Notion/Linear |
 | `bruce` | Point d'entrée principal ulk : idée → projet complet |
-| `godspeed` | Diagnostic sous-agent : scan, détection stack, classification |
+| `godspeed` | Diagnostic sous-agent : scan, détection stack, classification — détecte le format de docs/todo.md (kanban/legacy) et rapporte les stats par colonne |
 | `picsou` | Estimation coûts d'hébergement multi-providers |
 | `steve` | API mobile + SwiftUI : audit web → API → starter kit |
 | `svg-analyzer` | Analyse React/Next.js → génère SVG via Shad2SVG |
@@ -175,6 +175,20 @@ Le site de documentation est disponible sur [izo.github.io/ulk](https://izo.gith
 ```
 /ulk:agents:blackemperor  # ou "pre-release"
 # mode=release : [audits parallèles] → robocop → tests → Verdict GO/NO-GO
+```
+
+### Todo.md Kanban Obsidian (automatique)
+
+Les agents principaux vérifient et mettent à jour `docs/todo.md` en format Monoboard Kanban Obsidian (`kanban-plugin: board`) :
+
+- **godspeed** — détecte le format (kanban/legacy) et rapporte les stats par colonne
+- **bruce** — Phase 0.5 : propose la conversion si format legacy, affiche les colonnes en mode Resume
+- **robocop** — marque la tâche liée comme done, ou crée une carte `#FIX-NNN` dans `## Done`
+- **blackemperor** — Phase 0 dans tous les modes ; mode=review écrit des cartes `#REV-NNN` dans `## Todo`
+
+```
+# Convertir un todo.md legacy en Monoboard Kanban
+/ulk:agents:kanban-converter
 ```
 
 ### Figma → Code pixel-perfect
