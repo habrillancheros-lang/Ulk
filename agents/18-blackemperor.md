@@ -27,6 +27,41 @@ Orchestrateur multi-mode qui lance des workflows complets selon le besoin.
 
 ---
 
+## Phase 0 : Todo Check (Universelle — tous les modes)
+
+Avant de lancer tout workflow, quel que soit le mode :
+
+1. **Vérifier l'existence** :
+   ```bash
+   test -f docs/todo.md && echo "todo:yes" || echo "todo:no"
+   ```
+
+2. **Détecter le format** (si todo.md existe) :
+   ```bash
+   head -5 docs/todo.md | grep -q "kanban-plugin: board" && echo "format:kanban" || echo "format:legacy"
+   ```
+
+3. **Actions selon mode et état** :
+
+   | Mode | Todo absent | Todo legacy | Todo kanban |
+   |------|-------------|-------------|-------------|
+   | **audit** | Sera créé par todo-generator en Phase 3 | Convertir via kanban-converter avant Phase 3 | Lire les colonnes pour contexte |
+   | **legacy** | Sera créé par todo-generator en Phase 5 | Convertir via kanban-converter avant Phase 5 | Lire les colonnes pour contexte |
+   | **release** | ⚠️ Avertir : pas de todo à vérifier, continuer | ⚠️ Avertir : format non standard | Lire colonnes Done + Blocked |
+   | **review** | Sera créé si score < 100% | Source possible (noter format legacy dans rapport) | Source principale + mise à jour post-review |
+   | **ship** | Sera mis à jour par todo-generator en Phase 2 | Convertir via kanban-converter avant Phase 2 | Lire + mettre à jour en Phase 2 |
+
+4. **Si format legacy ET mode nécessitant création/mise à jour** (audit, legacy, ship) :
+   ```
+   ⚠️  docs/todo.md est au format legacy.
+   Pour garantir la compatibilité Obsidian Kanban, je vais le convertir d'abord.
+   Lancer kanban-converter ?
+   1. Oui (recommandé)
+   2. Non, continuer sans conversion
+   ```
+
+---
+
 ## Mode: AUDIT (audit-complet)
 
 Audit exhaustif d'un repository.
@@ -275,45 +310,59 @@ Code implémenté mais non couvert par les exigences :
 4. 🟡 Écrire tests E2E (REQ-005)
 ```
 
-### Mise à jour de docs/todo.md
+### Mise à jour de docs/todo.md (format Monoboard Kanban Obsidian)
 
-Pour chaque exigence non complète, ajouter une tâche avec le préfixe `R` :
+Pour chaque exigence non complète, ajouter une carte dans la colonne `## Todo` du kanban.
+**Format obligatoire** : format Monoboard Kanban (`kanban-plugin: board`).
+
+Si `docs/todo.md` absent : créer le fichier avec frontmatter kanban minimal + colonnes vides.
+Si `docs/todo.md` en format legacy : indiquer dans le rapport que la conversion est recommandée.
+
+**Tâche absente (❌) → colonne `## Todo`, priorité `[P0]` ou `[P1]` :**
 
 ```markdown
-## 🔴 P0 - Bloquant (Review)
+- [ ] #REV-NNN [P0] [REQ-NNN] Implémenter [feature] #zone-[path-court] #effort-[size]
 
-### #R001 · ❌ [REQ-002] Implémenter OAuth Google
-> Review [date] — Absent
-- **Source** : [docs/spec.md §Auth | Issue #42]
-- **Effort** : M
-- **Fichiers à créer** : `src/auth/google.ts`, `src/pages/api/auth/google/callback.ts`
+  **Source** : [docs/spec.md §Section | Issue #N]
+  **Review** : [YYYY-MM-DD] — Absent
+  **Effort** : [T-shirt size]
 
-**Sous-tâches :**
-- [ ] Installer dépendance OAuth
-- [ ] Créer route callback
-- [ ] Ajouter bouton connexion Google
-- [ ] Tests d'intégration
+  **Checklist** :
+  - [ ] Sous-tâche 1
+  - [ ] Sous-tâche 2
+```
 
----
+**Tâche partielle (🟡) → colonne `## Todo`, priorité `[P1]` :**
 
-## 🟠 P1 - Important (Review)
+```markdown
+- [ ] #REV-NNN [P1] [REQ-NNN] Compléter [feature] #zone-[path-court] #effort-[size]
 
-### #R002 · 🟡 [REQ-003] Compléter rate limiting
-> Review [date] — Partiel
-- **Source** : [docs/spec.md §API]
-- **Effort** : S
-- **Fichier** : `src/middleware/rate-limit.ts`
+  **Source** : [docs/spec.md §Section]
+  **Review** : [YYYY-MM-DD] — Partiel
+  **Implémenté** : [ce qui existe déjà]
 
-**Sous-tâches :**
-- [ ] Rate limit par endpoint
-- [ ] Tests unitaires
-- [ ] Header Retry-After sur 429
+  **Manquant** :
+  - [ ] Ce qui reste à faire
+```
+
+**Tâche déviante (⚠️) → colonne `## Todo`, priorité `[P1]` :**
+
+```markdown
+- [ ] #REV-NNN [P1] [REQ-NNN] Corriger [feature] #zone-[path-court] #effort-[size]
+
+  **Source** : [docs/spec.md §Section]
+  **Review** : [YYYY-MM-DD] — Déviant
+  **Écart** : [description précise de la déviance]
+
+  **Checklist** :
+  - [ ] Ce qu'il faut corriger
 ```
 
 ### Numérotation
 
-- `#R001` — `#R099` : Tâches issues d'une review
-- Préfixe `R` pour distinguer des tâches features (`#F`), audit (`#A`), etc.
+- Préfixe `REV` : `#REV-001` → `#REV-099` (tâches issues d'une review)
+- `NNN` = dernier `#REV-` trouvé dans todo.md + 1 (démarrer à `001` si aucun)
+- Autres préfixes de référence : `FIX` (robocop), `AUD` (audits), task-runner utilise les préfixes métier (SETUP, ARCH, FE, etc.)
 
 ---
 
