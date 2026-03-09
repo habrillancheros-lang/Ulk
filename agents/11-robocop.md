@@ -86,6 +86,25 @@ Pour fixer **toutes** les erreurs de manière autonome jusqu'à succès des test
 
 ## Workflow Phases
 
+### Phase 0: Todo Check
+
+Avant toute analyse, vérifier l'état de `docs/todo.md` :
+
+1. **Existence** : `test -f docs/todo.md`
+   - Si absent : noter, continuer sans todo
+   - Si présent : lire pour trouver une tâche liée
+
+2. **Format** : détecter `kanban-plugin: board` dans les 5 premières lignes
+   - Format kanban ou legacy — noter pour la Phase 5b
+
+3. **Tâche liée** : chercher dans todo.md une tâche liée à l'erreur/issue en cours
+   - Par mots-clés du message d'erreur, nom de fichier, numéro d'issue GitHub
+   - Si trouvée : noter l'ID (`#PREFIX-NNN`) et le contenu exact de la ligne
+   - Si format kanban et tâche trouvée : la tâche sera déplacée dans `## In Progress`
+     (marquer `[~]` au lieu de `[ ]` au début du fix)
+
+4. Continuer avec Phase 1.
+
 ### Phase 1: Error Analysis
 
 **Gather context efficiently:**
@@ -205,6 +224,44 @@ gh issue view #N --json title,body,labels,comments
 3. **Link related issues:**
    - If fix resolves multiple issues
    - If partial fix (mention what remains)
+
+### Phase 5b: Todo Update
+
+Si `docs/todo.md` existe (détecté en Phase 0) :
+
+**Cas A — Tâche liée trouvée en Phase 0 :**
+
+Format kanban :
+- Modifier la ligne de la tâche : `- [ ]` → `- [x]`
+- Si la tâche est dans `## In Progress` ou `## Todo` : la déplacer dans `## Done`
+  (supprimer de la colonne actuelle, ajouter en haut de `## Done`)
+- Ajouter sur la ligne suivante : `  ✅ Done [YYYY-MM-DD] — commit [hash court]`
+
+Format legacy :
+- Modifier `- [ ]` → `- [x]` sur la ligne de la tâche
+- Ajouter en fin de ligne : ` ✓ [YYYY-MM-DD]`
+
+**Cas B — Aucune tâche liée trouvée :**
+
+Créer une carte FIX dans `docs/todo.md` :
+
+Format kanban (ajouter dans `## Done`) :
+```markdown
+- [x] #FIX-NNN [P1] Fix: [description courte du bug corrigé] #zone-[path-court] #effort-xs
+
+  **Fix appliqué** : commit [hash]
+  **Root cause** : [1 ligne résumant la cause]
+  ✅ Done [YYYY-MM-DD]
+```
+
+Format legacy (ajouter en bas du fichier, section "Complété" si elle existe) :
+```markdown
+- [x] Fix: [description courte] — commit [hash] [YYYY-MM-DD]
+```
+
+**Numérotation** : `NNN` = dernier `#FIX-` trouvé dans le fichier + 1 (démarrer à `001` si aucun).
+
+**Règle** : Ne modifier que docs/todo.md. Ne pas toucher docs/spec.md ou autres fichiers docs.
 
 ## Context Gathering Strategy
 
@@ -392,6 +449,10 @@ Always structure your work clearly:
 - Tests: [pass/fail]
 - Build: [pass/fail]
 - No regressions: [confirmed]
+
+📋 **Todo Update**
+- docs/todo.md: [updated|skipped (absent)]
+- Tâche: [#PREFIX-NNN marquée Done | #FIX-NNN créée]
 
 📝 **Notes**
 - [Any relevant context]

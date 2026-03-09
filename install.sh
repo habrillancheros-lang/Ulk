@@ -331,6 +331,8 @@ echo -e "  ${DIM}  → audit${NC}        ${DIM}\"audit ui\" (score + rapport)${N
 echo -e "  ${DIM}  → migration${NC}    ${DIM}\"plan migration\" (vagues + fiches)${NC}"
 echo -e "  ${DIM}  → yolo${NC}         ${DIM}\"audite et corrige\" (fix auto)${NC}"
 echo -e "  ${DIM}Checkpoint${NC}       ${CYAN}ulk:agents:2b3${NC} ${DIM}(fin de session)${NC}"
+echo -e "  ${DIM}Todo Kanban${NC}      ${CYAN}auto${NC} ${DIM}(godspeed détecte format, bruce/robocop/blackemperor mettent à jour)${NC}"
+echo -e "  ${DIM}Convertir todo${NC}   ${CYAN}ulk:agents:kanban-converter${NC} ${DIM}(legacy → Monoboard Kanban)${NC}"
 echo -e "  ${DIM}Sync Notion${NC}      ${CYAN}ulk:agents:24-brigitte${NC}"
 echo -e "  ${DIM}Apprentissage${NC}    ${CYAN}ulk:agents:sensei${NC}"
 echo -e "  ${DIM}Vault Obsidian${NC}   ${CYAN}ulk:agents:obsidian-vault${NC} ${DIM}(docs → vault + kanban)${NC}"
