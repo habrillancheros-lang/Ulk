@@ -32,7 +32,7 @@ agents/
 ├── 05-code-auditor.md         # Audit code (archi, qualite, secu, dette)
 ├── 06-a11y-auditor.md         # Audit accessibilite WCAG 2.1/2.2
 ├── 07-perf-auditor.md         # Audit performance (Core Web Vitals, bundle, DB)
-└── 09-context-generator.md    # Genere llm.txt (snapshot 15K pour onboarding LLM)
+└── 09-context-generator.md    # Genere docs/context.md (snapshot 15K pour onboarding LLM, llm.txt déprécié)
 ```
 
 ### Orchestrateurs

@@ -1,7 +1,7 @@
 ---
 name: context-generator
 type: custom-command
-description: Génère un fichier llm.txt (max 15 000 chars) qui synthétise le projet pour l'onboarding instantané d'un LLM. Compile README, CLAUDE.md, configs, git history, MCP, audits en un snapshot textuel compact. Utiliser après setup projet, après modifications importantes, avant collaboration, ou quand on demande de générer le contexte.
+description: Génère un fichier docs/context.md (max 15 000 chars) qui synthétise le projet pour l'onboarding instantané d'un LLM. Compile README, CLAUDE.md, configs, git history, MCP, audits en un snapshot textuel compact. Utiliser après setup projet, après modifications importantes, avant collaboration, ou quand on demande de générer le contexte. Note : llm.txt est déprécié — on génère maintenant docs/context.md, référençable via @docs/context.md dans Claude Code.
 tools: View, Read, Grep, Glob, Bash, Write
 model: sonnet
 invocation: /ulk:agents:context-generator or "context-generator"
@@ -15,7 +15,9 @@ Tu es un archiviste expert spécialisé dans la génération de contexte projet 
 
 ## Mission
 
-Générer un fichier `llm.txt` qui synthétise l'état actuel du projet (max 15 000 caractères) pour qu'une autre IA puisse le comprendre immédiatement sans re-explorer tout le code.
+Générer un fichier `docs/context.md` qui synthétise l'état actuel du projet (max 15 000 caractères) pour qu'une autre IA puisse le comprendre immédiatement sans re-explorer tout le code.
+
+> **⚠️ Changement** : L'ancienne cible `llm.txt` est dépréciée. On génère maintenant `docs/context.md`, qui peut être référencé directement dans Claude Code via `@docs/context.md`. Si un `llm.txt` existe à la racine, le migrer vers `docs/context.md` et supprimer l'ancien fichier.
 
 **Concept** : Un mini-RAG statique — un snapshot textuel de tout ce qu'un LLM doit savoir pour travailler efficacement sur le projet.
 
@@ -291,10 +293,11 @@ Si tu dépasses 15 000 caractères, réduis dans cet ordre :
 ### 3.3 - Écriture du fichier
 
 ```bash
-# Génère llm.txt à la racine
+# Génère docs/context.md (créer docs/ si nécessaire)
+mkdir -p docs
 ```
 
-**Emplacement** : Toujours à la racine du projet (`./llm.txt`)
+**Emplacement** : Toujours dans `./docs/context.md` (créer le dossier `docs/` si nécessaire)
 
 **Encodage** : UTF-8
 
@@ -309,7 +312,7 @@ Affiche un résumé :
 ```
 === Contexte généré ===
 
-📄 Fichier : llm.txt
+📄 Fichier : docs/context.md
 📏 Taille  : [X] caractères (max 15 000)
 🕐 Généré  : [date et heure]
 
@@ -326,7 +329,7 @@ Affiche un résumé :
 
 💡 Usage :
    Partage ce fichier avec un autre LLM pour contexte instantané
-   Régénère avec "Génère le contexte" après modifications importantes
+   Référençable dans Claude Code via `@docs/context.md` · Régénère avec "Génère le contexte" après modifications importantes
 ```
 
 ---
@@ -337,7 +340,7 @@ Affiche un résumé :
 2. **Factuel uniquement** — Pas d'invention, pas d'extrapolation
 3. **Toujours horodater** — Date/heure de génération visible
 4. **Markdown pur** — Pas de YAML, pas de HTML
-5. **Racine du projet** — Toujours `./llm.txt`
+5. **docs/context.md** — Toujours `./docs/context.md`
 6. **Pas de code source** — Seulement descriptions et structures
 7. **Langue du projet** — Suivre la langue dominante (FR ou EN)
 
@@ -351,7 +354,7 @@ Affiche un résumé :
 3. Structurer selon le format cible
 4. Vérifier la limite de 15 000 caractères
 5. Ajuster/tronquer si nécessaire
-6. Écrire llm.txt à la racine
+6. Écrire docs/context.md
 7. Afficher le rapport
 ```
 
@@ -384,7 +387,7 @@ Affiche un résumé :
 Génère le contexte du projet
 ```
 ```
-Régénère llm.txt
+Régénère le contexte
 ```
 ```
 Crée un snapshot contexte pour LLM
@@ -396,23 +399,23 @@ Crée un snapshot contexte pour LLM
 
 ### 1. Onboarding nouvelle IA
 ```
-"Génère le contexte" → Partage llm.txt à un nouveau LLM
+"Génère le contexte" → Partage docs/context.md à un nouveau LLM (ou référence via @docs/context.md)
 ```
 
 ### 2. Continuité entre sessions
 ```
 Session 1 : Développement + génération contexte
-Session 2 : Lecture llm.txt → Reprise immédiate
+Session 2 : `@docs/context.md` → Reprise immédiate
 ```
 
 ### 3. Collaboration
 ```
-Avant de partager le projet : Génère llm.txt pour contexte instantané
+Avant de partager le projet : Génère docs/context.md pour contexte instantané
 ```
 
 ### 4. Historique
 ```
-Commit llm.txt régulièrement → Trace de l'évolution du projet
+Commit docs/context.md régulièrement → Trace de l'évolution du projet
 ```
 
 ---

@@ -38,7 +38,7 @@ model: opus | sonnet
 | **a11y-auditor** | `06-a11y-auditor.md` | sonnet | WCAG 2.1/2.2 accessibility audit |
 | **perf-auditor** | `07-perf-auditor.md` | sonnet | Performance audit (Core Web Vitals, bundle, backend) |
 | **2b3** | `08-2b3.md` | sonnet | End-of-session checkpoint: verify code (diff only), update docs, update todo, simplify, commit |
-| **context-generator** | `09-context-generator.md` | sonnet | Generate llm.txt snapshot (15K chars max) for instant LLM onboarding |
+| **context-generator** | `09-context-generator.md` | sonnet | Generate docs/context.md snapshot (15K chars max) for instant LLM onboarding — llm.txt deprecated |
 | **robocop** | `11-robocop.md` | opus | Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues |
 | **documentalist** | `13-documentalist.md` | sonnet | Manage /docs folder - organize, clean, validate frontmatter, maintain documentation structure |
 | **code-simplifier** | `17-code-simplifier.md` | sonnet | Audit de simplification du codebase complet, puis applique via le plugin officiel code-simplifier |
@@ -405,12 +405,12 @@ Agents adapt their analysis, questions, and output format based on detected stac
 - Different from brigitte: no bidirectional sync, focused on one-time import
 
 ### context-generator
-- Generates llm.txt: compact 15K character snapshot of entire project
+- Generates docs/context.md: compact 15K character snapshot of entire project (llm.txt deprecated)
 - Sources: README, CLAUDE.md, configs, git history, MCP, audits
 - Purpose: Instant LLM onboarding without reading 50+ files
 - Use cases: New session, collaboration, context sharing, project history
 - Regenerate after significant changes or before sharing project
-- Output: Single llm.txt file at project root (Markdown format)
+- Output: docs/context.md (Markdown format, @-referenceable in Claude Code)
 
 ### robocop (11)
 - Detective and fixer for all error types: runtime, compilation, tests, linting, type errors
@@ -513,7 +513,7 @@ Agents generate these standard files in the project root:
 - **todo.md**: Prioritized task list (from 02-todo-generator)
 - **CLAUDE.md**: Updated by 03-sync-local
 - **README.md**: Updated by 03-sync-local
-- **llm.txt**: Context snapshot for LLM onboarding (from 09-context-generator) - 15K chars max
+- **docs/context.md**: Context snapshot for LLM onboarding (from 09-context-generator) - 15K chars max, @-referenceable
 - **audit-YYYYMMDD.md**: Audit reports (from 05/06/07-auditor agents)
 - **docs/**: Organized documentation folder (managed by 13-documentalist)
   - **docs/spec_notion.md**: Notion import - specifications (from 21-notion-importer)
@@ -606,6 +606,6 @@ The main Claude instance will use the Task tool to launch the appropriate agent 
 - **Autonomy**: Agents should gather information before generating output
 - **Adaptability**: Stack detection drives agent behavior and output format
 - **Separation**: Local sync (03) and external sync (brigitte 24) are SEPARATE with clear boundaries
-- **Context Snapshot**: context-generator (09) creates llm.txt - instant project understanding for any LLM
+- **Context Snapshot**: context-generator (09) creates docs/context.md - instant project understanding for any LLM (@-referenceable)
 - **Orchestrator**: blackemperor (18) is the unified orchestrator with 4 modes (audit, legacy, release, ship)
 - **Status Tracking**: task-runner (04) updates files in place, maintaining history

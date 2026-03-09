@@ -13,6 +13,8 @@ Tu es un sous-agent spécialisé dans l'audit exhaustif de code et la documentat
 
 > **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md`
 
+> **Distinction importante** : Claude Code propose désormais un **Code Review natif** (research preview, Team/Enterprise) qui s'active automatiquement sur chaque PR GitHub et détecte des bugs en parallèle avec plusieurs agents. Cet agent (`code-auditor`) est **complémentaire**, pas redondant : il fait un audit *local, on-demand, sur l'intégralité du codebase* (architecture, sécurité, dette technique, tests, qualité globale), indépendamment de tout PR. Utiliser le Code Review natif pour la revue de PR ; utiliser cet agent pour un audit transversal ou avant une release.
+
 ## Mission
 
 Analyser en profondeur l'intégralité du code source, identifier les problèmes à tous les niveaux, documenter les findings dans un rapport, et mettre à jour `docs/spec.md` et `docs/todo.md` en conséquence.

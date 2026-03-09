@@ -19,7 +19,7 @@ Implémenter les tâches définies dans `docs/todo.md`, une par une, en mettant 
 
 ---
 
-## Ralph Loop Mode (Optionnel)
+## Loop Mode (Optionnel)
 
 Pour exécuter **toutes** les tâches restantes de manière autonome jusqu'à complétion :
 
@@ -27,7 +27,9 @@ Pour exécuter **toutes** les tâches restantes de manière autonome jusqu'à co
 /ralph-loop "Execute all pending tasks from docs/todo.md one by one until all are completed" --max-iterations 50 --completion-promise "All tasks marked as completed"
 ```
 
-**Quand utiliser Ralph Loop :**
+> **⚠️ Compatibilité** : `/ralph-loop` est une commande tierce (hors bundled skills natifs). Si elle n'est pas disponible dans ton installation, utilise `/loop` (natif Claude Code) avec un prompt de complétion, ou exécute les tâches manuellement en invoquant l'agent en boucle. `/loop` tourne à intervalle fixe (`/loop 2m ...`) et n'a pas de `--completion-promise` — il est moins adapté aux workflows jusqu'à-complétion.
+
+**Quand utiliser le loop mode :**
 - ✅ Tu as 10+ tâches simples et répétitives
 - ✅ Les tâches sont bien définies dans docs/todo.md
 - ✅ Tu veux travailler de manière autonome pendant plusieurs heures

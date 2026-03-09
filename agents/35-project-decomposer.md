@@ -165,12 +165,24 @@ sources: [liste des documents analysés]
 
 ## Mode d'emploi
 
+**Mode séquentiel (recommandé par défaut) :**
+
 1. Ouvrir Claude Code dans le projet
 2. Copier le contenu du bloc `Prompt` de l'étape en cours
 3. Coller dans Claude Code et laisser exécuter
 4. Vérifier les critères "Done quand"
 5. Commit
 6. `/clear` puis passer à l'étape suivante
+
+**Mode parallèle avec `/batch` (étapes indépendantes uniquement) :**
+
+Si plusieurs étapes n'ont aucune dépendance entre elles (ex: setup config + écriture de tests + documentation), utiliser le bundled skill natif `/batch` pour les exécuter en parallèle dans des worktrees isolés :
+
+```
+/batch "Execute steps #3, #4, #5 from docs/prompt/prompts.md — these are independent and can run in parallel"
+```
+
+> **⚠️** Vérifier la colonne "Dépend de" dans le tableau Vue d'ensemble avant d'utiliser `/batch`. Ne jamais paralléliser des étapes avec dépendances.
 
 ## Vue d'ensemble
 
