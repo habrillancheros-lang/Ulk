@@ -395,12 +395,64 @@ Dans `/config`, activer le mode "Explanatory" ou "Learning" :
 
 ---
 
+## 11. Bundled Skills Natifs (Claude Code)
+
+Ces commandes sont intégrées nativement dans Claude Code — **aucun plugin à installer**.
+
+### `/simplify`
+
+Spawne **3 agents en parallèle** sur les fichiers récemment modifiés (code reuse, code quality, efficiency) et applique les corrections automatiquement.
+
+```
+/simplify
+/simplify focus on reducing nesting depth in src/services/user.ts
+/simplify focus on extracting sub-components from src/components/Dashboard.tsx
+```
+
+> Ciblage : `/simplify` opère sur les fichiers récemment modifiés. Pour cibler un fichier spécifique, ajouter une modification mineure dessus (commentaire) ou utiliser la syntaxe `focus on`.
+
+### `/batch`
+
+Exécute **N unités de travail en parallèle** dans des git worktrees isolés, puis ouvre une PR par unité. Idéal pour les changements à grande échelle et répétitifs.
+
+```
+/batch "Add error handling to all API endpoints"
+/batch "Migrate all components from class to functional"
+```
+
+**Paramètres clés :**
+- Chaque unité = worktree isolé + branche + PR
+- 5 à 30 unités recommandées
+- Ne pas utiliser si les unités ont des dépendances entre elles
+
+**Cas d'usage :**
+- Migration de patterns (class → hooks, callback → async/await)
+- Ajout de tests unitaires sur N fichiers
+- Application d'une nouvelle convention sur tout le codebase
+- Exécution de prompts indépendants depuis `docs/prompt/prompts.md`
+
+### `/loop`
+
+Exécute une commande **à intervalle fixe** (ex: toutes les 2 minutes).
+
+```
+/loop 2m "Run tests and fix any failing ones"
+/loop 5m "Check for new lint errors"
+```
+
+> **⚠️ Différence avec `/ralph-loop`** : `/loop` tourne à intervalle fixe — il n'a **pas** de `--completion-promise`. Ce n'est pas un équivalent de `/ralph-loop` (qui tournait jusqu'à complétion). Pour des workflows until-done, utiliser une boucle manuelle ou des subagents.
+
+---
+
 ## Récapitulatif des Commandes Magiques
 
 | Commande | Effet |
 |----------|-------|
 | `plan mode` | Active la planification avant action |
 | `use subagents` | Parallélise avec des sous-agents |
+| `/simplify` | Simplification auto via 3 agents parallèles (bundled natif) |
+| `/batch` | Exécution parallèle de N unités dans des worktrees isolés (bundled natif) |
+| `/loop Xm` | Répétition à intervalle fixe (bundled natif) |
 | `fix` | Mode correction automatique |
 | `pousse-moi` | Mode challenge (code review strict) |
 | `prouve-moi` | Mode preuve (compare main vs branch) |

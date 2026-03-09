@@ -92,7 +92,7 @@ Remise à niveau d'un projet legacy.
 
 1. **Phase 1 (SEQ)**: `spec-writer` → archéologie du projet
 2. **Phase 2 (SEQ)**: `code-auditor` → diagnostic legacy
-3. **Phase 3 (PARALLEL)**: `code-simplifier` + `perf-auditor`
+3. **Phase 3 (PARALLEL)**: `/simplify` (bundled natif) + `perf-auditor`
 4. **Phase 4 (SEQ)**: `robocop` → corrections
 5. **Phase 5 (SEQ)**: `sync-local` + `todo-generator`
 6. **Phase 6**: Rapport avant/après
@@ -372,7 +372,7 @@ Livraison rapide en une commande.
 
 ### Workflow
 
-1. **Phase 1**: `code-simplifier`
+1. **Phase 1**: `/simplify` (bundled natif)
 2. **Phase 2**: `spec-writer` + `todo-generator` + CHANGELOG
 3. **Phase 2.5** (conditionnel): `documentalist` (si major ou >5 fichiers docs)
 4. **Phase 3**: `brigitte` (sync Notion/Linear)
@@ -426,7 +426,7 @@ Agents indépendants lancés en parallèle :
 | perf-auditor (07) | audit, legacy, release |
 | robocop (11) | legacy, release, ship |
 | documentalist (13) | ship |
-| code-simplifier (17) | legacy, ship |
+| `/simplify` (natif) | legacy, ship |
 | brigitte (24) | ship |
 
 ---

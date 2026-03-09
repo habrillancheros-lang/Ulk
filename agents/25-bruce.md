@@ -480,7 +480,7 @@ CONTEXTE PROJET: [bloc contexte]"
 ```
 Task tool → subagent_type: "general-purpose"
 Prompt: "Read agents/09-context-generator.md then follow its instructions
-to generate llm.txt snapshot (15K chars max).
+to generate docs/context.md snapshot (15K chars max).
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
@@ -1060,7 +1060,7 @@ DOCUMENTATION
   spec-writer       Générer docs/spec.md
   todo-generator    Générer docs/todo.md
   sync-local        Synchroniser docs locales
-  context-generator Générer llm.txt
+  context-generator Générer docs/context.md
   documentalist     Organiser /docs
 
 DÉVELOPPEMENT

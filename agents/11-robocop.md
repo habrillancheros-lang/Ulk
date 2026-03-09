@@ -56,7 +56,7 @@ Toujours proposer :
 
 ---
 
-## Ralph Loop Mode (Optionnel)
+## Loop Mode (Optionnel)
 
 Pour fixer **toutes** les erreurs de manière autonome jusqu'à succès des tests :
 
@@ -64,7 +64,14 @@ Pour fixer **toutes** les erreurs de manière autonome jusqu'à succès des test
 /ralph-loop "Fix all errors until all tests pass successfully" --max-iterations 20 --completion-promise "All tests passing with exit code 0"
 ```
 
-**Quand utiliser Ralph Loop :**
+**Exemple avec conditions spécifiques :**
+```bash
+/ralph-loop "Fix all TypeScript compilation errors" --max-iterations 15 --completion-promise "tsc --noEmit shows 0 errors"
+```
+
+> **⚠️ Compatibilité** : `/ralph-loop` est une commande tierce. Si elle n'est pas disponible, utilise `/loop` (natif Claude Code) ou relance l'agent manuellement après chaque cycle de fix. Note : `/loop 2m fix errors` tourne à intervalle fixe et n'a pas de `--completion-promise` — moins adapté aux boucles jusqu'à-complétion.
+
+**Quand utiliser le loop mode :**
 - ✅ Multiples erreurs de tests ou de compilation à corriger
 - ✅ Suite de tests qui échoue avec 5+ failures
 - ✅ Pipeline CI/CD qui doit être vert
@@ -76,11 +83,6 @@ Pour fixer **toutes** les erreurs de manière autonome jusqu'à succès des test
 - S'assurer qu'il existe des tests automatisés pour vérifier les fixes
 - Définir un `--completion-promise` clair (ex: "npm test exits with 0")
 - Monitorer la progression pour éviter les boucles infinies
-
-**Exemple avec conditions spécifiques :**
-```bash
-/ralph-loop "Fix all TypeScript compilation errors" --max-iterations 15 --completion-promise "tsc --noEmit shows 0 errors"
-```
 
 ---
 

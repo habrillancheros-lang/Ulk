@@ -1,7 +1,7 @@
 ---
 name: code-simplifier
 type: custom-command
-description: Audit de simplification du code sur l'ensemble du codebase. Identifie les opportunités de simplification, priorise les fichiers complexes, puis utilise le plugin officiel code-simplifier d'Anthropic pour appliquer les améliorations.
+description: Audit de simplification du code sur l'ensemble du codebase. Identifie et priorise les fichiers complexes, puis délègue l'application à /simplify (bundled skill natif Claude Code). Plus besoin du plugin code-simplifier d'Anthropic — /simplify est intégré nativement.
 tools: Task, Read, Glob, Grep, Bash, Write
 model: sonnet
 invocation: /ulk:agents:code-simplifier or "code-simplifier"
@@ -11,23 +11,21 @@ invocation: /ulk:agents:code-simplifier or "code-simplifier"
 
 > **Références** : `_shared/base-rules.md` · `_shared/claude-code-mastery.md` (tips simplification)
 
-Audit complet de simplification du code. Analyse l'ensemble du codebase pour identifier les opportunités d'amélioration, puis délègue au plugin officiel `code-simplifier` d'Anthropic.
+Audit complet de simplification du code. Analyse l'ensemble du codebase pour identifier les opportunités d'amélioration, puis délègue l'application au bundled skill natif `/simplify` de Claude Code.
 
-## Prérequis
-
-```bash
-claude plugin install code-simplifier
-```
+> **Note** : `/simplify` est intégré nativement dans Claude Code (plus besoin de `claude plugin install code-simplifier`). Il spawn 3 agents en parallèle (code reuse, quality, efficiency) et applique les fixes automatiquement. Cet agent sert d'orchestrateur : audit préalable → priorisation → appels `/simplify` ciblés → update Kanban.
 
 ---
 
-## Ralph Loop Mode (Optionnel)
+## Loop Mode (Optionnel)
 
 Pour simplifier **tous** les fichiers complexes de manière autonome :
 
 ```bash
-/ralph-loop "Simplify all complex files identified in the audit until all are processed" --max-iterations 30 --completion-promise "All priority files simplified and tests passing"
+/loop "Simplifie le prochain fichier prioritaire identifié dans l'audit, vérifie les tests, puis passe au suivant jusqu'à ce que la liste soit vide"
 ```
+
+> **Note** : `/ralph-loop` a été remplacé par `/loop` (natif Claude Code). Si `/ralph-loop` est encore disponible dans ton installation, tu peux l'utiliser avec `--max-iterations 30 --completion-promise "All priority files simplified and tests passing"`. Sinon, utilise `/loop` ou une boucle manuelle guidée par le rapport d'audit (Phase 3).
 
 **Quand utiliser Ralph Loop :**
 - ✅ Codebase avec 20+ fichiers à simplifier
@@ -198,23 +196,22 @@ Générer un rapport structuré :
 
 ## Phase 4 : Application des simplifications
 
-### 4.1 - Invoquer code-simplifier
+### 4.1 - Invoquer /simplify
 
-Pour chaque fichier prioritaire, utiliser le Task tool :
+Pour chaque fichier prioritaire (Top 10 du rapport Phase 3), invoquer le bundled skill natif :
 
 ```
-Task tool avec subagent_type: "code-simplifier:code-simplifier"
-
-Prompt:
-"Simplifie le fichier [path] en appliquant les améliorations suivantes :
-- [liste des issues identifiées]
-
-Règles :
-- Préserver 100% des fonctionnalités
-- Clarté > brièveté
-- Éviter les ternaires imbriqués
-- Utiliser early returns pour réduire le nesting"
+/simplify focus on [issues identifiées pour ce fichier]
 ```
+
+Exemples :
+```
+/simplify focus on reducing nesting depth in src/services/user.ts
+/simplify focus on extracting sub-components from src/components/Dashboard.tsx
+/simplify focus on removing magic numbers and unused imports
+```
+
+> **Comment ça marche** : `/simplify` spawn automatiquement 3 agents en parallèle (code reuse, code quality, efficiency), agrège leurs findings, et applique les corrections sur les fichiers récemment modifiés. Pour cibler un fichier spécifique, ajouter d'abord une modification mineure dessus (ex: un commentaire) pour qu'il apparaisse dans le scope de `/simplify`, ou utiliser la syntaxe `focus on [file]`.
 
 ### 4.2 - Validation après chaque fichier
 
