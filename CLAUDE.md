@@ -52,10 +52,10 @@ gh run list --workflow=deploy.yml
 The `agents/` directory contains specialized AI agents that can be invoked as needed:
 
 **Primary Entry Point:**
-- `25-bruce.md` - **Main entry point** (`/ulk:agents:bruce` or just `"bruce"`): Product Manager orchestrator that starts, resumes, or accompanies any project. Diagnoses state via Godspeed, then orchestrates all agents.
+- `25-bruce.md` - **Main entry point** (`/ulk:agents:bruce` or just `"bruce"`): Product Manager orchestrator that starts, resumes, or accompanies any project. Diagnoses state via Godspeed, then **checks docs/todo.md format (Phase 0.5 — proposes kanban conversion if legacy, displays Kanban column stats in Resume mode)**, then orchestrates all agents.
 
 **Sub-Agents & Specialists (00-39):**
-- `00-godspeed.md` - Diagnostic sub-agent: scans project, detects stack, classifies state, returns structured report. Called by Bruce automatically.
+- `00-godspeed.md` - Diagnostic sub-agent: scans project, detects stack, classifies state, returns structured report. **Detects docs/todo.md format (kanban/legacy) and reports column stats** (backlog/todo/in_progress/blocked/done). Called by Bruce automatically.
 - `01-spec-writer.md` - Analyzes projects to generate comprehensive docs/spec.md files (supports all stacks)
 - `02-todo-generator.md` - Creates actionable TODO lists from specifications in **Monoboard Kanban format** (kanban-plugin: board, structured PREFIX-NNN IDs, effort/zone tags, Obsidian board compatible)
 - `03-sync-local.md` - Synchronizes LOCAL documentation (spec, CLAUDE, README)
@@ -65,10 +65,10 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `07-perf-auditor.md` - Performs performance audits (Core Web Vitals, bundle analysis, etc.)
 - `08-2b3.md` - End-of-session checkpoint (non-interactive): verify code → update docs → update todo → simplify → commit. Works on git diff only.
 - `09-context-generator.md` - Generates llm.txt snapshot (15K chars max)
-- `11-robocop.md` - Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues
+- `11-robocop.md` - Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues. **Checks docs/todo.md before fixing (finds related task, marks in-progress), then updates todo after fix (marks done or creates #FIX-NNN Monoboard Kanban card).**
 - `13-documentalist.md` - Manages /docs folder (organize, clean, validate frontmatter)
 - `17-code-simplifier.md` - Codebase simplification audit, then applies via official code-simplifier plugin
-- `18-blackemperor.md` - **Unified orchestrator**: 5 modes (audit, legacy, release, review, ship)
+- `18-blackemperor.md` - **Unified orchestrator**: 5 modes (audit, legacy, release, review, ship). **Phase 0 universal todo check in all modes** (detects format, proposes kanban conversion if legacy). Mode=review writes tasks in Monoboard Kanban format (#REV-NNN cards in ## Todo column).
 - `21-notion-importer.md` - Imports Notion page with links → generates spec_notion.md + todo_notion.md in /docs
 - `24-brigitte.md` - **Unified comms + sync**: friendly communications for non-tech teams AND bidirectional Notion/Linear sync
 - `26-picsou.md` - Hosting cost estimator: analyzes infrastructure, compares providers, generates cost reports

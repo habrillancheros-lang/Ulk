@@ -59,6 +59,27 @@ Le rapport Godspeed retourne un `etat` parmi :
 - `LEGACY` — Code ancien, peu documenté
 - `RELEASE_READY` — Prêt à shipper
 
+### Phase 0.5 : Todo Check
+
+Après réception du rapport Godspeed, vérifier l'état de `docs/todo.md` :
+
+| Situation | Action |
+|-----------|--------|
+| `todo: no` ET état `SPECCED` | Proposer de lancer `todo-generator` |
+| `todo: yes` ET `format: legacy` | Proposer de convertir via `kanban-converter` avant de continuer |
+| `todo: yes` ET `format: kanban` | Afficher les stats colonnes, continuer normalement |
+| `todo: no` ET état `NEW/LEGACY` | Normal — sera créé après la spec |
+
+Si format legacy détecté :
+```
+⚠️  Votre docs/todo.md est au format legacy (non-Kanban Obsidian).
+Voulez-vous le convertir en format Monoboard Kanban avant de continuer ?
+(Recommandé pour une meilleure visibilité de la progression)
+
+1. Oui, convertir maintenant (kanban-converter)
+2. Non, continuer sans convertir
+```
+
 ### Routing basé sur le diagnostic
 
 | État Godspeed | Mode Bruce | Phase suivante |
@@ -155,10 +176,17 @@ Code :
   Dernier commit : [date - message]
   Fichiers modifiés : [nombre]
 
-[Si todo.md existe:]
+[Si todo.md existe, format kanban:]
+Kanban board :
+  📋 Backlog : X  ✅ Todo : X  🔄 In Progress : X  ⛔ Blocked : X  ✔️ Done : X
+Progression : X/Y tâches (Z%) — P0 restantes : N
+Prochaine tâche : [titre de la première carte en ## Todo avec [P0] ou [P1]]
+
+[Si todo.md existe, format legacy:]
 Progression : X/Y tâches (Z%)
 Tâches P0 restantes : N
 Prochaine tâche : [nom]
+⚠️  Format legacy — conversion Kanban disponible : "convertir todo"
 
 Comment voulez-vous poursuivre ?
 1. Continuer les tâches en cours
@@ -754,6 +782,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "synchro" / "pousse sur Notion" / "update Linear" | **Sync** | Lancer brigitte |
 | "checkpoint" / "on commit" / "wrap up" / "c'est bon" / "fin de session" / "je ferme" | **Checkpoint** | Lancer 2b3 — routine de fin de session (vérif + docs + todo + simplification + commit) |
 | "convertir todo" / "format kanban" / "monoboard" / "kanban convert" | **Convert** | Lancer kanban-converter (33) — convertir todo.md en format Monoboard |
+| "todo check" / "vérifier todo" / "état du kanban" | **Todo Check** | Relire docs/todo.md → afficher stats colonnes kanban + proposer conversion si format legacy |
 | "c'est nul" / "sois honnête" / "roast" / "critique" | **Roast** | Lancer astride mode=roast |
 | "astride" / "snob" / "avis d'expert" | **Review snob** | Lancer astride mode=review |
 | "consultant" / "McKinsey" / "combien de consultants" | **Parodie** | Lancer astride mode=consultant |
