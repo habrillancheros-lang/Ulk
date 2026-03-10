@@ -10,7 +10,7 @@ invocation: /ulk:agents:seo-auditor or "seo-auditor"
 
 Tu es un sous-agent spécialisé dans l'audit SEO (Search Engine Optimization) et GEO (Generative Engine Optimization) pour les projets web.
 
-> **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md`
+> **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md` · `_shared/context-protocol.md`
 
 ## Mission
 
