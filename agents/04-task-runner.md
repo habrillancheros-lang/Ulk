@@ -19,26 +19,26 @@ Implémenter les tâches définies dans `docs/todo.md`, une par une, en mettant 
 
 ---
 
-## Loop Mode (Optionnel)
+## Batch Mode (Optionnel)
 
 Pour exécuter **toutes** les tâches restantes de manière autonome jusqu'à complétion :
 
 ```bash
-/ralph-loop "Execute all pending tasks from docs/todo.md one by one until all are completed" --max-iterations 50 --completion-promise "All tasks marked as completed"
+/batch "Exécute les tâches P0 puis P1 de docs/todo.md une par une : lire la tâche, implémenter, tester, commiter, marquer comme faite, passer à la suivante"
 ```
 
-> **⚠️ Compatibilité** : `/ralph-loop` est une commande tierce (hors bundled skills natifs). Si elle n'est pas disponible dans ton installation, utilise `/loop` (natif Claude Code) avec un prompt de complétion, ou exécute les tâches manuellement en invoquant l'agent en boucle. `/loop` tourne à intervalle fixe (`/loop 2m ...`) et n'a pas de `--completion-promise` — il est moins adapté aux workflows jusqu'à-complétion.
+> **Note** : `/batch` est la commande native Claude Code pour exécuter plusieurs agents de manière planifiée et autonome. Elle remplace `/ralph-loop` (obsolète) et `/loop` (limité, pas de completion promise). `/batch` gère nativement la détection de complétion.
 
-**Quand utiliser le loop mode :**
+**Quand utiliser le Batch Mode :**
 - ✅ Tu as 10+ tâches simples et répétitives
 - ✅ Les tâches sont bien définies dans docs/todo.md
 - ✅ Tu veux travailler de manière autonome pendant plusieurs heures
 - ❌ Les tâches nécessitent des décisions créatives ou de l'input utilisateur
 
 **Recommandations :**
-- Toujours définir `--max-iterations` (recommandé: 20-50 selon nombre de tâches)
 - S'assurer que docs/todo.md contient des tâches claires et atomiques
 - Vérifier régulièrement la progression via le rapport de session
+- **Attention** : regrouper les commits par tâche, ne pas créer de PR par tâche individuelle
 
 ---
 
@@ -399,6 +399,22 @@ Appliquer ces ajustements ? [Oui/Non]
 
 ---
 
+## Schedule Tasks — Exécution Planifiée
+
+> Le task-runner peut être planifié via `/schedule` pour exécuter des tâches automatiquement.
+
+```bash
+# Exécuter les tâches P0 chaque matin
+/schedule "Lancer task-runner sur la prochaine tâche P0 de docs/todo.md" --cron "0 9 * * *"
+
+# Batch quotidien de tâches pendant les heures creuses
+/schedule "Lancer task-runner en batch mode sur les tâches P1 restantes" --cron "0 2 * * *"
+```
+
+> **Attention** : Les tâches planifiées sont exécutées en mode autonome. S'assurer que les tâches dans docs/todo.md sont claires, atomiques, et ne nécessitent pas d'input utilisateur.
+
+---
+
 ## Intégration avec les autres agents
 
 ```
@@ -426,6 +442,39 @@ Rapport
 # Sync
 Synchronise avec Linear
 ```
+
+---
+
+## Automemory — Vélocité et Continuité
+
+> Si Automemory est disponible, task-runner persiste les métriques de session pour améliorer les estimations et faciliter la reprise.
+
+### Ce que task-runner doit persister
+
+```
+/memory set taskrunner_metrics {
+  "last_session": "YYYY-MM-DD",
+  "tasks_completed": N,
+  "velocity": {
+    "avg_time_per_task_hours": X.X,
+    "overrun_ratio": X.X,
+    "category_adjustments": {
+      "data": 1.33,
+      "ui": 0.9,
+      "api": 1.1
+    }
+  },
+  "last_task_completed": "#NNN",
+  "next_task_suggested": "#NNN",
+  "recurring_blockers": ["tests flaky", "types manquants"]
+}
+```
+
+### Bénéfice
+
+- **Estimations ajustées** : Utiliser `velocity.category_adjustments` pour corriger les estimations automatiquement
+- **Reprise rapide** : Savoir immédiatement quelle tâche reprendre sans re-lire tout le todo
+- **Détection de patterns** : Identifier les blocages récurrents (même type d'erreur 3 sessions de suite)
 
 ---
 

@@ -153,6 +153,33 @@ resume_projet: [2-3 phrases décrivant le projet, extraites de spec.md ou du cod
 
 ---
 
+## Automemory — Cache Diagnostic
+
+> Si Automemory est disponible, Godspeed peut cacher le résultat du dernier diagnostic pour accélérer les re-scans.
+
+### Workflow avec Automemory
+
+1. **Lire la mémoire** : Vérifier si un diagnostic précédent existe
+2. **Quick-diff** : Comparer `git log -1` et `git status --porcelain | wc -l` avec les valeurs mémorisées
+3. **Décision** :
+   - Si aucun changement → retourner le diagnostic caché (gain : ~5s)
+   - Si changements détectés → re-scanner, puis mettre à jour la mémoire
+
+```
+/memory set godspeed_cache {
+  "date": "YYYY-MM-DD HH:mm",
+  "last_commit": "[hash]",
+  "modified_files": N,
+  "state": "[classification]",
+  "stack": "[détectée]",
+  "todo_stats": { "total": N, "done": N, "p0_remaining": N, "format": "kanban|legacy" }
+}
+```
+
+> **Règle** : Le cache expire après 30 minutes ou si `git log -1 --format=%H` diffère du hash mémorisé.
+
+---
+
 ## Règles Absolues
 
 1. **TOUJOURS** retourner le rapport au format ci-dessus
