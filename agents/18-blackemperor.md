@@ -22,7 +22,7 @@ Orchestrateur multi-mode qui lance des workflows complets selon le besoin.
 | **audit** | `audit-complet` | spec → [code+perf+a11y] → todo → report |
 | **legacy** | `legacy-revival` | spec → audit → [simplify+perf] → fix → doc |
 | **release** | `pre-release` | context → [audits] → fix → tests → GO/NO-GO |
-| **review** | `review` | prompt → extraction → matrice complétude → gaps → todo |
+| **review** | `review` | prompt → extraction → matrice complétude → Code Review natif → gaps → todo |
 | **ship** | `blackemperor` | simplify → doc → sync → README → release |
 
 ---
@@ -113,8 +113,8 @@ Checklist complète avant release avec verdict GO/NO-GO.
 ### Workflow
 
 1. **Phase 1 (SEQ)**: Détection contexte (si docs/spec.md existe, skip spec-writer)
-2. **Phase 2 (PARALLEL)**: `code-auditor` + `perf-auditor` + `a11y-auditor` (focus P0/P1)
-3. **Phase 3 (SEQ)**: `robocop` si blockers → tests
+2. **Phase 2 (PARALLEL)**: `code-auditor` + `perf-auditor` + `a11y-auditor` + Code Review natif (focus P0/P1)
+3. **Phase 3 (SEQ)**: `robocop` si blockers (audit + Code Review findings) → tests
 4. **Phase 4 (SEQ)**: Vérification docs (CHANGELOG, version)
 5. **Phase 5**: Checklist interactive
 6. **Phase 6**: Verdict GO/NO-GO
@@ -178,16 +178,24 @@ Quelle est la référence pour cette review ?
      - ❌ **Absente** — Aucune trace dans le code
      - ⚠️ **Déviante** — Implémentée différemment de ce qui est spécifié
 
-3. **Phase 3 (SEQ)** : Analyse des écarts
+3. **Phase 2.5 (SEQ)** : Code Review natif
+   - Lancer le Code Review natif sur le diff ou la branche en cours
+   - Le Code Review natif détecte des bugs, régressions et failles de sécurité au niveau PR/diff
+   - Intégrer les findings du Code Review dans la matrice de complétude (Phase 4)
+   - **Distinction** : Le Code Review natif vérifie la *qualité* du code existant ; la matrice de complétude vérifie la *couverture* des exigences
+
+4. **Phase 3 (SEQ)** : Analyse des écarts
    - Pour chaque exigence partielle/absente/déviante :
      - Identifier précisément ce qui manque
      - Évaluer l'effort restant (T-shirt sizing : XS, S, M, L, XL)
      - Identifier les fichiers à créer/modifier
    - Détecter le code orphelin (implémenté mais non demandé)
+   - Intégrer les bugs détectés par Code Review comme écarts supplémentaires
 
-4. **Phase 4 (SEQ)** : Matrice de complétude + rapport
+5. **Phase 4 (SEQ)** : Matrice de complétude + rapport
    - Générer `docs/reviews/review-YYYYMMDD.md`
    - Calculer le score global de complétude
+   - Inclure les findings du Code Review natif (bugs détectés, régressions)
    - Si score < 100% : mettre à jour `docs/todo.md` avec les tâches manquantes
 
 ### Output : Matrice de complétude

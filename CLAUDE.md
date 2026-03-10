@@ -709,6 +709,77 @@ Invoke when:
 - **No package.json**: Intentional design decision to keep the project dependency-free
 - **Scribe not implemented**: `sifrei - scribe/` contains only conceptual documentation, no working implementation
 
+## Claude Code Native Features Integration
+
+The agents leverage these native Claude Code features for enhanced automation:
+
+### `/batch` — Autonomous Multi-Task Execution
+
+Replaces the deprecated `/ralph-loop` and limited `/loop`. Executes multiple agents sequentially with native completion detection.
+
+**Used by**: task-runner (04), code-simplifier (17), bruce (25), blackemperor (18)
+
+```bash
+# Autonomous task execution
+/batch "Execute P0 tasks from docs/todo.md one by one until completed"
+
+# Batch simplification
+/batch "For each priority file from audit report, invoke /simplify, verify tests, commit"
+```
+
+**Rule**: Always group commits — never create one PR per task/file.
+
+### Automemory — Inter-Session Persistence
+
+Claude remembers information between sessions. Agents persist project state, user preferences, and metrics.
+
+**Used by**: gandalf (34), bruce (25), godspeed (00), task-runner (04), 2b3 (08)
+
+| Agent | Persists |
+|-------|----------|
+| **gandalf** | Context %, alerts, zone, recommendations |
+| **bruce** | Project state, stack, last/next task, user preferences |
+| **godspeed** | Diagnostic cache (expires on new commit) |
+| **task-runner** | Velocity metrics, category adjustments, recurring blockers |
+| **2b3** | Recurring issues (lint warnings, console.logs), simplification success rate |
+
+### `/schedule` — Scheduled Tasks
+
+Cron-like scheduling for proactive automation.
+
+**Used by**: code-auditor (05), gandalf (34), 2b3 (08), task-runner (04)
+
+```bash
+# Weekly code audit
+/schedule "Run code-auditor" --cron "0 9 * * 1"
+
+# Daily checkpoint
+/schedule "Run 2b3 checkpoint" --cron "0 18 * * *"
+
+# Proactive context guardian
+/schedule "Run gandalf status" --trigger "context_threshold:30%"
+```
+
+### Code Review (Native) — PR-Level Quality Gate
+
+Native code review detects bugs, regressions, and security issues at the PR/diff level.
+
+**Used by**: 2b3 (08, Phase 4.5), bruce (25, Phase 5), blackemperor (18, modes review + release)
+
+**3 complementary review levels in ulk**:
+
+| Tool | Scope | Focus |
+|------|-------|-------|
+| **Code Review natif** | PR / diff | Bugs, regressions, security |
+| **code-auditor** (05) | Full codebase | Architecture, debt, tests (8 dimensions, score /10) |
+| **blackemperor review** | Code vs spec | Completeness matrix (requirements coverage) |
+
+### `/simplify` — Built-in Simplification
+
+Native skill that spawns 3 parallel agents (code reuse, quality, efficiency). Already integrated in code-simplifier (17) and 2b3 (08).
+
+---
+
 ## Claude Code Mastery (Boris Cherny Tips)
 
 These tips come from Boris Cherny, creator of Claude Code, and are documented in detail in `agents/_shared/claude-code-mastery.md`.

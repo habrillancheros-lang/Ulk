@@ -35,6 +35,44 @@ Bruce est **le seul interlocuteur** dont l'utilisateur a besoin. Il :
 
 ---
 
+## Automemory — Continuité Inter-Sessions
+
+> Claude Code dispose de l'**Automemory** : persistance automatique des informations entre sessions.
+
+### Ce que Bruce doit persister via Automemory
+
+Après chaque session, stocker :
+
+```
+/memory set bruce_project_state {
+  "project": "[nom]",
+  "state": "[NEW|SPECCED|PLANNED|IN_PROGRESS|ADVANCED|NEAR_DONE|LEGACY|RELEASE_READY]",
+  "stack": "[détectée]",
+  "last_task": "[dernière tâche complétée]",
+  "next_task": "[prochaine tâche recommandée]",
+  "p0_remaining": N,
+  "user_preferences": {
+    "mode": "assisted|autonomous|manual",
+    "language": "fr|en",
+    "sync_targets": ["notion", "linear", "none"]
+  }
+}
+```
+
+### Bénéfice au Resume
+
+Avant de lancer Godspeed (Phase 0), vérifier si Automemory contient des données :
+
+```
+Si mémoire Bruce disponible :
+  - Comparer l'état mémorisé avec un quick-scan git (dernier commit, fichiers modifiés)
+  - Si l'état n'a pas changé → skip le full Godspeed scan, afficher directement le resume
+  - Si l'état a changé → lancer Godspeed normalement, puis mettre à jour la mémoire
+  - Économie estimée : ~5-10K tokens sur les sessions Resume
+```
+
+---
+
 ## Phase 0 : Diagnostic Automatique (Godspeed)
 
 ### À chaque invocation, TOUJOURS commencer par le diagnostic
@@ -613,7 +651,7 @@ Comment souhaitez-vous procéder ?
 
 Options :
 1. Mode assisté - Je lance task-runner et vous suivez
-2. Mode autonome - task-runner travaille seul (Ralph Loop)
+2. Mode autonome - task-runner travaille seul (/batch)
 3. Mode manuel - Je vous donne le plan, vous codez
 4. Pause - On s'arrête là pour aujourd'hui
 ```
@@ -635,17 +673,20 @@ Prochaine tâche : [Description]
 On continue ?
 ```
 
-#### 4.3 - Mode Autonome (Ralph Loop)
+#### 4.3 - Mode Autonome (Batch)
 
 ```
 Mode autonome activé !
 
-Je vais lancer task-runner en boucle jusqu'à complétion des tâches P0.
+Je vais lancer task-runner via /batch jusqu'à complétion des tâches P0.
+
+/batch gère nativement la détection de complétion et l'enchaînement des tâches.
 
 Recommandations :
 - Assurez-vous d'avoir un backup (git commit)
 - Je m'arrête si je rencontre un blocage
 - Vous pouvez m'interrompre à tout moment
+- Les commits sont regroupés par tâche (pas de PR par tâche)
 
 Lancer le mode autonome ?
 ```
@@ -664,9 +705,12 @@ Options (sélection multiple) :
 4. Audit SEO & GEO
 5. Audit visuel (Chrome DevTools)
 6. Audit Back Office (Next.js + Shadcn)
-7. Audit complet (tous en parallèle)
-8. Pas maintenant
+7. Code Review natif (revue PR-level, détection de bugs)
+8. Audit complet (tous en parallèle, Code Review inclus)
+9. Pas maintenant
 ```
+
+> **Code Review natif** : Revue automatique au niveau PR/diff. Complémentaire aux audits full-codebase. Détecte bugs, régressions, et problèmes de sécurité sur le code modifié.
 
 #### 5.2 - Exécuter les audits
 
