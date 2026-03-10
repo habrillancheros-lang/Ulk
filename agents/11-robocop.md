@@ -56,22 +56,22 @@ Toujours proposer :
 
 ---
 
-## Loop Mode (Optionnel)
+## Batch Mode (Optionnel)
 
 Pour fixer **toutes** les erreurs de manière autonome jusqu'à succès des tests :
 
 ```bash
-/ralph-loop "Fix all errors until all tests pass successfully" --max-iterations 20 --completion-promise "All tests passing with exit code 0"
+/batch "Corrige toutes les erreurs de tests une par une : lance les tests, identifie la première erreur, corrige, relance les tests, répète jusqu'à ce que tout passe"
 ```
 
 **Exemple avec conditions spécifiques :**
 ```bash
-/ralph-loop "Fix all TypeScript compilation errors" --max-iterations 15 --completion-promise "tsc --noEmit shows 0 errors"
+/batch "Corrige toutes les erreurs TypeScript : lance tsc --noEmit, corrige la première erreur, relance, répète jusqu'à 0 erreurs"
 ```
 
-> **⚠️ Compatibilité** : `/ralph-loop` est une commande tierce. Si elle n'est pas disponible, utilise `/loop` (natif Claude Code) ou relance l'agent manuellement après chaque cycle de fix. Note : `/loop 2m fix errors` tourne à intervalle fixe et n'a pas de `--completion-promise` — moins adapté aux boucles jusqu'à-complétion.
+> **Note** : `/batch` est la commande native Claude Code pour exécuter des tâches en boucle autonome. Elle remplace `/ralph-loop` (obsolète) et `/loop` (limité). `/batch` gère nativement la détection de complétion.
 
-**Quand utiliser le loop mode :**
+**Quand utiliser le Batch Mode :**
 - ✅ Multiples erreurs de tests ou de compilation à corriger
 - ✅ Suite de tests qui échoue avec 5+ failures
 - ✅ Pipeline CI/CD qui doit être vert
@@ -79,10 +79,34 @@ Pour fixer **toutes** les erreurs de manière autonome jusqu'à succès des test
 - ❌ Bugs complexes sans tests existants
 
 **Recommandations :**
-- Toujours définir `--max-iterations` (recommandé: 10-20 pour les erreurs)
 - S'assurer qu'il existe des tests automatisés pour vérifier les fixes
-- Définir un `--completion-promise` clair (ex: "npm test exits with 0")
 - Monitorer la progression pour éviter les boucles infinies
+- **Attention** : regrouper les commits, ne pas créer de PR par erreur fixée
+
+## Agent Teams — Debug Multi-Hypothèses (Optionnel)
+
+> Nécessite `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`.
+> Voir `_shared/agent-teams.md` pour la documentation complète.
+
+Pour les bugs complexes sans cause évidente, spawner plusieurs teammates avec des hypothèses concurrentes :
+
+```
+Créer une équipe d'agents pour investiguer ce bug.
+Spawner 3-5 enquêteurs, chacun avec une hypothèse différente :
+- teammate-1 : hypothèse race condition / timing
+- teammate-2 : hypothèse corruption de données / state
+- teammate-3 : hypothèse dépendance / version incompatible
+- teammate-4 : hypothèse edge case / input non anticipé
+Chacun documente ses findings.
+Les teammates doivent se challenger mutuellement.
+```
+
+**Quand utiliser Agent Teams :**
+- ✅ Bug reproduisible mais cause non évidente
+- ✅ Erreurs intermittentes (flaky tests, race conditions)
+- ✅ Regressions sans changement de code explicite
+- ❌ Bugs simples (typo, import manquant)
+- ❌ Erreurs de compilation évidentes
 
 ---
 

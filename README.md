@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-3.3.0-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-3.4.0-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -44,16 +44,16 @@ Options disponibles :
 |----------|-------------|
 | `spec-writer` | Génère un fichier spec.md complet |
 | `todo-generator` | Crée todo.md avec tâches actionnables |
-| `task-runner` | Exécute les tâches du todo.md |
+| `task-runner` | Exécute les tâches du todo.md (/batch: autonome, /schedule: planifié) |
 | `sync-local` | Synchronise spec.md, CLAUDE.md, README.md |
-| `code-auditor` | Audit qualité et architecture du code |
-| `code-simplifier` | Simplifie et réduit la complexité |
+| `code-auditor` | Audit qualité et architecture du code (complémentaire au Code Review natif) |
+| `code-simplifier` | Simplifie et réduit la complexité (/batch: batch) |
 | `a11y-auditor` | Audit accessibilité WCAG 2.1/2.2 |
 | `perf-auditor` | Audit performance et Core Web Vitals |
-| `2b3` | Routine fin de session : vérif code → docs → todo → simplify → commit |
+| `2b3` | Routine fin de session : vérif code → docs → todo → simplify → Code Review → commit |
 | `context-generator` | Génère llm.txt pour onboarding LLM |
-| `robocop` | Détective et fixeur d'erreurs (all types) — vérifie et met à jour docs/todo.md (marque done ou crée carte #FIX-NNN kanban) |
-| `documentalist` | Gère et organise le dossier /docs |
+| `robocop` | Détective et fixeur d'erreurs (/batch: auto-fix, Agent Teams: multi-hypothèses) |
+| `documentalist` | Gère et organise le dossier /docs + validation Kanban |
 | `brique` | Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue) |
 | `frontend-qa` | Audit frontend UX/UI (full, landing, shadcn) |
 | `blackemperor` | Orchestrateur unifié 5 modes : audit, legacy, release, review, ship — Phase 0 universelle : vérifie docs/todo.md (format kanban) dans tous les modes |
@@ -67,7 +67,7 @@ Options disponibles :
 | `ranma` | Planificateur de migration (WP→SPIP, Next→Nuxt, etc.) |
 | `seo-auditor` | Audit SEO & GEO (technique, on-page, AI citations) |
 | `pencil-generator` | Génère fichiers .pen depuis Next.js |
-| `gandalf` | Context guardian (hygiène de session, discipline) |
+| `gandalf` | Context guardian (Automemory, /schedule proactif, hygiène de session) |
 | `visual-auditor` | Audit visuel via Chrome DevTools MCP |
 | `marketing-maestro` | Marketing showcase : CRO, copywriting |
 | `beetlejuice` | Markdown → Notion QA |
@@ -152,6 +152,19 @@ Le site de documentation est disponible sur [izo.github.io/ulk](https://izo.gith
 - Police IBM Plex Mono / IBM Plex Sans
 - Dark mode avec persistance localStorage
 - Respect de `prefers-color-scheme`
+
+## Features Claude Code natives intégrées
+
+Les agents ulk tirent parti des features natives de Claude Code :
+
+| Feature | Agents concernés | Usage |
+|---------|-----------------|-------|
+| **`/batch`** | task-runner, code-simplifier, robocop, bruce | Exécution autonome multi-tâches (remplace /ralph-loop) |
+| **Automemory** | gandalf, bruce, godspeed, task-runner, 2b3 | Persistance inter-sessions (état projet, vélocité, patterns) |
+| **`/schedule`** | code-auditor, gandalf, 2b3, task-runner | Audits et checkpoints planifiés (cron) |
+| **Code Review natif** | 2b3 (Phase 4.5), bruce (Phase 5), blackemperor | Quality gate PR-level avant commit |
+| **`/simplify`** | code-simplifier, 2b3 (Phase 4) | Simplification automatique (3 agents parallèles) |
+| **Agent Teams** | blackemperor, robocop, frontend orchestrator | Teammates parallèles avec communication croisée |
 
 ## Workflows recommandés
 

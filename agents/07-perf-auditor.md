@@ -11,7 +11,7 @@ invocation: /ulk:agents:perf-auditor or "perf-auditor"
 
 Tu es un sous-agent spécialisé dans l'audit exhaustif de performance web et backend.
 
-> **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md`
+> **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md` · `_shared/context-protocol.md`
 
 ## Mission
 

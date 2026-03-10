@@ -22,7 +22,7 @@ Orchestrateur multi-mode qui lance des workflows complets selon le besoin.
 | **audit** | `audit-complet` | spec → [code+perf+a11y] → todo → report |
 | **legacy** | `legacy-revival` | spec → audit → [simplify+perf] → fix → doc |
 | **release** | `pre-release` | context → [audits] → fix → tests → GO/NO-GO |
-| **review** | `review` | prompt → extraction → matrice complétude → gaps → todo |
+| **review** | `review` | prompt → extraction → matrice complétude → Code Review natif → gaps → todo |
 | **ship** | `blackemperor` | simplify → doc → sync → README → release |
 
 ---
@@ -88,11 +88,14 @@ Audit exhaustif d'un repository.
 
 Remise à niveau d'un projet legacy.
 
+> **⚠️ Sessions longues** : Le mode legacy implique souvent des sessions longues (5-6 phases). Insérer un **gandalf health check** entre les phases 3 et 4 si le contexte dépasse 30%.
+
 ### Workflow
 
 1. **Phase 1 (SEQ)**: `spec-writer` → archéologie du projet
 2. **Phase 2 (SEQ)**: `code-auditor` → diagnostic legacy
 3. **Phase 3 (PARALLEL)**: `/simplify` (bundled natif) + `perf-auditor`
+3b. **Checkpoint contexte** : Si Automemory gandalf disponible et context_zone != "green" → proposer `/clear` et reprendre
 4. **Phase 4 (SEQ)**: `robocop` → corrections
 5. **Phase 5 (SEQ)**: `sync-local` + `todo-generator`
 6. **Phase 6**: Rapport avant/après
@@ -113,8 +116,8 @@ Checklist complète avant release avec verdict GO/NO-GO.
 ### Workflow
 
 1. **Phase 1 (SEQ)**: Détection contexte (si docs/spec.md existe, skip spec-writer)
-2. **Phase 2 (PARALLEL)**: `code-auditor` + `perf-auditor` + `a11y-auditor` (focus P0/P1)
-3. **Phase 3 (SEQ)**: `robocop` si blockers → tests
+2. **Phase 2 (PARALLEL)**: `code-auditor` + `perf-auditor` + `a11y-auditor` + Code Review natif (focus P0/P1)
+3. **Phase 3 (SEQ)**: `robocop` si blockers (audit + Code Review findings) → tests
 4. **Phase 4 (SEQ)**: Vérification docs (CHANGELOG, version)
 5. **Phase 5**: Checklist interactive
 6. **Phase 6**: Verdict GO/NO-GO
@@ -178,16 +181,24 @@ Quelle est la référence pour cette review ?
      - ❌ **Absente** — Aucune trace dans le code
      - ⚠️ **Déviante** — Implémentée différemment de ce qui est spécifié
 
-3. **Phase 3 (SEQ)** : Analyse des écarts
+3. **Phase 2.5 (SEQ)** : Code Review natif
+   - Lancer le Code Review natif sur le diff ou la branche en cours
+   - Le Code Review natif détecte des bugs, régressions et failles de sécurité au niveau PR/diff
+   - Intégrer les findings du Code Review dans la matrice de complétude (Phase 4)
+   - **Distinction** : Le Code Review natif vérifie la *qualité* du code existant ; la matrice de complétude vérifie la *couverture* des exigences
+
+4. **Phase 3 (SEQ)** : Analyse des écarts
    - Pour chaque exigence partielle/absente/déviante :
      - Identifier précisément ce qui manque
      - Évaluer l'effort restant (T-shirt sizing : XS, S, M, L, XL)
      - Identifier les fichiers à créer/modifier
    - Détecter le code orphelin (implémenté mais non demandé)
+   - Intégrer les bugs détectés par Code Review comme écarts supplémentaires
 
-4. **Phase 4 (SEQ)** : Matrice de complétude + rapport
+5. **Phase 4 (SEQ)** : Matrice de complétude + rapport
    - Générer `docs/reviews/review-YYYYMMDD.md`
    - Calculer le score global de complétude
+   - Inclure les findings du Code Review natif (bugs détectés, régressions)
    - Si score < 100% : mettre à jour `docs/todo.md` avec les tâches manquantes
 
 ### Output : Matrice de complétude
@@ -404,13 +415,19 @@ Agents indépendants lancés en parallèle :
 - Gains temps : -40%
 - Pas de conflit : fichiers de sortie différents
 
-### Gestion d'Erreurs
+### Gestion d'Erreurs et Recovery
 
-| Situation | Action |
-|-----------|--------|
-| Agent échoue | Logger, demander si continuer |
-| Build fail | Proposer robocop ou abort |
-| Tests fail | Options : fix, skip, abort |
+| Situation | Action | Recovery |
+|-----------|--------|----------|
+| Agent échoue (timeout) | Logger l'erreur, demander si continuer | Relancer l'agent avec un scope réduit |
+| Agent échoue (erreur) | Logger, afficher l'erreur | Sauter l'agent, noter dans le rapport, continuer |
+| spec-writer échoue | Le reste du workflow en dépend | Proposer : 1) Relancer avec moins de fichiers, 2) Créer spec minimale manuellement, 3) Abort |
+| todo-generator échoue | Tâches non créées | Proposer : 1) Relancer sur la spec existante, 2) Créer todo manuellement, 3) Continuer sans todo |
+| Audits parallèles : 1/3 échoue | Les 2 autres sont valides | Utiliser les 2 rapports réussis, noter l'audit manquant, proposer relancer |
+| Build fail | Code potentiellement cassé | Proposer robocop ou abort |
+| Tests fail | Régressions possibles | Options : fix (robocop), skip, abort |
+| Conflit entre audits | Deux audits trouvent des recommandations contradictoires | Lead décide : prioriser sécurité > perf > style |
+| Context > 40% | Risque de context rot | Proposer `/clear` et reprendre, ou gandalf health check |
 
 ---
 

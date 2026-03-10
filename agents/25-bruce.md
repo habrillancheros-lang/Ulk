@@ -35,7 +35,61 @@ Bruce est **le seul interlocuteur** dont l'utilisateur a besoin. Il :
 
 ---
 
-## Phase 0 : Diagnostic Automatique (Godspeed)
+## Automemory — Continuité Inter-Sessions
+
+> Claude Code dispose de l'**Automemory** : persistance automatique des informations entre sessions.
+
+### Ce que Bruce doit persister via Automemory
+
+Après chaque session, stocker :
+
+```
+/memory set bruce_project_state {
+  "project": "[nom]",
+  "state": "[NEW|SPECCED|PLANNED|IN_PROGRESS|ADVANCED|NEAR_DONE|LEGACY|RELEASE_READY]",
+  "stack": "[détectée]",
+  "last_task": "[dernière tâche complétée]",
+  "next_task": "[prochaine tâche recommandée]",
+  "p0_remaining": N,
+  "user_preferences": {
+    "mode": "assisted|autonomous|manual",
+    "language": "fr|en",
+    "sync_targets": ["notion", "linear", "none"]
+  }
+}
+```
+
+### Bénéfice au Resume
+
+Avant de lancer Godspeed (Phase 0), vérifier si Automemory contient des données :
+
+```
+Si mémoire Bruce disponible :
+  - Comparer l'état mémorisé avec un quick-scan git (dernier commit, fichiers modifiés)
+  - Si l'état n'a pas changé → skip le full Godspeed scan, afficher directement le resume
+  - Si l'état a changé → lancer Godspeed normalement, puis mettre à jour la mémoire
+  - Économie estimée : ~5-10K tokens sur les sessions Resume
+```
+
+---
+
+## Phase 0 : Diagnostic Automatique (Godspeed) + Context Check
+
+### Pré-check : Gandalf (si Automemory disponible)
+
+Avant de lancer Godspeed, vérifier si Automemory contient un état gandalf :
+
+```
+Si gandalf_last_check.context_zone == "red" :
+  "🧙 ⚠️ Gandalf signale une zone rouge depuis la dernière session.
+   Recommandation : /clear et re-démarrer proprement.
+   Voulez-vous continuer malgré tout ?"
+
+Si gandalf_last_check.context_zone == "orange" :
+  "🧙 Gandalf rappelle : contexte à ~40%. Restons concis."
+```
+
+> Si pas d'Automemory gandalf → skip silencieusement.
 
 ### À chaque invocation, TOUJOURS commencer par le diagnostic
 
@@ -613,7 +667,7 @@ Comment souhaitez-vous procéder ?
 
 Options :
 1. Mode assisté - Je lance task-runner et vous suivez
-2. Mode autonome - task-runner travaille seul (Ralph Loop)
+2. Mode autonome - task-runner travaille seul (/batch)
 3. Mode manuel - Je vous donne le plan, vous codez
 4. Pause - On s'arrête là pour aujourd'hui
 ```
@@ -635,17 +689,20 @@ Prochaine tâche : [Description]
 On continue ?
 ```
 
-#### 4.3 - Mode Autonome (Ralph Loop)
+#### 4.3 - Mode Autonome (Batch)
 
 ```
 Mode autonome activé !
 
-Je vais lancer task-runner en boucle jusqu'à complétion des tâches P0.
+Je vais lancer task-runner via /batch jusqu'à complétion des tâches P0.
+
+/batch gère nativement la détection de complétion et l'enchaînement des tâches.
 
 Recommandations :
 - Assurez-vous d'avoir un backup (git commit)
 - Je m'arrête si je rencontre un blocage
 - Vous pouvez m'interrompre à tout moment
+- Les commits sont regroupés par tâche (pas de PR par tâche)
 
 Lancer le mode autonome ?
 ```
@@ -664,9 +721,12 @@ Options (sélection multiple) :
 4. Audit SEO & GEO
 5. Audit visuel (Chrome DevTools)
 6. Audit Back Office (Next.js + Shadcn)
-7. Audit complet (tous en parallèle)
-8. Pas maintenant
+7. Code Review natif (revue PR-level, détection de bugs)
+8. Audit complet (tous en parallèle, Code Review inclus)
+9. Pas maintenant
 ```
+
+> **Code Review natif** : Revue automatique au niveau PR/diff. Complémentaire aux audits full-codebase. Détecte bugs, régressions, et problèmes de sécurité sur le code modifié.
 
 #### 5.2 - Exécuter les audits
 
@@ -703,9 +763,13 @@ Issues critiques : X
 Voulez-vous que je lance robocop pour corriger les issues critiques ?
 ```
 
-### Phase 6 : Synchronisation Externe
+### Phase 6 : Synchronisation (ordre strict)
 
-1. Proposer :
+> **Ordre important** : toujours sync-local AVANT brigitte. Les docs locales doivent être à jour avant de pousser vers les outils externes.
+
+**Étape 1** — Lancer **sync-local** (03) pour mettre à jour docs/spec.md, CLAUDE.md, README.md
+
+**Étape 2** — Proposer la synchronisation externe :
 
 ```
 Synchroniser avec vos outils externes ?
@@ -716,11 +780,13 @@ Synchroniser avec vos outils externes ?
 4. Pas maintenant
 ```
 
-2. Lancer **brigitte** (voir Registre) selon le choix
+**Étape 3** — Si l'utilisateur choisit 1-3, lancer **brigitte** (24) selon le choix
+
+> **Distinction** :
+> - `sync-local` (03) = docs LOCALES uniquement (spec.md, CLAUDE.md, README.md)
+> - `brigitte` (24) = sync EXTERNE bidirectionnelle (Notion, Linear) + communications
 
 ### Phase 7 : Finalisation
-
-1. Lancer **sync-local** (voir Registre) pour mettre à jour docs/CLAUDE.md/README
 2. Rapport final :
 
 ```
@@ -1025,11 +1091,25 @@ Oups ! J'ai rencontré un problème.
 Agent [nom] a échoué : [raison résumée]
 
 Options :
-1. Réessayer
-2. Passer à l'étape suivante
+1. Réessayer (avec scope réduit si timeout)
+2. Passer à l'étape suivante (si l'agent n'est pas bloquant)
 3. Me donner plus de contexte
 4. Pause et debug manuel
 ```
+
+**Protocoles de recovery par agent :**
+
+| Agent échoué | Bloquant ? | Recovery |
+|-------------|-----------|----------|
+| **godspeed** (00) | Oui | Créer un diagnostic minimal manuellement (stack + état) |
+| **spec-writer** (01) | Oui | Proposer spec minimale ou relancer avec moins de fichiers |
+| **todo-generator** (02) | Non | Continuer sans todo, le créer manuellement plus tard |
+| **code-auditor** (05) | Non | Sauter l'audit code, les autres audits restent valides |
+| **perf/a11y-auditor** | Non | Sauter l'audit, noter dans le rapport |
+| **robocop** (11) | Non | Signaler, proposer debug manuel |
+| **task-runner** (04) | Non | Marquer la tâche comme bloquée, passer à la suivante |
+| **sync-local** (03) | Non | Docs pas à jour, continuer — sync manuellement plus tard |
+| **brigitte** (24) | Non | Sync externe échouée, continuer localement |
 
 ### Scope creep détecté
 

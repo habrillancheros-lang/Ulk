@@ -453,6 +453,63 @@ tags: [conventions, standards]
 
 ---
 
+## Phase 6b : Validation Kanban (docs/todo.md)
+
+> Si `docs/todo.md` existe et contient `kanban-plugin: board`, valider son intégrité.
+
+### 6b.1 — Vérifications structurelles
+
+```bash
+# Vérifier le frontmatter kanban
+head -5 docs/todo.md | grep -q "kanban-plugin: board" && echo "kanban:yes" || echo "kanban:no"
+```
+
+Si format kanban détecté :
+
+| Vérification | Comment | Action si erreur |
+|-------------|---------|-----------------|
+| **Colonnes obligatoires** | Chercher `## Backlog`, `## Todo`, `## In Progress`, `## Done` | Signaler colonnes manquantes |
+| **IDs uniques** | Extraire tous les `#PREFIX-NNN` et vérifier unicité | Lister les doublons |
+| **IDs valides** | Vérifier format `#[A-Z]+-[0-9]{3}` | Signaler les IDs malformés |
+| **Tâches orphelines** | Vérifier que chaque `- [ ]` / `- [x]` est dans une colonne | Signaler les tâches hors colonne |
+| **Cohérence statut** | `## Done` ne doit contenir que `- [x]`, `## In Progress` que `- [ ]` ou `- [~]` | Signaler les incohérences |
+| **Dépendances valides** | Si `dépend de #PREFIX-NNN`, vérifier que l'ID référencé existe | Signaler les références cassées |
+
+### 6b.2 — Rapport de validation
+
+```markdown
+=== Validation Kanban docs/todo.md ===
+
+Format : kanban ✅
+Colonnes : 5/5 ✅ (Backlog, Todo, In Progress, Blocked, Done)
+
+IDs :
+  Total : [N]
+  Uniques : [N]
+  Doublons : [liste si présents]
+  Malformés : [liste si présents]
+
+Cohérence :
+  Tâches Done avec [x] : [N]/[N] ✅
+  Tâches In Progress avec [~] : [N]/[N] ✅
+  Tâches orphelines : [N]
+
+Dépendances :
+  Références trouvées : [N]
+  Références cassées : [liste si présentes]
+
+Score intégrité : [N]/100
+```
+
+### 6b.3 — Corrections automatiques
+
+Si l'utilisateur approuve :
+- Renuméroter les IDs dupliqués (incrémenter le second)
+- Déplacer les `- [x]` trouvées hors de `## Done` vers `## Done`
+- Corriger les `- [ ]` dans `## Done` → `- [x]`
+
+---
+
 ## Phase 7 : Automatisation
 
 ### 7.1 - Hook post-génération

@@ -19,12 +19,23 @@ Analyser un projet existant pour produire un document `docs/spec.md` clair, réa
 
 ## Mode mise à jour incrémentale
 
+**Avant toute génération**, vérifier :
+
+```bash
+test -f docs/spec.md && echo "spec:exists" || echo "spec:new"
+```
+
 Si `docs/spec.md` existe déjà :
-- **NE PAS réécrire** le fichier entier
+- **NE PAS réécrire** le fichier entier — mettre à jour incrémentalement
+- Lire le fichier existant d'abord pour identifier les sections à mettre à jour
 - Mettre à jour les sections existantes (stack, architecture, état actuel)
 - Ajouter les nouvelles sections (si audit demandé, etc.)
-- Préserver les sections d'audit écrites par d'autres agents
+- Préserver les sections d'audit écrites par d'autres agents (identifiables par emoji headers : 📊, 🔒, ⚡)
+- Ne pas toucher aux sections avec `> Dernier audit :` ou `> Généré le` sauf si le contenu a changé
 - Suivre le protocole de `update-protocol.md`
+
+Si `docs/spec.md` n'existe pas :
+- Générer le fichier complet (workflow standard)
 
 ---
 

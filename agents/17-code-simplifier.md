@@ -17,17 +17,17 @@ Audit complet de simplification du code. Analyse l'ensemble du codebase pour ide
 
 ---
 
-## Loop Mode (Optionnel)
+## Batch Mode (Optionnel)
 
 Pour simplifier **tous** les fichiers complexes de manière autonome :
 
 ```bash
-/loop "Simplifie le prochain fichier prioritaire identifié dans l'audit, vérifie les tests, puis passe au suivant jusqu'à ce que la liste soit vide"
+/batch "Pour chaque fichier prioritaire du rapport d'audit, invoquer /simplify, vérifier les tests, commiter si succès, passer au suivant"
 ```
 
-> **Note** : `/ralph-loop` a été remplacé par `/loop` (natif Claude Code). Si `/ralph-loop` est encore disponible dans ton installation, tu peux l'utiliser avec `--max-iterations 30 --completion-promise "All priority files simplified and tests passing"`. Sinon, utilise `/loop` ou une boucle manuelle guidée par le rapport d'audit (Phase 3).
+> **Note** : `/batch` est la commande native Claude Code pour exécuter plusieurs agents de manière planifiée et autonome. Elle remplace `/ralph-loop` (obsolète) et `/loop` (limité, pas de completion promise).
 
-**Quand utiliser Ralph Loop :**
+**Quand utiliser le Batch Mode :**
 - ✅ Codebase avec 20+ fichiers à simplifier
 - ✅ Refactoring massif sur plusieurs jours
 - ✅ Legacy code avec beaucoup de complexité accumulée
@@ -35,19 +35,19 @@ Pour simplifier **tous** les fichiers complexes de manière autonome :
 - ❌ Refactoring nécessitant revue manuelle pour chaque fichier
 
 **Recommandations :**
-- Toujours définir `--max-iterations` (recommandé: 20-30 selon nombre de fichiers)
 - S'assurer que la suite de tests est robuste (> 80% coverage)
-- Ralph loop va simplifier fichier par fichier, en vérifiant les tests entre chaque
+- `/batch` simplifie fichier par fichier, en vérifiant les tests entre chaque
 - Faire des commits intermédiaires pour pouvoir rollback si nécessaire
 - Surveillance recommandée : la simplification peut changer la sémantique
+- **Attention** : regrouper les commits, ne pas créer de PR par fichier simplifié
 
-**Workflow en Ralph Loop :**
-1. Identifie le prochain fichier complexe
-2. Simplifie avec le plugin code-simplifier
+**Workflow en Batch Mode :**
+1. Identifie le prochain fichier complexe (depuis le rapport Phase 3)
+2. Simplifie avec `/simplify`
 3. Vérifie que les tests passent
 4. Commit si succès, rollback sinon
 5. Passe au fichier suivant
-6. Répète jusqu'à tous traités ou max-iterations
+6. Répète jusqu'à tous traités
 
 ---
 

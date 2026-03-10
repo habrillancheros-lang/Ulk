@@ -59,14 +59,14 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `01-spec-writer.md` - Analyzes projects to generate comprehensive docs/spec.md files (supports all stacks)
 - `02-todo-generator.md` - Creates actionable TODO lists from specifications in **Monoboard Kanban format** (kanban-plugin: board, structured PREFIX-NNN IDs, effort/zone tags, Obsidian board compatible)
 - `03-sync-local.md` - Synchronizes LOCAL documentation (spec, CLAUDE, README)
-- `04-task-runner.md` - Executes and tracks development tasks
-- `05-code-auditor.md` - Performs code quality and architecture audits
-- `06-a11y-auditor.md` - Performs WCAG 2.1/2.2 accessibility audits
-- `07-perf-auditor.md` - Performs performance audits (Core Web Vitals, bundle analysis, etc.)
-- `08-2b3.md` - End-of-session checkpoint (non-interactive): verify code → update docs → update todo → simplify → commit. Works on git diff only.
+- `04-task-runner.md` - Executes and tracks development tasks (`/batch`: autonomous, `/schedule`: planned, Automemory velocity tracking)
+- `05-code-auditor.md` - Performs code quality and architecture audits (complementary to native Code Review, `/schedule` for recurring audits)
+- `06-a11y-auditor.md` - Performs WCAG 2.1/2.2 accessibility audits (context-protocol enabled)
+- `07-perf-auditor.md` - Performs performance audits (Core Web Vitals, bundle analysis, context-protocol enabled)
+- `08-2b3.md` - End-of-session checkpoint (non-interactive): verify code → update docs → update todo → simplify → **Code Review (Phase 4.5)** → commit. Works on git diff only. Automemory for recurring patterns, `/schedule` for daily checkpoints.
 - `09-context-generator.md` - Generates llm.txt snapshot (15K chars max)
-- `11-robocop.md` - Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues. **Checks docs/todo.md before fixing (finds related task, marks in-progress), then updates todo after fix (marks done or creates #FIX-NNN Monoboard Kanban card).**
-- `13-documentalist.md` - Manages /docs folder (organize, clean, validate frontmatter)
+- `11-robocop.md` - Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues. `/batch` for auto-fix loops, **Agent Teams for multi-hypothesis debugging**. **Checks docs/todo.md before fixing (finds related task, marks in-progress), then updates todo after fix (marks done or creates #FIX-NNN Monoboard Kanban card).**
+- `13-documentalist.md` - Manages /docs folder (organize, clean, validate frontmatter, **Kanban validation**)
 - `17-code-simplifier.md` - Codebase simplification audit, then applies via official code-simplifier plugin
 - `18-blackemperor.md` - **Unified orchestrator**: 5 modes (audit, legacy, release, review, ship). **Phase 0 universal todo check in all modes** (detects format, proposes kanban conversion if legacy). Mode=review writes tasks in Monoboard Kanban format (#REV-NNN cards in ## Todo column).
 - `21-notion-importer.md` - Imports Notion page with links → generates spec_notion.md + todo_notion.md in /docs
@@ -76,7 +76,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `31-ranma.md` - Migration planning agent: analyzes source project and generates detailed migration plan
 - `32-seo-auditor.md` - SEO & GEO audit: technical SEO, on-page, performance, and GEO (AI citations)
 - `33-kanban-converter.md` - **Kanban converter**: converts any todo.md (ulk priority format, Obsidian basic, free sections) to Monoboard Kanban format with PREFIX-NNN IDs, inline tags, backup, dry-run mode
-- `34-gandalf.md` - Context guardian: monitors context usage, enforces session discipline, prevents context rot
+- `34-gandalf.md` - Context guardian: monitors context usage, **Automemory** for persistent alerts, `/schedule` for proactive health checks, enforces session discipline, prevents context rot
 - `35-project-decomposer.md` - Project decomposer: analyzes documents (specs, PRD, briefs) and generates step-by-step Claude Code prompts in docs/prompt/
 - `36-marketing-maestro.md` - Marketing orchestrator for showcase sites: CRO, copywriting, digital presence
 - `37-beetlejuice.md` - Markdown to Notion QA: transforms Markdown into enriched Notion databases
@@ -85,7 +85,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `40-astride.md` - Snobisme de combat: sarcastic code review, real-life advice with bad faith, consultant parody. Always gives excellent advice wrapped in contempt.
 
 **Frontend Agents (15-frontend/):**
-- `15-frontend/00-orchestrateur.md` - **Frontend orchestrator**: coordinates all frontend agents, provides unified entry point
+- `15-frontend/00-orchestrateur.md` - **Frontend orchestrator**: coordinates all frontend agents, context-protocol, design-system-rules detection, Agent Teams for audit-complet
 - `15-frontend/01-brique.md` - **Adaptive Figma/HTML → shadcn/ui**: Auto-detects stack (React/Vue, Next/Nuxt), uses design system rules for pixel-perfect conversion (95-100% fidelity), generates code adapted to target framework
 - `15-frontend/02-frontend-qa.md` - **Unified frontend QA**: 3 modes (full audit, landing page, shadcn deep audit)
 - `15-frontend/03-visual-auditor.md` - Visual audit via Chrome DevTools MCP: screenshots, DOM/CSS analysis, visual performance
@@ -708,6 +708,77 @@ Invoke when:
 - **Large logo file**: `ulk.png` is 1.8MB and should be optimized (convert to WebP or compress)
 - **No package.json**: Intentional design decision to keep the project dependency-free
 - **Scribe not implemented**: `sifrei - scribe/` contains only conceptual documentation, no working implementation
+
+## Claude Code Native Features Integration
+
+The agents leverage these native Claude Code features for enhanced automation:
+
+### `/batch` — Autonomous Multi-Task Execution
+
+Replaces the deprecated `/ralph-loop` and limited `/loop`. Executes multiple agents sequentially with native completion detection.
+
+**Used by**: task-runner (04), code-simplifier (17), bruce (25), blackemperor (18)
+
+```bash
+# Autonomous task execution
+/batch "Execute P0 tasks from docs/todo.md one by one until completed"
+
+# Batch simplification
+/batch "For each priority file from audit report, invoke /simplify, verify tests, commit"
+```
+
+**Rule**: Always group commits — never create one PR per task/file.
+
+### Automemory — Inter-Session Persistence
+
+Claude remembers information between sessions. Agents persist project state, user preferences, and metrics.
+
+**Used by**: gandalf (34), bruce (25), godspeed (00), task-runner (04), 2b3 (08)
+
+| Agent | Persists |
+|-------|----------|
+| **gandalf** | Context %, alerts, zone, recommendations |
+| **bruce** | Project state, stack, last/next task, user preferences |
+| **godspeed** | Diagnostic cache (expires on new commit) |
+| **task-runner** | Velocity metrics, category adjustments, recurring blockers |
+| **2b3** | Recurring issues (lint warnings, console.logs), simplification success rate |
+
+### `/schedule` — Scheduled Tasks
+
+Cron-like scheduling for proactive automation.
+
+**Used by**: code-auditor (05), gandalf (34), 2b3 (08), task-runner (04)
+
+```bash
+# Weekly code audit
+/schedule "Run code-auditor" --cron "0 9 * * 1"
+
+# Daily checkpoint
+/schedule "Run 2b3 checkpoint" --cron "0 18 * * *"
+
+# Proactive context guardian
+/schedule "Run gandalf status" --trigger "context_threshold:30%"
+```
+
+### Code Review (Native) — PR-Level Quality Gate
+
+Native code review detects bugs, regressions, and security issues at the PR/diff level.
+
+**Used by**: 2b3 (08, Phase 4.5), bruce (25, Phase 5), blackemperor (18, modes review + release)
+
+**3 complementary review levels in ulk**:
+
+| Tool | Scope | Focus |
+|------|-------|-------|
+| **Code Review natif** | PR / diff | Bugs, regressions, security |
+| **code-auditor** (05) | Full codebase | Architecture, debt, tests (8 dimensions, score /10) |
+| **blackemperor review** | Code vs spec | Completeness matrix (requirements coverage) |
+
+### `/simplify` — Built-in Simplification
+
+Native skill that spawns 3 parallel agents (code reuse, quality, efficiency). Already integrated in code-simplifier (17) and 2b3 (08).
+
+---
 
 ## Claude Code Mastery (Boris Cherny Tips)
 

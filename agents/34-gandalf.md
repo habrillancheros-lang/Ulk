@@ -296,6 +296,30 @@ Avant de /clear ou fermer :
 
 ---
 
+## Schedule Tasks — Health Check Automatique
+
+> Gandalf peut être planifié via `/schedule` pour des checks proactifs.
+
+### Templates de planification
+
+```bash
+# Health check automatique quand le contexte atteint ~30%
+/schedule "Lancer gandalf status — vérifier le context % et alerter si zone orange/rouge" --trigger "context_threshold:30%"
+
+# Health check quotidien en début de session
+/schedule "Lancer gandalf — rappeler les bonnes pratiques et vérifier l'état de la session" --cron "0 9 * * *"
+
+# Rappel de checkpoint en fin de journée
+/schedule "Rappeler de lancer 2b3 (checkpoint) avant de fermer" --cron "0 18 * * *"
+```
+
+### Bénéfice
+
+- **Avant** : Gandalf est invoqué manuellement (on y pense rarement)
+- **Après** : Gandalf surveille proactivement et alerte avant que le context rot ne s'installe
+
+---
+
 ## Integration avec Godspeed
 
 Gandalf peut etre invoque automatiquement par Godspeed quand :
@@ -428,6 +452,45 @@ Bénéfice : Prompts plus riches = meilleurs résultats
 - Statut session
 
 Recommandé pour garder le contexte visible.
+```
+
+---
+
+## Automemory — Persistance Inter-Sessions
+
+> Claude Code dispose désormais de l'**Automemory** : la capacité de se souvenir des informations entre sessions, sans fichier externe.
+
+### Ce que Gandalf doit persister via Automemory
+
+À chaque health check, stocker ces métadonnées pour la session suivante :
+
+```
+/memory set gandalf_last_check {
+  "date": "YYYY-MM-DD HH:mm",
+  "context_zone": "green|orange|red",
+  "task_name": "[nom de la tâche en cours]",
+  "alerts": ["buddy_mode", "infinite_exploration", ...],
+  "recommendation": "[action principale recommandée]"
+}
+```
+
+### Bénéfice
+
+- **Avant** : Gandalf re-découvre tout à chaque invocation, l'utilisateur doit self-reporter le context %
+- **Après** : Gandalf lit la mémoire, détecte les patterns récurrents (même alert 3 fois de suite = problème structurel), et donne des recommandations contextualisées
+
+### Intégration dans le Health Check (Phase 1)
+
+Avant de poser les questions (Phase 1.1), vérifier si Automemory contient des données de session précédente :
+
+```
+Si mémoire Gandalf disponible :
+  "🧙 J'ai des souvenirs de notre dernière session :
+   - Zone : [orange]
+   - Tâche : [feature auth]
+   - Alert : [buddy mode détecté]
+
+   On reprend depuis là ?"
 ```
 
 ---
