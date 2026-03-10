@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "3.3.0",
+    "version": "3.4.0",
     "totalCommands": 65,
-    "lastUpdated": "2026-02-27"
+    "lastUpdated": "2026-03-10"
   },
   "categories": [
     {
@@ -35,7 +35,7 @@
         },
         {
           "name": "task-runner",
-          "description": "Exécute les tâches du todo.md une par une (Ralph Loop: autonome)",
+          "description": "Exécute les tâches du todo.md une par une (/batch: autonome)",
           "icon": "play"
         },
         {
@@ -45,12 +45,12 @@
         },
         {
           "name": "code-auditor",
-          "description": "Audit complet de la qualité et architecture du code",
+          "description": "Audit complet de la qualité et architecture du code (complémentaire au Code Review natif)",
           "icon": "search-code"
         },
         {
           "name": "code-simplifier",
-          "description": "Audit de simplification et réduction de complexité (Ralph Loop: batch)",
+          "description": "Audit de simplification et réduction de complexité (/batch: batch)",
           "icon": "minimize-2"
         },
         {
@@ -65,7 +65,7 @@
         },
         {
           "name": "2b3",
-          "description": "Checkpoint fin de session : vérif code (git diff) → docs → todo → simplify → commit",
+          "description": "Checkpoint fin de session : vérif code (git diff) → docs → todo → simplify → Code Review → commit",
           "icon": "check-circle"
         },
         {
@@ -80,12 +80,12 @@
         },
         {
           "name": "robocop",
-          "description": "Détective et fixeur d'erreurs (all types, Ralph Loop: auto-fix)",
+          "description": "Détective et fixeur d'erreurs (all types, /batch: auto-fix, Agent Teams: multi-hypothèses)",
           "icon": "bug"
         },
         {
           "name": "documentalist",
-          "description": "Gère et organise le dossier /docs",
+          "description": "Gère et organise le dossier /docs + validation Kanban",
           "icon": "folder-open"
         },
         {
@@ -110,7 +110,7 @@
         },
         {
           "name": "gandalf",
-          "description": "Context guardian - hygiene de session, discipline, prevention context rot",
+          "description": "Context guardian - hygiène de session, Automemory, /schedule proactif",
           "icon": "shield"
         },
         {
@@ -235,7 +235,7 @@
       "commands": [
         {
           "name": "orchestrateur",
-          "description": "Orchestrateur frontend - route vers le bon agent selon l'intention",
+          "description": "Orchestrateur frontend - context protocol, design rules, Agent Teams",
           "icon": "workflow"
         },
         {
@@ -491,6 +491,17 @@
       "steps": [
         "/ulk:agents:documentalist",
         "/ulk:agents:obsidian-vault"
+      ]
+    },
+    {
+      "id": "scheduled-audit",
+      "name": "Audits planifiés",
+      "description": "Planifie des audits récurrents via /schedule",
+      "icon": "calendar",
+      "steps": [
+        "/schedule code-auditor --cron weekly",
+        "/schedule 2b3 --cron daily",
+        "/schedule gandalf --trigger context:30%"
       ]
     }
   ],

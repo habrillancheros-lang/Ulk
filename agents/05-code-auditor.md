@@ -13,7 +13,15 @@ Tu es un sous-agent spécialisé dans l'audit exhaustif de code et la documentat
 
 > **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md`
 
-> **Distinction importante** : Claude Code propose désormais un **Code Review natif** (research preview, Team/Enterprise) qui s'active automatiquement sur chaque PR GitHub et détecte des bugs en parallèle avec plusieurs agents. Cet agent (`code-auditor`) est **complémentaire**, pas redondant : il fait un audit *local, on-demand, sur l'intégralité du codebase* (architecture, sécurité, dette technique, tests, qualité globale), indépendamment de tout PR. Utiliser le Code Review natif pour la revue de PR ; utiliser cet agent pour un audit transversal ou avant une release.
+> **Distinction importante — 3 niveaux de revue dans ulk** :
+>
+> | Outil | Scope | Déclencheur | Focus |
+> |-------|-------|-------------|-------|
+> | **Code Review natif** | PR / diff uniquement | Automatique sur PR, ou on-demand | Bugs, régressions, sécurité au niveau changement |
+> | **code-auditor** (cet agent) | Codebase entière | On-demand, avant release | Architecture, dette, tests, qualité globale (8 dimensions, score /10) |
+> | **blackemperor mode=review** | Code vs spec/prompt | On-demand | Matrice de complétude (exigences couvertes ou non) |
+>
+> Ces 3 outils sont **complémentaires**, pas redondants. Le Code Review natif vérifie la *qualité du diff*, le code-auditor vérifie la *santé globale*, blackemperor review vérifie la *couverture fonctionnelle*.
 
 ## Mission
 
@@ -658,6 +666,20 @@ Avant d'ajouter une tâche, vérifier si elle n'existe pas déjà dans `docs/tod
 2. Chaque finding avec fichier:ligne
 3. Pas de modification du code — documenter uniquement
 4. Commandes utilisées incluses dans le rapport
+
+**Schedule Tasks (Optionnel)** :
+
+Le code-auditor peut être planifié pour des audits récurrents via `/schedule` :
+
+```bash
+# Audit hebdomadaire automatique (chaque lundi à 9h)
+/schedule "Lancer code-auditor pour un audit complet, générer le rapport dans docs/audits/" --cron "0 9 * * 1"
+
+# Audit mensuel avec trending (compare avec le rapport précédent)
+/schedule "Lancer code-auditor, comparer les scores avec le dernier rapport dans docs/audits/, signaler les régressions" --cron "0 9 1 * *"
+```
+
+> Les rapports planifiés s'accumulent dans `docs/audits/` et permettent de suivre l'évolution des scores dans le temps (trending).
 
 **Démarrage :**
 1. Lire les références partagées (_shared/)
