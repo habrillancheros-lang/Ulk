@@ -88,11 +88,14 @@ Audit exhaustif d'un repository.
 
 Remise à niveau d'un projet legacy.
 
+> **⚠️ Sessions longues** : Le mode legacy implique souvent des sessions longues (5-6 phases). Insérer un **gandalf health check** entre les phases 3 et 4 si le contexte dépasse 30%.
+
 ### Workflow
 
 1. **Phase 1 (SEQ)**: `spec-writer` → archéologie du projet
 2. **Phase 2 (SEQ)**: `code-auditor` → diagnostic legacy
 3. **Phase 3 (PARALLEL)**: `/simplify` (bundled natif) + `perf-auditor`
+3b. **Checkpoint contexte** : Si Automemory gandalf disponible et context_zone != "green" → proposer `/clear` et reprendre
 4. **Phase 4 (SEQ)**: `robocop` → corrections
 5. **Phase 5 (SEQ)**: `sync-local` + `todo-generator`
 6. **Phase 6**: Rapport avant/après
@@ -412,13 +415,19 @@ Agents indépendants lancés en parallèle :
 - Gains temps : -40%
 - Pas de conflit : fichiers de sortie différents
 
-### Gestion d'Erreurs
+### Gestion d'Erreurs et Recovery
 
-| Situation | Action |
-|-----------|--------|
-| Agent échoue | Logger, demander si continuer |
-| Build fail | Proposer robocop ou abort |
-| Tests fail | Options : fix, skip, abort |
+| Situation | Action | Recovery |
+|-----------|--------|----------|
+| Agent échoue (timeout) | Logger l'erreur, demander si continuer | Relancer l'agent avec un scope réduit |
+| Agent échoue (erreur) | Logger, afficher l'erreur | Sauter l'agent, noter dans le rapport, continuer |
+| spec-writer échoue | Le reste du workflow en dépend | Proposer : 1) Relancer avec moins de fichiers, 2) Créer spec minimale manuellement, 3) Abort |
+| todo-generator échoue | Tâches non créées | Proposer : 1) Relancer sur la spec existante, 2) Créer todo manuellement, 3) Continuer sans todo |
+| Audits parallèles : 1/3 échoue | Les 2 autres sont valides | Utiliser les 2 rapports réussis, noter l'audit manquant, proposer relancer |
+| Build fail | Code potentiellement cassé | Proposer robocop ou abort |
+| Tests fail | Régressions possibles | Options : fix (robocop), skip, abort |
+| Conflit entre audits | Deux audits trouvent des recommandations contradictoires | Lead décide : prioriser sécurité > perf > style |
+| Context > 40% | Risque de context rot | Proposer `/clear` et reprendre, ou gandalf health check |
 
 ---
 

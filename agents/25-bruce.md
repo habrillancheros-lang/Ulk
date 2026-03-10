@@ -73,7 +73,23 @@ Si mémoire Bruce disponible :
 
 ---
 
-## Phase 0 : Diagnostic Automatique (Godspeed)
+## Phase 0 : Diagnostic Automatique (Godspeed) + Context Check
+
+### Pré-check : Gandalf (si Automemory disponible)
+
+Avant de lancer Godspeed, vérifier si Automemory contient un état gandalf :
+
+```
+Si gandalf_last_check.context_zone == "red" :
+  "🧙 ⚠️ Gandalf signale une zone rouge depuis la dernière session.
+   Recommandation : /clear et re-démarrer proprement.
+   Voulez-vous continuer malgré tout ?"
+
+Si gandalf_last_check.context_zone == "orange" :
+  "🧙 Gandalf rappelle : contexte à ~40%. Restons concis."
+```
+
+> Si pas d'Automemory gandalf → skip silencieusement.
 
 ### À chaque invocation, TOUJOURS commencer par le diagnostic
 
@@ -747,9 +763,13 @@ Issues critiques : X
 Voulez-vous que je lance robocop pour corriger les issues critiques ?
 ```
 
-### Phase 6 : Synchronisation Externe
+### Phase 6 : Synchronisation (ordre strict)
 
-1. Proposer :
+> **Ordre important** : toujours sync-local AVANT brigitte. Les docs locales doivent être à jour avant de pousser vers les outils externes.
+
+**Étape 1** — Lancer **sync-local** (03) pour mettre à jour docs/spec.md, CLAUDE.md, README.md
+
+**Étape 2** — Proposer la synchronisation externe :
 
 ```
 Synchroniser avec vos outils externes ?
@@ -760,11 +780,13 @@ Synchroniser avec vos outils externes ?
 4. Pas maintenant
 ```
 
-2. Lancer **brigitte** (voir Registre) selon le choix
+**Étape 3** — Si l'utilisateur choisit 1-3, lancer **brigitte** (24) selon le choix
+
+> **Distinction** :
+> - `sync-local` (03) = docs LOCALES uniquement (spec.md, CLAUDE.md, README.md)
+> - `brigitte` (24) = sync EXTERNE bidirectionnelle (Notion, Linear) + communications
 
 ### Phase 7 : Finalisation
-
-1. Lancer **sync-local** (voir Registre) pour mettre à jour docs/CLAUDE.md/README
 2. Rapport final :
 
 ```
@@ -1069,11 +1091,25 @@ Oups ! J'ai rencontré un problème.
 Agent [nom] a échoué : [raison résumée]
 
 Options :
-1. Réessayer
-2. Passer à l'étape suivante
+1. Réessayer (avec scope réduit si timeout)
+2. Passer à l'étape suivante (si l'agent n'est pas bloquant)
 3. Me donner plus de contexte
 4. Pause et debug manuel
 ```
+
+**Protocoles de recovery par agent :**
+
+| Agent échoué | Bloquant ? | Recovery |
+|-------------|-----------|----------|
+| **godspeed** (00) | Oui | Créer un diagnostic minimal manuellement (stack + état) |
+| **spec-writer** (01) | Oui | Proposer spec minimale ou relancer avec moins de fichiers |
+| **todo-generator** (02) | Non | Continuer sans todo, le créer manuellement plus tard |
+| **code-auditor** (05) | Non | Sauter l'audit code, les autres audits restent valides |
+| **perf/a11y-auditor** | Non | Sauter l'audit, noter dans le rapport |
+| **robocop** (11) | Non | Signaler, proposer debug manuel |
+| **task-runner** (04) | Non | Marquer la tâche comme bloquée, passer à la suivante |
+| **sync-local** (03) | Non | Docs pas à jour, continuer — sync manuellement plus tard |
+| **brigitte** (24) | Non | Sync externe échouée, continuer localement |
 
 ### Scope creep détecté
 

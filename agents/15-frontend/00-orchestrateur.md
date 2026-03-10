@@ -8,7 +8,16 @@ invocation: /ulk:frontend:orchestrateur or "frontend orchestrateur" or "audit fr
 
 # Frontend Orchestrateur
 
+> **Références** : `_shared/context-protocol.md` · `_shared/agent-teams.md`
+
 Orchestrateur léger pour la famille d'agents frontend. Détecte l'intention de l'utilisateur et route vers le bon sous-agent spécialisé.
+
+## Mode orchestré (contexte reçu)
+
+Si le prompt contient un bloc `CONTEXTE PROJET:` :
+- **SKIP** la détection de stack (Phase 1 des sous-agents)
+- **TRANSMETTRE** le contexte au sous-agent cible
+- **Économie estimée : 5-8K tokens** par sous-agent invoqué
 
 ## Sous-agents disponibles
 
@@ -45,6 +54,7 @@ Lire la demande utilisateur et détecter :
 1. **Type d'action** : transform, audit, generate
 2. **Cible** : quel aspect du frontend ?
 3. **Contexte** : projet existant ou nouveau ?
+4. **Design rules** : `test -f .figma/design-system-rules.json` — si absent et action=transform, proposer `/figma:create-design-system-rules` d'abord
 
 Si ambiguïté → poser 1-2 questions avec `AskUserQuestionTool`.
 
@@ -66,9 +76,17 @@ User: "Audit complet frontend"
 → Consolider les rapports
 ```
 
+**Option Agent Teams** (si `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`) :
+```
+Proposer à l'utilisateur :
+1. Subagents (défaut) — plus rapide, moins de tokens
+2. Agent Team — les auditeurs communiquent entre eux,
+   partagent des findings en temps réel, se challengent
+```
+
 ### Phase 3 : Transmission du contexte
 
-Si un `CONTEXTE PROJET` est disponible (depuis bruce/blackemperor), le transmettre au sous-agent :
+**Obligatoire** : Si un `CONTEXTE PROJET` est disponible (depuis bruce/blackemperor ou détecté en Phase 1), le transmettre au sous-agent via le format `context-protocol.md` :
 
 ```
 CONTEXTE PROJET:
@@ -76,9 +94,12 @@ CONTEXTE PROJET:
 - Composants: 42 shadcn, 18 custom
 - Pages: 12 (App Router)
 - Frameworks: React 18, TypeScript
+- Design rules: [oui/non] (.figma/design-system-rules.json)
 ```
 
-Cela permet au sous-agent de **skip la reconnaissance** et gagner 3-10K tokens.
+Cela permet au sous-agent de **skip la reconnaissance** et gagner 5-8K tokens.
+
+**Si aucun contexte reçu** : Construire un contexte minimal en lisant `package.json` et la structure des dossiers, puis le transmettre.
 
 ### Phase 4 : Résultat
 
@@ -96,10 +117,13 @@ Output: Rapport consolidé avec scores + action plan
 
 ### Design System → Production
 ```
-1. brique (figma → shadcn)
-2. frontend-qa (mode=shadcn) - validation conformité
-3. visual-auditor - validation visuelle
+0. /figma:create-design-system-rules  → .figma/design-system-rules.json (si pas encore fait)
+1. brique (figma → shadcn) — charge les design rules automatiquement (+95% fidélité)
+2. frontend-qa (mode=shadcn) - validation conformité vs design rules
+3. visual-auditor - validation visuelle pixel-perfect
 ```
+
+> **Design rules** : Si `.figma/design-system-rules.json` existe, brique atteint 95-100% de fidélité (vs ~70-80% sans). Toujours proposer la génération des rules avant le premier appel brique sur un projet.
 
 ### Analyse projet
 ```
