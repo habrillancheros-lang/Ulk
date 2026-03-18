@@ -50,7 +50,7 @@ Options disponibles :
 | `code-simplifier` | Simplifie et réduit la complexité (/batch: batch) |
 | `a11y-auditor` | Audit accessibilité WCAG 2.1/2.2 |
 | `perf-auditor` | Audit performance et Core Web Vitals |
-| `2b3` | Routine fin de session : vérif code → docs → todo → simplify → Code Review → commit |
+| `2b3` | Routine fin de session : vérif code → conformité CLAUDE.md → docs → todo → simplify → Code Review → commit |
 | `context-generator` | Génère llm.txt pour onboarding LLM |
 | `robocop` | Détective et fixeur d'erreurs (/batch: auto-fix, Agent Teams: multi-hypothèses) |
 | `documentalist` | Gère et organise le dossier /docs + validation Kanban |
@@ -75,6 +75,7 @@ Options disponibles :
 | `backoffice-auditor` | Audit cohérence Back Office (Next.js + Shadcn) |
 | `astride` | Snobisme de combat : code review sarcastique, conseils en vraie vie |
 | `obsidian-vault` | Transforme /docs en vault Obsidian + todos → Kanban boards |
+| `amiral` | Audit de généralisabilité : secrets, couplages, deps → rapport + branche amiral |
 
 ### Orchestrateur blackemperor (`/ulk:agents:blackemperor`)
 
@@ -232,6 +233,12 @@ Les agents principaux vérifient et mettent à jour `docs/todo.md` en format Mon
 /ulk:agents:obsidian-vault
 # Setup .obsidian/ + frontmatter + wikilinks + MOC
 # Todos → boards Kanban Obsidian (kanban-plugin: board)
+```
+
+### Préparer un fork propre / open-source
+```
+/ulk:agents:amiral
+# Audit généralisabilité → rapport scoré /100 → plan branche amiral + prompts
 ```
 
 ### Audit manuel (pas à pas)

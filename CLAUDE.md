@@ -63,7 +63,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `05-code-auditor.md` - Performs code quality and architecture audits (complementary to native Code Review, `/schedule` for recurring audits)
 - `06-a11y-auditor.md` - Performs WCAG 2.1/2.2 accessibility audits (context-protocol enabled)
 - `07-perf-auditor.md` - Performs performance audits (Core Web Vitals, bundle analysis, context-protocol enabled)
-- `08-2b3.md` - End-of-session checkpoint (non-interactive): verify code → update docs → update todo → simplify → **Code Review (Phase 4.5)** → commit. Works on git diff only. Automemory for recurring patterns, `/schedule` for daily checkpoints.
+- `08-2b3.md` - End-of-session checkpoint (non-interactive): verify code → **CLAUDE.md conformity check (Phase 1.5)** → update docs → update todo → simplify → **Code Review (Phase 4.5)** → commit. Works on git diff only. Automemory for recurring patterns, `/schedule` for daily checkpoints.
 - `09-context-generator.md` - Generates llm.txt snapshot (15K chars max)
 - `11-robocop.md` - Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues. `/batch` for auto-fix loops, **Agent Teams for multi-hypothesis debugging**. **Checks docs/todo.md before fixing (finds related task, marks in-progress), then updates todo after fix (marks done or creates #FIX-NNN Monoboard Kanban card).**
 - `13-documentalist.md` - Manages /docs folder (organize, clean, validate frontmatter, **Kanban validation**)
@@ -83,6 +83,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `38-sensei.md` - Learning/explaining agent: explains code, generates ASCII diagrams and HTML visualizations
 - `39-obsidian-vault.md` - Obsidian vault generator: transforms /docs into a complete Obsidian vault (.obsidian setup, YAML frontmatter, wikilinks), converts all todo files to Obsidian Kanban boards, generates a Map of Content (_HOME.md)
 - `40-astride.md` - Snobisme de combat: sarcastic code review, real-life advice with bad faith, consultant parody. Always gives excellent advice wrapped in contempt.
+- `41-amiral.md` - **Generalizability auditor**: analyzes code, features, dev state, secrets, couplings, dependencies to prepare an autonomous, open-source or reusable version. Generates report (`docs/reports/amiral-YYYYMMDD.md`) with scoring /100 and proposes an "amiral" branch with actionable Claude Code prompts.
 
 **Frontend Agents (15-frontend/):**
 - `15-frontend/00-orchestrateur.md` - **Frontend orchestrator**: coordinates all frontend agents, context-protocol, design-system-rules detection, Agent Teams for audit-complet
@@ -166,6 +167,7 @@ Once installed, invoke the main entry point anywhere:
 | **Kanban Converter** | `ulk:agents:kanban-converter` | "convertir todo", "monoboard" |
 | **Sensei** | `ulk:agents:sensei` | "explique ce code" |
 | **Obsidian Vault** | `ulk:agents:obsidian-vault` | "obsidian vault", "docs obsidian" |
+| **Amiral** | `ulk:agents:amiral` | "amiral", "généraliser", "open-source", "fork propre" |
 
 Bruce can route to any specialist. You can also invoke agents directly:
 ```
@@ -180,6 +182,7 @@ Bruce can route to any specialist. You can also invoke agents directly:
 /ulk:agents:project-decomposer # Decompose project into Claude Code prompts
 /ulk:agents:sensei             # Learning/explaining agent
 /ulk:agents:obsidian-vault    # /docs → Obsidian vault + todos → Kanban boards
+/ulk:agents:amiral            # Generalizability audit → amiral branch + prompts
 /ulk:analyze:nuxt
 
 # Frontend agents (15-frontend/)
