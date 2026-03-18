@@ -63,7 +63,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `05-code-auditor.md` - Performs code quality and architecture audits (complementary to native Code Review, `/schedule` for recurring audits)
 - `06-a11y-auditor.md` - Performs WCAG 2.1/2.2 accessibility audits (context-protocol enabled)
 - `07-perf-auditor.md` - Performs performance audits (Core Web Vitals, bundle analysis, context-protocol enabled)
-- `08-2b3.md` - End-of-session checkpoint (non-interactive): verify code → update docs → update todo → simplify → **Code Review (Phase 4.5)** → commit. Works on git diff only. Automemory for recurring patterns, `/schedule` for daily checkpoints.
+- `08-2b3.md` - End-of-session checkpoint (non-interactive): verify code → **CLAUDE.md conformity check (Phase 1.5)** → update docs → update todo → simplify → **Code Review (Phase 4.5)** → commit. Works on git diff only. Automemory for recurring patterns, `/schedule` for daily checkpoints.
 - `09-context-generator.md` - Generates llm.txt snapshot (15K chars max)
 - `11-robocop.md` - Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues. `/batch` for auto-fix loops, **Agent Teams for multi-hypothesis debugging**. **Checks docs/todo.md before fixing (finds related task, marks in-progress), then updates todo after fix (marks done or creates #FIX-NNN Monoboard Kanban card).**
 - `13-documentalist.md` - Manages /docs folder (organize, clean, validate frontmatter, **Kanban validation**)

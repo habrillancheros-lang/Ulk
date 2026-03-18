@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": "3.4.0",
-    "totalCommands": 65,
-    "lastUpdated": "2026-03-10"
+    "totalCommands": 66,
+    "lastUpdated": "2026-03-18"
   },
   "categories": [
     {
@@ -65,7 +65,7 @@
         },
         {
           "name": "2b3",
-          "description": "Checkpoint fin de session : vérif code (git diff) → docs → todo → simplify → Code Review → commit",
+          "description": "Checkpoint fin de session : vérif code (git diff) → conformité CLAUDE.md → docs → todo → simplify → Code Review → commit",
           "icon": "check-circle"
         },
         {
@@ -152,6 +152,11 @@
           "name": "obsidian-vault",
           "description": "Transforme /docs en vault Obsidian : .obsidian setup, frontmatter YAML, wikilinks [[...]], MOC _HOME.md — et convertit tous les todo.md en boards Kanban Obsidian",
           "icon": "notebook"
+        },
+        {
+          "name": "amiral",
+          "description": "Audit de généralisabilité : analyse code, secrets, couplages, dépendances pour préparer une version autonome, open-source ou réutilisable. Rapport scoré /100 + plan branche amiral avec prompts Claude Code",
+          "icon": "anchor"
         }
       ]
     },
@@ -491,6 +496,15 @@
       "steps": [
         "/ulk:agents:documentalist",
         "/ulk:agents:obsidian-vault"
+      ]
+    },
+    {
+      "id": "amiral-fork",
+      "name": "Fork propre / Open-source",
+      "description": "Audit de generalisabilite et preparation d'une branche amiral autonome",
+      "icon": "anchor",
+      "steps": [
+        "/ulk:agents:amiral"
       ]
     },
     {
