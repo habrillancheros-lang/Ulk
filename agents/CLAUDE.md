@@ -37,7 +37,7 @@ model: opus | sonnet
 | **code-auditor** | `05-code-auditor.md` | sonnet | Comprehensive code audit (quality, security, architecture) |
 | **a11y-auditor** | `06-a11y-auditor.md` | sonnet | WCAG 2.1/2.2 accessibility audit |
 | **perf-auditor** | `07-perf-auditor.md` | sonnet | Performance audit (Core Web Vitals, bundle, backend) |
-| **2b3** | `08-2b3.md` | sonnet | End-of-session checkpoint: verify code (diff only), update docs, update todo, simplify, commit |
+| **2b3** | `08-2b3.md` | sonnet | End-of-session checkpoint: verify code (diff only), CLAUDE.md conformity check, update docs, update todo, simplify, commit |
 | **context-generator** | `09-context-generator.md` | sonnet | Generate docs/context.md snapshot (15K chars max) for instant LLM onboarding — llm.txt deprecated |
 | **robocop** | `11-robocop.md` | opus | Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues |
 | **documentalist** | `13-documentalist.md` | sonnet | Manage /docs folder - organize, clean, validate frontmatter, maintain documentation structure |
