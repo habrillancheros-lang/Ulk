@@ -336,6 +336,7 @@ echo -e "  ${DIM}Convertir todo${NC}   ${CYAN}ulk:agents:kanban-converter${NC} $
 echo -e "  ${DIM}Sync Notion${NC}      ${CYAN}ulk:agents:24-brigitte${NC}"
 echo -e "  ${DIM}Apprentissage${NC}    ${CYAN}ulk:agents:sensei${NC}"
 echo -e "  ${DIM}Vault Obsidian${NC}   ${CYAN}ulk:agents:obsidian-vault${NC} ${DIM}(docs → vault + kanban)${NC}"
+echo -e "  ${DIM}Amiral${NC}           ${CYAN}ulk:agents:amiral${NC} ${DIM}(audit généralisabilité → branche propre)${NC}"
 echo -e "  ${DIM}Analyse Nuxt${NC}     ${CYAN}ulk:analyze:nuxt${NC}"
 echo ""
 echo -e "  ${BOLD}Features Claude Code natives :${NC}"
