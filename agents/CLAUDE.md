@@ -56,6 +56,7 @@ model: opus | sonnet
 | **beetlejuice** | `37-beetlejuice.md` | sonnet | Markdown → Notion QA: transforms Markdown into enriched Notion databases |
 | **sensei** | `38-sensei.md` | sonnet | Learning/explaining agent: code explanations, ASCII diagrams, HTML visualizations |
 | **obsidian-vault** | `39-obsidian-vault.md` | sonnet | Transform /docs into a complete Obsidian vault: .obsidian setup, frontmatter, wikilinks, MOC, todos → Kanban boards |
+| **amiral** | `41-amiral.md` | sonnet | Generalizability audit: analyzes code, secrets, couplings, deps to prepare autonomous/open-source version. Report + amiral branch prompts |
 
 ### Frontend Agents (15-frontend/)
 
@@ -525,6 +526,7 @@ Agents generate these standard files in the project root:
   - **docs/reports/estimation-couts-YYYYMMDD.md**: Hosting cost estimation report (from 26-picsou)
   - **docs/api/**: Complete API documentation for mobile connectivity (from 27-steve)
   - **docs/apple-starter-kit/**: Compilable SwiftUI starter kit (from 27-steve)
+  - **docs/reports/amiral-YYYYMMDD.md**: Generalizability audit report with scoring and amiral branch plan (from 41-amiral)
   - **.claude/docs-metrics.json**: Documentation health metrics
 
 ## Separation of Responsibilities

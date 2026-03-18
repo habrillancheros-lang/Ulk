@@ -83,6 +83,7 @@ The `agents/` directory contains specialized AI agents that can be invoked as ne
 - `38-sensei.md` - Learning/explaining agent: explains code, generates ASCII diagrams and HTML visualizations
 - `39-obsidian-vault.md` - Obsidian vault generator: transforms /docs into a complete Obsidian vault (.obsidian setup, YAML frontmatter, wikilinks), converts all todo files to Obsidian Kanban boards, generates a Map of Content (_HOME.md)
 - `40-astride.md` - Snobisme de combat: sarcastic code review, real-life advice with bad faith, consultant parody. Always gives excellent advice wrapped in contempt.
+- `41-amiral.md` - **Generalizability auditor**: analyzes code, features, dev state, secrets, couplings, dependencies to prepare an autonomous, open-source or reusable version. Generates report (`docs/reports/amiral-YYYYMMDD.md`) with scoring /100 and proposes an "amiral" branch with actionable Claude Code prompts.
 
 **Frontend Agents (15-frontend/):**
 - `15-frontend/00-orchestrateur.md` - **Frontend orchestrator**: coordinates all frontend agents, context-protocol, design-system-rules detection, Agent Teams for audit-complet
@@ -166,6 +167,7 @@ Once installed, invoke the main entry point anywhere:
 | **Kanban Converter** | `ulk:agents:kanban-converter` | "convertir todo", "monoboard" |
 | **Sensei** | `ulk:agents:sensei` | "explique ce code" |
 | **Obsidian Vault** | `ulk:agents:obsidian-vault` | "obsidian vault", "docs obsidian" |
+| **Amiral** | `ulk:agents:amiral` | "amiral", "généraliser", "open-source", "fork propre" |
 
 Bruce can route to any specialist. You can also invoke agents directly:
 ```
@@ -180,6 +182,7 @@ Bruce can route to any specialist. You can also invoke agents directly:
 /ulk:agents:project-decomposer # Decompose project into Claude Code prompts
 /ulk:agents:sensei             # Learning/explaining agent
 /ulk:agents:obsidian-vault    # /docs → Obsidian vault + todos → Kanban boards
+/ulk:agents:amiral            # Generalizability audit → amiral branch + prompts
 /ulk:analyze:nuxt
 
 # Frontend agents (15-frontend/)
