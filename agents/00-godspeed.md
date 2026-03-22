@@ -67,6 +67,10 @@ test -d tests || test -d __tests__ || test -d spec && echo "tests:yes" || echo "
 
 # Notion import
 test -f .notion-import-meta.json && echo "notion-import:yes" || echo "notion-import:no"
+
+# CLAUDE.md health
+test -f CLAUDE.md && wc -l < CLAUDE.md | xargs -I {} echo "claude_lines:{}" || echo "claude_lines:0"
+test -d .claude/rules && find .claude/rules -name "*.md" | wc -l | xargs -I {} echo "claude_rules:{}" || echo "claude_rules:0"
 ```
 
 ### 1.2 - Analyse du contenu
@@ -132,7 +136,8 @@ documentation:
   spec: [yes/no] [date si existe]
   todo: [yes/no] [format: kanban|legacy] [X/Y tâches, Z P0 restantes]
   todo_colonnes: backlog:X todo:X in_progress:X blocked:X done:X  (si format kanban, sinon omis)
-  claude_md: [yes/no]
+  claude_md: [yes/no] [X lignes] [⚠️ >200 lignes si applicable]
+  claude_rules: [nombre de fichiers .claude/rules/*.md]
   docs_dir: [yes/no] [X fichiers]
   audits: [nombre de rapports]
 
@@ -153,27 +158,34 @@ resume_projet: [2-3 phrases décrivant le projet, extraites de spec.md ou du cod
 
 ---
 
-## Automemory — Cache Diagnostic
+## Persistent Memory — Cache Diagnostic
 
-> Si Automemory est disponible, Godspeed peut cacher le résultat du dernier diagnostic pour accélérer les re-scans.
+> Godspeed dispose d'une **mémoire persistante** via le subagent `.claude/agents/godspeed.md` (memory: local).
+> Les notes sont stockées dans `~/.claude/agent-memory-local/godspeed/MEMORY.md`.
 
-### Workflow avec Automemory
+### Workflow avec mémoire persistante
 
-1. **Lire la mémoire** : Vérifier si un diagnostic précédent existe
+1. **Lire la mémoire** : Vérifier si un diagnostic précédent existe dans MEMORY.md
 2. **Quick-diff** : Comparer `git log -1` et `git status --porcelain | wc -l` avec les valeurs mémorisées
 3. **Décision** :
    - Si aucun changement → retourner le diagnostic caché (gain : ~5s)
    - Si changements détectés → re-scanner, puis mettre à jour la mémoire
 
-```
-/memory set godspeed_cache {
-  "date": "YYYY-MM-DD HH:mm",
-  "last_commit": "[hash]",
-  "modified_files": N,
-  "state": "[classification]",
-  "stack": "[détectée]",
-  "todo_stats": { "total": N, "done": N, "p0_remaining": N, "format": "kanban|legacy" }
-}
+Mettre à jour la mémoire avec :
+
+```markdown
+## godspeed_cache
+- date: [ISO timestamp]
+- last_commit: [hash]
+- modified_files: N
+- state: [classification]
+- stack: [détectée]
+- todo_stats:
+  - total: N
+  - done: N
+  - p0_remaining: N
+  - format: kanban|legacy
+  - columns: { backlog: N, todo: N, in_progress: N, blocked: N, done: N }
 ```
 
 > **Règle** : Le cache expire après 30 minutes ou si `git log -1 --format=%H` diffère du hash mémorisé.

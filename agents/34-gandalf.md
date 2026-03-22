@@ -456,32 +456,39 @@ Recommandé pour garder le contexte visible.
 
 ---
 
-## Automemory — Persistance Inter-Sessions
+## Persistent Memory — Persistance Inter-Sessions
 
-> Claude Code dispose désormais de l'**Automemory** : la capacité de se souvenir des informations entre sessions, sans fichier externe.
+> Gandalf dispose d'une **mémoire persistante** via le subagent `.claude/agents/gandalf.md` (memory: local).
+> Les notes sont stockées dans `~/.claude/agent-memory-local/gandalf/MEMORY.md`.
 
-### Ce que Gandalf doit persister via Automemory
+### Ce que Gandalf doit persister
 
-À chaque health check, stocker ces métadonnées pour la session suivante :
+À chaque health check, mettre à jour la mémoire avec :
 
-```
-/memory set gandalf_last_check {
-  "date": "YYYY-MM-DD HH:mm",
-  "context_zone": "green|orange|red",
-  "task_name": "[nom de la tâche en cours]",
-  "alerts": ["buddy_mode", "infinite_exploration", ...],
-  "recommendation": "[action principale recommandée]"
-}
+```markdown
+## gandalf_last_check
+- date: [ISO timestamp]
+- context_zone: green|orange|red
+- context_pct: [estimated %]
+- task_name: [nom de la tâche en cours]
+- alerts: [buddy_mode, infinite_exploration, ...]
+- recommendation: [action principale recommandée]
 ```
 
 ### Bénéfice
 
 - **Avant** : Gandalf re-découvre tout à chaque invocation, l'utilisateur doit self-reporter le context %
-- **Après** : Gandalf lit la mémoire, détecte les patterns récurrents (même alert 3 fois de suite = problème structurel), et donne des recommandations contextualisées
+- **Après** : Gandalf lit sa mémoire, détecte les patterns récurrents (même alert 3+ sessions = problème structurel), donne des recommandations contextualisées
+
+### Détection de patterns récurrents
+
+Suivre les alertes à travers les sessions :
+- Même alerte 3+ sessions consécutives = problème structurel (pas juste un oubli)
+- Escalader dans les recommandations
 
 ### Intégration dans le Health Check (Phase 1)
 
-Avant de poser les questions (Phase 1.1), vérifier si Automemory contient des données de session précédente :
+Avant de poser les questions (Phase 1.1), lire la mémoire :
 
 ```
 Si mémoire Gandalf disponible :

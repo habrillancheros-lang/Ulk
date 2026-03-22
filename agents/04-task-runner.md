@@ -445,36 +445,37 @@ Synchronise avec Linear
 
 ---
 
-## Automemory — Vélocité et Continuité
+## Persistent Memory — Vélocité et Continuité
 
-> Si Automemory est disponible, task-runner persiste les métriques de session pour améliorer les estimations et faciliter la reprise.
+> Task-runner dispose d'une **mémoire persistante** via le subagent `.claude/agents/task-runner.md` (memory: local).
+> Les notes sont stockées dans `~/.claude/agent-memory-local/task-runner/MEMORY.md`.
 
 ### Ce que task-runner doit persister
 
-```
-/memory set taskrunner_metrics {
-  "last_session": "YYYY-MM-DD",
-  "tasks_completed": N,
-  "velocity": {
-    "avg_time_per_task_hours": X.X,
-    "overrun_ratio": X.X,
-    "category_adjustments": {
-      "data": 1.33,
-      "ui": 0.9,
-      "api": 1.1
-    }
-  },
-  "last_task_completed": "#NNN",
-  "next_task_suggested": "#NNN",
-  "recurring_blockers": ["tests flaky", "types manquants"]
-}
+Mettre à jour la mémoire avec les métriques de vélocité :
+
+```markdown
+## taskrunner_metrics
+- last_session: [ISO date]
+- tasks_completed: N
+- velocity:
+  - avg_time_per_task_hours: X.X
+  - overrun_ratio: X.X
+  - category_adjustments:
+    - data: 1.33
+    - ui: 0.9
+    - api: 1.1
+    - tests: 1.0
+- last_task_completed: #NNN
+- next_task_suggested: #NNN
+- recurring_blockers: [tests flaky, types manquants]
 ```
 
 ### Bénéfice
 
 - **Estimations ajustées** : Utiliser `velocity.category_adjustments` pour corriger les estimations automatiquement
 - **Reprise rapide** : Savoir immédiatement quelle tâche reprendre sans re-lire tout le todo
-- **Détection de patterns** : Identifier les blocages récurrents (même type d'erreur 3 sessions de suite)
+- **Détection de patterns** : Identifier les blocages récurrents (même type d'erreur 3+ sessions = problème structurel)
 
 ---
 
