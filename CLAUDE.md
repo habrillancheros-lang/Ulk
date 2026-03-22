@@ -57,13 +57,15 @@ Bruce auto-detects project state via Godspeed diagnostic, then orchestrates all 
 |-------|-------|---------|
 | Bruce (25) | `ulk:agents:bruce` | Orchestrator (start/resume/ship) |
 | Godspeed (00) | `ulk:agents:godspeed` | Project diagnostic |
+| Shuri (01) | `ulk:agents:shuri` | Doc pipeline (spec → todo → sync) |
 | Task Runner (04) | `ulk:agents:task-runner` | Execute & track tasks |
+| Vision (05) | `ulk:agents:vision` | Code audit + simplification |
+| Friday (09) | `ulk:agents:friday` | Context generator + docs manager |
 | Robocop (11) | `ulk:agents:robocop` | Error detection & fixing |
 | Blackemperor (18) | `ulk:agents:blackemperor` | 5-mode orchestrator (audit/legacy/release/review/ship) |
+| Bifrost (21) | `ulk:agents:bifrost` | Notion bridge (import + export QA) |
 | 2b3 (08) | `ulk:agents:2b3` | End-of-session checkpoint |
 | Gandalf (34) | `ulk:agents:gandalf` | Context health guardian |
-| Spec Writer (01) | `ulk:agents:spec-writer` | Generate docs/spec.md |
-| Todo Generator (02) | `ulk:agents:todo-generator` | Create Monoboard Kanban todo |
 
 Full agent reference: see `agents/` directory. Frontend agents: `agents/15-frontend/`. Stack analyzers: `agents/10-analyze/`.
 

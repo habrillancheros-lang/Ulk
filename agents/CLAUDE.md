@@ -30,33 +30,28 @@ model: opus | sonnet
 | Agent | File | Model | Purpose |
 |-------|------|-------|---------|
 | **godspeed** | `00-godspeed.md` | sonnet | Entry point - analyzes project state and suggests relevant agents/actions |
-| **spec-writer** | `01-spec-writer.md` | sonnet | Analyze projects and generate spec.md (all stacks) |
-| **todo-generator** | `02-todo-generator.md` | sonnet | Convert spec.md into actionable todo.md in Monoboard Kanban format (kanban-plugin: board, PREFIX-NNN IDs, effort/zone tags) |
-| **sync-local** | `03-sync-local.md` | sonnet | Sync LOCAL documentation (spec, CLAUDE, README) |
+| **shuri** | `01-shuri.md` | sonnet | Doc pipeline: spec.md → todo.md Kanban → sync locale (CLAUDE.md, README). Fusionne spec-writer + todo-generator + sync-local + kanban-converter |
 | **task-runner** | `04-task-runner.md` | sonnet | Execute tasks from todo.md with progress tracking |
-| **code-auditor** | `05-code-auditor.md` | sonnet | Comprehensive code audit (quality, security, architecture) |
+| **vision** | `05-vision.md` | sonnet | Code audit (8 dimensions, score /10) + simplification via /simplify. Fusionne code-auditor + code-simplifier |
 | **a11y-auditor** | `06-a11y-auditor.md` | sonnet | WCAG 2.1/2.2 accessibility audit |
 | **perf-auditor** | `07-perf-auditor.md` | sonnet | Performance audit (Core Web Vitals, bundle, backend) |
 | **2b3** | `08-2b3.md` | sonnet | End-of-session checkpoint: verify code (diff only), CLAUDE.md conformity check, update docs, update todo, simplify, commit |
-| **context-generator** | `09-context-generator.md` | sonnet | Generate docs/context.md snapshot (15K chars max) for instant LLM onboarding — llm.txt deprecated |
+| **friday** | `09-friday.md` | sonnet | Docs manager: context.md snapshot (15K chars) + /docs organization, frontmatter, index, health. Fusionne context-generator + documentalist |
 | **robocop** | `11-robocop.md` | opus | Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues |
-| **documentalist** | `13-documentalist.md` | sonnet | Manage /docs folder - organize, clean, validate frontmatter, maintain documentation structure |
-| **code-simplifier** | `17-code-simplifier.md` | sonnet | Audit de simplification du codebase complet, puis applique via le plugin officiel code-simplifier |
 | **blackemperor** | `18-blackemperor.md` | opus | Unified orchestrator: 4 modes (audit, legacy, release, ship) + Agent Teams support |
-| **notion-importer** | `21-notion-importer.md` | sonnet | Import Notion page + links → generates spec_notion.md + todo_notion.md in /docs (unidirectional) |
+| **bifrost** | `21-bifrost.md` | sonnet | Notion bridge: import (Notion → local) + export (Markdown → Notion QA with User Stories). Fusionne notion-importer + beetlejuice |
 | **brigitte** | `24-brigitte.md` | sonnet | Communications bienveillantes + bidirectional Notion/Linear sync |
 | **bruce** | `25-bruce.md` | opus | Point d'entrée principal ulk - Product Manager orchestrator that starts, resumes, or accompanies any project via Godspeed diagnostic |
 | **picsou** | `26-picsou.md` | sonnet | Hosting cost estimator - analyzes infrastructure, compares providers, generates cost reports |
 | **steve** | `27-steve.md` | sonnet | Unified Apple orchestrator: audit web → API design → documentation + SwiftUI starter kit |
 | **ranma** | `31-ranma.md` | sonnet | Migration planner - analyzes source, plans migration to target stack |
 | **seo-auditor** | `32-seo-auditor.md` | sonnet | SEO & GEO audit - technical, on-page, performance, AI citations |
-| **kanban-converter** | `33-kanban-converter.md` | sonnet | Convert any todo.md to Monoboard Kanban format - detects source format, maps to Kanban columns, generates PREFIX-NNN IDs, backup + dry-run |
 | **gandalf** | `34-gandalf.md` | sonnet | Context guardian - session hygiene, discipline, context rot prevention |
-| **marketing-maestro** | `36-marketing-maestro.md` | sonnet | Marketing orchestrator for showcase sites: CRO, copywriting, digital presence |
-| **beetlejuice** | `37-beetlejuice.md` | sonnet | Markdown → Notion QA: transforms Markdown into enriched Notion databases |
 | **sensei** | `38-sensei.md` | sonnet | Learning/explaining agent: code explanations, ASCII diagrams, HTML visualizations |
 | **obsidian-vault** | `39-obsidian-vault.md` | sonnet | Transform /docs into a complete Obsidian vault: .obsidian setup, frontmatter, wikilinks, MOC, todos → Kanban boards |
+| **astride** | `40-astride.md` | sonnet | Astride agent |
 | **amiral** | `41-amiral.md` | sonnet | Generalizability audit: analyzes code, secrets, couplings, deps to prepare autonomous/open-source version. Report + amiral branch prompts |
+| **claude-md-optimizer** | `42-claude-md-optimizer.md` | sonnet | CLAUDE.md optimizer |
 
 ### Frontend Agents (15-frontend/)
 
@@ -138,8 +133,8 @@ The `_shared/` directory contains common templates and protocols used across age
 | File | Purpose | Used By |
 |------|---------|---------|
 | `_shared/base-rules.md` | Common rules, formats, conventions, scoring | All agents |
-| `_shared/auditor-base.md` | Report template, scoring system, spec/todo update protocol | Auditor agents (05, 06, 07, 15-frontend/02, 15-frontend/03, 15-frontend/04, 32) |
-| `_shared/stack-detection.md` | Stack detection commands and output format | Agents doing project analysis (01, 05, 06, 07) |
+| `_shared/auditor-base.md` | Report template, scoring system, spec/todo update protocol | Auditor agents (vision, 06, 07, 15-frontend/02, 15-frontend/03, 15-frontend/04, 32) |
+| `_shared/stack-detection.md` | Stack detection commands and output format | Agents doing project analysis (shuri, vision, 06, 07) |
 | `_shared/context-protocol.md` | Inter-agent context passing protocol | Orchestrators (18, 25, 27) |
 | `_shared/update-protocol.md` | Incremental document update rules | All agents modifying spec.md/todo.md |
 | `_shared/agent-teams.md` | Agent Teams patterns and coordination rules | Orchestrators (18, 25), godspeed (00) |
@@ -165,9 +160,9 @@ CONTEXTE PROJET:
 Orchestrators now use hybrid execution:
 
 ```
-SÉQUENTIEL: spec-writer (01) → produces context
-PARALLÈLE:  code-auditor (05) + perf-auditor (07) + a11y-auditor (06)
-SÉQUENTIEL: todo-generator (02) → consolidates findings
+SÉQUENTIEL: shuri mode=spec (01) → produces context
+PARALLÈLE:  vision (05) + perf-auditor (07) + a11y-auditor (06)
+SÉQUENTIEL: shuri mode=todo (01) → consolidates findings
 ```
 
 **Gains:** -40% wall-clock time, -30% tokens via context reuse.
@@ -244,10 +239,11 @@ Agents follow `update-protocol.md` to avoid file conflicts:
 
 ### Setup New Project
 ```
-"Generate a spec" → spec-writer (01)
-"Generate todo from spec" → todo-generator (02)
-"Sync local documentation" → sync-local (03)
-"Generate context snapshot" → context-generator (09)
+"Generate a spec" → shuri mode=spec (01)
+"Generate todo from spec" → shuri mode=todo (01)
+"Sync local documentation" → shuri mode=sync (01)
+"Documentation complète" → shuri mode=full (01)
+"Generate context snapshot" → friday mode=context (09)
 ```
 
 ### Development Session
@@ -267,24 +263,24 @@ Agents follow `update-protocol.md` to avoid file conflicts:
 ### Orchestrators (Combined Workflows)
 ```
 "Audit complet" → blackemperor mode=audit (18)
-  → Runs: spec-writer → [code-auditor + perf-auditor + a11y-auditor] (parallel) → todo-generator
+  → Runs: shuri spec → [vision + perf-auditor + a11y-auditor] (parallel) → shuri todo
   → Generates: consolidated report + action plan
 
 "Legacy revival" → blackemperor mode=legacy (18)
-  → Runs: spec-writer → code-auditor → [code-simplifier + perf-auditor] (parallel) → robocop → sync-local
+  → Runs: shuri spec → vision audit → [vision simplify + perf-auditor] (parallel) → robocop → shuri sync
   → Generates: before/after metrics + modernization roadmap
 
 "Pre-release check" → blackemperor mode=release (18)
-  → Runs: [code-auditor + perf-auditor + a11y-auditor] (parallel) → robocop → tests
+  → Runs: [vision + perf-auditor + a11y-auditor] (parallel) → robocop → tests
   → Generates: GO/NO-GO decision + quality gates report
 
 "Ship it" → blackemperor mode=ship (18)
-  → Runs: code-simplifier → sync-local → context-generator → release
+  → Runs: vision simplify → shuri sync → friday context → release
   → Generates: clean code + updated docs + release
 
 "J'ai une idée de projet" → bruce (25)
   → Discovery: comprend l'idée, pose des questions
-  → Runs: spec-writer → todo-generator → task-runner → audits
+  → Runs: shuri full → task-runner → audits
   → Accompanies: from idea to implementation with checkpoints
 
 "Combien coûtera l'hébergement ?" → picsou (26)
@@ -302,32 +298,36 @@ Agents follow `update-protocol.md` to avoid file conflicts:
 
 ### Pre-Release Quality Checks (Manual)
 ```
-"Audit code" → code-auditor (05)
+"Audit code" → vision mode=audit (05)
+"Simplifier le code" → vision mode=simplify (05)
 "Audit accessibility" → a11y-auditor (06)
 "Audit performance" → perf-auditor (07)
 ```
 
-### Notion Import
+### Notion Bridge
 ```
-"Import from Notion" → notion-importer (21)
+"Import from Notion" → bifrost mode=import (21)
   → Reads master page + all linked pages recursively
-  → Generates: docs/spec_notion.md + docs/todo_notion.md
+  → Generates: docs/imports/spec_notion.md + todo_notion.md
 
-"Import + sync to Linear" → notion-importer (21) → brigitte (24)
-  → Import from Notion first, then sync to Linear via brigitte
+"Export to Notion (QA)" → bifrost mode=export (21)
+  → Transforms Markdown → Notion database with User Stories
+
+"Import + sync to Linear" → bifrost import (21) → brigitte (24)
 ```
 
 ### Documentation Maintenance
 ```
-"Update local documentation" → sync-local (03)
-"Generate context snapshot" → context-generator (09)
+"Update local documentation" → shuri mode=sync (01)
+"Generate context snapshot" → friday mode=context (09)
+"Organiser /docs" → friday mode=organize (09)
 "Sync with Notion and Linear" → brigitte (24)
 "Where are we?" → task-runner (04) - status
 ```
 
 ## Stack Detection & Adaptation
 
-The **spec-writer** agent includes comprehensive pattern detection for:
+The **shuri** agent includes comprehensive pattern detection for:
 
 - **Swift/iOS/macOS**: `.xcodeproj`, `Package.swift`, SwiftUI/UIKit detection
 - **JavaScript/TypeScript**: `package.json`, Node/Bun/pnpm detection, framework identification
@@ -347,17 +347,13 @@ Agents adapt their analysis, questions, and output format based on detected stac
 
 ## Key Agent Capabilities
 
-### spec-writer
-- Reads all config files, documentation, and entry points
-- Asks stack-specific questions via `AskUserQuestionTool`
-- Generates comprehensive spec.md with architecture, scope, data models, roadmap
-- Supports ALL major stacks (see section above)
-
-### todo-generator
-- Parses spec.md to extract scope, architecture, roadmap
-- Creates prioritized task list (P0-P3)
-- Estimates complexity (XS/S/M/L/XL)
-- Identifies dependencies and blocker chains
+### shuri (doc pipeline)
+- **mode=spec** : Reads all config files, asks stack-specific questions, generates comprehensive spec.md
+- **mode=todo** : Parses spec.md, creates prioritized Monoboard Kanban task list (P0-P3)
+- **mode=sync** : Syncs CLAUDE.md and README.md from spec/todo
+- **mode=convert** : Converts any todo format to Monoboard Kanban
+- **mode=full** : Complete pipeline (spec → todo → sync)
+- Supports ALL major stacks
 
 ### task-runner
 - Implements tasks from todo.md one by one
@@ -365,13 +361,10 @@ Agents adapt their analysis, questions, and output format based on detected stac
 - Tracks progress and completion dates
 - Generates status reports
 
-### code-auditor
-- Architecture audit (coupling, abstractions, patterns)
-- Code quality (duplication, complexity, naming)
-- Security scan (OWASP, auth, sensitive data)
-- Performance checks (N+1, memory, bundle size)
-- Test coverage analysis
-- Technical debt inventory
+### vision (code audit + simplification)
+- **mode=audit** : 8-dimension audit (architecture, quality, security, performance, tests, debt, a11y, docs) with score /10
+- **mode=simplify** : Complexity audit + application via /simplify (3 parallel agents)
+- **mode=full** : Audit then simplify based on findings
 
 ### a11y-auditor
 - WCAG 2.1/2.2 compliance check
@@ -387,31 +380,21 @@ Agents adapt their analysis, questions, and output format based on detected stac
 - Memory leak detection
 - Lighthouse/PageSpeed integration
 
-### sync-local
-- Keeps LOCAL documentation synchronized: spec.md, CLAUDE.md, README.md
-- Updates spec.md with task progress
-- Extracts info from spec/todo to populate CLAUDE.md and README.md
-- Does NOT handle Linear/Notion (use brigitte for that)
-- Run after spec-writer or todo-generator
+### friday (docs manager)
+- **mode=context** : Generates docs/context.md (15K chars max) for instant LLM onboarding
+- **mode=audit** : Audits /docs folder structure, frontmatter, naming
+- **mode=organize** : Reorganizes /docs by categories
+- **mode=clean** : Removes duplicates, obsoletes, empty files
+- **mode=frontmatter** : Uniformizes YAML frontmatter
+- **mode=index** : Generates/updates docs/00-meta/index.md
+- **mode=health** : Documentation health score
 
-### notion-importer
-- Unidirectional import (Notion → Local only)
-- Reads master Notion page + recursively follows all linked pages
-- Extracts content from Notion databases (optional)
-- Categorizes content (spec, tasks, notes, architecture)
-- Generates `/docs/spec_notion.md` with all specifications
-- Generates `/docs/todo_notion.md` with all tasks prioritized
-- Tracks import metadata in `.notion-import-meta.json`
-- Use cases: onboarding, backup, migration prep
-- Different from brigitte: no bidirectional sync, focused on one-time import
-
-### context-generator
-- Generates docs/context.md: compact 15K character snapshot of entire project (llm.txt deprecated)
-- Sources: README, CLAUDE.md, configs, git history, MCP, audits
-- Purpose: Instant LLM onboarding without reading 50+ files
-- Use cases: New session, collaboration, context sharing, project history
-- Regenerate after significant changes or before sharing project
-- Output: docs/context.md (Markdown format, @-referenceable in Claude Code)
+### bifrost (Notion bridge)
+- **mode=import** : Notion → Local (reads master page + linked pages recursively)
+- **mode=export** : Local → Notion (transforms Markdown into enriched QA databases with User Stories)
+- Generates docs/imports/spec_notion.md + todo_notion.md (import)
+- Generates Notion database with emojis, audiences, user stories (export)
+- Different from brigitte: focused on one-time import/export, not continuous sync
 
 ### robocop (11)
 - Detective and fixer for all error types: runtime, compilation, tests, linting, type errors
@@ -426,21 +409,13 @@ Agents adapt their analysis, questions, and output format based on detected stac
 - **4 modes** invocable via commands: `audit-complet`, `legacy-revival`, `pre-release`, `ship`
 - Uses **hybrid execution** (sequential + parallel) with **context protocol**
 - Supports **Agent Teams** for parallel phases (experimental)
-- **mode=audit**: spec-writer → [code-auditor + perf-auditor + a11y-auditor] (parallel) → todo-generator
-- **mode=legacy**: spec-writer → code-auditor → [code-simplifier + perf-auditor] (parallel) → robocop → sync-local
-- **mode=release**: [code-auditor + perf-auditor + a11y-auditor] (parallel) → robocop → tests → GO/NO-GO
-- **mode=ship**: code-simplifier → sync-local → context-generator → release
+- **mode=audit**: shuri spec → [vision + perf-auditor + a11y-auditor] (parallel) → shuri todo
+- **mode=legacy**: shuri spec → vision audit → [vision simplify + perf-auditor] (parallel) → robocop → shuri sync
+- **mode=release**: [vision + perf-auditor + a11y-auditor] (parallel) → robocop → tests → GO/NO-GO
+- **mode=ship**: vision simplify → shuri sync → friday context → release
 - Interactive: asks scope, depth, focus before starting
 - Consolidates spec.md/todo.md writes (single write point)
 
-### documentalist (13)
-- Manages /docs folder: organizes, cleans, validates all documentation
-- Enforces frontmatter standards (YAML with required fields)
-- Categorizes documentation: specs, audits, guides, ADRs, reports
-- Maintains index, conventions, and health metrics
-- Detects and fixes: missing frontmatter, duplicates, obsolete files, naming issues
-- Generates audit reports and tracks documentation health score
-- Run after any agent that generates documentation (specs, audits, guides)
 
 ## Tool Usage
 
@@ -452,8 +427,8 @@ Agents adapt their analysis, questions, and output format based on detected stac
 - **AskUserQuestionTool**: Interactive question gathering
 
 ### MCP-Specific Tools
-- **mcp__linear__***: Linear API integration (brigitte, notion-importer)
-- **mcp__notion__***: Notion API integration (brigitte, notion-importer)
+- **mcp__linear__***: Linear API integration (brigitte)
+- **mcp__notion__***: Notion API integration (brigitte, bifrost)
 
 ## Creating New Agents
 
@@ -483,7 +458,7 @@ When adding a new agent to this collection:
    - Confirming destructive operations
 
 5. **Pattern Detection**: Include stack-specific logic if applicable
-   - See `01-spec-writer.md` for comprehensive examples
+   - See `01-shuri.md` for comprehensive examples
    - Adapt questions and output based on detected stack
 
 6. **Output Formats**: Define clear, consistent output structures
@@ -510,16 +485,16 @@ For Linear/Notion sync, ensure those MCP servers are configured in your global C
 
 Agents generate these standard files in the project root:
 
-- **spec.md**: Project specification (from 01-spec-writer)
-- **todo.md**: Prioritized task list (from 02-todo-generator)
-- **CLAUDE.md**: Updated by 03-sync-local
-- **README.md**: Updated by 03-sync-local
-- **docs/context.md**: Context snapshot for LLM onboarding (from 09-context-generator) - 15K chars max, @-referenceable
-- **audit-YYYYMMDD.md**: Audit reports (from 05/06/07-auditor agents)
-- **docs/**: Organized documentation folder (managed by 13-documentalist)
-  - **docs/spec_notion.md**: Notion import - specifications (from 21-notion-importer)
-  - **docs/todo_notion.md**: Notion import - tasks (from 21-notion-importer)
-  - **docs/.notion-import-meta.json**: Notion import metadata (from 21-notion-importer)
+- **spec.md**: Project specification (from shuri mode=spec)
+- **todo.md**: Prioritized task list (from shuri mode=todo)
+- **CLAUDE.md**: Updated by shuri mode=sync
+- **README.md**: Updated by shuri mode=sync
+- **docs/context.md**: Context snapshot for LLM onboarding (from friday mode=context) - 15K chars max, @-referenceable
+- **audit-YYYYMMDD.md**: Audit reports (from vision/06/07-auditor agents)
+- **docs/**: Organized documentation folder (managed by friday)
+  - **docs/imports/spec_notion.md**: Notion import - specifications (from bifrost mode=import)
+  - **docs/imports/todo_notion.md**: Notion import - tasks (from bifrost mode=import)
+  - **docs/imports/.notion-import-meta.json**: Notion import metadata (from bifrost)
   - **docs/00-meta/index.md**: Documentation index (auto-generated)
   - **docs/00-meta/conventions.md**: Documentation conventions (auto-generated)
   - **docs/00-meta/audit-YYYY-MM-DD.md**: Documentation audit reports
@@ -533,7 +508,7 @@ Agents generate these standard files in the project root:
 
 **Critical distinction:**
 
-### 03-sync-local (Local Documentation)
+### shuri mode=sync (Local Documentation)
 - ✅ Updates spec.md, CLAUDE.md, README.md
 - ✅ Extracts info from spec/todo
 - ❌ Does NOT touch Linear/Notion
@@ -544,15 +519,14 @@ Agents generate these standard files in the project root:
 - ✅ Resolves conflicts
 - ❌ Does NOT touch local documentation files
 
-### 21-notion-importer (Notion Import Only)
-- ✅ Reads Notion pages recursively (master + links)
-- ✅ Generates docs/spec_notion.md + docs/todo_notion.md
-- ✅ One-time import/extraction
-- ❌ Does NOT sync back to Notion
-- ❌ Does NOT touch spec.md, todo.md at root (uses _notion suffix in /docs)
+### bifrost (Notion Bridge)
+- ✅ **mode=import** : Reads Notion pages recursively → docs/imports/spec_notion.md + todo_notion.md
+- ✅ **mode=export** : Markdown → Notion QA database with User Stories
+- ✅ One-time import/export (not continuous sync)
+- ❌ Does NOT touch spec.md, todo.md at root
 
-**Use together:** `03-sync-local` → `24-brigitte` for complete workflow
-**Or:** `21-notion-importer` → `24-brigitte` for Notion→Linear migration
+**Use together:** `shuri sync` → `brigitte` for complete workflow
+**Or:** `bifrost import` → `brigitte` for Notion→Linear migration
 
 ### 27-steve (Unified Apple Orchestrator)
 
@@ -582,7 +556,7 @@ robocop (11) → fix compilation errors
   - 25-bruce (main entry point, project state machine, multi-agent routing)
 
 - **sonnet** (all other agents): Structured tasks, audits, automation, checklists
-  - All specialist agents (01-spec-writer, 05-code-auditor, 17-code-simplifier, etc.)
+  - All specialist agents (01-shuri, 05-vision, 09-friday, 21-bifrost, etc.)
   - All frontend agents (15-frontend/*)
   - All stack analyzers (10-analyze/*), deploy agents (11-deploy/*), test agents (12-test/*)
   - All VPS agents (agents-vps/*)
@@ -607,7 +581,7 @@ The main Claude instance will use the Task tool to launch the appropriate agent 
 - **Phases**: All agents follow clear phase announcements for transparency
 - **Autonomy**: Agents should gather information before generating output
 - **Adaptability**: Stack detection drives agent behavior and output format
-- **Separation**: Local sync (03) and external sync (brigitte 24) are SEPARATE with clear boundaries
-- **Context Snapshot**: context-generator (09) creates docs/context.md - instant project understanding for any LLM (@-referenceable)
+- **Separation**: Local sync (shuri) and external sync (brigitte 24) are SEPARATE with clear boundaries
+- **Context Snapshot**: friday mode=context creates docs/context.md - instant project understanding for any LLM (@-referenceable)
 - **Orchestrator**: blackemperor (18) is the unified orchestrator with 4 modes (audit, legacy, release, ship)
 - **Status Tracking**: task-runner (04) updates files in place, maintaining history
