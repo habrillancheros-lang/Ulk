@@ -1,5 +1,5 @@
 ---
-name: bruce
+name: ulk-bruce
 description: Product Manager orchestrator. Use proactively when starting, resuming, or managing any project. Auto-detects project state via Godspeed diagnostic, then orchestrates all agents. Invoke with "bruce", "ulk", "go", "status", or "next".
 model: opus
 memory: local

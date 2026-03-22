@@ -1,5 +1,5 @@
 ---
-name: godspeed
+name: ulk-godspeed
 description: Diagnostic sub-agent. Scans project, detects stack, classifies state, returns structured report. Use for project assessment before starting work. Detects todo.md format (kanban/legacy) and reports column stats.
 model: sonnet
 memory: local

@@ -1,5 +1,5 @@
 ---
-name: task-runner
+name: ulk-task-runner
 description: Executes and tracks development tasks from docs/todo.md. Use for implementing tasks, tracking velocity, and batch execution. Invoke with "next task", "continue", or via /batch for autonomous mode.
 model: sonnet
 memory: local
