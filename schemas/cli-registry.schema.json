@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ulk CLI Registry",
+  "type": "object",
+  "required": ["version", "tools"],
+  "properties": {
+    "version": { "type": "string" },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "required_by", "priority", "category"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "command": { "type": ["string", "null"] },
+          "check": { "type": ["string", "null"] },
+          "install": { "type": "object" },
+          "replaces_mcp": { "type": ["string", "null"] },
+          "required_by": { "type": "array", "items": { "type": "string" } },
+          "priority": { "enum": ["required", "recommended", "optional", "mcp-only"] },
+          "category": { "type": "string" },
+          "fallback": { "enum": ["mcp", "api", "none"] },
+          "fallback_reason": { "type": "string" },
+          "examples": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

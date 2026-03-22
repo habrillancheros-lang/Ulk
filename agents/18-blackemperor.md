@@ -11,9 +11,27 @@ invocation: /ulk:agents:blackemperor or "audit-complet" or "legacy-revival" or "
 
 > "Lift your skinny fists like antennas to heaven"
 
-> **Références** : `_shared/context-protocol.md` · `_shared/update-protocol.md` · `_shared/agent-teams.md`
+> **Références** : `_shared/context-protocol.md` · `_shared/update-protocol.md` · `_shared/agent-teams.md` · `_shared/cli-tools-protocol.md`
 
 Orchestrateur multi-mode qui lance des workflows complets selon le besoin.
+
+## Outils
+
+### CLI (prioritaire)
+- `gh` : gestion GitHub (PR, issues, releases)
+- `vercel` : déploiement et gestion Vercel
+- `neonctl` : gestion base de données Neon
+
+### MCP (fallback si CLI absent)
+- Figma MCP : extraction design tokens (pas de CLI complet disponible)
+- Notion MCP : opérations structurées (pas de CLI officiel)
+- Linear MCP : opérations GraphQL (pas de CLI officiel)
+
+### Vérification
+Avant d'utiliser un outil externe, toujours :
+1. `command -v <tool>` pour vérifier la présence
+2. Si absent, vérifier `/mcp` pour un MCP configuré
+3. Si ni l'un ni l'autre, informer l'utilisateur
 
 ## Modes
 
