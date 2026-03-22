@@ -67,6 +67,10 @@ test -d tests || test -d __tests__ || test -d spec && echo "tests:yes" || echo "
 
 # Notion import
 test -f .notion-import-meta.json && echo "notion-import:yes" || echo "notion-import:no"
+
+# CLAUDE.md health
+test -f CLAUDE.md && wc -l < CLAUDE.md | xargs -I {} echo "claude_lines:{}" || echo "claude_lines:0"
+test -d .claude/rules && find .claude/rules -name "*.md" | wc -l | xargs -I {} echo "claude_rules:{}" || echo "claude_rules:0"
 ```
 
 ### 1.2 - Analyse du contenu
@@ -132,7 +136,8 @@ documentation:
   spec: [yes/no] [date si existe]
   todo: [yes/no] [format: kanban|legacy] [X/Y tâches, Z P0 restantes]
   todo_colonnes: backlog:X todo:X in_progress:X blocked:X done:X  (si format kanban, sinon omis)
-  claude_md: [yes/no]
+  claude_md: [yes/no] [X lignes] [⚠️ >200 lignes si applicable]
+  claude_rules: [nombre de fichiers .claude/rules/*.md]
   docs_dir: [yes/no] [X fichiers]
   audits: [nombre de rapports]
 
