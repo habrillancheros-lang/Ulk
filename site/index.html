@@ -221,6 +221,116 @@
         .theme-toggle .moon { display: block; }
         html.dark .theme-toggle .sun { display: block; }
         html.dark .theme-toggle .moon { display: none; }
+
+        /* Agent modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            z-index: 101;
+            width: min(90vw, 720px);
+            max-height: 80vh;
+            border-radius: 16px;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        .modal-panel.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        html.dark .modal-panel {
+            background: #18181b;
+            border-color: #27272a;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .modal-body {
+            overflow-y: auto;
+            max-height: calc(80vh - 56px);
+            padding: 24px;
+        }
+        .modal-body pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 13px;
+            line-height: 1.6;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .modal-body .md-h1 { font-size: 1.4em; font-weight: 700; margin: 1em 0 0.5em; }
+        .modal-body .md-h2 { font-size: 1.15em; font-weight: 600; margin: 1em 0 0.4em; color: #2563eb; }
+        html.dark .modal-body .md-h2 { color: #60a5fa; }
+        .modal-body .md-h3 { font-size: 1em; font-weight: 600; margin: 0.8em 0 0.3em; }
+        .modal-body .md-h4 { font-size: 0.9em; font-weight: 600; margin: 0.6em 0 0.2em; color: #737373; }
+        html.dark .modal-body .md-h4 { color: #a1a1aa; }
+        .modal-body .md-p { margin: 0.4em 0; line-height: 1.7; }
+        .modal-body .md-code {
+            display: block;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 0.5em 0;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+        .modal-body .md-table { width: 100%; border-collapse: collapse; margin: 0.5em 0; font-size: 13px; }
+        .modal-body .md-table th,
+        .modal-body .md-table td {
+            padding: 6px 10px;
+            border: 1px solid #e5e5e5;
+            text-align: left;
+        }
+        html.dark .modal-body .md-table th,
+        html.dark .modal-body .md-table td { border-color: #3f3f46; }
+        .modal-body .md-table th { background: #f5f5f5; font-weight: 600; }
+        html.dark .modal-body .md-table th { background: #27272a; }
+        .modal-body .md-hr { border: none; border-top: 1px solid #e5e5e5; margin: 1em 0; }
+        html.dark .modal-body .md-hr { border-color: #3f3f46; }
+        .modal-body .md-blockquote {
+            border-left: 3px solid #2563eb;
+            padding-left: 12px;
+            margin: 0.5em 0;
+            color: #737373;
+        }
+        html.dark .modal-body .md-blockquote { color: #a1a1aa; border-color: #60a5fa; }
+        .modal-body .md-li { margin: 0.2em 0; padding-left: 1.2em; position: relative; }
+        .modal-body .md-li::before { content: '•'; position: absolute; left: 0; color: #737373; }
+        .md-inline-code { background: #f5f5f5; }
+        html.dark .md-inline-code { background: #27272a; }
+        .modal-body .md-frontmatter {
+            background: #f5f5f5;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 1em;
+            font-size: 12px;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        html.dark .modal-body .md-frontmatter {
+            background: #27272a;
+            border-color: #3f3f46;
+        }
+        .command-item { cursor: pointer; }
     </style>
 </head>
 <body class="font-sans text-zed-text antialiased">
@@ -967,17 +1077,39 @@
                 category.commands.forEach(cmd => {
                     const item = document.createElement('div');
                     item.className = 'command-item';
+                    item.setAttribute('title', 'Cliquer pour voir le contenu de l\'agent');
+
+                    // Try category-qualified key first (for duplicates like orchestrateur), then plain name
+                    const qualifiedKey = category.id + ':' + cmd.name;
+                    const fileKey = agentFileMap[qualifiedKey] ? qualifiedKey : (agentFileMap[cmd.name] ? cmd.name : null);
+                    if (fileKey) {
+                        item.onclick = () => {
+                            const link = document.getElementById('modal-github-link');
+                            link.href = 'https://github.com/izo/Ulk/blob/main/' + agentFileMap[fileKey];
+                            openAgentModal(fileKey, category.prefix.replace(/^\//, ''));
+                        };
+                    }
 
                     item.appendChild(createIcon(cmd.icon, 'w-4 h-4 text-zed-muted mt-0.5 flex-shrink-0'));
 
                     const content = document.createElement('div');
+                    content.className = 'flex-1 min-w-0';
+                    const nameRow = document.createElement('div');
+                    nameRow.className = 'flex items-center gap-2';
                     const name = document.createElement('p');
                     name.className = 'font-mono text-sm font-medium';
                     name.textContent = cmd.name;
+                    nameRow.appendChild(name);
+                    if (hasFile) {
+                        const badge = document.createElement('span');
+                        badge.className = 'iconify w-3.5 h-3.5 text-zed-muted opacity-0 group-hover:opacity-100';
+                        badge.setAttribute('data-icon', 'fluent:open-24-regular');
+                        nameRow.appendChild(badge);
+                    }
                     const desc = document.createElement('p');
                     desc.className = 'text-xs text-zed-muted mt-0.5';
                     desc.textContent = cmd.description;
-                    content.appendChild(name);
+                    content.appendChild(nameRow);
                     content.appendChild(desc);
 
                     item.appendChild(content);
@@ -1066,10 +1198,252 @@
             });
         }
 
+        // ═══════════════════════════════════════
+        // Agent Modal
+        // ═══════════════════════════════════════
+
+        const agentFileMap = {
+            'bruce': 'agents/25-bruce.md',
+            'godspeed': 'agents/00-godspeed.md',
+            'spec-writer': 'agents/01-spec-writer.md',
+            'todo-generator': 'agents/02-todo-generator.md',
+            'task-runner': 'agents/04-task-runner.md',
+            'sync-local': 'agents/03-sync-local.md',
+            'code-auditor': 'agents/05-code-auditor.md',
+            'code-simplifier': 'agents/17-code-simplifier.md',
+            'a11y-auditor': 'agents/06-a11y-auditor.md',
+            'perf-auditor': 'agents/07-perf-auditor.md',
+            '2b3': 'agents/08-2b3.md',
+            'notion-importer': 'agents/21-notion-importer.md',
+            'context-generator': 'agents/09-context-generator.md',
+            'robocop': 'agents/11-robocop.md',
+            'documentalist': 'agents/13-documentalist.md',
+            'brigitte': 'agents/24-brigitte.md',
+            'picsou': 'agents/26-picsou.md',
+            'steve': 'agents/27-steve.md',
+            'blackemperor': 'agents/18-blackemperor.md',
+            'gandalf': 'agents/34-gandalf.md',
+            'ranma': 'agents/31-ranma.md',
+            'seo-auditor': 'agents/32-seo-auditor.md',
+            'marketing-maestro': 'agents/36-marketing-maestro.md',
+            'beetlejuice': 'agents/37-beetlejuice.md',
+            'sensei': 'agents/38-sensei.md',
+            'kanban-converter': 'agents/33-kanban-converter.md',
+            'astride': 'agents/40-astride.md',
+            'obsidian-vault': 'agents/39-obsidian-vault.md',
+            'amiral': 'agents/41-amiral.md',
+            'claude-md-optimizer': 'agents/42-claude-md-optimizer.md',
+            // Analyze
+            'nuxt': 'agents/10-analyze/nuxt.md',
+            'next': 'agents/10-analyze/next.md',
+            'astro': 'agents/10-analyze/astro.md',
+            'swiftui': 'agents/10-analyze/swiftui.md',
+            'spip': 'agents/10-analyze/spip.md',
+            // Frontend
+            'frontend:orchestrateur': 'agents/15-frontend/00-orchestrateur.md',
+            'brique': 'agents/15-frontend/01-brique.md',
+            'frontend-qa': 'agents/15-frontend/02-frontend-qa.md',
+            'visual-auditor': 'agents/15-frontend/03-visual-auditor.md',
+            'backoffice-auditor': 'agents/15-frontend/04-backoffice-auditor.md',
+            'svg-analyzer': 'agents/15-frontend/05-svg-analyzer.md',
+            'pencil-generator': 'agents/15-frontend/06-pencil-generator.md',
+            'shadcn-migrator': 'agents/15-frontend/07-shadcn-migrator.md',
+        };
+
+        function renderMarkdown(text) {
+            // Strip frontmatter
+            let body = text;
+            let frontmatter = '';
+            const fmMatch = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+            if (fmMatch) {
+                frontmatter = fmMatch[1];
+                body = fmMatch[2];
+            }
+
+            let html = '';
+            if (frontmatter) {
+                html += '<div class="md-frontmatter">' + escapeHtml(frontmatter) + '</div>';
+            }
+
+            const lines = body.split('\n');
+            let i = 0;
+            while (i < lines.length) {
+                const line = lines[i];
+
+                // Code blocks
+                if (line.startsWith('```')) {
+                    const lang = line.slice(3).trim();
+                    let code = '';
+                    i++;
+                    while (i < lines.length && !lines[i].startsWith('```')) {
+                        code += lines[i] + '\n';
+                        i++;
+                    }
+                    i++; // skip closing ```
+                    html += '<div class="md-code">' + escapeHtml(code.trimEnd()) + '</div>';
+                    continue;
+                }
+
+                // Tables
+                if (line.includes('|') && line.trim().startsWith('|')) {
+                    const tableLines = [];
+                    while (i < lines.length && lines[i].includes('|') && lines[i].trim().startsWith('|')) {
+                        tableLines.push(lines[i]);
+                        i++;
+                    }
+                    html += renderTable(tableLines);
+                    continue;
+                }
+
+                // Headers
+                if (line.startsWith('#### ')) {
+                    html += '<div class="md-h4">' + escapeHtml(line.slice(5)) + '</div>';
+                } else if (line.startsWith('### ')) {
+                    html += '<div class="md-h3">' + escapeHtml(line.slice(4)) + '</div>';
+                } else if (line.startsWith('## ')) {
+                    html += '<div class="md-h2">' + escapeHtml(line.slice(3)) + '</div>';
+                } else if (line.startsWith('# ')) {
+                    html += '<div class="md-h1">' + escapeHtml(line.slice(2)) + '</div>';
+                }
+                // Horizontal rule
+                else if (/^---+$/.test(line.trim())) {
+                    html += '<hr class="md-hr">';
+                }
+                // Blockquote
+                else if (line.startsWith('> ')) {
+                    html += '<div class="md-blockquote">' + inlineFormat(line.slice(2)) + '</div>';
+                }
+                // List items
+                else if (/^[-*] /.test(line.trim())) {
+                    html += '<div class="md-li">' + inlineFormat(line.trim().slice(2)) + '</div>';
+                }
+                // Numbered list
+                else if (/^\d+\. /.test(line.trim())) {
+                    html += '<div class="md-li">' + inlineFormat(line.trim().replace(/^\d+\.\s*/, '')) + '</div>';
+                }
+                // Empty line
+                else if (line.trim() === '') {
+                    // skip
+                }
+                // Paragraph
+                else {
+                    html += '<div class="md-p">' + inlineFormat(line) + '</div>';
+                }
+                i++;
+            }
+            return html;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function inlineFormat(str) {
+            let s = escapeHtml(str);
+            // Bold
+            s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            // Inline code
+            s = s.replace(/`([^`]+)`/g, '<code class="md-inline-code" style="padding:1px 5px;border-radius:3px;font-size:0.9em">$1</code>');
+            return s;
+        }
+
+        function renderTable(lines) {
+            if (lines.length < 2) return '';
+            const parseRow = line => line.split('|').slice(1, -1).map(c => c.trim());
+            const headers = parseRow(lines[0]);
+            // Skip separator line (line 1)
+            const rows = lines.slice(2).map(parseRow);
+
+            let html = '<table class="md-table"><thead><tr>';
+            headers.forEach(h => { html += '<th>' + inlineFormat(h) + '</th>'; });
+            html += '</tr></thead><tbody>';
+            rows.forEach(row => {
+                html += '<tr>';
+                row.forEach(cell => { html += '<td>' + inlineFormat(cell) + '</td>'; });
+                html += '</tr>';
+            });
+            html += '</tbody></table>';
+            return html;
+        }
+
+        const modalCache = {};
+
+        async function openAgentModal(agentName, category) {
+            const backdrop = document.getElementById('modal-backdrop');
+            const panel = document.getElementById('modal-panel');
+            const title = document.getElementById('modal-title');
+            const prefix = document.getElementById('modal-prefix');
+            const body = document.getElementById('modal-body');
+
+            const displayName = agentName.includes(':') ? agentName.split(':').pop() : agentName;
+            title.textContent = displayName;
+            prefix.textContent = '/' + (category || 'ulk:agents') + ':' + displayName;
+            body.innerHTML = '<div class="flex items-center justify-center py-12 text-zed-muted"><span class="iconify w-5 h-5 animate-spin mr-2" data-icon="fluent:spinner-ios-20-regular"></span>Chargement...</div>';
+
+            backdrop.classList.add('active');
+            panel.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            const filePath = agentFileMap[agentName];
+            if (!filePath) {
+                body.innerHTML = '<div class="text-zed-muted text-center py-8">Contenu non disponible pour cet agent.</div>';
+                return;
+            }
+
+            if (modalCache[agentName]) {
+                body.innerHTML = modalCache[agentName];
+                return;
+            }
+
+            try {
+                const url = 'https://raw.githubusercontent.com/izo/Ulk/main/' + filePath;
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const text = await response.text();
+                const rendered = renderMarkdown(text);
+                modalCache[agentName] = rendered;
+                body.innerHTML = rendered;
+            } catch (err) {
+                body.innerHTML = '<div class="text-zed-muted text-center py-8">Impossible de charger le contenu.<br><a href="https://github.com/izo/Ulk/blob/main/' + filePath + '" target="_blank" class="text-zed-accent underline mt-2 inline-block">Voir sur GitHub</a></div>';
+            }
+        }
+
+        function closeAgentModal() {
+            document.getElementById('modal-backdrop').classList.remove('active');
+            document.getElementById('modal-panel').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close on Escape
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeAgentModal();
+        });
+
         // Initialize
         document.addEventListener('DOMContentLoaded', () => {
             loadCommands();
         });
     </script>
+
+    <!-- Agent Modal -->
+    <div id="modal-backdrop" class="modal-backdrop" onclick="closeAgentModal()"></div>
+    <div id="modal-panel" class="modal-panel" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-zed-border">
+            <div>
+                <h2 id="modal-title" class="font-mono font-semibold text-lg"></h2>
+                <p id="modal-prefix" class="text-xs text-zed-muted font-mono mt-0.5"></p>
+            </div>
+            <div class="flex items-center gap-2">
+                <a id="modal-github-link" href="#" target="_blank" class="flex items-center gap-1 text-xs text-zed-muted hover:text-zed-text transition-colors px-2 py-1 rounded hover:bg-gray-100">
+                    <span class="iconify w-3.5 h-3.5" data-icon="mdi:github"></span>
+                    <span>Source</span>
+                </a>
+                <button onclick="closeAgentModal()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors" aria-label="Fermer">
+                    <span class="iconify w-5 h-5 text-zed-muted" data-icon="fluent:dismiss-24-regular"></span>
+                </button>
+            </div>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+    </div>
 </body>
 </html>
