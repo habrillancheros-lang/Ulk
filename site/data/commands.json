@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "3.4.0",
-    "totalCommands": 68,
+    "totalCommands": 70,
     "lastUpdated": "2026-03-22"
   },
   "categories": [
@@ -402,6 +402,26 @@
           "name": "installateur",
           "description": "Installation complète d'un nouveau serveur",
           "icon": "download"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Tools",
+      "prefix": "/ulk:tools",
+      "description": "Diagnostic et gestion des CLI et Skills",
+      "icon": "wrench",
+      "color": "orange",
+      "commands": [
+        {
+          "name": "check",
+          "description": "Diagnostic CLI — affiche l'état de chaque outil CLI et skill installé",
+          "icon": "check-circle"
+        },
+        {
+          "name": "list",
+          "description": "Liste les CLI du registre tools/cli-registry.json",
+          "icon": "list"
         }
       ]
     }
