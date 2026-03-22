@@ -5,6 +5,55 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.0] - 2026-03-22
+
+### Added
+
+- **CLI-first Architecture** — Migrate from MCP to CLI tools
+  - New `tools/cli-registry.json`: Central registry of 24 CLI tools
+  - New `tools/skills-registry.json`: Registry of 12 custom + 4 community skills
+  - New `tools/check-tools.sh`: CLI & Skills diagnostic script (TUI consistent with install.sh)
+  - New `agents/_shared/cli-tools-protocol.md`: Shared protocol (CLI > MCP)
+  - JSON Schemas: `schemas/cli-registry.schema.json`, `schemas/skills-registry.schema.json`
+
+- **Skills System** — 12 custom SKILL.md files in `skills/`
+  - `cli-github`: Replaces GitHub MCP (gh CLI)
+  - `cli-deploy-vercel`: Replaces Vercel MCP (vercel CLI)
+  - `cli-neon`: Replaces Neon MCP (neonctl CLI)
+  - `cli-docker`, `cli-spip`, `cli-asc`, `cli-figma`, `cli-shadcn`
+  - `cli-pgcli`, `cli-pandoc`, `cli-productivity`, `ulk-find-skill`
+  - Skills installed to `~/.claude/skills/ulk-*/` by install.sh
+
+- **Community Skills** — Optional community skills via `--with-community-skills`
+  - `frontend-design` (anthropics/skills)
+  - `react-best-practices` (vercel-labs/agent-skills)
+  - `find-skills` (vercel-labs/skills)
+
+- **Installer enhancements**
+  - `--check-tools`: Run CLI + Skills diagnostic only
+  - `--with-community-skills`: Install recommended community skills
+  - Skills auto-install during regular `./install.sh`
+  - CLI diagnostic after installation (requires jq)
+
+- **Site** — New "CLI & Skills" section on landing page
+- **Tools category** in `site/data/commands.json` (check, list)
+
+### Changed
+
+- Agents now reference `_shared/cli-tools-protocol.md`: bruce, blackemperor, robocop, brigitte, 2b3, steve, deploy:vercel, analyze:spip
+- Each modified agent includes CLI tool sections with `command -v` verification
+- Brigitte: MCP detection expanded to CLI-first with fallback
+- `uninstall.sh`: Now cleans skills from `~/.claude/skills/ulk-*/`
+- `install-remote.sh`: Now installs skills
+- `diagnostic-skills.sh`: New section 9 for skills verification
+- `README.md`: CLI Tools & Skills section added
+
+### Notes
+
+- MCP servers NOT removed — marked as fallback for services without viable CLI (Figma, Notion, Linear)
+- `./install.sh` without arguments still works as before (backward compatible)
+- Skills custom ulk prefixed `ulk-` to avoid naming conflicts
+
 ## [3.1.0] - 2026-02-07
 
 ### Added

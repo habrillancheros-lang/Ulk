@@ -250,6 +250,48 @@ else
 fi
 
 # ═════════════════════════════════════════════════════════════
+# Check 9: CLI Skills
+# ═════════════════════════════════════════════════════════════
+
+section "9. Skills CLI"
+
+CLAUDE_SKILLS=~/.claude/skills
+
+if [ -d "$CLAUDE_SKILLS" ]; then
+    check_pass "Dossier ~/.claude/skills existe"
+
+    ULK_SKILL_COUNT=0
+    for skill_dir in "$CLAUDE_SKILLS"/ulk-*/; do
+        [ -d "$skill_dir" ] && [ -f "$skill_dir/SKILL.md" ] && ULK_SKILL_COUNT=$((ULK_SKILL_COUNT + 1))
+    done
+
+    if [ "$ULK_SKILL_COUNT" -ge 10 ]; then
+        check_pass "Skills ulk custom : $ULK_SKILL_COUNT installés"
+    elif [ "$ULK_SKILL_COUNT" -gt 0 ]; then
+        check_warn "Skills ulk custom : $ULK_SKILL_COUNT installés (attendu: 12+)"
+    else
+        check_fail "Aucun skill ulk installé"
+        echo ""
+        echo -e "${YELLOW}→ Solution${NC} : Relancez ./install.sh pour installer les skills"
+    fi
+
+    COMMUNITY_COUNT=0
+    for skill_dir in "$CLAUDE_SKILLS"/*/; do
+        [ -d "$skill_dir" ] || continue
+        [ -f "$skill_dir/SKILL.md" ] || continue
+        case "$(basename "$skill_dir")" in
+            ulk-*) ;;
+            *) COMMUNITY_COUNT=$((COMMUNITY_COUNT + 1)) ;;
+        esac
+    done
+    check_info "Skills communautaires : ${BOLD}$COMMUNITY_COUNT${NC}"
+else
+    check_warn "Dossier ~/.claude/skills non trouvé (optionnel)"
+    echo ""
+    echo -e "${YELLOW}→ Solution${NC} : Relancez ./install.sh pour installer les skills"
+fi
+
+# ═════════════════════════════════════════════════════════════
 # Summary
 # ═════════════════════════════════════════════════════════════
 
