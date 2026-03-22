@@ -116,6 +116,15 @@ Detailed instructions are in `.claude/rules/` and load on demand:
 - `native-features.md` — /batch, auto memory, /schedule (when working on key agents)
 - `session-practices.md` — LLM session hygiene, anti-patterns, Gandalf usage
 
+## Upgrade (existing installations)
+
+```bash
+git pull && ./install.sh    # Re-run to get subagents with memory
+```
+
+The installer now also installs 5 subagents to `~/.claude/agents/` (prefixed `ulk-*`).
+The uninstaller removes them too.
+
 ## Important Notes
 
 - `.nojekyll` prevents Jekyll processing on GitHub Pages

@@ -9,6 +9,7 @@
 set -e
 
 CLAUDE_COMMANDS="$HOME/.claude/commands"
+CLAUDE_AGENTS="$HOME/.claude/agents"
 ULK_TARGET="$CLAUDE_COMMANDS/ulk"
 # Also clean up old woodman/wm installations
 WOODMAN_TARGET="$CLAUDE_COMMANDS/woodman"
@@ -125,6 +126,16 @@ if [ -L "$WM_TARGET" ] || [ -e "$WM_TARGET" ]; then
     targets+=("$WM_TARGET")
     target_names+=("/wm")
     target_types+=("legacy")
+fi
+
+# Détecter les subagents ulk-* dans ~/.claude/agents/
+ULK_SUBAGENTS=($(find "$CLAUDE_AGENTS" -name "ulk-*.md" 2>/dev/null || true))
+if [ ${#ULK_SUBAGENTS[@]} -gt 0 ]; then
+    for sa in "${ULK_SUBAGENTS[@]}"; do
+        targets+=("$sa")
+        target_names+=("agents/$(basename "$sa")")
+        target_types+=("subagent memory")
+    done
 fi
 
 # Rien à supprimer
