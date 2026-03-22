@@ -71,7 +71,8 @@ Audit exhaustif d'un repository.
 1. **Phase 1 (SEQ)**: `spec-writer` → docs/spec.md
 2. **Phase 2 (PARALLEL)**: `code-auditor` + `perf-auditor` + `a11y-auditor`
 3. **Phase 3 (SEQ)**: Consolidation → `todo-generator`
-4. **Phase 4**: Rapport `docs/reports/audit-summary-YYYYMMDD.md`
+4. **Phase 3.5 (SEQ)**: `claude-md-optimizer` → audit CLAUDE.md (score, optimisations)
+5. **Phase 4**: Rapport `docs/reports/audit-summary-YYYYMMDD.md`
 
 ### Output
 
@@ -81,6 +82,7 @@ Audit exhaustif d'un repository.
 | Performance | X/10 |
 | Accessibilité | X/10 |
 | Sécurité | X/10 |
+| CLAUDE.md | X/10 |
 
 ---
 
@@ -387,7 +389,7 @@ Livraison rapide en une commande.
 2. **Phase 2**: `spec-writer` + `todo-generator` + CHANGELOG
 3. **Phase 2.5** (conditionnel): `documentalist` (si major ou >5 fichiers docs)
 4. **Phase 3**: `brigitte` (sync Notion/Linear)
-5. **Phase 4**: `sync-local` (README + CLAUDE.md)
+5. **Phase 4**: `sync-local` (README + CLAUDE.md) + `claude-md-optimizer` (audit + optimisation)
 6. **Phase 5**: Build + tests + version bump + tag
 
 ### Sous-modes
@@ -445,6 +447,7 @@ Agents indépendants lancés en parallèle :
 | documentalist (13) | ship |
 | `/simplify` (natif) | legacy, ship |
 | brigitte (24) | ship |
+| claude-md-optimizer (42) | audit, ship |
 
 ---
 

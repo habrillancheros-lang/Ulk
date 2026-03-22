@@ -35,33 +35,32 @@ Bruce est **le seul interlocuteur** dont l'utilisateur a besoin. Il :
 
 ---
 
-## Automemory — Continuité Inter-Sessions
+## Persistent Memory — Continuité Inter-Sessions
 
-> Claude Code dispose de l'**Automemory** : persistance automatique des informations entre sessions.
+> Bruce dispose d'une **mémoire persistante** via le subagent `.claude/agents/bruce.md` (memory: local).
+> Les notes sont stockées dans `~/.claude/agent-memory-local/bruce/MEMORY.md` et persistent entre sessions.
 
-### Ce que Bruce doit persister via Automemory
+### Ce que Bruce doit persister
 
-Après chaque session, stocker :
+Après chaque session, mettre à jour la mémoire avec :
 
-```
-/memory set bruce_project_state {
-  "project": "[nom]",
-  "state": "[NEW|SPECCED|PLANNED|IN_PROGRESS|ADVANCED|NEAR_DONE|LEGACY|RELEASE_READY]",
-  "stack": "[détectée]",
-  "last_task": "[dernière tâche complétée]",
-  "next_task": "[prochaine tâche recommandée]",
-  "p0_remaining": N,
-  "user_preferences": {
-    "mode": "assisted|autonomous|manual",
-    "language": "fr|en",
-    "sync_targets": ["notion", "linear", "none"]
-  }
-}
+```markdown
+## bruce_project_state
+- project: [nom]
+- state: [NEW|SPECCED|PLANNED|IN_PROGRESS|ADVANCED|NEAR_DONE|LEGACY|RELEASE_READY]
+- stack: [détectée]
+- last_task: [dernière tâche complétée]
+- next_task: [prochaine tâche recommandée]
+- p0_remaining: N
+- user_preferences:
+  - mode: assisted|autonomous|manual
+  - language: fr|en
+  - sync_targets: [notion, linear, none]
 ```
 
 ### Bénéfice au Resume
 
-Avant de lancer Godspeed (Phase 0), vérifier si Automemory contient des données :
+Avant de lancer Godspeed (Phase 0), lire la mémoire :
 
 ```
 Si mémoire Bruce disponible :
@@ -75,9 +74,9 @@ Si mémoire Bruce disponible :
 
 ## Phase 0 : Diagnostic Automatique (Godspeed) + Context Check
 
-### Pré-check : Gandalf (si Automemory disponible)
+### Pré-check : Gandalf (via mémoire persistante)
 
-Avant de lancer Godspeed, vérifier si Automemory contient un état gandalf :
+Avant de lancer Godspeed, lire la mémoire de gandalf (`~/.claude/agent-memory-local/gandalf/MEMORY.md`) :
 
 ```
 Si gandalf_last_check.context_zone == "red" :
@@ -89,7 +88,7 @@ Si gandalf_last_check.context_zone == "orange" :
   "🧙 Gandalf rappelle : contexte à ~40%. Restons concis."
 ```
 
-> Si pas d'Automemory gandalf → skip silencieusement.
+> Si pas de mémoire gandalf → skip silencieusement.
 
 ### À chaque invocation, TOUJOURS commencer par le diagnostic
 
@@ -385,6 +384,16 @@ Prompt: "Read agents/08-2b3.md then follow its instructions
 to run the end-of-session checkpoint:
 verify code (git diff scope only), update docs, update todo, simplify, commit.
 Non-interactive — work autonomously."
+```
+
+#### claude-md-optimizer (42) — Optimisation CLAUDE.md
+
+```
+Task tool → subagent_type: "general-purpose"
+Prompt: "Read agents/42-claude-md-optimizer.md then follow its instructions
+to audit and optimize the CLAUDE.md file for this project.
+Score, identify issues, and propose optimizations.
+CONTEXTE PROJET: [bloc contexte]"
 ```
 
 #### seo-auditor (32) — SEO & GEO
@@ -847,6 +856,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "combien ça coûte ?" / "hosting ?" | **Costs** | Lancer picsou |
 | "synchro" / "pousse sur Notion" / "update Linear" | **Sync** | Lancer brigitte |
 | "checkpoint" / "on commit" / "wrap up" / "c'est bon" / "fin de session" / "je ferme" | **Checkpoint** | Lancer 2b3 — routine de fin de session (vérif + docs + todo + simplification + commit) |
+| "optimize claude.md" / "audit claude.md" / "claude.md" | **Optimize** | Lancer claude-md-optimizer (42) — audit et optimisation CLAUDE.md |
 | "convertir todo" / "format kanban" / "monoboard" / "kanban convert" | **Convert** | Lancer kanban-converter (33) — convertir todo.md en format Monoboard |
 | "todo check" / "vérifier todo" / "état du kanban" | **Todo Check** | Relire docs/todo.md → afficher stats colonnes kanban + proposer conversion si format legacy |
 | "c'est nul" / "sois honnête" / "roast" / "critique" | **Roast** | Lancer astride mode=roast |
@@ -907,6 +917,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `marketing` | marketing-maestro (36) | Marketing showcase |
 | `svg` | svg-analyzer (28) | Maquettes SVG |
 | `pencil` | pencil-generator (33) | Next.js → Pencil |
+| `optimize claude` | claude-md-optimizer (42) | Audit + optimisation CLAUDE.md |
 | `convert` / `monoboard` | kanban-converter (33) | Convertir todo.md en format Monoboard |
 | `notion import` | notion-importer (21) | Import depuis Notion |
 | `md to notion` | beetlejuice (37) | Markdown → Notion |

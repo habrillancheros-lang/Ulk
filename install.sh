@@ -23,7 +23,9 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 COMMANDS_SOURCE="$SCRIPT_DIR/commands"
+AGENTS_SOURCE="$SCRIPT_DIR/.claude/agents"
 CLAUDE_COMMANDS="$HOME/.claude/commands"
+CLAUDE_AGENTS="$HOME/.claude/agents"
 ULK_DIR="$CLAUDE_COMMANDS/ulk"
 
 # Couleurs
@@ -259,6 +261,29 @@ else
     print_item ok "Fichiers copiés"
 fi
 
+# Installer les subagents avec mémoire persistante (~/.claude/agents/)
+if [ -d "$AGENTS_SOURCE" ]; then
+    mkdir -p "$CLAUDE_AGENTS"
+    SUBAGENT_COUNT=0
+    for agent_file in "$AGENTS_SOURCE"/*.md; do
+        [ ! -f "$agent_file" ] && continue
+        local_name=$(basename "$agent_file")
+        # Préfixer avec ulk- pour éviter les conflits avec d'autres subagents
+        target_name="ulk-${local_name}"
+        if [ "$MODE" == "symlink" ]; then
+            # Supprimer l'ancien lien/fichier s'il existe
+            rm -f "$CLAUDE_AGENTS/$target_name"
+            ln -s "$agent_file" "$CLAUDE_AGENTS/$target_name"
+        else
+            cp "$agent_file" "$CLAUDE_AGENTS/$target_name"
+        fi
+        SUBAGENT_COUNT=$((SUBAGENT_COUNT + 1))
+    done
+    if [ "$SUBAGENT_COUNT" -gt 0 ]; then
+        print_item ok "Subagents mémoire: $SUBAGENT_COUNT installés (~/.claude/agents/)"
+    fi
+fi
+
 # Vérification post-installation
 INSTALLED_COUNT=$(find -L "$ULK_DIR/agents" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
 if [ "$INSTALLED_COUNT" -gt 20 ]; then
@@ -313,6 +338,10 @@ if [ "$INSTALL_VPS" == "true" ]; then
 else
     print_stats "VPS" "—" "$DIM"
 fi
+MEMORY_AGENTS=$(find "$CLAUDE_AGENTS" -name "ulk-*.md" 2>/dev/null | wc -l | tr -d ' ')
+if [ "$MEMORY_AGENTS" -gt 0 ]; then
+    print_stats "Memory" "$MEMORY_AGENTS subagents" "$GREEN"
+fi
 echo ""
 
 print_box "Usage"
@@ -337,11 +366,12 @@ echo -e "  ${DIM}Sync Notion${NC}      ${CYAN}ulk:agents:24-brigitte${NC}"
 echo -e "  ${DIM}Apprentissage${NC}    ${CYAN}ulk:agents:sensei${NC}"
 echo -e "  ${DIM}Vault Obsidian${NC}   ${CYAN}ulk:agents:obsidian-vault${NC} ${DIM}(docs → vault + kanban)${NC}"
 echo -e "  ${DIM}Amiral${NC}           ${CYAN}ulk:agents:amiral${NC} ${DIM}(audit généralisabilité → branche propre)${NC}"
+echo -e "  ${DIM}Optimize CLAUDE${NC}  ${CYAN}ulk:agents:claude-md-optimizer${NC} ${DIM}(audit + optimisation CLAUDE.md)${NC}"
 echo -e "  ${DIM}Analyse Nuxt${NC}     ${CYAN}ulk:analyze:nuxt${NC}"
 echo ""
 echo -e "  ${BOLD}Features Claude Code natives :${NC}"
 echo -e "  ${DIM}/batch${NC}           ${GREEN}✓${NC} ${DIM}Exécution autonome (task-runner, robocop, simplifier)${NC}"
-echo -e "  ${DIM}Automemory${NC}       ${GREEN}✓${NC} ${DIM}Persistance inter-sessions (bruce, gandalf, godspeed)${NC}"
+echo -e "  ${DIM}Memory${NC}           ${GREEN}✓${NC} ${DIM}Mémoire persistante (bruce, gandalf, godspeed, task-runner, 2b3)${NC}"
 echo -e "  ${DIM}/schedule${NC}        ${GREEN}✓${NC} ${DIM}Audits planifiés (code-auditor, gandalf, 2b3)${NC}"
 echo -e "  ${DIM}Code Review${NC}      ${GREEN}✓${NC} ${DIM}Quality gate PR-level (2b3, blackemperor)${NC}"
 if [ "$INSTALL_TEAMS" == "true" ]; then
