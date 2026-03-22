@@ -239,13 +239,7 @@
         }
         .modal-panel {
             position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.95);
             z-index: 101;
-            width: min(90vw, 720px);
-            max-height: 80vh;
-            border-radius: 16px;
             overflow: hidden;
             opacity: 0;
             visibility: hidden;
@@ -253,11 +247,33 @@
             background: #ffffff;
             border: 1px solid #e5e5e5;
             box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            /* Mobile: full screen sheet from bottom */
+            inset: 0;
+            top: auto;
+            height: 92vh;
+            border-radius: 16px 16px 0 0;
+            transform: translateY(100%);
         }
         .modal-panel.active {
             opacity: 1;
             visibility: visible;
-            transform: translate(-50%, -50%) scale(1);
+            transform: translateY(0);
+        }
+        /* Desktop: centered modal */
+        @media (min-width: 640px) {
+            .modal-panel {
+                inset: auto;
+                top: 50%;
+                left: 50%;
+                height: auto;
+                width: min(90vw, 720px);
+                max-height: 80vh;
+                border-radius: 16px;
+                transform: translate(-50%, -50%) scale(0.95);
+            }
+            .modal-panel.active {
+                transform: translate(-50%, -50%) scale(1);
+            }
         }
         html.dark .modal-panel {
             background: #18181b;
@@ -266,8 +282,14 @@
         }
         .modal-body {
             overflow-y: auto;
-            max-height: calc(80vh - 56px);
-            padding: 24px;
+            max-height: calc(92vh - 56px);
+            padding: 16px;
+        }
+        @media (min-width: 640px) {
+            .modal-body {
+                max-height: calc(80vh - 56px);
+                padding: 24px;
+            }
         }
         .modal-body pre {
             white-space: pre-wrap;
@@ -293,7 +315,11 @@
             font-size: 12px;
             overflow-x: auto;
         }
-        .modal-body .md-table { width: 100%; border-collapse: collapse; margin: 0.5em 0; font-size: 13px; }
+        .modal-body .md-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.5em 0; }
+        .modal-body .md-table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+        @media (min-width: 640px) {
+            .modal-body .md-table { font-size: 13px; white-space: normal; }
+        }
         .modal-body .md-table th,
         .modal-body .md-table td {
             padding: 6px 10px;
@@ -323,8 +349,11 @@
             border-radius: 8px;
             padding: 12px 16px;
             margin-bottom: 1em;
-            font-size: 12px;
+            font-size: 11px;
             font-family: 'IBM Plex Mono', monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
         }
         html.dark .modal-body .md-frontmatter {
             background: #27272a;
@@ -1410,7 +1439,7 @@
             // Skip separator line (line 1)
             const rows = lines.slice(2).map(parseRow);
 
-            let html = '<table class="md-table"><thead><tr>';
+            let html = '<div class="md-table-wrap"><table class="md-table"><thead><tr>';
             headers.forEach(h => { html += '<th>' + inlineFormat(h) + '</th>'; });
             html += '</tr></thead><tbody>';
             rows.forEach(row => {
@@ -1418,7 +1447,7 @@
                 row.forEach(cell => { html += '<td>' + inlineFormat(cell) + '</td>'; });
                 html += '</tr>';
             });
-            html += '</tbody></table>';
+            html += '</tbody></table></div>';
             return html;
         }
 
