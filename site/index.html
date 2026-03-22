@@ -796,11 +796,11 @@
     <section id="commands" class="py-16 px-6">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12">
-                <p class="section-title mb-3">Commandes</p>
-                <h2 class="text-3xl font-semibold mb-4">Agents specialises</h2>
-                <p class="text-zed-muted">Un agent pour chaque aspect du developpement</p>
+                <p class="section-title mb-3">Tous les agents</p>
+                <h2 class="text-3xl font-semibold mb-4">59 agents specialises</h2>
+                <p class="text-zed-muted">Un agent pour chaque aspect du developpement — cliquez pour voir le detail</p>
             </div>
-            <div id="commands-grid" class="grid md:grid-cols-2 gap-8">
+            <div id="commands-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 <!-- Commands will be loaded here -->
             </div>
         </div>
@@ -814,7 +814,7 @@
                 <h2 class="text-3xl font-semibold mb-4">Agents VPS</h2>
                 <p class="text-zed-muted">17 agents pour gerer vos serveurs multi-projets</p>
             </div>
-            <div id="vps-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div id="vps-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 <!-- VPS commands will be loaded here -->
             </div>
         </div>
@@ -1003,7 +1003,13 @@
             'component': 'fluent:puzzle-piece-24-regular',
             'flask-conical': 'fluent:beaker-24-regular',
             'people-team': 'fluent:people-team-24-regular',
-            'bug': 'fluent:bug-24-regular'
+            'bug': 'fluent:bug-24-regular',
+            'crown': 'fluent:premium-24-regular',
+            'notebook': 'fluent:notebook-24-regular',
+            'anchor': 'fluent:anchor-24-regular',
+            'workflow': 'fluent:flow-24-regular',
+            'dog': 'fluent:animal-dog-24-filled',
+            'palette': 'fluent:paint-brush-24-regular'
         };
 
         const colorClasses = {
@@ -1011,7 +1017,8 @@
             'blue': { bg: 'bg-blue-100', text: 'text-blue-600' },
             'orange': { bg: 'bg-orange-100', text: 'text-orange-600' },
             'green': { bg: 'bg-green-100', text: 'text-green-600' },
-            'pink': { bg: 'bg-pink-100', text: 'text-pink-600' }
+            'pink': { bg: 'bg-pink-100', text: 'text-pink-600' },
+            'purple': { bg: 'bg-purple-100', text: 'text-purple-600' }
         };
 
         function copyInstall() {
@@ -1045,79 +1052,79 @@
             categories.forEach(category => {
                 const colors = colorClasses[category.color] || colorClasses.blue;
 
-                const card = document.createElement('div');
-                card.className = 'card p-6';
+                // Category header (spans full width)
+                const sectionHeader = document.createElement('div');
+                sectionHeader.className = 'col-span-full flex items-center gap-3 mt-8 first:mt-0 pb-2 border-b border-zed-border';
 
-                // Header
-                const header = document.createElement('div');
-                header.className = 'flex items-center gap-3 mb-6 pb-4 border-b border-zed-border';
+                const hdrIcon = document.createElement('div');
+                hdrIcon.className = `w-8 h-8 rounded-lg ${colors.bg} flex items-center justify-center`;
+                hdrIcon.appendChild(createIcon(category.icon, `w-4 h-4 ${colors.text}`));
 
-                const iconWrapper = document.createElement('div');
-                iconWrapper.className = `w-10 h-10 rounded-lg ${colors.bg} flex items-center justify-center`;
-                iconWrapper.appendChild(createIcon(category.icon, `w-5 h-5 ${colors.text}`));
+                const hdrText = document.createElement('div');
+                const hdrTitle = document.createElement('h3');
+                hdrTitle.className = 'font-mono font-semibold';
+                hdrTitle.textContent = category.name;
+                const hdrSub = document.createElement('p');
+                hdrSub.className = 'text-xs text-zed-muted';
+                hdrSub.textContent = category.description + ' — ' + category.commands.length + ' agents';
+                hdrText.appendChild(hdrTitle);
+                hdrText.appendChild(hdrSub);
 
-                const titleWrapper = document.createElement('div');
-                const title = document.createElement('h3');
-                title.className = 'font-mono font-semibold';
-                title.textContent = category.prefix;
-                const count = document.createElement('p');
-                count.className = 'text-xs text-zed-muted';
-                count.textContent = category.commands.length + ' commandes';
-                titleWrapper.appendChild(title);
-                titleWrapper.appendChild(count);
+                sectionHeader.appendChild(hdrIcon);
+                sectionHeader.appendChild(hdrText);
+                container.appendChild(sectionHeader);
 
-                header.appendChild(iconWrapper);
-                header.appendChild(titleWrapper);
-                card.appendChild(header);
-
-                // Commands list
-                const list = document.createElement('div');
-                list.className = 'space-y-1';
-
+                // Individual agent cards
                 category.commands.forEach(cmd => {
-                    const item = document.createElement('div');
-                    item.className = 'command-item';
-                    item.setAttribute('title', 'Cliquer pour voir le contenu de l\'agent');
+                    const card = document.createElement('div');
+                    card.className = 'card p-5 hover:shadow-lg transition-shadow';
 
-                    // Try category-qualified key first (for duplicates like orchestrateur), then plain name
                     const qualifiedKey = category.id + ':' + cmd.name;
                     const fileKey = agentFileMap[qualifiedKey] ? qualifiedKey : (agentFileMap[cmd.name] ? cmd.name : null);
                     if (fileKey) {
-                        item.onclick = () => {
+                        card.className += ' cursor-pointer';
+                        card.setAttribute('title', 'Cliquer pour voir le detail');
+                        card.onclick = () => {
                             const link = document.getElementById('modal-github-link');
                             link.href = 'https://github.com/izo/Ulk/blob/main/' + agentFileMap[fileKey];
                             openAgentModal(fileKey, category.prefix.replace(/^\//, ''));
                         };
                     }
 
-                    item.appendChild(createIcon(cmd.icon, 'w-4 h-4 text-zed-muted mt-0.5 flex-shrink-0'));
+                    // Header: icon + name
+                    const header = document.createElement('div');
+                    header.className = 'flex items-center gap-3 mb-3';
 
-                    const content = document.createElement('div');
-                    content.className = 'flex-1 min-w-0';
-                    const nameRow = document.createElement('div');
-                    nameRow.className = 'flex items-center gap-2';
-                    const name = document.createElement('p');
-                    name.className = 'font-mono text-sm font-medium';
+                    const agentIcon = document.createElement('div');
+                    agentIcon.className = `w-10 h-10 rounded-lg ${colors.bg} flex items-center justify-center flex-shrink-0`;
+                    agentIcon.appendChild(createIcon(cmd.icon, `w-5 h-5 ${colors.text}`));
+
+                    const name = document.createElement('h4');
+                    name.className = 'font-mono font-semibold text-sm';
                     name.textContent = cmd.name;
-                    nameRow.appendChild(name);
-                    if (hasFile) {
-                        const badge = document.createElement('span');
-                        badge.className = 'iconify w-3.5 h-3.5 text-zed-muted opacity-0 group-hover:opacity-100';
-                        badge.setAttribute('data-icon', 'fluent:open-24-regular');
-                        nameRow.appendChild(badge);
-                    }
+
+                    header.appendChild(agentIcon);
+                    header.appendChild(name);
+                    card.appendChild(header);
+
+                    // Description
                     const desc = document.createElement('p');
-                    desc.className = 'text-xs text-zed-muted mt-0.5';
+                    desc.className = 'text-xs text-zed-muted mb-3';
+                    desc.style.display = '-webkit-box';
+                    desc.style.webkitLineClamp = '3';
+                    desc.style.webkitBoxOrient = 'vertical';
+                    desc.style.overflow = 'hidden';
                     desc.textContent = cmd.description;
-                    content.appendChild(nameRow);
-                    content.appendChild(desc);
+                    card.appendChild(desc);
 
-                    item.appendChild(content);
-                    list.appendChild(item);
+                    // Command path
+                    const cmdCode = document.createElement('code');
+                    cmdCode.className = 'text-xs font-mono bg-gray-100 px-2 py-1 rounded block text-zed-muted truncate';
+                    cmdCode.textContent = category.prefix + ':' + cmd.name;
+                    card.appendChild(cmdCode);
+
+                    container.appendChild(card);
                 });
-
-                card.appendChild(list);
-                container.appendChild(card);
             });
         }
 
@@ -1126,25 +1133,46 @@
             while (container.firstChild) container.removeChild(container.firstChild);
 
             category.commands.forEach(cmd => {
-                const item = document.createElement('div');
-                item.className = 'card p-4';
+                const card = document.createElement('div');
+                card.className = 'card p-5 hover:shadow-lg transition-shadow';
+
+                const fileKey = 'vps:' + cmd.name;
+                if (agentFileMap[fileKey]) {
+                    card.className += ' cursor-pointer';
+                    card.setAttribute('title', 'Cliquer pour voir le detail');
+                    card.onclick = () => {
+                        const link = document.getElementById('modal-github-link');
+                        link.href = 'https://github.com/izo/Ulk/blob/main/' + agentFileMap[fileKey];
+                        openAgentModal(fileKey, 'ulk:vps');
+                    };
+                }
 
                 const header = document.createElement('div');
-                header.className = 'flex items-center gap-3 mb-2';
-                header.appendChild(createIcon(cmd.icon, 'w-4 h-4 text-pink-600'));
+                header.className = 'flex items-center gap-3 mb-3';
 
-                const name = document.createElement('span');
-                name.className = 'font-mono text-sm font-medium';
-                name.textContent = '/ulk:vps:' + cmd.name;
+                const agentIcon = document.createElement('div');
+                agentIcon.className = 'w-10 h-10 rounded-lg bg-pink-100 flex items-center justify-center flex-shrink-0';
+                agentIcon.appendChild(createIcon(cmd.icon, 'w-5 h-5 text-pink-600'));
+
+                const name = document.createElement('h4');
+                name.className = 'font-mono font-semibold text-sm';
+                name.textContent = cmd.name;
+
+                header.appendChild(agentIcon);
                 header.appendChild(name);
+                card.appendChild(header);
 
                 const desc = document.createElement('p');
-                desc.className = 'text-xs text-zed-muted';
+                desc.className = 'text-xs text-zed-muted mb-3';
                 desc.textContent = cmd.description;
+                card.appendChild(desc);
 
-                item.appendChild(header);
-                item.appendChild(desc);
-                container.appendChild(item);
+                const cmdCode = document.createElement('code');
+                cmdCode.className = 'text-xs font-mono bg-gray-100 px-2 py-1 rounded block text-zed-muted';
+                cmdCode.textContent = '/ulk:vps:' + cmd.name;
+                card.appendChild(cmdCode);
+
+                container.appendChild(card);
             });
         }
 
@@ -1248,6 +1276,34 @@
             'svg-analyzer': 'agents/15-frontend/05-svg-analyzer.md',
             'pencil-generator': 'agents/15-frontend/06-pencil-generator.md',
             'shadcn-migrator': 'agents/15-frontend/07-shadcn-migrator.md',
+            'project-decomposer': 'agents/35-project-decomposer.md',
+            // Deploy
+            'deploy:vercel': 'agents/11-deploy/vercel.md',
+            'deploy:netlify': 'agents/11-deploy/netlify.md',
+            'deploy:cloudflare': 'agents/11-deploy/cloudflare.md',
+            'deploy:docker': 'agents/11-deploy/docker.md',
+            'deploy:aws': 'agents/11-deploy/aws.md',
+            // Test
+            'test:unit': 'agents/12-test/unit.md',
+            'test:e2e': 'agents/12-test/e2e.md',
+            // VPS
+            'vps:orchestrateur': 'agents-vps/00-orchestrateur.md',
+            'vps:audit': 'agents-vps/01-audit.md',
+            'vps:securite': 'agents-vps/02-securite.md',
+            'vps:reseau': 'agents-vps/03-reseau.md',
+            'vps:docker': 'agents-vps/04-docker.md',
+            'vps:deploiement': 'agents-vps/05-deploiement.md',
+            'vps:cicd': 'agents-vps/06-cicd.md',
+            'vps:monitoring': 'agents-vps/07-monitoring.md',
+            'vps:backups': 'agents-vps/08-backups.md',
+            'vps:incidents': 'agents-vps/10-incidents.md',
+            'vps:migration': 'agents-vps/11-migration.md',
+            'vps:cleanup': 'agents-vps/14-cleanup.md',
+            'vps:documentation': 'agents-vps/12-documentation.md',
+            'vps:compliance': 'agents-vps/13-compliance.md',
+            'vps:couts-ressources': 'agents-vps/09-couts-ressources.md',
+            'vps:environnements': 'agents-vps/15-environnements.md',
+            'vps:installateur': 'agents-vps/16-installateur.md',
         };
 
         function renderMarkdown(text) {
