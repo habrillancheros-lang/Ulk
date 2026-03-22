@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": "3.4.0",
-    "totalCommands": 66,
-    "lastUpdated": "2026-03-18"
+    "totalCommands": 67,
+    "lastUpdated": "2026-03-22"
   },
   "categories": [
     {
@@ -157,6 +157,11 @@
           "name": "amiral",
           "description": "Audit de généralisabilité : analyse code, secrets, couplages, dépendances pour préparer une version autonome, open-source ou réutilisable. Rapport scoré /100 + plan branche amiral avec prompts Claude Code",
           "icon": "anchor"
+        },
+        {
+          "name": "claude-md-optimizer",
+          "description": "Audit et optimisation CLAUDE.md : score /10, taille (<200 lignes), spécificité, conflits, extraction rules/, imports @path. Crée un CLAUDE.md si absent.",
+          "icon": "file-text"
         }
       ]
     },
