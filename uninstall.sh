@@ -10,6 +10,7 @@ set -e
 
 CLAUDE_COMMANDS="$HOME/.claude/commands"
 CLAUDE_AGENTS="$HOME/.claude/agents"
+CLAUDE_SKILLS="$HOME/.claude/skills"
 ULK_TARGET="$CLAUDE_COMMANDS/ulk"
 # Also clean up old woodman/wm installations
 WOODMAN_TARGET="$CLAUDE_COMMANDS/woodman"
@@ -136,6 +137,18 @@ if [ ${#ULK_SUBAGENTS[@]} -gt 0 ]; then
         target_names+=("agents/$(basename "$sa")")
         target_types+=("subagent memory")
     done
+fi
+
+# Détecter les skills ulk-* dans ~/.claude/skills/
+if [ -d "$CLAUDE_SKILLS" ]; then
+    ULK_SKILLS=($(find "$CLAUDE_SKILLS" -maxdepth 1 -name "ulk-*" -type d -o -name "ulk-*" -type l 2>/dev/null || true))
+    if [ ${#ULK_SKILLS[@]} -gt 0 ]; then
+        for sk in "${ULK_SKILLS[@]}"; do
+            targets+=("$sk")
+            target_names+=("skills/$(basename "$sk")")
+            target_types+=("skill")
+        done
+    fi
 fi
 
 # Rien à supprimer
