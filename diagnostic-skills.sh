@@ -190,10 +190,51 @@ if [ -L ~/.claude/commands/ulk/agents/bruce.md ]; then
 fi
 
 # ═════════════════════════════════════════════════════════════
-# Check 7: Claude Settings
+# Check 7: Subagents with Memory
 # ═════════════════════════════════════════════════════════════
 
-section "7. Configuration Claude Code"
+section "7. Subagents avec mémoire persistante"
+
+EXPECTED_SUBAGENTS=("ulk-bruce.md" "ulk-godspeed.md" "ulk-gandalf.md" "ulk-task-runner.md" "ulk-2b3.md")
+
+if [ -d ~/.claude/agents ]; then
+    check_pass "Dossier ~/.claude/agents existe"
+
+    for sa in "${EXPECTED_SUBAGENTS[@]}"; do
+        SA_PATH=~/.claude/agents/$sa
+        if [ -L "$SA_PATH" ]; then
+            TARGET=$(readlink "$SA_PATH")
+            if [ -f "$SA_PATH" ]; then
+                check_pass "$sa → ${DIM}$TARGET${NC}"
+            else
+                check_fail "$sa → symlink brisé"
+            fi
+        elif [ -f "$SA_PATH" ]; then
+            check_pass "$sa ${DIM}(copie)${NC}"
+        else
+            check_fail "$sa manquant"
+        fi
+    done
+
+    # Check memory directories
+    MEMORY_DIR=~/.claude/agent-memory-local
+    if [ -d "$MEMORY_DIR" ]; then
+        MEMORY_COUNT=$(find "$MEMORY_DIR" -name "MEMORY.md" 2>/dev/null | wc -l | tr -d ' ')
+        check_info "Fichiers mémoire actifs : ${BOLD}$MEMORY_COUNT${NC}"
+    else
+        check_info "Pas encore de mémoire persistante ${DIM}(se crée à l'usage)${NC}"
+    fi
+else
+    check_fail "Dossier ~/.claude/agents n'existe pas"
+    echo ""
+    echo -e "${YELLOW}→ Solution${NC} : Relancez ./install.sh pour installer les subagents"
+fi
+
+# ═════════════════════════════════════════════════════════════
+# Check 8: Claude Settings
+# ═════════════════════════════════════════════════════════════
+
+section "8. Configuration Claude Code"
 
 if [ -f ~/.claude/settings.json ]; then
     check_pass "Fichier settings.json existe"

@@ -12,6 +12,7 @@ set -e
 REPO="izo/ulk"
 BRANCH="main"
 CLAUDE_COMMANDS="$HOME/.claude/commands"
+CLAUDE_AGENTS="$HOME/.claude/agents"
 ULK_DIR="$CLAUDE_COMMANDS/ulk"
 TMP_DIR=$(mktemp -d)
 
@@ -136,9 +137,25 @@ if [ "$cleaned" == "true" ]; then
     print_item ok "Anciennes installations nettoyées"
 fi
 
-# Copier les fichiers
+# Copier les commandes
 cp -r "$COMMANDS_SOURCE" "$ULK_DIR"
 print_item ok "Commandes installées"
+
+# Installer les subagents avec mémoire persistante
+AGENTS_SOURCE="$TMP_DIR/ulk-$BRANCH/.claude/agents"
+if [ -d "$AGENTS_SOURCE" ]; then
+    mkdir -p "$CLAUDE_AGENTS"
+    SUBAGENT_COUNT=0
+    for agent_file in "$AGENTS_SOURCE"/*.md; do
+        [ ! -f "$agent_file" ] && continue
+        local_name=$(basename "$agent_file")
+        cp "$agent_file" "$CLAUDE_AGENTS/ulk-${local_name}"
+        SUBAGENT_COUNT=$((SUBAGENT_COUNT + 1))
+    done
+    if [ "$SUBAGENT_COUNT" -gt 0 ]; then
+        print_item ok "Subagents mémoire: $SUBAGENT_COUNT installés (~/.claude/agents/)"
+    fi
+fi
 
 # Récupérer la version (commit hash)
 VERSION=$(curl -s "https://api.github.com/repos/$REPO/commits/$BRANCH" | grep '"sha"' | head -1 | cut -d'"' -f4 | cut -c1-7)
@@ -161,6 +178,10 @@ print_stats "Deploy" "$DEPLOY_COUNT" "$GREEN"
 print_stats "Frontend" "$FRONTEND_COUNT" "$GREEN"
 print_stats "Test" "$TEST_COUNT" "$GREEN"
 print_stats "VPS" "$VPS_COUNT" "$GREEN"
+MEMORY_AGENTS=$(find "$CLAUDE_AGENTS" -name "ulk-*.md" 2>/dev/null | wc -l | tr -d ' ')
+if [ "$MEMORY_AGENTS" -gt 0 ]; then
+    print_stats "Memory" "$MEMORY_AGENTS subagents" "$GREEN"
+fi
 echo ""
 
 print_box "Usage"
