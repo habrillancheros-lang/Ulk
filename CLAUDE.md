@@ -140,7 +140,7 @@ Full agent reference: see `agents/` directory. Frontend agents: `agents/15-front
 
 ## Memory Architecture
 
-### Auto Memory (5 agents with persistent memory)
+### Auto Memory (6 agents with persistent memory)
 
 Agents with `.claude/agents/` subagent definitions use `memory: local` for inter-session persistence. Memory stored in `~/.claude/agent-memory-local/<agent-name>/`.
 
@@ -151,6 +151,7 @@ Agents with `.claude/agents/` subagent definitions use `memory: local` for inter
 | **gandalf** | Context %, alerts, zone, recommendations |
 | **task-runner** | Velocity metrics, category adjustments, blockers |
 | **2b3** | Recurring issues, simplification success rate |
+| **steve** | API decisions, target platforms, signing setup, phase progress |
 
 ### External State (file-based)
 
@@ -193,7 +194,7 @@ Detailed instructions are in `.claude/rules/` and load on demand:
 git pull && ./install.sh    # Re-run to get subagents with memory
 ```
 
-The installer now also installs 5 subagents to `~/.claude/agents/` (prefixed `ulk-*`).
+The installer now also installs 6 subagents to `~/.claude/agents/` (prefixed `ulk-*`).
 The uninstaller removes them too.
 
 ## Important Notes
