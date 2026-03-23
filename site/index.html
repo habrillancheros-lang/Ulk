@@ -375,6 +375,7 @@
                     <a href="#install" class="nav-link text-sm">Installation</a>
                     <a href="#orchestrators" class="nav-link text-sm">Orchestrateurs</a>
                     <a href="#agent-teams" class="nav-link text-sm">Agent Teams</a>
+                    <a href="#cli-tools" class="nav-link text-sm">CLI & Skills</a>
                     <a href="#commands" class="nav-link text-sm">Commandes</a>
                     <a href="#vps" class="nav-link text-sm">VPS</a>
                     <a href="#workflows" class="nav-link text-sm">Workflows</a>
@@ -816,6 +817,105 @@
                     Les orchestrateurs <code class="font-mono bg-gray-100 px-2 py-1 rounded">blackemperor</code> et
                     <code class="font-mono bg-gray-100 px-2 py-1 rounded">bruce</code> proposent automatiquement le mode Agent Team
                     pour leurs phases paralleles.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLI Tools + Skills -->
+    <section id="cli-tools" class="py-16 px-6 bg-white border-y border-zed-border">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="section-title mb-3">CLI-first</p>
+                <h2 class="text-3xl font-semibold mb-4">CLI Tools & Skills</h2>
+                <p class="text-zed-muted max-w-2xl mx-auto">
+                    Les agents preferent les CLI aux MCP pour reduire la consommation de contexte.
+                    Un CLI documente dans CLAUDE.md coute 0 tokens. Un MCP injecte tout son schema des l'init.
+                </p>
+            </div>
+
+            <!-- CLI vs MCP -->
+            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                <div class="card p-6 border-green-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+                            <span class="iconify w-5 h-5 text-green-600" data-icon="fluent:terminal-24-regular"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">CLI Tools</h3>
+                            <p class="text-xs text-zed-muted">Prioritaire</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-zed-muted">
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> 0 tokens de contexte au chargement</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Composable via pipes Unix</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Connu nativement par les modeles</li>
+                    </ul>
+                </div>
+                <div class="card p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
+                            <span class="iconify w-5 h-5 text-orange-600" data-icon="fluent:plug-connected-24-regular"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">MCP Servers</h3>
+                            <p class="text-xs text-zed-muted">Fallback</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm text-zed-muted">
+                        <li class="flex items-start gap-2"><span class="text-zed-muted mt-0.5">-</span> 40-50% du contexte consomme a l'init</li>
+                        <li class="flex items-start gap-2"><span class="text-zed-muted mt-0.5">-</span> Schemas non composables</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Necessaire pour Figma, Notion, Linear</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CLI recommandes -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <div class="card p-5">
+                    <code class="text-xs font-mono font-semibold text-green-600 block mb-1">gh</code>
+                    <p class="text-xs text-zed-muted">GitHub CLI — remplace GitHub MCP</p>
+                </div>
+                <div class="card p-5">
+                    <code class="text-xs font-mono font-semibold text-green-600 block mb-1">vercel</code>
+                    <p class="text-xs text-zed-muted">Vercel CLI — remplace Vercel MCP</p>
+                </div>
+                <div class="card p-5">
+                    <code class="text-xs font-mono font-semibold text-green-600 block mb-1">neonctl</code>
+                    <p class="text-xs text-zed-muted">Neon CLI — remplace Neon MCP</p>
+                </div>
+                <div class="card p-5">
+                    <code class="text-xs font-mono font-semibold text-green-600 block mb-1">asc</code>
+                    <p class="text-xs text-zed-muted">App Store Connect CLI + 13 skills</p>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="max-w-3xl mx-auto">
+                <div class="code-block mb-6">
+                    <div class="code-header">
+                        <div class="code-dot bg-red-500"></div>
+                        <div class="code-dot bg-yellow-500"></div>
+                        <div class="code-dot bg-green-500"></div>
+                        <span class="text-gray-400 text-sm ml-2 font-mono">Terminal</span>
+                    </div>
+                    <div class="p-6">
+                        <pre class="text-gray-300 font-mono text-sm"><span class="text-gray-500"># Diagnostic CLI + Skills</span>
+<span class="text-green-400">./tools/check-tools.sh</span>
+
+<span class="text-gray-500"># Skills custom ulk (installes automatiquement)</span>
+<span class="text-green-400">./install.sh</span>  <span class="text-gray-500"># 12 skills dans ~/.claude/skills/ulk-*/</span>
+
+<span class="text-gray-500"># Skills communautaires (opt-in)</span>
+<span class="text-green-400">./install.sh</span> <span class="text-yellow-300">--with-community-skills</span></pre>
+                    </div>
+                </div>
+
+                <p class="text-center text-sm text-zed-muted">
+                    12 skills custom ulk + skills communautaires recommandes
+                    (<code class="font-mono bg-gray-100 px-2 py-1 rounded">frontend-design</code>,
+                    <code class="font-mono bg-gray-100 px-2 py-1 rounded">react-best-practices</code>).
+                    Registre complet dans <code class="font-mono bg-gray-100 px-2 py-1 rounded">tools/cli-registry.json</code>.
                 </p>
             </div>
         </div>
@@ -1333,6 +1433,9 @@
             'vps:couts-ressources': 'agents/agents-vps/09-couts-ressources.md',
             'vps:environnements': 'agents/agents-vps/15-environnements.md',
             'vps:installateur': 'agents/agents-vps/16-installateur.md',
+            // Tools
+            'tools:check': 'tools/check-tools.sh',
+            'tools:list': 'tools/cli-registry.json',
         };
 
         function renderMarkdown(text) {
