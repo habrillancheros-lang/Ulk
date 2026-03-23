@@ -100,7 +100,7 @@
         },
         {
           "name": "steve",
-          "description": "API mobile + SwiftUI : audit web → design API → starter kit iOS/macOS",
+          "description": "Orchestrateur Apple complet (opus) : diagnostic → audit web → API design → architecture Swift 6 → starter kit compilable (iOS, macOS, watchOS, tvOS, visionOS) → déploiement App Store via asc",
           "icon": "smartphone"
         },
         {
