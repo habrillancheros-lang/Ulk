@@ -157,6 +157,26 @@ if [ -d "$AGENTS_SOURCE" ]; then
     fi
 fi
 
+# Installer les skills custom
+SKILLS_SOURCE="$TMP_DIR/ulk-$BRANCH/skills"
+CLAUDE_SKILLS="$HOME/.claude/skills"
+if [ -d "$SKILLS_SOURCE" ]; then
+    mkdir -p "$CLAUDE_SKILLS"
+    SKILL_COUNT=0
+    for skill_dir in "$SKILLS_SOURCE"/*/; do
+        [ ! -d "$skill_dir" ] && continue
+        [ ! -f "$skill_dir/SKILL.md" ] && continue
+        local_name=$(basename "$skill_dir")
+        target_name="ulk-${local_name}"
+        rm -rf "$CLAUDE_SKILLS/$target_name"
+        cp -r "$skill_dir" "$CLAUDE_SKILLS/$target_name"
+        SKILL_COUNT=$((SKILL_COUNT + 1))
+    done
+    if [ "$SKILL_COUNT" -gt 0 ]; then
+        print_item ok "Skills CLI: $SKILL_COUNT installés (~/.claude/skills/)"
+    fi
+fi
+
 # Récupérer la version (commit hash)
 VERSION=$(curl -s "https://api.github.com/repos/$REPO/commits/$BRANCH" | grep '"sha"' | head -1 | cut -d'"' -f4 | cut -c1-7)
 echo "$VERSION" > "$ULK_DIR/.version"

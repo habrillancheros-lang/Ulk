@@ -32,6 +32,77 @@ cd cheatheet && ./serve.sh [port]            # Test locally (default: 8000)
 ./uninstall.sh                              # Remove installation
 ```
 
+## CLI Tools (priorité sur MCP)
+
+Les agents ulk préfèrent les CLI aux MCP pour réduire la consommation de contexte.
+Registre complet : `tools/cli-registry.json`
+
+### Vérification rapide
+```bash
+./tools/check-tools.sh          # Diagnostic complet
+./install.sh --check-tools      # Idem via l'installeur
+```
+
+### Règle
+
+- CLI disponible → l'utiliser (0 tokens de contexte)
+- CLI absent, MCP configuré → utiliser le MCP
+- Ni l'un ni l'autre → informer l'utilisateur
+
+### CLI recommandés
+
+| Outil | Remplace | Catégorie |
+|-------|----------|-----------|
+| `gh` | GitHub MCP | VCS |
+| `vercel` | Vercel MCP | Deploy |
+| `neonctl` | Neon MCP | Database |
+| `gws` | Google Calendar/Gmail MCP | Productivity |
+
+### MCP maintenus (pas de CLI viable)
+
+- Figma MCP (design tokens, nodes)
+- Notion MCP (API structurée)
+- Linear MCP (GraphQL)
+
+## Skills
+
+ulk installe des skills custom dans `~/.claude/skills/ulk-*/` qui documentent les CLI
+et workflows. Ils sont chargés automatiquement par Claude Code quand le contexte est pertinent.
+
+### Skills custom ulk
+| Skill | Invocation | Remplace |
+|-------|-----------|----------|
+| `ulk-deploy-vercel` | auto ou `/ulk-deploy-vercel` | Vercel MCP |
+| `ulk-github` | auto ou `/ulk-github` | GitHub MCP |
+| `ulk-neon` | auto ou `/ulk-neon` | Neon MCP |
+| `ulk-docker` | auto ou `/ulk-docker` | — |
+| `ulk-spip` | auto ou `/ulk-spip` | — |
+| `ulk-asc` | auto ou `/ulk-asc` | — |
+| `ulk-figma` | auto ou `/ulk-figma` | Figma MCP (partiel) |
+| `ulk-shadcn` | auto ou `/ulk-shadcn` | — |
+| `ulk-pgcli` | auto ou `/ulk-pgcli` | Neon MCP (complémentaire) |
+| `ulk-pandoc` | auto ou `/ulk-pandoc` | — |
+| `ulk-productivity` | auto ou `/ulk-productivity` | Google Calendar MCP (partiel) |
+| `ulk-find-skill` | `/ulk-find-skill` | — |
+
+### Skills communautaires recommandés
+```bash
+# Installer les recommandés en une fois
+./install.sh --with-community-skills
+
+# Ou manuellement
+npx skills add anthropics/skills --skill frontend-design -a claude-code -g -y
+npx skills add vercel-labs/agent-skills --skill react-best-practices -a claude-code -g -y
+npx skills add vercel-labs/skills --skill find-skills -a claude-code -g -y
+asc install-skills  # 13+ skills App Store Connect
+```
+
+### Diagnostic
+```bash
+./install.sh --check-tools   # Affiche CLI + Skills
+./install.sh --verify        # Diagnostic complet existant
+```
+
 ## Agent System
 
 Primary entry point: `/ulk:agents:bruce` (or just `"bruce"`)
@@ -69,7 +140,7 @@ Full agent reference: see `agents/` directory. Frontend agents: `agents/15-front
 
 ## Memory Architecture
 
-### Auto Memory (5 agents with persistent memory)
+### Auto Memory (6 agents with persistent memory)
 
 Agents with `.claude/agents/` subagent definitions use `memory: local` for inter-session persistence. Memory stored in `~/.claude/agent-memory-local/<agent-name>/`.
 
@@ -80,6 +151,7 @@ Agents with `.claude/agents/` subagent definitions use `memory: local` for inter
 | **gandalf** | Context %, alerts, zone, recommendations |
 | **task-runner** | Velocity metrics, category adjustments, blockers |
 | **2b3** | Recurring issues, simplification success rate |
+| **steve** | API decisions, target platforms, signing setup, phase progress |
 
 ### External State (file-based)
 
@@ -122,7 +194,7 @@ Detailed instructions are in `.claude/rules/` and load on demand:
 git pull && ./install.sh    # Re-run to get subagents with memory
 ```
 
-The installer now also installs 5 subagents to `~/.claude/agents/` (prefixed `ulk-*`).
+The installer now also installs 6 subagents to `~/.claude/agents/` (prefixed `ulk-*`).
 The uninstaller removes them too.
 
 ## Important Notes
