@@ -135,12 +135,13 @@ Bruce auto-detects project state via Godspeed diagnostic, then orchestrates all 
 | Gandalf (34) | `ulk:agents:gandalf` | Context health guardian |
 | Spec Writer (01) | `ulk:agents:spec-writer` | Generate docs/spec.md |
 | Todo Generator (02) | `ulk:agents:todo-generator` | Create Monoboard Kanban todo |
+| Strange (16) | `ulk:agents:strange` | Reverse documentation from code |
 
 Full agent reference: see `agents/` directory. Frontend agents: `agents/15-frontend/`. Stack analyzers: `agents/10-analyze/`.
 
 ## Memory Architecture
 
-### Auto Memory (6 agents with persistent memory)
+### Auto Memory (7 agents with persistent memory)
 
 Agents with `.claude/agents/` subagent definitions use `memory: local` for inter-session persistence. Memory stored in `~/.claude/agent-memory-local/<agent-name>/`.
 
@@ -152,6 +153,7 @@ Agents with `.claude/agents/` subagent definitions use `memory: local` for inter
 | **task-runner** | Velocity metrics, category adjustments, blockers |
 | **2b3** | Recurring issues, simplification success rate |
 | **steve** | API decisions, target platforms, signing setup, phase progress |
+| **strange** | Analysis state, gaps found, documents generated, commit hash |
 
 ### External State (file-based)
 
@@ -194,7 +196,7 @@ Detailed instructions are in `.claude/rules/` and load on demand:
 git pull && ./install.sh    # Re-run to get subagents with memory
 ```
 
-The installer now also installs 6 subagents to `~/.claude/agents/` (prefixed `ulk-*`).
+The installer now also installs 7 subagents to `~/.claude/agents/` (prefixed `ulk-*`).
 The uninstaller removes them too.
 
 ## Important Notes
