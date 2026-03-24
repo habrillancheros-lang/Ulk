@@ -714,6 +714,14 @@ Avant de terminer, vérifie :
 → documentalist met à jour index et métriques
 ```
 
+### strange → documentalist
+```
+16-strange génère docs/rewrite/ (6 documents)
+→ documentalist valide le frontmatter de chaque document
+→ documentalist met à jour docs/00-meta/index.md avec les références
+→ documentalist propose optionnellement de migrer docs/rewrite/* vers la structure principale /docs
+```
+
 ### task-runner → documentalist
 ```
 04-task-runner termine une tâche

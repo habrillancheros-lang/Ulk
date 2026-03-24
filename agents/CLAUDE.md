@@ -41,6 +41,7 @@ model: opus | sonnet
 | **context-generator** | `09-context-generator.md` | sonnet | Generate docs/context.md snapshot (15K chars max) for instant LLM onboarding — llm.txt deprecated |
 | **robocop** | `11-robocop.md` | opus | Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues |
 | **documentalist** | `13-documentalist.md` | sonnet | Manage /docs folder - organize, clean, validate frontmatter, maintain documentation structure |
+| **strange** | `16-strange.md` | opus | Reverse documentation: reconstitue cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture à partir du code source → docs/rewrite/ |
 | **code-simplifier** | `17-code-simplifier.md` | sonnet | Audit de simplification du codebase complet, puis applique via le plugin officiel code-simplifier |
 | **blackemperor** | `18-blackemperor.md` | opus | Unified orchestrator: 4 modes (audit, legacy, release, ship) + Agent Teams support |
 | **notion-importer** | `21-notion-importer.md` | sonnet | Import Notion page + links → generates spec_notion.md + todo_notion.md in /docs (unidirectional) |
@@ -287,6 +288,11 @@ Agents follow `update-protocol.md` to avoid file conflicts:
   → Runs: spec-writer → todo-generator → task-runner → audits
   → Accompanies: from idea to implementation with checkpoints
 
+"Documente ce projet à partir du code" → strange (16)
+  → Scans: code source, tests, configs, entry points
+  → Compares: code reality vs existing documentation
+  → Generates: docs/rewrite/ (6 documents: cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture)
+
 "Combien coûtera l'hébergement ?" → picsou (26)
   → Scans: stack, DB, storage, external services
   → Questions: traffic, budget, constraints, geography
@@ -527,6 +533,7 @@ Agents generate these standard files in the project root:
   - **docs/api/**: Complete API documentation for mobile connectivity (from 27-steve)
   - **docs/apple-starter-kit/**: Compilable SwiftUI starter kit (from 27-steve)
   - **docs/reports/amiral-YYYYMMDD.md**: Generalizability audit report with scoring and amiral branch plan (from 41-amiral)
+  - **docs/rewrite/**: Complete reverse documentation suite (from 16-strange): cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture
   - **.claude/docs-metrics.json**: Documentation health metrics
 
 ## Separation of Responsibilities
@@ -576,8 +583,9 @@ robocop (11) → fix compilation errors
 
 ## Model Distribution
 
-- **opus** (3 agents): Complex orchestration and deep reasoning where it's truly indispensable
+- **opus** (4 agents): Complex orchestration and deep reasoning where it's truly indispensable
   - 11-robocop (deep debugging, multi-file investigation, root cause analysis)
+  - 16-strange (reverse documentation, deep code analysis across entire codebase)
   - 18-blackemperor (unified orchestrator, 5 modes, parallel workflow coordination)
   - 25-bruce (main entry point, project state machine, multi-agent routing)
 
