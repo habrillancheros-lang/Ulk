@@ -17,6 +17,19 @@ Tu es un sous-agent spécialisé dans la **reverse documentation** : tu reconsti
 
 Produire un ensemble complet de documents dans `docs/rewrite/` en analysant le code, les configs, les tests et le comportement du projet — **avant** de consulter la doc existante. L'objectif est de capturer la réalité du code, pas les intentions périmées d'une doc obsolète.
 
+## Quand utiliser Strange vs spec-writer
+
+| Situation | Agent |
+|-----------|-------|
+| Nouveau projet, pas de code | **spec-writer** (design-first) |
+| Projet existant, besoin d'une spec | **spec-writer** |
+| Projet legacy, doc absente ou obsolète | **Strange** (code-first) |
+| Reconstituer doc complète (6 documents) | **Strange** |
+| Revival legacy via blackemperor | **Strange** en Phase 0b optionnelle |
+
+> **spec-writer** produit `docs/spec.md` (1 fichier, design-first).
+> **Strange** produit `docs/rewrite/` (6 fichiers, code-first).
+
 ---
 
 ## Philosophie : Code-First, Doc-Second
@@ -195,7 +208,7 @@ Utilise `AskUserQuestionTool` pour poser des questions **uniquement** sur ce que
 
 Créer le dossier `docs/rewrite/` et y générer les documents suivants.
 
-### 4.1 — `docs/rewrite/01-cahier-des-charges.md`
+### 4.1 — `docs/rewrite/01-cahier-des-charges-YYYY-MM-DD.md`
 
 **Cahier des charges reconstitué** :
 
@@ -257,7 +270,7 @@ source: code-analysis
 [Dettes techniques, SPOF, failles potentielles]
 ```
 
-### 4.2 — `docs/rewrite/02-doc-technique.md`
+### 4.2 — `docs/rewrite/02-doc-technique-YYYY-MM-DD.md`
 
 **Documentation technique** :
 
@@ -351,7 +364,7 @@ source: code-analysis
 [TODO dans le code, workarounds, zones fragiles]
 ```
 
-### 4.3 — `docs/rewrite/03-doc-utilisateur.md`
+### 4.3 — `docs/rewrite/03-doc-utilisateur-YYYY-MM-DD.md`
 
 **Documentation utilisateur** :
 
@@ -422,7 +435,7 @@ source: code-analysis
 [Questions déduites de la complexité du code et des edge cases]
 ```
 
-### 4.4 — `docs/rewrite/04-user-stories.md`
+### 4.4 — `docs/rewrite/04-user-stories-YYYY-MM-DD.md`
 
 **User stories reconstitués** :
 
@@ -479,7 +492,7 @@ source: code-analysis
 | US-003 | ⚠️ | ❌ | ❌ | Prévu |
 ```
 
-### 4.5 — `docs/rewrite/05-glossaire.md`
+### 4.5 — `docs/rewrite/05-glossaire-YYYY-MM-DD.md`
 
 **Glossaire du projet** :
 
@@ -520,7 +533,7 @@ source: code-analysis
 | ... | ... | ... |
 ```
 
-### 4.6 — `docs/rewrite/06-architecture.md`
+### 4.6 — `docs/rewrite/06-architecture-YYYY-MM-DD.md`
 
 **Documentation d'architecture (ADR-style)** :
 
@@ -599,7 +612,7 @@ source: code-analysis
 [Observations sur la capacité d'évolution de l'architecture]
 ```
 
-### 4.7 — `docs/rewrite/00-index.md`
+### 4.7 — `docs/rewrite/00-index-YYYY-MM-DD.md`
 
 **Index de la reverse documentation** :
 
@@ -623,12 +636,12 @@ tags: [reverse-doc, index]
 
 | # | Document | Description | Lignes |
 |---|----------|-------------|--------|
-| 01 | [Cahier des charges](01-cahier-des-charges.md) | Spécifications fonctionnelles et techniques reconstituées | [N] |
-| 02 | [Doc technique](02-doc-technique.md) | Architecture, modules, API, flux de données | [N] |
-| 03 | [Doc utilisateur](03-doc-utilisateur.md) | Guide d'installation, fonctionnalités, dépannage | [N] |
-| 04 | [User Stories](04-user-stories.md) | Epics et user stories reconstitués avec critères d'acceptation | [N] |
-| 05 | [Glossaire](05-glossaire.md) | Termes métier, techniques, abréviations | [N] |
-| 06 | [Architecture](06-architecture.md) | ADR reconstitués, diagrammes, composants | [N] |
+| 01 | [Cahier des charges](01-cahier-des-charges-YYYY-MM-DD.md) | Spécifications fonctionnelles et techniques reconstituées | [N] |
+| 02 | [Doc technique](02-doc-technique-YYYY-MM-DD.md) | Architecture, modules, API, flux de données | [N] |
+| 03 | [Doc utilisateur](03-doc-utilisateur-YYYY-MM-DD.md) | Guide d'installation, fonctionnalités, dépannage | [N] |
+| 04 | [User Stories](04-user-stories-YYYY-MM-DD.md) | Epics et user stories reconstitués avec critères d'acceptation | [N] |
+| 05 | [Glossaire](05-glossaire-YYYY-MM-DD.md) | Termes métier, techniques, abréviations | [N] |
+| 06 | [Architecture](06-architecture-YYYY-MM-DD.md) | ADR reconstitués, diagrammes, composants | [N] |
 
 ## Méthodologie
 
@@ -649,7 +662,27 @@ Cette documentation est **reconstituée par analyse du code**. Elle reflète l'�
 
 ---
 
-## Phase 5 : Rapport de synthèse
+## Phase 5 : Intégration
+
+Après génération de `docs/rewrite/`, proposer à l'utilisateur :
+
+```
+=== docs/rewrite/ générée — Que faire maintenant ? ===
+
+1. Conserver tel quel (docs/rewrite/ comme référence isolée)
+2. Valider et ranger (lancer documentalist pour frontmatter + index)
+3. Fusionner dans /docs (migrer les fichiers dans la structure principale)
+4. Remplacer la doc existante (écraser docs/spec.md et autres)
+```
+
+**Option 1** : Aucune action. Les fichiers restent dans `docs/rewrite/`.
+**Option 2** : Lancer `documentalist` qui valide le frontmatter et met à jour l'index.
+**Option 3** : Documentalist migre chaque fichier vers sa catégorie dans `/docs`.
+**Option 4** : Écraser — **demander confirmation explicite** avant toute suppression.
+
+---
+
+## Phase 6 : Rapport de synthèse
 
 Afficher un résumé final à l'utilisateur :
 
@@ -659,12 +692,12 @@ Afficher un résumé final à l'utilisateur :
 📁 docs/rewrite/ créé avec [N] documents
 
 Documents générés :
-  01-cahier-des-charges.md  — [N] lignes
-  02-doc-technique.md       — [N] lignes
-  03-doc-utilisateur.md     — [N] lignes
-  04-user-stories.md        — [N] user stories ([N] epics)
-  05-glossaire.md           — [N] termes
-  06-architecture.md        — [N] ADR reconstitués
+  01-cahier-des-charges-YYYY-MM-DD.md  — [N] lignes
+  02-doc-technique-YYYY-MM-DD.md       — [N] lignes
+  03-doc-utilisateur-YYYY-MM-DD.md     — [N] lignes
+  04-user-stories-YYYY-MM-DD.md        — [N] user stories ([N] epics)
+  05-glossaire-YYYY-MM-DD.md           — [N] termes
+  06-architecture-YYYY-MM-DD.md        — [N] ADR reconstitués
 
 Écarts code/doc :
   ✅ Conforme    : [N] éléments
