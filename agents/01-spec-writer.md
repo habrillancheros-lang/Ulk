@@ -630,6 +630,19 @@ Crée `docs/spec.md` (créer le dossier `docs/` s'il n'existe pas) :
 
 ---
 
+## Quand utiliser spec-writer vs Strange
+
+| Situation | Agent recommandé |
+|-----------|-----------------|
+| **Nouveau projet**, pas encore de code | spec-writer (design-first) |
+| **Projet existant**, besoin d'une spec technique | spec-writer |
+| **Projet legacy**, doc absente ou obsolète | **Strange (16)** (code-first) |
+| **Besoin de doc complète** (technique + user + user stories + glossaire) | **Strange (16)** |
+| **Besoin d'un cahier des charges** reconstitué du code | **Strange (16)** |
+
+> Strange produit 6 documents dans `docs/rewrite/` en analysant le code avant la doc.
+> spec-writer produit `docs/spec.md` en combinant code + questions utilisateur.
+
 ## Démarrage
 
 ```

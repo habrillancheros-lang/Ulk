@@ -284,8 +284,12 @@ Je recommande un revival en 3 étapes :
 2. Auditer le code (code-auditor)
 3. Planifier les améliorations (todo-generator)
 
-Alternative : lancer blackemperor mode=legacy
-pour un revival complet automatisé.
+Alternatives :
+- "reverse doc" → Strange (16) : reconstitue TOUTE la documentation
+  à partir du code (cahier des charges, doc technique, doc user,
+  user stories, glossaire, architecture) → docs/rewrite/
+- "legacy-revival" → blackemperor mode=legacy :
+  revival complet automatisé (audit + fix + doc)
 
 Que préférez-vous ?
 ```
