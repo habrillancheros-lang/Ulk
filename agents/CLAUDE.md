@@ -39,6 +39,7 @@ model: opus | sonnet
 | **friday** | `09-friday.md` | sonnet | Docs manager: context.md snapshot (15K chars) + /docs organization, frontmatter, index, health. Fusionne context-generator + documentalist |
 | **robocop** | `11-robocop.md` | opus | Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues |
 | **strange** | `16-strange.md` | opus | Reverse documentation: reconstitue cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture à partir du code source → docs/rewrite/ |
+| **agamotto** | `17-agamotto.md` | opus | Reverse design system: reconstitue tokens, composants, patterns, guidelines et brief design depuis Figma (MCP), Pencil (.pen), Penpot ou tokens locaux → docs/design-system/ |
 | **blackemperor** | `18-blackemperor.md` | opus | Unified orchestrator: 4 modes (audit, legacy, release, ship) + Agent Teams support |
 | **bifrost** | `21-bifrost.md` | sonnet | Notion bridge: import (Notion → local) + export (Markdown → Notion QA with User Stories). Fusionne notion-importer + beetlejuice |
 | **brigitte** | `24-brigitte.md` | sonnet | Communications bienveillantes + bidirectional Notion/Linear sync |
