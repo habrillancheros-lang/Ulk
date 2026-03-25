@@ -53,6 +53,7 @@ model: opus | sonnet
 | **astride** | `40-astride.md` | sonnet | Astride agent |
 | **amiral** | `41-amiral.md` | sonnet | Generalizability audit: analyzes code, secrets, couplings, deps to prepare autonomous/open-source version. Report + amiral branch prompts |
 | **claude-md-optimizer** | `42-claude-md-optimizer.md` | sonnet | CLAUDE.md optimizer |
+| **tools-checker** | `43-tools-checker.md` | sonnet | Environment diagnostic: checks CLI tools and Skills installation, returns ✅/❌ report with install commands |
 
 ### Frontend Agents (15-frontend/)
 

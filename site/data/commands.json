@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "3.5.0",
-    "totalCommands": 65,
+    "totalCommands": 66,
     "lastUpdated": "2026-03-25"
   },
   "categories": [
@@ -142,6 +142,11 @@
           "name": "strange",
           "description": "Documentation inversée : reconstitue cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture à partir du code source → docs/rewrite/",
           "icon": "file-search"
+        },
+        {
+          "name": "tools-checker",
+          "description": "Diagnostic environnement : vérifie CLI et Skills installés, retourne rapport ✅/❌ avec commandes d'installation manquantes. Score /10.",
+          "icon": "wrench"
         }
       ]
     },
