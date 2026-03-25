@@ -506,6 +506,31 @@
       ]
     },
     {
+      "id": "resend",
+      "name": "Resend CLI",
+      "command": "resend",
+      "check": "resend --version",
+      "install": {
+        "global": "npm i -g resend-cli",
+        "note": "Puis `resend login`. Gestion emails, broadcasts, templates, contacts, domaines, webhooks."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "brigitte",
+        "marketing-maestro"
+      ],
+      "priority": "recommended",
+      "category": "email",
+      "examples": [
+        "resend emails send --from 'Team <team@example.com>' --to user@example.com --subject 'Update' --html '<p>Hello</p>'",
+        "resend contacts list",
+        "resend broadcasts list",
+        "resend templates list",
+        "resend domains list",
+        "resend whoami"
+      ]
+    },
+    {
       "id": "apple-notes-cli",
       "name": "apple-notes-cli (Apple Notes)",
       "command": "apple-notes-cli",
