@@ -25,14 +25,15 @@ agents/
 
 ```
 agents/
-├── 01-spec-writer.md          # Analyse projet → spec.md (tous stacks)
-├── 02-todo-generator.md       # spec.md → todo.md (taches priorisees)
-├── 03-sync-local.md           # Sync doc locale (spec, CLAUDE, README)
+├── 01-shuri.md                # Doc pipeline : spec → todo Kanban → sync locale → conversion
+│                              # (fusionne spec-writer + todo-generator + sync-local + kanban-converter)
 ├── 04-task-runner.md          # Implemente + track avancement
-├── 05-code-auditor.md         # Audit code (archi, qualite, secu, dette)
+├── 05-vision.md               # Code audit (8 dimensions, score /10) + simplification via /simplify
+│                              # (fusionne code-auditor + code-simplifier)
 ├── 06-a11y-auditor.md         # Audit accessibilite WCAG 2.1/2.2
 ├── 07-perf-auditor.md         # Audit performance (Core Web Vitals, bundle, DB)
-└── 09-context-generator.md    # Genere docs/context.md (snapshot 15K pour onboarding LLM, llm.txt déprécié)
+└── 09-friday.md               # Docs manager : context.md snapshot + /docs organisation, health
+                               # (fusionne context-generator + documentalist)
 ```
 
 ### Orchestrateurs
@@ -59,23 +60,25 @@ agents/
 "API mobile pour ce projet"    # steve : audit web → conception API → documentation
 ```
 
-### Agents Specialises (11-39)
+### Agents Specialises (11-42)
 
 ```
 agents/
 ├── 11-robocop.md              # Detective et fixeur d'erreurs (runtime, compilation, tests, linting)
-├── 13-documentalist.md        # Gere /docs (organise, valide, maintient)
-├── 17-code-simplifier.md      # Audit simplification codebase + plugin code-simplifier
-├── 21-notion-importer.md      # Import page Notion + liens → spec_notion.md + todo_notion.md
+├── 21-bifrost.md              # Notion bridge : import (Notion → local) + export (Markdown → Notion QA)
+│                              # (fusionne notion-importer + beetlejuice)
 ├── 24-brigitte.md             # Communications bienveillantes + sync Notion/Linear
 ├── 26-picsou.md               # Estimateur couts hebergement (compare providers)
 ├── 31-ranma.md                # Migration planner (WP→SPIP, Next→Nuxt, etc.)
 ├── 32-seo-auditor.md          # Audit SEO & GEO (technique, on-page, citations IA)
 ├── 34-gandalf.md              # Context guardian (hygiene session, discipline, context rot)
+├── 35-project-decomposer.md   # Decompose specs en prompts Claude Code autonomes
 ├── 36-marketing-maestro.md    # Orchestrateur marketing showcase (CRO, copywriting)
-├── 37-beetlejuice.md          # Markdown → Notion QA
 ├── 38-sensei.md               # Mode apprentissage (explications, diagrammes ASCII, HTML)
-└── 39-obsidian-vault.md       # /docs → vault Obsidian + todos → Kanban boards
+├── 39-obsidian-vault.md       # /docs → vault Obsidian + todos → Kanban boards
+├── 40-astride.md              # Code review sarcastique + conseils vraie vie
+├── 41-amiral.md               # Audit generalisabilite → branche autonome/open-source
+└── 42-claude-md-optimizer.md  # Audit + optimisation CLAUDE.md
 ```
 
 ### Frontend Agents (15-frontend/)
@@ -223,10 +226,10 @@ CLI : `claude --teammate-mode in-process`
 
 ```bash
 "Analyse ce projet, genere spec et todo, puis sync la doc"
-# → 01 → 02 → 03 → 09
+# → shuri mode=full (01) → friday (09)
 
 "Setup dans Linear et Notion"
-# → 08
+# → brigitte (24)
 ```
 
 ### Session Dev
@@ -253,10 +256,10 @@ CLI : `claude --teammate-mode in-process`
 ### Audits Individuels
 
 ```bash
-"Audit code" → 05
+"Audit code" → vision mode=audit (05)
 "Audit accessibilite" → 06
 "Audit performance" → 07
-"Audit simplification" → 17
+"Simplifier le code" → vision mode=simplify (05)
 "Audit SEO" → 32
 ```
 
@@ -275,9 +278,9 @@ CLI : `claude --teammate-mode in-process`
 ### Maintenance
 
 ```bash
-"Synchronise avec Notion et Linear"   # → 08
-"Mets a jour la doc"                  # → 03
-"Ou on en est ?"                      # → 04
+"Synchronise avec Notion et Linear"   # → brigitte (24)
+"Mets a jour la doc"                  # → shuri mode=sync (01)
+"Ou on en est ?"                      # → task-runner (04)
 "gandalf"                             # Health check contexte/session
 ```
 
@@ -302,11 +305,11 @@ CLI : `claude --teammate-mode in-process`
 
 ## Commandes Rapides
 
-### Spec & Todo
+### Spec & Todo (via Shuri)
 ```
-"Genere une spec"
-"Genere une todo depuis la spec"
-"Analyse ce projet et cree spec + todo"
+"Genere une spec"                      # shuri mode=spec
+"Genere une todo depuis la spec"       # shuri mode=todo
+"Analyse ce projet et cree spec + todo" # shuri mode=full
 ```
 
 ### Orchestrateurs
@@ -321,13 +324,13 @@ CLI : `claude --teammate-mode in-process`
 
 ### Audits
 ```
-"Audit code complet"
-"Audit performance"
-"Audit accessibilite"
-"Audit simplification"
-"Audit SEO"
-"Audit Back Office"
-"Quick wins perf"
+"Audit code complet"                   # vision mode=audit
+"Audit performance"                    # perf-auditor
+"Audit accessibilite"                  # a11y-auditor
+"Simplifier le code"                   # vision mode=simplify
+"Audit SEO"                            # seo-auditor
+"Audit Back Office"                    # frontend/backoffice-auditor
+"Quick wins perf"                      # perf-auditor
 ```
 
 ### Erreurs
@@ -351,25 +354,21 @@ CLI : `claude --teammate-mode in-process`
 ### 1. Demarrage Projet
 
 ```
-01-spec-writer
+shuri mode=full (01)     # spec → todo → sync
     ↓
-02-todo-generator
+friday mode=context (09) # context.md snapshot
     ↓
-03-sync-local
-    ↓
-09-context-generator
-    ↓
-24-brigitte (optionnel, sync Notion/Linear)
+brigitte (24)            # (optionnel, sync Notion/Linear)
 ```
 
 ### 2. Developpement
 
 ```
-04-task-runner (boucle)
+task-runner (04)         # boucle implementation
     ↓
-03-sync-local (mise a jour doc)
+shuri mode=sync (01)     # mise a jour doc
     ↓
-24-brigitte (optionnel, sync Notion/Linear)
+brigitte (24)            # (optionnel, sync Notion/Linear)
 ```
 
 ### 3. Pre-Release
@@ -377,7 +376,7 @@ CLI : `claude --teammate-mode in-process`
 ```
 blackemperor mode=release
     ↓ (lance automatiquement)
-[code-auditor + perf-auditor + a11y-auditor] (parallele)
+[vision + perf-auditor + a11y-auditor] (parallele)
     ↓
 robocop (si bloqueurs)
     ↓
@@ -393,20 +392,20 @@ teammate-code + teammate-perf + teammate-a11y (parallele, communiquent)
     ↓
 Lead consolide les rapports
     ↓
-todo-generator
+shuri mode=todo (01)
 ```
 
 ---
 
 ## Separation des Responsabilites
 
-### 03-sync-local (Documentation Locale)
+### 01-shuri mode=sync (Documentation Locale)
 - Met a jour spec.md, CLAUDE.md, README.md
 - NE gere PAS Linear/Notion
 
-### 21-notion-importer (Import Notion)
-- Import unidirectionnel Notion → Local
-- Genere docs/spec_notion.md + docs/todo_notion.md
+### 21-bifrost (Notion Bridge)
+- mode=import : Import unidirectionnel Notion → Local (docs/imports/)
+- mode=export : Markdown → Notion QA avec User Stories
 
 ### 27-steve (API Mobile)
 - Audit web → conception API → docs/api/

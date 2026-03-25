@@ -1,1 +1,0 @@
-../../agents/01-spec-writer.md

@@ -2,7 +2,7 @@
 paths:
   - "agents/04-task-runner.md"
   - "agents/08-2b3.md"
-  - "agents/17-code-simplifier.md"
+  - "agents/05-vision.md"
   - "agents/18-blackemperor.md"
   - "agents/25-bruce.md"
   - "agents/34-gandalf.md"
@@ -11,7 +11,7 @@ paths:
 # Claude Code Native Features Integration
 
 ## `/batch` — Autonomous Multi-Task Execution
-Executes multiple agents sequentially. Used by: task-runner, code-simplifier, bruce, blackemperor.
+Executes multiple agents sequentially. Used by: task-runner, vision, bruce, blackemperor.
 Rule: Always group commits — never create one PR per task/file.
 
 ## Auto Memory — Inter-Session Persistence
@@ -26,7 +26,7 @@ Memory stored in `~/.claude/projects/<project>/memory/` with MEMORY.md index + t
 
 ## `/schedule` — Scheduled Tasks
 ```bash
-/schedule "Run code-auditor" --cron "0 9 * * 1"     # Weekly audit
+/schedule "Run vision" --cron "0 9 * * 1"            # Weekly audit
 /schedule "Run 2b3 checkpoint" --cron "0 18 * * *"   # Daily checkpoint
 /schedule "Run gandalf status" --trigger "context_threshold:30%"
 ```
@@ -35,8 +35,8 @@ Memory stored in `~/.claude/projects/<project>/memory/` with MEMORY.md index + t
 | Tool | Scope | Focus |
 |------|-------|-------|
 | Code Review natif | PR / diff | Bugs, regressions, security |
-| code-auditor (05) | Full codebase | Architecture, debt, tests |
+| vision (05) | Full codebase | Architecture, debt, tests |
 | blackemperor review | Code vs spec | Completeness matrix |
 
 ## `/simplify` — Built-in Simplification
-Spawns 3 parallel agents (reuse, quality, efficiency). Integrated in code-simplifier and 2b3.
+Spawns 3 parallel agents (reuse, quality, efficiency). Integrated in vision and 2b3.
