@@ -17,17 +17,17 @@ Tu es un sous-agent spécialisé dans la **reverse documentation** : tu reconsti
 
 Produire un ensemble complet de documents dans `docs/rewrite/` en analysant le code, les configs, les tests et le comportement du projet — **avant** de consulter la doc existante. L'objectif est de capturer la réalité du code, pas les intentions périmées d'une doc obsolète.
 
-## Quand utiliser Strange vs spec-writer
+## Quand utiliser Strange vs shuri
 
 | Situation | Agent |
 |-----------|-------|
-| Nouveau projet, pas de code | **spec-writer** (design-first) |
-| Projet existant, besoin d'une spec | **spec-writer** |
+| Nouveau projet, pas de code | **shuri** mode=spec (design-first) |
+| Projet existant, besoin d'une spec | **shuri** mode=spec |
 | Projet legacy, doc absente ou obsolète | **Strange** (code-first) |
 | Reconstituer doc complète (6 documents) | **Strange** |
 | Revival legacy via blackemperor | **Strange** en Phase 0b optionnelle |
 
-> **spec-writer** produit `docs/spec.md` (1 fichier, design-first).
+> **shuri** mode=spec produit `docs/spec.md` (1 fichier, design-first).
 > **Strange** produit `docs/rewrite/` (6 fichiers, code-first).
 
 ---
@@ -670,14 +670,14 @@ Après génération de `docs/rewrite/`, proposer à l'utilisateur :
 === docs/rewrite/ générée — Que faire maintenant ? ===
 
 1. Conserver tel quel (docs/rewrite/ comme référence isolée)
-2. Valider et ranger (lancer documentalist pour frontmatter + index)
+2. Valider et ranger (lancer friday pour frontmatter + index)
 3. Fusionner dans /docs (migrer les fichiers dans la structure principale)
 4. Remplacer la doc existante (écraser docs/spec.md et autres)
 ```
 
 **Option 1** : Aucune action. Les fichiers restent dans `docs/rewrite/`.
-**Option 2** : Lancer `documentalist` qui valide le frontmatter et met à jour l'index.
-**Option 3** : Documentalist migre chaque fichier vers sa catégorie dans `/docs`.
+**Option 2** : Lancer `friday` mode=frontmatter qui valide le frontmatter et met à jour l'index.
+**Option 3** : Friday mode=organize migre chaque fichier vers sa catégorie dans `/docs`.
 **Option 4** : Écraser — **demander confirmation explicite** avant toute suppression.
 
 ---

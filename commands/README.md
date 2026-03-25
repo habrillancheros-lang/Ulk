@@ -23,9 +23,9 @@ Cela crée un symlink `~/.claude/commands/ulk` → `./commands/`
 Dans Claude Code, invoquez les agents avec :
 
 ```
-/ulk:agents:spec-writer
-/ulk:agents:todo-generator
-/ulk:agents:code-auditor
+/ulk:agents:shuri
+/ulk:agents:vision
+/ulk:agents:friday
 /ulk:analyze:nuxt
 ...
 ```
@@ -36,31 +36,30 @@ Dans Claude Code, invoquez les agents avec :
 
 | Agent | Description |
 |-------|-------------|
-| `spec-writer` | Analyse projet → génère spec.md (toutes stacks) |
-| `todo-generator` | spec.md → todo.md priorisé |
-| `task-runner` | Exécute et track les tâches |
-| `sync-local` | Sync documentation locale |
-| `code-auditor` | Audit code complet |
-| `a11y-auditor` | Audit accessibilité WCAG |
-| `perf-auditor` | Audit performance |
-| `context-generator` | Génère llm.txt (15K chars) |
-| `robocop` | Détective et fixeur d'erreurs (runtime, compilation, tests, linting) |
-| `documentalist` | Gère /docs - organisation, nettoyage, frontmatter |
-| `code-simplifier` | Simplifie et réduit la complexité |
-| `blackemperor` | Orchestrateur unifié 5 modes : audit, legacy, release, review, ship |
-| `notion-importer` | Import page Notion + liens → spec_notion.md + todo_notion.md |
-| `brigitte` | Communications bienveillantes + sync Notion/Linear |
 | `bruce` | Point d'entrée principal ulk : idée → projet complet |
 | `godspeed` | Sous-agent diagnostic : scan projet, détecte stack, classifie état |
+| `shuri` | Doc pipeline : spec → todo Kanban → sync locale → conversion (fusionne spec-writer + todo-generator + sync-local + kanban-converter) |
+| `task-runner` | Exécute et track les tâches |
+| `vision` | Code audit (8 dimensions, score /10) + simplification via /simplify (fusionne code-auditor + code-simplifier) |
+| `a11y-auditor` | Audit accessibilité WCAG |
+| `perf-auditor` | Audit performance |
+| `friday` | Docs manager : context.md snapshot + /docs organisation, health (fusionne context-generator + documentalist) |
+| `robocop` | Détective et fixeur d'erreurs (runtime, compilation, tests, linting) |
+| `blackemperor` | Orchestrateur unifié 5 modes : audit, legacy, release, review, ship |
+| `bifrost` | Notion bridge : import (Notion → local) + export (Markdown → Notion QA) (fusionne notion-importer + beetlejuice) |
+| `brigitte` | Communications bienveillantes + sync Notion/Linear |
 | `picsou` | Estimation coûts d'hébergement multi-providers |
 | `steve` | API mobile + SwiftUI : audit web → API → starter kit |
 | `ranma` | Planificateur de migration (WP→SPIP, Next→Nuxt, etc.) |
 | `seo-auditor` | Audit SEO & GEO (technique, on-page, AI citations) |
 | `gandalf` | Context guardian (hygiène de session, discipline) |
 | `marketing-maestro` | Marketing showcase : CRO, copywriting |
-| `beetlejuice` | Markdown → Notion QA |
 | `sensei` | Mode apprentissage : explications, diagrammes, visualisations |
 | `astride` | Snobisme de combat : code review sarcastique, conseils en vraie vie |
+| `obsidian-vault` | /docs → vault Obsidian + todos → Kanban boards |
+| `amiral` | Audit généralisabilité → branche autonome/open-source |
+| `claude-md-optimizer` | Audit + optimisation CLAUDE.md |
+| `project-decomposer` | Specs → prompts Claude Code autonomes |
 
 ### Analyzers (`/ulk:analyze:*`)
 
@@ -107,33 +106,34 @@ L'orchestrateur unifié `blackemperor` combine plusieurs agents en 5 modes :
 
 **Usage :** `/ulk:agents:blackemperor` ou via les commandes raccourcies
 
-### 🎯 mode=audit (`"audit-complet"`)
-spec-writer → [code-auditor + perf-auditor + a11y-auditor] (parallèle) → todo-generator
+### mode=audit (`"audit-complet"`)
+shuri spec → [vision + perf-auditor + a11y-auditor] (parallèle) → shuri todo
 
-### 🔄 mode=legacy (`"legacy-revival"`)
-spec-writer → code-auditor → [code-simplifier + perf-auditor] (parallèle) → robocop → sync-local
+### mode=legacy (`"legacy-revival"`)
+shuri spec → vision audit → [vision simplify + perf-auditor] (parallèle) → robocop → shuri sync
 
-### 🚀 mode=release (`"pre-release"`)
-[code-auditor + perf-auditor + a11y-auditor] (parallèle) → robocop → tests → GO/NO-GO
+### mode=release (`"pre-release"`)
+[vision + perf-auditor + a11y-auditor] (parallèle) → robocop → tests → GO/NO-GO
 
-### 🔍 mode=review (`"review"`)
+### mode=review (`"review"`)
 extraction exigences → analyse complétude → matrice → gaps → todo
 
-### 📦 mode=ship (`"ship"`)
-code-simplifier → sync-local → context-generator → release
+### mode=ship (`"ship"`)
+vision simplify → shuri sync → friday context → release
 
 ## Structure
 
 ```
 commands/
-├── agents/           # Agents workflow (25 agents)
-│   ├── spec-writer.md
-│   ├── todo-generator.md
+├── agents/           # Agents workflow
+│   ├── shuri.md           # Doc pipeline (spec → todo → sync)
+│   ├── vision.md          # Code audit + simplification
+│   ├── friday.md          # Docs manager + context
+│   ├── bifrost.md         # Notion bridge (import + export)
 │   ├── blackemperor.md    # Unified orchestrator (5 modes)
 │   ├── bruce.md           # Point d'entrée principal ulk
 │   ├── steve.md           # API mobile + SwiftUI
 │   ├── gandalf.md         # Context guardian
-│   ├── sensei.md          # Learning mode
 │   └── ...
 ├── analyze/          # Stack analyzers (5)
 │   ├── nuxt.md

@@ -42,40 +42,31 @@ Options disponibles :
 
 | Commande | Description |
 |----------|-------------|
-| `spec-writer` | Génère un fichier spec.md complet |
-| `todo-generator` | Crée todo.md avec tâches actionnables |
+| `bruce` | Point d'entrée principal ulk : idée → projet complet |
+| `godspeed` | Diagnostic sous-agent : scan, détection stack, classification |
+| `shuri` | Doc pipeline : spec → todo Kanban → sync locale → conversion (fusionne spec-writer + todo-generator + sync-local + kanban-converter) |
 | `task-runner` | Exécute les tâches du todo.md (/batch: autonome, /schedule: planifié) |
-| `sync-local` | Synchronise spec.md, CLAUDE.md, README.md |
-| `code-auditor` | Audit qualité et architecture du code (complémentaire au Code Review natif) |
-| `code-simplifier` | Simplifie et réduit la complexité (/batch: batch) |
+| `vision` | Code audit (8 dimensions, score /10) + simplification via /simplify (fusionne code-auditor + code-simplifier) |
 | `a11y-auditor` | Audit accessibilité WCAG 2.1/2.2 |
 | `perf-auditor` | Audit performance et Core Web Vitals |
 | `2b3` | Routine fin de session : vérif code → conformité CLAUDE.md → docs → todo → simplify → Code Review → commit |
-| `context-generator` | Génère llm.txt pour onboarding LLM |
+| `friday` | Docs manager : context.md snapshot + /docs organisation, health (fusionne context-generator + documentalist) |
 | `robocop` | Détective et fixeur d'erreurs (/batch: auto-fix, Agent Teams: multi-hypothèses) |
-| `documentalist` | Gère et organise le dossier /docs + validation Kanban |
-| `brique` | Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue) |
-| `frontend-qa` | Audit frontend UX/UI (full, landing, shadcn) |
-| `blackemperor` | Orchestrateur unifié 5 modes : audit, legacy, release, review, ship — Phase 0 universelle : vérifie docs/todo.md (format kanban) dans tous les modes |
-| `notion-importer` | Import Notion → spec_notion.md + todo_notion.md |
+| `blackemperor` | Orchestrateur unifié 5 modes : audit, legacy, release, review, ship |
+| `bifrost` | Notion bridge : import (Notion → local) + export (Markdown → Notion QA) (fusionne notion-importer + beetlejuice) |
 | `brigitte` | Communications bienveillantes + sync Notion/Linear |
-| `bruce` | Point d'entrée principal ulk : idée → projet complet |
-| `godspeed` | Diagnostic sous-agent : scan, détection stack, classification — détecte le format de docs/todo.md (kanban/legacy) et rapporte les stats par colonne |
 | `picsou` | Estimation coûts d'hébergement multi-providers |
 | `steve` | API mobile + SwiftUI : audit web → API → starter kit |
-| `svg-analyzer` | Analyse React/Next.js → génère SVG via Shad2SVG |
 | `ranma` | Planificateur de migration (WP→SPIP, Next→Nuxt, etc.) |
 | `seo-auditor` | Audit SEO & GEO (technique, on-page, AI citations) |
-| `pencil-generator` | Génère fichiers .pen depuis Next.js |
 | `gandalf` | Context guardian (Automemory, /schedule proactif, hygiène de session) |
-| `visual-auditor` | Audit visuel via Chrome DevTools MCP |
 | `marketing-maestro` | Marketing showcase : CRO, copywriting |
-| `beetlejuice` | Markdown → Notion QA |
 | `sensei` | Mode apprentissage : explications, diagrammes, visualisations |
-| `backoffice-auditor` | Audit cohérence Back Office (Next.js + Shadcn) |
 | `astride` | Snobisme de combat : code review sarcastique, conseils en vraie vie |
 | `obsidian-vault` | Transforme /docs en vault Obsidian + todos → Kanban boards |
 | `amiral` | Audit de généralisabilité : secrets, couplages, deps → rapport + branche amiral |
+| `claude-md-optimizer` | Audit + optimisation CLAUDE.md |
+| `project-decomposer` | Specs → prompts Claude Code autonomes |
 
 ### Orchestrateur blackemperor (`/ulk:agents:blackemperor`)
 
@@ -194,30 +185,30 @@ Les agents ulk tirent parti des features natives de Claude Code :
 
 | Feature | Agents concernés | Usage |
 |---------|-----------------|-------|
-| **`/batch`** | task-runner, code-simplifier, robocop, bruce | Exécution autonome multi-tâches (remplace /ralph-loop) |
+| **`/batch`** | task-runner, vision, robocop, bruce | Exécution autonome multi-tâches (remplace /ralph-loop) |
 | **Automemory** | gandalf, bruce, godspeed, task-runner, 2b3 | Persistance inter-sessions (état projet, vélocité, patterns) |
-| **`/schedule`** | code-auditor, gandalf, 2b3, task-runner | Audits et checkpoints planifiés (cron) |
+| **`/schedule`** | vision, gandalf, 2b3, task-runner | Audits et checkpoints planifiés (cron) |
 | **Code Review natif** | 2b3 (Phase 4.5), bruce (Phase 5), blackemperor | Quality gate PR-level avant commit |
-| **`/simplify`** | code-simplifier, 2b3 (Phase 4) | Simplification automatique (3 agents parallèles) |
+| **`/simplify`** | vision, 2b3 (Phase 4) | Simplification automatique (3 agents parallèles) |
 | **Agent Teams** | blackemperor, robocop, frontend orchestrator | Teammates parallèles avec communication croisée |
 
 ## Workflows recommandés
 
 ### Nouveau projet
 ```
-/ulk:agents:spec-writer → /ulk:agents:todo-generator → /ulk:agents:task-runner
+/ulk:agents:shuri mode=full → /ulk:agents:task-runner
 ```
 
 ### Audit complet (automatisé)
 ```
 /ulk:agents:blackemperor  # ou "audit-complet"
-# mode=audit : spec-writer → [code-auditor + perf-auditor + a11y-auditor] (parallel) → todo-generator
+# mode=audit : shuri spec → [vision + perf-auditor + a11y-auditor] (parallel) → shuri todo
 ```
 
 ### Code legacy
 ```
 /ulk:agents:blackemperor  # ou "legacy-revival"
-# mode=legacy : spec-writer → code-auditor → [code-simplifier + perf-auditor] (parallel) → robocop → sync-local
+# mode=legacy : shuri spec → vision audit → [vision simplify + perf-auditor] (parallel) → robocop → shuri sync
 ```
 
 ### Pre-release check
@@ -237,7 +228,7 @@ Les agents principaux vérifient et mettent à jour `docs/todo.md` en format Mon
 
 ```
 # Convertir un todo.md legacy en Monoboard Kanban
-/ulk:agents:kanban-converter
+/ulk:agents:shuri mode=convert
 ```
 
 ### Figma → Code pixel-perfect
@@ -277,7 +268,7 @@ Les agents principaux vérifient et mettent à jour `docs/todo.md` en format Mon
 
 ### Audit manuel (pas à pas)
 ```
-/ulk:agents:code-auditor → /ulk:agents:perf-auditor → /ulk:agents:a11y-auditor
+/ulk:agents:vision → /ulk:agents:perf-auditor → /ulk:agents:a11y-auditor
 ```
 
 ### Nouveau serveur VPS

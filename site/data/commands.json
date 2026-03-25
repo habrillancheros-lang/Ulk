@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": "3.5.0",
-    "totalCommands": 70,
-    "lastUpdated": "2026-03-22"
+    "totalCommands": 66,
+    "lastUpdated": "2026-03-25"
   },
   "categories": [
     {
@@ -24,14 +24,9 @@
           "icon": "rocket"
         },
         {
-          "name": "spec-writer",
-          "description": "Génère un fichier spec.md complet pour le projet",
+          "name": "shuri",
+          "description": "Doc pipeline : spec.md → todo.md Kanban → sync locale (CLAUDE.md, README) → conversion Kanban. Fusionne spec-writer + todo-generator + sync-local + kanban-converter",
           "icon": "file-text"
-        },
-        {
-          "name": "todo-generator",
-          "description": "Crée todo.md avec tâches actionnables depuis spec.md",
-          "icon": "list-checks"
         },
         {
           "name": "task-runner",
@@ -39,19 +34,9 @@
           "icon": "play"
         },
         {
-          "name": "sync-local",
-          "description": "Synchronise spec.md, CLAUDE.md et README.md",
-          "icon": "refresh-cw"
-        },
-        {
-          "name": "code-auditor",
-          "description": "Audit complet de la qualité et architecture du code (complémentaire au Code Review natif)",
+          "name": "vision",
+          "description": "Code audit (8 dimensions, score /10) + simplification via /simplify. Fusionne code-auditor + code-simplifier",
           "icon": "search-code"
-        },
-        {
-          "name": "code-simplifier",
-          "description": "Audit de simplification et réduction de complexité (/batch: batch)",
-          "icon": "minimize-2"
         },
         {
           "name": "a11y-auditor",
@@ -69,13 +54,8 @@
           "icon": "check-circle"
         },
         {
-          "name": "notion-importer",
-          "description": "Import page Notion + liens → spec_notion.md + todo_notion.md",
-          "icon": "file-import"
-        },
-        {
-          "name": "context-generator",
-          "description": "Génère llm.txt pour onboarding LLM",
+          "name": "friday",
+          "description": "Docs manager : context.md snapshot (15K chars) + /docs organisation, frontmatter, index, health. Fusionne context-generator + documentalist",
           "icon": "brain"
         },
         {
@@ -84,9 +64,9 @@
           "icon": "bug"
         },
         {
-          "name": "documentalist",
-          "description": "Gère et organise le dossier /docs + validation Kanban",
-          "icon": "folder-open"
+          "name": "bifrost",
+          "description": "Notion bridge : import (Notion → local) + export (Markdown → Notion QA avec User Stories). Fusionne notion-importer + beetlejuice",
+          "icon": "file-import"
         },
         {
           "name": "brigitte",
@@ -129,19 +109,9 @@
           "icon": "presentation"
         },
         {
-          "name": "beetlejuice",
-          "description": "Markdown → Notion QA : transforme Markdown en databases Notion enrichies",
-          "icon": "file-import"
-        },
-        {
           "name": "sensei",
           "description": "Mode apprentissage : explique le code, diagrammes ASCII, visualisations HTML interactives",
           "icon": "brain"
-        },
-        {
-          "name": "kanban-converter",
-          "description": "Convertit tout todo.md vers format Monoboard Kanban : détecte le format source, mappe vers colonnes Kanban, génère IDs PREFIX-NNN, backup + dry-run",
-          "icon": "list-checks"
         },
         {
           "name": "astride",
@@ -167,6 +137,16 @@
           "name": "claude-md-optimizer",
           "description": "Audit et optimisation CLAUDE.md : score /10, taille (<200 lignes), spécificité, conflits, extraction rules/, imports @path. Crée un CLAUDE.md si absent.",
           "icon": "file-text"
+        },
+        {
+          "name": "strange",
+          "description": "Documentation inversée : reconstitue cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture à partir du code source → docs/rewrite/",
+          "icon": "file-search"
+        },
+        {
+          "name": "tools-checker",
+          "description": "Diagnostic environnement : vérifie CLI et Skills installés, retourne rapport ✅/❌ avec commandes d'installation manquantes. Score /10.",
+          "icon": "wrench"
         }
       ]
     },
@@ -433,8 +413,8 @@
       "description": "Démarrer un nouveau projet avec spec et todo",
       "icon": "plus-circle",
       "steps": [
-        "/ulk:agents:spec-writer",
-        "/ulk:agents:todo-generator",
+        "/ulk:agents:shuri mode=spec",
+        "/ulk:agents:shuri mode=todo",
         "/ulk:agents:task-runner"
       ]
     },
@@ -444,7 +424,7 @@
       "description": "Auditer code, performance et accessibilité",
       "icon": "search",
       "steps": [
-        "/ulk:agents:code-auditor",
+        "/ulk:agents:vision",
         "/ulk:agents:perf-auditor",
         "/ulk:agents:a11y-auditor"
       ]
@@ -524,7 +504,7 @@
       "description": "Transforme /docs en vault Obsidian avec boards Kanban",
       "icon": "notebook",
       "steps": [
-        "/ulk:agents:documentalist",
+        "/ulk:agents:friday mode=organize",
         "/ulk:agents:obsidian-vault"
       ]
     },
@@ -543,7 +523,7 @@
       "description": "Planifie des audits récurrents via /schedule",
       "icon": "calendar",
       "steps": [
-        "/schedule code-auditor --cron weekly",
+        "/schedule vision --cron weekly",
         "/schedule 2b3 --cron daily",
         "/schedule gandalf --trigger context:30%"
       ]
