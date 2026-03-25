@@ -1,0 +1,29 @@
+{
+  "last_audit": "2026-03-25T10:30:00Z",
+  "total_files": 36,
+  "valid_frontmatter": 7,
+  "health_score": 45,
+  "categories": {
+    "rewrite": 7,
+    "meta": 2,
+    "tasks": 1,
+    "analyses": 5,
+    "guides": 5,
+    "installation": 6,
+    "referentiel": 4,
+    "rapports": 1,
+    "idees": 4,
+    "non-categorise": 1
+  },
+  "tags": {
+    "reverse-doc": 4,
+    "index": 1,
+    "specification": 2,
+    "architecture": 3,
+    "reverse-documentation": 3,
+    "guide": 2,
+    "glossaire": 1,
+    "user-stories": 1
+  },
+  "notes": "Seuls les 7 fichiers docs/rewrite/ ont un frontmatter conforme. Les autres fichiers n'ont pas de frontmatter YAML standardise."
+}
