@@ -462,6 +462,7 @@ echo -e "  ${DIM}Checkpoint${NC}       ${CYAN}ulk:agents:2b3${NC} ${DIM}(fin de 
 echo -e "  ${DIM}Sync Notion${NC}      ${CYAN}ulk:agents:brigitte${NC}"
 echo -e "  ${DIM}Apprentissage${NC}    ${CYAN}ulk:agents:sensei${NC}"
 echo -e "  ${DIM}Vault Obsidian${NC}   ${CYAN}ulk:agents:obsidian-vault${NC} ${DIM}(docs → vault + kanban)${NC}"
+echo -e "  ${DIM}Doc inversée${NC}     ${CYAN}ulk:agents:strange${NC} ${DIM}(code → cahier des charges + doc technique)${NC}"
 echo -e "  ${DIM}Amiral${NC}           ${CYAN}ulk:agents:amiral${NC} ${DIM}(audit généralisabilité → branche propre)${NC}"
 echo -e "  ${DIM}Optimize CLAUDE${NC}  ${CYAN}ulk:agents:claude-md-optimizer${NC} ${DIM}(audit + optimisation CLAUDE.md)${NC}"
 echo -e "  ${DIM}Analyse Nuxt${NC}     ${CYAN}ulk:analyze:nuxt${NC}"
