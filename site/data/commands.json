@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "3.5.0",
-    "totalCommands": 66,
+    "version": "3.6.0",
+    "totalCommands": 67,
     "lastUpdated": "2026-03-25"
   },
   "categories": [
@@ -142,6 +142,11 @@
           "name": "strange",
           "description": "Documentation inversée : reconstitue cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture à partir du code source → docs/rewrite/",
           "icon": "file-search"
+        },
+        {
+          "name": "agamotto",
+          "description": "Reverse design system : reconstitue tokens, composants, patterns, guidelines et brief design depuis Figma (MCP), Pencil (.pen) ou Penpot → docs/design-system/",
+          "icon": "palette"
         },
         {
           "name": "tools-checker",
