@@ -66,6 +66,7 @@ agents/
 agents/
 ├── 11-robocop.md              # Detective et fixeur d'erreurs (runtime, compilation, tests, linting)
 ├── 16-strange.md              # Reverse documentation : reconstitue doc complete a partir du code → docs/rewrite/
+├── 17-agamotto.md             # Reverse design system : reconstitue tokens, composants, patterns, guidelines depuis Figma/Pencil/Penpot → docs/design-system/
 ├── 21-bifrost.md              # Notion bridge : import (Notion → local) + export (Markdown → Notion QA)
 │                              # (fusionne notion-importer + beetlejuice)
 ├── 24-brigitte.md             # Communications bienveillantes + sync Notion/Linear
@@ -260,6 +261,16 @@ CLI : `claude --teammate-mode in-process`
 "Documente ce projet a partir du code"    # strange : reconstitue 6 docs dans docs/rewrite/
 "reverse doc"                              # strange : alias
 "Doc technique manquante"                  # strange : mode reverse documentation
+```
+
+### Reverse Design System
+
+```bash
+"Documente ce design system"              # agamotto : reconstitue 5 docs dans docs/design-system/
+"reverse design system"                    # agamotto : alias
+"Tokens manquants depuis Figma"           # agamotto : extraction tokens
+"Extrais le design system depuis Figma"   # agamotto : analyse Figma + MCP
+"Documente les composants Pencil"         # agamotto : analyse fichier .pen
 ```
 
 ### Audits Individuels

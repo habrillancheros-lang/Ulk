@@ -138,6 +138,7 @@ Bruce auto-detects project state via Godspeed diagnostic, then orchestrates all 
 | 2b3 (08) | `ulk:agents:2b3` | End-of-session checkpoint |
 | Gandalf (34) | `ulk:agents:gandalf` | Context health guardian |
 | Strange (16) | `ulk:agents:strange` | Reverse documentation from code |
+| Agamotto (17) | `ulk:agents:agamotto` | Reverse design system (Figma/Pencil/Penpot) |
 
 Full agent reference: see `agents/` directory. Frontend agents: `agents/15-frontend/`. Stack analyzers: `agents/10-analyze/`.
 
