@@ -57,6 +57,7 @@ Registre complet : `tools/cli-registry.json`
 | `vercel` | Vercel MCP | Deploy |
 | `neonctl` | Neon MCP | Database |
 | `gws` | Google Calendar/Gmail MCP | Productivity |
+| `resend` | — | Email |
 
 ### MCP maintenus (pas de CLI viable)
 

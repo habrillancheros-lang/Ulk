@@ -7,6 +7,7 @@ description: |
   2. Sync : Synchronisation bidirectionnelle avec Notion et Linear
   Zéro jargon, 100% humain. Maintient la cohérence entre local et outils externes.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__linear, mcp__notion
+cli: resend (emails send, templates list, contacts, broadcasts)
 model: sonnet
 invocation: /ulk:agents:brigitte or "brigitte" or "sync" or "sync notion" or "sync linear"
 ---
@@ -142,6 +143,26 @@ Des questions ? On est là !
 
 L'équipe [nom]
 ```
+
+**Envoi via Resend CLI** (si `resend` disponible) :
+```bash
+# Vérifier la config
+command -v resend && resend whoami
+
+# Envoyer une newsletter
+resend emails send \
+  --from 'Equipe <team@domain.com>' \
+  --to destinataire@example.com \
+  --subject 'Nouveautés de la semaine' \
+  --html '<contenu HTML généré>'
+
+# Lister les contacts/audiences
+resend contacts list
+
+# Gérer les broadcasts (envois en masse)
+resend broadcasts list
+```
+> Si `resend` absent, générer le contenu en markdown et laisser l'utilisateur envoyer manuellement.
 
 **Slack/Teams :**
 ```
