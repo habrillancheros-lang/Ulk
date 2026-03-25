@@ -13,7 +13,13 @@
         "note": "Puis `gh auth login`"
       },
       "replaces_mcp": "github-mcp-server",
-      "required_by": ["bruce", "blackemperor", "2b3", "robocop", "brigitte"],
+      "required_by": [
+        "bruce",
+        "blackemperor",
+        "2b3",
+        "robocop",
+        "brigitte"
+      ],
       "priority": "recommended",
       "category": "vcs",
       "examples": [
@@ -33,7 +39,12 @@
         "note": "Puis `vercel login`"
       },
       "replaces_mcp": "vercel-mcp",
-      "required_by": ["deploy:vercel", "bruce", "blackemperor", "picsou"],
+      "required_by": [
+        "deploy:vercel",
+        "bruce",
+        "blackemperor",
+        "picsou"
+      ],
       "priority": "recommended",
       "category": "deploy",
       "examples": [
@@ -53,7 +64,10 @@
         "note": "Puis `neonctl auth`"
       },
       "replaces_mcp": "neon-mcp-server",
-      "required_by": ["bruce", "blackemperor"],
+      "required_by": [
+        "bruce",
+        "blackemperor"
+      ],
       "priority": "optional",
       "category": "database",
       "examples": [
@@ -71,7 +85,10 @@
         "note": "Export LINEAR_API_KEY dans .zshrc/.bashrc. Pas de CLI officiel, utiliser curl + API GraphQL."
       },
       "replaces_mcp": "linear-mcp",
-      "required_by": ["brigitte", "blackemperor"],
+      "required_by": [
+        "brigitte",
+        "blackemperor"
+      ],
       "priority": "optional",
       "category": "project-management",
       "fallback": "mcp",
@@ -89,7 +106,11 @@
         "note": "Pas de CLI. Le MCP Figma reste nécessaire pour l'extraction de design tokens et nodes."
       },
       "replaces_mcp": null,
-      "required_by": ["brique", "visual-auditor", "frontend-qa"],
+      "required_by": [
+        "brique",
+        "visual-auditor",
+        "frontend-qa"
+      ],
       "priority": "mcp-only",
       "category": "design",
       "fallback": "mcp",
@@ -104,7 +125,11 @@
         "note": "Export NOTION_API_KEY. Pas de CLI officiel."
       },
       "replaces_mcp": "notion-mcp",
-      "required_by": ["brigitte", "notion-importer", "beetlejuice"],
+      "required_by": [
+        "brigitte",
+        "notion-importer",
+        "beetlejuice"
+      ],
       "priority": "optional",
       "category": "project-management",
       "fallback": "mcp",
@@ -120,7 +145,9 @@
         "note": "Remplace potentiellement les MCP Google Calendar et Gmail."
       },
       "replaces_mcp": "google-calendar-mcp, gmail-mcp",
-      "required_by": ["brigitte"],
+      "required_by": [
+        "brigitte"
+      ],
       "priority": "optional",
       "category": "productivity",
       "examples": [
@@ -137,7 +164,10 @@
         "linux": "curl -fsSL https://get.docker.com | sh"
       },
       "replaces_mcp": null,
-      "required_by": ["vps:docker", "deploy:docker"],
+      "required_by": [
+        "vps:docker",
+        "deploy:docker"
+      ],
       "priority": "optional",
       "category": "infra"
     },
@@ -151,7 +181,9 @@
         "linux": "curl -LO https://dl.k8s.io/release/$(curl -Ls https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
       },
       "replaces_mcp": null,
-      "required_by": ["vps:deploiement"],
+      "required_by": [
+        "vps:deploiement"
+      ],
       "priority": "optional",
       "category": "infra"
     },
@@ -165,7 +197,10 @@
         "note": "Requiert Composer. Commandes : spip dl, spip install, spip plugins:lister, spip cache:vider, spip sql:dump:create"
       },
       "replaces_mcp": null,
-      "required_by": ["analyze:spip", "ranma"],
+      "required_by": [
+        "analyze:spip",
+        "ranma"
+      ],
       "priority": "recommended",
       "category": "cms",
       "examples": [
@@ -190,7 +225,10 @@
         "note": "Puis asc auth login. Skills intégrés : asc install-skills"
       },
       "replaces_mcp": null,
-      "required_by": ["steve", "deploy:apple"],
+      "required_by": [
+        "steve",
+        "deploy:apple"
+      ],
       "priority": "recommended",
       "category": "apple",
       "examples": [
@@ -203,23 +241,27 @@
     },
     {
       "id": "figma-cli",
-      "name": "Figma CLI (silships)",
-      "command": "figma",
-      "check": "figma --version",
+      "name": "Figma Export CLI",
+      "command": "figma-export",
+      "check": "figma-export --version",
       "install": {
-        "global": "npm i -g @silships/figma-cli",
-        "note": "Requiert FIGMA_ACCESS_TOKEN. Remplace partiellement le MCP Figma pour l'export d'assets et la lecture de fichiers."
+        "global": "npm i -g @figma-export/cli",
+        "note": "Requiert FIGMA_ACCESS_TOKEN. Export d'assets, composants et styles depuis Figma."
       },
       "replaces_mcp": "figma-mcp (partiel)",
-      "required_by": ["brique", "frontend-qa", "visual-auditor"],
+      "required_by": [
+        "brique",
+        "frontend-qa",
+        "visual-auditor"
+      ],
       "priority": "recommended",
       "category": "design",
       "examples": [
-        "figma file get <file-key>",
-        "figma file export <file-key> --node-id <id> --format png",
-        "figma file styles <file-key>",
-        "figma file components <file-key>"
-      ]
+        "figma-export use-variables <file-key>",
+        "figma-export export-components <file-key>",
+        "figma-export export-styles <file-key>"
+      ],
+      "note": "Remplace @silships/figma-cli (inexistant). Pour nodes/tokens complexes, le MCP Figma reste nécessaire."
     },
     {
       "id": "shadcn",
@@ -230,7 +272,11 @@
         "note": "Pas d'install globale nécessaire, utiliser npx. Requiert un projet React/Next.js initialisé."
       },
       "replaces_mcp": null,
-      "required_by": ["brique", "frontend-qa", "backoffice-auditor"],
+      "required_by": [
+        "brique",
+        "frontend-qa",
+        "backoffice-auditor"
+      ],
       "priority": "recommended",
       "category": "ui",
       "examples": [
@@ -250,7 +296,10 @@
         "note": "macOS only. Contrôle Apple Reminders depuis le terminal."
       },
       "replaces_mcp": null,
-      "required_by": ["brigitte", "bruce"],
+      "required_by": [
+        "brigitte",
+        "bruce"
+      ],
       "priority": "optional",
       "category": "productivity",
       "examples": [
@@ -270,7 +319,9 @@
         "note": "macOS. Requiert OAuth Google. Remplace le MCP Google Calendar pour les opérations simples."
       },
       "replaces_mcp": "google-calendar-mcp (partiel)",
-      "required_by": ["brigitte"],
+      "required_by": [
+        "brigitte"
+      ],
       "priority": "optional",
       "category": "productivity",
       "examples": [
@@ -289,7 +340,10 @@
         "note": "macOS only. Capture d'écran, OCR, analyse visuelle depuis le terminal."
       },
       "replaces_mcp": null,
-      "required_by": ["visual-auditor", "frontend-qa"],
+      "required_by": [
+        "visual-auditor",
+        "frontend-qa"
+      ],
       "priority": "optional",
       "category": "dev-tools",
       "examples": [
@@ -308,7 +362,9 @@
         "note": "Agent concurrent. Utile pour multi-model orchestration et validation croisée."
       },
       "replaces_mcp": null,
-      "required_by": ["blackemperor"],
+      "required_by": [
+        "blackemperor"
+      ],
       "priority": "optional",
       "category": "ai-agent",
       "examples": [
@@ -326,7 +382,9 @@
         "note": "Génère les icônes d'app iOS/Android à partir d'une image source."
       },
       "replaces_mcp": null,
-      "required_by": ["steve"],
+      "required_by": [
+        "steve"
+      ],
       "priority": "optional",
       "category": "mobile",
       "examples": [
@@ -345,7 +403,10 @@
         "note": "Remplace psql avec autocomplétion et coloration syntaxique. Compatible Neon."
       },
       "replaces_mcp": "neon-mcp-server (complémentaire)",
-      "required_by": ["bruce", "blackemperor"],
+      "required_by": [
+        "bruce",
+        "blackemperor"
+      ],
       "priority": "recommended",
       "category": "database",
       "examples": [
@@ -364,7 +425,11 @@
         "linux": "apt install pandoc"
       },
       "replaces_mcp": null,
-      "required_by": ["spec-writer", "documentalist", "context-generator"],
+      "required_by": [
+        "spec-writer",
+        "documentalist",
+        "context-generator"
+      ],
       "priority": "recommended",
       "category": "docs",
       "examples": [
@@ -384,7 +449,10 @@
         "linux": "pip install ranger-fm"
       },
       "replaces_mcp": null,
-      "required_by": ["documentalist", "obsidian-vault"],
+      "required_by": [
+        "documentalist",
+        "obsidian-vault"
+      ],
       "priority": "optional",
       "category": "dev-tools",
       "examples": [
@@ -402,7 +470,10 @@
         "note": "Ou via 1pass (https://github.com/georgebrock/1pass) pour un wrapper simplifié."
       },
       "replaces_mcp": null,
-      "required_by": ["vps:securite", "deploy:vercel"],
+      "required_by": [
+        "vps:securite",
+        "deploy:vercel"
+      ],
       "priority": "optional",
       "category": "security",
       "examples": [
@@ -421,7 +492,11 @@
         "note": "Gestion de notes markdown depuis le terminal. Utile pour docs/todo.md."
       },
       "replaces_mcp": null,
-      "required_by": ["documentalist", "obsidian-vault", "todo-generator"],
+      "required_by": [
+        "documentalist",
+        "obsidian-vault",
+        "todo-generator"
+      ],
       "priority": "optional",
       "category": "docs",
       "examples": [
@@ -440,7 +515,11 @@
         "note": "macOS only. Gère Apple Notes.app depuis le terminal via AppleScript."
       },
       "replaces_mcp": null,
-      "required_by": ["brigitte", "bruce", "documentalist"],
+      "required_by": [
+        "brigitte",
+        "bruce",
+        "documentalist"
+      ],
       "priority": "optional",
       "category": "productivity",
       "examples": [
