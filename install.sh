@@ -42,7 +42,9 @@ NC='\033[0m'
 MODE="symlink"
 INSTALL_VPS=false
 INSTALL_TEAMS=false
+INSTALL_COMMUNITY_SKILLS=false
 VERIFY_ONLY=false
+CHECK_TOOLS_ONLY=false
 
 for arg in "$@"; do
     case "$arg" in
@@ -55,6 +57,12 @@ for arg in "$@"; do
         --with-teams)
             INSTALL_TEAMS=true
             ;;
+        --with-community-skills)
+            INSTALL_COMMUNITY_SKILLS=true
+            ;;
+        --check-tools)
+            CHECK_TOOLS_ONLY=true
+            ;;
         --verify|-v)
             VERIFY_ONLY=true
             ;;
@@ -66,6 +74,8 @@ Options:
   --global, -g       Installation globale (copie) au lieu de symlinks
   --with-vps         Inclure les agents VPS
   --with-teams       Activer Agent Teams (swarm multi-agents)
+  --with-community-skills  Installer les skills communautaires recommandés
+  --check-tools      Exécuter uniquement le diagnostic CLI + Skills
   --verify, -v       Vérifier l'installation existante
   --help, -h         Afficher cette aide
 
@@ -74,6 +84,8 @@ Examples:
   ./install.sh --global           # Installation globale (copie)
   ./install.sh --with-vps         # Avec agents VPS
   ./install.sh --with-teams       # Activer Agent Teams
+  ./install.sh --with-community-skills  # Avec skills communautaires
+  ./install.sh --check-tools      # Diagnostic CLI + Skills
   ./install.sh --verify           # Vérifier installation
 
 EOF
@@ -167,6 +179,11 @@ if [ "$VERIFY_ONLY" == "true" ]; then
     fi
 
     exec ./diagnostic-skills.sh
+fi
+
+# Mode diagnostic CLI uniquement
+if [ "$CHECK_TOOLS_ONLY" == "true" ]; then
+    exec bash "$SCRIPT_DIR/tools/check-tools.sh"
 fi
 
 clear
@@ -290,6 +307,85 @@ if [ "$INSTALLED_COUNT" -gt 20 ]; then
     print_item ok "Vérification: $INSTALLED_COUNT fichiers agents détectés"
 else
     print_item warn "Vérification: seulement $INSTALLED_COUNT fichiers détectés (vérifiez l'installation)"
+fi
+
+# ═══════════════════════════════════════════════════════════════
+# Skills Installation
+# ═══════════════════════════════════════════════════════════════
+
+SKILLS_SOURCE="$SCRIPT_DIR/skills"
+CLAUDE_SKILLS="$HOME/.claude/skills"
+
+if [ -d "$SKILLS_SOURCE" ]; then
+    mkdir -p "$CLAUDE_SKILLS"
+    SKILL_COUNT=0
+
+    for skill_dir in "$SKILLS_SOURCE"/*/; do
+        [ ! -d "$skill_dir" ] && continue
+        [ ! -f "$skill_dir/SKILL.md" ] && continue
+
+        local_name=$(basename "$skill_dir")
+        # Préfixer avec ulk- pour éviter les conflits
+        target_name="ulk-${local_name}"
+        target_path="$CLAUDE_SKILLS/$target_name"
+
+        # Supprimer l'ancien si existant
+        rm -rf "$target_path"
+
+        if [ "$MODE" == "symlink" ]; then
+            ln -s "$skill_dir" "$target_path"
+        else
+            cp -r "$skill_dir" "$target_path"
+        fi
+
+        SKILL_COUNT=$((SKILL_COUNT + 1))
+    done
+
+    if [ "$SKILL_COUNT" -gt 0 ]; then
+        print_item ok "Skills CLI: $SKILL_COUNT installés (~/.claude/skills/)"
+    fi
+fi
+
+# Community skills (opt-in)
+if [ "$INSTALL_COMMUNITY_SKILLS" == "true" ]; then
+    print_box "Skills communautaires"
+
+    if command -v npx &> /dev/null; then
+        # Anthropic frontend-design
+        print_item info "Installation frontend-design (anthropics/skills)..."
+        npx skills add anthropics/skills --skill frontend-design -a claude-code -g -y 2>/dev/null \
+            && print_item ok "frontend-design installé" \
+            || print_item warn "frontend-design: échec (installer manuellement)"
+
+        # Vercel react-best-practices
+        print_item info "Installation react-best-practices (vercel-labs/agent-skills)..."
+        npx skills add vercel-labs/agent-skills --skill react-best-practices -a claude-code -g -y 2>/dev/null \
+            && print_item ok "react-best-practices installé" \
+            || print_item warn "react-best-practices: échec (installer manuellement)"
+
+        # find-skills meta-skill
+        print_item info "Installation find-skills (vercel-labs/skills)..."
+        npx skills add vercel-labs/skills --skill find-skills -a claude-code -g -y 2>/dev/null \
+            && print_item ok "find-skills installé" \
+            || print_item warn "find-skills: échec (installer manuellement)"
+    else
+        print_item warn "npx non disponible — skills communautaires ignorés"
+        print_item info "Installer Node.js puis relancer avec --with-community-skills"
+    fi
+fi
+
+# ═══════════════════════════════════════════════════════════════
+# CLI Tools Diagnostic
+# ═══════════════════════════════════════════════════════════════
+
+print_box "Diagnostic CLI"
+
+if command -v jq &> /dev/null; then
+    # Exécuter le diagnostic complet
+    bash "$SCRIPT_DIR/tools/check-tools.sh" --compact
+else
+    print_item warn "jq non installé — diagnostic CLI ignoré"
+    print_item info "Installer jq pour le diagnostic : brew install jq (macOS) / apt install jq (Linux)"
 fi
 
 # Activer Agent Teams si demandé

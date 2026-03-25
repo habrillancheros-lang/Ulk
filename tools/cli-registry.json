@@ -1,0 +1,457 @@
+{
+  "$schema": "../schemas/cli-registry.schema.json",
+  "version": "1.0.0",
+  "tools": [
+    {
+      "id": "gh",
+      "name": "GitHub CLI",
+      "command": "gh",
+      "check": "gh --version",
+      "install": {
+        "macos": "brew install gh",
+        "linux": "curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg",
+        "note": "Puis `gh auth login`"
+      },
+      "replaces_mcp": "github-mcp-server",
+      "required_by": ["bruce", "blackemperor", "2b3", "robocop", "brigitte"],
+      "priority": "recommended",
+      "category": "vcs",
+      "examples": [
+        "gh pr create --title 'feat: auth' --body '...'",
+        "gh issue list --state open --label bug",
+        "gh pr review --approve",
+        "gh release create v1.0.0"
+      ]
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel CLI",
+      "command": "vercel",
+      "check": "vercel --version",
+      "install": {
+        "global": "npm i -g vercel",
+        "note": "Puis `vercel login`"
+      },
+      "replaces_mcp": "vercel-mcp",
+      "required_by": ["deploy:vercel", "bruce", "blackemperor", "picsou"],
+      "priority": "recommended",
+      "category": "deploy",
+      "examples": [
+        "vercel deploy --prod",
+        "vercel env pull .env.local",
+        "vercel logs <url> --follow",
+        "vercel domains ls"
+      ]
+    },
+    {
+      "id": "neonctl",
+      "name": "Neon CLI",
+      "command": "neonctl",
+      "check": "neonctl --version",
+      "install": {
+        "global": "npm i -g neonctl",
+        "note": "Puis `neonctl auth`"
+      },
+      "replaces_mcp": "neon-mcp-server",
+      "required_by": ["bruce", "blackemperor"],
+      "priority": "optional",
+      "category": "database",
+      "examples": [
+        "neonctl branches list",
+        "neonctl branches create --name feature-x",
+        "neonctl connection-string"
+      ]
+    },
+    {
+      "id": "linear",
+      "name": "Linear CLI (via API)",
+      "command": "curl",
+      "check": "test -n \"$LINEAR_API_KEY\"",
+      "install": {
+        "note": "Export LINEAR_API_KEY dans .zshrc/.bashrc. Pas de CLI officiel, utiliser curl + API GraphQL."
+      },
+      "replaces_mcp": "linear-mcp",
+      "required_by": ["brigitte", "blackemperor"],
+      "priority": "optional",
+      "category": "project-management",
+      "fallback": "mcp",
+      "fallback_reason": "Pas de CLI officiel. Le MCP reste plus pratique pour les opérations complexes.",
+      "examples": [
+        "curl -s -X POST https://api.linear.app/graphql -H 'Authorization: $LINEAR_API_KEY' -H 'Content-Type: application/json' -d '{\"query\": \"{ issues { nodes { title state { name } } } }\"}'"
+      ]
+    },
+    {
+      "id": "figma",
+      "name": "Figma (MCP uniquement)",
+      "command": null,
+      "check": null,
+      "install": {
+        "note": "Pas de CLI. Le MCP Figma reste nécessaire pour l'extraction de design tokens et nodes."
+      },
+      "replaces_mcp": null,
+      "required_by": ["brique", "visual-auditor", "frontend-qa"],
+      "priority": "mcp-only",
+      "category": "design",
+      "fallback": "mcp",
+      "fallback_reason": "Aucune CLI exploitable. MCP requis."
+    },
+    {
+      "id": "notion",
+      "name": "Notion (MCP ou API)",
+      "command": "curl",
+      "check": "test -n \"$NOTION_API_KEY\"",
+      "install": {
+        "note": "Export NOTION_API_KEY. Pas de CLI officiel."
+      },
+      "replaces_mcp": "notion-mcp",
+      "required_by": ["brigitte", "notion-importer", "beetlejuice"],
+      "priority": "optional",
+      "category": "project-management",
+      "fallback": "mcp",
+      "fallback_reason": "Pas de CLI officiel. Le MCP Notion reste plus pratique pour les opérations structurées."
+    },
+    {
+      "id": "gws",
+      "name": "Google Workspace CLI",
+      "command": "gws",
+      "check": "gws --version",
+      "install": {
+        "global": "npm i -g @googleworkspace/cli",
+        "note": "Remplace potentiellement les MCP Google Calendar et Gmail."
+      },
+      "replaces_mcp": "google-calendar-mcp, gmail-mcp",
+      "required_by": ["brigitte"],
+      "priority": "optional",
+      "category": "productivity",
+      "examples": [
+        "gws mcp -s drive,gmail,calendar,sheets"
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker CLI",
+      "command": "docker",
+      "check": "docker --version",
+      "install": {
+        "macos": "brew install --cask docker",
+        "linux": "curl -fsSL https://get.docker.com | sh"
+      },
+      "replaces_mcp": null,
+      "required_by": ["vps:docker", "deploy:docker"],
+      "priority": "optional",
+      "category": "infra"
+    },
+    {
+      "id": "kubectl",
+      "name": "Kubernetes CLI",
+      "command": "kubectl",
+      "check": "kubectl version --client",
+      "install": {
+        "macos": "brew install kubectl",
+        "linux": "curl -LO https://dl.k8s.io/release/$(curl -Ls https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+      },
+      "replaces_mcp": null,
+      "required_by": ["vps:deploiement"],
+      "priority": "optional",
+      "category": "infra"
+    },
+    {
+      "id": "spip",
+      "name": "SPIP-Cli",
+      "command": "spip",
+      "check": "spip list",
+      "install": {
+        "global": "sudo git clone https://git.spip.net/spip-contrib-outils/spip-cli.git /opt/spip-cli && cd /opt/spip-cli && sudo composer install && sudo ln -s /opt/spip-cli/bin/spip /usr/local/bin/spip",
+        "note": "Requiert Composer. Commandes : spip dl, spip install, spip plugins:lister, spip cache:vider, spip sql:dump:create"
+      },
+      "replaces_mcp": null,
+      "required_by": ["analyze:spip", "ranma"],
+      "priority": "recommended",
+      "category": "cms",
+      "examples": [
+        "spip dl",
+        "spip plugins:lister",
+        "spip plugins:activer <prefix>",
+        "spip cache:vider",
+        "spip sql:dump:create",
+        "spip sql:dump:restore dump.sql",
+        "spip core:mettreajour",
+        "spipmu '*' plugins:lister"
+      ]
+    },
+    {
+      "id": "asc",
+      "name": "App Store Connect CLI",
+      "command": "asc",
+      "check": "asc --version",
+      "install": {
+        "macos": "brew install asc",
+        "linux": "curl -fsSL https://asccli.sh/install | bash",
+        "note": "Puis asc auth login. Skills intégrés : asc install-skills"
+      },
+      "replaces_mcp": null,
+      "required_by": ["steve", "deploy:apple"],
+      "priority": "recommended",
+      "category": "apple",
+      "examples": [
+        "asc builds upload --app '123456789' --ipa app.ipa",
+        "asc submit create --app '123456789' --version '1.0.0' --build BUILD_ID --confirm",
+        "asc publish appstore --app '123456789' --ipa app.ipa --version '1.0.0' --submit --confirm",
+        "asc certificates list",
+        "asc xcode-cloud run --app '123456789' --workflow CI --branch main --wait"
+      ]
+    },
+    {
+      "id": "figma-cli",
+      "name": "Figma CLI (silships)",
+      "command": "figma",
+      "check": "figma --version",
+      "install": {
+        "global": "npm i -g @silships/figma-cli",
+        "note": "Requiert FIGMA_ACCESS_TOKEN. Remplace partiellement le MCP Figma pour l'export d'assets et la lecture de fichiers."
+      },
+      "replaces_mcp": "figma-mcp (partiel)",
+      "required_by": ["brique", "frontend-qa", "visual-auditor"],
+      "priority": "recommended",
+      "category": "design",
+      "examples": [
+        "figma file get <file-key>",
+        "figma file export <file-key> --node-id <id> --format png",
+        "figma file styles <file-key>",
+        "figma file components <file-key>"
+      ]
+    },
+    {
+      "id": "shadcn",
+      "name": "shadcn CLI v4",
+      "command": "npx shadcn@latest",
+      "check": "npx shadcn@latest --help",
+      "install": {
+        "note": "Pas d'install globale nécessaire, utiliser npx. Requiert un projet React/Next.js initialisé."
+      },
+      "replaces_mcp": null,
+      "required_by": ["brique", "frontend-qa", "backoffice-auditor"],
+      "priority": "recommended",
+      "category": "ui",
+      "examples": [
+        "npx shadcn@latest init",
+        "npx shadcn@latest add button dialog",
+        "npx shadcn@latest add --all",
+        "npx shadcn@latest diff"
+      ]
+    },
+    {
+      "id": "remindctl",
+      "name": "remindctl (macOS Reminders CLI)",
+      "command": "remindctl",
+      "check": "remindctl --version",
+      "install": {
+        "macos": "brew install steipete/formulae/remindctl",
+        "note": "macOS only. Contrôle Apple Reminders depuis le terminal."
+      },
+      "replaces_mcp": null,
+      "required_by": ["brigitte", "bruce"],
+      "priority": "optional",
+      "category": "productivity",
+      "examples": [
+        "remindctl list",
+        "remindctl add 'Ship v1.0' --list 'HEYA' --due tomorrow",
+        "remindctl complete <id>",
+        "remindctl search 'deploy'"
+      ]
+    },
+    {
+      "id": "gogcli",
+      "name": "gogcli (Google Calendar CLI)",
+      "command": "gogcli",
+      "check": "gogcli --version",
+      "install": {
+        "macos": "brew install steipete/formulae/gogcli",
+        "note": "macOS. Requiert OAuth Google. Remplace le MCP Google Calendar pour les opérations simples."
+      },
+      "replaces_mcp": "google-calendar-mcp (partiel)",
+      "required_by": ["brigitte"],
+      "priority": "optional",
+      "category": "productivity",
+      "examples": [
+        "gogcli events list --calendar primary --from today --to '+7d'",
+        "gogcli events create --title 'Standup HEYA' --start '2026-03-24T10:00' --duration 30m",
+        "gogcli calendars list"
+      ]
+    },
+    {
+      "id": "peekaboo",
+      "name": "Peekaboo (macOS screenshot/OCR)",
+      "command": "peekaboo",
+      "check": "peekaboo --version",
+      "install": {
+        "macos": "brew install steipete/formulae/peekaboo",
+        "note": "macOS only. Capture d'écran, OCR, analyse visuelle depuis le terminal."
+      },
+      "replaces_mcp": null,
+      "required_by": ["visual-auditor", "frontend-qa"],
+      "priority": "optional",
+      "category": "dev-tools",
+      "examples": [
+        "peekaboo screenshot --output screen.png",
+        "peekaboo ocr --input screen.png",
+        "peekaboo list-windows"
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "command": "gemini",
+      "check": "gemini --version",
+      "install": {
+        "global": "npm i -g @anthropic-ai/gemini-cli",
+        "note": "Agent concurrent. Utile pour multi-model orchestration et validation croisée."
+      },
+      "replaces_mcp": null,
+      "required_by": ["blackemperor"],
+      "priority": "optional",
+      "category": "ai-agent",
+      "examples": [
+        "gemini 'review this diff for security issues' < diff.patch",
+        "echo 'explain this error' | gemini"
+      ]
+    },
+    {
+      "id": "mobicon",
+      "name": "mobicon-cli (app icon generator)",
+      "command": "mobicon",
+      "check": "mobicon --version",
+      "install": {
+        "global": "npm i -g mobicon-cli",
+        "note": "Génère les icônes d'app iOS/Android à partir d'une image source."
+      },
+      "replaces_mcp": null,
+      "required_by": ["steve"],
+      "priority": "optional",
+      "category": "mobile",
+      "examples": [
+        "mobicon icon.png --platform ios --dest AppIcon.appiconset",
+        "mobicon icon.png --platform android --dest res"
+      ]
+    },
+    {
+      "id": "pgcli",
+      "name": "pgcli (Postgres CLI avancé)",
+      "command": "pgcli",
+      "check": "pgcli --version",
+      "install": {
+        "macos": "brew install pgcli",
+        "linux": "pip install pgcli",
+        "note": "Remplace psql avec autocomplétion et coloration syntaxique. Compatible Neon."
+      },
+      "replaces_mcp": "neon-mcp-server (complémentaire)",
+      "required_by": ["bruce", "blackemperor"],
+      "priority": "recommended",
+      "category": "database",
+      "examples": [
+        "pgcli postgres://user:pass@host/db",
+        "pgcli $(neonctl connection-string)",
+        "pgcli -h localhost -d mydb -U postgres"
+      ]
+    },
+    {
+      "id": "pandoc",
+      "name": "Pandoc (document converter)",
+      "command": "pandoc",
+      "check": "pandoc --version",
+      "install": {
+        "macos": "brew install pandoc",
+        "linux": "apt install pandoc"
+      },
+      "replaces_mcp": null,
+      "required_by": ["spec-writer", "documentalist", "context-generator"],
+      "priority": "recommended",
+      "category": "docs",
+      "examples": [
+        "pandoc spec.md -o spec.pdf",
+        "pandoc spec.md -o spec.docx",
+        "pandoc README.md -t html -s -o readme.html",
+        "pandoc input.docx -t markdown -o output.md"
+      ]
+    },
+    {
+      "id": "ranger",
+      "name": "ranger (file manager TUI)",
+      "command": "ranger",
+      "check": "ranger --version",
+      "install": {
+        "macos": "brew install ranger",
+        "linux": "pip install ranger-fm"
+      },
+      "replaces_mcp": null,
+      "required_by": ["documentalist", "obsidian-vault"],
+      "priority": "optional",
+      "category": "dev-tools",
+      "examples": [
+        "ranger /path/to/docs",
+        "ranger --choosefile=/tmp/selected"
+      ]
+    },
+    {
+      "id": "op",
+      "name": "1Password CLI",
+      "command": "op",
+      "check": "op --version",
+      "install": {
+        "macos": "brew install --cask 1password-cli",
+        "note": "Ou via 1pass (https://github.com/georgebrock/1pass) pour un wrapper simplifié."
+      },
+      "replaces_mcp": null,
+      "required_by": ["vps:securite", "deploy:vercel"],
+      "priority": "optional",
+      "category": "security",
+      "examples": [
+        "op item get 'Vercel Token' --fields password",
+        "op read 'op://Vault/Item/password'",
+        "eval $(op signin)"
+      ]
+    },
+    {
+      "id": "notesmd",
+      "name": "notesmd-cli (Markdown notes)",
+      "command": "notesmd",
+      "check": "notesmd --version",
+      "install": {
+        "global": "go install github.com/Yakitrak/notesmd-cli@latest",
+        "note": "Gestion de notes markdown depuis le terminal. Utile pour docs/todo.md."
+      },
+      "replaces_mcp": null,
+      "required_by": ["documentalist", "obsidian-vault", "todo-generator"],
+      "priority": "optional",
+      "category": "docs",
+      "examples": [
+        "notesmd create 'sprint-review'",
+        "notesmd list",
+        "notesmd search 'deploy'"
+      ]
+    },
+    {
+      "id": "apple-notes-cli",
+      "name": "apple-notes-cli (Apple Notes)",
+      "command": "apple-notes-cli",
+      "check": "apple-notes-cli --version",
+      "install": {
+        "macos": "git clone https://github.com/angelespejo/apple-notes-cli.git ~/apple-notes-cli && cd ~/apple-notes-cli && ./install.sh",
+        "note": "macOS only. Gère Apple Notes.app depuis le terminal via AppleScript."
+      },
+      "replaces_mcp": null,
+      "required_by": ["brigitte", "bruce", "documentalist"],
+      "priority": "optional",
+      "category": "productivity",
+      "examples": [
+        "apple-notes-cli add 'Sprint Review HEYA'",
+        "apple-notes-cli add 'HEYA' 'Sprint Review'",
+        "apple-notes-cli open 'Sprint Review'",
+        "apple-notes-cli exists 'Sprint Review'",
+        "apple-notes-cli rm 'Sprint Review'",
+        "apple-notes-cli add-folder 'HEYA'",
+        "apple-notes-cli add-folder 'HEYA' 'Sprints'"
+      ]
+    }
+  ]
+}

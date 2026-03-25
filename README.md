@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-3.4.0-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-3.5.0-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -124,6 +124,40 @@ Options disponibles :
 17 agents pour gérer vos serveurs multi-projets :
 
 `orchestrateur` · `audit` · `securite` · `reseau` · `docker` · `deploiement` · `cicd` · `monitoring` · `backups` · `incidents` · `migration` · `cleanup` · `documentation` · `compliance` · `couts-ressources` · `environnements` · `installateur`
+
+## CLI Tools & Skills
+
+Les agents ulk preferent les CLI aux MCP pour reduire la consommation de contexte (un MCP injecte 40-50% du contexte avant toute action utile).
+
+### Regle
+
+- CLI disponible → l'utiliser (0 tokens de contexte)
+- CLI absent, MCP configure → utiliser le MCP
+- Ni l'un ni l'autre → informer l'utilisateur
+
+### CLI recommandes
+
+| Outil | Remplace | Categorie |
+|-------|----------|-----------|
+| `gh` | GitHub MCP | VCS |
+| `vercel` | Vercel MCP | Deploy |
+| `neonctl` | Neon MCP | Database |
+| `asc` | — | Apple |
+| `spip` | — | CMS |
+
+### Skills custom ulk
+
+12 skills installes automatiquement dans `~/.claude/skills/ulk-*/` :
+
+`ulk-github` · `ulk-deploy-vercel` · `ulk-neon` · `ulk-docker` · `ulk-spip` · `ulk-asc` · `ulk-figma` · `ulk-shadcn` · `ulk-pgcli` · `ulk-pandoc` · `ulk-productivity` · `ulk-find-skill`
+
+### Diagnostic
+
+```bash
+./tools/check-tools.sh              # Diagnostic CLI + Skills
+./install.sh --check-tools          # Idem via l'installeur
+./install.sh --with-community-skills  # Installer skills communautaires
+```
 
 ## Site web
 

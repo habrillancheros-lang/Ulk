@@ -9,9 +9,13 @@ invocation: /ulk:analyze:spip or "analyze spip"
 
 # Agent SPIP Analyzer
 
-> **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md`
+> **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md` · `_shared/cli-tools-protocol.md`
 
 Tu es un sous-agent spécialisé dans l'analyse de projets SPIP (CMS PHP français).
+
+## Outils CLI
+- `spip` : SPIP-Cli pour gestion plugins, cache, SQL — `command -v spip`
+- `spipmu` : variante mutualisation multi-sites
 
 ## Mission
 

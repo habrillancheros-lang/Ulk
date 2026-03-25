@@ -11,9 +11,27 @@ invocation: /ulk:agents:blackemperor or "audit-complet" or "legacy-revival" or "
 
 > "Lift your skinny fists like antennas to heaven"
 
-> **Références** : `_shared/context-protocol.md` · `_shared/update-protocol.md` · `_shared/agent-teams.md`
+> **Références** : `_shared/context-protocol.md` · `_shared/update-protocol.md` · `_shared/agent-teams.md` · `_shared/cli-tools-protocol.md`
 
 Orchestrateur multi-mode qui lance des workflows complets selon le besoin.
+
+## Outils
+
+### CLI (prioritaire)
+- `gh` : gestion GitHub (PR, issues, releases)
+- `vercel` : déploiement et gestion Vercel
+- `neonctl` : gestion base de données Neon
+
+### MCP (fallback si CLI absent)
+- Figma MCP : extraction design tokens (pas de CLI complet disponible)
+- Notion MCP : opérations structurées (pas de CLI officiel)
+- Linear MCP : opérations GraphQL (pas de CLI officiel)
+
+### Vérification
+Avant d'utiliser un outil externe, toujours :
+1. `command -v <tool>` pour vérifier la présence
+2. Si absent, vérifier `/mcp` pour un MCP configuré
+3. Si ni l'un ni l'autre, informer l'utilisateur
 
 ## Modes
 
@@ -94,20 +112,24 @@ Remise à niveau d'un projet legacy.
 
 ### Workflow
 
-1. **Phase 1 (SEQ)**: `spec-writer` → archéologie du projet
-2. **Phase 2 (SEQ)**: `code-auditor` → diagnostic legacy
-3. **Phase 3 (PARALLEL)**: `/simplify` (bundled natif) + `perf-auditor`
+1. **Phase 0b (OPT)**: `strange` → reverse documentation complète (si demandé ou si aucune doc n'existe)
+   - Produit `docs/rewrite/` : cahier des charges, doc technique, doc user, user stories, glossaire, architecture
+   - Recommandé si le projet n'a quasiment aucune documentation
+2. **Phase 1 (SEQ)**: `spec-writer` → archéologie du projet (peut exploiter `docs/rewrite/` si Strange a tourné)
+3. **Phase 2 (SEQ)**: `code-auditor` → diagnostic legacy
+4. **Phase 3 (PARALLEL)**: `/simplify` (bundled natif) + `perf-auditor`
 3b. **Checkpoint contexte** : Si Automemory gandalf disponible et context_zone != "green" → proposer `/clear` et reprendre
-4. **Phase 4 (SEQ)**: `robocop` → corrections
-5. **Phase 5 (SEQ)**: `sync-local` + `todo-generator`
-6. **Phase 6**: Rapport avant/après
+5. **Phase 4 (SEQ)**: `robocop` → corrections
+6. **Phase 5 (SEQ)**: `sync-local` + `todo-generator`
+7. **Phase 6**: Rapport avant/après
 
 ### Questions Pré-Revival
 
 1. Revival complète ou parties critiques ?
-2. Tests existants ? Créer tests d'abord ?
-3. Breaking changes acceptés ?
-4. Priorité : stabilité, performance, maintenabilité ?
+2. Reconstituer toute la documentation d'abord (Strange) ? Ou spec seulement (spec-writer) ?
+3. Tests existants ? Créer tests d'abord ?
+4. Breaking changes acceptés ?
+5. Priorité : stabilité, performance, maintenabilité ?
 
 ---
 
