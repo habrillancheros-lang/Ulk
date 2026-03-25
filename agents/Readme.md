@@ -65,6 +65,7 @@ agents/
 ```
 agents/
 ├── 11-robocop.md              # Detective et fixeur d'erreurs (runtime, compilation, tests, linting)
+├── 16-strange.md              # Reverse documentation : reconstitue doc complete a partir du code → docs/rewrite/
 ├── 21-bifrost.md              # Notion bridge : import (Notion → local) + export (Markdown → Notion QA)
 │                              # (fusionne notion-importer + beetlejuice)
 ├── 24-brigitte.md             # Communications bienveillantes + sync Notion/Linear
@@ -251,6 +252,14 @@ CLI : `claude --teammate-mode in-process`
 "J'ai une idee de projet"     # bruce : discovery → spec → todo → implementation → audits
 
 "API mobile"                   # steve → docs/api/
+```
+
+### Reverse Documentation
+
+```bash
+"Documente ce projet a partir du code"    # strange : reconstitue 6 docs dans docs/rewrite/
+"reverse doc"                              # strange : alias
+"Doc technique manquante"                  # strange : mode reverse documentation
 ```
 
 ### Audits Individuels
