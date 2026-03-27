@@ -46,6 +46,7 @@ model: opus | sonnet
 | **bruce** | `25-bruce.md` | opus | Point d'entrée principal ulk - Product Manager orchestrator that starts, resumes, or accompanies any project via Godspeed diagnostic |
 | **picsou** | `26-picsou.md` | sonnet | Hosting cost estimator - analyzes infrastructure, compares providers, generates cost reports |
 | **steve** | `27-steve.md` | sonnet | Unified Apple orchestrator: audit web → API design → documentation + SwiftUI starter kit |
+| **bill** | `44-bill.md` | opus | Unified Android orchestrator: audit web → API design (or reuse from Steve) → Kotlin/Compose starter kit + Play Store deploy |
 | **ranma** | `31-ranma.md` | sonnet | Migration planner - analyzes source, plans migration to target stack |
 | **seo-auditor** | `32-seo-auditor.md` | sonnet | SEO & GEO audit - technical, on-page, performance, AI citations |
 | **gandalf** | `34-gandalf.md` | sonnet | Context guardian - session hygiene, discipline, context rot prevention |
