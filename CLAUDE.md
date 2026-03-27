@@ -157,6 +157,7 @@ Agents with `.claude/agents/` subagent definitions use `memory: local` for inter
 | **task-runner** | Velocity metrics, category adjustments, blockers |
 | **2b3** | Recurring issues, simplification success rate |
 | **steve** | API decisions, target platforms, signing setup, phase progress |
+| **bill** | Web stack, API source (generated/reused), Android form factors, phases completed |
 | **strange** | Analysis state, gaps found, documents generated, commit hash |
 
 ### External State (file-based)
