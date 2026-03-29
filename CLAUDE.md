@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **ulk** is an AI-assisted development toolkit organized as a **lightweight monorepo**:
 
-- **agents/** — 35+ specialized AI agents (custom commands for Claude Code)
+- **agents/** — 45+ specialized AI agents (custom commands for Claude Code)
 - **commands/** — Installable Custom Commands (symlinked via `install.sh`)
 - **packages/core** — Shared TypeScript library (parser, types, GitHub client)
 - **packages/status-board** — Unified dashboard for project tracking
