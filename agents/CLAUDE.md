@@ -56,6 +56,7 @@ model: opus | sonnet
 | **amiral** | `41-amiral.md` | sonnet | Generalizability audit: analyzes code, secrets, couplings, deps to prepare autonomous/open-source version. Report + amiral branch prompts |
 | **claude-md-optimizer** | `42-claude-md-optimizer.md` | sonnet | CLAUDE.md optimizer |
 | **tools-checker** | `43-tools-checker.md` | sonnet | Environment diagnostic: checks CLI tools and Skills installation, returns ✅/❌ report with install commands |
+| **sargeras** | `45-sargeras.md` | opus | Audit omniscient: 10-axis exhaustive audit with quantitative metrics, scores, violations, and production-readiness verdict → docs/audits/sargeras-YYYY-MM-DD.md |
 
 ### Frontend Agents (15-frontend/)
 
@@ -303,6 +304,12 @@ Agents follow `update-protocol.md` to avoid file conflicts:
   → Designs: complete API architecture for mobile connectivity
   → Documents: endpoints, schemas, auth flows, parity matrix
   → Generates: docs/api/ + SwiftUI starter kit
+
+"Audit omniscient" → sargeras (45)
+  → Detects: stack, structure, conventions automatically
+  → Measures: quantitative metrics (files, lines, god files, tests, debt markers)
+  → Audits: 10 axes (architecture, quality, security, performance, design, UX, coherence, infra, docs, debt)
+  → Generates: docs/audits/sargeras-YYYY-MM-DD.md with scores, violations, top 20 actions, verdict
 ```
 
 ### Pre-Release Quality Checks (Manual)
@@ -560,11 +567,12 @@ robocop (11) → fix compilation errors
 
 ## Model Distribution
 
-- **opus** (4 agents): Complex orchestration and deep reasoning where it's truly indispensable
+- **opus** (5 agents): Complex orchestration and deep reasoning where it's truly indispensable
   - 11-robocop (deep debugging, multi-file investigation, root cause analysis)
   - 16-strange (reverse documentation, deep code analysis across entire codebase)
   - 18-blackemperor (unified orchestrator, 5 modes, parallel workflow coordination)
   - 25-bruce (main entry point, project state machine, multi-agent routing)
+  - 45-sargeras (omniscient audit, 10-axis exhaustive analysis with quantitative metrics)
 
 - **sonnet** (all other agents): Structured tasks, audits, automation, checklists
   - All specialist agents (01-shuri, 05-vision, 09-friday, 21-bifrost, etc.)
