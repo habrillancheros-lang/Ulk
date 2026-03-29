@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **ulk** is an AI-assisted development toolkit organized as a **lightweight monorepo**:
 
-- **agents/** — 35+ specialized AI agents (custom commands for Claude Code)
+- **agents/** — 45+ specialized AI agents (custom commands for Claude Code)
 - **commands/** — Installable Custom Commands (symlinked via `install.sh`)
 - **packages/core** — Shared TypeScript library (parser, types, GitHub client)
 - **packages/status-board** — Unified dashboard for project tracking
@@ -140,6 +140,7 @@ Bruce auto-detects project state via Godspeed diagnostic, then orchestrates all 
 | Gandalf (34) | `ulk:agents:gandalf` | Context health guardian |
 | Strange (16) | `ulk:agents:strange` | Reverse documentation from code |
 | Agamotto (17) | `ulk:agents:agamotto` | Reverse design system (Figma/Pencil/Penpot) |
+| Sargeras (45) | `ulk:agents:sargeras` | Audit omniscient (10 axes, metriques, verdict) |
 
 Full agent reference: see `agents/` directory. Frontend agents: `agents/15-frontend/`. Stack analyzers: `agents/10-analyze/`.
 

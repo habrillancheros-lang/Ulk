@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": "3.6.0",
-    "totalCommands": 67,
-    "lastUpdated": "2026-03-25"
+    "totalCommands": 69,
+    "lastUpdated": "2026-03-29"
   },
   "categories": [
     {
@@ -152,6 +152,16 @@
           "name": "tools-checker",
           "description": "Diagnostic environnement : vérifie CLI et Skills installés, retourne rapport ✅/❌ avec commandes d'installation manquantes. Score /10.",
           "icon": "wrench"
+        },
+        {
+          "name": "bill",
+          "description": "Orchestrateur Android complet (opus) : audit web → API design → architecture Kotlin/Compose → starter kit compilable → déploiement Google Play",
+          "icon": "smartphone"
+        },
+        {
+          "name": "sargeras",
+          "description": "Audit omniscient : auto-détecte le stack, mesure les métriques quantitatives, audite 10 axes (architecture, qualité, sécurité, perf, design, UX, cohérence, infra, docs, dette) → rapport scoré avec verdict",
+          "icon": "scan-eye"
         }
       ]
     },

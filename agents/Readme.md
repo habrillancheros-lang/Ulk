@@ -40,9 +40,11 @@ agents/
 
 ```
 agents/
-├── 18-blackemperor.md         # Orchestrateur unifie 4 modes (audit, legacy, release, ship)
+├── 18-blackemperor.md         # Orchestrateur unifie 5 modes (audit, legacy, release, review, ship)
 ├── 25-bruce.md                # Point d'entree principal ulk : idee → spec → todo → tasks → audits
-└── 27-steve.md                # API mobile : audit web → API → doc → parite iOS/Android
+├── 27-steve.md                # API mobile : audit web → API → doc → parite iOS/Android
+├── 44-bill.md                 # Orchestrateur Android : audit web → API → Kotlin/Compose → Google Play
+└── 45-sargeras.md             # Audit omniscient : 10 axes, metriques, scores, verdict
 ```
 
 **Usage :**
@@ -80,7 +82,10 @@ agents/
 ├── 39-obsidian-vault.md       # /docs → vault Obsidian + todos → Kanban boards
 ├── 40-astride.md              # Code review sarcastique + conseils vraie vie
 ├── 41-amiral.md               # Audit generalisabilite → branche autonome/open-source
-└── 42-claude-md-optimizer.md  # Audit + optimisation CLAUDE.md
+├── 42-claude-md-optimizer.md  # Audit + optimisation CLAUDE.md
+├── 43-tools-checker.md        # Diagnostic environnement (CLI + Skills)
+├── 44-bill.md                 # Orchestrateur Android complet (Kotlin/Compose → Google Play)
+└── 45-sargeras.md             # Audit omniscient (10 axes, metriques, scores, verdict)
 ```
 
 ### Frontend Agents (15-frontend/)
@@ -276,6 +281,7 @@ CLI : `claude --teammate-mode in-process`
 ### Audits Individuels
 
 ```bash
+"Audit omniscient" → sargeras (45)     # 10 axes, metriques, verdict → docs/audits/
 "Audit code" → vision mode=audit (05)
 "Audit accessibilite" → 06
 "Audit performance" → 07

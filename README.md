@@ -67,6 +67,11 @@ Options disponibles :
 | `amiral` | Audit de généralisabilité : secrets, couplages, deps → rapport + branche amiral |
 | `claude-md-optimizer` | Audit + optimisation CLAUDE.md |
 | `project-decomposer` | Specs → prompts Claude Code autonomes |
+| `strange` | Documentation inversée : reconstitue docs complètes depuis le code |
+| `agamotto` | Reverse design system : Figma/Pencil/Penpot → tokens, composants, patterns |
+| `tools-checker` | Diagnostic environnement : CLI + Skills installés |
+| `bill` | Orchestrateur Android : audit web → API → Kotlin/Compose starter → Google Play |
+| `sargeras` | Audit omniscient : 10 axes, métriques quantitatives, scores, verdict production-ready |
 
 ### Orchestrateur blackemperor (`/ulk:agents:blackemperor`)
 
@@ -264,6 +269,12 @@ Les agents principaux vérifient et mettent à jour `docs/todo.md` en format Mon
 ```
 /ulk:agents:amiral
 # Audit généralisabilité → rapport scoré /100 → plan branche amiral + prompts
+```
+
+### Audit omniscient (état des lieux complet)
+```
+/ulk:agents:sargeras
+# Auto-détecte stack → métriques quantitatives → 10 axes → docs/audits/sargeras-YYYY-MM-DD.md
 ```
 
 ### Audit manuel (pas à pas)
