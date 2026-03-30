@@ -141,6 +141,7 @@ Bruce auto-detects project state via Godspeed diagnostic, then orchestrates all 
 | Strange (16) | `ulk:agents:strange` | Reverse documentation from code |
 | Agamotto (17) | `ulk:agents:agamotto` | Reverse design system (Figma/Pencil/Penpot) |
 | Sargeras (45) | `ulk:agents:sargeras` | Audit omniscient (10 axes, metriques, verdict) |
+| Rodin (46) | `ulk:agents:rodin` | Interlocuteur socratique anti-chambre d'écho |
 
 Full agent reference: see `agents/` directory. Frontend agents: `agents/15-frontend/`. Stack analyzers: `agents/10-analyze/`.
 
