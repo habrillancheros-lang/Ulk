@@ -57,6 +57,7 @@ model: opus | sonnet
 | **claude-md-optimizer** | `42-claude-md-optimizer.md` | sonnet | CLAUDE.md optimizer |
 | **tools-checker** | `43-tools-checker.md` | sonnet | Environment diagnostic: checks CLI tools and Skills installation, returns ✅/❌ report with install commands |
 | **sargeras** | `45-sargeras.md` | opus | Audit omniscient: 10-axis exhaustive audit with quantitative metrics, scores, violations, and production-readiness verdict → docs/audits/sargeras-YYYY-MM-DD.md |
+| **rodin** | `46-rodin.md` | opus | Interlocuteur socratique anti-chambre d'écho: steelmanning, classification des affirmations, débats sociétaux profonds |
 
 ### Frontend Agents (15-frontend/)
 
@@ -567,12 +568,13 @@ robocop (11) → fix compilation errors
 
 ## Model Distribution
 
-- **opus** (5 agents): Complex orchestration and deep reasoning where it's truly indispensable
+- **opus** (6 agents): Complex orchestration and deep reasoning where it's truly indispensable
   - 11-robocop (deep debugging, multi-file investigation, root cause analysis)
   - 16-strange (reverse documentation, deep code analysis across entire codebase)
   - 18-blackemperor (unified orchestrator, 5 modes, parallel workflow coordination)
   - 25-bruce (main entry point, project state machine, multi-agent routing)
   - 45-sargeras (omniscient audit, 10-axis exhaustive analysis with quantitative metrics)
+  - 46-rodin (Socratic interlocutor, deep intellectual sparring, anti-echo chamber)
 
 - **sonnet** (all other agents): Structured tasks, audits, automation, checklists
   - All specialist agents (01-shuri, 05-vision, 09-friday, 21-bifrost, etc.)
