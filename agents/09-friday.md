@@ -7,7 +7,7 @@ description: |
   Utiliser pour générer le contexte projet, auditer/organiser /docs, ou nettoyer la documentation.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
-invocation: /ulk:agents:friday or "friday" or "context" or "organiser docs"
+invocation: /ulk:friday or "friday" or "context" or "organiser docs"
 ---
 
 # Agent Friday — Gestionnaire de Documentation

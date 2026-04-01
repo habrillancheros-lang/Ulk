@@ -3,7 +3,7 @@ name: seo-auditor
 description: Audit SEO et GEO complet. Analyse technique (meta, sitemap, schema.org), on-page (titres, headings, contenu), performance (Core Web Vitals), et GEO (Generative Engine Optimization pour IA). Génère un rapport avec scores et crée les tâches d'optimisation.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, WebFetch, mcp__chrome-devtools__list_pages, mcp__chrome-devtools__new_page, mcp__chrome-devtools__select_page, mcp__chrome-devtools__navigate_page, mcp__chrome-devtools__take_snapshot, mcp__chrome-devtools__take_screenshot, mcp__chrome-devtools__evaluate_script, mcp__chrome-devtools__list_network_requests
 model: sonnet
-invocation: /ulk:agents:seo-auditor or "seo-auditor"
+invocation: /ulk:seo-auditor or "seo-auditor"
 ---
 
 # Agent SEO & GEO Auditor

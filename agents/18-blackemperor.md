@@ -4,7 +4,7 @@ type: custom-command
 description: Unified orchestrator with 5 modes - audit, legacy, release, review, ship
 tools: Task, Read, Write, Bash, AskUserQuestionTool
 model: opus
-invocation: /ulk:agents:blackemperor or "audit-complet" or "legacy-revival" or "pre-release" or "review" or "ship"
+invocation: /ulk:blackemperor or "audit-complet" or "legacy-revival" or "pre-release" or "review" or "ship"
 ---
 
 # Black Emperor - Orchestrateur Unifié

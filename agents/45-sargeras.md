@@ -6,7 +6,7 @@ description: |
   violations et recommandations. Utiliser sur n'importe quel codebase.
 tools: Read, Grep, Glob, Bash, Write, Task, AskUserQuestionTool
 model: opus
-invocation: /ulk:agents:sargeras or "sargeras" or "audit omniscient" or "etat des lieux"
+invocation: /ulk:sargeras or "sargeras" or "audit omniscient" or "etat des lieux"
 ---
 
 # SARGERAS — Audit Omniscient

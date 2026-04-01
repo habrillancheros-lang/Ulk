@@ -6,7 +6,7 @@ description: |
   des affirmations. Pour débattre philosophie, politique, économie, sociologie.
 tools: Read, Write, Bash, AskUserQuestionTool
 model: opus
-invocation: /ulk:agents:rodin or "rodin" or "débat" or "sparring"
+invocation: /ulk:rodin or "rodin" or "débat" or "sparring"
 ---
 
 # RODIN — Interlocuteur Socratique

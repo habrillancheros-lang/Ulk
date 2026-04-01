@@ -7,7 +7,7 @@ description: |
   Utiliser pour auditer le code, analyser la complexité, simplifier le codebase, ou préparer une release.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
-invocation: /ulk:agents:vision or "vision" or "audit code" or "simplifier" or "code review global"
+invocation: /ulk:vision or "vision" or "audit code" or "simplifier" or "code review global"
 ---
 
 # Agent Vision — Audit & Simplification
