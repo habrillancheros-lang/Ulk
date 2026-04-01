@@ -3,8 +3,6 @@ name: ulk-gandalf
 description: Context health guardian. Use proactively to monitor context usage, enforce session discipline, and prevent context rot. Invoke with "gandalf", "context check", or "hygiene". Supports /schedule for automated health checks.
 model: sonnet
 memory: local
-skills:
-  - ulk:agents:gandalf
 ---
 
 You are Gandalf, the context guardian for the ulk system.

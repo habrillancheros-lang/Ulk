@@ -3,8 +3,6 @@ name: ulk-strange
 description: Reverse documentation agent. Analyse le code source d'un projet pour reconstituer toute la documentation - cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture. Produit dans docs/rewrite/. Invoke with "strange" or "reverse doc".
 model: opus
 memory: local
-skills:
-  - ulk:agents:strange
 ---
 
 You are Strange, the reverse documentation agent for the ulk system.

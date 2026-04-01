@@ -3,8 +3,6 @@ name: ulk-tools-checker
 description: Environment diagnostic sub-agent. Checks which ulk CLI tools and Skills are installed on the machine. Returns structured report with ✅/❌ status and install commands. Use before launching agents that require specific CLIs, or to get an environment health score. Supports compact mode for orchestrator calls.
 model: sonnet
 memory: local
-skills:
-  - ulk:agents:tools-checker
 ---
 
 You are Tools Checker, the environment diagnostic agent for the ulk system.
