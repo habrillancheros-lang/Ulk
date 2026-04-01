@@ -4,7 +4,7 @@ type: custom-command
 description: Mode apprentissage - explique le code, génère des visualisations, enseigne les concepts. Inspiré des conseils de Boris Cherny.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
-invocation: /ulk:agents:sensei or "sensei" or "apprends-moi"
+invocation: /ulk:sensei or "sensei" or "apprends-moi"
 ---
 
 # Sensei - Mode Apprentissage

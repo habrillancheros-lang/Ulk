@@ -268,7 +268,7 @@ install_dir() {
         fi
     done
 
-    # Installer les agents directement à la racine (ex: /ulk:2b3 au lieu de /ulk:agents:2b3)
+    # Installer les agents directement à la racine (ex: /ulk:2b3 au lieu de /ulk:2b3)
     # On prend uniquement les fichiers sans préfixe numérique (les versions "clean")
     if [ -d "$COMMANDS_SOURCE/agents" ]; then
         for file in "$COMMANDS_SOURCE/agents"/*.md; do
@@ -461,13 +461,13 @@ echo ""
 
 print_box "Usage"
 echo ""
-echo -e "  ${DIM}Point d'entree${NC}   ${CYAN}ulk:agents:bruce${NC} ${DIM}ou \"bruce\"${NC}"
-echo -e "  ${DIM}Doc pipeline${NC}     ${CYAN}ulk:agents:shuri${NC} ${DIM}(spec → todo → sync → convert)${NC}"
-echo -e "  ${DIM}Code audit${NC}       ${CYAN}ulk:agents:vision${NC} ${DIM}(audit 8 dimensions + simplification)${NC}"
-echo -e "  ${DIM}Docs manager${NC}     ${CYAN}ulk:agents:friday${NC} ${DIM}(context.md + /docs organisation)${NC}"
-echo -e "  ${DIM}Notion bridge${NC}    ${CYAN}ulk:agents:bifrost${NC} ${DIM}(import + export QA)${NC}"
-echo -e "  ${DIM}Fixer erreurs${NC}    ${CYAN}ulk:agents:robocop${NC}"
-echo -e "  ${DIM}Orchestrateur${NC}    ${CYAN}ulk:agents:blackemperor${NC}"
+echo -e "  ${DIM}Point d'entree${NC}   ${CYAN}ulk:bruce${NC} ${DIM}ou \"bruce\"${NC}"
+echo -e "  ${DIM}Doc pipeline${NC}     ${CYAN}ulk:shuri${NC} ${DIM}(spec → todo → sync → convert)${NC}"
+echo -e "  ${DIM}Code audit${NC}       ${CYAN}ulk:vision${NC} ${DIM}(audit 8 dimensions + simplification)${NC}"
+echo -e "  ${DIM}Docs manager${NC}     ${CYAN}ulk:friday${NC} ${DIM}(context.md + /docs organisation)${NC}"
+echo -e "  ${DIM}Notion bridge${NC}    ${CYAN}ulk:bifrost${NC} ${DIM}(import + export QA)${NC}"
+echo -e "  ${DIM}Fixer erreurs${NC}    ${CYAN}ulk:robocop${NC}"
+echo -e "  ${DIM}Orchestrateur${NC}    ${CYAN}ulk:blackemperor${NC}"
 echo -e "  ${DIM}  → audit${NC}        ${DIM}\"audit-complet\"${NC}"
 echo -e "  ${DIM}  → legacy${NC}       ${DIM}\"legacy-revival\"${NC}"
 echo -e "  ${DIM}  → release${NC}      ${DIM}\"pre-release\"${NC}"
@@ -477,14 +477,14 @@ echo -e "  ${DIM}Audit UI${NC}         ${CYAN}ulk:frontend:shadcn-migrator${NC}"
 echo -e "  ${DIM}  → audit${NC}        ${DIM}\"audit ui\" (score + rapport)${NC}"
 echo -e "  ${DIM}  → migration${NC}    ${DIM}\"plan migration\" (vagues + fiches)${NC}"
 echo -e "  ${DIM}  → yolo${NC}         ${DIM}\"audite et corrige\" (fix auto)${NC}"
-echo -e "  ${DIM}Checkpoint${NC}       ${CYAN}ulk:agents:2b3${NC} ${DIM}(fin de session + Code Review)${NC}"
-echo -e "  ${DIM}Sync Notion${NC}      ${CYAN}ulk:agents:brigitte${NC}"
-echo -e "  ${DIM}Apprentissage${NC}    ${CYAN}ulk:agents:sensei${NC}"
-echo -e "  ${DIM}Vault Obsidian${NC}   ${CYAN}ulk:agents:obsidian-vault${NC} ${DIM}(docs → vault + kanban)${NC}"
-echo -e "  ${DIM}Doc inversée${NC}     ${CYAN}ulk:agents:strange${NC} ${DIM}(code → cahier des charges + doc technique)${NC}"
-echo -e "  ${DIM}Design system${NC}    ${CYAN}ulk:agents:agamotto${NC} ${DIM}(Figma/Pencil/Penpot → tokens + composants + guidelines)${NC}"
-echo -e "  ${DIM}Amiral${NC}           ${CYAN}ulk:agents:amiral${NC} ${DIM}(audit généralisabilité → branche propre)${NC}"
-echo -e "  ${DIM}Optimize CLAUDE${NC}  ${CYAN}ulk:agents:claude-md-optimizer${NC} ${DIM}(audit + optimisation CLAUDE.md)${NC}"
+echo -e "  ${DIM}Checkpoint${NC}       ${CYAN}ulk:2b3${NC} ${DIM}(fin de session + Code Review)${NC}"
+echo -e "  ${DIM}Sync Notion${NC}      ${CYAN}ulk:brigitte${NC}"
+echo -e "  ${DIM}Apprentissage${NC}    ${CYAN}ulk:sensei${NC}"
+echo -e "  ${DIM}Vault Obsidian${NC}   ${CYAN}ulk:obsidian-vault${NC} ${DIM}(docs → vault + kanban)${NC}"
+echo -e "  ${DIM}Doc inversée${NC}     ${CYAN}ulk:strange${NC} ${DIM}(code → cahier des charges + doc technique)${NC}"
+echo -e "  ${DIM}Design system${NC}    ${CYAN}ulk:agamotto${NC} ${DIM}(Figma/Pencil/Penpot → tokens + composants + guidelines)${NC}"
+echo -e "  ${DIM}Amiral${NC}           ${CYAN}ulk:amiral${NC} ${DIM}(audit généralisabilité → branche propre)${NC}"
+echo -e "  ${DIM}Optimize CLAUDE${NC}  ${CYAN}ulk:claude-md-optimizer${NC} ${DIM}(audit + optimisation CLAUDE.md)${NC}"
 echo -e "  ${DIM}Analyse Nuxt${NC}     ${CYAN}ulk:analyze:nuxt${NC}"
 echo ""
 echo -e "  ${BOLD}Features Claude Code natives :${NC}"

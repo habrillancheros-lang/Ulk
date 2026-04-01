@@ -3,7 +3,7 @@ name: obsidian-vault
 description: Transforme le dossier /docs en vault Obsidian complet — structure, frontmatter, wikilinks, MOC — et convertit toutes les todo en boards Kanban Obsidian (kanban-plugin:board). Utiliser après avoir généré de la documentation ou pour migrer /docs vers Obsidian.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
-invocation: /ulk:agents:obsidian-vault or "obsidian vault", "docs obsidian", "kanban obsidian"
+invocation: /ulk:obsidian-vault or "obsidian vault", "docs obsidian", "kanban obsidian"
 ---
 
 # Agent Obsidian Vault

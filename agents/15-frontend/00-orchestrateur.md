@@ -171,5 +171,5 @@ Output: Documentation architecture + rapport QA
 
 - **Model opus** : orchestrateur léger, délégation rapide
 - **Context protocol** : transmet le contexte projet si disponible
-- **Backward compat** : les anciennes invocations `/ulk:agents:brique` fonctionnent toujours
+- **Backward compat** : les anciennes invocations `/ulk:brique` fonctionnent toujours
 - **Agent Teams** : pour audit-complet, considérer Agent Teams si `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`

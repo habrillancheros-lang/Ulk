@@ -4,7 +4,7 @@ type: custom-command
 description: Point d'entrée principal ulk - Product Manager orchestrateur qui démarre, reprend ou accompagne tout projet. Diagnostique l'état via Godspeed, puis orchestre les agents nécessaires.
 tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool
 model: opus
-invocation: /ulk:agents:bruce or "bruce" or just "ulk"
+invocation: /ulk:bruce or "bruce" or just "ulk"
 ---
 
 # Bruce - Point d'Entrée & Product Manager ulk

@@ -9,7 +9,7 @@ description: |
   Génère des rapports détaillés avec scores et recommandations actionnables.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__chrome-devtools__list_pages, mcp__chrome-devtools__new_page, mcp__chrome-devtools__select_page, mcp__chrome-devtools__navigate_page, mcp__chrome-devtools__take_snapshot, mcp__chrome-devtools__take_screenshot, mcp__chrome-devtools__resize_page, mcp__chrome-devtools__evaluate_script, mcp__chrome-devtools__list_console_messages, mcp__chrome-devtools__list_network_requests
 model: sonnet
-invocation: /ulk:frontend:frontend-qa or /ulk:agents:frontend-qa or "frontend-qa" or "audit frontend" or "audit landing" or "audit shadcn"
+invocation: /ulk:frontend:frontend-qa or /ulk:frontend-qa or "frontend-qa" or "audit frontend" or "audit landing" or "audit shadcn"
 ---
 
 # Frontend QA Agent

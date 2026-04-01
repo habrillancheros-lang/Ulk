@@ -104,8 +104,8 @@ Le dossier `checklists/` contient des checklists de référence utilisées par `
 ### Backward compatibility
 Les anciennes invocations fonctionnent toujours :
 ```
-/ulk:agents:brique → pointe vers 15-frontend/01-brique.md
-/ulk:agents:frontend-qa → pointe vers 15-frontend/02-frontend-qa.md
+/ulk:brique → pointe vers 15-frontend/01-brique.md
+/ulk:frontend-qa → pointe vers 15-frontend/02-frontend-qa.md
 ```
 
 ## Intégration avec autres agents

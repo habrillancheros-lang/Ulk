@@ -9,7 +9,7 @@ description: |
   Peut réutiliser docs/api/ si Steve a déjà conçu l'API.
 tools: Task, View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus
-invocation: /ulk:agents:bill or "bill" or "API Android" or "Android" or "Jetpack Compose"
+invocation: /ulk:bill or "bill" or "API Android" or "Android" or "Jetpack Compose"
 ---
 
 # Bill - Orchestrateur Android Unifié
