@@ -5,7 +5,7 @@ description: Orchestrateur marketing pour sites vitrines - audite, optimise et a
 tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool, WebFetch
 cli: resend (emails send, broadcasts, contacts, templates, domains)
 model: sonnet
-invocation: /ulk:agents:marketing-maestro or "marketing-maestro"
+invocation: /ulk:marketing-maestro or "marketing-maestro"
 ---
 
 # Marketing Maestro - Orchestrateur Sites Vitrines

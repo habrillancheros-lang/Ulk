@@ -4,7 +4,7 @@ type: custom-command
 description: Audite et optimise le CLAUDE.md d'un projet selon les bonnes pratiques officielles (code.claude.com/docs/en/memory). Crée un CLAUDE.md si absent, ou l'optimise (taille, structure, spécificité, conflits, règles path-specific). Tâche récurrente — relancer après changements significatifs.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
-invocation: /ulk:agents:claude-md-optimizer or "optimize claude.md" or "audit claude.md"
+invocation: /ulk:claude-md-optimizer or "optimize claude.md" or "audit claude.md"
 ---
 
 # Agent Claude.md Optimizer (42)

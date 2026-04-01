@@ -4,7 +4,7 @@ type: custom-command
 description: Reverse documentation agent - analyse le code source d'un projet pour en extraire toute la documentation manquante ou existante. Produit doc technique, doc utilisateur, cahier des charges, user stories, glossaire et architecture. Utiliser quand on veut documenter un projet existant à partir de son code, ou quand la documentation est absente, obsolète ou incomplète.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool, Task
 model: opus
-invocation: /ulk:agents:strange or "strange"
+invocation: /ulk:strange or "strange"
 ---
 
 # Agent Strange — Reverse Documentation

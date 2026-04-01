@@ -9,7 +9,7 @@ description: |
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__linear, mcp__notion
 cli: resend (emails send, templates list, contacts, broadcasts)
 model: sonnet
-invocation: /ulk:agents:brigitte or "brigitte" or "sync" or "sync notion" or "sync linear"
+invocation: /ulk:brigitte or "brigitte" or "sync" or "sync notion" or "sync linear"
 ---
 
 # Agent Brigitte

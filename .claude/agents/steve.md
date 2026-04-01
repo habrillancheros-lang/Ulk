@@ -2,7 +2,7 @@
 name: steve
 description: Apple orchestrator - persists API decisions, target platforms, signing setup, and phase progress across sessions
 memory: local
-command: /ulk:agents:steve
+command: /ulk:steve
 model: opus
 ---
 
