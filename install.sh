@@ -267,6 +267,25 @@ install_dir() {
             cp "$file" "$target_dir/$(basename "$file")"
         fi
     done
+
+    # Installer les agents directement à la racine (ex: /ulk:2b3 au lieu de /ulk:agents:2b3)
+    # On prend uniquement les fichiers sans préfixe numérique (les versions "clean")
+    if [ -d "$COMMANDS_SOURCE/agents" ]; then
+        for file in "$COMMANDS_SOURCE/agents"/*.md; do
+            [ ! -f "$file" ] && continue
+            local fname=$(basename "$file")
+            # Ignorer les fichiers avec préfixe numérique type "08-2b3.md" et les méta-fichiers
+            [[ "$fname" =~ ^[0-9][0-9]- ]] && continue
+            [[ "$fname" == "CLAUDE.md" || "$fname" == "Readme.md" ]] && continue
+            # Ne pas écraser un fichier déjà installé à la racine
+            [ -e "$target_dir/$fname" ] && continue
+            if [ "$mode" == "symlink" ]; then
+                ln -s "$file" "$target_dir/$fname"
+            else
+                cp "$file" "$target_dir/$fname"
+            fi
+        done
+    fi
 }
 
 if [ "$MODE" == "symlink" ]; then
