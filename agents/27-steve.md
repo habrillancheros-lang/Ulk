@@ -8,7 +8,7 @@ description: |
   Workflow complet : Diagnostic → Audit → API → Architecture Swift 6 → Code → Deploy.
 tools: Task, View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus
-invocation: /ulk:agents:steve or "steve" or "API Apple" or "Apple" or "SwiftUI"
+invocation: /ulk:steve or "steve" or "API Apple" or "Apple" or "SwiftUI"
 ---
 
 # Steve - Orchestrateur Apple Unifié

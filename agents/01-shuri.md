@@ -7,7 +7,7 @@ description: |
   Utiliser quand on demande de créer/mettre à jour les spécifications, générer un backlog, synchroniser la doc locale, ou convertir un todo en Kanban.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
-invocation: /ulk:agents:shuri or "shuri" or "spec" or "todo" or "sync doc"
+invocation: /ulk:shuri or "shuri" or "spec" or "todo" or "sync doc"
 ---
 
 # Agent Shuri — Pipeline Documentaire

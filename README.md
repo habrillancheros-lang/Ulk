@@ -38,7 +38,7 @@ Options disponibles :
 
 ## Commandes disponibles
 
-### Agents de développement (`/ulk:agents:*`)
+### Agents de développement (`/ulk:*`)
 
 | Commande | Description |
 |----------|-------------|
@@ -73,7 +73,7 @@ Options disponibles :
 | `bill` | Orchestrateur Android : audit web → API → Kotlin/Compose starter → Google Play |
 | `sargeras` | Audit omniscient : 10 axes, métriques quantitatives, scores, verdict production-ready |
 
-### Orchestrateur blackemperor (`/ulk:agents:blackemperor`)
+### Orchestrateur blackemperor (`/ulk:blackemperor`)
 
 5 modes de workflow automatisé :
 
@@ -201,24 +201,24 @@ Les agents ulk tirent parti des features natives de Claude Code :
 
 ### Nouveau projet
 ```
-/ulk:agents:shuri mode=full → /ulk:agents:task-runner
+/ulk:shuri mode=full → /ulk:task-runner
 ```
 
 ### Audit complet (automatisé)
 ```
-/ulk:agents:blackemperor  # ou "audit-complet"
+/ulk:blackemperor  # ou "audit-complet"
 # mode=audit : shuri spec → [vision + perf-auditor + a11y-auditor] (parallel) → shuri todo
 ```
 
 ### Code legacy
 ```
-/ulk:agents:blackemperor  # ou "legacy-revival"
+/ulk:blackemperor  # ou "legacy-revival"
 # mode=legacy : shuri spec → vision audit → [vision simplify + perf-auditor] (parallel) → robocop → shuri sync
 ```
 
 ### Pre-release check
 ```
-/ulk:agents:blackemperor  # ou "pre-release"
+/ulk:blackemperor  # ou "pre-release"
 # mode=release : [audits parallèles] → robocop → tests → Verdict GO/NO-GO
 ```
 
@@ -233,7 +233,7 @@ Les agents principaux vérifient et mettent à jour `docs/todo.md` en format Mon
 
 ```
 # Convertir un todo.md legacy en Monoboard Kanban
-/ulk:agents:shuri mode=convert
+/ulk:shuri mode=convert
 ```
 
 ### Figma → Code pixel-perfect
@@ -247,7 +247,7 @@ Les agents principaux vérifient et mettent à jour `docs/todo.md` en format Mon
 
 ### API mobile + Apple native
 ```
-/ulk:agents:steve
+/ulk:steve
 # Audit web → design API → docs/api/ + SwiftUI starter kit
 ```
 
@@ -260,26 +260,26 @@ Les agents principaux vérifient et mettent à jour `docs/todo.md` en format Mon
 
 ### /docs → Vault Obsidian
 ```
-/ulk:agents:obsidian-vault
+/ulk:obsidian-vault
 # Setup .obsidian/ + frontmatter + wikilinks + MOC
 # Todos → boards Kanban Obsidian (kanban-plugin: board)
 ```
 
 ### Préparer un fork propre / open-source
 ```
-/ulk:agents:amiral
+/ulk:amiral
 # Audit généralisabilité → rapport scoré /100 → plan branche amiral + prompts
 ```
 
 ### Audit omniscient (état des lieux complet)
 ```
-/ulk:agents:sargeras
+/ulk:sargeras
 # Auto-détecte stack → métriques quantitatives → 10 axes → docs/audits/sargeras-YYYY-MM-DD.md
 ```
 
 ### Audit manuel (pas à pas)
 ```
-/ulk:agents:vision → /ulk:agents:perf-auditor → /ulk:agents:a11y-auditor
+/ulk:vision → /ulk:perf-auditor → /ulk:a11y-auditor
 ```
 
 ### Nouveau serveur VPS

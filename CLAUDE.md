@@ -106,7 +106,7 @@ asc install-skills  # 13+ skills App Store Connect
 
 ## Agent System
 
-Primary entry point: `/ulk:agents:bruce` (or just `"bruce"`)
+Primary entry point: `/ulk:bruce` (or just `"bruce"`)
 
 Bruce auto-detects project state via Godspeed diagnostic, then orchestrates all agents.
 
@@ -127,21 +127,21 @@ Bruce auto-detects project state via Godspeed diagnostic, then orchestrates all 
 
 | Agent | Skill | Purpose |
 |-------|-------|---------|
-| Bruce (25) | `ulk:agents:bruce` | Orchestrator (start/resume/ship) |
-| Godspeed (00) | `ulk:agents:godspeed` | Project diagnostic |
-| Shuri (01) | `ulk:agents:shuri` | Doc pipeline (spec → todo → sync) |
-| Task Runner (04) | `ulk:agents:task-runner` | Execute & track tasks |
-| Vision (05) | `ulk:agents:vision` | Code audit + simplification |
-| Friday (09) | `ulk:agents:friday` | Context generator + docs manager |
-| Robocop (11) | `ulk:agents:robocop` | Error detection & fixing |
-| Blackemperor (18) | `ulk:agents:blackemperor` | 5-mode orchestrator (audit/legacy/release/review/ship) |
-| Bifrost (21) | `ulk:agents:bifrost` | Notion bridge (import + export QA) |
-| 2b3 (08) | `ulk:agents:2b3` | End-of-session checkpoint |
-| Gandalf (34) | `ulk:agents:gandalf` | Context health guardian |
-| Strange (16) | `ulk:agents:strange` | Reverse documentation from code |
-| Agamotto (17) | `ulk:agents:agamotto` | Reverse design system (Figma/Pencil/Penpot) |
-| Sargeras (45) | `ulk:agents:sargeras` | Audit omniscient (10 axes, metriques, verdict) |
-| Rodin (46) | `ulk:agents:rodin` | Interlocuteur socratique anti-chambre d'écho |
+| Bruce (25) | `ulk:bruce` | Orchestrator (start/resume/ship) |
+| Godspeed (00) | `ulk:godspeed` | Project diagnostic |
+| Shuri (01) | `ulk:shuri` | Doc pipeline (spec → todo → sync) |
+| Task Runner (04) | `ulk:task-runner` | Execute & track tasks |
+| Vision (05) | `ulk:vision` | Code audit + simplification |
+| Friday (09) | `ulk:friday` | Context generator + docs manager |
+| Robocop (11) | `ulk:robocop` | Error detection & fixing |
+| Blackemperor (18) | `ulk:blackemperor` | 5-mode orchestrator (audit/legacy/release/review/ship) |
+| Bifrost (21) | `ulk:bifrost` | Notion bridge (import + export QA) |
+| 2b3 (08) | `ulk:2b3` | End-of-session checkpoint |
+| Gandalf (34) | `ulk:gandalf` | Context health guardian |
+| Strange (16) | `ulk:strange` | Reverse documentation from code |
+| Agamotto (17) | `ulk:agamotto` | Reverse design system (Figma/Pencil/Penpot) |
+| Sargeras (45) | `ulk:sargeras` | Audit omniscient (10 axes, metriques, verdict) |
+| Rodin (46) | `ulk:rodin` | Interlocuteur socratique anti-chambre d'écho |
 
 Full agent reference: see `agents/` directory. Frontend agents: `agents/15-frontend/`. Stack analyzers: `agents/10-analyze/`.
 

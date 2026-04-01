@@ -23,16 +23,16 @@ Cela crée un symlink `~/.claude/commands/ulk` → `./commands/`
 Dans Claude Code, invoquez les agents avec :
 
 ```
-/ulk:agents:shuri
-/ulk:agents:vision
-/ulk:agents:friday
+/ulk:shuri
+/ulk:vision
+/ulk:friday
 /ulk:analyze:nuxt
 ...
 ```
 
 ## Agents disponibles
 
-### Workflow (`/ulk:agents:*`)
+### Workflow (`/ulk:*`)
 
 | Agent | Description |
 |-------|-------------|
@@ -104,7 +104,7 @@ Dans Claude Code, invoquez les agents avec :
 
 L'orchestrateur unifié `blackemperor` combine plusieurs agents en 5 modes :
 
-**Usage :** `/ulk:agents:blackemperor` ou via les commandes raccourcies
+**Usage :** `/ulk:blackemperor` ou via les commandes raccourcies
 
 ### mode=audit (`"audit-complet"`)
 shuri spec → [vision + perf-auditor + a11y-auditor] (parallèle) → shuri todo
