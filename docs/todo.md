@@ -10,9 +10,9 @@ spec: docs/spec.md
 
 ## Backlog
 
-- [ ] #ULK-026 [P2] Blueprint SaaS (Next.js + Vercel + Neon) (bloqué: ULK-023 ULK-024) #blueprints #effort-L
-- [ ] #ULK-027 [P2] Blueprint Mobile — Steve + Bill workflow complet (bloqué: ULK-025) #blueprints #effort-L
-- [ ] #ULK-028 [P2] Blueprint Legacy Revival — ranma + blackemperor (bloqué: ULK-024) #blueprints #effort-L
+- [x] #ULK-026 [P2] Blueprint SaaS — agents/blueprints/saas.md <!--done:2026-04-03-->
+- [x] #ULK-027 [P2] Blueprint Mobile — agents/blueprints/mobile.md <!--done:2026-04-03-->
+- [x] #ULK-028 [P2] Blueprint Legacy Revival — agents/blueprints/legacy-revival.md <!--done:2026-04-03-->
 - [x] #ULK-029 [P2] ulk.png sur site GitHub Pages — auto via raw.githubusercontent.com <!--done:2026-04-03-->
 - [x] #ULK-030 [P2] CLI registry v2 — 28 outils, noms agents alignés, +bundletool +pngquant <!--done:2026-04-03-->
 - [ ] #ULK-040 [P3] SDK agents custom compatibles ulk (bloqué: ULK-021) #sdk #effort-XL
