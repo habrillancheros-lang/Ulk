@@ -11,7 +11,6 @@ spec: docs/spec.md
 ## Backlog
 
 - [x] #ULK-014 [P1] Traiter update-ulk.md — intégré dans docs/analysis/update-ulk-2026-04.md <!--done:2026-04-03-->
-- [ ] #ULK-011 [P1] Finaliser packages/core — TypeScript parser, types, GitHub client #packages #effort-L
 - [ ] #ULK-020 [P2] Compresser ulk.png (1.8MB → < 200KB) #assets #effort-XS
 - [ ] #ULK-021 [P2] Finaliser packages/status-board — dashboard local de suivi projet (bloqué: ULK-011) #packages #effort-XL
 - [ ] #ULK-022 [P2] Compléter couverture de tests (>80% sur packages/core) #tests #effort-M
@@ -41,6 +40,7 @@ spec: docs/spec.md
 
 ## Done
 
+- [x] #ULK-011 [P1] Finaliser packages/core — TypeScript parser, types, GitHub client #packages #effort-L <!--done:2026-04-03-->
 - [x] #ULK-D01 [P0] Créer docs/spec.md v3.0.1 via Shuri #docs
 - [x] #ULK-D02 [P0] Ajouter agent Rodin (46) — interlocuteur socratique #agents
 - [x] #ULK-D03 [P0] Ajouter agent Sargeras (45) — audit omniscient 10 axes #agents
