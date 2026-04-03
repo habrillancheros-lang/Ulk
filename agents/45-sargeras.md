@@ -1,5 +1,6 @@
 ---
 name: sargeras
+type: custom-command
 description: |
   Audit omniscient complet d'un projet. Auto-detecte le stack, la structure,
   les conventions. Produit un rapport exhaustif avec scores, metriques,
