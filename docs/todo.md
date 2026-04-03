@@ -31,8 +31,6 @@ spec: docs/spec.md
 
 ## Todo
 
-- [ ] #ULK-002 [P0] Générer docs/todo.md Monoboard Kanban depuis docs/spec.md #docs #effort-S
-
 ## In Progress
 
 ## Blocked
@@ -45,6 +43,7 @@ spec: docs/spec.md
 - [x] #ULK-D01 [P0] Créer docs/spec.md v3.0.1 via Shuri #docs
 - [x] #ULK-D02 [P0] Ajouter agent Rodin (46) — interlocuteur socratique #agents
 - [x] #ULK-D03 [P0] Ajouter agent Sargeras (45) — audit omniscient 10 axes #agents
+- [x] #ULK-002 [P0] Générer docs/todo.md Monoboard Kanban depuis docs/spec.md <!--done:2026-04-03-->
 - [x] #ULK-001 [P0] Merger fix/update-agent-invocation-paths → main — commit 97e0947 <!--done:2026-04-03-->
 - [x] #ULK-000 [P0] Stabiliser branche fix/update-agent-invocation-paths <!--done:2026-04-03-->
 - [x] #ULK-D04 [P1] Fix chemins invocation agents /ulk:agents:* → /ulk:* #agents
