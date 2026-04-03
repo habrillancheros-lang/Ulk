@@ -136,8 +136,8 @@ Après réception du rapport Godspeed, vérifier l'état de `docs/todo.md` :
 
 | Situation | Action |
 |-----------|--------|
-| `todo: no` ET état `SPECCED` | Proposer de lancer `todo-generator` |
-| `todo: yes` ET `format: legacy` | Proposer de convertir via `kanban-converter` avant de continuer |
+| `todo: no` ET état `SPECCED` | Proposer de lancer `shuri mode=todo` |
+| `todo: yes` ET `format: legacy` | Proposer de convertir via `shuri mode=convert` avant de continuer |
 | `todo: yes` ET `format: kanban` | Afficher les stats colonnes, continuer normalement |
 | `todo: no` ET état `NEW/LEGACY` | Normal — sera créé après la spec |
 
@@ -147,7 +147,7 @@ Si format legacy détecté :
 Voulez-vous le convertir en format Monoboard Kanban avant de continuer ?
 (Recommandé pour une meilleure visibilité de la progression)
 
-1. Oui, convertir maintenant (kanban-converter)
+1. Oui, convertir maintenant (shuri mode=convert)
 2. Non, continuer sans convertir
 ```
 
@@ -280,9 +280,9 @@ Bonjour ! J'ai scanné le projet.
 Projet legacy détecté — du code existe mais peu de documentation.
 
 Je recommande un revival en 3 étapes :
-1. Documenter l'existant (spec-writer)
-2. Auditer le code (code-auditor)
-3. Planifier les améliorations (todo-generator)
+1. Documenter l'existant (shuri mode=spec)
+2. Auditer le code (vision mode=audit)
+3. Planifier les améliorations (shuri mode=todo)
 
 Alternatives :
 - "reverse doc" → Strange (16) : reconstitue TOUTE la documentation
@@ -334,24 +334,19 @@ the structured GODSPEED DIAGNOSTIC report.
 Do NOT propose actions, do NOT ask questions. Just scan and report."
 ```
 
-#### spec-writer (01) — Spécification
+#### shuri (01) — Pipeline documentation
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/01-spec-writer.md then follow its instructions
-to generate docs/spec.md for this project.
+Prompt: "Read agents/01-shuri.md then follow its instructions.
+Mode: [spec|todo|sync|convert|full]
+- spec : générer docs/spec.md
+- todo : générer docs/todo.md depuis docs/spec.md
+- sync : synchroniser CLAUDE.md + README.md
+- convert : convertir todo.md en format Monoboard Kanban
+- full : pipeline complet (spec → todo → sync)
 CONTEXTE PROJET: [bloc contexte]
 BRIEF UTILISATEUR: [résumé de l'idée, cible, scope, features prioritaires]"
-```
-
-#### todo-generator (02) — Planification
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/02-todo-generator.md then follow its instructions
-to generate prioritized docs/todo.md from docs/spec.md
-with complexity estimates and dependencies.
-CONTEXTE PROJET: [bloc contexte]"
 ```
 
 #### task-runner (04) — Implémentation
@@ -368,13 +363,15 @@ CONTEXTE PROJET: [bloc contexte]"
 
 Les audits sont **indépendants** — les lancer en parallèle quand plusieurs sont demandés.
 
-#### code-auditor (05) — Qualité code
+#### vision (05) — Audit code & simplification
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/05-code-auditor.md then follow its instructions
-to perform a full code audit.
-Generate report in docs/audits/audit-code-YYYYMMDD.md.
+Prompt: "Read agents/05-vision.md then follow its instructions.
+Mode: [audit|simplify|full]
+- audit : audit code 8 dimensions, score /10 → docs/audits/audit-code-YYYYMMDD.md
+- simplify : audit complexité + simplification via /simplify
+- full : audit puis simplification selon findings
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
@@ -469,14 +466,17 @@ to fix: [description de l'erreur / numéro issue GitHub].
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
-#### code-simplifier (17) — Simplification
+#### agamotto (17) — Reverse design system
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/17-code-simplifier.md then follow its instructions
-to audit code complexity and propose simplifications.
+Prompt: "Read agents/17-agamotto.md then follow its instructions
+to reconstitute design tokens, components, patterns, guidelines
+from Figma (MCP), Pencil (.pen), or local tokens → docs/design-system/.
 CONTEXTE PROJET: [bloc contexte]"
 ```
+
+> Note : la simplification de code est gérée par **vision (05) mode=simplify**.
 
 #### brique (15-frontend/01) — Design → Code
 
@@ -490,12 +490,12 @@ CONTEXTE PROJET: [bloc contexte]"
 
 ### Sous-agents d'intégration
 
-#### sync-local (03) — Sync documentation locale
+#### shuri (01) mode=sync — Sync documentation locale
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/03-sync-local.md then follow its instructions
-to synchronize all local documentation: docs/spec.md, CLAUDE.md, README.md.
+Prompt: "Read agents/01-shuri.md then follow its instructions in mode=sync
+to synchronize all local documentation: CLAUDE.md, README.md from spec/todo.
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
@@ -509,23 +509,14 @@ Push docs/spec.md to Notion, push docs/todo.md tasks to Linear.
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
-#### notion-importer (21) — Import Notion
+#### bifrost (21) — Notion bridge
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/21-notion-importer.md then follow its instructions
-to import from Notion page: [URL ou description].
-Generate spec_notion.md + todo_notion.md in docs/.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### beetlejuice (37) — Markdown → Notion
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/37-beetlejuice.md then follow its instructions
-to transform Markdown files into Notion database.
-Source: [fichiers markdown]. Target: [workspace Notion].
+Prompt: "Read agents/21-bifrost.md then follow its instructions.
+Mode: [import|export]
+- import : Notion → Local (docs/imports/spec_notion.md + todo_notion.md)
+- export : Markdown → Notion QA database with User Stories
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
@@ -560,21 +551,16 @@ CONTEXTE PROJET: [bloc contexte]"
 
 ### Sous-agents utilitaires
 
-#### context-generator (09)
+#### friday (09) — Docs manager
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/09-context-generator.md then follow its instructions
-to generate docs/context.md snapshot (15K chars max).
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### documentalist (13)
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/13-documentalist.md then follow its instructions
-to organize, clean and validate /docs folder.
+Prompt: "Read agents/09-friday.md then follow its instructions.
+Mode: [context|audit|organize|clean|frontmatter|index|health]
+- context : génère docs/context.md snapshot (15K chars max)
+- organize : réorganise /docs par catégories
+- clean : supprime doublons et fichiers obsolètes
+- health : score santé de la documentation
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
@@ -587,11 +573,11 @@ to estimate hosting costs. Compare providers.
 CONTEXTE PROJET: [bloc contexte]"
 ```
 
-#### kanban-converter (33) — Conversion format Kanban
+#### shuri (01) mode=convert — Conversion format Kanban
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/33-kanban-converter.md then follow its instructions
+Prompt: "Read agents/01-shuri.md then follow its instructions in mode=convert
 to convert docs/todo.md to Monoboard Kanban format.
 CONTEXTE PROJET: [bloc contexte]"
 ```
@@ -652,7 +638,7 @@ CONTEXTE PROJET: [bloc contexte]"
 ### Phase 2 : Spécification
 
 1. Annoncer : "Je lance la spécification."
-2. Lancer **spec-writer** (voir Registre ci-dessus) avec le brief utilisateur
+2. Lancer **shuri mode=spec** (voir Registre ci-dessus) avec le brief utilisateur
 3. Valider avec l'utilisateur :
 
 ```
@@ -669,7 +655,7 @@ Options :
 ### Phase 3 : Planification
 
 1. Annoncer : "Je lance la planification."
-2. Lancer **todo-generator** (voir Registre) avec le CONTEXTE PROJET
+2. Lancer **shuri mode=todo** (voir Registre) avec le CONTEXTE PROJET
 3. Présenter le résultat :
 
 ```
@@ -767,11 +753,11 @@ Lancer chaque audit sélectionné via son pattern d'invocation (voir Registre).
 
 ```
 PARALLÈLE (indépendants, même CONTEXTE PROJET) :
-  code-auditor (05)      ─┐
-  perf-auditor (07)       │
-  a11y-auditor (06)       ├── Lancés simultanément
-  seo-auditor (32)        │
-  visual-auditor (35)    ─┘
+  vision (05) mode=audit         ─┐
+  perf-auditor (07)               │
+  a11y-auditor (06)               ├── Lancés simultanément
+  seo-auditor (32)                │
+  visual-auditor (15-frontend/03)─┘
 ```
 
 Si "audit complet" : lancer les 5 audits ci-dessus en parallèle + frontend-qa si projet web.
@@ -796,9 +782,9 @@ Voulez-vous que je lance robocop pour corriger les issues critiques ?
 
 ### Phase 6 : Synchronisation (ordre strict)
 
-> **Ordre important** : toujours sync-local AVANT brigitte. Les docs locales doivent être à jour avant de pousser vers les outils externes.
+> **Ordre important** : toujours sync local AVANT brigitte. Les docs locales doivent être à jour avant de pousser vers les outils externes.
 
-**Étape 1** — Lancer **sync-local** (03) pour mettre à jour docs/spec.md, CLAUDE.md, README.md
+**Étape 1** — Lancer **shuri (01) mode=sync** pour mettre à jour CLAUDE.md, README.md
 
 **Étape 2** — Proposer la synchronisation externe :
 
@@ -814,7 +800,7 @@ Synchroniser avec vos outils externes ?
 **Étape 3** — Si l'utilisateur choisit 1-3, lancer **brigitte** (24) selon le choix
 
 > **Distinction** :
-> - `sync-local` (03) = docs LOCALES uniquement (spec.md, CLAUDE.md, README.md)
+> - `shuri (01) mode=sync` = docs LOCALES uniquement (CLAUDE.md, README.md)
 > - `brigitte` (24) = sync EXTERNE bidirectionnelle (Notion, Linear) + communications
 
 ### Phase 7 : Finalisation
@@ -879,7 +865,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "synchro" / "pousse sur Notion" / "update Linear" | **Sync** | Lancer brigitte |
 | "checkpoint" / "on commit" / "wrap up" / "c'est bon" / "fin de session" / "je ferme" | **Checkpoint** | Lancer 2b3 — routine de fin de session (vérif + docs + todo + simplification + commit) |
 | "optimize claude.md" / "audit claude.md" / "claude.md" | **Optimize** | Lancer claude-md-optimizer (42) — audit et optimisation CLAUDE.md |
-| "convertir todo" / "format kanban" / "monoboard" / "kanban convert" | **Convert** | Lancer kanban-converter (33) — convertir todo.md en format Monoboard |
+| "convertir todo" / "format kanban" / "monoboard" / "kanban convert" | **Convert** | Lancer shuri mode=convert (01) — convertir todo.md en format Monoboard |
 | "todo check" / "vérifier todo" / "état du kanban" | **Todo Check** | Relire docs/todo.md → afficher stats colonnes kanban + proposer conversion si format legacy |
 | "c'est nul" / "sois honnête" / "roast" / "critique" | **Roast** | Lancer astride mode=roast |
 | "astride" / "snob" / "avis d'expert" | **Review snob** | Lancer astride mode=review |
@@ -917,32 +903,32 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 
 | Commande | Agent | Action |
 |----------|-------|--------|
-| `spec` | spec-writer (01) | Générer/regénérer docs/spec.md |
-| `todo` | todo-generator (02) | Générer/regénérer docs/todo.md |
+| `spec` | shuri (01) mode=spec | Générer/regénérer docs/spec.md |
+| `todo` | shuri (01) mode=todo | Générer/regénérer docs/todo.md |
 | `fix` | robocop (11) | Fixer erreurs |
-| `audit` | code-auditor (05) | Audit code |
+| `audit` | vision (05) mode=audit | Audit code |
 | `audit perf` | perf-auditor (07) | Audit performance |
 | `audit a11y` | a11y-auditor (06) | Audit accessibilité |
 | `audit seo` | seo-auditor (32) | Audit SEO & GEO |
-| `audit visual` | visual-auditor (35) | Audit visuel |
-| `audit bo` | backoffice-auditor (39) | Audit Back Office |
+| `audit visual` | visual-auditor (15-frontend/03) | Audit visuel |
+| `audit bo` | backoffice-auditor (15-frontend/04) | Audit Back Office |
 | `audit all` | tous les auditeurs | Audit complet parallélisé |
 | `sync` | brigitte (24) | Sync Notion/Linear |
 | `ship` | blackemperor (18) mode=ship | Livraison complète |
 | `gogogo` | blackemperor (18) | Mode turbo express |
-| `simplify` | code-simplifier (17) | Simplifier le code |
-| `design` | brique (14) | Figma/HTML → shadcn/ui |
-| `qa` | frontend-qa (16) | QA frontend |
+| `simplify` | vision (05) mode=simplify | Simplifier le code |
+| `design` | brique (15-frontend/01) | Figma/HTML → shadcn/ui |
+| `qa` | frontend-qa (15-frontend/02) | QA frontend |
 | `costs` | picsou (26) | Estimation coûts hébergement |
 | `apple` | steve (27) | API + SwiftUI |
 | `migrate` | ranma (31) | Planifier migration |
 | `marketing` | marketing-maestro (36) | Marketing showcase |
-| `svg` | svg-analyzer (28) | Maquettes SVG |
-| `pencil` | pencil-generator (33) | Next.js → Pencil |
+| `svg` | svg-analyzer (15-frontend/05) | Maquettes SVG |
+| `pencil` | pencil-generator (15-frontend/06) | Next.js → Pencil |
 | `optimize claude` | claude-md-optimizer (42) | Audit + optimisation CLAUDE.md |
-| `convert` / `monoboard` | kanban-converter (33) | Convertir todo.md en format Monoboard |
-| `notion import` | notion-importer (21) | Import depuis Notion |
-| `md to notion` | beetlejuice (37) | Markdown → Notion |
+| `convert` / `monoboard` | shuri (01) mode=convert | Convertir todo.md en format Monoboard |
+| `notion import` | bifrost (21) mode=import | Import depuis Notion |
+| `md to notion` | bifrost (21) mode=export | Markdown → Notion QA |
 | `astride` | astride (40) | Revue de code snob |
 | `checkpoint` | 2b3 (08) | Routine fin de session : vérif + docs + todo + simplify + commit |
 | `roast` | astride (40) mode=roast | Critique sans filtre |
@@ -966,16 +952,18 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 
 | Catégorie | Agents |
 |-----------|--------|
-| **Pipeline principal** | godspeed (00), spec-writer (01), todo-generator (02), task-runner (04) |
-| **Audits** | code-auditor (05), a11y-auditor (06), perf-auditor (07), frontend-qa (16), seo-auditor (32), visual-auditor (35), backoffice-auditor (39) |
-| **Développement** | robocop (11), brique (14), code-simplifier (17) |
-| **Orchestrateurs** | blackemperor (18), steve (27), marketing-maestro (36) |
-| **Intégrations** | sync-local (03), brigitte (24), notion-importer (21), beetlejuice (37) |
-| **Utilitaires** | context-generator (09), documentalist (13), picsou (26), kanban-converter (33), ranma (31), svg-analyzer (28), pencil-generator (33) |
-| **Analyseurs** | analyze:nuxt, analyze:next, analyze:astro, analyze:swiftui, analyze:spip (10) |
+| **Pipeline docs** | godspeed (00), shuri (01) [spec/todo/sync/convert/full], task-runner (04) |
+| **Audits code** | vision (05) [audit/simplify/full], a11y-auditor (06), perf-auditor (07), seo-auditor (32) |
+| **Audits frontend** | frontend-qa (15-frontend/02), visual-auditor (15-frontend/03), backoffice-auditor (15-frontend/04) |
+| **Développement** | robocop (11), brique (15-frontend/01), agamotto (17) |
+| **Orchestrateurs** | blackemperor (18), steve (27), bill (44), marketing-maestro (36), sargeras (45) |
+| **Intégrations** | bifrost (21) [import/export], brigitte (24) |
+| **Utilitaires** | friday (09) [context/organize/health], picsou (26), ranma (31), svg-analyzer (15-frontend/05), pencil-generator (15-frontend/06) |
+| **Analyseurs** | analyze:nuxt, analyze:next, analyze:astro, analyze:swiftui, analyze:spip (10-analyze/) |
 | **Checkpoint** | 2b3 (08) |
 | **Hygiène** | gandalf (34), sensei (38) |
-| **Reality Check** | astride (40) |
+| **Reality Check** | astride (40), rodin (46) |
+| **Autres** | amiral (41), claude-md-optimizer (42), tools-checker (43), strange (16), bifrost (21), obsidian-vault (39), project-decomposer (35) |
 
 ---
 
@@ -1135,13 +1123,13 @@ Options :
 | Agent échoué | Bloquant ? | Recovery |
 |-------------|-----------|----------|
 | **godspeed** (00) | Oui | Créer un diagnostic minimal manuellement (stack + état) |
-| **spec-writer** (01) | Oui | Proposer spec minimale ou relancer avec moins de fichiers |
-| **todo-generator** (02) | Non | Continuer sans todo, le créer manuellement plus tard |
-| **code-auditor** (05) | Non | Sauter l'audit code, les autres audits restent valides |
+| **shuri** (01) mode=spec | Oui | Proposer spec minimale ou relancer avec moins de fichiers |
+| **shuri** (01) mode=todo | Non | Continuer sans todo, le créer manuellement plus tard |
+| **vision** (05) mode=audit | Non | Sauter l'audit code, les autres audits restent valides |
 | **perf/a11y-auditor** | Non | Sauter l'audit, noter dans le rapport |
 | **robocop** (11) | Non | Signaler, proposer debug manuel |
 | **task-runner** (04) | Non | Marquer la tâche comme bloquée, passer à la suivante |
-| **sync-local** (03) | Non | Docs pas à jour, continuer — sync manuellement plus tard |
+| **shuri** (01) mode=sync | Non | Docs pas à jour, continuer — sync manuellement plus tard |
 | **brigitte** (24) | Non | Sync externe échouée, continuer localement |
 
 ### Scope creep détecté
@@ -1169,48 +1157,58 @@ Si l'utilisateur demande "help" :
 ```
 Bruce - Agents ulk Disponibles
 
-DOCUMENTATION
-  spec-writer       Générer docs/spec.md
-  todo-generator    Générer docs/todo.md
-  sync-local        Synchroniser docs locales
-  context-generator Générer docs/context.md
-  documentalist     Organiser /docs
+PIPELINE DOCUMENTATION (shuri)
+  spec              Générer docs/spec.md
+  todo              Générer docs/todo.md
+  sync              Synchroniser CLAUDE.md + README.md
+  convert           Convertir todo.md en format Monoboard Kanban
+  full              Pipeline complet (spec → todo → sync)
+
+DOCUMENTATION AVANCÉE
+  friday            Context snapshot + organisation /docs
+  strange (16)      Reverse doc — reconstitue 6 docs depuis le code
 
 DÉVELOPPEMENT
-  task-runner       Exécuter les tâches
-  robocop           Fixer les erreurs
-  code-simplifier   Simplifier le code
-  brique            Figma OU HTML → shadcn/ui
+  task-runner (04)  Exécuter les tâches
+  robocop (11)      Fixer les erreurs
+  simplify          Simplifier le code (vision mode=simplify)
 
-AUDITS
-  code-auditor      Qualité du code
-  perf-auditor      Performance
-  a11y-auditor      Accessibilité
-  frontend-qa       UX/UI (full, landing, shadcn)
-  seo-auditor       SEO & GEO
-  visual-auditor    Audit visuel (Chrome DevTools)
-  backoffice-auditor Cohérence Back Office
+AUDITS CODE
+  audit             vision (05) — Qualité code 8 dimensions
+  audit perf        perf-auditor (07) — Performance
+  audit a11y        a11y-auditor (06) — Accessibilité WCAG
+  audit seo         seo-auditor (32) — SEO & GEO
+  audit all         Audit complet parallélisé
+
+AUDITS FRONTEND
+  qa                frontend-qa — UX/UI (full, landing, shadcn)
+  audit visual      visual-auditor — Audit visuel (Chrome DevTools)
+  audit bo          backoffice-auditor — Cohérence Back Office
+  design            brique — Figma/HTML → shadcn/ui
+  svg               svg-analyzer — React/Next.js → SVG
+  pencil            pencil-generator — Next.js → Pencil
 
 ORCHESTRATEURS
-  blackemperor      4 modes: audit, legacy, release, ship
-  steve             API mobile + SwiftUI
+  blackemperor (18) 4 modes: audit, legacy, release, ship
+  sargeras (45)     Audit omniscient 10 axes
+  steve (27)        API mobile + SwiftUI
+  bill (44)         Android Kotlin/Compose → Play Store
   marketing-maestro Marketing showcase
 
 INTÉGRATIONS
-  brigitte          Notion/Linear + communications
-  notion-importer   Import Notion
-  beetlejuice       Markdown → Notion
+  brigitte (24)     Notion/Linear + communications
+  notion import     bifrost mode=import — Import Notion
+  md to notion      bifrost mode=export — Markdown → Notion QA
 
 UTILITAIRES
-  picsou            Estimation coûts hébergement
-  kanban-converter  Convertir todo.md en format Monoboard Kanban
-  ranma             Planifier migration
-  pencil-generator  Next.js → Pencil
-  svg-analyzer      React/Next.js → SVG
+  costs / picsou    Estimation coûts hébergement
+  migrate / ranma   Planifier migration
+  agamotto (17)     Reverse design system
 
 HYGIÈNE & APPRENTISSAGE
   gandalf           Context guardian
   sensei            Mode explicatif
+  checkpoint / 2b3  Fin de session : vérif + docs + commit
 
 ANALYSEURS
   analyze:nuxt      Nuxt 3/4
