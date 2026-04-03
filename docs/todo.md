@@ -21,7 +21,6 @@ spec: docs/spec.md
 
 ## Todo
 
-- [ ] #ULK-021 [P2] Finaliser packages/status-board — dashboard local de suivi projet #packages #effort-XL
 - [x] #ULK-022 [P2] Compléter couverture de tests (>80% sur packages/core) #tests #effort-M <!--done:2026-04-03-->
 - [ ] #ULK-041 [P3] Bridge JS↔Swift finalisé — schemas + implémentation #native #effort-XXL
 
@@ -34,6 +33,7 @@ spec: docs/spec.md
 
 ## Done
 
+- [x] #ULK-021 [P2] Finaliser packages/status-board — dashboard local de suivi projet #packages #effort-XL <!--done:2026-04-03-->
 - [x] #ULK-023 [P2] Bundle Frontend — agents/bundles/frontend.md <!--done:2026-04-03-->
 - [x] #ULK-024 [P2] Bundle Backend — agents/bundles/backend.md <!--done:2026-04-03-->
 - [x] #ULK-025 [P2] Bundle Mobile — agents/bundles/mobile.md <!--done:2026-04-03-->
