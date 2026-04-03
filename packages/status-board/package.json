@@ -1,0 +1,19 @@
+{
+  "name": "@ulk/status-board",
+  "version": "0.1.0",
+  "description": "Unified CLI dashboard for ulk project tracking — parses todo.md + spec.md via @ulk/core",
+  "type": "module",
+  "main": "./src/index.js",
+  "bin": {
+    "ulk-status": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test tests/",
+    "dashboard": "node src/cli.js dashboard",
+    "json": "node src/cli.js json",
+    "summary": "node src/cli.js summary"
+  },
+  "license": "MIT",
+  "author": "izo"
+}
