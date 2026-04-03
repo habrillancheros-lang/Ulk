@@ -9,10 +9,7 @@ spec: docs/spec.md
 
 ## Backlog
 
-- [ ] #ULK-010 [P1] Réduire CLAUDE.md (>200 lignes → <120) via claude-md-optimizer #docs #effort-S
 - [ ] #ULK-011 [P1] Finaliser packages/core — TypeScript parser, types, GitHub client #packages #effort-L
-- [ ] #ULK-012 [P1] Documenter conventions de création d'agents (agents-authoring.md) #agents #docs #effort-S
-- [ ] #ULK-013 [P1] Vérifier cohérence numérotation agents (trous dans la séquence) #agents #effort-XS
 - [ ] #ULK-020 [P2] Compresser ulk.png (1.8MB → < 200KB) #assets #effort-XS
 - [ ] #ULK-021 [P2] Finaliser packages/status-board — dashboard local de suivi projet (bloqué: ULK-011) #packages #effort-XL
 - [ ] #ULK-022 [P2] Compléter couverture de tests (>80% sur packages/core) #tests #effort-M
@@ -31,7 +28,9 @@ spec: docs/spec.md
 
 ## Todo
 
+
 ## In Progress
+
 
 ## Blocked
 
@@ -55,6 +54,9 @@ spec: docs/spec.md
 - [x] #ULK-D10 [P2] Site GitHub Pages avec référence des commandes #site
 - [x] #ULK-D11 [P3] Générateur de documentation cheatheet/ (Node.js, zéro dépendance) #docs
 - [x] #ULK-D12 [P3] Agent Obsidian-vault (39) — docs → vault Obsidian #agents
+- [x] #ULK-013 [P1] Vérifier cohérence numérotation agents — trous documentés, prochain: 47 <!--done:2026-04-03-->
+- [x] #ULK-012 [P1] Documenter conventions agents-authoring.md — frontmatter, modèles, mémoire <!--done:2026-04-03-->
+- [x] #ULK-010 [P1] Réduire CLAUDE.md (222 → 68 lignes) via claude-md-optimizer <!--done:2026-04-03-->
 
 %% kanban:settings
 {

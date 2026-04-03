@@ -2,52 +2,90 @@
 paths:
   - "agents/**/*.md"
   - "commands/**/*.md"
+  - ".claude/agents/*.md"
 ---
 
 # Agent Authoring Rules
 
-## Frontmatter Format
+## Frontmatter obligatoire
 
 ```yaml
 ---
-name: agent-name
-description: Brief description of what this agent does
-tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
-model: opus
+name: agent-name                    # Identifiant court (pas d'espaces)
+type: custom-command                # Toujours custom-command pour les agents/
+description: |                      # Description complète — utilisée par Claude Code
+  Ce que fait l'agent, quand l'invoquer,
+  mots-clés de détection.
+tools: Read, Glob, Grep, Bash, Write, Task, AskUserQuestionTool
+model: opus                         # opus = orchestrateurs/analyse complexe, sonnet = tâches focalisées
+invocation: /ulk:name or "name" or "trigger phrase"
 ---
 ```
 
-## Agent Conventions
+**Champs optionnels :**
+- `memory: local` — uniquement pour les subagents `.claude/agents/` (persistent memory)
+- `isolation: worktree` — si l'agent doit travailler en worktree isolé
 
-- Use `AskUserQuestionTool` for interactive information gathering
-- Pattern detection (Swift, Nuxt, Laravel, WordPress, SPIP, etc.) should drive agent behavior
-- Announce phases clearly ("Phase 1: Exploration", "Phase 2: Questions", etc.)
-- Never generate content without sufficient information gathering
-- Use `model: opus` for orchestrators and complex analysis, `model: sonnet` for focused tasks
+## Conventions
 
-## Memory-Enabled Agents
+- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **47**.
+  Trous existants (historiques, ne pas réutiliser) : 02-03, 12-14, 19-20, 22-23, 28-30, 33, 37.
+- **Sous-dossiers** : `agents/10-analyze/` (analyseurs stack), `agents/15-frontend/` (frontend)
+- **Phases** : annoncer clairement ("Phase 1 : Exploration", "Phase 2 : Questions", etc.)
+- **Ne jamais générer** de contenu sans collecte d'information suffisante
+- **Pattern detection** (Swift, Nuxt, Next.js, SPIP…) doit driver le comportement
+- **AskUserQuestionTool** pour la collecte interactive
 
-5 agents use persistent memory (`.claude/agents/` with `memory: local`):
+## Modèle à choisir
 
-| Agent | Memory Key | Persists |
-|-------|-----------|----------|
-| **bruce** | `bruce_project_state` | Project state, stack, last/next task, user preferences |
-| **godspeed** | `godspeed_cache` | Diagnostic cache (expires on new commit) |
-| **gandalf** | `gandalf_last_check` | Context %, alerts, zone, recommendations |
-| **task-runner** | `taskrunner_metrics` | Velocity metrics, category adjustments, recurring blockers |
-| **2b3** | `checkpoint_patterns` | Recurring issues (lint, console.logs), simplification success rate |
+| `model: opus` | `model: sonnet` |
+|---------------|----------------|
+| Orchestrateurs (bruce, blackemperor) | Tâches focalisées (2b3, godspeed) |
+| Analyse complexe multi-fichiers | Checkpoint, diagnostic rapide |
+| Génération de specs/plans | Lint, type-check, commit |
 
-## Shared Protocols
+## Agents avec mémoire persistante (`.claude/agents/`)
 
-- `agents/_shared/base-rules.md` — Core conventions, formats, scoring
-- `agents/_shared/update-protocol.md` — Incremental document updates (never full rewrites)
-- `agents/_shared/context-protocol.md` — Inter-agent context passing (skip reconnaissance)
-- `agents/_shared/agent-teams.md` — Parallel work coordination
+7 agents utilisent `memory: local` — état inter-sessions dans `~/.claude/agent-memory-local/<agent>/` :
 
-## Monoboard Kanban Format
+| Agent | Clé mémoire | Persiste |
+|-------|-------------|---------|
+| **bruce** | `bruce_project_state` | État projet, stack, dernière/prochaine tâche, préférences |
+| **godspeed** | `godspeed_cache` | Cache diagnostic (expire au prochain commit) |
+| **gandalf** | `gandalf_last_check` | Contexte %, alertes, zone, recommandations |
+| **task-runner** | `taskrunner_metrics` | Vélocité, ajustements catégorie, blocages récurrents |
+| **2b3** | `checkpoint_patterns` | Issues récurrentes, taux succès simplification |
+| **steve** | `steve_project_state` | Décisions API, plateformes cibles, signing, phases |
+| **bill** | `bill_project_state` | Stack web, source API, form factors Android, phases |
 
-All todo.md files use Monoboard Kanban format:
-- Frontmatter: `kanban-plugin: board`
-- Columns: Backlog, Todo, In Progress, Blocked, Done
-- Task IDs: `#PREFIX-NNN` (e.g., `#A001`, `#PERF-001`)
-- Inline tags: effort, zone
+## Protocoles partagés (`agents/_shared/`)
+
+- `base-rules.md` — conventions de base, formats, scoring
+- `update-protocol.md` — mises à jour incrémentales (jamais de réécriture complète)
+- `context-protocol.md` — passage de contexte inter-agents (économise 3-10K tokens)
+- `agent-teams.md` — coordination parallèle
+- `cli-tools-protocol.md` — priorité CLI > MCP
+
+## Format todo.md (Monoboard Kanban)
+
+```markdown
+---
+kanban-plugin: board
+project: Nom du Projet
+---
+
+## Backlog
+- [ ] #PREFIX-NNN [P1] Description #tag #effort-S
+
+## Todo
+## In Progress
+## Blocked
+## Done
+
+%% kanban:settings
+{"kanban-plugin": "board", "monoboard-background-gradient": "retroFuture"}
+%%
+```
+
+Priorités : P0 (critique), P1 (élevée), P2 (moyenne), P3 (faible).
+Efforts : XS (<30min), S (1-2h), M (2-4h), L (4-8h), XL (1-2j), XXL (3-5j).
