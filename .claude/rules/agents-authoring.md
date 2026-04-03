@@ -29,8 +29,13 @@ invocation: /ulk:name or "name" or "trigger phrase"
 ## Conventions
 
 - **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **47**.
-  Trous existants (historiques, ne pas réutiliser) : 02-03, 12-14, 19-20, 22-23, 28-30, 33, 37.
-- **Sous-dossiers** : `agents/10-analyze/` (analyseurs stack), `agents/15-frontend/` (frontend)
+  Trous individuels (historiques, ne pas réutiliser) : 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37.
+  > Note : 12 n'est PAS un trou — `agents/12-test/` existe (agents de test).
+- **Sous-dossiers collections** (préfixes de groupe, namespace distinct des fichiers racine) :
+  `agents/10-analyze/` (analyseurs stack), `agents/11-deploy/` (déploiement),
+  `agents/12-test/` (tests), `agents/15-frontend/` (frontend)
+  > ⚠️ Collision documentée : `11-robocop.md` (fichier individuel) coexiste avec `11-deploy/` (dossier collection).
+  > Les dossiers collections utilisent leur propre namespace — robocop reste à 11, deploy reste en 11-deploy/.
 - **Phases** : annoncer clairement ("Phase 1 : Exploration", "Phase 2 : Questions", etc.)
 - **Ne jamais générer** de contenu sans collecte d'information suffisante
 - **Pattern detection** (Swift, Nuxt, Next.js, SPIP…) doit driver le comportement
