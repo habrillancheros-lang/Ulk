@@ -3,12 +3,14 @@ kanban-plugin: board
 project: ulk — AI Development Toolkit
 version: "3.0.1"
 updated: 2026-04-03
+enriched: 2026-04-03
 generated-by: shuri (mode=todo)
 spec: docs/spec.md
 ---
 
 ## Backlog
 
+- [ ] #ULK-014 [P1] Traiter update-ulk.md — analyse critique ulk non committée (intégrer dans docs/ ou supprimer) #docs #effort-XS
 - [ ] #ULK-011 [P1] Finaliser packages/core — TypeScript parser, types, GitHub client #packages #effort-L
 - [ ] #ULK-020 [P2] Compresser ulk.png (1.8MB → < 200KB) #assets #effort-XS
 - [ ] #ULK-021 [P2] Finaliser packages/status-board — dashboard local de suivi projet (bloqué: ULK-011) #packages #effort-XL
