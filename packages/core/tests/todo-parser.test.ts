@@ -234,4 +234,73 @@ kanban-plugin: board
     const result = parseTodoFile(content);
     expect(result.columns[0].items[0].blockedBy).toEqual(['ULK-001', 'ULK-002']);
   });
+
+  it('defaults priority to P2 when no [PX] tag is present', () => {
+    const content = `## Backlog
+
+- [ ] #TST-004 Task without priority`;
+    const result = parseTodoFile(content);
+    expect(result.columns[0].items[0].priority).toBe('P2');
+  });
+
+  it('parses [~] checkbox as in_progress status', () => {
+    const content = `## In Progress
+
+- [~] #TST-005 [P1] Task in progress`;
+    const result = parseTodoFile(content);
+    const item = result.columns[0].items[0];
+    expect(item.checked).toBe(false);
+    expect(item.status).toBe('in_progress');
+  });
+
+  it('parses [X] uppercase checkbox as done', () => {
+    const content = `## Backlog
+
+- [X] #TST-006 [P1] Uppercase checked`;
+    const result = parseTodoFile(content);
+    const item = result.columns[0].items[0];
+    expect(item.checked).toBe(true);
+    expect(item.status).toBe('done');
+  });
+
+  it('uses column status for unchecked items in In Progress column', () => {
+    const content = `## In Progress
+
+- [ ] #TST-007 [P1] Unchecked in in-progress column`;
+    const result = parseTodoFile(content);
+    expect(result.columns[0].items[0].status).toBe('in_progress');
+  });
+
+  it('uses Archive column status as done', () => {
+    const content = `## Archive
+
+- [x] #TST-008 [P3] Archived task`;
+    const result = parseTodoFile(content);
+    expect(result.columns[0].items[0].status).toBe('done');
+  });
+
+  it('handles custom column names not in the map', () => {
+    const content = `## Custom Column
+
+- [ ] #TST-009 [P2] Item in custom column`;
+    const result = parseTodoFile(content);
+    expect(result.columns[0].name).toBe('Custom Column');
+    expect(result.columns[0].items[0].status).toBe('pending');
+  });
+
+  it('ignores lines that do not match item pattern', () => {
+    const content = `## Backlog
+
+Some heading text
+- [ ] #TST-010 [P1] Valid item
+> A blockquote`;
+    const result = parseTodoFile(content);
+    expect(result.columns[0].items).toHaveLength(1);
+  });
+
+  it('handles file path argument', () => {
+    const content = `## Backlog`;
+    const result = parseTodoFile(content, 'custom/path/todo.md');
+    expect(result.path).toBe('custom/path/todo.md');
+  });
 });

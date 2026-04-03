@@ -10,11 +10,10 @@ spec: docs/spec.md
 
 ## Backlog
 
-- [ ] #ULK-020 [P2] Compresser ulk.png (1.8MB → < 200KB) #assets #effort-XS
 - [ ] #ULK-026 [P2] Blueprint SaaS (Next.js + Vercel + Neon) (bloqué: ULK-023 ULK-024) #blueprints #effort-L
 - [ ] #ULK-027 [P2] Blueprint Mobile — Steve + Bill workflow complet (bloqué: ULK-025) #blueprints #effort-L
 - [ ] #ULK-028 [P2] Blueprint Legacy Revival — ranma + blackemperor (bloqué: ULK-024) #blueprints #effort-L
-- [ ] #ULK-029 [P2] Optimiser ulk.png sur le site GitHub Pages (bloqué: ULK-020) #site #effort-XS
+- [ ] [P2] Optimiser ulk.png sur le site GitHub Pages (bloqué: ULK-020) #ULK-029 #site #effort-xs
 - [ ] #ULK-030 [P2] Mettre à jour CLI registry v2 (tools/cli-registry.json) #tools #effort-S
 - [ ] #ULK-040 [P3] SDK agents custom compatibles ulk (bloqué: ULK-021) #sdk #effort-XL
 - [ ] #ULK-042 [P3] Nested Agent Teams (si Claude Code supporte) #experimental #effort-L
@@ -23,13 +22,14 @@ spec: docs/spec.md
 ## Todo
 
 - [ ] #ULK-021 [P2] Finaliser packages/status-board — dashboard local de suivi projet #packages #effort-XL
-- [ ] #ULK-022 [P2] Compléter couverture de tests (>80% sur packages/core) #tests #effort-M
+- [x] #ULK-022 [P2] Compléter couverture de tests (>80% sur packages/core) #tests #effort-M <!--done:2026-04-03-->
 - [ ] #ULK-023 [P2] Bundle Frontend — brique + frontend-qa + visual-auditor #bundles #effort-M
 - [ ] #ULK-024 [P2] Bundle Backend — robocop + vision + perf-auditor #bundles #effort-M
 - [ ] #ULK-025 [P2] Bundle Mobile — steve + bill + agamotto #bundles #effort-M
 - [ ] #ULK-041 [P3] Bridge JS↔Swift finalisé — schemas + implémentation #native #effort-XXL
 
 ## In Progress
+
 
 ## Blocked
 
@@ -58,6 +58,7 @@ spec: docs/spec.md
 - [x] #ULK-013b [P1] Corriger cohérence agents — bruce refondé (13 refs obsolètes), trous corrigés (12≠gap), collision 11 documentée <!--done:2026-04-03-->
 - [x] #ULK-012 [P1] Documenter conventions agents-authoring.md — frontmatter, modèles, mémoire <!--done:2026-04-03-->
 - [x] #ULK-010 [P1] Réduire CLAUDE.md (222 → 68 lignes) via claude-md-optimizer <!--done:2026-04-03-->
+- [x] #ULK-020 [P2] Compresser ulk.png (748K → 179K) via pngquant <!--done:2026-04-03-->
 
 %% kanban:settings
 {
