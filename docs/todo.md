@@ -14,7 +14,7 @@ spec: docs/spec.md
 
 ## Todo
 
-- [ ] #ULK-040 [P3] SDK agents custom compatibles ulk #sdk #effort-XL
+- [x] #ULK-040 [P3] SDK agents custom compatibles ulk #sdk #effort-XL <!--done:2026-04-03-->
 - [ ] #ULK-041 [P3] Bridge JS↔Swift finalisé — schemas + implémentation #native #effort-XXL
 
 ## In Progress

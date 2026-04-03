@@ -1,0 +1,14 @@
+{
+  "name": "@ulk/sdk",
+  "version": "0.1.0",
+  "description": "CLI SDK for creating and validating custom ulk agents",
+  "type": "module",
+  "bin": {
+    "ulk-sdk": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "license": "MIT",
+  "author": "izo"
+}
