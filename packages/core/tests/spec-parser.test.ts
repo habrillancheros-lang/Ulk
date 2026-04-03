@@ -196,4 +196,92 @@ version: "1.0"
     expect(result.title).toBe('Test');
     expect(result.sections).toHaveLength(0);
   });
+
+  it('parses tags array via regex fallback when inArray path is not triggered', () => {
+    // The tags array in SAMPLE_SPEC uses the regex-based fallback (lines 69-76)
+    const content = `---
+title: Project
+tags:
+  - foo
+  - bar
+  - baz
+---
+
+# Project
+`;
+    const result = parseSpecFile(content);
+    expect(result.frontmatter.tags).toEqual(['foo', 'bar', 'baz']);
+  });
+
+  it('uses frontmatter title when no # heading is present', () => {
+    const content = `---
+title: From Frontmatter
+---
+
+## Section Only
+`;
+    const result = parseSpecFile(content);
+    expect(result.title).toBe('From Frontmatter');
+    expect(result.sections).toHaveLength(1);
+  });
+
+  it('handles deeply nested headings (h4)', () => {
+    const content = `## Top
+
+### Sub
+
+#### Deep
+
+Content here.`;
+    const result = parseSpecFile(content);
+    expect(result.sections).toHaveLength(1);
+    expect(result.sections[0].children).toHaveLength(1);
+    expect(result.sections[0].children[0].children).toHaveLength(1);
+    expect(result.sections[0].children[0].children[0].level).toBe(4);
+  });
+
+  it('handles multiple top-level ## sections without children', () => {
+    const content = `## Alpha
+
+Content A.
+
+## Beta
+
+Content B.
+
+## Gamma
+
+Content C.`;
+    const result = parseSpecFile(content);
+    expect(result.sections).toHaveLength(3);
+    expect(result.sections[0].content).toContain('Content A.');
+    expect(result.sections[1].title).toBe('Beta');
+    expect(result.sections[2].children).toHaveLength(0);
+  });
+
+  it('stores default file path when none is provided', () => {
+    const result = parseSpecFile('# Title');
+    expect(result.path).toBe('docs/spec.md');
+  });
+
+  it('handles frontmatter with quoted values', () => {
+    const content = `---
+title: "Quoted Title"
+status: 'draft'
+---
+
+`;
+    const result = parseSpecFile(content);
+    expect(result.frontmatter.title).toBe('Quoted Title');
+    expect(result.frontmatter.status).toBe('draft');
+  });
+
+  it('generates correct section IDs for special characters', () => {
+    const content = `## Section — With Dashes & Symbols!
+
+Content.`;
+    const result = parseSpecFile(content);
+    // toSectionId strips non-word/space/dash chars, replaces spaces with dashes
+    expect(result.sections[0].id).toMatch(/^section/);
+  });
 });
