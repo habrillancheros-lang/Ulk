@@ -93,6 +93,8 @@ agents/
 ```
 agents/15-frontend/
 ├── 00-orchestrateur.md        # Orchestrateur frontend unifie (point d'entree)
+│                              # Bundle Frontend : brique → frontend-qa → visual-auditor
+│                              # Invocation bundle : /ulk:frontend:bundle ou "bundle frontend"
 ├── 01-brique.md               # Figma OU HTML/Tailwind → shadcn/ui (React/Vue)
 ├── 02-frontend-qa.md          # Audit frontend unifie : full, landing page, shadcn deep
 ├── 03-visual-auditor.md       # Audit visuel via Chrome DevTools MCP
@@ -292,6 +294,8 @@ CLI : `claude --teammate-mode in-process`
 ### Frontend (15-frontend/)
 
 ```bash
+"bundle frontend" → 15-frontend/00              # Bundle : brique → frontend-qa → visual-auditor
+"/ulk:frontend:bundle" → 15-frontend/00         # Bundle Frontend (alias direct)
 "Audit frontend" → 15-frontend/02               # Frontend QA unifie
 "Audit visuel" → 15-frontend/03                 # Chrome DevTools MCP
 "Audit Back Office" → 15-frontend/04            # Coherence Next.js + Shadcn

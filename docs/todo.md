@@ -13,8 +13,8 @@ spec: docs/spec.md
 - [ ] #ULK-026 [P2] Blueprint SaaS (Next.js + Vercel + Neon) (bloqué: ULK-023 ULK-024) #blueprints #effort-L
 - [ ] #ULK-027 [P2] Blueprint Mobile — Steve + Bill workflow complet (bloqué: ULK-025) #blueprints #effort-L
 - [ ] #ULK-028 [P2] Blueprint Legacy Revival — ranma + blackemperor (bloqué: ULK-024) #blueprints #effort-L
-- [ ] [P2] Optimiser ulk.png sur le site GitHub Pages (bloqué: ULK-020) #ULK-029 #site #effort-xs
-- [ ] #ULK-030 [P2] Mettre à jour CLI registry v2 (tools/cli-registry.json) #tools #effort-S
+- [x] #ULK-029 [P2] ulk.png sur site GitHub Pages — auto via raw.githubusercontent.com <!--done:2026-04-03-->
+- [x] #ULK-030 [P2] CLI registry v2 — 28 outils, noms agents alignés, +bundletool +pngquant <!--done:2026-04-03-->
 - [ ] #ULK-040 [P3] SDK agents custom compatibles ulk (bloqué: ULK-021) #sdk #effort-XL
 - [ ] #ULK-042 [P3] Nested Agent Teams (si Claude Code supporte) #experimental #effort-L
 - [ ] #ULK-043 [P3] Dashboard local status-board v2 (bloqué: ULK-021 ULK-040) #packages #effort-XL
@@ -23,9 +23,6 @@ spec: docs/spec.md
 
 - [ ] #ULK-021 [P2] Finaliser packages/status-board — dashboard local de suivi projet #packages #effort-XL
 - [x] #ULK-022 [P2] Compléter couverture de tests (>80% sur packages/core) #tests #effort-M <!--done:2026-04-03-->
-- [ ] #ULK-023 [P2] Bundle Frontend — brique + frontend-qa + visual-auditor #bundles #effort-M
-- [ ] #ULK-024 [P2] Bundle Backend — robocop + vision + perf-auditor #bundles #effort-M
-- [ ] #ULK-025 [P2] Bundle Mobile — steve + bill + agamotto #bundles #effort-M
 - [ ] #ULK-041 [P3] Bridge JS↔Swift finalisé — schemas + implémentation #native #effort-XXL
 
 ## In Progress
@@ -37,6 +34,9 @@ spec: docs/spec.md
 
 ## Done
 
+- [x] #ULK-023 [P2] Bundle Frontend — agents/bundles/frontend.md <!--done:2026-04-03-->
+- [x] #ULK-024 [P2] Bundle Backend — agents/bundles/backend.md <!--done:2026-04-03-->
+- [x] #ULK-025 [P2] Bundle Mobile — agents/bundles/mobile.md <!--done:2026-04-03-->
 - [x] #ULK-014 [P1] Traiter update-ulk.md — intégré dans docs/analysis/update-ulk-2026-04.md <!--done:2026-04-03-->
 - [x] #ULK-011 [P1] Finaliser packages/core — TypeScript parser, types, GitHub client #packages #effort-L <!--done:2026-04-03-->
 - [x] #ULK-D01 [P0] Créer docs/spec.md v3.0.1 via Shuri #docs
