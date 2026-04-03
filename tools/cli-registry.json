@@ -1,6 +1,6 @@
 {
   "$schema": "../schemas/cli-registry.schema.json",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "tools": [
     {
       "id": "gh",
@@ -107,9 +107,10 @@
       },
       "replaces_mcp": null,
       "required_by": [
-        "brique",
-        "visual-auditor",
-        "frontend-qa"
+        "brique (15-frontend/01)",
+        "visual-auditor (15-frontend/03)",
+        "frontend-qa (15-frontend/02)",
+        "agamotto"
       ],
       "priority": "mcp-only",
       "category": "design",
@@ -127,8 +128,7 @@
       "replaces_mcp": "notion-mcp",
       "required_by": [
         "brigitte",
-        "notion-importer",
-        "beetlejuice"
+        "bifrost"
       ],
       "priority": "optional",
       "category": "project-management",
@@ -250,9 +250,10 @@
       },
       "replaces_mcp": "figma-mcp (partiel)",
       "required_by": [
-        "brique",
-        "frontend-qa",
-        "visual-auditor"
+        "brique (15-frontend/01)",
+        "frontend-qa (15-frontend/02)",
+        "visual-auditor (15-frontend/03)",
+        "agamotto"
       ],
       "priority": "recommended",
       "category": "design",
@@ -273,9 +274,9 @@
       },
       "replaces_mcp": null,
       "required_by": [
-        "brique",
-        "frontend-qa",
-        "backoffice-auditor"
+        "brique (15-frontend/01)",
+        "frontend-qa (15-frontend/02)",
+        "backoffice-auditor (15-frontend/04)"
       ],
       "priority": "recommended",
       "category": "ui",
@@ -341,8 +342,8 @@
       },
       "replaces_mcp": null,
       "required_by": [
-        "visual-auditor",
-        "frontend-qa"
+        "visual-auditor (15-frontend/03)",
+        "frontend-qa (15-frontend/02)"
       ],
       "priority": "optional",
       "category": "dev-tools",
@@ -354,12 +355,13 @@
     },
     {
       "id": "gemini",
-      "name": "Gemini CLI",
+      "name": "Gemini CLI (Google)",
       "command": "gemini",
       "check": "gemini --version",
       "install": {
+        "macos": "brew install gemini-cli",
         "global": "npm i -g @anthropic-ai/gemini-cli",
-        "note": "Agent concurrent. Utile pour multi-model orchestration et validation croisée."
+        "note": "Gemini CLI par Google. Agent concurrent, utile pour validation croisée multi-model."
       },
       "replaces_mcp": null,
       "required_by": [
@@ -426,9 +428,8 @@
       },
       "replaces_mcp": null,
       "required_by": [
-        "spec-writer",
-        "documentalist",
-        "context-generator"
+        "shuri",
+        "friday"
       ],
       "priority": "recommended",
       "category": "docs",
@@ -450,7 +451,7 @@
       },
       "replaces_mcp": null,
       "required_by": [
-        "documentalist",
+        "friday",
         "obsidian-vault"
       ],
       "priority": "optional",
@@ -493,9 +494,9 @@
       },
       "replaces_mcp": null,
       "required_by": [
-        "documentalist",
+        "friday",
         "obsidian-vault",
-        "todo-generator"
+        "shuri"
       ],
       "priority": "optional",
       "category": "docs",
@@ -543,7 +544,7 @@
       "required_by": [
         "brigitte",
         "bruce",
-        "documentalist"
+        "friday"
       ],
       "priority": "optional",
       "category": "productivity",
@@ -555,6 +556,67 @@
         "apple-notes-cli rm 'Sprint Review'",
         "apple-notes-cli add-folder 'HEYA'",
         "apple-notes-cli add-folder 'HEYA' 'Sprints'"
+      ]
+    },
+    {
+      "id": "coolify",
+      "name": "Coolify CLI",
+      "command": "coolify",
+      "check": "coolify --version",
+      "install": {
+        "macos": "brew install coollabsio/coolify/coolify",
+        "note": "Alternative moderne à Kubernetes pour déploiement VPS"
+      },
+      "required_by": [
+        "amiral"
+      ],
+      "priority": "optional",
+      "category": "deploy",
+      "examples": [
+        "coolify deploy --project myapp",
+        "coolify logs --service api"
+      ]
+    },
+    {
+      "id": "bundletool",
+      "name": "bundletool (Android AAB)",
+      "command": "bundletool",
+      "check": "bundletool version",
+      "install": {
+        "macos": "brew install bundletool",
+        "note": "Outil Google pour manipuler les Android App Bundles (.aab). Requis pour les builds Android."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "bill"
+      ],
+      "priority": "optional",
+      "category": "mobile",
+      "examples": [
+        "bundletool build-apks --bundle=app.aab --output=app.apks",
+        "bundletool install-apks --apks=app.apks",
+        "bundletool validate --bundle=app.aab"
+      ]
+    },
+    {
+      "id": "pngquant",
+      "name": "pngquant (PNG optimizer)",
+      "command": "pngquant",
+      "check": "pngquant --version",
+      "install": {
+        "macos": "brew install pngquant",
+        "linux": "apt install pngquant"
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "vision",
+        "perf-auditor"
+      ],
+      "priority": "optional",
+      "category": "dev-tools",
+      "examples": [
+        "pngquant --quality=65-80 --output out.png in.png",
+        "pngquant --force --ext .png --quality=65-80 *.png"
       ]
     }
   ]
