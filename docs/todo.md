@@ -1,0 +1,65 @@
+---
+kanban-plugin: board
+project: ulk — AI Development Toolkit
+version: "3.0.1"
+updated: 2026-04-03
+generated-by: shuri (mode=todo)
+spec: docs/spec.md
+---
+
+## Backlog
+
+- [ ] #ULK-010 [P1] Réduire CLAUDE.md (>200 lignes → <120) via claude-md-optimizer #docs #effort-S
+- [ ] #ULK-011 [P1] Finaliser packages/core — TypeScript parser, types, GitHub client #packages #effort-L
+- [ ] #ULK-012 [P1] Documenter conventions de création d'agents (agents-authoring.md) #agents #docs #effort-S
+- [ ] #ULK-013 [P1] Vérifier cohérence numérotation agents (trous dans la séquence) #agents #effort-XS
+- [ ] #ULK-020 [P2] Compresser ulk.png (1.8MB → < 200KB) #assets #effort-XS
+- [ ] #ULK-021 [P2] Finaliser packages/status-board — dashboard local de suivi projet (bloqué: ULK-011) #packages #effort-XL
+- [ ] #ULK-022 [P2] Compléter couverture de tests (>80% sur packages/core) #tests #effort-M
+- [ ] #ULK-023 [P2] Bundle Frontend — brique + frontend-qa + visual-auditor (bloqué: ULK-013) #bundles #effort-M
+- [ ] #ULK-024 [P2] Bundle Backend — robocop + vision + perf-auditor (bloqué: ULK-013) #bundles #effort-M
+- [ ] #ULK-025 [P2] Bundle Mobile — steve + bill + agamotto (bloqué: ULK-013) #bundles #effort-M
+- [ ] #ULK-026 [P2] Blueprint SaaS (Next.js + Vercel + Neon) (bloqué: ULK-023 ULK-024) #blueprints #effort-L
+- [ ] #ULK-027 [P2] Blueprint Mobile — Steve + Bill workflow complet (bloqué: ULK-025) #blueprints #effort-L
+- [ ] #ULK-028 [P2] Blueprint Legacy Revival — ranma + blackemperor (bloqué: ULK-024) #blueprints #effort-L
+- [ ] #ULK-029 [P2] Optimiser ulk.png sur le site GitHub Pages (bloqué: ULK-020) #site #effort-XS
+- [ ] #ULK-030 [P2] Mettre à jour CLI registry v2 (tools/cli-registry.json) #tools #effort-S
+- [ ] #ULK-040 [P3] SDK agents custom compatibles ulk (bloqué: ULK-011 ULK-021) #sdk #effort-XL
+- [ ] #ULK-041 [P3] Bridge JS↔Swift finalisé — schemas + implémentation (bloqué: ULK-011) #native #effort-XXL
+- [ ] #ULK-042 [P3] Nested Agent Teams (si Claude Code supporte) #experimental #effort-L
+- [ ] #ULK-043 [P3] Dashboard local status-board v2 (bloqué: ULK-021 ULK-040) #packages #effort-XL
+
+## Todo
+
+- [ ] #ULK-002 [P0] Générer docs/todo.md Monoboard Kanban depuis docs/spec.md #docs #effort-S
+
+## In Progress
+
+## Blocked
+
+- [ ] #ULK-021b [P2] packages/status-board — bloqué sur packages/core (ULK-011) #packages #effort-XL
+- [ ] #ULK-041b [P3] App macOS SwiftUI (34 fichiers Swift) — bloqué sur bridge JS↔Swift (ULK-041) #native #effort-XXL
+
+## Done
+
+- [x] #ULK-D01 [P0] Créer docs/spec.md v3.0.1 via Shuri #docs
+- [x] #ULK-D02 [P0] Ajouter agent Rodin (46) — interlocuteur socratique #agents
+- [x] #ULK-D03 [P0] Ajouter agent Sargeras (45) — audit omniscient 10 axes #agents
+- [x] #ULK-001 [P0] Merger fix/update-agent-invocation-paths → main — commit 97e0947 <!--done:2026-04-03-->
+- [x] #ULK-000 [P0] Stabiliser branche fix/update-agent-invocation-paths <!--done:2026-04-03-->
+- [x] #ULK-D04 [P1] Fix chemins invocation agents /ulk:agents:* → /ulk:* #agents
+- [x] #ULK-D05 [P1] Installer agents au niveau root (suppression field skills) #agents
+- [x] #ULK-D06 [P2] Registre CLI v1 — 33 outils référencés #tools
+- [x] #ULK-D07 [P2] 12+ skills CLI custom installés (ulk-*/) #skills
+- [x] #ULK-D08 [P2] 7 subagents persistants .claude/agents/ avec memory: local #agents
+- [x] #ULK-D09 [P2] Protocoles partagés — 8 fichiers _shared/ #agents
+- [x] #ULK-D10 [P2] Site GitHub Pages avec référence des commandes #site
+- [x] #ULK-D11 [P3] Générateur de documentation cheatheet/ (Node.js, zéro dépendance) #docs
+- [x] #ULK-D12 [P3] Agent Obsidian-vault (39) — docs → vault Obsidian #agents
+
+%% kanban:settings
+{
+  "kanban-plugin": "board",
+  "monoboard-background-gradient": "retroFuture"
+}
+%%
