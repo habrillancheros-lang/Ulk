@@ -6,6 +6,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { scanAgents } from './agent-scanner.js';
 
 // Import compiled @ulk/core (relative path — zero npm dependencies)
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -49,6 +50,7 @@ export function collectProjectData(projectRoot) {
     todo: null,
     spec: null,
     metrics: null,
+    agents: null,
   };
 
   // Parse todo.md
@@ -69,6 +71,9 @@ export function collectProjectData(projectRoot) {
   if (result.todo) {
     result.metrics = computeMetrics(result.todo, result.spec);
   }
+
+  // Scan agents (v2)
+  result.agents = scanAgents(root);
 
   return result;
 }

@@ -10,11 +10,9 @@ spec: docs/spec.md
 
 ## Backlog
 
-- [ ] #ULK-043 [P3] Dashboard local status-board v2 (bloqué: ULK-040) #packages #effort-XL
 
 ## Todo
 
-- [x] #ULK-040 [P3] SDK agents custom compatibles ulk #sdk #effort-XL <!--done:2026-04-03-->
 - [ ] #ULK-041 [P3] Bridge JS↔Swift finalisé — schemas + implémentation #native #effort-XXL
 
 ## In Progress
@@ -27,6 +25,8 @@ spec: docs/spec.md
 
 ## Done
 
+- [x] #ULK-043 [P3] Dashboard local status-board v2 — section AGENTS, @ulk/sdk integration #packages #effort-XL <!--done:2026-04-04-->
+- [x] #ULK-040 [P3] SDK agents custom compatibles ulk #sdk #effort-XL <!--done:2026-04-03-->
 - [x] #ULK-030 [P2] CLI registry v2 — 28 outils, noms agents alignés, +bundletool +pngquant <!--done:2026-04-03-->
 - [x] #ULK-029 [P2] ulk.png sur site GitHub Pages — auto via raw.githubusercontent.com <!--done:2026-04-03-->
 - [x] #ULK-028 [P2] Blueprint Legacy Revival — agents/blueprints/legacy-revival.md <!--done:2026-04-03-->
