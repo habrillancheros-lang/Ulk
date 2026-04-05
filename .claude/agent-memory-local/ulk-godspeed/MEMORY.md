@@ -1,0 +1,12 @@
+## godspeed_cache
+- date: 2026-04-03T00:00:00Z
+- last_commit: c7c343a19eeec48684fa4b2783fbb60b130af94f
+- modified_files: 2
+- state: LEGACY
+- stack: js (Node/Bun monorepo, no framework)
+- todo_stats:
+  - total: 0
+  - done: 0
+  - p0_remaining: 0
+  - format: none
+  - columns: { backlog: 0, todo: 0, in_progress: 0, blocked: 0, done: 0 }
