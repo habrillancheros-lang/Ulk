@@ -8,14 +8,17 @@ paths:
 
 ## Status Board (`packages/status-board/`)
 
+Zero-dependency CLI dashboard using @ulk/core parsers. No npm install needed.
+
 ```bash
-cd packages/status-board
-npm install
-npm run start all    # Fetch data + generate dashboard
-npm run serve        # Local dev server
+node packages/status-board/src/cli.js              # Full dashboard (default)
+node packages/status-board/src/cli.js summary       # Compact one-line summary
+node packages/status-board/src/cli.js json          # JSON (conforms to schemas/dashboard.schema.json)
+node packages/status-board/src/cli.js help           # Usage
+node --test packages/status-board/tests/*.test.js   # Run tests
 ```
 
-Config: `status-board.config.json` — Set `GITHUB_TOKEN` for private repos.
+Exports: `collectProjectData()`, `computeMetrics()`, `renderDashboard()`, `renderSummary()`, `exportDashboardJSON()`.
 
 ## Core Package (`packages/core/`)
 

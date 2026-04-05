@@ -10,19 +10,9 @@ spec: docs/spec.md
 
 ## Backlog
 
-- [ ] #ULK-026 [P2] Blueprint SaaS (Next.js + Vercel + Neon) (bloqué: ULK-023 ULK-024) #blueprints #effort-L
-- [ ] #ULK-027 [P2] Blueprint Mobile — Steve + Bill workflow complet (bloqué: ULK-025) #blueprints #effort-L
-- [ ] #ULK-028 [P2] Blueprint Legacy Revival — ranma + blackemperor (bloqué: ULK-024) #blueprints #effort-L
-- [x] #ULK-029 [P2] ulk.png sur site GitHub Pages — auto via raw.githubusercontent.com <!--done:2026-04-03-->
-- [x] #ULK-030 [P2] CLI registry v2 — 28 outils, noms agents alignés, +bundletool +pngquant <!--done:2026-04-03-->
-- [ ] #ULK-040 [P3] SDK agents custom compatibles ulk (bloqué: ULK-021) #sdk #effort-XL
-- [ ] #ULK-042 [P3] Nested Agent Teams (si Claude Code supporte) #experimental #effort-L
-- [ ] #ULK-043 [P3] Dashboard local status-board v2 (bloqué: ULK-021 ULK-040) #packages #effort-XL
 
 ## Todo
 
-- [ ] #ULK-021 [P2] Finaliser packages/status-board — dashboard local de suivi projet #packages #effort-XL
-- [x] #ULK-022 [P2] Compléter couverture de tests (>80% sur packages/core) #tests #effort-M <!--done:2026-04-03-->
 - [ ] #ULK-041 [P3] Bridge JS↔Swift finalisé — schemas + implémentation #native #effort-XXL
 
 ## In Progress
@@ -30,10 +20,20 @@ spec: docs/spec.md
 
 ## Blocked
 
+- [ ] #ULK-042 [P3] Nested Agent Teams — bloqué sur limitation Claude Code (teammates cannot spawn teammates) #experimental #effort-L
 - [ ] #ULK-041b [P3] App macOS SwiftUI (34 fichiers Swift) — bloqué sur bridge JS↔Swift (ULK-041) #native #effort-XXL
 
 ## Done
 
+- [x] #ULK-043 [P3] Dashboard local status-board v2 — section AGENTS, @ulk/sdk integration #packages #effort-XL <!--done:2026-04-04-->
+- [x] #ULK-040 [P3] SDK agents custom compatibles ulk #sdk #effort-XL <!--done:2026-04-03-->
+- [x] #ULK-030 [P2] CLI registry v2 — 28 outils, noms agents alignés, +bundletool +pngquant <!--done:2026-04-03-->
+- [x] #ULK-029 [P2] ulk.png sur site GitHub Pages — auto via raw.githubusercontent.com <!--done:2026-04-03-->
+- [x] #ULK-028 [P2] Blueprint Legacy Revival — agents/blueprints/legacy-revival.md <!--done:2026-04-03-->
+- [x] #ULK-027 [P2] Blueprint Mobile — agents/blueprints/mobile.md <!--done:2026-04-03-->
+- [x] #ULK-026 [P2] Blueprint SaaS — agents/blueprints/saas.md <!--done:2026-04-03-->
+- [x] #ULK-022 [P2] Compléter couverture de tests (>80% sur packages/core) #tests #effort-M <!--done:2026-04-03-->
+- [x] #ULK-021 [P2] Finaliser packages/status-board — dashboard local de suivi projet #packages #effort-XL <!--done:2026-04-03-->
 - [x] #ULK-023 [P2] Bundle Frontend — agents/bundles/frontend.md <!--done:2026-04-03-->
 - [x] #ULK-024 [P2] Bundle Backend — agents/bundles/backend.md <!--done:2026-04-03-->
 - [x] #ULK-025 [P2] Bundle Mobile — agents/bundles/mobile.md <!--done:2026-04-03-->

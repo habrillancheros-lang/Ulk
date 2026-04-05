@@ -62,7 +62,7 @@ State files: `docs/spec.md` (spec) · `docs/todo.md` (Monoboard Kanban) · `CLAU
 ## Important Notes
 
 - No `package.json` — intentionally dependency-free
-- `ulk.png` (1.8MB) should be optimized (todo: ULK-020)
+- `ulk.png` optimized (1.8MB → 179KB via pngquant — ULK-020 done)
 - Agent Teams: experimental, activated via `.claude/settings.local.json`
 - GitHub Pages: https://izo.github.io/ulk/ — auto-deploy on `main` push
 - Mastery tips: `agents/_shared/claude-code-mastery.md`
