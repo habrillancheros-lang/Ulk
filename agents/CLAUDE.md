@@ -45,8 +45,9 @@ model: opus | sonnet
 | **brigitte** | `24-brigitte.md` | sonnet | Communications bienveillantes + bidirectional Notion/Linear sync |
 | **bruce** | `25-bruce.md` | opus | Point d'entrée principal ulk - Product Manager orchestrator that starts, resumes, or accompanies any project via Godspeed diagnostic |
 | **picsou** | `26-picsou.md` | sonnet | Hosting cost estimator - analyzes infrastructure, compares providers, generates cost reports |
-| **steve** | `27-steve.md` | sonnet | Unified Apple orchestrator: audit web → API design → documentation + SwiftUI starter kit |
-| **bill** | `44-bill.md` | opus | Unified Android orchestrator: audit web → API design (or reuse from Steve) → Kotlin/Compose starter kit + Play Store deploy |
+| **steve** | `27-steve.md` | opus | Orchestrateur Apple natif: lit docs/api/ (Happy), génère starter kit SwiftUI compilable + déploiement App Store Connect |
+| **happy** | `49-happy.md` | opus | Architecte API exhaustif: audite projet web, conçoit API REST/GraphQL complète, génère docs/api/ (OpenAPI 3.1, auth, push, offline). Prérequis pour Steve (27) et Fluke (48) |
+| **fluke** | `48-fluke.md` | opus | Orchestrateur Android natif: lit docs/api/ (Happy), génère starter kit Kotlin/Compose ou Flutter compilable + déploiement Google Play Store |
 | **ranma** | `31-ranma.md` | sonnet | Migration planner - analyzes source, plans migration to target stack |
 | **seo-auditor** | `32-seo-auditor.md` | sonnet | SEO & GEO audit - technical, on-page, performance, AI citations |
 | **gandalf** | `34-gandalf.md` | sonnet | Context guardian - session hygiene, discipline, context rot prevention |
@@ -301,11 +302,10 @@ Agents follow `update-protocol.md` to avoid file conflicts:
   → Compares: Vercel, Railway, Hetzner, OVH, Supabase, etc.
   → Generates: docs/reports/estimation-couts-YYYYMMDD.md
 
-"API mobile pour ce projet" → steve (27)
-  → Audits: web project structure, features, existing API
-  → Designs: complete API architecture for mobile connectivity
-  → Documents: endpoints, schemas, auth flows, parity matrix
-  → Generates: docs/api/ + SwiftUI starter kit
+"API mobile pour ce projet" → happy (49) → steve (27) + fluke (48)
+  → Happy: audits web project, designs complete API, generates docs/api/
+  → Steve: reads docs/api/, generates SwiftUI starter kit (iOS/macOS/watchOS/tvOS/visionOS)
+  → Fluke: reads docs/api/, generates Kotlin/Compose or Flutter starter kit (Android)
 
 "Audit omniscient" → sargeras (45)
   → Detects: stack, structure, conventions automatically
@@ -517,8 +517,9 @@ Agents generate these standard files in the project root:
   - **docs/00-meta/conventions.md**: Documentation conventions (auto-generated)
   - **docs/00-meta/audit-YYYY-MM-DD.md**: Documentation audit reports
   - **docs/reports/estimation-couts-YYYYMMDD.md**: Hosting cost estimation report (from 26-picsou)
-  - **docs/api/**: Complete API documentation for mobile connectivity (from 27-steve)
+  - **docs/api/**: Complete API documentation for mobile connectivity (from 49-happy)
   - **docs/apple-starter-kit/**: Compilable SwiftUI starter kit (from 27-steve)
+  - **docs/android-starter-kit/**: Compilable Kotlin/Compose or Flutter starter kit (from 48-fluke)
   - **docs/reports/amiral-YYYYMMDD.md**: Generalizability audit report with scoring and amiral branch plan (from 41-amiral)
   - **docs/rewrite/**: Complete reverse documentation suite (from 16-strange): cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture
   - **.claude/docs-metrics.json**: Documentation health metrics
@@ -547,35 +548,59 @@ Agents generate these standard files in the project root:
 **Use together:** `shuri sync` → `brigitte` for complete workflow
 **Or:** `bifrost import` → `brigitte` for Notion→Linear migration
 
-### 27-steve (Unified Apple Orchestrator)
+### Ecosystème Mobile ulk
 
-Steve is the complete path from web project to native Apple app:
+Three agents cover the full mobile path:
 
-- ✅ Audits web project (Next.js, Nuxt, Laravel, etc.)
-- ✅ Maps all web features
-- ✅ Designs complete API for mobile connectivity
-- ✅ Generates docs/api/ (endpoints, schemas, auth, parity matrix)
-- ✅ Generates SwiftUI starter kit (docs/apple-starter-kit/)
-- ✅ Creates implementation guide + roadmap
+- **Happy (47)** — API architect: audits web project, designs complete API, generates `docs/api/` (OpenAPI 3.1, auth, push APNs+FCM, offline sync). **Mandatory prerequisite** for Steve and Fluke.
+- **Steve (27)** — Apple orchestrator: reads `docs/api/`, generates SwiftUI starter kit for iOS/macOS/watchOS/tvOS/visionOS, deploys via App Store Connect.
+- **Fluke (48)** — Android orchestrator: reads `docs/api/`, generates Kotlin/Compose (or Flutter) starter kit for phone/tablet/TV/Wear OS/Auto, deploys via Google Play Store.
 
 **Complete Workflow:**
 ```
-"API mobile" → steve (27) → docs/api/ + docs/apple-starter-kit/
-    ↓
+"API mobile" → happy (49) → docs/api/
+    ↓                ↓
+steve (27)       fluke (48)
+docs/apple-      docs/android-
+starter-kit/     starter-kit/
+    ↓                ↓
 task-runner (04) → implement tasks
     ↓
 robocop (11) → fix compilation errors
 ```
 
+### 27-steve (Apple Orchestrator)
+
+Steve reads `docs/api/` generated by Happy and builds on it:
+
+- ✅ Reads docs/api/ (endpoints, schemas, auth, push APNs, offline sync)
+- ✅ Generates SwiftUI starter kit (docs/apple-starter-kit/)
+- ✅ Supports iOS, macOS, watchOS, tvOS, visionOS
+- ✅ Deploys via App Store Connect (`asc` CLI)
+- ✅ Creates parity matrix + implementation roadmap
+
+### 48-fluke (Android Orchestrator)
+
+Fluke reads `docs/api/` generated by Happy and builds on it:
+
+- ✅ Reads docs/api/ (endpoints, schemas, auth, push FCM, offline sync)
+- ✅ Generates Kotlin/Jetpack Compose or Flutter starter kit (docs/android-starter-kit/)
+- ✅ Supports phone, tablet, Android TV, Wear OS, Android Auto
+- ✅ Deploys via Google Play Store (`fastlane supply`)
+- ✅ Creates parity matrix + implementation roadmap
+
 ## Model Distribution
 
-- **opus** (6 agents): Complex orchestration and deep reasoning where it's truly indispensable
+- **opus** (9 agents): Complex orchestration and deep reasoning where it's truly indispensable
   - 11-robocop (deep debugging, multi-file investigation, root cause analysis)
   - 16-strange (reverse documentation, deep code analysis across entire codebase)
   - 18-blackemperor (unified orchestrator, 5 modes, parallel workflow coordination)
   - 25-bruce (main entry point, project state machine, multi-agent routing)
+  - 27-steve (Apple orchestrator, multi-platform SwiftUI, App Store deployment)
   - 45-sargeras (omniscient audit, 10-axis exhaustive analysis with quantitative metrics)
   - 46-rodin (Socratic interlocutor, deep intellectual sparring, anti-echo chamber)
+  - 49-happy (API architect, exhaustive REST/GraphQL design, OpenAPI 3.1 generation)
+  - 48-fluke (Android native orchestrator, Flutter/Kotlin, Google Play deployment)
 
 - **sonnet** (all other agents): Structured tasks, audits, automation, checklists
   - All specialist agents (01-shuri, 05-vision, 09-friday, 21-bifrost, etc.)

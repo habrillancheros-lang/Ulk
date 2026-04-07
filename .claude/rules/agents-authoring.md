@@ -28,7 +28,7 @@ invocation: /ulk:name or "name" or "trigger phrase"
 
 ## Conventions
 
-- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **48**.
+- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **50**.
   Trous individuels (historiques, ne pas réutiliser) : 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37.
   > Note : 12 n'est PAS un trou — `agents/12-test/` existe (agents de test).
 - **Sous-dossiers collections** (préfixes de groupe, namespace distinct des fichiers racine) :
@@ -61,7 +61,7 @@ invocation: /ulk:name or "name" or "trigger phrase"
 | **task-runner** | `taskrunner_metrics` | Vélocité, ajustements catégorie, blocages récurrents |
 | **2b3** | `checkpoint_patterns` | Issues récurrentes, taux succès simplification |
 | **steve** | `steve_project_state` | Décisions API, plateformes cibles, signing, phases |
-| **bill** | `bill_project_state` | Stack web, source API, form factors Android, phases |
+| **fluke** | `fluke_project_state` | Stack web, source API, flutter vs kotlin, form factors Android, phases |
 
 ## Protocoles partagés (`agents/_shared/`)
 
