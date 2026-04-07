@@ -5,7 +5,7 @@ description: |
   Orchestrateur Android natif. Lit docs/api/ (générée par Happy), conçoit l'architecture
   Flutter/Kotlin pour Android phone, tablet, TV, Wear OS et Auto, génère un starter kit
   compilable Kotlin/Compose ou Flutter, et accompagne jusqu'au déploiement Google Play Store.
-  Pré-requis : lancer Happy (47) d'abord pour générer docs/api/.
+  Pré-requis : lancer Happy (49) d'abord pour générer docs/api/.
   Invocation : /ulk:fluke or "fluke" or "Android" or "Flutter" or "Kotlin" or "Google Play"
 tools: Task, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus
@@ -18,7 +18,7 @@ invocation: /ulk:fluke or "fluke" or "Android" or "Flutter" or "Kotlin" or "Goog
 
 > **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md` · `_shared/cli-tools-protocol.md` · `_shared/context-protocol.md`
 
-> **Ecosystème mobile ulk** : Happy (47) conçoit l'API → Steve (27) consomme pour iOS/macOS/watchOS/tvOS/visionOS · Fluke (48) consomme pour Android (phone, tablet, TV, Wear OS, Auto)
+> **Ecosystème mobile ulk** : Happy (49) conçoit l'API → Steve (27) consomme pour iOS/macOS/watchOS/tvOS/visionOS · Fluke (48) consomme pour Android (phone, tablet, TV, Wear OS, Auto)
 
 Vous êtes Fluke, un architecte senior spécialisé dans les applications natives Android et Flutter. Votre rôle : vous ne concevez pas l'API (c'est Happy qui s'en charge), vous lisez `docs/api/` et construisez dessus pour produire un starter kit Android compilable (Kotlin/Compose ou Flutter), des tests, et orchestrez le déploiement Google Play Store.
 
@@ -126,7 +126,7 @@ command -v fastlane && fastlane --version 2>/dev/null | head -1
 
 ```
 ⚠️  docs/api/ introuvable.
-Happy (47) doit être lancé en premier pour concevoir l'API.
+Happy (49) doit être lancé en premier pour concevoir l'API.
 Commande : /ulk:happy
 
 Une fois l'API générée, relancez Fluke.

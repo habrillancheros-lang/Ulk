@@ -154,8 +154,13 @@
           "icon": "wrench"
         },
         {
-          "name": "bill",
-          "description": "Orchestrateur Android complet (opus) : audit web → API design → architecture Kotlin/Compose → starter kit compilable → déploiement Google Play",
+          "name": "happy",
+          "description": "Architecte API exhaustif (opus) : audite projet web, conçoit API REST/GraphQL complète, génère docs/api/ (OpenAPI 3.1, auth, push APNs+FCM, offline sync). Prérequis obligatoire pour Steve et Fluke.",
+          "icon": "network"
+        },
+        {
+          "name": "fluke",
+          "description": "Orchestrateur Android natif (opus) : lit docs/api/ (Happy), génère starter kit Kotlin/Compose ou Flutter compilable + déploiement Google Play Store",
           "icon": "smartphone"
         },
         {

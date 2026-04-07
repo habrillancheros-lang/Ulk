@@ -552,7 +552,7 @@ Agents generate these standard files in the project root:
 
 Three agents cover the full mobile path:
 
-- **Happy (47)** — API architect: audits web project, designs complete API, generates `docs/api/` (OpenAPI 3.1, auth, push APNs+FCM, offline sync). **Mandatory prerequisite** for Steve and Fluke.
+- **Happy (49)** — API architect: audits web project, designs complete API, generates `docs/api/` (OpenAPI 3.1, auth, push APNs+FCM, offline sync). **Mandatory prerequisite** for Steve and Fluke.
 - **Steve (27)** — Apple orchestrator: reads `docs/api/`, generates SwiftUI starter kit for iOS/macOS/watchOS/tvOS/visionOS, deploys via App Store Connect.
 - **Fluke (48)** — Android orchestrator: reads `docs/api/`, generates Kotlin/Compose (or Flutter) starter kit for phone/tablet/TV/Wear OS/Auto, deploys via Google Play Store.
 

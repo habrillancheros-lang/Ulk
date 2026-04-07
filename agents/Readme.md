@@ -42,11 +42,12 @@ agents/
 agents/
 ├── 18-blackemperor.md         # Orchestrateur unifie 5 modes (audit, legacy, release, review, ship)
 ├── 25-bruce.md                # Point d'entree principal ulk : idee → spec → todo → tasks → audits
-├── 27-steve.md                # API mobile : audit web → API → doc → parite iOS/Android
-├── 44-bill.md                 # Orchestrateur Android : audit web → API → Kotlin/Compose → Google Play
+├── 27-steve.md                # Apple orchestrator : lit docs/api/ (Happy) → SwiftUI starter kit → App Store
 ├── 45-sargeras.md             # Audit omniscient : 10 axes, metriques, scores, verdict
-└── 47-obsidian-doc.md         # lovecraft : super agent doc Obsidian (audit → reconstruction → vault)
-                               # Orchestre shuri (01) + strange (16) + friday (09) + obsidian-vault (39)
+├── 47-obsidian-doc.md         # lovecraft : super agent doc Obsidian (audit → reconstruction → vault)
+│                              # Orchestre shuri (01) + strange (16) + friday (09) + obsidian-vault (39)
+├── 48-fluke.md                # fluke : orchestrateur Android natif, lit docs/api/ (Happy) → Kotlin/Compose ou Flutter → Google Play
+└── 49-happy.md                # happy : architecte API exhaustif → docs/api/ (OpenAPI 3.1, auth, push) · Prérequis pour Steve + Fluke
 ```
 
 **Usage :**
@@ -86,7 +87,6 @@ agents/
 ├── 41-amiral.md               # Audit generalisabilite → branche autonome/open-source
 ├── 42-claude-md-optimizer.md  # Audit + optimisation CLAUDE.md
 ├── 43-tools-checker.md        # Diagnostic environnement (CLI + Skills)
-├── 44-bill.md                 # Orchestrateur Android complet (Kotlin/Compose → Google Play)
 └── 45-sargeras.md             # Audit omniscient (10 axes, metriques, scores, verdict)
 ```
 
