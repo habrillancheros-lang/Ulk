@@ -455,7 +455,7 @@ Mode convert : Phases K1 → K4
 
 **Workflow complet recommandé :**
 ```
-shuri (full) → obsidian-doc sync (47) → brigitte (24) pour push vers Linear/Notion
+shuri (full) → lovecraft sync (47) → brigitte (24) pour push vers Linear/Notion
 ```
 
 **Appels standalone :**

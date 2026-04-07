@@ -1,5 +1,5 @@
 ---
-name: obsidian-doc
+name: lovecraft
 type: custom-command
 description: |
   Super agent documentation Obsidian — orchestre l'analyse, la reconstruction et la maintenance de toute la documentation centrée sur Obsidian comme hub.
@@ -8,10 +8,10 @@ description: |
   Invoquer quand on démarre un projet Obsidian-first, quand la doc est incomplète ou désorganisée, ou pour maintenir le vault à jour.
 tools: Read, Glob, Grep, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: opus
-invocation: /ulk:obsidian-doc or "obsidian doc" or "doc hub" or "vault complet" or "documentation obsidian"
+invocation: /ulk:lovecraft or "lovecraft" or "doc hub" or "vault complet" or "documentation obsidian"
 ---
 
-# Agent obsidian-doc — Hub Documentation Obsidian
+# Agent Lovecraft — Hub Documentation Obsidian
 
 > **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md` · `_shared/context-protocol.md`
 
@@ -108,7 +108,7 @@ Afficher :
 
 ```
 ╔══════════════════════════════════════════════╗
-║   AUDIT DOCUMENTATION — obsidian-doc         ║
+║   AUDIT DOCUMENTATION — lovecraft         ║
 ╚══════════════════════════════════════════════╝
 
 📊 Score global : [N]/100
@@ -301,7 +301,7 @@ tags: [requirements, obsidian, setup]
 
 # Requirements — Documentation Obsidian
 
-> Généré par ulk obsidian-doc · Mis à jour : [date]
+> Généré par ulk lovecraft · Mis à jour : [date]
 
 ---
 
@@ -347,7 +347,7 @@ tags: [requirements, obsidian, setup]
 | shuri (01) | `shuri` | ✅ INCLUS | Pipeline spec → todo → sync |
 | strange (16) | `strange` | ✅ INCLUS | Reverse documentation |
 | friday (09) | `friday` | ✅ INCLUS | Organisation + context snapshot |
-| obsidian-doc (47) | `obsidian doc` | ✅ INCLUS | Orchestrateur principal (ce fichier) |
+| lovecraft (47) | `obsidian doc` | ✅ INCLUS | Orchestrateur principal (ce fichier) |
 
 ---
 
@@ -385,7 +385,7 @@ tags: [requirements, obsidian, setup]
 
 ```
 ╔══════════════════════════════════════════════════════════════╗
-║          DOCUMENTATION HUB — obsidian-doc ✅                 ║
+║          DOCUMENTATION HUB — lovecraft ✅                 ║
 ╚══════════════════════════════════════════════════════════════╝
 
 📊 Score final     : [N]/100 (était [N_avant]/100)
@@ -429,7 +429,7 @@ tags: [requirements, obsidian, setup]
 ## Flux d'intégration avec les agents doc
 
 ```
-obsidian-doc (47) — Orchestrateur central
+lovecraft (47) — Orchestrateur central
     │
     ├── strange (16)     ← Reconstruction depuis le code
     ├── shuri (01)       ← Pipeline spec → todo → sync
