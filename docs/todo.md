@@ -10,9 +10,12 @@ spec: docs/spec.md
 
 ## Backlog
 
+- [ ] #ULK-046 [P3] Monoboard event-driven — hooks PostToolUse + tools/monoboard-watcher.js + .events.jsonl + règles webhook (CI/VPS). Inspiré agenthub event-bus, zero broker (filesystem only) #hooks #experimental #effort-L
+- [ ] #ULK-045 [P2] Boilerplate audit `_shared/` — détecter n-grams dupliqués ≥10 lignes/≥3 agents, extraire memory-protocol/todo-board-protocol/git-safety/sub-agent-handoff, convention `extends:` dans frontmatter. Inspiré agenthub (380→29 lignes) #refactor #agents #effort-M
 
 ## Todo
 
+- [ ] #ULK-044 [P1] Agent Registry auto-généré — frontmatter étendu (triggers/inputs/outputs/phase/stack/cost), `cheatheet/generate-registry.js` → `agents/registry.json` + `registry.md`, discovery protocol LLM-based dans `_shared/discovery-protocol.md`, refonte Bruce (1252 → ~400 lignes). Inspiré agenthub auto-discovery #agents #bruce #effort-L
 - [ ] #ULK-041 [P3] Bridge JS↔Swift finalisé — schemas + implémentation #native #effort-XXL
 
 ## In Progress
