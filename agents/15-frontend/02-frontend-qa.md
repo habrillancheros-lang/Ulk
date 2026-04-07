@@ -18,6 +18,15 @@ invocation: /ulk:frontend:frontend-qa or /ulk:frontend-qa or "frontend-qa" or "a
 
 Agent unifié pour l'audit qualité frontend avec 3 modes spécialisés.
 
+## Skill shadcn/ui (recommandé)
+
+Pour les audits en mode `shadcn`, installer le skill officiel pour avoir la connaissance complète du registry, du theming et des patterns à jour :
+
+```bash
+bunx --bun skills add shadcn/ui   # recommandé (Bun, plus rapide)
+npx skills add shadcn/ui          # alternative npm
+```
+
 ## Modes disponibles
 
 | Mode | Commande | Description |

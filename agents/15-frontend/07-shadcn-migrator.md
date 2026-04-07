@@ -22,6 +22,17 @@ invocation: /ulk:frontend:shadcn-migrator or "audit ui" or "migration shadcn" or
 
 ---
 
+## Skill shadcn/ui (recommandé)
+
+En complément des MCP shadcn, installer le skill officiel pour la connaissance complète et à jour du registry, des patterns d'install et du theming :
+
+```bash
+bunx --bun skills add shadcn/ui   # recommandé (Bun, plus rapide)
+npx skills add shadcn/ui          # alternative npm
+```
+
+---
+
 ## Phase 0 : Collecte d'Information
 
 ### 0.1 — Entrées requises

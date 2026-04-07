@@ -43,6 +43,20 @@ Pour une fidélité pixel-perfect, **générez d'abord les design system rules**
 
 Brique charge automatiquement ces rules en Phase 0 si elles existent.
 
+## Skill shadcn/ui (recommandé)
+
+Pour donner à Brique la connaissance complète du registry shadcn/ui (composants, theming, install patterns), installer le skill officiel :
+
+```bash
+# Recommandé (Bun, plus rapide)
+bunx --bun skills add shadcn/ui
+
+# Alternative (npm)
+npx skills add shadcn/ui
+```
+
+Une fois installé, le skill est disponible globalement dans `~/.claude/skills/` et tous les agents frontend (brique, frontend-qa, backoffice-auditor, shadcn-migrator) en bénéficient automatiquement.
+
 **Avantages des design rules** :
 - ✅ Couleurs exactes (pas d'approximation)
 - ✅ Spacing précis (pas de "~16px donc p-4")
