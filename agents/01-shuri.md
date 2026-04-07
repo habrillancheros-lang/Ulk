@@ -455,7 +455,7 @@ Mode convert : Phases K1 → K4
 
 **Workflow complet recommandé :**
 ```
-shuri (full) → brigitte (24) pour push vers Linear/Notion
+shuri (full) → lovecraft sync (47) → brigitte (24) pour push vers Linear/Notion
 ```
 
 **Appels standalone :**
@@ -465,4 +465,27 @@ shuri (full) → brigitte (24) pour push vers Linear/Notion
 "Synchronise la doc" → mode sync
 "Convertir en Kanban" → mode convert
 "Documentation complète" → mode full
+```
+
+## Sync Obsidian automatique
+
+À la fin de **chaque pipeline** (spec, todo, sync, full), si un vault Obsidian est détecté dans `docs/` :
+
+```bash
+ls docs/.obsidian/ 2>/dev/null && echo "VAULT_PRESENT" || echo "VAULT_ABSENT"
+```
+
+**Si vault présent** — afficher la recommandation :
+
+```
+✅ Documentation mise à jour.
+💡 Vault Obsidian détecté → Lancer "obsidian doc sync" pour synchroniser le vault.
+   Ou en mode automatique : obsidian-vault (39) mode=update
+```
+
+**Si vault absent** — proposer de créer le vault :
+
+```
+💡 Pas de vault Obsidian. Créer un vault depuis cette documentation ?
+   → Lancer "obsidian vault" ou "obsidian doc init"
 ```

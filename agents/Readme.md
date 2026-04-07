@@ -44,7 +44,9 @@ agents/
 ├── 25-bruce.md                # Point d'entree principal ulk : idee → spec → todo → tasks → audits
 ├── 27-steve.md                # API mobile : audit web → API → doc → parite iOS/Android
 ├── 44-bill.md                 # Orchestrateur Android : audit web → API → Kotlin/Compose → Google Play
-└── 45-sargeras.md             # Audit omniscient : 10 axes, metriques, scores, verdict
+├── 45-sargeras.md             # Audit omniscient : 10 axes, metriques, scores, verdict
+└── 47-obsidian-doc.md         # lovecraft : super agent doc Obsidian (audit → reconstruction → vault)
+                               # Orchestre shuri (01) + strange (16) + friday (09) + obsidian-vault (39)
 ```
 
 **Usage :**
@@ -326,6 +328,13 @@ CLI : `claude --teammate-mode in-process`
 ### Obsidian Vault
 
 ```bash
+# Hub documentation Obsidian (lovecraft)
+"lovecraft"                           # Pipeline complet : audit → reconstruction → vault
+"lovecraft audit"                     # Analyse doc existante + score /100 + lacunes
+"lovecraft sync"                      # MAJ rapide vault depuis derniers changements
+"lovecraft requirements"              # Liste plugins/MCPs/skills/CLIs requis
+
+# Agent vault seul (obsidian-vault)
 "obsidian vault"                      # /docs → vault Obsidian complet
 "obsidian kanban only"                # Todos uniquement → boards Kanban
 "obsidian moc"                        # Regenerer le MOC (_HOME.md)

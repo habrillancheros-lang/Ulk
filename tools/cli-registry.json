@@ -618,6 +618,66 @@
         "pngquant --quality=65-80 --output out.png in.png",
         "pngquant --force --ext .png --quality=65-80 *.png"
       ]
+    },
+    {
+      "id": "obsidian-mcp",
+      "name": "Obsidian MCP (via Local REST API plugin)",
+      "command": null,
+      "check": "curl -s http://localhost:27123 2>/dev/null | grep -q 'obsidian' && echo OK || echo ABSENT",
+      "install": {
+        "step1": "Installer le plugin communautaire 'Local REST API' dans Obsidian",
+        "step2": "Activer le plugin, copier la clé API générée",
+        "step3": "Ajouter dans .claude/settings.json : { \"mcpServers\": { \"obsidian\": { \"command\": \"npx\", \"args\": [\"-y\", \"mcp-obsidian\"], \"env\": { \"OBSIDIAN_API_KEY\": \"<clé>\", \"OBSIDIAN_HOST\": \"http://localhost:27123\" } } } }",
+        "note": "Requiert Obsidian ouvert avec le plugin Local REST API actif"
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "lovecraft",
+        "obsidian-vault",
+        "friday"
+      ],
+      "priority": "recommended",
+      "category": "docs",
+      "obsidian_plugins_required": ["obsidian-local-rest-api"],
+      "examples": [
+        "npx mcp-obsidian list-notes",
+        "npx mcp-obsidian create-note --path 'docs/spec.md' --content '...'",
+        "npx mcp-obsidian search --query 'architecture'"
+      ]
+    },
+    {
+      "id": "obsidian-plugins",
+      "name": "Obsidian Community Plugins",
+      "command": null,
+      "check": "ls docs/.obsidian/community-plugins.json 2>/dev/null && echo CONFIGURED || echo ABSENT",
+      "install": {
+        "note": "Les plugins Obsidian s'installent via Settings → Community Plugins → Browse. Voir docs/.obsidian/REQUIREMENTS.md pour la liste complète.",
+        "required": [
+          "obsidian-kanban — Boards Kanban (REQUIS pour docs/todo.md)"
+        ],
+        "recommended": [
+          "dataview — Requêtes dynamiques dans le vault",
+          "templater-obsidian — Templates pour nouvelles notes",
+          "obsidian-git — Sync Git du vault automatique",
+          "obsidian-tasks — Gestion avancée des tâches",
+          "quickadd — Capture rapide et macros",
+          "outliner — Édition améliorée des listes imbriquées",
+          "recent-files-obsidian — Navigation par historique"
+        ],
+        "optional": [
+          "obsidian-local-rest-api — Connexion MCP avec Claude",
+          "excalidraw — Schémas et diagrammes inline",
+          "obsidian-mermaid — Diagrammes Mermaid",
+          "calendar — Vue calendrier pour daily notes"
+        ]
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "lovecraft",
+        "obsidian-vault"
+      ],
+      "priority": "recommended",
+      "category": "docs"
     }
   ]
 }
