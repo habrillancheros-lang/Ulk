@@ -61,7 +61,7 @@ invocation: /ulk:name or "name" or "trigger phrase"
 | **task-runner** | `taskrunner_metrics` | Vélocité, ajustements catégorie, blocages récurrents |
 | **2b3** | `checkpoint_patterns` | Issues récurrentes, taux succès simplification |
 | **steve** | `steve_project_state` | Décisions API, plateformes cibles, signing, phases |
-| **bill** | `bill_project_state` | Stack web, source API, form factors Android, phases |
+| **fluke** | `fluke_project_state` | Stack web, source API, flutter vs kotlin, form factors Android, phases |
 
 ## Protocoles partagés (`agents/_shared/`)
 
