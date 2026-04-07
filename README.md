@@ -64,6 +64,7 @@ Options disponibles :
 | `sensei` | Mode apprentissage : explications, diagrammes, visualisations |
 | `astride` | Snobisme de combat : code review sarcastique, conseils en vraie vie |
 | `obsidian-vault` | Transforme /docs en vault Obsidian + todos → Kanban boards |
+| `lovecraft` | Super agent documentation Obsidian : audit doc → reconstruction → organisation → vault. Orchestre shuri, strange, friday, obsidian-vault |
 | `amiral` | Audit de généralisabilité : secrets, couplages, deps → rapport + branche amiral |
 | `claude-md-optimizer` | Audit + optimisation CLAUDE.md |
 | `project-decomposer` | Specs → prompts Claude Code autonomes |
@@ -258,11 +259,14 @@ Les agents principaux vérifient et mettent à jour `docs/todo.md` en format Mon
 # Phase 2 : Génération SVG → output/*.svg + index.html
 ```
 
-### /docs → Vault Obsidian
+### /docs → Vault Obsidian (hub complet)
 ```
-/ulk:obsidian-vault
-# Setup .obsidian/ + frontmatter + wikilinks + MOC
-# Todos → boards Kanban Obsidian (kanban-plugin: board)
+/ulk:lovecraft
+# Audit doc (score /100) → reconstruction manquants → organisation → vault complet
+# Orchestre shuri + strange + friday + obsidian-vault
+# Génère REQUIREMENTS.md (plugins, MCPs, skills, CLIs)
+
+/ulk:obsidian-vault  # vault seul (sans audit ni reconstruction)
 ```
 
 ### Préparer un fork propre / open-source

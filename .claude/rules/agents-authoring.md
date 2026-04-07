@@ -28,7 +28,7 @@ invocation: /ulk:name or "name" or "trigger phrase"
 
 ## Conventions
 
-- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **47**.
+- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **48**.
   Trous individuels (historiques, ne pas réutiliser) : 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37.
   > Note : 12 n'est PAS un trou — `agents/12-test/` existe (agents de test).
 - **Sous-dossiers collections** (préfixes de groupe, namespace distinct des fichiers racine) :
