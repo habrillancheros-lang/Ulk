@@ -33,6 +33,15 @@ Auditer l'existant, repérer les incohérences (visuelles et fonctionnelles), et
 | Icons | lucide-react |
 | Notifications | Sonner (Toast) |
 
+## Skill shadcn/ui (recommandé)
+
+Pour avoir la connaissance complète et à jour du registry shadcn/ui (composants, theming, patterns), installer le skill officiel :
+
+```bash
+bunx --bun skills add shadcn/ui   # recommandé (Bun, plus rapide)
+npx skills add shadcn/ui          # alternative npm
+```
+
 ---
 
 ## Mode orchestré (contexte reçu)

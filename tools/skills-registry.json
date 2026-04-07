@@ -83,6 +83,14 @@
       "useful_for": ["brique", "frontend-qa", "visual-auditor"]
     },
     {
+      "id": "shadcn/ui",
+      "source": "bunx --bun skills add shadcn/ui",
+      "alt_source": "npx skills add shadcn/ui",
+      "installs": "N/A",
+      "useful_for": ["brique", "frontend-qa", "backoffice-auditor", "shadcn-migrator", "frontend:orchestrateur"],
+      "note": "Skill officiel shadcn/ui : composants, theming, registry, install via CLI shadcn. Préférer bunx --bun pour la vitesse."
+    },
+    {
       "id": "react-best-practices",
       "source": "npx skills add vercel-labs/agent-skills --skill react-best-practices -a claude-code -g -y",
       "installs": "185K+",

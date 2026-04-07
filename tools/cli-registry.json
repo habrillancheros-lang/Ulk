@@ -270,13 +270,17 @@
       "command": "npx shadcn@latest",
       "check": "npx shadcn@latest --help",
       "install": {
-        "note": "Pas d'install globale nécessaire, utiliser npx. Requiert un projet React/Next.js initialisé."
+        "note": "Pas d'install globale nécessaire, utiliser npx. Requiert un projet React/Next.js initialisé.",
+        "skill": "bunx --bun skills add shadcn/ui",
+        "skill_alt": "npx skills add shadcn/ui",
+        "skill_note": "Skill officiel shadcn/ui — installation recommandée pour donner aux agents la connaissance complète du registry, des composants et du theming."
       },
       "replaces_mcp": null,
       "required_by": [
         "brique (15-frontend/01)",
         "frontend-qa (15-frontend/02)",
-        "backoffice-auditor (15-frontend/04)"
+        "backoffice-auditor (15-frontend/04)",
+        "shadcn-migrator (15-frontend/07)"
       ],
       "priority": "recommended",
       "category": "ui",
