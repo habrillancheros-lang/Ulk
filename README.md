@@ -71,7 +71,8 @@ Options disponibles :
 | `strange` | Documentation inversée : reconstitue docs complètes depuis le code |
 | `agamotto` | Reverse design system : Figma/Pencil/Penpot → tokens, composants, patterns |
 | `tools-checker` | Diagnostic environnement : CLI + Skills installés |
-| `bill` | Orchestrateur Android : audit web → API → Kotlin/Compose starter → Google Play |
+| `happy` | Architecte API exhaustif : audit web → API REST/GraphQL → docs/api/ (OpenAPI 3.1, auth, push) · Prérequis pour Steve + Fluke |
+| `fluke` | Orchestrateur Android natif : lit docs/api/ (Happy) → Kotlin/Compose ou Flutter starter → Google Play |
 | `sargeras` | Audit omniscient : 10 axes, métriques quantitatives, scores, verdict production-ready |
 
 ### Orchestrateur blackemperor (`/ulk:blackemperor`)
