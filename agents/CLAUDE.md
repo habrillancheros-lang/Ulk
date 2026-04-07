@@ -52,6 +52,7 @@ model: opus | sonnet
 | **gandalf** | `34-gandalf.md` | sonnet | Context guardian - session hygiene, discipline, context rot prevention |
 | **sensei** | `38-sensei.md` | sonnet | Learning/explaining agent: code explanations, ASCII diagrams, HTML visualizations |
 | **obsidian-vault** | `39-obsidian-vault.md` | sonnet | Transform /docs into a complete Obsidian vault: .obsidian setup, frontmatter, wikilinks, MOC, todos → Kanban boards |
+| **lovecraft** | `47-obsidian-doc.md` | opus | Super agent documentation Obsidian: orchestrates audit, reconstruction, organization, and vault maintenance. Coordinates shuri (01), strange (16), friday (09), obsidian-vault (39). Generates REQUIREMENTS.md with plugins/MCPs/skills/CLIs |
 | **astride** | `40-astride.md` | sonnet | Astride agent |
 | **amiral** | `41-amiral.md` | sonnet | Generalizability audit: analyzes code, secrets, couplings, deps to prepare autonomous/open-source version. Report + amiral branch prompts |
 | **claude-md-optimizer** | `42-claude-md-optimizer.md` | sonnet | CLAUDE.md optimizer |

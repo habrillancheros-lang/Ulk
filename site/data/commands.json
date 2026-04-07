@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": "3.6.0",
-    "totalCommands": 69,
-    "lastUpdated": "2026-03-29"
+    "totalCommands": 70,
+    "lastUpdated": "2026-04-07"
   },
   "categories": [
     {
@@ -162,6 +162,11 @@
           "name": "sargeras",
           "description": "Audit omniscient : auto-détecte le stack, mesure les métriques quantitatives, audite 10 axes (architecture, qualité, sécurité, perf, design, UX, cohérence, infra, docs, dette) → rapport scoré avec verdict",
           "icon": "scan-eye"
+        },
+        {
+          "name": "lovecraft",
+          "description": "Super agent documentation Obsidian : audit doc (score /100) → reconstruction des docs manquantes → organisation → vault Obsidian complet. Orchestre shuri (01), strange (16), friday (09), obsidian-vault (39). Génère REQUIREMENTS.md (plugins, MCPs, skills, CLIs)",
+          "icon": "book-open"
         }
       ]
     },
