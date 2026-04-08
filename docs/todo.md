@@ -2,7 +2,7 @@
 kanban-plugin: board
 project: ulk — AI Development Toolkit
 version: "3.0.1"
-updated: 2026-04-03
+updated: 2026-04-08
 enriched: 2026-04-03
 generated-by: shuri (mode=todo)
 spec: docs/spec.md
@@ -10,6 +10,7 @@ spec: docs/spec.md
 
 ## Backlog
 
+- [ ] #ULK-047 [P2] Intégrer kepano/obsidian-skills — flag `./install.sh --with-obsidian-skills` (pattern community-skills existant), ship `obsidian-markdown` + `defuddle` par défaut, refactor agent 39 (obsidian-vault) pour déléguer formatting wiki/frontmatter aux skills kepano, brancher `defuddle` dans shuri (01) et strange (16), PoC `obsidian-bases` gated derrière flag pour lovecraft (47) memory loop, guide `docs/guides/obsidian-skills-integration.md`. NE PAS remplacer Monoboard Kanban (phase 2 ultérieure). Licence MIT, créditer kepano dans site/. Branche: `claude/review-obsidian-skills-G5TQY` #skills #obsidian #integration #effort-L
 - [ ] #ULK-046 [P3] Monoboard event-driven — hooks PostToolUse + tools/monoboard-watcher.js + .events.jsonl + règles webhook (CI/VPS). Inspiré agenthub event-bus, zero broker (filesystem only) #hooks #experimental #effort-L
 - [ ] #ULK-045 [P2] Boilerplate audit `_shared/` — détecter n-grams dupliqués ≥10 lignes/≥3 agents, extraire memory-protocol/todo-board-protocol/git-safety/sub-agent-handoff, convention `extends:` dans frontmatter. Inspiré agenthub (380→29 lignes) #refactor #agents #effort-M
 
