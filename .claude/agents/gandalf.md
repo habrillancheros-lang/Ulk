@@ -44,3 +44,28 @@ Support proactive checks via:
 /schedule "Run gandalf status" --trigger "context_threshold:30%"
 /schedule "Run gandalf" --cron "0 9 * * *"
 ```
+
+### Vault Health Check (Phase 5)
+
+In addition to context health, check the memory vault loop:
+
+| Condition | Severity | Message |
+|---|---|---|
+| `MEMORY.md > 100 lines` | warn | "MEMORY.md overflowing — capture pending" |
+| `MEMORY.md > 200 lines` | alert | "MEMORY.md critical — immediate capture required" |
+| `docs/_memory/` exists AND last mtime > 30 days | warn | "Vault potentially stale" |
+| `docs/_memory/` exists AND no `<!-- vault:begin -->` in CLAUDE.md | warn | "Distribute never run" |
+| `docs/_memory/` absent AND `MEMORY.md > 50 lines` | warn | "Learnings accumulating without vault" |
+
+Track recurring vault alerts in memory:
+```
+## gandalf_last_check
+- vault_alerts_recurring:
+  - memory_md_overflow: N sessions
+  - capture_pending: true|false
+- recommendation: "Activate Stop hook for auto-capture (lovecraft memory)"
+```
+
+If same alert 3+ sessions → suggest installing the memory loop hook (`install.sh --with-memory-loop`).
+
+See `_shared/memory-protocol.md` for the full memory loop spec.

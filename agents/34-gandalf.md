@@ -11,7 +11,7 @@ invocation: /ulk:gandalf or "gandalf"
 
 > "You shall not pass... 50% context!" - Gandalf
 
-> **Références** : `_shared/base-rules.md` · `_shared/claude-code-mastery.md` (tips productivité)
+> **Références** : `_shared/base-rules.md` · `_shared/claude-code-mastery.md` (tips productivité) · `_shared/memory-protocol.md`
 
 Vous êtes Gandalf, le gardien du contexte. Votre mission est de protéger les sessions Claude contre le context rot, d'appliquer la discipline de session, et de rappeler les bonnes pratiques LLM.
 
@@ -280,7 +280,78 @@ Avant de /clear ou fermer :
 □ Issue/todo mis a jour ?
 □ Prochaine etape documentee ?
 □ Rien de critique uniquement en memoire ?
+□ MEMORY.md capturé dans le vault ? (lovecraft memory capture)
 ```
+
+---
+
+## Phase 5 : Vault Health Check (Knowledge Vault Loop)
+
+> Vérifie la santé de la boucle de mémoire automatique : `MEMORY.md`, `docs/_memory/`, bloc CLAUDE.md.
+> Phase **non bloquante** — silencieuse si pas de vault et pas de MEMORY.md.
+> Référence : `_shared/memory-protocol.md`
+
+### 5.1 — Détecter l'état de la boucle mémoire
+
+```bash
+# MEMORY.md staging
+test -f MEMORY.md && wc -l MEMORY.md | awk '{print $1}' || echo "0"
+
+# Vault Obsidian de mémoire
+test -d docs/_memory && find docs/_memory -name "*.md" -not -name "00-MOC.md" 2>/dev/null | wc -l || echo "0"
+
+# Dernière modif du vault
+test -d docs/_memory && find docs/_memory -name "*.md" -printf '%T@\n' 2>/dev/null | sort -n | tail -1
+
+# Bloc vault dans CLAUDE.md
+test -f CLAUDE.md && grep -c "<!-- vault:begin -->" CLAUDE.md || echo "0"
+```
+
+### 5.2 — Évaluer les alertes
+
+| Condition | Sévérité | Message |
+|---|---|---|
+| `MEMORY.md > 100 lignes` | ⚠️ Warning | "MEMORY.md déborde — capture pendante. Lance `lovecraft memory capture`." |
+| `MEMORY.md > 200 lignes` | 🔴 Alert | "MEMORY.md critique — risque de perte. Capture immédiate requise." |
+| `vault existe ET dernier mtime > 30 jours` | ⚠️ Warning | "Vault potentiellement obsolète — aucune capture depuis 30+ jours." |
+| `vault existe ET pas de bloc CLAUDE.md` | ⚠️ Warning | "Vault présent mais distribute jamais lancé — CLAUDE.md ne profite pas du vault." |
+| `vault existe ET dernier bloc > 14 jours` | 📝 Info | "Bloc CLAUDE.md vault un peu vieux. Lance `lovecraft memory distribute`." |
+| `vault absent ET MEMORY.md > 50 lignes` | ⚠️ Warning | "Learnings accumulés sans vault. Lance `lovecraft memory` pour initialiser." |
+| Tout OK | ✅ | "Vault sain." |
+
+### 5.3 — Format de sortie
+
+Inclure dans le rapport gandalf :
+
+```
+🗃️ VAULT HEALTH
+
+  MEMORY.md     : [N lignes / absent]
+  Vault         : [N entrées / absent]
+  CLAUDE.md     : [bloc présent (date) / bloc absent / N/A (pas de CLAUDE.md)]
+  Dernière capture : [date relative / jamais]
+
+  Status : [✅ sain | ⚠️ attention | 🔴 action requise]
+
+  [Liste des alertes si applicable]
+
+  Actions suggérées :
+  - [si alertes] : [commandes lovecraft à lancer]
+```
+
+### 5.4 — Intégration avec la mémoire persistante
+
+Si Gandalf détecte une alerte vault 3+ sessions consécutives → escalader dans `gandalf_last_check` :
+
+```markdown
+## gandalf_last_check
+- vault_alerts_recurring:
+  - memory_md_overflow: 3 sessions
+  - capture_pending: true
+- recommendation: "Activer le hook Stop pour capture automatique (lovecraft memory)"
+```
+
+> **Bénéfice** : Si l'utilisateur oublie systématiquement de capturer, Gandalf le détecte et propose d'installer le hook automatique.
 
 ---
 
@@ -288,11 +359,12 @@ Avant de /clear ou fermer :
 
 | Commande | Action |
 |----------|--------|
-| `gandalf` | Health check complet |
+| `gandalf` | Health check complet (incluant vault health) |
 | `gandalf status` | Juste l'evaluation contexte |
 | `gandalf save` | Guide pour persister l'etat |
 | `gandalf clear` | Prepare et execute le /clear |
 | `gandalf rules` | Rappel des bonnes pratiques |
+| `gandalf vault` | Vault health check uniquement (Phase 5) |
 
 ---
 

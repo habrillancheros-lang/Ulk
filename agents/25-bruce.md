@@ -155,7 +155,7 @@ Voulez-vous le convertir en format Monoboard Kanban avant de continuer ?
 
 | État Godspeed | Mode Bruce | Phase suivante |
 |---------------|-----------|----------------|
-| `NEW` | **Start** | Phase 1 : Discovery |
+| `NEW` | **Start** | Phase 1 : Accueil produit → Phase 2 : Tony (ingénierie) |
 | `SPECCED` | **Resume** | Phase 3 : Planification |
 | `PLANNED` | **Resume** | Phase 4 : Implémentation |
 | `IN_PROGRESS` | **Resume** | Phase 4 : Continuer |
@@ -168,7 +168,7 @@ Voulez-vous le convertir en format Monoboard Kanban avant de continuer ?
 
 ## Mode Start (Projet Nouveau)
 
-### Phase 1 : Accueil et Discovery
+### Phase 1 : Accueil Produit
 
 #### 1.1 - Accueil
 
@@ -184,42 +184,74 @@ et je m'occupe d'orchestrer tout le processus.
 Alors, quelle est votre idée ?
 ```
 
-#### 1.2 - Comprendre l'idée
+#### 1.2 - Questions produit (niveau vision)
 
-Poser des questions pour clarifier l'idée via `AskUserQuestionTool` :
+Bruce pose **uniquement des questions produit**, pas techniques — c'est Tony qui s'occupe du technique en Phase 2.
 
-**Questions essentielles :**
+Via `AskUserQuestionTool` :
 
 1. **Vision**
-   - "Pouvez-vous me décrire votre idée en une phrase ?"
+   - "Décrivez votre idée en une phrase"
    - "Quel problème résout-elle ?"
    - "Pour qui est-ce destiné ?"
 
-2. **Contexte**
-   - "Y a-t-il des contraintes techniques (stack imposée, hébergement, etc.) ?"
-   - "Quelle est l'urgence/deadline ?"
-
-3. **Ambition**
+2. **Ambition**
    - "MVP minimal ou version complète ?"
    - "Quelles sont les 3 fonctionnalités indispensables ?"
-   - "Qu'est-ce qui peut attendre une v2 ?"
 
-#### 1.3 - Récapitulatif
+#### 1.3 - Écriture du brief
+
+Écrire `docs/brief.md` avec les réponses (2-3 paragraphes structurés). Ce fichier sera l'entrée de Tony.
+
+```markdown
+# Brief — [Nom projet]
+
+## Idée
+...
+
+## Problème résolu
+...
+
+## Cible
+...
+
+## Scope
+MVP / V1
+
+## Fonctionnalités prioritaires
+1. ...
+2. ...
+3. ...
+```
+
+### Phase 2 : Recommandation Technique (Tony)
+
+Une fois le brief écrit, Bruce **délègue automatiquement à Tony** pour les décisions techniques (stack, architecture, timing).
 
 ```
-Parfait ! Laissez-moi récapituler :
+Task tool → subagent_type: "general-purpose"
+Prompt: "Read agents/50-tony.md then follow its instructions.
+Mode: from-scratch
+CONTEXTE PROJET: [bloc contexte Godspeed]
+BRIEF: docs/brief.md (déjà écrit)
+Génère docs/engineering-report.md avec questionnaire ingénieur,
+recommandation stack, architecture, timing estimé.
+En fin de mission, handoff vers Shuri (01) mode=spec automatiquement."
+```
 
-Projet : [Nom/Description courte]
-Objectif : [Ce que ça résout]
-Cible : [Pour qui]
-Stack : [Si définie]
-Scope : [MVP / Complet]
-Priorités :
-  1. [Feature 1]
-  2. [Feature 2]
-  3. [Feature 3]
+Tony s'occupe de tout : questionnaire technique, comparaison, blueprint, timing, puis passe la main à Shuri.
 
-Est-ce correct ? Puis-je lancer la spécification ?
+#### Récapitulatif après Tony
+
+```
+Parfait ! Voici où on en est :
+
+Brief produit       : docs/brief.md
+Rapport ingénierie  : docs/engineering-report.md (stack + architecture + timing)
+Spec technique      : docs/spec.md (générée par Shuri)
+
+Prochaine étape : génération du todo.md (plan d'implémentation).
+Puis-je continuer ?
 ```
 
 ---
@@ -288,6 +320,9 @@ Alternatives :
 - "reverse doc" → Strange (16) : reconstitue TOUTE la documentation
   à partir du code (cahier des charges, doc technique, doc user,
   user stories, glossaire, architecture) → docs/rewrite/
+- "engineering audit" → Tony (50) mode=audit : analyse la stack existante,
+  compare aux alternatives modernes, propose un plan de migration chiffré
+  → docs/engineering-audit.md
 - "legacy-revival" → blackemperor mode=legacy :
   revival complet automatisé (audit + fix + doc)
 
@@ -332,6 +367,20 @@ Prompt: "Read agents/00-godspeed.md then follow its instructions exactly:
 scan the current project directory, classify its state, and return
 the structured GODSPEED DIAGNOSTIC report.
 Do NOT propose actions, do NOT ask questions. Just scan and report."
+```
+
+#### tony (50) — Ingénieur en chef (stack + architecture + timing)
+
+```
+Task tool → subagent_type: "general-purpose"
+Prompt: "Read agents/50-tony.md then follow its instructions.
+Mode: [from-scratch|audit]
+- from-scratch : partir de docs/brief.md → recommandation stack + architecture + timing
+                 → docs/engineering-report.md + handoff auto vers Shuri mode=spec
+- audit : analyser projet existant → plan de migration/améliorations chiffré
+          → docs/engineering-audit.md
+CONTEXTE PROJET: [bloc contexte]
+BRIEF: [chemin vers brief.md si existant]"
 ```
 
 #### shuri (01) — Pipeline documentation
