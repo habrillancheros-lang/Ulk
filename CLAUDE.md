@@ -35,20 +35,34 @@ Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/`
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic
+Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing)
 
 Frontend agents: `agents/15-frontend/` · Stack analyzers: `agents/10-analyze/`
 
-Agent numbering (fichiers racine): 00-01, 04-09, 11, 15-18, 21, 24-27, 31-32, 34-36, 38-49. Trous individuels: 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37. Prochain: 50.
+Agent numbering (fichiers racine): 00-01, 04-09, 11, 15-18, 21, 24-27, 31-32, 34-36, 38-50. Trous individuels: 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37. Prochain: 51.
 Dossiers-collections (namespace distinct): 10-analyze/, 11-deploy/, 12-test/, 15-frontend/. ⚠️ 11-robocop.md et 11-deploy/ coexistent intentionnellement.
 
 ## Memory
 
-7 agents with persistent memory via `.claude/agents/` + `memory: local`. Stored in `~/.claude/agent-memory-local/<agent>/`.
+8 agents with persistent memory via `.claude/agents/` + `memory: local`. Stored in `~/.claude/agent-memory-local/<agent>/`.
 
 Orchestrators pass `CONTEXTE PROJET:` blocks to sub-agents (saves 3-10K tokens/agent).
 
 State files: `docs/spec.md` (spec) · `docs/todo.md` (Monoboard Kanban) · `CLAUDE.md` (this)
+
+### Knowledge Vault Loop (Obsidian-compatible)
+
+Cross-session memory via Obsidian-compatible vault. Three commands on `lovecraft (47)`:
+
+- **`lovecraft memory capture`** — `MEMORY.md` (project root) → `docs/_memory/<category>/` (delegates to obsidian-vault 39)
+- **`lovecraft memory distribute`** — `docs/_memory/` → `CLAUDE.md` block `<!-- vault:begin -->...<!-- vault:end -->` (delegates to shuri 01 mode=sync)
+- **`lovecraft memory surface`** — read-only summary for godspeed/bruce/gandalf
+
+Auto-integration: 2b3 (Phase 5.7) captures, godspeed (Phase 1.5) surfaces, gandalf (Phase 5) audits health.
+
+Opt-in hooks: `./install.sh --with-memory-loop` copies `.claude/hooks-examples/memory-loop.json` (manual merge into `~/.claude/settings.json` required).
+
+Spec: `agents/_shared/memory-protocol.md`
 
 ## Path-Specific Rules (`.claude/rules/`)
 

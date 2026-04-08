@@ -16,6 +16,9 @@
 # Avec Agent Teams (swarm multi-agents):
 #   ./install.sh --with-teams
 #
+# Avec hooks Memory Loop (vault Obsidian automatique):
+#   ./install.sh --with-memory-loop
+#
 # Installation one-liner depuis GitHub:
 #   curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash
 
@@ -43,6 +46,7 @@ MODE="symlink"
 INSTALL_VPS=false
 INSTALL_TEAMS=false
 INSTALL_COMMUNITY_SKILLS=false
+INSTALL_MEMORY_LOOP=false
 VERIFY_ONLY=false
 CHECK_TOOLS_ONLY=false
 
@@ -60,6 +64,9 @@ for arg in "$@"; do
         --with-community-skills)
             INSTALL_COMMUNITY_SKILLS=true
             ;;
+        --with-memory-loop)
+            INSTALL_MEMORY_LOOP=true
+            ;;
         --check-tools)
             CHECK_TOOLS_ONLY=true
             ;;
@@ -75,6 +82,7 @@ Options:
   --with-vps         Inclure les agents VPS
   --with-teams       Activer Agent Teams (swarm multi-agents)
   --with-community-skills  Installer les skills communautaires recommandés
+  --with-memory-loop Copier les hooks-examples/memory-loop.json (boucle vault Obsidian)
   --check-tools      Exécuter uniquement le diagnostic CLI + Skills
   --verify, -v       Vérifier l'installation existante
   --help, -h         Afficher cette aide
@@ -85,6 +93,7 @@ Examples:
   ./install.sh --with-vps         # Avec agents VPS
   ./install.sh --with-teams       # Activer Agent Teams
   ./install.sh --with-community-skills  # Avec skills communautaires
+  ./install.sh --with-memory-loop # Copier hooks de mémoire (lovecraft)
   ./install.sh --check-tools      # Diagnostic CLI + Skills
   ./install.sh --verify           # Vérifier installation
 
@@ -206,6 +215,12 @@ if [ "$INSTALL_TEAMS" == "true" ]; then
     echo -e "  ${DIM}Teams:${NC} ${GREEN}activé${NC}"
 else
     echo -e "  ${DIM}Teams:${NC} ${DIM}non activé${NC} ${DIM}(--with-teams)${NC}"
+fi
+
+if [ "$INSTALL_MEMORY_LOOP" == "true" ]; then
+    echo -e "  ${DIM}Memory Loop:${NC} ${GREEN}hooks copiés${NC}"
+else
+    echo -e "  ${DIM}Memory Loop:${NC} ${DIM}non copié${NC} ${DIM}(--with-memory-loop)${NC}"
 fi
 
 # Vérifier que le dossier commands existe
@@ -422,6 +437,34 @@ else
     print_item info "Installer jq pour le diagnostic : brew install jq (macOS) / apt install jq (Linux)"
 fi
 
+# Memory Loop hooks (opt-in)
+if [ "$INSTALL_MEMORY_LOOP" == "true" ]; then
+    print_box "Memory Loop"
+
+    HOOKS_SOURCE="$SCRIPT_DIR/.claude/hooks-examples"
+    HOOKS_TARGET="$HOME/.claude/hooks-examples"
+
+    if [ -f "$HOOKS_SOURCE/memory-loop.json" ]; then
+        mkdir -p "$HOOKS_TARGET"
+
+        if [ "$MODE" == "symlink" ]; then
+            rm -f "$HOOKS_TARGET/memory-loop.json" "$HOOKS_TARGET/README.md"
+            ln -s "$HOOKS_SOURCE/memory-loop.json" "$HOOKS_TARGET/memory-loop.json"
+            [ -f "$HOOKS_SOURCE/README.md" ] && ln -s "$HOOKS_SOURCE/README.md" "$HOOKS_TARGET/README.md"
+        else
+            cp "$HOOKS_SOURCE/memory-loop.json" "$HOOKS_TARGET/memory-loop.json"
+            [ -f "$HOOKS_SOURCE/README.md" ] && cp "$HOOKS_SOURCE/README.md" "$HOOKS_TARGET/README.md"
+        fi
+
+        print_item ok "Hook copié : ~/.claude/hooks-examples/memory-loop.json"
+        print_item info "Fusionner manuellement le bloc 'hooks' dans ~/.claude/settings.json"
+        print_item info "Lire ~/.claude/hooks-examples/README.md pour les instructions"
+        print_item info "Référence : agents/_shared/memory-protocol.md"
+    else
+        print_item warn "memory-loop.json introuvable dans .claude/hooks-examples/"
+    fi
+fi
+
 # Activer Agent Teams si demandé
 if [ "$INSTALL_TEAMS" == "true" ]; then
     SETTINGS_FILE="$HOME/.claude/settings.json"
@@ -509,6 +552,9 @@ echo -e "  ${DIM}/schedule${NC}        ${GREEN}✓${NC} ${DIM}Audits planifiés 
 echo -e "  ${DIM}Code Review${NC}      ${GREEN}✓${NC} ${DIM}Quality gate PR-level (2b3, blackemperor)${NC}"
 if [ "$INSTALL_TEAMS" == "true" ]; then
 echo -e "  ${DIM}Agent Teams${NC}      ${GREEN}activé${NC} ${DIM}(swarm multi-agents)${NC}"
+fi
+if [ "$INSTALL_MEMORY_LOOP" == "true" ]; then
+echo -e "  ${DIM}Memory Loop${NC}      ${GREEN}hooks copiés${NC} ${DIM}(lovecraft memory: capture/distribute/surface)${NC}"
 fi
 echo ""
 
