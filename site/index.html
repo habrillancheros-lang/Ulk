@@ -907,15 +907,19 @@
 <span class="text-green-400">./install.sh</span>  <span class="text-gray-500"># 12 skills dans ~/.claude/skills/ulk-*/</span>
 
 <span class="text-gray-500"># Skills communautaires (opt-in)</span>
-<span class="text-green-400">./install.sh</span> <span class="text-yellow-300">--with-community-skills</span></pre>
+<span class="text-green-400">./install.sh</span> <span class="text-yellow-300">--with-community-skills</span>
+
+<span class="text-gray-500"># Ou manuellement (shadcn/ui pour agents frontend)</span>
+<span class="text-cyan-400">bunx</span> <span class="text-yellow-300">--bun skills add shadcn/ui</span></pre>
                     </div>
                 </div>
 
                 <p class="text-center text-sm text-zed-muted">
                     12 skills custom ulk + skills communautaires recommandes
                     (<code class="font-mono bg-gray-100 px-2 py-1 rounded">frontend-design</code>,
-                    <code class="font-mono bg-gray-100 px-2 py-1 rounded">react-best-practices</code>).
-                    Registre complet dans <code class="font-mono bg-gray-100 px-2 py-1 rounded">tools/cli-registry.json</code>.
+                    <code class="font-mono bg-gray-100 px-2 py-1 rounded">react-best-practices</code>,
+                    <code class="font-mono bg-gray-100 px-2 py-1 rounded">shadcn/ui</code>).
+                    Registre complet dans <code class="font-mono bg-gray-100 px-2 py-1 rounded">tools/skills-registry.json</code>.
                 </p>
             </div>
         </div>
