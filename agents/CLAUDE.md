@@ -53,7 +53,7 @@ model: opus | sonnet
 | **gandalf** | `34-gandalf.md` | sonnet | Context guardian - session hygiene, discipline, context rot prevention |
 | **sensei** | `38-sensei.md` | sonnet | Learning/explaining agent: code explanations, ASCII diagrams, HTML visualizations |
 | **obsidian-vault** | `39-obsidian-vault.md` | sonnet | Transform /docs into a complete Obsidian vault: .obsidian setup, frontmatter, wikilinks, MOC, todos → Kanban boards |
-| **lovecraft** | `47-obsidian-doc.md` | opus | Super agent documentation Obsidian: orchestrates audit, reconstruction, organization, and vault maintenance + **memory loop** (capture/distribute/surface). Coordinates shuri (01), strange (16), friday (09), obsidian-vault (39). Generates REQUIREMENTS.md. Mode `memory` powers the automatic knowledge vault loop — see `_shared/memory-protocol.md` |
+| **lovecraft** | `47-obsidian-doc.md` | opus | Super agent documentation Obsidian: orchestrates audit, reconstruction, organization, and vault maintenance + **harmonize** (smart state detection + migration plan + execution) + **memory loop** (capture/distribute/surface). Coordinates shuri (01), strange (16), friday (09), obsidian-vault (39). Generates REQUIREMENTS.md. Mode `memory` powers the automatic knowledge vault loop — see `_shared/memory-protocol.md` |
 | **astride** | `40-astride.md` | sonnet | Astride agent |
 | **amiral** | `41-amiral.md` | sonnet | Generalizability audit: analyzes code, secrets, couplings, deps to prepare autonomous/open-source version. Report + amiral branch prompts |
 | **claude-md-optimizer** | `42-claude-md-optimizer.md` | sonnet | CLAUDE.md optimizer |
@@ -343,6 +343,47 @@ Agents follow `update-protocol.md` to avoid file conflicts:
 "Sync with Notion and Linear" → brigitte (24)
 "Where are we?" → task-runner (04) - status
 ```
+
+### Documentation Harmonize — Smart Migration
+
+When you don't know the state of a project's documentation (legacy, partial, drifted, or empty),
+use lovecraft's `harmonize` mode. It detects the state, builds an explicit migration plan,
+asks for confirmation, then applies with backup.
+
+```
+"Harmonize the docs"               → lovecraft harmonize (47)
+  → Phase 1: full diagnostic (frontmatter, naming, links, duplicates)
+  → Phase 2: state detection (EMPTY | PARTIAL | DRIFTED | HEALTHY | OBSIDIAN_READY)
+  → Phase 3: build action plan (move, rename, generate, fix-links, merge, archive, obsidianize)
+  → Phase 4: ask user to confirm (interactive)
+  → Phase 5: backup to docs/_archive-YYYY-MM-DD-HHMM/
+  → Phase 6: execute (delegates to friday/shuri/strange/obsidian-vault)
+  → Phase 7: validate, compute new score, list failures
+  → Phase 8: report
+
+"Just show me the plan"            → lovecraft harmonize --dry-run
+  → Phases 1-3 only
+  → Writes plan to docs/_meta/migration-plan-YYYY-MM-DD-HHMM.md
+
+"Apply without asking"             → lovecraft harmonize --auto
+  → Same as full mode but non-interactive (merges become archives)
+
+"Just tell me the state"           → lovecraft harmonize --state
+  → Phases 1+2 only, no plan
+```
+
+**State branching:**
+- **EMPTY** → invokes shuri (01) mode=full + strange (16) if code present
+- **PARTIAL** → fills missing essentials (spec.md, todo.md, context.md)
+- **DRIFTED** → migrates files (move/rename/add-frontmatter/fix-links)
+- **HEALTHY** → just obsidianizes (.obsidian/, MOC, wikilinks)
+- **OBSIDIAN_READY** → sync only (refresh dates, MOC)
+
+**Distinct from other lovecraft modes:**
+- `audit` — read-only, doesn't act
+- `init` — only for empty projects
+- `full` — rebuilds, doesn't migrate existing files
+- `harmonize` — handles ALL states with explicit plan-first approach
 
 ### Knowledge Vault — Memory Loop
 
