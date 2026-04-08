@@ -41,3 +41,23 @@ Detect todo.md format by checking for `kanban-plugin: board` in frontmatter:
 - Present: format = "kanban" (Monoboard)
 - Absent: format = "legacy" (priority prefix)
 Report format in diagnostic output so Bruce can offer conversion if legacy.
+
+### Memory Vault Surface (Phase 1.5)
+
+If `docs/_memory/` exists, delegate to `lovecraft memory surface` (read-only) to enrich the diagnostic with:
+- Vault stats (total entries by category)
+- Last capture date
+- Last CLAUDE.md vault block update date
+- Top 5 recent entries
+- Alerts (MEMORY.md overflow, stale vault, distribute never run)
+
+Include the result under a new `vault:` key in the diagnostic report.
+
+If `docs/_memory/` is absent BUT `MEMORY.md` exists with > 50 lines, report:
+```
+vault: en attente d'init
+memory_md_lines: N
+recommendation: lancer "lovecraft memory" pour initialiser
+```
+
+See `_shared/memory-protocol.md` for the full memory loop spec.

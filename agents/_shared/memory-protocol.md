@@ -1,0 +1,339 @@
+# Memory Protocol — Knowledge Vault Loop
+
+> Source de vérité pour la **mémoire automatique** ulk : capture des learnings de session,
+> stockage en vault Obsidian, distribution dans CLAUDE.md.
+> Lu par : `47-lovecraft`, `08-2b3`, `00-godspeed`, `34-gandalf`, `39-obsidian-vault`, `01-shuri`.
+
+---
+
+## Vue d'ensemble
+
+```
+Session active
+   │
+   ├── Claude écrit ses learnings → MEMORY.md (projet, racine)
+   │
+   └── Fin de session (2b3 / hook Stop)
+              │
+              ▼
+       lovecraft memory capture
+              │ délègue à
+              ▼
+       obsidian-vault (39) ──► docs/_memory/<categorie>/<entry>.md
+              │                   (frontmatter + wikilinks)
+              ▼
+       lovecraft memory distribute
+              │ délègue à
+              ▼
+       shuri (01) mode=sync ──► CLAUDE.md (bloc <!-- vault:begin --> ... <!-- vault:end -->)
+              │
+              ▼
+       Session suivante
+              │
+              ▼
+       godspeed scan ──► lovecraft memory surface ──► résumé pertinent dans le diagnostic
+```
+
+**Principe** : MEMORY.md est un **staging file** transient. Le vault Obsidian est la **source de vérité persistante**. CLAUDE.md est la **surface de distribution** vers les nouvelles sessions.
+
+---
+
+## 1. Format `MEMORY.md` (staging projet)
+
+Fichier créé/édité à la racine du projet par Claude pendant la session. Format libre avec sections obligatoires.
+
+### Structure
+
+```markdown
+# MEMORY — [nom du projet]
+
+> Staging file pour les learnings de session. Sera capturé par `lovecraft memory capture`.
+> Format : sections par catégorie. Une entrée = un bloc `### [titre]` avec frontmatter inline.
+
+## Lessons
+
+### Leptos Router injecte un `<main>` qui casse la chaîne de hauteurs CSS
+```yaml
+category: lesson
+subcategory: architecture
+severity: major
+tags: [leptos, css, layout]
+```
+
+Le router Leptos enveloppe automatiquement les routes dans un `<main>` qui n'a pas
+`height: 100%`. Toute chaîne de hauteurs basée sur `html, body { height: 100% }`
+casse silencieusement. **Fix** : ajouter `main { height: 100% }` global.
+
+---
+
+## Patterns
+
+### Toujours typer les paramètres d'URL en deux étapes
+```yaml
+category: pattern
+subcategory: typescript
+tags: [next, routing, types]
+```
+
+Étape 1 : extraire en `string`. Étape 2 : valider via Zod schema. Évite les
+erreurs de coercition implicite et donne des messages d'erreur lisibles.
+
+---
+
+## Mistakes
+
+### Tenté un rebase sur une branche partagée — perdu 2h
+```yaml
+category: mistake
+severity: major
+corrected: true
+tags: [git, workflow]
+```
+
+Avais rebasé `feature-x` qui avait déjà été pushée et utilisée par un collègue.
+**Correction** : revert + merge classique. **Règle** : `git rebase` uniquement
+sur des branches locales jamais pushées.
+
+---
+
+## Insights
+
+### shadcn/ui v4 a cassé l'API `cn()`
+```yaml
+category: insight
+tags: [shadcn, breaking-change]
+```
+
+`cn()` ne prend plus de tableaux imbriqués. Migration : aplatir tous les appels.
+```
+
+### Catégories valides
+
+| Section MEMORY.md | category dans frontmatter | Va dans le vault |
+|---|---|---|
+| `## Lessons` | `lesson` | `docs/_memory/03-lessons/` |
+| `## Patterns` | `pattern` | `docs/_memory/04-patterns/` |
+| `## Mistakes` | `mistake` | `docs/_memory/07-mistakes/` |
+| `## Insights` | `insight` | `docs/_memory/08-insights/` |
+| `## Rules` | `rule` | `docs/_memory/01-rules/` |
+| `## Research` | `research` | `docs/_memory/09-research/` |
+
+### Champs frontmatter
+
+| Champ | Obligatoire | Valeurs |
+|---|---|---|
+| `category` | ✅ | `lesson` / `pattern` / `mistake` / `insight` / `rule` / `research` |
+| `subcategory` | ⚪ | Libre (`architecture`, `debugging`, `workflow`, `typescript`…) |
+| `severity` | ⚪ (lessons + mistakes) | `critical` / `major` / `minor` |
+| `tags` | ✅ | Array (min 1, max 8) |
+| `corrected` | ⚪ (mistakes) | `true` / `false` |
+| `scope` | ⚪ (patterns) | `global` / `project` / `stack:nuxt` / etc. |
+| `enforcement` | ⚪ (rules) | `strict` / `advisory` |
+
+`title`, `date`, `project` sont **dérivés automatiquement** par lovecraft à la capture (pas besoin de les écrire dans MEMORY.md).
+
+---
+
+## 2. Vault Obsidian — Structure `docs/_memory/`
+
+Le vault de mémoire est un sous-dossier dédié dans le vault Obsidian existant (`docs/`). Il **cohabite** avec les autres documents (`docs/01-specs/`, `docs/03-audits/`, etc.) sans interférer.
+
+```
+docs/
+├── _memory/                    # ← Vault de mémoire Claude (NOUVEAU)
+│   ├── 00-MOC.md              # Map of Content du memory vault
+│   ├── 01-rules/              # Règles comportementales
+│   ├── 03-lessons/            # Lessons hard-won
+│   │   ├── architecture/
+│   │   ├── debugging/
+│   │   ├── performance/
+│   │   └── workflow/
+│   ├── 04-patterns/           # Patterns réutilisables
+│   ├── 07-mistakes/           # Erreurs corrigées
+│   ├── 08-insights/           # Observations
+│   └── 09-research/           # Investigations
+│
+├── 00-meta/                    # Existant (non touché)
+├── 01-specs/                   # Existant
+├── _HOME.md                    # MOC racine du vault Obsidian (existant)
+└── todo.md                     # Existant
+```
+
+**Pourquoi `_memory/` (préfixé underscore)** :
+- Trié en haut (comme `_HOME.md`)
+- Distinct visuellement de la doc projet
+- N'entre pas en collision avec `00-meta`, `01-specs` etc.
+
+### Format d'une entrée vault
+
+Chaque entrée est un fichier `.md` standalone avec frontmatter complet :
+
+```markdown
+---
+title: Leptos Router injecte un <main> qui casse la chaîne de hauteurs CSS
+category: lesson
+subcategory: architecture
+project: rustynotes
+severity: major
+tags: [leptos, css, layout]
+date: 2026-04-08
+captured_from: MEMORY.md
+status: active
+---
+
+# Leptos Router injecte un `<main>` qui casse la chaîne de hauteurs CSS
+
+Le router Leptos enveloppe automatiquement les routes dans un `<main>` qui n'a pas
+`height: 100%`. Toute chaîne de hauteurs basée sur `html, body { height: 100% }`
+casse silencieusement.
+
+**Fix** : ajouter `main { height: 100% }` global.
+
+## Voir aussi
+- [[../04-patterns/css-height-chains|CSS Height Chains pattern]]
+```
+
+### Règles de nommage des fichiers
+
+- **kebab-case** : `leptos-router-main-height-chain.md`
+- Dérivé automatiquement du titre par lovecraft (slugification)
+- Si collision : suffixe `-2`, `-3`, …
+- Max 60 caractères
+
+### Dédup
+
+À la capture, lovecraft compare le titre normalisé (lowercase, sans ponctuation) contre les entrées existantes de la même catégorie. Si match :
+- **Score similarité ≥ 0.85** : merge (ajoute le contenu en bas avec date)
+- **Score < 0.85** : nouvelle entrée distincte
+
+---
+
+## 3. Distribution dans `CLAUDE.md`
+
+Lovecraft `memory distribute` injecte un bloc dans `CLAUDE.md` projet, **toujours au même endroit**, délimité par des marqueurs HTML.
+
+### Marqueurs
+
+```markdown
+<!-- vault:begin -->
+## Knowledge Vault (auto-généré par lovecraft)
+
+> Synthèse des entrées pertinentes du `docs/_memory/`. Dernière MAJ : 2026-04-08.
+> Ne pas éditer manuellement — régénéré à chaque `lovecraft memory distribute`.
+
+### Lessons critiques (severity: critical)
+- **[Leptos Router <main> Breaks Height Chain](docs/_memory/03-lessons/architecture/leptos-router-main-height-chain.md)** — Le router Leptos enveloppe automatiquement les routes dans un `<main>` sans `height: 100%`. Fix : `main { height: 100% }` global.
+
+### Mistakes à éviter (corrected)
+- **[Rebase sur branche partagée](docs/_memory/07-mistakes/rebase-shared-branch.md)** — Ne jamais rebaser une branche déjà pushée.
+
+### Patterns recommandés
+- **[Two-step URL param typing](docs/_memory/04-patterns/two-step-url-param-typing.md)** — Extract en string, valider en Zod.
+
+### Rules actives
+- **[Always test at three layers](docs/_memory/01-rules/test-three-layers.md)** — Unit + integration + e2e.
+
+<!-- vault:end -->
+```
+
+### Règles de filtrage
+
+`distribute` ne pousse PAS tout. Il filtre par pertinence :
+
+| Critère | Action |
+|---|---|
+| `project: <projet courant>` | ✅ Toujours inclure |
+| `project: global` ou `scope: global` | ✅ Toujours inclure |
+| `severity: critical` | ✅ Toujours inclure (cross-project) |
+| `category: rule` ET `enforcement: strict` | ✅ Toujours inclure |
+| `category: mistake` ET `corrected: true` | ✅ Inclure si tag matche stack projet |
+| Autres | ⚪ Inclure si tag matche stack projet (sinon skip) |
+
+**Quota** : max 20 entrées dans le bloc. Au-delà, lovecraft sélectionne par recency × severity.
+
+### Idempotence
+
+- Si le bloc `<!-- vault:begin -->...<!-- vault:end -->` existe déjà → remplacer son contenu
+- S'il n'existe pas → ajouter à la fin de `CLAUDE.md` (avant le dernier `---` éventuel)
+- Hash de contenu : si le nouveau bloc est identique à l'ancien → ne pas réécrire (évite git noise)
+
+---
+
+## 4. Intégration agents
+
+### `47-lovecraft` (orchestrateur)
+
+Mode `memory` avec 3 sous-commandes :
+- `lovecraft memory capture` → lit MEMORY.md, délègue à `obsidian-vault (39)`, archive MEMORY.md
+- `lovecraft memory distribute` → lit `docs/_memory/`, filtre, délègue à `shuri (01) mode=sync`
+- `lovecraft memory surface` → lit `docs/_memory/`, retourne un résumé court (10-20 entrées) pour Godspeed/Bruce
+
+### `08-2b3` (checkpoint fin de session)
+
+Nouvelle Phase 5.7 (après commit, avant rapport final) :
+- Si `MEMORY.md` existe ET non vide → invoquer `lovecraft memory capture`
+- Puis invoquer `lovecraft memory distribute` si nouvelles entrées capturées
+- Non bloquant : si lovecraft échoue, continuer le checkpoint
+
+### `00-godspeed` (diagnostic)
+
+Nouvelle Phase 1.5 (après scan) :
+- Si `docs/_memory/` existe → invoquer `lovecraft memory surface`
+- Inclure le résumé dans le rapport `GODSPEED DIAGNOSTIC` sous une nouvelle clé `vault:`
+
+### `34-gandalf` (health check)
+
+Nouvelle Phase 5 (vault health) :
+- Si `MEMORY.md` existe et > 100 lignes → alerte "MEMORY.md déborde, lance `lovecraft memory capture`"
+- Si `docs/_memory/` existe et dernière modif > 30 jours → alerte "vault potentiellement obsolète"
+- Si bloc CLAUDE.md `<!-- vault:begin -->` absent alors que vault existe → alerte "distribute jamais lancé"
+
+---
+
+## 5. Hooks (optionnels, installables via `install.sh --with-memory-loop`)
+
+Trois recettes dans `.claude/hooks-examples/memory-loop.json` :
+
+| Hook | Trigger | Action |
+|---|---|---|
+| `SessionStart` | Démarrage de session | `godspeed` (qui surface maintenant le vault) |
+| `Stop` | Fin de session | `2b3` (qui capture maintenant dans le vault) |
+| `PostToolUse` (errors) | Erreur d'outil | grep dans `docs/_memory/07-mistakes/` |
+
+Les hooks ne sont **jamais activés par défaut**. L'utilisateur les copie dans son `~/.claude/settings.json`.
+
+---
+
+## 6. Règles absolues
+
+1. **MEMORY.md est transient** — toujours archivé après capture (déplacé en `.claude/memory-archive/MEMORY-YYYY-MM-DD.md`)
+2. **Le vault est versionné** — `docs/_memory/` est commité dans git, partageable en équipe
+3. **Pas de duplication** — une entrée vit au vault, pas dans MEMORY.md ET dans le vault
+4. **Distribute est idempotent** — relancer ne crée pas de noise git
+5. **Surface n'écrit jamais** — lecture seule, retourne du texte
+6. **Délégation max** — lovecraft ne fait QUE de l'orchestration, toute la logique markdown vit dans `obsidian-vault (39)` et `shuri (01)`
+7. **Non bloquant** — la mémoire est un bonus, jamais un blocker pour 2b3 ou godspeed
+8. **Le format frontmatter ulk reste compatible** — voir `_shared/base-rules.md`
+
+---
+
+## 7. Mapping rapide pour les agents
+
+```
+MEMORY.md ── parser ──> entrées catégorisées
+                              │
+                              ▼
+obsidian-vault (39) ── crée ──> docs/_memory/<cat>/<slug>.md
+                                  (frontmatter complet, wikilinks)
+                              │
+                              ▼
+shuri (01) mode=sync ── injecte ──> CLAUDE.md (bloc vault:begin/end)
+                              │
+                              ▼
+godspeed (00) ── lit ──> rapport diagnostic enrichi
+gandalf (34) ── audite ──> alerte si vault stale
+```
+
+---
+
+> Protocole défini le 2026-04-08. Évoluera avec les besoins du knowledge-vault-system.
