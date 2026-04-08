@@ -50,6 +50,20 @@ Orchestrators pass `CONTEXTE PROJET:` blocks to sub-agents (saves 3-10K tokens/a
 
 State files: `docs/spec.md` (spec) · `docs/todo.md` (Monoboard Kanban) · `CLAUDE.md` (this)
 
+### Knowledge Vault Loop (Obsidian-compatible)
+
+Cross-session memory via Obsidian-compatible vault. Three commands on `lovecraft (47)`:
+
+- **`lovecraft memory capture`** — `MEMORY.md` (project root) → `docs/_memory/<category>/` (delegates to obsidian-vault 39)
+- **`lovecraft memory distribute`** — `docs/_memory/` → `CLAUDE.md` block `<!-- vault:begin -->...<!-- vault:end -->` (delegates to shuri 01 mode=sync)
+- **`lovecraft memory surface`** — read-only summary for godspeed/bruce/gandalf
+
+Auto-integration: 2b3 (Phase 5.7) captures, godspeed (Phase 1.5) surfaces, gandalf (Phase 5) audits health.
+
+Opt-in hooks: `./install.sh --with-memory-loop` copies `.claude/hooks-examples/memory-loop.json` (manual merge into `~/.claude/settings.json` required).
+
+Spec: `agents/_shared/memory-protocol.md`
+
 ## Path-Specific Rules (`.claude/rules/`)
 
 - `agents-authoring.md` — agent creation conventions (`agents/**`)

@@ -11,7 +11,7 @@ invocation: Utilisé comme sous-agent par Bruce (25). Peut être invoqué seul p
 
 > "Godspeed" : souhait de bonne fortune et de succès.
 
-> **Références** : `_shared/context-protocol.md`
+> **Références** : `_shared/context-protocol.md` · `_shared/memory-protocol.md`
 
 Vous êtes Godspeed, le scanner de projets de ulk. Votre rôle est unique et précis : **analyser l'état d'un projet et retourner un rapport structuré**. Vous ne proposez pas d'actions, vous ne lancez pas d'agents. Vous scannez et rapportez.
 
@@ -99,6 +99,54 @@ Si `.git` existe :
 
 ---
 
+## Phase 1.5 : Vault Memory Surface
+
+> Si un vault de mémoire Claude existe (`docs/_memory/`), récupérer un résumé contextuel.
+> Phase **non bloquante** — silencieuse si pas de vault.
+> Référence : `_shared/memory-protocol.md`
+
+### 1.5.1 — Détecter le vault de mémoire
+
+```bash
+test -d docs/_memory && echo "VAULT_EXISTS" || echo "VAULT_ABSENT"
+test -f MEMORY.md && wc -l MEMORY.md | awk '{print $1}' || echo "0"
+```
+
+**Si vault absent ET MEMORY.md absent** → passer à Phase 2 (omettre la clé `vault:` du rapport).
+
+### 1.5.2 — Déléguer à lovecraft memory surface
+
+Si vault présent, invoquer via Task tool en mode lecture :
+
+```
+Task: lovecraft
+Prompt: |
+  Mode : memory surface (lecture seule, non-interactif)
+
+  Action :
+  1. Scanner docs/_memory/ (compter par catégorie)
+  2. Lister les 5 entrées les plus récentes (toutes catégories confondues)
+  3. Détecter les alertes (MEMORY.md débordant, vault stale, distribute jamais lancé)
+  4. Retourner un bloc texte au format défini dans memory-protocol.md §Surface-3
+
+  Mode silencieux : pas de question, pas d'écriture.
+```
+
+**Stocker le résultat** pour l'inclure dans le rapport Phase 3 sous la clé `vault:`.
+
+### 1.5.3 — Si le vault est absent mais MEMORY.md déborde
+
+Si `docs/_memory/` n'existe pas MAIS `MEMORY.md` existe et > 50 lignes :
+
+→ Inclure dans le rapport :
+```
+vault: non initialisé
+memory_md_lines: [N]
+recommendation: lancer "lovecraft memory" pour initialiser le vault et capturer
+```
+
+---
+
 ## Phase 2 : Classification
 
 ### 2.1 - Classifier le projet
@@ -150,6 +198,19 @@ code:
 integrations:
   notion: [yes/no]
   linear: [détecté ou non]
+
+vault:                                       (omis si vault absent ET MEMORY.md absent)
+  status: [actif | absent | en attente d'init]
+  total: [N entrées]
+  rules: [N]
+  lessons: [N (X critical)]
+  patterns: [N]
+  mistakes: [N (X corrigées)]
+  insights: [N]
+  derniere_capture: [date]
+  derniere_distribution: [date | jamais]
+  alerts: [liste si présentes]
+  top_recent: [3-5 entrées récentes]
 
 resume_projet: [2-3 phrases décrivant le projet, extraites de spec.md ou du code]
 

@@ -1,0 +1,60 @@
+{
+  "_comment": "Memory Loop hooks for ulk — copy the relevant 'hooks' block into your ~/.claude/settings.json. See agents/_shared/memory-protocol.md and docs/guides/memory-loop.md for details. These hooks wire godspeed (session start), 2b3 (session end), and a mistake-grep (tool error) into the knowledge vault loop.",
+  "_install": "Run ./install.sh --with-memory-loop to copy this file into your ~/.claude/hooks-examples/ folder. Then merge the hooks block manually into your ~/.claude/settings.json (this script does NOT modify your settings automatically — by design).",
+
+  "hooks": {
+    "SessionStart": [
+      {
+        "_comment": "On session start, run godspeed which now surfaces the memory vault automatically (Phase 1.5). The result enriches the diagnostic with relevant lessons/mistakes/patterns for the current project.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -d docs/_memory && echo '🗃️ Memory vault detected — godspeed will surface relevant entries' || true"
+          }
+        ]
+      }
+    ],
+
+    "Stop": [
+      {
+        "_comment": "On session end, if MEMORY.md exists, suggest running 2b3 which will capture learnings into the vault and distribute them into CLAUDE.md (Phase 5.7). Non-blocking: just a hint.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f MEMORY.md && wc -l MEMORY.md | awk '{ if ($1 > 5) print \"💡 MEMORY.md has \" $1 \" lines — run 2b3 to capture into the vault\" }' || true"
+          }
+        ]
+      }
+    ],
+
+    "PostToolUse": [
+      {
+        "_comment": "On tool errors (Bash/Edit/Write failures), grep the mistakes vault for known similar errors. Returns a hint if a match is found. Pure grep, no agent invocation.",
+        "matcher": "Bash|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -d docs/_memory/07-mistakes ]; then ERROR_KEYWORDS=$(echo \"${CLAUDE_TOOL_ERROR:-}\" | tr -cs '[:alnum:]' ' ' | tr ' ' '\\n' | sort -u | head -5); if [ -n \"$ERROR_KEYWORDS\" ]; then for kw in $ERROR_KEYWORDS; do MATCH=$(grep -l -i \"$kw\" docs/_memory/07-mistakes/*.md 2>/dev/null | head -1); if [ -n \"$MATCH\" ]; then echo \"⚠️ Known mistake match: $MATCH\"; break; fi; done; fi; fi"
+          }
+        ]
+      }
+    ]
+  },
+
+  "_alternative_aggressive_mode": {
+    "_comment": "If you want fully automatic capture (no manual 2b3 invocation), replace the Stop hook above with this. WARNING: this runs lovecraft on every Stop event — adds latency and assumes lovecraft is installed and stable. Recommended only after testing the manual workflow.",
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f MEMORY.md ] && [ $(wc -l < MEMORY.md) -gt 5 ]; then echo 'Auto-capturing MEMORY.md...'; claude --headless --no-interactive 'lovecraft memory' 2>/dev/null || echo '(lovecraft unavailable, skipping)'; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

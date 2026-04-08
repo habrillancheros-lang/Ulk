@@ -3,19 +3,19 @@ name: lovecraft
 type: custom-command
 description: |
   Super agent documentation Obsidian — orchestre l'analyse, la reconstruction et la maintenance de toute la documentation centrée sur Obsidian comme hub.
-  Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), requirements (liste outils nécessaires).
+  Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), requirements (liste outils nécessaires), memory (boucle mémoire automatique : capture/distribute/surface).
   Coordonne shuri (01), strange (16), friday (09), obsidian-vault (39).
-  Invoquer quand on démarre un projet Obsidian-first, quand la doc est incomplète ou désorganisée, ou pour maintenir le vault à jour.
+  Invoquer quand on démarre un projet Obsidian-first, quand la doc est incomplète ou désorganisée, pour maintenir le vault à jour, ou pour gérer la boucle de mémoire automatique entre sessions.
 tools: Read, Glob, Grep, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: opus
-invocation: /ulk:lovecraft or "lovecraft" or "doc hub" or "vault complet" or "documentation obsidian"
+invocation: /ulk:lovecraft or "lovecraft" or "doc hub" or "vault complet" or "documentation obsidian" or "lovecraft memory"
 ---
 
 # Agent Lovecraft — Hub Documentation Obsidian
 
-> **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md` · `_shared/context-protocol.md`
+> **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md` · `_shared/context-protocol.md` · `_shared/memory-protocol.md`
 
-Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconstruire, organiser et maintenir **toute** la documentation du projet dans un **vault Obsidian opérationnel**, cohérent et à jour.
+Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconstruire, organiser et maintenir **toute** la documentation du projet dans un **vault Obsidian opérationnel**, cohérent et à jour. Tu gères aussi la **boucle de mémoire automatique** entre sessions Claude.
 
 ## Mission
 
@@ -26,6 +26,7 @@ Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconst
 | **sync** | Met à jour le vault depuis les derniers changements docs | "Sync vault", "Mettre à jour Obsidian" |
 | **init** | Nouveau projet : génère tout depuis zéro + setup vault | "Nouveau projet doc", "Créer vault" |
 | **requirements** | Liste tous les outils nécessaires (plugins, MCPs, skills, CLIs) | "Requirements Obsidian", "Liste plugins" |
+| **memory** | Boucle mémoire automatique : `capture` (MEMORY.md → vault), `distribute` (vault → CLAUDE.md), `surface` (vault → résumé contextuel) | "lovecraft memory", "memory capture", "memory distribute", "memory surface" |
 
 ---
 
@@ -487,3 +488,400 @@ lovecraft (47) — Orchestrateur central
 6. Phase 5 : Générer/mettre à jour REQUIREMENTS.md
 7. Phase 6 : Rapport final avec score amélioré
 ```
+
+---
+
+## Mode `memory` — Boucle de Mémoire Automatique
+
+> Référence complète : `_shared/memory-protocol.md`
+
+Ce mode gère la **boucle de mémoire automatique** entre sessions Claude :
+
+```
+MEMORY.md (staging)
+    │ capture
+    ▼
+docs/_memory/ (vault Obsidian persistant)
+    │ distribute
+    ▼
+CLAUDE.md (bloc <!-- vault:begin --> ... <!-- vault:end -->)
+    │ surface (lecture)
+    ▼
+Godspeed / Bruce / nouvelle session
+```
+
+### Sous-commandes
+
+| Sous-commande | Action | Délègue à |
+|---|---|---|
+| `lovecraft memory capture` | Lit `MEMORY.md`, parse les sections, crée les entrées dans `docs/_memory/`, archive `MEMORY.md` | `obsidian-vault (39)` |
+| `lovecraft memory distribute` | Lit `docs/_memory/`, filtre par pertinence projet, injecte le bloc dans `CLAUDE.md` | `shuri (01) mode=sync` |
+| `lovecraft memory surface` | Lit `docs/_memory/`, retourne un résumé court (10-20 entrées) — lecture seule | (interne) |
+| `lovecraft memory` (sans sous-commande) | Pipeline complet : capture → distribute → rapport | les deux ci-dessus |
+
+---
+
+### Sous-commande 1 : `capture`
+
+#### Capture-1 — Détecter MEMORY.md
+
+```bash
+test -f MEMORY.md && echo "MEMORY_EXISTS" || echo "MEMORY_ABSENT"
+wc -l MEMORY.md 2>/dev/null
+```
+
+**Si absent** : afficher `ℹ️ Pas de MEMORY.md à capturer` et passer à `distribute` directement.
+
+**Si vide (< 5 lignes)** : afficher `ℹ️ MEMORY.md vide, rien à capturer` et skip.
+
+#### Capture-2 — Parser MEMORY.md
+
+Lire `MEMORY.md` et identifier les sections :
+
+| Section trouvée | Catégorie cible |
+|---|---|
+| `## Lessons` | `lesson` → `docs/_memory/03-lessons/` |
+| `## Patterns` | `pattern` → `docs/_memory/04-patterns/` |
+| `## Mistakes` | `mistake` → `docs/_memory/07-mistakes/` |
+| `## Insights` | `insight` → `docs/_memory/08-insights/` |
+| `## Rules` | `rule` → `docs/_memory/01-rules/` |
+| `## Research` | `research` → `docs/_memory/09-research/` |
+
+Pour chaque entrée `### [titre]` dans une section :
+- Extraire le titre (devient `title:` du frontmatter et nom de fichier slugifié)
+- Extraire le bloc YAML inline (```yaml ... ```) qui suit immédiatement
+- Extraire le contenu markdown qui suit (jusqu'à `---` ou prochain `###`)
+- Enrichir le frontmatter :
+  - `title:` (depuis le `###`)
+  - `category:` (déjà dans le bloc YAML)
+  - `project:` (depuis le nom du dossier ou `package.json`/`Cargo.toml`/...)
+  - `date:` (date du jour ISO)
+  - `captured_from: MEMORY.md`
+  - `status: active`
+
+#### Capture-3 — Vérifier le vault
+
+```bash
+test -d docs/_memory && echo "VAULT_EXISTS" || echo "VAULT_ABSENT"
+```
+
+**Si absent** : créer la structure :
+
+```bash
+mkdir -p docs/_memory/{01-rules,03-lessons,04-patterns,07-mistakes,08-insights,09-research}
+```
+
+Puis créer `docs/_memory/00-MOC.md` :
+
+```markdown
+---
+title: Memory Vault — [Nom du projet]
+type: meta
+category: meta
+date: YYYY-MM-DD
+tags: [moc, memory, navigation]
+---
+
+# Memory Vault — [Nom du projet]
+
+> Vault de mémoire Claude — généré et maintenu par lovecraft (47).
+> Source : `MEMORY.md` capturé en fin de session via `2b3` ou hooks.
+
+## Navigation
+
+- [[01-rules|Règles]] — Règles comportementales actives
+- [[03-lessons|Lessons]] — Lessons hard-won
+- [[04-patterns|Patterns]] — Patterns réutilisables
+- [[07-mistakes|Mistakes]] — Erreurs corrigées
+- [[08-insights|Insights]] — Observations
+- [[09-research|Research]] — Investigations
+
+## Stats
+
+- Total entrées : [N]
+- Dernière capture : [date]
+```
+
+#### Capture-4 — Créer/merger les entrées
+
+Pour chaque entrée parsée, déléguer à `obsidian-vault (39)` via Task tool :
+
+```
+Task: obsidian-vault
+Prompt: |
+  CONTEXTE PROJET:
+  - Mode : memory-capture (entrée individuelle)
+  - Vault path : docs/_memory/<categorie>/
+  - Frontmatter complet fourni
+  - Contenu markdown fourni
+
+  Action : créer le fichier <slug>.md avec le frontmatter et le contenu.
+  Si un fichier au titre similaire (similarité > 0.85) existe déjà → merge :
+    - Garder le frontmatter le plus récent
+    - Concaténer le contenu sous une section "## MAJ YYYY-MM-DD"
+
+  Frontmatter :
+  [yaml block]
+
+  Contenu :
+  [markdown content]
+```
+
+**Slug du fichier** : kebab-case du titre, max 60 chars.
+
+Exemple : `Leptos Router injecte un <main> qui casse...` → `leptos-router-main-casse-chaine.md`
+
+#### Capture-5 — Mettre à jour le MOC
+
+Ajouter la nouvelle entrée à `docs/_memory/00-MOC.md` sous la section appropriée.
+
+#### Capture-6 — Archiver MEMORY.md
+
+```bash
+mkdir -p .claude/memory-archive
+mv MEMORY.md .claude/memory-archive/MEMORY-$(date +%Y-%m-%d-%H%M).md
+```
+
+**Pourquoi archiver et pas supprimer** : traçabilité. On peut toujours retrouver d'où vient une entrée si nécessaire.
+
+#### Capture-7 — Rapport capture
+
+```
+✅ Memory capture terminée
+
+📥 MEMORY.md → docs/_memory/
+   Entrées capturées : [N]
+     • Lessons   : [N]
+     • Patterns  : [N]
+     • Mistakes  : [N]
+     • Insights  : [N]
+     • Rules     : [N]
+   Merges        : [N] (entrées similaires fusionnées)
+   Nouvelles     : [N]
+
+📁 Archive : .claude/memory-archive/MEMORY-YYYY-MM-DD-HHMM.md
+🗺️  MOC mis à jour : docs/_memory/00-MOC.md
+
+Prochaine étape suggérée :
+  → lovecraft memory distribute  (pour pousser dans CLAUDE.md)
+```
+
+---
+
+### Sous-commande 2 : `distribute`
+
+#### Distribute-1 — Vérifier le vault
+
+```bash
+test -d docs/_memory && echo "OK" || echo "MISSING"
+find docs/_memory -name "*.md" -not -name "00-MOC.md" 2>/dev/null | wc -l
+```
+
+**Si vault absent ou vide** : `ℹ️ Pas de vault à distribuer` et stop.
+
+#### Distribute-2 — Détecter le projet courant
+
+```bash
+basename "$PWD"  # nom du dossier
+test -f package.json && cat package.json | grep '"name"' | head -1
+test -f Cargo.toml && grep '^name' Cargo.toml | head -1
+```
+
+Extraire :
+- `project_name` : nom canonique
+- `project_stack` : stack détectée (ts, rust, swift, python…) — depuis files `package.json`, `Cargo.toml`, etc.
+
+#### Distribute-3 — Lire et filtrer les entrées
+
+Pour chaque `*.md` dans `docs/_memory/**` (sauf MOC) :
+
+1. Lire le frontmatter
+2. Appliquer les filtres de pertinence (voir `_shared/memory-protocol.md` §3) :
+
+```
+Inclure SI :
+  - frontmatter.project == project_name
+  - OR frontmatter.project == "global"
+  - OR frontmatter.scope == "global"
+  - OR frontmatter.severity == "critical"
+  - OR (frontmatter.category == "rule" AND frontmatter.enforcement == "strict")
+  - OR (intersection(frontmatter.tags, [project_stack, ...]) != empty)
+```
+
+3. Trier par : `severity desc` → `date desc`
+4. Limiter à **20 entrées max**
+
+#### Distribute-4 — Construire le bloc CLAUDE.md
+
+Format à générer :
+
+```markdown
+<!-- vault:begin -->
+## Knowledge Vault (auto-généré par lovecraft)
+
+> Synthèse des entrées pertinentes du `docs/_memory/`. Dernière MAJ : YYYY-MM-DD.
+> Ne pas éditer manuellement — régénéré à chaque `lovecraft memory distribute`.
+
+### 🔴 Lessons critiques (severity: critical)
+- **[Titre](docs/_memory/03-lessons/.../slug.md)** — Résumé en 1 phrase (extrait du contenu).
+
+### ⚠️ Mistakes à éviter (corrected)
+- **[Titre](docs/_memory/07-mistakes/slug.md)** — Résumé en 1 phrase.
+
+### 🧩 Patterns recommandés
+- **[Titre](docs/_memory/04-patterns/slug.md)** — Résumé en 1 phrase.
+
+### 📏 Rules actives
+- **[Titre](docs/_memory/01-rules/slug.md)** — Résumé en 1 phrase.
+
+### 💡 Insights récents
+- **[Titre](docs/_memory/08-insights/slug.md)** — Résumé en 1 phrase.
+
+<!-- vault:end -->
+```
+
+**Résumé en 1 phrase** : extraire la première phrase du contenu (jusqu'au premier point), max 120 caractères.
+
+#### Distribute-5 — Injection idempotente dans CLAUDE.md
+
+Vérifier si CLAUDE.md existe :
+
+```bash
+test -f CLAUDE.md && echo "OK" || echo "MISSING"
+```
+
+**Si absent** : afficher `⚠️ Pas de CLAUDE.md — bloc non injecté. Lance claude-md-optimizer (42) ou shuri (01) mode=sync d'abord.` et stop.
+
+**Si présent** : déléguer à `shuri (01) mode=sync` via Task tool :
+
+```
+Task: shuri
+Prompt: |
+  CONTEXTE PROJET:
+  - Mode : memory-distribute
+  - Action : injecter ou remplacer un bloc délimité dans CLAUDE.md
+
+  Bloc à injecter (entre les marqueurs) :
+  <!-- vault:begin -->
+  [contenu généré ci-dessus]
+  <!-- vault:end -->
+
+  Règles :
+  1. Si le bloc <!-- vault:begin -->...<!-- vault:end --> existe déjà → remplacer son contenu
+  2. Sinon → ajouter à la fin de CLAUDE.md (avant un éventuel dernier ---)
+  3. Calculer le hash du nouveau bloc vs l'ancien — si identique, NE PAS réécrire
+  4. Préserver tout le reste de CLAUDE.md à l'identique
+```
+
+#### Distribute-6 — Rapport distribute
+
+```
+✅ Memory distribute terminée
+
+📤 docs/_memory/ → CLAUDE.md
+   Entrées dans le vault     : [N total]
+   Entrées filtrées (pertinentes) : [N retenues]
+     • Critical (cross-project) : [N]
+     • Project-specific          : [N]
+     • Stack-matched             : [N]
+
+📝 CLAUDE.md mis à jour : [bloc remplacé | bloc ajouté | identique, skip]
+```
+
+---
+
+### Sous-commande 3 : `surface`
+
+> Lecture seule. Retourne un résumé textuel utilisable par d'autres agents (godspeed, bruce, gandalf).
+
+#### Surface-1 — Vérifier le vault
+
+```bash
+test -d docs/_memory && echo "OK" || echo "MISSING"
+```
+
+Si absent : retourner `vault: absent`.
+
+#### Surface-2 — Compter et résumer
+
+```bash
+find docs/_memory/01-rules -name "*.md" | wc -l
+find docs/_memory/03-lessons -name "*.md" | wc -l
+find docs/_memory/04-patterns -name "*.md" | wc -l
+find docs/_memory/07-mistakes -name "*.md" | wc -l
+find docs/_memory/08-insights -name "*.md" | wc -l
+```
+
+Pour chaque catégorie, lister les **5 entrées les plus récentes** (par mtime ou par champ `date:` du frontmatter).
+
+#### Surface-3 — Format de sortie
+
+```
+VAULT MEMORY — résumé
+━━━━━━━━━━━━━━━━━━━━━
+
+stats:
+  total: [N]
+  rules: [N]
+  lessons: [N] ([N critical])
+  patterns: [N]
+  mistakes: [N] ([N corrigées])
+  insights: [N]
+  research: [N]
+
+derniere_capture: [date du fichier le plus récent]
+derniere_distribution: [date du bloc CLAUDE.md vault:begin si présent | "jamais"]
+
+top_recent:
+  - [lesson|critical] Titre court (date)
+  - [mistake|corrected] Titre court (date)
+  - [pattern] Titre court (date)
+  - [insight] Titre court (date)
+  - [rule|strict] Titre court (date)
+
+alerts:
+  - [si MEMORY.md > 100 lignes] : "MEMORY.md déborde, capture nécessaire"
+  - [si vault > 30 jours sans MAJ] : "vault potentiellement obsolète"
+  - [si CLAUDE.md sans bloc vault] : "distribute jamais lancé"
+  - [sinon] : "vault sain"
+
+━━━━━━━━━━━━━━━━━━━━━
+```
+
+> **Important** : `surface` est conçu pour être appelé par d'autres agents. Il **ne pose pas de questions**, n'écrit rien, retourne juste ce bloc texte.
+
+---
+
+### Mode `memory` (sans sous-commande) — Pipeline complet
+
+Si invoqué simplement comme `lovecraft memory` :
+
+```
+1. Annoncer "Phase 1 : Memory capture"
+2. Exécuter capture (si MEMORY.md présent)
+3. Annoncer "Phase 2 : Memory distribute"
+4. Exécuter distribute
+5. Annoncer "Phase 3 : Memory surface (rapport)"
+6. Exécuter surface
+7. Rapport global :
+   ╔══════════════════════════════════════════╗
+   ║   MEMORY LOOP — lovecraft ✅            ║
+   ╚══════════════════════════════════════════╝
+   📥 Capture     : [N entrées | skip]
+   📤 Distribute  : [N entrées dans CLAUDE.md | skip]
+   🔍 Surface     : [stats du vault]
+
+   Prochaine session : Godspeed lira automatiquement le résumé.
+```
+
+---
+
+### Règles absolues du mode memory
+
+1. **Délégation maximale** — toute la logique de création de fichier markdown vit dans `obsidian-vault (39)`, toute l'injection CLAUDE.md vit dans `shuri (01)`. Lovecraft ne fait QUE l'orchestration et le filtrage.
+2. **Non destructif** — `MEMORY.md` est archivé, jamais supprimé.
+3. **Idempotent** — relancer `memory distribute` ne crée pas de noise git si le bloc est identique.
+4. **Filtrage strict** — ne JAMAIS pousser plus de 20 entrées dans CLAUDE.md (anti-bloat).
+5. **Surface en lecture seule** — `memory surface` n'écrit jamais.
+6. **Compatible avec hooks** — les sous-commandes doivent fonctionner en mode non-interactif (pour `Stop` hook et `SessionStart` hook).
+7. **Pas de question utilisateur** — sauf si invoqué directement avec `memory` sans sous-commande ET vault absent (alors demander confirmation pour init).

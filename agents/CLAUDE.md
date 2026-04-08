@@ -53,7 +53,7 @@ model: opus | sonnet
 | **gandalf** | `34-gandalf.md` | sonnet | Context guardian - session hygiene, discipline, context rot prevention |
 | **sensei** | `38-sensei.md` | sonnet | Learning/explaining agent: code explanations, ASCII diagrams, HTML visualizations |
 | **obsidian-vault** | `39-obsidian-vault.md` | sonnet | Transform /docs into a complete Obsidian vault: .obsidian setup, frontmatter, wikilinks, MOC, todos → Kanban boards |
-| **lovecraft** | `47-obsidian-doc.md` | opus | Super agent documentation Obsidian: orchestrates audit, reconstruction, organization, and vault maintenance. Coordinates shuri (01), strange (16), friday (09), obsidian-vault (39). Generates REQUIREMENTS.md with plugins/MCPs/skills/CLIs |
+| **lovecraft** | `47-obsidian-doc.md` | opus | Super agent documentation Obsidian: orchestrates audit, reconstruction, organization, and vault maintenance + **memory loop** (capture/distribute/surface). Coordinates shuri (01), strange (16), friday (09), obsidian-vault (39). Generates REQUIREMENTS.md. Mode `memory` powers the automatic knowledge vault loop — see `_shared/memory-protocol.md` |
 | **astride** | `40-astride.md` | sonnet | Astride agent |
 | **amiral** | `41-amiral.md` | sonnet | Generalizability audit: analyzes code, secrets, couplings, deps to prepare autonomous/open-source version. Report + amiral branch prompts |
 | **claude-md-optimizer** | `42-claude-md-optimizer.md` | sonnet | CLAUDE.md optimizer |
@@ -147,6 +147,7 @@ The `_shared/` directory contains common templates and protocols used across age
 | `_shared/update-protocol.md` | Incremental document update rules | All agents modifying spec.md/todo.md |
 | `_shared/agent-teams.md` | Agent Teams patterns and coordination rules | Orchestrators (18, 25), godspeed (00) |
 | `_shared/claude-code-mastery.md` | Boris Cherny tips, productivity patterns | All agents (optional) |
+| `_shared/memory-protocol.md` | MEMORY.md format, vault structure (`docs/_memory/`), distribute rules, knowledge vault loop | lovecraft (47), 2b3 (08), godspeed (00), gandalf (34), obsidian-vault (39), shuri (01) |
 
 ### Context Protocol (Token Optimization)
 
@@ -342,6 +343,54 @@ Agents follow `update-protocol.md` to avoid file conflicts:
 "Sync with Notion and Linear" → brigitte (24)
 "Where are we?" → task-runner (04) - status
 ```
+
+### Knowledge Vault — Memory Loop
+
+The memory loop is the **automatic knowledge capture/distribute system** that turns
+session learnings into a persistent Obsidian vault and surfaces them in future sessions.
+
+```
+"Capture session learnings"        → lovecraft memory capture (47)
+  → reads MEMORY.md at project root
+  → delegates to obsidian-vault (39) to create entries in docs/_memory/<category>/
+  → archives MEMORY.md to .claude/memory-archive/
+
+"Distribute vault to CLAUDE.md"    → lovecraft memory distribute (47)
+  → reads docs/_memory/, filters by project relevance
+  → delegates to shuri (01) mode=sync to inject <!-- vault:begin -->...<!-- vault:end --> block
+  → max 20 entries, idempotent
+
+"Surface vault summary"            → lovecraft memory surface (47)
+  → read-only, returns text summary for godspeed/bruce/gandalf
+
+"Memory loop full pipeline"        → lovecraft memory (47)
+  → capture + distribute + surface in one shot
+```
+
+**Automatic integration:**
+- **2b3 (08)** Phase 5.7 — invokes `lovecraft memory capture` after the main commit if `MEMORY.md` exists
+- **godspeed (00)** Phase 1.5 — invokes `lovecraft memory surface` to enrich the diagnostic with vault context
+- **gandalf (34)** Phase 5 — vault health check (alerts on stale vault, MEMORY.md overflow, missing distribute)
+
+**Hooks (opt-in via `install.sh --with-memory-loop`):**
+- `SessionStart` → godspeed surfaces the vault
+- `Stop` → 2b3 captures MEMORY.md into the vault
+- `PostToolUse` (errors) → grep `docs/_memory/07-mistakes/` for known errors
+
+**Folder structure (created on first capture):**
+```
+docs/_memory/
+├── 00-MOC.md
+├── 01-rules/
+├── 03-lessons/
+├── 04-patterns/
+├── 07-mistakes/
+├── 08-insights/
+└── 09-research/
+```
+
+**Specification**: see `agents/_shared/memory-protocol.md` for the complete protocol
+(MEMORY.md format, frontmatter schema, filtering rules, idempotence rules).
 
 ## Stack Detection & Adaptation
 
