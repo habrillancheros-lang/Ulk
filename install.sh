@@ -387,6 +387,21 @@ if [ "$INSTALL_COMMUNITY_SKILLS" == "true" ]; then
         npx skills add vercel-labs/skills --skill find-skills -a claude-code -g -y 2>/dev/null \
             && print_item ok "find-skills installé" \
             || print_item warn "find-skills: échec (installer manuellement)"
+
+        # shadcn/ui skill officiel (frontend agents)
+        print_item info "Installation shadcn/ui skill..."
+        if command -v bunx &> /dev/null; then
+            bunx --bun skills add shadcn/ui 2>/dev/null \
+                && print_item ok "shadcn/ui installé (via bunx)" \
+                || print_item warn "shadcn/ui: échec bunx, tentative npx..."  \
+                && npx skills add shadcn/ui 2>/dev/null \
+                    && print_item ok "shadcn/ui installé (via npx)" \
+                    || print_item warn "shadcn/ui: échec (installer manuellement : bunx --bun skills add shadcn/ui)"
+        else
+            npx skills add shadcn/ui 2>/dev/null \
+                && print_item ok "shadcn/ui installé (via npx)" \
+                || print_item warn "shadcn/ui: échec (installer manuellement : bunx --bun skills add shadcn/ui)"
+        fi
     else
         print_item warn "npx non disponible — skills communautaires ignorés"
         print_item info "Installer Node.js puis relancer avec --with-community-skills"

@@ -158,12 +158,22 @@ Les agents ulk preferent les CLI aux MCP pour reduire la consommation de context
 
 `ulk-github` · `ulk-deploy-vercel` · `ulk-neon` · `ulk-docker` · `ulk-spip` · `ulk-asc` · `ulk-figma` · `ulk-shadcn` · `ulk-pgcli` · `ulk-pandoc` · `ulk-productivity` · `ulk-find-skill`
 
+### Skills communautaires recommandés
+
+```bash
+./install.sh --with-community-skills  # frontend-design, react-best-practices, find-skills, shadcn/ui
+
+# Ou manuellement :
+bunx --bun skills add shadcn/ui       # Skill officiel shadcn/ui (brique, frontend-qa, backoffice-auditor, shadcn-migrator)
+npx skills add anthropics/skills --skill frontend-design -a claude-code -g -y
+npx skills add vercel-labs/agent-skills --skill react-best-practices -a claude-code -g -y
+```
+
 ### Diagnostic
 
 ```bash
 ./tools/check-tools.sh              # Diagnostic CLI + Skills
 ./install.sh --check-tools          # Idem via l'installeur
-./install.sh --with-community-skills  # Installer skills communautaires
 ```
 
 ## Site web
