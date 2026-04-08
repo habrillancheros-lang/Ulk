@@ -28,7 +28,7 @@ invocation: /ulk:name or "name" or "trigger phrase"
 
 ## Conventions
 
-- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **50**.
+- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **51**.
   Trous individuels (historiques, ne pas réutiliser) : 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37.
   > Note : 12 n'est PAS un trou — `agents/12-test/` existe (agents de test).
 - **Sous-dossiers collections** (préfixes de groupe, namespace distinct des fichiers racine) :
@@ -51,7 +51,7 @@ invocation: /ulk:name or "name" or "trigger phrase"
 
 ## Agents avec mémoire persistante (`.claude/agents/`)
 
-7 agents utilisent `memory: local` — état inter-sessions dans `~/.claude/agent-memory-local/<agent>/` :
+8 agents utilisent `memory: local` — état inter-sessions dans `~/.claude/agent-memory-local/<agent>/` :
 
 | Agent | Clé mémoire | Persiste |
 |-------|-------------|---------|
@@ -62,6 +62,7 @@ invocation: /ulk:name or "name" or "trigger phrase"
 | **2b3** | `checkpoint_patterns` | Issues récurrentes, taux succès simplification |
 | **steve** | `steve_project_state` | Décisions API, plateformes cibles, signing, phases |
 | **fluke** | `fluke_project_state` | Stack web, source API, flutter vs kotlin, form factors Android, phases |
+| **tony** | `tony_user_preferences` + `tony_project_history` | Stacks préférées, tech évitées, niveau d'expérience, historique projets conseillés |
 
 ## Protocoles partagés (`agents/_shared/`)
 
