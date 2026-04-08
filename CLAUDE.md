@@ -35,16 +35,16 @@ Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/`
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic
+Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing)
 
 Frontend agents: `agents/15-frontend/` · Stack analyzers: `agents/10-analyze/`
 
-Agent numbering (fichiers racine): 00-01, 04-09, 11, 15-18, 21, 24-27, 31-32, 34-36, 38-49. Trous individuels: 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37. Prochain: 50.
+Agent numbering (fichiers racine): 00-01, 04-09, 11, 15-18, 21, 24-27, 31-32, 34-36, 38-50. Trous individuels: 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37. Prochain: 51.
 Dossiers-collections (namespace distinct): 10-analyze/, 11-deploy/, 12-test/, 15-frontend/. ⚠️ 11-robocop.md et 11-deploy/ coexistent intentionnellement.
 
 ## Memory
 
-7 agents with persistent memory via `.claude/agents/` + `memory: local`. Stored in `~/.claude/agent-memory-local/<agent>/`.
+8 agents with persistent memory via `.claude/agents/` + `memory: local`. Stored in `~/.claude/agent-memory-local/<agent>/`.
 
 Orchestrators pass `CONTEXTE PROJET:` blocks to sub-agents (saves 3-10K tokens/agent).
 
