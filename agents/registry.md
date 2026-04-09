@@ -1,0 +1,155 @@
+---
+generated-by: cheatheet/generate-registry.js
+date: 2026-04-09
+spec: agents/_shared/discovery-protocol.md
+---
+
+# ULK Agent Registry
+
+> Auto-generated — do not edit manually. Run `node cheatheet/generate-registry.js` to update.
+
+## Invocation générique
+
+```
+Task tool → subagent_type: "general-purpose"
+Prompt: "Read [agent.file] then follow its instructions.
+        Mode: [mode si applicable]
+        CONTEXTE PROJET: [bloc contexte]"
+```
+
+**71 agents** — machine-readable: `agents/registry.json`
+
+## Orchestrators
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:blackemperor` | **opus** | 🎭orchestrator | Unified orchestrator with 5 modes - audit, legacy, release, review, ship |
+| `/ulk:bruce` | **opus** | 🎭orchestrator | Point d'entrée principal ulk - Product Manager orchestrateur qui démarre, rep... |
+| `/ulk:lovecraft` | **opus** | 🎭orchestrator | Super agent documentation Obsidian — orchestre l'analyse, la reconstruction e... |
+
+## Documentation
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:friday` | sonnet | 🚀ship | Gestionnaire de documentation unifié : génère le contexte LLM (docs/context.m... |
+| `/ulk:obsidian-vault` | sonnet | 🚀ship | Transforme le dossier /docs en vault Obsidian complet — structure, frontmatte... |
+| `/ulk:shuri` | sonnet | 💡define, 📋plan | Pipeline documentaire unifié : analyse projet → spec.md → todo.md Kanban → sy... |
+| `/ulk:strange` | **opus** | 🔍review | Reverse documentation agent - analyse le code source d'un projet pour en extr... |
+
+## Audit & Quality
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:a11y-auditor` | sonnet | 🔍review | Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le co... |
+| `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité d'un projet — analyse code, features, état du dével... |
+| `/ulk:claude-md-optimizer` | sonnet | 🔍review | Audite et optimise le CLAUDE.md d'un projet selon les bonnes pratiques offici... |
+| `/ulk:perf-auditor` | sonnet | 🔍review | Audit complet de performance frontend et backend. Analyse bundle size, Core W... |
+| `/ulk:sargeras` | **opus** | 🔍review | Audit omniscient complet d'un projet. Auto-detecte le stack, la structure, le... |
+| `/ulk:seo-auditor` | sonnet | 🔍review | Audit SEO et GEO complet. Analyse technique (meta, sitemap, schema.org), on-p... |
+| `/ulk:tools-checker` | sonnet | 🔍review | Vérifie l'état des CLI et Skills ulk installés sur la machine. Lit tools/cli-... |
+| `/ulk:vision` | sonnet | 🔍review, 🔨build | Audit de code étendu : audit complet (architecture, qualité, sécurité, perfor... |
+
+## Session Workflow
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:2b3` | sonnet | 🚀ship | Routine de fin de session. Enchaîne 5 étapes rapides sur les fichiers modifié... |
+| `/ulk:gandalf` | sonnet | 🔍review | Context guardian - monitors context usage, enforces session discipline, and p... |
+| `/ulk:godspeed` | sonnet | 🔍review | Sous-agent diagnostic - scanne un projet, détecte la stack, classifie l'état,... |
+| `/ulk:robocop` | **opus** | 🔍review | Detective and fixer for all types of errors - runtime, compilation, tests, li... |
+| `/ulk:task-runner` | sonnet | 🔨build | Implémente les tâches de docs/todo.md une par une et suit l'avancement. Utili... |
+
+## Mobile (iOS / Android)
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:fluke` | **opus** | 🔨build | Orchestrateur Android natif. Lit docs/api/ (générée par Happy), conçoit l'arc... |
+| `/ulk:happy` | **opus** | 🔨build | Architecte API exhaustif. Audite un projet web, congoit une API REST complete... |
+| `/ulk:steve` | **opus** | 🔨build | Orchestrateur Apple natif. Lit docs/api/ (générée par Happy), conçoit l'archi... |
+
+## Sync & Integrations
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:bifrost` | sonnet | 🚀ship | Pont Notion bidirectionnel : importe depuis Notion (pages + databases → docs/... |
+| `/ulk:brigitte` | sonnet | 🚀ship | Agent de communication et synchronisation unifié. Deux missions : 1. Communic... |
+
+## Specials
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:agamotto` | **opus** | 🔍review | Reverse design system agent - analyse un fichier Figma, Pencil ou Penpot pour... |
+| `/ulk:astride` | sonnet | 💡define | Snobisme de combat & commentaires du réel - conseils en vraie vie, mauvaise f... |
+| `/ulk:marketing-maestro` | sonnet | 🚀ship | Orchestrateur marketing pour sites vitrines - audite, optimise et améliore la... |
+| `/ulk:picsou` | sonnet | 📋plan | Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare... |
+| `/ulk:project-decomposer` | sonnet | 📋plan | Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdo... |
+| `/ulk:ranma` | sonnet | 📋plan | Planificateur de migration technologique - analyse un projet source et génère... |
+| `/ulk:rodin` | **opus** | 💡define | Interlocuteur socratique pour discussions sociétales profondes — anti-chambre... |
+| `/ulk:sensei` | sonnet | 💡define | Mode apprentissage - explique le code, génère des visualisations, enseigne le... |
+| `/ulk:tony` | **opus** | 💡define | Tony — Ingénieur en chef. Analyse un brief/intention et propose via questionn... |
+
+## Stack Analyzers (analyze/)
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:analyze:astro` | sonnet | 🔍review | Analyse un projet Astro pour inventorier les composants (Astro, React, Vue, S... |
+| `/ulk:analyze:next` | sonnet | 🔍review | Analyse un projet Next.js (App Router / Pages Router) pour inventorier tous l... |
+| `/ulk:analyze:nuxt` | sonnet | 🔍review | Analyse un projet Nuxt (3.x/4.x) pour inventorier tous les composants, compte... |
+| `/ulk:analyze:spip` | sonnet | 🔍review | Analyse un projet SPIP pour inventorier les squelettes, boucles, inclusions, ... |
+| `/ulk:analyze:swiftui` | sonnet | 🔍review | Analyse un projet SwiftUI pour inventorier les Views, Modifiers, composants c... |
+
+## Deploy (deploy/)
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:deploy-aws` | sonnet | 🚀ship | Déploie sur AWS (S3 + CloudFront pour sites statiques, ou ECS/Elastic Beansta... |
+| `/ulk:deploy-cloudflare` | sonnet | 🚀ship | Déploie sur Cloudflare Pages ou Workers. Configure les Pages avec builds auto... |
+| `/ulk:deploy-docker` | sonnet | 🚀ship | Créé et déploie des containers Docker. Génère Dockerfile et docker-compose.ym... |
+| `/ulk:deploy-netlify` | sonnet | 🚀ship | Déploie automatiquement un projet sur Netlify. Configure le site, gère les va... |
+| `/ulk:deploy-vercel` | sonnet | 🚀ship | Déploie automatiquement un projet sur Vercel. Configure le projet, gère les v... |
+
+## Tests (test/)
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:test-e2e` | sonnet | ✅verify | Configure et exécute des tests end-to-end avec Playwright ou Cypress. Génère ... |
+| `/ulk:test-unit` | sonnet | ✅verify | Configure et génère des tests unitaires avec Jest, Vitest, ou framework natif... |
+
+## Frontend (frontend/)
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:frontend:backoffice-auditor` | sonnet | 🔍review | Senior Product Designer & Tech Lead spécialisé dans l'audit de Back Offices (... |
+| `/ulk:frontend:brique` | sonnet | 🔨build | Transforms Figma designs OR Tailwind/HTML into shadcn/ui components (React/Vue) |
+| `/ulk:frontend:orchestrateur` | sonnet | 🎭orchestrator | Orchestrateur frontend - route vers le bon sous-agent selon l'intention (tran... |
+| `/ulk:frontend:frontend-qa` | sonnet | ✅verify, 🔍review | Agent QA frontend unifié avec 3 modes d'audit : - Mode complet (full) : UX, U... |
+| `/ulk:frontend:pencil-generator` | sonnet | 🔨build | Analyse un projet Next.js et génère des fichiers .pen (Pencil) pour chaque pa... |
+| `/ulk:frontend:shadcn-migrator` | sonnet | 🔍review | Audit et plan de migration shadcn/ui. Analyse le code source (composants, pag... |
+| `/ulk:frontend:svg-analyzer` | sonnet | 🔨build | Analyse exhaustive d'un projet React/Next.js - identifie pages, layouts et co... |
+| `/ulk:frontend:visual-auditor` | sonnet | ✅verify | Audit visuel complet utilisant Chrome DevTools MCP - screenshots comparatifs,... |
+
+## VPS (vps/)
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:audit-vps` | sonnet | 🔍review | Analyse complète de l'état du serveur VPS (OS, services, ressources, sécurité... |
+| `/ulk:backups-vps` | sonnet | 🚀ship | Met en place et vérifie les sauvegardes (automatiques, rotation, tests de res... |
+| `/ulk:cicd-vps` | sonnet | 🚀ship | Configure l'intégration et le déploiement continus (GitHub Actions, GitLab CI... |
+| `/ulk:cleanup-vps` | sonnet | 🚀ship | Maintient le serveur propre et optimisé (images Docker, logs, volumes, utilis... |
+| `/ulk:compliance-vps` | sonnet | 🔍review | Vérifie la conformité aux bonnes pratiques (RGPD, audit accès, traçabilité, r... |
+| `/ulk:couts-ressources-vps` | sonnet | 📋plan | Surveille et optimise l'utilisation des ressources (CPU, RAM, disque, optimis... |
+| `/ulk:deploiement-vps` | sonnet | 🚀ship | Prépare et exécute les déploiements applicatifs (build, run, update, rollback... |
+| `/ulk:docker-vps` | sonnet | 🔨build | Crée et maintient l'infrastructure conteneurisée (docker-compose, réseaux, vo... |
+| `/ulk:documentation-vps` | sonnet | 🚀ship | Produit et maintient la documentation technique (runbooks, schémas d'architec... |
+| `/ulk:environnements-vps` | sonnet | 🔨build | Gère l'isolation et la configuration des environnements (prod/staging/test, v... |
+| `/ulk:incidents-vps` | sonnet | 🔍review | Guide le diagnostic et la résolution des problèmes (services down, erreurs 50... |
+| `/ulk:installateur-vps` | sonnet | 🔨build | Installe et configure automatiquement des services sur demande (Ollama, Postg... |
+| `/ulk:migration-vps` | sonnet | 📋plan | Gère les transferts et changements d'infrastructure (migration serveurs, chan... |
+| `/ulk:monitoring-vps` | sonnet | ✅verify | Installe et configure la supervision (uptime, métriques, alertes, dashboards) |
+| `/ulk:orchestrateur-vps` | sonnet | 🎭orchestrator | Coordonne tous les agents VPS, analyse les demandes utilisateur et délègue au... |
+| `/ulk:reseau-vps` | sonnet | 🔨build | Gère la couche réseau (DNS, reverse-proxy, certificats TLS, redirections HTTP... |
+| `/ulk:securite-vps` | sonnet | 🔍review | Durcit et sécurise le serveur VPS (SSH, firewall, fail2ban, permissions, mise... |
+
+---
+
+*Spec du frontmatter étendu : `agents/_shared/discovery-protocol.md`*

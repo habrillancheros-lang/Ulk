@@ -1,1 +1,1 @@
-../../agents/09-friday.md
+../../agents/docs/09-friday.md

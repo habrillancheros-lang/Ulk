@@ -9,19 +9,14 @@ spec: docs/spec.md
 ---
 
 ## Backlog
-
-- [ ] #ULK-048 [P2] Intégrer addyosmani/agent-skills — flag `./install.sh --with-addy-skills` (pattern community-skills existant, pas de vendoring), cartographie des 19 skills vs agents ulk via subagent Explore (table skill→agent→gap) dans `docs/analysis/addyosmani-skills-eval-2026-04.md`. Pillage ciblé en 3 PR indépendantes : (1) importer `references/` checklists (testing/security/perf/a11y) dans `agents/_shared/checklists/` pour Sargeras (45) + `15-frontend/`, (2) adopter grille 6-phases Define→Plan→Build→Verify→Review→Ship dans `site/` + champ `phase:` frontmatter agents (converge avec ULK-044 Registry), (3) enrichir skill natif `simplify` avec heuristiques Addy (dead code / over-abstraction / premature optim). Licence MIT, créditer Addy Osmani dans `site/credits.md`. NE PAS remplacer Bruce/Monoboard/Knowledge Vault Loop. NE PAS adopter ses slashs comme entrée principale. Branche: `claude/addyosmani-skills-integration` #skills #integration #effort-M
 - [ ] #ULK-047 [P2] Intégrer kepano/obsidian-skills — flag `./install.sh --with-obsidian-skills` (pattern community-skills existant), ship `obsidian-markdown` + `defuddle` par défaut, refactor agent 39 (obsidian-vault) pour déléguer formatting wiki/frontmatter aux skills kepano, brancher `defuddle` dans shuri (01) et strange (16), PoC `obsidian-bases` gated derrière flag pour lovecraft (47) memory loop, guide `docs/guides/obsidian-skills-integration.md`. NE PAS remplacer Monoboard Kanban (phase 2 ultérieure). Licence MIT, créditer kepano dans site/. Branche: `claude/review-obsidian-skills-G5TQY` #skills #obsidian #integration #effort-L
 - [ ] #ULK-046 [P3] Monoboard event-driven — hooks PostToolUse + tools/monoboard-watcher.js + .events.jsonl + règles webhook (CI/VPS). Inspiré agenthub event-bus, zero broker (filesystem only) #hooks #experimental #effort-L
 - [ ] #ULK-045 [P2] Boilerplate audit `_shared/` — détecter n-grams dupliqués ≥10 lignes/≥3 agents, extraire memory-protocol/todo-board-protocol/git-safety/sub-agent-handoff, convention `extends:` dans frontmatter. Inspiré agenthub (380→29 lignes) #refactor #agents #effort-M
 
 ## Todo
-
-- [ ] #ULK-044 [P1] Agent Registry auto-généré — frontmatter étendu (triggers/inputs/outputs/phase/stack/cost), `cheatheet/generate-registry.js` → `agents/registry.json` + `registry.md`, discovery protocol LLM-based dans `_shared/discovery-protocol.md`, refonte Bruce (1252 → ~400 lignes). Inspiré agenthub auto-discovery #agents #bruce #effort-L
 - [ ] #ULK-041 [P3] Bridge JS↔Swift finalisé — schemas + implémentation #native #effort-XXL
 
 ## In Progress
-
 
 ## Blocked
 
@@ -30,6 +25,8 @@ spec: docs/spec.md
 
 ## Done
 
+- [x] #ULK-044 [P1] Agent Registry auto-généré — `cheatheet/generate-registry.cjs` → `agents/registry.json` + `registry.md`, `_shared/discovery-protocol.md`, refonte Bruce (1302 → 848 lignes, -35%) <!--done:2026-04-09-->
+- [x] #ULK-048 [P2] Intégrer addyosmani/agent-skills — checklists dans `_shared/checklists/`, grille 6 phases + `phase:` frontmatter sur 71 agents, enrichissement `/simplify`, flag `--with-addy-skills` <!--done:2026-04-09-->
 - [x] #ULK-043 [P3] Dashboard local status-board v2 — section AGENTS, @ulk/sdk integration #packages #effort-XL <!--done:2026-04-04-->
 - [x] #ULK-040 [P3] SDK agents custom compatibles ulk #sdk #effort-XL <!--done:2026-04-03-->
 - [x] #ULK-030 [P2] CLI registry v2 — 28 outils, noms agents alignés, +bundletool +pngquant <!--done:2026-04-03-->

@@ -1,1 +1,1 @@
-../../agents/11-deploy/vercel.md
+../../agents/deploy/vercel.md

@@ -1,1 +1,1 @@
-../../agents/18-blackemperor.md
+../../agents/orchestrators/18-blackemperor.md

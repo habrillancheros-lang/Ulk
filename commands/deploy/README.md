@@ -1,1 +1,1 @@
-../../agents/11-deploy/README.md
+../../agents/deploy/README.md

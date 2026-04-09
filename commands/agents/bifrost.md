@@ -1,1 +1,1 @@
-../../agents/21-bifrost.md
+../../agents/sync/21-bifrost.md

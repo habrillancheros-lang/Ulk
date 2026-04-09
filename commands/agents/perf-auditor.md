@@ -1,1 +1,1 @@
-../../agents/07-perf-auditor.md
+../../agents/audit/07-perf-auditor.md

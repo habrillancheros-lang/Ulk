@@ -1,1 +1,1 @@
-../../agents/10-analyze/README.md
+../../agents/analyze/README.md

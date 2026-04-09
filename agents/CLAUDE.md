@@ -62,76 +62,76 @@ model: opus | sonnet
 | **rodin** | `46-rodin.md` | opus | Interlocuteur socratique anti-chambre d'écho: steelmanning, classification des affirmations, débats sociétaux profonds |
 | **tony** | `50-tony.md` | opus | Ingénieur en chef: du brief au blueprint. 2 modes (from-scratch, audit). Questionnaire → stack + architecture + timing chiffré → handoff auto Shuri. Mémoire locale des préférences techniques |
 
-### Frontend Agents (15-frontend/)
+### Frontend Agents (frontend/)
 
 | Agent | File | Model | Purpose |
 |-------|------|-------|---------|
-| **frontend-orchestrateur** | `15-frontend/00-orchestrateur.md` | sonnet | Frontend orchestrator - coordinates all frontend agents, provides unified entry point |
-| **brique** | `15-frontend/01-brique.md` | sonnet | Figma OR HTML/Tailwind → shadcn/ui components (React/Vue) |
-| **frontend-qa** | `15-frontend/02-frontend-qa.md` | sonnet | Unified frontend QA: 3 modes (full audit, landing page, shadcn deep audit) |
-| **visual-auditor** | `15-frontend/03-visual-auditor.md` | sonnet | Visual audit via Chrome DevTools MCP: screenshots, DOM/CSS, visual performance |
-| **backoffice-auditor** | `15-frontend/04-backoffice-auditor.md` | sonnet | Back Office consistency auditor: Next.js App Router + Shadcn UI, UX/UI standardization |
-| **svg-analyzer** | `15-frontend/05-svg-analyzer.md` | sonnet | Analyzes React/Next.js projects, inventories all pages and shadcn/ui components, generates SVG mockups via Shad2SVG API |
-| **pencil-generator** | `15-frontend/06-pencil-generator.md` | sonnet | Analyzes Next.js → generates .pen files with design tokens for Pencil |
+| **frontend-orchestrateur** | `frontend/00-orchestrateur.md` | sonnet | Frontend orchestrator - coordinates all frontend agents, provides unified entry point |
+| **brique** | `frontend/01-brique.md` | sonnet | Figma OR HTML/Tailwind → shadcn/ui components (React/Vue) |
+| **frontend-qa** | `frontend/02-frontend-qa.md` | sonnet | Unified frontend QA: 3 modes (full audit, landing page, shadcn deep audit) |
+| **visual-auditor** | `frontend/03-visual-auditor.md` | sonnet | Visual audit via Chrome DevTools MCP: screenshots, DOM/CSS, visual performance |
+| **backoffice-auditor** | `frontend/04-backoffice-auditor.md` | sonnet | Back Office consistency auditor: Next.js App Router + Shadcn UI, UX/UI standardization |
+| **svg-analyzer** | `frontend/05-svg-analyzer.md` | sonnet | Analyzes React/Next.js projects, inventories all pages and shadcn/ui components, generates SVG mockups via Shad2SVG API |
+| **pencil-generator** | `frontend/06-pencil-generator.md` | sonnet | Analyzes Next.js → generates .pen files with design tokens for Pencil |
 
-### Stack Analyzers (10-analyze/)
+### Stack Analyzers (analyze/)
 
 In-depth technical analysis agents for specific stacks:
 
 | Analyzer | File | Stack | Purpose |
 |----------|------|-------|---------|
-| **analyze-astro** | `10-analyze/astro.md` | Astro 3-5 | Islands Architecture, Content Collections, multi-framework optimization |
-| **analyze-next** | `10-analyze/next.md` | Next.js 13-15 | App Router, Server/Client Components, shadcn/ui integration |
-| **analyze-nuxt** | `10-analyze/nuxt.md` | Nuxt 3-4 | SSR/hydration, Nuxt UI v2/v3/v4, migration opportunities |
-| **analyze-spip** | `10-analyze/spip.md` | SPIP 3-5 | Squelettes, boucles, CVT forms, plugin analysis |
-| **analyze-swiftui** | `10-analyze/swiftui.md` | SwiftUI | MVVM/TCA, @Observable, SwiftData, multi-platform |
+| **analyze-astro** | `analyze/astro.md` | Astro 3-5 | Islands Architecture, Content Collections, multi-framework optimization |
+| **analyze-next** | `analyze/next.md` | Next.js 13-15 | App Router, Server/Client Components, shadcn/ui integration |
+| **analyze-nuxt** | `analyze/nuxt.md` | Nuxt 3-4 | SSR/hydration, Nuxt UI v2/v3/v4, migration opportunities |
+| **analyze-spip** | `analyze/spip.md` | SPIP 3-5 | Squelettes, boucles, CVT forms, plugin analysis |
+| **analyze-swiftui** | `analyze/swiftui.md` | SwiftUI | MVVM/TCA, @Observable, SwiftData, multi-platform |
 
 **All analyzers use sonnet model** for optimal performance on structured analysis tasks.
 
-**See**: `10-analyze/README.md` for complete documentation.
+**See**: `analyze/README.md` for complete documentation.
 
-### Deploy Agents (11-deploy/)
+### Deploy Agents (deploy/)
 
 Automated deployment agents for various platforms:
 
 | Agent | File | Platform | Purpose |
 |-------|------|----------|---------|
-| **deploy-vercel** | `11-deploy/vercel.md` | Vercel | Next.js, framework detection, preview/production deployments |
-| **deploy-netlify** | `11-deploy/netlify.md` | Netlify | JAMstack, serverless functions, forms, redirects |
-| **deploy-cloudflare** | `11-deploy/cloudflare.md` | Cloudflare | Pages (sites), Workers (edge functions), KV/D1/R2 storage |
-| **deploy-docker** | `11-deploy/docker.md` | Docker | Multi-stage builds, docker-compose, registry push |
-| **deploy-aws** | `11-deploy/aws.md` | AWS | S3+CloudFront, ECS Fargate, Elastic Beanstalk, Lambda |
+| **deploy-vercel** | `deploy/vercel.md` | Vercel | Next.js, framework detection, preview/production deployments |
+| **deploy-netlify** | `deploy/netlify.md` | Netlify | JAMstack, serverless functions, forms, redirects |
+| **deploy-cloudflare** | `deploy/cloudflare.md` | Cloudflare | Pages (sites), Workers (edge functions), KV/D1/R2 storage |
+| **deploy-docker** | `deploy/docker.md` | Docker | Multi-stage builds, docker-compose, registry push |
+| **deploy-aws** | `deploy/aws.md` | AWS | S3+CloudFront, ECS Fargate, Elastic Beanstalk, Lambda |
 
 **All deploy agents use sonnet model** for structured deployment automation.
 
-**See**: `11-deploy/README.md` for complete documentation.
+**See**: `deploy/README.md` for complete documentation.
 
-### Test Agents (12-test/)
+### Test Agents (test/)
 
 Test automation agents for unit and E2E testing:
 
 | Agent | File | Framework | Purpose |
 |-------|------|-----------|---------|
-| **test-unit** | `12-test/unit.md` | Jest, Vitest | Unit tests for functions, components, hooks; coverage reports |
-| **test-e2e** | `12-test/e2e.md` | Playwright, Cypress | End-to-end testing, multi-browser, CI/CD integration |
+| **test-unit** | `test/unit.md` | Jest, Vitest | Unit tests for functions, components, hooks; coverage reports |
+| **test-e2e** | `test/e2e.md` | Playwright, Cypress | End-to-end testing, multi-browser, CI/CD integration |
 
 **All test agents use sonnet model** for structured test generation and automation.
 
-**See**: `12-test/README.md` for complete documentation.
+**See**: `test/README.md` for complete documentation.
 
-### Frontend QA Checklists (15-frontend/checklists/)
+### Frontend QA Checklists (frontend/checklists/)
 
 Reference checklists for comprehensive frontend quality assurance:
 
 | Checklist | File | Focus |
 |-----------|------|-------|
-| **ux-checklist** | `15-frontend/checklists/ux-checklist.md` | Navigation, user flows, accessibility, interactions, mobile |
-| **ui-checklist** | `15-frontend/checklists/ui-checklist.md` | Visual consistency, typography, colors, spacing, dark mode |
-| **tailwind-checklist** | `15-frontend/checklists/tailwind-checklist.md` | Configuration, class patterns, responsive, performance, v4 |
-| **shadcn-checklist** | `15-frontend/checklists/shadcn-checklist.md` | Setup, component usage, theming, accessibility compliance |
-| **code-checklist** | `15-frontend/checklists/code-checklist.md` | Architecture, components, state, naming, TypeScript, patterns |
+| **ux-checklist** | `frontend/checklists/ux-checklist.md` | Navigation, user flows, accessibility, interactions, mobile |
+| **ui-checklist** | `frontend/checklists/ui-checklist.md` | Visual consistency, typography, colors, spacing, dark mode |
+| **tailwind-checklist** | `frontend/checklists/tailwind-checklist.md` | Configuration, class patterns, responsive, performance, v4 |
+| **shadcn-checklist** | `frontend/checklists/shadcn-checklist.md` | Setup, component usage, theming, accessibility compliance |
+| **code-checklist** | `frontend/checklists/code-checklist.md` | Architecture, components, state, naming, TypeScript, patterns |
 
-**See**: `15-frontend/checklists/README.md` for complete documentation.
+**See**: `frontend/checklists/README.md` for complete documentation.
 
 ## Shared Architecture (_shared/)
 
@@ -142,16 +142,17 @@ The `_shared/` directory contains common templates and protocols used across age
 | File | Purpose | Used By |
 |------|---------|---------|
 | `_shared/base-rules.md` | Common rules, formats, conventions, scoring | All agents |
-| `_shared/auditor-base.md` | Report template, scoring system, spec/todo update protocol | Auditor agents (vision, 06, 07, 15-frontend/02, 15-frontend/03, 15-frontend/04, 32) |
+| `_shared/auditor-base.md` | Report template, scoring system, spec/todo update protocol | Auditor agents (vision, 06, 07, frontend/02, frontend/03, frontend/04, 32) |
 | `_shared/stack-detection.md` | Stack detection commands and output format | Agents doing project analysis (shuri, vision, 06, 07) |
 | `_shared/context-protocol.md` | Inter-agent context passing protocol | Orchestrators (18, 25, 27) |
 | `_shared/update-protocol.md` | Incremental document update rules | All agents modifying spec.md/todo.md |
 | `_shared/agent-teams.md` | Agent Teams patterns and coordination rules | Orchestrators (18, 25), godspeed (00) |
 | `_shared/claude-code-mastery.md` | Boris Cherny tips, productivity patterns | All agents (optional) |
 | `_shared/memory-protocol.md` | MEMORY.md format, vault structure (`docs/_memory/`), distribute rules, knowledge vault loop | lovecraft (47), 2b3 (08), godspeed (00), gandalf (34), obsidian-vault (39), shuri (01) |
-| `_shared/checklists/` | 4 checklists tactiques importées de addyosmani/agent-skills (MIT) : accessibility, performance, security, testing-patterns | 06-a11y-auditor, 07-perf-auditor, 45-sargeras, 15-frontend/02-frontend-qa, 12-test/unit, 12-test/e2e |
+| `_shared/checklists/` | 4 checklists tactiques importées de addyosmani/agent-skills (MIT) : accessibility, performance, security, testing-patterns | 06-a11y-auditor, 07-perf-auditor, 45-sargeras, frontend/02-frontend-qa, test/unit, test/e2e |
 | `_shared/simplify-principles.md` | 5 principes de simplification + process 4 étapes + red flags. Adapté de addyosmani/agent-skills (MIT). Grille de décision avant `/simplify`. | vision (05), 2b3 (08), blackemperor (18) mode=legacy |
 | `_shared/phase-grid.md` | Grille 6 phases (define/plan/build/verify/review/ship) + orchestrator. Cartographie des 71 agents. Converge ULK-044. Adapté de addyosmani/agent-skills (MIT). | Tous les agents (champ `phase:` frontmatter), bruce (25), blackemperor (18) |
+| `_shared/discovery-protocol.md` | Spec frontmatter étendu (triggers/inputs/outputs/stack/cost) + pattern d'invocation générique + guide mise à jour registre. ULK-044. | bruce (25), blackemperor (18), tous les orchestrateurs |
 
 ### Context Protocol (Token Optimization)
 
@@ -706,9 +707,9 @@ Fluke reads `docs/api/` generated by Happy and builds on it:
 
 - **sonnet** (all other agents): Structured tasks, audits, automation, checklists
   - All specialist agents (01-shuri, 05-vision, 09-friday, 21-bifrost, etc.)
-  - All frontend agents (15-frontend/*)
-  - All stack analyzers (10-analyze/*), deploy agents (11-deploy/*), test agents (12-test/*)
-  - All VPS agents (agents-vps/*)
+  - All frontend agents (frontend/*)
+  - All stack analyzers (analyze/*), deploy agents (deploy/*), test agents (test/*)
+  - All VPS agents (vps/*)
 
 ## Agent Invocation
 

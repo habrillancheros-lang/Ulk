@@ -1,1 +1,1 @@
-../../agents/11-deploy/aws.md
+../../agents/deploy/aws.md

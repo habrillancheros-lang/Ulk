@@ -1,1 +1,1 @@
-../../agents/15-frontend/01-brique.md
+../../agents/frontend/01-brique.md

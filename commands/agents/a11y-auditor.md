@@ -1,1 +1,1 @@
-../../agents/06-a11y-auditor.md
+../../agents/audit/06-a11y-auditor.md

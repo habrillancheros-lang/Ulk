@@ -1,1 +1,1 @@
-../../agents/00-godspeed.md
+../../agents/session/00-godspeed.md

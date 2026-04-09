@@ -1,1 +1,1 @@
-../../agents/38-sensei.md
+../../agents/specials/38-sensei.md

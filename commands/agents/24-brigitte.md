@@ -1,1 +1,1 @@
-../../agents/24-brigitte.md
+../../agents/sync/24-brigitte.md

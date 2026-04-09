@@ -1,1 +1,1 @@
-../../agents/35-project-decomposer.md
+../../agents/specials/35-project-decomposer.md

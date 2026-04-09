@@ -1,1 +1,1 @@
-../../agents/15-frontend/00-orchestrateur.md
+../../agents/frontend/00-orchestrateur.md
