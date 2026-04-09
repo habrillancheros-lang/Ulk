@@ -1,0 +1,47 @@
+{
+  "_comment": "simplify-ignore hooks for ulk — protects annotated code blocks from /simplify workflows (vision mode=simplify, 2b3 Phase 4, blackemperor mode=legacy). Wraps the script at .claude/hooks-examples/simplify-ignore.sh (imported from addyosmani/agent-skills MIT, ULK-048). Merge the 'hooks' block into your ~/.claude/settings.json. See .claude/hooks-examples/README.md for annotation syntax, caveats, and crash recovery. See agents/_shared/simplify-principles.md for the underlying philosophy.",
+  "_install": "Run ./install.sh --with-simplify-hook to copy this file + the .sh script into your ~/.claude/hooks-examples/ folder. Then merge the hooks block manually into your ~/.claude/settings.json (this script does NOT modify your settings automatically — by design). IMPORTANT: add '.claude/.simplify-ignore-cache/' to your .gitignore before enabling.",
+  "_credit": "Imported verbatim from addyosmani/agent-skills (MIT). Author: Addy Osmani. See site/credits.md.",
+  "_upstream": "https://github.com/addyosmani/agent-skills/blob/main/hooks/SIMPLIFY-IGNORE.md",
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "_comment": "Before the model reads a file: back it up, replace simplify-ignore blocks with BLOCK_<hash> placeholders. Cache in .claude/.simplify-ignore-cache/.",
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PROJECT_DIR}/.claude/hooks-examples/simplify-ignore.sh"
+          }
+        ]
+      }
+    ],
+
+    "PostToolUse": [
+      {
+        "_comment": "After Edit|Write: expand placeholders back to real code (preserving model's changes around them), save expanded version, re-filter so disk stays with placeholders.",
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PROJECT_DIR}/.claude/hooks-examples/simplify-ignore.sh"
+          }
+        ]
+      }
+    ],
+
+    "Stop": [
+      {
+        "_comment": "On session stop: restore all protected files from backup. Clean cache. If a file was renamed/deleted, backup is saved as <path>.recovered.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PROJECT_DIR}/.claude/hooks-examples/simplify-ignore.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
