@@ -48,6 +48,7 @@ INSTALL_TEAMS=false
 INSTALL_COMMUNITY_SKILLS=false
 INSTALL_MEMORY_LOOP=false
 INSTALL_SIMPLIFY_HOOK=false
+INSTALL_ADDY_SKILLS=false
 VERIFY_ONLY=false
 CHECK_TOOLS_ONLY=false
 
@@ -71,6 +72,9 @@ for arg in "$@"; do
         --with-simplify-hook)
             INSTALL_SIMPLIFY_HOOK=true
             ;;
+        --with-addy-skills)
+            INSTALL_ADDY_SKILLS=true
+            ;;
         --check-tools)
             CHECK_TOOLS_ONLY=true
             ;;
@@ -88,6 +92,7 @@ Options:
   --with-community-skills  Installer les skills communautaires recommandés
   --with-memory-loop Copier les hooks-examples/memory-loop.json (boucle vault Obsidian)
   --with-simplify-hook Copier les hooks-examples/simplify-ignore.{json,sh} (protection /simplify)
+  --with-addy-skills Installer addyosmani/agent-skills via Claude marketplace
   --check-tools      Exécuter uniquement le diagnostic CLI + Skills
   --verify, -v       Vérifier l'installation existante
   --help, -h         Afficher cette aide
@@ -100,6 +105,7 @@ Examples:
   ./install.sh --with-community-skills  # Avec skills communautaires
   ./install.sh --with-memory-loop # Copier hooks de mémoire (lovecraft)
   ./install.sh --with-simplify-hook # Copier hook protection /simplify
+  ./install.sh --with-addy-skills # Installer addyosmani/agent-skills
   ./install.sh --check-tools      # Diagnostic CLI + Skills
   ./install.sh --verify           # Vérifier installation
 
@@ -233,6 +239,12 @@ if [ "$INSTALL_SIMPLIFY_HOOK" == "true" ]; then
     echo -e "  ${DIM}Simplify Hook:${NC} ${GREEN}hooks copiés${NC}"
 else
     echo -e "  ${DIM}Simplify Hook:${NC} ${DIM}non copié${NC} ${DIM}(--with-simplify-hook)${NC}"
+fi
+
+if [ "$INSTALL_ADDY_SKILLS" == "true" ]; then
+    echo -e "  ${DIM}Addy Skills:${NC} ${GREEN}installé${NC}"
+else
+    echo -e "  ${DIM}Addy Skills:${NC} ${DIM}non installé${NC} ${DIM}(--with-addy-skills)${NC}"
 fi
 
 # Vérifier que le dossier commands existe
@@ -432,6 +444,24 @@ if [ "$INSTALL_COMMUNITY_SKILLS" == "true" ]; then
     else
         print_item warn "npx non disponible — skills communautaires ignorés"
         print_item info "Installer Node.js puis relancer avec --with-community-skills"
+    fi
+fi
+
+# Addy skills (opt-in) — addyosmani/agent-skills via Claude marketplace
+if [ "$INSTALL_ADDY_SKILLS" == "true" ]; then
+    print_box "Addy Skills"
+
+    if command -v claude &> /dev/null; then
+        print_item info "Installation addyosmani/agent-skills (20 design patterns)..."
+        claude plugin marketplace add addyosmani/agent-skills 2>/dev/null \
+            && print_item ok "addyosmani/agent-skills installé via Claude marketplace" \
+            || print_item warn "addyosmani/agent-skills: échec marketplace"
+        print_item info "Note : ulk intègre déjà les checklists et principes clés en local (_shared/)"
+        print_item info "Ce plugin ajoute les 20 skills complets en mode natif Claude Code"
+    else
+        print_item warn "CLI claude non disponible — addy skills ignorés"
+        print_item info "Installer Claude CLI (npm i -g @anthropic-ai/claude-code) puis relancer avec --with-addy-skills"
+        print_item info "Alternative manuelle : claude plugin marketplace add addyosmani/agent-skills"
     fi
 fi
 

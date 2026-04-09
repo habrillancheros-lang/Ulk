@@ -109,6 +109,13 @@
       "installs": "N/A",
       "useful_for": ["steve", "deploy:apple"],
       "note": "13+ skills intégrés pour App Store Connect (TestFlight, signing, submission, Xcode Cloud)"
+    },
+    {
+      "id": "addyosmani/agent-skills",
+      "source": "claude plugin marketplace add addyosmani/agent-skills",
+      "installs": "N/A",
+      "useful_for": ["vision", "sargeras", "2b3", "a11y-auditor", "perf-auditor", "task-runner"],
+      "note": "20 design patterns (code review, simplification, testing, security, CI/CD). ulk intègre déjà les checklists et principes clés en local (_shared/). Ce plugin ajoute les skills complets en natif."
     }
   ]
 }
