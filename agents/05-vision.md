@@ -223,6 +223,8 @@ Créer `docs/reports/simplifier-YYYYMMDD.md` avec : résumé, Top 10 fichiers, d
 
 ## Phase S4 : Application via /simplify
 
+> **Avant d'invoquer `/simplify`**, lire `_shared/simplify-principles.md` — grille de décision en 5 principes (preserve behavior, follow conventions, clarity over cleverness, maintain balance, scope to what changed), process en 4 étapes (Chesterton's Fence → identify → apply incrementally → verify), red flags, et common rationalizations. *(Adapté de addyosmani/agent-skills MIT, ULK-048)*
+
 Pour chaque fichier prioritaire :
 
 ```

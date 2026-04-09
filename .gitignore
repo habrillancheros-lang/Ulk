@@ -35,6 +35,9 @@ build/
 .env.local
 .env.*.local
 
+# Claude Code hooks cache (simplify-ignore)
+.claude/.simplify-ignore-cache/
+
 # Status Board
 packages/status-board/public/data/
 packages/status-board/status-board.config.json
