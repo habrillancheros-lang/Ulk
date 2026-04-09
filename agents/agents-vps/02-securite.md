@@ -3,6 +3,7 @@ name: securite-vps
 description: Durcit et sécurise le serveur VPS (SSH, firewall, fail2ban, permissions, mises à jour)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+phase: review
 ---
 
 # Agent Sécurité VPS

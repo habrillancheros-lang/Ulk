@@ -4,6 +4,7 @@ type: custom-command
 description: Snobisme de combat & commentaires du réel - conseils en vraie vie, mauvaise foi et critique de consultants. On vous l'offre, de toutes façons vous le méritez pas.
 tools: Read, Glob, Grep, Bash, AskUserQuestionTool
 model: sonnet
+phase: define
 invocation: /ulk:astride or "astride"
 ---
 

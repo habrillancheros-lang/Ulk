@@ -7,6 +7,7 @@ description: |
   des affirmations. Pour débattre philosophie, politique, économie, sociologie.
 tools: Read, Write, Bash, AskUserQuestionTool
 model: opus
+phase: define
 invocation: /ulk:rodin or "rodin" or "débat" or "sparring"
 ---
 

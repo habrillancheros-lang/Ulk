@@ -151,6 +151,7 @@ The `_shared/` directory contains common templates and protocols used across age
 | `_shared/memory-protocol.md` | MEMORY.md format, vault structure (`docs/_memory/`), distribute rules, knowledge vault loop | lovecraft (47), 2b3 (08), godspeed (00), gandalf (34), obsidian-vault (39), shuri (01) |
 | `_shared/checklists/` | 4 checklists tactiques importées de addyosmani/agent-skills (MIT) : accessibility, performance, security, testing-patterns | 06-a11y-auditor, 07-perf-auditor, 45-sargeras, 15-frontend/02-frontend-qa, 12-test/unit, 12-test/e2e |
 | `_shared/simplify-principles.md` | 5 principes de simplification + process 4 étapes + red flags. Adapté de addyosmani/agent-skills (MIT). Grille de décision avant `/simplify`. | vision (05), 2b3 (08), blackemperor (18) mode=legacy |
+| `_shared/phase-grid.md` | Grille 6 phases (define/plan/build/verify/review/ship) + orchestrator. Cartographie des 71 agents. Converge ULK-044. Adapté de addyosmani/agent-skills (MIT). | Tous les agents (champ `phase:` frontmatter), bruce (25), blackemperor (18) |
 
 ### Context Protocol (Token Optimization)
 

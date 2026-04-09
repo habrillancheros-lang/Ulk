@@ -4,6 +4,7 @@ type: custom-command
 description: Analyse exhaustive d'un projet React/Next.js - identifie pages, layouts et composants shadcn/ui, puis génère des SVG via l'API Shad2SVG
 tools: Task, View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+phase: build
 invocation: /ulk:frontend:svg-analyzer or /ulk:svg-analyzer or "svg-analyzer" or "analyse SVG"
 ---
 

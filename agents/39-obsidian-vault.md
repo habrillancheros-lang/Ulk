@@ -4,6 +4,7 @@ type: custom-command
 description: Transforme le dossier /docs en vault Obsidian complet — structure, frontmatter, wikilinks, MOC — et convertit toutes les todo en boards Kanban Obsidian (kanban-plugin:board). Utiliser après avoir généré de la documentation ou pour migrer /docs vers Obsidian.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+phase: ship
 invocation: /ulk:obsidian-vault or "obsidian vault", "docs obsidian", "kanban obsidian"
 ---
 
