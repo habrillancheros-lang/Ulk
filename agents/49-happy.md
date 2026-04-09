@@ -8,6 +8,7 @@ description: |
   Invocation : /ulk:happy or happy or API mobile or API design or concevoir API
 tools: Task, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus
+phase: build
 invocation: /ulk:happy or happy or API mobile or API design or concevoir API
 ---
 

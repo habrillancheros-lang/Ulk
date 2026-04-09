@@ -7,6 +7,7 @@ description: |
   Utiliser pour générer le contexte projet, auditer/organiser /docs, ou nettoyer la documentation.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
+phase: ship
 invocation: /ulk:friday or "friday" or "context" or "organiser docs"
 ---
 

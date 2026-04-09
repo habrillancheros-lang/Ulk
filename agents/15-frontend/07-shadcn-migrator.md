@@ -3,6 +3,7 @@ name: shadcn-migrator
 description: Audit et plan de migration shadcn/ui. Analyse le code source (composants, pages, styles), inventorie les composants UI via les MCP shadcn, calcule un score de cohérence, et génère soit un rapport d'audit (audit-ui.md) soit un plan de migration priorisé. Mode YOLO disponible pour audit + fix automatique.
 tools: Read, Grep, Glob, Bash, Write, Task, AskUserQuestionTool, mcp__shadcn__list_components, mcp__shadcn__get_component, mcp__shadcn__get_component_demo, mcp__shadcn__list_blocks, mcp__shadcn-registry__add
 model: sonnet
+phase: review
 invocation: /ulk:frontend:shadcn-migrator or "audit ui" or "migration shadcn" or "convertir en shadcn" or "plan migration UI" or "audite le projet"
 ---
 

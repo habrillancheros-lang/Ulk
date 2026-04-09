@@ -7,6 +7,7 @@ description: |
   Utiliser pour importer depuis Notion, exporter vers Notion, ou transformer un Markdown en base QA Notion.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__notion
 model: sonnet
+phase: ship
 invocation: /ulk:bifrost or "bifrost" or "notion import" or "notion export" or "recettage"
 ---
 

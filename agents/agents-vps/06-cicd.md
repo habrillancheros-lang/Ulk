@@ -3,6 +3,7 @@ name: cicd-vps
 description: Configure l'intégration et le déploiement continus (GitHub Actions, GitLab CI, secrets, triggers)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+phase: ship
 ---
 
 # Agent CI/CD VPS

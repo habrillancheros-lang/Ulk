@@ -9,6 +9,7 @@ description: |
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__linear, mcp__notion
 cli: resend (emails send, templates list, contacts, broadcasts)
 model: sonnet
+phase: ship
 invocation: /ulk:brigitte or "brigitte" or "sync" or "sync notion" or "sync linear"
 ---
 

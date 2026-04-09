@@ -4,6 +4,7 @@ type: custom-command
 description: Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdown avec tous les prompts Claude Code pour implémenter le projet étape par étape. Chaque prompt est auto-suffisant et fonctionne même sans contexte préalable. Sous-agent de Bruce.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+phase: plan
 invocation: /ulk:project-decomposer or "project-decomposer" or "decompose"
 ---
 

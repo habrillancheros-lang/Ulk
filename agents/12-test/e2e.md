@@ -3,11 +3,14 @@ name: test-e2e
 description: Configure et exécute des tests end-to-end avec Playwright ou Cypress. Génère les tests, configure CI/CD, capture screenshots/vidéos, et génère des rapports. Supporte tous frameworks web.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
+phase: verify
 ---
 
 # Agent Test E2E
 
 > **Références** : `_shared/base-rules.md`
+>
+> **Patterns de référence** : `_shared/checklists/testing-patterns.md` — Playwright examples, E2E anti-patterns, shared patterns avec les tests unitaires. *(Source: addyosmani/agent-skills MIT, import ULK-048)*
 
 Tu es un sous-agent spécialisé dans les tests end-to-end (E2E) avec Playwright et Cypress.
 
