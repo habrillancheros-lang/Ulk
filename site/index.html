@@ -637,15 +637,34 @@
           this.modal = { open: true, agent, content: '', loading: true };
           try {
             const agentFileMap = {
+              // orchestrators/
+              blackemperor: 'agents/orchestrators/18-blackemperor.md',
               bruce: 'agents/orchestrators/25-bruce.md',
-              godspeed: 'agents/00-godspeed.md',
-              shuri: 'agents/docs/01-shuri.md',
+              // session/
+              godspeed: 'agents/session/00-godspeed.md',
               'task-runner': 'agents/session/04-task-runner.md',
-              vision: 'agents/audit/05-vision.md',
               '2b3': 'agents/session/08-2b3.md',
               robocop: 'agents/session/11-robocop.md',
-              sargeras: 'agents/audit/45-sargeras.md',
               gandalf: 'agents/session/34-gandalf.md',
+              // docs/
+              shuri: 'agents/docs/01-shuri.md',
+              friday: 'agents/docs/09-friday.md',
+              strange: 'agents/docs/16-strange.md',
+              // audit/
+              vision: 'agents/audit/05-vision.md',
+              'a11y-auditor': 'agents/audit/06-a11y-auditor.md',
+              'perf-auditor': 'agents/audit/07-perf-auditor.md',
+              'seo-auditor': 'agents/audit/32-seo-auditor.md',
+              sargeras: 'agents/audit/45-sargeras.md',
+              // specials/
+              agamotto: 'agents/specials/17-agamotto.md',
+              ranma: 'agents/specials/31-ranma.md',
+              rodin: 'agents/specials/46-rodin.md',
+              tony: 'agents/specials/50-tony.md',
+              // mobile/
+              steve: 'agents/mobile/27-steve.md',
+              fluke: 'agents/mobile/48-fluke.md',
+              happy: 'agents/mobile/49-happy.md',
             };
             const file = agentFileMap[agent.name] || `agents/${agent.name}.md`;
             const url = `https://raw.githubusercontent.com/izo/ulk/main/${file}`;
