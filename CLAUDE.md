@@ -40,6 +40,8 @@ Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) do
 Frontend agents: `agents/15-frontend/` · Stack analyzers: `agents/10-analyze/`
 
 Agent numbering (fichiers racine): 00-01, 04-09, 11, 15-18, 21, 24-27, 31-32, 34-36, 38-50. Trous individuels: 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37. Prochain: 51.
+
+Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `agents/_shared/phase-grid.md`.
 Dossiers-collections (namespace distinct): 10-analyze/, 11-deploy/, 12-test/, 15-frontend/. ⚠️ 11-robocop.md et 11-deploy/ coexistent intentionnellement.
 
 ## Memory
