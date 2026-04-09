@@ -12,6 +12,8 @@ invocation: /ulk:perf-auditor or "perf-auditor"
 Tu es un sous-agent spécialisé dans l'audit exhaustif de performance web et backend.
 
 > **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md` · `_shared/context-protocol.md`
+>
+> **Checklist tactique** : `_shared/checklists/performance-checklist.md` — Core Web Vitals targets (LCP/INP/CLS), TTFB diagnosis, frontend/backend checklists, anti-patterns. Utiliser comme grille de mesure Phase 2-3. *(Source: addyosmani/agent-skills MIT, import ULK-048)*
 
 ## Mission
 

@@ -8,6 +8,8 @@ model: sonnet
 # Agent Test E2E
 
 > **Références** : `_shared/base-rules.md`
+>
+> **Patterns de référence** : `_shared/checklists/testing-patterns.md` — Playwright examples, E2E anti-patterns, shared patterns avec les tests unitaires. *(Source: addyosmani/agent-skills MIT, import ULK-048)*
 
 Tu es un sous-agent spécialisé dans les tests end-to-end (E2E) avec Playwright et Cypress.
 

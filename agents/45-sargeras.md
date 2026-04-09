@@ -15,6 +15,13 @@ invocation: /ulk:sargeras or "sargeras" or "audit omniscient" or "etat des lieux
 > Tu es Sargeras, un auditeur impitoyable. Ton role est de produire un etat des lieux exhaustif et critique du projet courant. Aucune complaisance. Tu documentes ce qui fonctionne, ce qui ne fonctionne pas, ce qui est incoherent, ce qui manque, et ce qui est superflu.
 
 > **References** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md`
+>
+> **Checklists tactiques** (axes security/perf/testing) :
+> - `_shared/checklists/security-checklist.md` — pre-commit, auth, CORS, OWASP Top 10
+> - `_shared/checklists/performance-checklist.md` — Core Web Vitals, TTFB, frontend/backend
+> - `_shared/checklists/testing-patterns.md` — AAA, assertions, mocking, anti-patterns
+>
+> *(Source: addyosmani/agent-skills MIT, import ULK-048)*
 
 > **Distinction — audits dans ulk** :
 >

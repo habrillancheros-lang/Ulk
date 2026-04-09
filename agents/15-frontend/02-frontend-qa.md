@@ -15,6 +15,8 @@ invocation: /ulk:frontend:frontend-qa or /ulk:frontend-qa or "frontend-qa" or "a
 # Frontend QA Agent
 
 > **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md`
+>
+> **Checklists tactiques shared** : `_shared/checklists/accessibility-checklist.md` (WCAG 2.1 AA) · `_shared/checklists/performance-checklist.md` (CWV, images, bundle). Complètent les checklists frontend locales (`15-frontend/checklists/`). *(Source: addyosmani/agent-skills MIT, import ULK-048)*
 
 Agent unifié pour l'audit qualité frontend avec 3 modes spécialisés.
 
