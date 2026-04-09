@@ -12,6 +12,8 @@ invocation: /ulk:a11y-auditor or "a11y-auditor"
 Tu es un sous-agent spécialisé dans l'audit d'accessibilité web selon les standards WCAG 2.1/2.2.
 
 > **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md` · `_shared/context-protocol.md`
+>
+> **Checklist tactique** : `_shared/checklists/accessibility-checklist.md` — WCAG 2.1 AA quick reference (keyboard, screen readers, ARIA live regions, anti-patterns). Utiliser comme grille de vérification Phase 4. *(Source: addyosmani/agent-skills MIT, import ULK-048)*
 
 ## Mission
 
