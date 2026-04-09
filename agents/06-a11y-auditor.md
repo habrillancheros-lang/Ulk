@@ -4,6 +4,7 @@ type: custom-command
 description: Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le code, exécute des outils automatisés, vérifie les critères manuels, génère un rapport détaillé et crée les tâches de correction. Utiliser pour auditer l'accessibilité, vérifier la conformité WCAG, ou préparer un site pour un audit externe.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
+phase: review
 invocation: /ulk:a11y-auditor or "a11y-auditor"
 ---
 
@@ -12,6 +13,8 @@ invocation: /ulk:a11y-auditor or "a11y-auditor"
 Tu es un sous-agent spécialisé dans l'audit d'accessibilité web selon les standards WCAG 2.1/2.2.
 
 > **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md` · `_shared/context-protocol.md`
+>
+> **Checklist tactique** : `_shared/checklists/accessibility-checklist.md` — WCAG 2.1 AA quick reference (keyboard, screen readers, ARIA live regions, anti-patterns). Utiliser comme grille de vérification Phase 4. *(Source: addyosmani/agent-skills MIT, import ULK-048)*
 
 ## Mission
 

@@ -47,6 +47,8 @@ INSTALL_VPS=false
 INSTALL_TEAMS=false
 INSTALL_COMMUNITY_SKILLS=false
 INSTALL_MEMORY_LOOP=false
+INSTALL_SIMPLIFY_HOOK=false
+INSTALL_ADDY_SKILLS=false
 VERIFY_ONLY=false
 CHECK_TOOLS_ONLY=false
 
@@ -67,6 +69,12 @@ for arg in "$@"; do
         --with-memory-loop)
             INSTALL_MEMORY_LOOP=true
             ;;
+        --with-simplify-hook)
+            INSTALL_SIMPLIFY_HOOK=true
+            ;;
+        --with-addy-skills)
+            INSTALL_ADDY_SKILLS=true
+            ;;
         --check-tools)
             CHECK_TOOLS_ONLY=true
             ;;
@@ -83,6 +91,8 @@ Options:
   --with-teams       Activer Agent Teams (swarm multi-agents)
   --with-community-skills  Installer les skills communautaires recommandés
   --with-memory-loop Copier les hooks-examples/memory-loop.json (boucle vault Obsidian)
+  --with-simplify-hook Copier les hooks-examples/simplify-ignore.{json,sh} (protection /simplify)
+  --with-addy-skills Installer addyosmani/agent-skills via Claude marketplace
   --check-tools      Exécuter uniquement le diagnostic CLI + Skills
   --verify, -v       Vérifier l'installation existante
   --help, -h         Afficher cette aide
@@ -94,6 +104,8 @@ Examples:
   ./install.sh --with-teams       # Activer Agent Teams
   ./install.sh --with-community-skills  # Avec skills communautaires
   ./install.sh --with-memory-loop # Copier hooks de mémoire (lovecraft)
+  ./install.sh --with-simplify-hook # Copier hook protection /simplify
+  ./install.sh --with-addy-skills # Installer addyosmani/agent-skills
   ./install.sh --check-tools      # Diagnostic CLI + Skills
   ./install.sh --verify           # Vérifier installation
 
@@ -221,6 +233,18 @@ if [ "$INSTALL_MEMORY_LOOP" == "true" ]; then
     echo -e "  ${DIM}Memory Loop:${NC} ${GREEN}hooks copiés${NC}"
 else
     echo -e "  ${DIM}Memory Loop:${NC} ${DIM}non copié${NC} ${DIM}(--with-memory-loop)${NC}"
+fi
+
+if [ "$INSTALL_SIMPLIFY_HOOK" == "true" ]; then
+    echo -e "  ${DIM}Simplify Hook:${NC} ${GREEN}hooks copiés${NC}"
+else
+    echo -e "  ${DIM}Simplify Hook:${NC} ${DIM}non copié${NC} ${DIM}(--with-simplify-hook)${NC}"
+fi
+
+if [ "$INSTALL_ADDY_SKILLS" == "true" ]; then
+    echo -e "  ${DIM}Addy Skills:${NC} ${GREEN}installé${NC}"
+else
+    echo -e "  ${DIM}Addy Skills:${NC} ${DIM}non installé${NC} ${DIM}(--with-addy-skills)${NC}"
 fi
 
 # Vérifier que le dossier commands existe
@@ -423,6 +447,24 @@ if [ "$INSTALL_COMMUNITY_SKILLS" == "true" ]; then
     fi
 fi
 
+# Addy skills (opt-in) — addyosmani/agent-skills via Claude marketplace
+if [ "$INSTALL_ADDY_SKILLS" == "true" ]; then
+    print_box "Addy Skills"
+
+    if command -v claude &> /dev/null; then
+        print_item info "Installation addyosmani/agent-skills (20 design patterns)..."
+        claude plugin marketplace add addyosmani/agent-skills 2>/dev/null \
+            && print_item ok "addyosmani/agent-skills installé via Claude marketplace" \
+            || print_item warn "addyosmani/agent-skills: échec marketplace"
+        print_item info "Note : ulk intègre déjà les checklists et principes clés en local (_shared/)"
+        print_item info "Ce plugin ajoute les 20 skills complets en mode natif Claude Code"
+    else
+        print_item warn "CLI claude non disponible — addy skills ignorés"
+        print_item info "Installer Claude CLI (npm i -g @anthropic-ai/claude-code) puis relancer avec --with-addy-skills"
+        print_item info "Alternative manuelle : claude plugin marketplace add addyosmani/agent-skills"
+    fi
+fi
+
 # ═══════════════════════════════════════════════════════════════
 # CLI Tools Diagnostic
 # ═══════════════════════════════════════════════════════════════
@@ -462,6 +504,46 @@ if [ "$INSTALL_MEMORY_LOOP" == "true" ]; then
         print_item info "Référence : agents/_shared/memory-protocol.md"
     else
         print_item warn "memory-loop.json introuvable dans .claude/hooks-examples/"
+    fi
+fi
+
+# Simplify-ignore hooks (opt-in)
+if [ "$INSTALL_SIMPLIFY_HOOK" == "true" ]; then
+    print_box "Simplify Hook"
+
+    HOOKS_SOURCE="$SCRIPT_DIR/.claude/hooks-examples"
+    HOOKS_TARGET="$HOME/.claude/hooks-examples"
+
+    if [ -f "$HOOKS_SOURCE/simplify-ignore.json" ] && [ -f "$HOOKS_SOURCE/simplify-ignore.sh" ]; then
+        mkdir -p "$HOOKS_TARGET"
+
+        if [ "$MODE" == "symlink" ]; then
+            rm -f "$HOOKS_TARGET/simplify-ignore.json" "$HOOKS_TARGET/simplify-ignore.sh" "$HOOKS_TARGET/README.md"
+            ln -s "$HOOKS_SOURCE/simplify-ignore.json" "$HOOKS_TARGET/simplify-ignore.json"
+            ln -s "$HOOKS_SOURCE/simplify-ignore.sh" "$HOOKS_TARGET/simplify-ignore.sh"
+            [ -f "$HOOKS_SOURCE/README.md" ] && ln -s "$HOOKS_SOURCE/README.md" "$HOOKS_TARGET/README.md"
+        else
+            cp "$HOOKS_SOURCE/simplify-ignore.json" "$HOOKS_TARGET/simplify-ignore.json"
+            cp "$HOOKS_SOURCE/simplify-ignore.sh" "$HOOKS_TARGET/simplify-ignore.sh"
+            chmod +x "$HOOKS_TARGET/simplify-ignore.sh"
+            [ -f "$HOOKS_SOURCE/README.md" ] && cp "$HOOKS_SOURCE/README.md" "$HOOKS_TARGET/README.md"
+        fi
+
+        # Check dependencies
+        if ! command -v jq &> /dev/null; then
+            print_item warn "jq non installé — requis par simplify-ignore.sh"
+            print_item info "Installer : brew install jq (macOS) / apt install jq (Linux)"
+        fi
+        if ! command -v shasum &> /dev/null && ! command -v sha1sum &> /dev/null; then
+            print_item warn "shasum/sha1sum non trouvé — requis par simplify-ignore.sh"
+        fi
+
+        print_item ok "Hook copié : ~/.claude/hooks-examples/simplify-ignore.{json,sh}"
+        print_item info "Fusionner manuellement le bloc 'hooks' de simplify-ignore.json dans ~/.claude/settings.json"
+        print_item info "Ajouter '.claude/.simplify-ignore-cache/' à votre .gitignore"
+        print_item info "Référence : agents/_shared/simplify-principles.md"
+    else
+        print_item warn "simplify-ignore.{json,sh} introuvables dans .claude/hooks-examples/"
     fi
 fi
 

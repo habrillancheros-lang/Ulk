@@ -3,6 +3,7 @@ name: reseau-vps
 description: Gère la couche réseau (DNS, reverse-proxy, certificats TLS, redirections HTTP/HTTPS)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+phase: build
 ---
 
 # Agent Réseau VPS

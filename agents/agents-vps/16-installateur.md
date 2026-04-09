@@ -3,6 +3,7 @@ name: installateur-vps
 description: Installe et configure automatiquement des services sur demande (Ollama, PostgreSQL, MongoDB, Redis, Minio, etc.)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+phase: build
 ---
 
 # Agent Installateur/Configurateur VPS

@@ -7,6 +7,7 @@ description: |
   propose un plan de standardisation avec code. Focus: Consistency, efficacité opérationnelle, maintenabilité.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
+phase: review
 invocation: /ulk:frontend:backoffice-auditor or /ulk:backoffice-auditor or "audit backoffice" or "audit consistency"
 ---
 

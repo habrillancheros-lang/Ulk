@@ -4,6 +4,7 @@ type: custom-command
 description: Audit visuel complet utilisant Chrome DevTools MCP - screenshots comparatifs, analyse DOM/CSS, performance visuelle (LCP/CLS/FCP), erreurs console/network. Supporte URL unique, liste URLs, ou projet local.
 tools: Task, Read, Write, Bash, Glob, AskUserQuestionTool, mcp__chrome-devtools__*
 model: sonnet
+phase: verify
 invocation: /ulk:frontend:visual-auditor or /ulk:visual-auditor or "visual-auditor"
 ---
 

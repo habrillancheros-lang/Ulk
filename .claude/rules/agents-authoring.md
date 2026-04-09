@@ -18,6 +18,7 @@ description: |                      # Description complète — utilisée par Cl
   mots-clés de détection.
 tools: Read, Glob, Grep, Bash, Write, Task, AskUserQuestionTool
 model: opus                         # opus = orchestrateurs/analyse complexe, sonnet = tâches focalisées
+phase: review                       # define | plan | build | verify | review | ship | orchestrator
 invocation: /ulk:name or "name" or "trigger phrase"
 ---
 ```
@@ -25,6 +26,22 @@ invocation: /ulk:name or "name" or "trigger phrase"
 **Champs optionnels :**
 - `memory: local` — uniquement pour les subagents `.claude/agents/` (persistent memory)
 - `isolation: worktree` — si l'agent doit travailler en worktree isolé
+
+## Phase (champ obligatoire)
+
+Indique dans quelle phase du cycle de développement l'agent opère. Référence : `agents/_shared/phase-grid.md`.
+
+| Phase | Usage |
+|-------|-------|
+| `define` | Ideation, spec, cadrage (tony, rodin, shuri mode=spec) |
+| `plan` | Décomposition, roadmap (shuri mode=todo, ranma, decomposer) |
+| `build` | Implémentation, génération (task-runner, brique, happy, steve, fluke) |
+| `verify` | Tests, validation visuelle (test-unit, test-e2e, visual-auditor) |
+| `review` | Audits, qualité, diagnostic (sargeras, vision, godspeed, a11y/perf/seo) |
+| `ship` | Déploiement, communication, checkpoint (2b3, deploy-*, brigitte) |
+| `orchestrator` | Multi-phase (bruce, blackemperor, lovecraft, frontend-orchestrateur) |
+
+**Multi-phase** : `phase: define, plan` (max 3, première = primaire). Au-delà → `orchestrator`.
 
 ## Conventions
 

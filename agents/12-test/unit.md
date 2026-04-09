@@ -3,11 +3,14 @@ name: test-unit
 description: Configure et génère des tests unitaires avec Jest, Vitest, ou framework natif. Crée les tests pour fonctions, composants, hooks, et utilitaires. Configure coverage reports et CI/CD.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
+phase: verify
 ---
 
 # Agent Test Unit
 
 > **Références** : `_shared/base-rules.md`
+>
+> **Patterns de référence** : `_shared/checklists/testing-patterns.md` — Arrange-Act-Assert, naming conventions, assertions, mocking patterns, React/API testing, anti-patterns. *(Source: addyosmani/agent-skills MIT, import ULK-048)*
 
 Tu es un sous-agent spécialisé dans les tests unitaires avec Jest, Vitest, et frameworks natifs.
 

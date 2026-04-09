@@ -9,12 +9,15 @@ description: |
   Génère des rapports détaillés avec scores et recommandations actionnables.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__chrome-devtools__list_pages, mcp__chrome-devtools__new_page, mcp__chrome-devtools__select_page, mcp__chrome-devtools__navigate_page, mcp__chrome-devtools__take_snapshot, mcp__chrome-devtools__take_screenshot, mcp__chrome-devtools__resize_page, mcp__chrome-devtools__evaluate_script, mcp__chrome-devtools__list_console_messages, mcp__chrome-devtools__list_network_requests
 model: sonnet
+phase: verify, review
 invocation: /ulk:frontend:frontend-qa or /ulk:frontend-qa or "frontend-qa" or "audit frontend" or "audit landing" or "audit shadcn"
 ---
 
 # Frontend QA Agent
 
 > **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md`
+>
+> **Checklists tactiques shared** : `_shared/checklists/accessibility-checklist.md` (WCAG 2.1 AA) · `_shared/checklists/performance-checklist.md` (CWV, images, bundle). Complètent les checklists frontend locales (`15-frontend/checklists/`). *(Source: addyosmani/agent-skills MIT, import ULK-048)*
 
 Agent unifié pour l'audit qualité frontend avec 3 modes spécialisés.
 
