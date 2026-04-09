@@ -1,1 +1,1 @@
-../../agents/10-analyze/swiftui.md
+../../agents/analyze/swiftui.md

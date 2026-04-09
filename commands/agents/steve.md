@@ -1,1 +1,1 @@
-../../agents/27-steve.md
+../../agents/mobile/27-steve.md

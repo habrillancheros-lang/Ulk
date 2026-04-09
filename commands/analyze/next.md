@@ -1,1 +1,1 @@
-../../agents/10-analyze/next.md
+../../agents/analyze/next.md

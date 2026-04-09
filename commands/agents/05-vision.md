@@ -1,1 +1,1 @@
-../../agents/05-vision.md
+../../agents/audit/05-vision.md

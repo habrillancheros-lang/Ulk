@@ -1,1 +1,1 @@
-../../agents/25-bruce.md
+../../agents/orchestrators/25-bruce.md

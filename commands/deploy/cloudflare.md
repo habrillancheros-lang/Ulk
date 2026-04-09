@@ -1,1 +1,1 @@
-../../agents/11-deploy/cloudflare.md
+../../agents/deploy/cloudflare.md

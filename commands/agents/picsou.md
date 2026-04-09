@@ -1,1 +1,1 @@
-../../agents/26-picsou.md
+../../agents/specials/26-picsou.md

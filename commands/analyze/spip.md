@@ -1,1 +1,1 @@
-../../agents/10-analyze/spip.md
+../../agents/analyze/spip.md

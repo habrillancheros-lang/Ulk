@@ -295,9 +295,9 @@ MCP maintenus (pas de CLI viable) : Figma, Notion, Linear.
 | 41 | **Amiral** | sonnet | Audit de généralisabilité open-source |
 | 42 | **Claude-md-optimizer** | sonnet | Audit + optimisation CLAUDE.md |
 | 43 | **Tools-checker** | sonnet | Diagnostic environnement CLI + Skills |
-| 44 | **Bill** | opus | Orchestrateur Android : web → API → Kotlin/Compose → Play |
 | 45 | **Sargeras** | opus | Audit omniscient 10 axes, métriques quantitatives, verdict |
 | 46 | **Rodin** | opus | Interlocuteur socratique anti-chambre d'écho |
+| 50 | **Tony** | opus | Ingénieur en chef : brief → stack + architecture + timing (modes from-scratch / audit) |
 
 ### 6.3 Agents spécialisés (sous-dossiers)
 
@@ -528,7 +528,7 @@ Ou via mots-clés naturels : `"bruce"`, `"go"`, `"audit"`, `"spec"`, etc.
 | Fragmentation agents (trop nombreux) | Moyen | Moyen | Roadmap bundles + blueprints |
 | Dépendance à opus pour orchestrateurs | Faible | Faible | Sonnet comme fallback |
 | Agent Teams instables (experimental) | Élevé | Faible | Activation opt-in, documentation |
-| Image ulk.png 1.8MB non optimisée | Actif | Faible | TODO : compresser |
+| Image ulk.png optimisée | ~~Résolu~~ | — | Compressée 748K→179K via pngquant (ULK-020) |
 | Bridge JS↔Swift non finalisé | Actif | Moyen | Schemas définis, à implémenter |
 
 ### 10.2 Hypothèses
@@ -668,6 +668,7 @@ Ou via mots-clés naturels : `"bruce"`, `"go"`, `"audit"`, `"spec"`, etc.
 | 20-29 | Agents sync, communications, orchestrateurs PM |
 | 30-39 | Agents spécialisés (SEO, migration, vault) |
 | 40-49 | Agents avancés (audit omniscient, mobiles, IA) |
+| 50+ | Agents stratégiques (engineering, architecture) — prochain : 51 |
 
 ---
 

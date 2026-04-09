@@ -1,6 +1,6 @@
 ---
 paths:
-  - "agents/15-frontend/**"
+  - "agents/frontend/**"
 ---
 
 # Frontend Agent Rules
@@ -16,7 +16,7 @@ The **brique** agent (`15-frontend/01-brique.md`) uses design rules for pixel-pe
 2. Phase 1-3: Convert with exact token mapping
 3. Output: Framework-adapted code (95-100% fidelity with rules, ~70-80% without)
 
-**Documentation:** `agents/15-frontend/design-system/README.md`
+**Documentation:** `agents/frontend/design-system/README.md`
 **Schema:** `schemas/figma-design-system-rules.schema.json`
 
 ## Frontend Agents

@@ -1,1 +1,1 @@
-../../agents/15-frontend/07-shadcn-migrator.md
+../../agents/frontend/07-shadcn-migrator.md

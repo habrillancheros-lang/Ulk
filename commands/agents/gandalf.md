@@ -1,1 +1,1 @@
-../../agents/34-gandalf.md
+../../agents/session/34-gandalf.md

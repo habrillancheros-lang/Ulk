@@ -1,1 +1,1 @@
-../../agents/11-deploy/netlify.md
+../../agents/deploy/netlify.md

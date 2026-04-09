@@ -1,1 +1,1 @@
-../../agents/10-analyze/astro.md
+../../agents/analyze/astro.md

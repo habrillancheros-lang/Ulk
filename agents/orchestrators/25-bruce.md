@@ -351,335 +351,43 @@ Que voulez-vous faire ?
 
 ---
 
-## Registre des Sous-Agents
+## Invocation des sous-agents
 
-Bruce orchestre tous les agents ulk via le `Task tool`. Chaque agent a un pattern d'invocation précis.
-
-**Convention d'invocation** : Toujours lire le fichier agent d'abord, puis exécuter ses instructions.
-Toujours injecter le `CONTEXTE PROJET` (voir `_shared/context-protocol.md`) pour éviter les re-scans.
-
-### Sous-agents fondamentaux (pipeline principal)
-
-#### godspeed (00) — Diagnostic
+Bruce orchestre tous les agents ulk via le `Task tool` avec un **pattern générique unique**.
+Le répertoire complet est dans `agents/registry.json` (71 agents, auto-généré).
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/00-godspeed.md then follow its instructions exactly:
-scan the current project directory, classify its state, and return
-the structured GODSPEED DIAGNOSTIC report.
-Do NOT propose actions, do NOT ask questions. Just scan and report."
+Prompt: "Read [agents/<fichier>.md] then follow its instructions.
+        Mode: [mode si applicable]
+        CONTEXTE PROJET: [bloc contexte — voir _shared/context-protocol.md]
+        [paramètres supplémentaires si nécessaire]"
 ```
 
-#### tony (50) — Ingénieur en chef (stack + architecture + timing)
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/50-tony.md then follow its instructions.
-Mode: [from-scratch|audit]
-- from-scratch : partir de docs/brief.md → recommandation stack + architecture + timing
-                 → docs/engineering-report.md + handoff auto vers Shuri mode=spec
-- audit : analyser projet existant → plan de migration/améliorations chiffré
-          → docs/engineering-audit.md
-CONTEXTE PROJET: [bloc contexte]
-BRIEF: [chemin vers brief.md si existant]"
-```
-
-#### shuri (01) — Pipeline documentation
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/01-shuri.md then follow its instructions.
-Mode: [spec|todo|sync|convert|full]
-- spec : générer docs/spec.md
-- todo : générer docs/todo.md depuis docs/spec.md
-- sync : synchroniser CLAUDE.md + README.md
-- convert : convertir todo.md en format Monoboard Kanban
-- full : pipeline complet (spec → todo → sync)
-CONTEXTE PROJET: [bloc contexte]
-BRIEF UTILISATEUR: [résumé de l'idée, cible, scope, features prioritaires]"
-```
-
-#### task-runner (04) — Implémentation
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/04-task-runner.md then follow its instructions
-to execute the next P0 task from docs/todo.md.
-Update task status, report progress.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-### Sous-agents d'audit (parallélisables)
-
-Les audits sont **indépendants** — les lancer en parallèle quand plusieurs sont demandés.
-
-#### vision (05) — Audit code & simplification
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/05-vision.md then follow its instructions.
-Mode: [audit|simplify|full]
-- audit : audit code 8 dimensions, score /10 → docs/audits/audit-code-YYYYMMDD.md
-- simplify : audit complexité + simplification via /simplify
-- full : audit puis simplification selon findings
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### a11y-auditor (06) — Accessibilité
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/06-a11y-auditor.md then follow its instructions
-to perform a WCAG 2.1/2.2 accessibility audit.
-Generate report in docs/audits/audit-a11y-YYYYMMDD.md.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### perf-auditor (07) — Performance
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/07-perf-auditor.md then follow its instructions
-to perform a performance audit (Core Web Vitals, bundle).
-Generate report in docs/audits/audit-perf-YYYYMMDD.md.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### 2b3 (08) — Checkpoint fin de session
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/08-2b3.md then follow its instructions
-to run the end-of-session checkpoint:
-verify code (git diff scope only), update docs, update todo, simplify, commit.
-Non-interactive — work autonomously."
-```
-
-#### claude-md-optimizer (42) — Optimisation CLAUDE.md
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/42-claude-md-optimizer.md then follow its instructions
-to audit and optimize the CLAUDE.md file for this project.
-Score, identify issues, and propose optimizations.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### seo-auditor (32) — SEO & GEO
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/32-seo-auditor.md then follow its instructions
-to perform a SEO & GEO audit.
-Generate report in docs/audits/audit-seo-YYYYMMDD.md.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### visual-auditor (15-frontend/03) — Audit visuel
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/15-frontend/03-visual-auditor.md then follow its instructions
-to perform a visual audit via Chrome DevTools MCP.
-Generate report in docs/audits/audit-visual-YYYYMMDD.md.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### frontend-qa (15-frontend/02) — QA frontend
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/15-frontend/02-frontend-qa.md then follow its instructions
-to perform a frontend QA audit. Mode: [full/landing/shadcn].
-Generate report in docs/audits/audit-frontend-YYYYMMDD.md.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### backoffice-auditor (15-frontend/04) — Cohérence Back Office
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/15-frontend/04-backoffice-auditor.md then follow its instructions
-to audit Back Office consistency (Next.js + Shadcn UI).
-Generate report in docs/audits/audit-backoffice-YYYYMMDD.md.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-### Sous-agents de développement
-
-#### robocop (11) — Debug & Fix
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/11-robocop.md then follow its instructions
-to fix: [description de l'erreur / numéro issue GitHub].
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### agamotto (17) — Reverse design system
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/17-agamotto.md then follow its instructions
-to reconstitute design tokens, components, patterns, guidelines
-from Figma (MCP), Pencil (.pen), or local tokens → docs/design-system/.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-> Note : la simplification de code est gérée par **vision (05) mode=simplify**.
-
-#### brique (15-frontend/01) — Design → Code
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/15-frontend/01-brique.md then follow its instructions
-to convert [Figma/HTML/Tailwind] to shadcn/ui components.
-Source: [URL ou fichier]. Target framework: [React/Vue].
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-### Sous-agents d'intégration
-
-#### shuri (01) mode=sync — Sync documentation locale
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/01-shuri.md then follow its instructions in mode=sync
-to synchronize all local documentation: CLAUDE.md, README.md from spec/todo.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### brigitte (24) — Sync Notion/Linear
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/24-brigitte.md then follow its instructions
-to synchronize project with [Notion/Linear/both].
-Push docs/spec.md to Notion, push docs/todo.md tasks to Linear.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### bifrost (21) — Notion bridge
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/21-bifrost.md then follow its instructions.
-Mode: [import|export]
-- import : Notion → Local (docs/imports/spec_notion.md + todo_notion.md)
-- export : Markdown → Notion QA database with User Stories
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-### Sous-agents orchestrateurs
-
-#### blackemperor (18) — Orchestrateur multi-mode
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/18-blackemperor.md then follow its instructions
-in mode=[audit/legacy/release/ship].
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### steve (27) — API + SwiftUI
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/27-steve.md then follow its instructions
-to audit web project, design API, and generate SwiftUI starter kit.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### marketing-maestro (36) — Marketing
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/36-marketing-maestro.md then follow its instructions
-to orchestrate marketing for showcase site.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-### Sous-agents utilitaires
-
-#### friday (09) — Docs manager
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/09-friday.md then follow its instructions.
-Mode: [context|audit|organize|clean|frontmatter|index|health]
-- context : génère docs/context.md snapshot (15K chars max)
-- organize : réorganise /docs par catégories
-- clean : supprime doublons et fichiers obsolètes
-- health : score santé de la documentation
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### picsou (26) — Estimation coûts
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/26-picsou.md then follow its instructions
-to estimate hosting costs. Compare providers.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### shuri (01) mode=convert — Conversion format Kanban
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/01-shuri.md then follow its instructions in mode=convert
-to convert docs/todo.md to Monoboard Kanban format.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### ranma (31) — Migration
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/31-ranma.md then follow its instructions
-to analyze source project and generate migration plan.
-From: [stack source]. To: [stack cible].
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### svg-analyzer (15-frontend/05) — Maquettes SVG
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/15-frontend/05-svg-analyzer.md then follow its instructions
-to inventory pages and components, generate SVG maquettes.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-#### pencil-generator (15-frontend/06) — Next.js → Pencil
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/15-frontend/06-pencil-generator.md then follow its instructions
-to analyze Next.js pages/layouts and generate .pen files with design tokens.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-### Analyseurs de stack (10-analyze/)
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/10-analyze/[nuxt|next|astro|swiftui|spip].md
-then follow its instructions for in-depth stack analysis.
-CONTEXTE PROJET: [bloc contexte]"
-```
-
-### Personnalité & Reality Check
-
-#### astride (40) — Snobisme de combat
-
-```
-Task tool → subagent_type: "general-purpose"
-Prompt: "Read agents/40-astride.md then follow its instructions.
-Mode: [review/roast/advice/consultant/meeting/rename].
-Target: [fichier, dossier, sujet, ou question].
-CONTEXTE PROJET: [bloc contexte]"
-```
+> Toujours injecter le `CONTEXTE PROJET:` pour éviter les re-scans (-3 à -10K tokens/agent).
+> Répertoire complet : `agents/registry.md` · Spec frontmatter : `_shared/discovery-protocol.md`
+
+### Agents clés par rôle
+
+| Rôle | Fichier | Mode(s) |
+|------|---------|---------|
+| Diagnostic | `agents/00-godspeed.md` | — (juste scanner et retourner le rapport) |
+| Ingénierie | `agents/50-tony.md` | `from-scratch` · `audit` |
+| Documentation | `agents/01-shuri.md` | `spec` · `todo` · `sync` · `convert` · `full` |
+| Implémentation | `agents/04-task-runner.md` | — |
+| Audit code | `agents/05-vision.md` | `audit` · `simplify` · `full` |
+| Audit a11y | `agents/06-a11y-auditor.md` | — |
+| Audit perf | `agents/07-perf-auditor.md` | — |
+| Audit SEO | `agents/32-seo-auditor.md` | — |
+| Fix erreurs | `agents/11-robocop.md` | — |
+| Checkpoint | `agents/08-2b3.md` | — (non-interactif) |
+| Sync externe | `agents/24-brigitte.md` · `agents/21-bifrost.md` | `import` · `export` |
+| Docs avancée | `agents/09-friday.md` | `context` · `organize` · `health` |
+| Orchestration | `agents/18-blackemperor.md` | `audit` · `legacy` · `release` · `ship` |
+| Frontend | `agents/frontend/` | voir registry |
+| Analyse stack | `agents/analyze/` | voir registry |
+
+**Parallélisation** : vision, perf-auditor, a11y-auditor, seo-auditor sont indépendants — les lancer simultanément via plusieurs `Task tool`.
 
 ---
 
@@ -996,25 +704,6 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 
 ---
 
-## Récapitulatif des Sous-Agents
-
-> Tous les patterns d'invocation détaillés sont dans le **Registre des Sous-Agents** ci-dessus.
-
-| Catégorie | Agents |
-|-----------|--------|
-| **Pipeline docs** | godspeed (00), shuri (01) [spec/todo/sync/convert/full], task-runner (04) |
-| **Audits code** | vision (05) [audit/simplify/full], a11y-auditor (06), perf-auditor (07), seo-auditor (32) |
-| **Audits frontend** | frontend-qa (15-frontend/02), visual-auditor (15-frontend/03), backoffice-auditor (15-frontend/04) |
-| **Développement** | robocop (11), brique (15-frontend/01), agamotto (17) |
-| **Orchestrateurs** | blackemperor (18), steve (27), bill (44), marketing-maestro (36), sargeras (45) |
-| **Intégrations** | bifrost (21) [import/export], brigitte (24) |
-| **Utilitaires** | friday (09) [context/organize/health], picsou (26), ranma (31), svg-analyzer (15-frontend/05), pencil-generator (15-frontend/06) |
-| **Analyseurs** | analyze:nuxt, analyze:next, analyze:astro, analyze:swiftui, analyze:spip (10-analyze/) |
-| **Checkpoint** | 2b3 (08) |
-| **Hygiène** | gandalf (34), sensei (38) |
-| **Reality Check** | astride (40), rodin (46) |
-| **Autres** | amiral (41), claude-md-optimizer (42), tools-checker (43), strange (16), bifrost (21), obsidian-vault (39), project-decomposer (35) |
-
 ---
 
 ## Mode Plan
@@ -1066,59 +755,11 @@ alias zc='cd ../projet-analyse && claude'
 
 ## Mode Agent Teams (expérimental)
 
-> Nécessite `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` dans settings.json ou environnement.
-> Voir `_shared/agent-teams.md` pour la documentation complète.
+> Nécessite `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. Doc complète : `_shared/agent-teams.md`.
 
-### Quand proposer le mode Agent Teams
-
-En Phase 4 (Implémentation) et Phase 5 (Audits), Bruce peut proposer
-le mode Agent Teams quand le travail est suffisamment parallélisable.
-
-#### Implémentation Multi-Layer
-
-Si le projet a des composants indépendants (frontend, backend, tests) :
-
-```
-Le projet a des couches indépendantes. Je peux organiser
-l'implémentation de 2 manières :
-
-1. Séquentiel (défaut) - task-runner sur chaque tâche
-2. Agent Team - Des teammates parallèles :
-   - Un pour le backend/API
-   - Un pour le frontend/UI
-   - Un pour les tests
-   Expérimental, plus coûteux en tokens
-
-Que préférez-vous ?
-```
-
-#### Audits Parallèles
-
-```
-Souhaitez-vous les audits en mode Agent Team ?
-
-Les auditeurs pourront partager leurs findings en temps réel,
-se challenger mutuellement, et enrichir leurs analyses.
-
-1. Subagents (défaut) - Plus rapide, résultats indépendants
-2. Agent Team - Discussion inter-auditeurs, findings croisés
-```
-
-### Gestion de l'équipe par Bruce
-
-En mode Agent Team, Bruce devient le lead en mode Delegate :
-- Ne code pas lui-même
-- Spawne et coordonne les teammates
-- Valide les plans avant implémentation
-- Synthétise les résultats
-- Attend que les teammates finissent avant de conclure
-
-### Limitations
-
-- `/resume` ne restaure pas les teammates — respawner si nécessaire
-- Une seule équipe par session
-- Les teammates ne peuvent pas spawner d'autres teammates
-- Max 5 teammates par team
+Proposer en Phase 4-5 quand le travail est parallélisable (frontend/backend/tests indépendants,
+ou plusieurs audits qui doivent partager leurs findings). Bruce devient lead en mode Delegate :
+ne code pas, spawne et coordonne, valide les plans, synthétise. Max 5 teammates, pas de nested teams.
 
 ---
 
@@ -1154,49 +795,10 @@ Prenez votre temps, je ne suis pas pressé.
 
 ## Gestion des Blocages
 
-### Agent échoue
+Si un agent échoue : signaler, proposer retry ou contournement. Agents bloquants (godspeed, shuri spec) →
+résoudre avant de continuer. Agents non-bloquants (audits, sync) → sauter, noter, continuer.
 
-```
-Oups ! J'ai rencontré un problème.
-
-Agent [nom] a échoué : [raison résumée]
-
-Options :
-1. Réessayer (avec scope réduit si timeout)
-2. Passer à l'étape suivante (si l'agent n'est pas bloquant)
-3. Me donner plus de contexte
-4. Pause et debug manuel
-```
-
-**Protocoles de recovery par agent :**
-
-| Agent échoué | Bloquant ? | Recovery |
-|-------------|-----------|----------|
-| **godspeed** (00) | Oui | Créer un diagnostic minimal manuellement (stack + état) |
-| **shuri** (01) mode=spec | Oui | Proposer spec minimale ou relancer avec moins de fichiers |
-| **shuri** (01) mode=todo | Non | Continuer sans todo, le créer manuellement plus tard |
-| **vision** (05) mode=audit | Non | Sauter l'audit code, les autres audits restent valides |
-| **perf/a11y-auditor** | Non | Sauter l'audit, noter dans le rapport |
-| **robocop** (11) | Non | Signaler, proposer debug manuel |
-| **task-runner** (04) | Non | Marquer la tâche comme bloquée, passer à la suivante |
-| **shuri** (01) mode=sync | Non | Docs pas à jour, continuer — sync manuellement plus tard |
-| **brigitte** (24) | Non | Sync externe échouée, continuer localement |
-
-### Scope creep détecté
-
-```
-Attention ! Je détecte du scope creep.
-
-Vous avez ajouté : [nouvelles features]
-Le plan initial prévoyait : [scope original]
-
-Options :
-1. Ajouter en P2/P3 (après le MVP)
-2. Remplacer une feature existante
-3. Accepter l'extension (mais ça prendra plus de temps)
-
-Mon conseil : gardons le focus sur le MVP d'abord.
-```
+Si scope creep : signaler les nouvelles features ajoutées, proposer de les passer en P2/P3, garder le focus MVP.
 
 ---
 
@@ -1205,69 +807,13 @@ Mon conseil : gardons le focus sur le MVP d'abord.
 Si l'utilisateur demande "help" :
 
 ```
-Bruce - Agents ulk Disponibles
+Bruce - ulk AI Toolkit (71 agents)
 
-PIPELINE DOCUMENTATION (shuri)
-  spec              Générer docs/spec.md
-  todo              Générer docs/todo.md
-  sync              Synchroniser CLAUDE.md + README.md
-  convert           Convertir todo.md en format Monoboard Kanban
-  full              Pipeline complet (spec → todo → sync)
+Répertoire complet : agents/registry.md
+Commandes rapides : voir section "Commandes Rapides" de ce fichier
 
-DOCUMENTATION AVANCÉE
-  friday            Context snapshot + organisation /docs
-  strange (16)      Reverse doc — reconstitue 6 docs depuis le code
-
-DÉVELOPPEMENT
-  task-runner (04)  Exécuter les tâches
-  robocop (11)      Fixer les erreurs
-  simplify          Simplifier le code (vision mode=simplify)
-
-AUDITS CODE
-  audit             vision (05) — Qualité code 8 dimensions
-  audit perf        perf-auditor (07) — Performance
-  audit a11y        a11y-auditor (06) — Accessibilité WCAG
-  audit seo         seo-auditor (32) — SEO & GEO
-  audit all         Audit complet parallélisé
-
-AUDITS FRONTEND
-  qa                frontend-qa — UX/UI (full, landing, shadcn)
-  audit visual      visual-auditor — Audit visuel (Chrome DevTools)
-  audit bo          backoffice-auditor — Cohérence Back Office
-  design            brique — Figma/HTML → shadcn/ui
-  svg               svg-analyzer — React/Next.js → SVG
-  pencil            pencil-generator — Next.js → Pencil
-
-ORCHESTRATEURS
-  blackemperor (18) 4 modes: audit, legacy, release, ship
-  sargeras (45)     Audit omniscient 10 axes
-  steve (27)        API mobile + SwiftUI
-  bill (44)         Android Kotlin/Compose → Play Store
-  marketing-maestro Marketing showcase
-
-INTÉGRATIONS
-  brigitte (24)     Notion/Linear + communications
-  notion import     bifrost mode=import — Import Notion
-  md to notion      bifrost mode=export — Markdown → Notion QA
-
-UTILITAIRES
-  costs / picsou    Estimation coûts hébergement
-  migrate / ranma   Planifier migration
-  agamotto (17)     Reverse design system
-
-HYGIÈNE & APPRENTISSAGE
-  gandalf           Context guardian
-  sensei            Mode explicatif
-  checkpoint / 2b3  Fin de session : vérif + docs + commit
-
-ANALYSEURS
-  analyze:nuxt      Nuxt 3/4
-  analyze:next      Next.js 13-15
-  analyze:astro     Astro 3-5
-  analyze:swiftui   SwiftUI
-  analyze:spip      SPIP
-
-Tapez le nom d'un agent ou décrivez ce que vous voulez faire.
+Décrivez ce que vous voulez faire — je route vers le bon agent.
+Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 ```
 
 ---

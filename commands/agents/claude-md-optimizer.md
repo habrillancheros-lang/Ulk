@@ -1,1 +1,1 @@
-../../agents/42-claude-md-optimizer.md
+../../agents/audit/42-claude-md-optimizer.md

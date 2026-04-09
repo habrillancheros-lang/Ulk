@@ -1,1 +1,1 @@
-../../agents/40-astride.md
+../../agents/specials/40-astride.md

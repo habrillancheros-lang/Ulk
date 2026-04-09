@@ -1,1 +1,1 @@
-../../agents/01-shuri.md
+../../agents/docs/01-shuri.md

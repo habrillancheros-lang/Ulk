@@ -1,1 +1,1 @@
-../../agents/32-seo-auditor.md
+../../agents/audit/32-seo-auditor.md

@@ -1,1 +1,1 @@
-../../agents/12-test/e2e.md
+../../agents/test/e2e.md

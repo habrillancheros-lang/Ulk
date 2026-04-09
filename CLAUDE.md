@@ -16,6 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 node cheatheet/generate-unified-docs.js   # Generate ulk.md
+node cheatheet/generate-registry.cjs     # Regenerate agents/registry.json + registry.md
 ./install.sh                              # Install agents globally
 ./install.sh --with-vps --with-teams     # With VPS + Agent Teams
 ./uninstall.sh                            # Remove installation
@@ -37,12 +38,11 @@ Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orche
 
 Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing)
 
-Frontend agents: `agents/15-frontend/` · Stack analyzers: `agents/10-analyze/`
+Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `specials/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/`
 
-Agent numbering (fichiers racine): 00-01, 04-09, 11, 15-18, 21, 24-27, 31-32, 34-36, 38-50. Trous individuels: 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37. Prochain: 51.
+Agent numbering: numéros globaux préservés, prochain: **51**. Registry: `agents/registry.json` (auto-généré via `node cheatheet/generate-registry.cjs`).
 
 Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `agents/_shared/phase-grid.md`.
-Dossiers-collections (namespace distinct): 10-analyze/, 11-deploy/, 12-test/, 15-frontend/. ⚠️ 11-robocop.md et 11-deploy/ coexistent intentionnellement.
 
 ## Memory
 
@@ -69,7 +69,7 @@ Spec: `agents/_shared/memory-protocol.md`
 ## Path-Specific Rules (`.claude/rules/`)
 
 - `agents-authoring.md` — agent creation conventions (`agents/**`)
-- `frontend-agents.md` — frontend agent rules (`agents/15-frontend/**`)
+- `frontend-agents.md` — frontend agent rules (`agents/frontend/**`)
 - `cheatheet.md` — doc generator rules (`cheatheet/**`)
 - `packages.md` — build & test commands (`packages/**`)
 - `native-features.md` — /batch, auto memory, /schedule (key agents)

@@ -1,1 +1,1 @@
-../../agents/10-analyze/nuxt.md
+../../agents/analyze/nuxt.md

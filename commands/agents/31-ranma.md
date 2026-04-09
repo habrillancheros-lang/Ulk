@@ -1,1 +1,1 @@
-../../agents/31-ranma.md
+../../agents/specials/31-ranma.md
