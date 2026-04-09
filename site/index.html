@@ -1,1636 +1,675 @@
 <!DOCTYPE html>
-<html lang="fr" class="light">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ulk - AI Development Toolkit</title>
-    <meta name="description" content="ulk: Collection d'agents AI pour Claude Code. Agents de développement, analyseurs de stack, déploiement et gestion VPS.">
-    <!-- v3.0 - Zed.dev inspired design with IBM Plex Mono -->
-    <link rel="icon" href="https://raw.githubusercontent.com/izo/Ulk/main/ulk.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ulk — AI Development Toolkit for Claude Code</title>
+  <meta name="description" content="71 agents IA spécialisés pour Claude Code. Zéro config, mémoire inter-sessions, CLI-first.">
+  <link rel="icon" href="https://raw.githubusercontent.com/izo/Ulk/main/ulk.png" type="image/png">
 
-    <!-- IBM Plex Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700;900&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        zed: {
-                            bg: '#fafafa',
-                            surface: '#ffffff',
-                            border: '#e5e5e5',
-                            muted: '#737373',
-                            text: '#171717',
-                            accent: '#2563eb',
-                            accentLight: '#3b82f6',
-                        }
-                    },
-                    fontFamily: {
-                        mono: ['IBM Plex Mono', 'monospace'],
-                        sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
-                    },
-                }
-            }
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#02065D',
+            'navy-dark': '#01043d',
+            'navy-deeper': '#010230',
+            swiss: '#FF9A04',
+            'swiss-muted': 'rgba(255,154,4,0.15)',
+          },
+          fontFamily: {
+            mono: ['IBM Plex Mono', 'monospace'],
+            sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse-slow 4s cubic-bezier(0.4,0,0.6,1) infinite',
+            'spin-slow': 'spin 12s linear infinite',
+            'type-1': 'typing 0.5s steps(12,end) 0.3s both',
+            'type-2': 'typing 0.5s steps(15,end) 1.4s both',
+            'type-3': 'typing 0.5s steps(10,end) 2.5s both',
+          },
+          keyframes: {
+            'pulse-slow': {
+              '0%,100%': { transform: 'scale(1)', opacity: '0.85' },
+              '50%': { transform: 'scale(1.06)', opacity: '1' },
+            },
+            'typing': {
+              from: { width: '0', opacity: '0' },
+              to: { width: '100%', opacity: '1' },
+            },
+          },
         }
-    </script>
+      }
+    }
+  </script>
 
-    <!-- Iconify (Fluent Icons) -->
-    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <!-- Alpine.js -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <style>
-        /* Light mode */
-        body {
-            background-color: #fafafa;
-            background-image:
-                radial-gradient(circle at 1px 1px, #e5e5e5 1px, transparent 0);
-            background-size: 24px 24px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        /* Dark mode */
-        html.dark body {
-            background-color: #09090b;
-            background-image:
-                radial-gradient(circle at 1px 1px, #27272a 1px, transparent 0);
-            color: #fafafa;
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        html.dark .gradient-text {
-            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-        }
-        .card {
-            background: #ffffff;
-            border: 1px solid #e5e5e5;
-            border-radius: 12px;
-            transition: all 0.2s ease;
-        }
-        .card:hover {
-            border-color: #d4d4d4;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-        html.dark .card {
-            background: #18181b;
-            border-color: #27272a;
-        }
-        html.dark .card:hover {
-            border-color: #3f3f46;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-        .kbd {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 20px;
-            height: 20px;
-            padding: 0 6px;
-            font-size: 11px;
-            font-weight: 500;
-            background: #f5f5f5;
-            border: 1px solid #e5e5e5;
-            border-radius: 4px;
-            color: #525252;
-            font-family: 'IBM Plex Mono', monospace;
-        }
-        html.dark .kbd {
-            background: #27272a;
-            border-color: #3f3f46;
-            color: #a1a1aa;
-        }
-        .nav-link {
-            color: #525252;
-            font-weight: 500;
-            transition: color 0.15s;
-        }
-        .nav-link:hover {
-            color: #171717;
-        }
-        html.dark .nav-link {
-            color: #a1a1aa;
-        }
-        html.dark .nav-link:hover {
-            color: #fafafa;
-        }
-        .code-block {
-            background: #1e1e1e;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .code-header {
-            background: #2d2d2d;
-            padding: 8px 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .code-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-        .command-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 12px;
-            border-radius: 8px;
-            transition: background 0.15s;
-        }
-        .command-item:hover {
-            background: #f5f5f5;
-        }
-        html.dark .command-item:hover {
-            background: #27272a;
-        }
-        .section-title {
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #737373;
-        }
-        html.dark .section-title {
-            color: #71717a;
-        }
-        /* Dark mode overrides for specific sections */
-        html.dark .bg-white {
-            background-color: #18181b !important;
-        }
-        html.dark .bg-zed-bg\/80 {
-            background-color: rgba(9, 9, 11, 0.8) !important;
-        }
-        html.dark .border-zed-border {
-            border-color: #27272a !important;
-        }
-        html.dark .text-zed-text {
-            color: #fafafa !important;
-        }
-        html.dark .text-zed-muted {
-            color: #a1a1aa !important;
-        }
-        html.dark .bg-gray-100 {
-            background-color: #27272a !important;
-        }
-        html.dark .bg-gray-50 {
-            background-color: #18181b !important;
-        }
-        html.dark .hover\:bg-white:hover {
-            background-color: #27272a !important;
-        }
-        html.dark .hover\:bg-gray-50:hover {
-            background-color: #27272a !important;
-        }
-        html.dark .bg-blue-50 {
-            background-color: rgba(37, 99, 235, 0.15) !important;
-        }
-        /* Theme toggle button */
-        .theme-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 0 10px;
-            height: 36px;
-            border-radius: 8px;
-            border: 1px solid #e5e5e5;
-            background: transparent;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-        .theme-toggle:hover {
-            background: #f5f5f5;
-        }
-        html.dark .theme-toggle {
-            border-color: #3f3f46;
-        }
-        html.dark .theme-toggle:hover {
-            background: #27272a;
-        }
-        .theme-toggle .sun { display: none; }
-        .theme-toggle .moon { display: block; }
-        html.dark .theme-toggle .sun { display: block; }
-        html.dark .theme-toggle .moon { display: none; }
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
 
-        /* Agent modal */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(4px);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.2s, visibility 0.2s;
-        }
-        .modal-backdrop.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        .modal-panel {
-            position: fixed;
-            z-index: 101;
-            overflow: hidden;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
-            background: #ffffff;
-            border: 1px solid #e5e5e5;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
-            /* Mobile: full screen sheet from bottom */
-            inset: 0;
-            top: auto;
-            height: 92vh;
-            border-radius: 16px 16px 0 0;
-            transform: translateY(100%);
-        }
-        .modal-panel.active {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-        /* Desktop: centered modal */
-        @media (min-width: 640px) {
-            .modal-panel {
-                inset: auto;
-                top: 50%;
-                left: 50%;
-                height: auto;
-                width: min(90vw, 720px);
-                max-height: 80vh;
-                border-radius: 16px;
-                transform: translate(-50%, -50%) scale(0.95);
-            }
-            .modal-panel.active {
-                transform: translate(-50%, -50%) scale(1);
-            }
-        }
-        html.dark .modal-panel {
-            background: #18181b;
-            border-color: #27272a;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
-        }
-        .modal-body {
-            overflow-y: auto;
-            max-height: calc(92vh - 56px);
-            padding: 16px;
-        }
-        @media (min-width: 640px) {
-            .modal-body {
-                max-height: calc(80vh - 56px);
-                padding: 24px;
-            }
-        }
-        .modal-body pre {
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            font-size: 13px;
-            line-height: 1.6;
-            font-family: 'IBM Plex Mono', monospace;
-        }
-        .modal-body .md-h1 { font-size: 1.4em; font-weight: 700; margin: 1em 0 0.5em; }
-        .modal-body .md-h2 { font-size: 1.15em; font-weight: 600; margin: 1em 0 0.4em; color: #2563eb; }
-        html.dark .modal-body .md-h2 { color: #60a5fa; }
-        .modal-body .md-h3 { font-size: 1em; font-weight: 600; margin: 0.8em 0 0.3em; }
-        .modal-body .md-h4 { font-size: 0.9em; font-weight: 600; margin: 0.6em 0 0.2em; color: #737373; }
-        html.dark .modal-body .md-h4 { color: #a1a1aa; }
-        .modal-body .md-p { margin: 0.4em 0; line-height: 1.7; }
-        .modal-body .md-code {
-            display: block;
-            background: #1e1e1e;
-            color: #d4d4d4;
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin: 0.5em 0;
-            font-size: 12px;
-            overflow-x: auto;
-        }
-        .modal-body .md-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.5em 0; }
-        .modal-body .md-table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
-        @media (min-width: 640px) {
-            .modal-body .md-table { font-size: 13px; white-space: normal; }
-        }
-        .modal-body .md-table th,
-        .modal-body .md-table td {
-            padding: 6px 10px;
-            border: 1px solid #e5e5e5;
-            text-align: left;
-        }
-        html.dark .modal-body .md-table th,
-        html.dark .modal-body .md-table td { border-color: #3f3f46; }
-        .modal-body .md-table th { background: #f5f5f5; font-weight: 600; }
-        html.dark .modal-body .md-table th { background: #27272a; }
-        .modal-body .md-hr { border: none; border-top: 1px solid #e5e5e5; margin: 1em 0; }
-        html.dark .modal-body .md-hr { border-color: #3f3f46; }
-        .modal-body .md-blockquote {
-            border-left: 3px solid #2563eb;
-            padding-left: 12px;
-            margin: 0.5em 0;
-            color: #737373;
-        }
-        html.dark .modal-body .md-blockquote { color: #a1a1aa; border-color: #60a5fa; }
-        .modal-body .md-li { margin: 0.2em 0; padding-left: 1.2em; position: relative; }
-        .modal-body .md-li::before { content: '•'; position: absolute; left: 0; color: #737373; }
-        .md-inline-code { background: #f5f5f5; }
-        html.dark .md-inline-code { background: #27272a; }
-        .modal-body .md-frontmatter {
-            background: #f5f5f5;
-            border: 1px solid #e5e5e5;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin-bottom: 1em;
-            font-size: 11px;
-            font-family: 'IBM Plex Mono', monospace;
-            overflow-x: auto;
-            white-space: pre-wrap;
-            word-break: break-word;
-        }
-        html.dark .modal-body .md-frontmatter {
-            background: #27272a;
-            border-color: #3f3f46;
-        }
-        .command-item { cursor: pointer; }
-    </style>
+  <style>
+    /* Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { background: #02065D; color: #fff; font-family: 'IBM Plex Mono', monospace; }
+
+    /* Swiss geometric circle */
+    .swiss-circle {
+      border-radius: 50%;
+      background: #FF9A04;
+      animation: pulse-slow 4s cubic-bezier(0.4,0,0.6,1) infinite;
+    }
+    .swiss-circle-ring {
+      border-radius: 50%;
+      border: 3px solid #FF9A04;
+      animation: pulse-slow 4s cubic-bezier(0.4,0,0.6,1) infinite 0.5s;
+    }
+
+    /* Split layout */
+    .split-left {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: #02065D;
+      border-right: 3px solid #FF9A04;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+    }
+
+    /* Use case row */
+    .use-case-row {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.2s ease;
+    }
+    .use-case-row:hover { background: rgba(255,154,4,0.04); }
+    .use-case-row.open { border-left: 3px solid #FF9A04; background: rgba(255,154,4,0.06); }
+
+    /* Agent card */
+    .agent-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .agent-card:hover {
+      background: rgba(255,154,4,0.06);
+      border-color: rgba(255,154,4,0.3);
+    }
+
+    /* Filter pill */
+    .filter-pill {
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .filter-pill:hover, .filter-pill.active {
+      background: #FF9A04;
+      border-color: #FF9A04;
+      color: #000;
+      font-weight: 700;
+    }
+
+    /* Code block */
+    .code-block {
+      background: #010230;
+      border: 1px solid rgba(255,154,4,0.2);
+      border-radius: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(1,2,45,0.85);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-panel {
+      background: #01043d;
+      border: 1px solid rgba(255,154,4,0.2);
+      border-radius: 12px;
+      width: min(720px, 95vw);
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    /* Terminal typing lines */
+    .terminal-line {
+      overflow: hidden;
+      white-space: nowrap;
+      display: block;
+    }
+    .terminal-line-1 { animation: typing 0.4s steps(18,end) 0.4s both; }
+    .terminal-line-2 { animation: typing 0.4s steps(14,end) 1.2s both; }
+    .terminal-line-3 { animation: typing 0.4s steps(12,end) 2.0s both; }
+
+    /* Swiss section header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 2px solid #FF9A04;
+      margin-bottom: 2rem;
+    }
+    .section-header-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #FF9A04;
+      font-weight: 700;
+    }
+    .section-header-num {
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      margin-left: auto;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #01043d; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,154,4,0.3); border-radius: 2px; }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .split-left { position: relative; height: auto; }
+      .desktop-only { display: none; }
+    }
+  </style>
 </head>
-<body class="font-sans text-zed-text antialiased">
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-zed-bg/80 backdrop-blur-sm border-b border-zed-border">
-        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-8">
-                <a href="#" class="flex items-center gap-3">
-                    <img src="https://raw.githubusercontent.com/izo/Ulk/main/ulk.png" alt="ulk" class="w-8 h-8 rounded-lg">
-                    <span class="font-mono font-semibold text-lg">ulk</span>
-                </a>
-                <div class="hidden md:flex items-center gap-6">
-                    <a href="#install" class="nav-link text-sm">Installation</a>
-                    <a href="#orchestrators" class="nav-link text-sm">Orchestrateurs</a>
-                    <a href="#agent-teams" class="nav-link text-sm">Agent Teams</a>
-                    <a href="#cli-tools" class="nav-link text-sm">CLI & Skills</a>
-                    <a href="#commands" class="nav-link text-sm">Commandes</a>
-                    <a href="#vps" class="nav-link text-sm">VPS</a>
-                    <a href="#workflows" class="nav-link text-sm">Workflows</a>
-                </div>
-            </div>
-            <div class="flex items-center gap-3">
-                <button onclick="toggleTheme()" class="theme-toggle" aria-label="Toggle theme (T)">
-                    <span class="iconify w-4 h-4 sun" data-icon="fluent:weather-sunny-24-regular"></span>
-                    <span class="iconify w-4 h-4 moon" data-icon="fluent:weather-moon-24-regular"></span>
-                    <span class="kbd ml-1">T</span>
-                </button>
-                <a href="https://github.com/izo/ulk" target="_blank"
-                   class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-zed-text border border-zed-border rounded-lg hover:bg-white transition-colors">
-                    <span class="iconify w-4 h-4" data-icon="mdi:github"></span>
-                    <span>Source</span>
-                    <span class="kbd">S</span>
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero -->
-    <section class="pt-24 pb-16 px-6">
-        <div class="max-w-4xl mx-auto text-center">
-            <h1 class="text-5xl md:text-6xl font-semibold tracking-tight mb-6">
-                <span class="gradient-text">AI Development Toolkit</span>
-            </h1>
-            <p class="text-xl text-zed-muted max-w-2xl mx-auto mb-10 leading-relaxed">
-                Collection d'agents specialises pour accelerer votre developpement avec Claude Code.
-                Generation de specs, audits, deploiement et gestion VPS.
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
-                <a href="#install"
-                   class="flex items-center gap-2 px-6 py-3 bg-zed-accent text-white font-medium rounded-lg hover:bg-zed-accentLight transition-colors">
-                    <span class="iconify w-5 h-5" data-icon="fluent:arrow-download-24-regular"></span>
-                    <span>Installer</span>
-                    <span class="kbd bg-blue-700 border-blue-600 text-blue-100">D</span>
-                </a>
-                <a href="https://github.com/izo/ulk" target="_blank"
-                   class="flex items-center gap-2 px-6 py-3 bg-white border border-zed-border font-medium rounded-lg hover:border-zed-muted transition-colors">
-                    <span class="iconify w-5 h-5" data-icon="mdi:github"></span>
-                    <span>Clone source</span>
-                    <span class="kbd">C</span>
-                </a>
-            </div>
-            <p class="text-sm text-zed-muted">Compatible avec Claude Code sur macOS, Linux et Windows</p>
-        </div>
-    </section>
-
-    <!-- About Bruce -->
-    <section class="py-12 px-6">
-        <div class="max-w-3xl mx-auto">
-            <div class="card p-8 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-500/10 to-blue-500/10 rounded-bl-full"></div>
-                <div class="flex flex-col md:flex-row items-center gap-6">
-                    <div class="flex-shrink-0">
-                        <img src="https://raw.githubusercontent.com/izo/Ulk/main/ulk.png" alt="Bruce the Vallhund" class="w-24 h-24 rounded-2xl shadow-lg">
-                    </div>
-                    <div class="text-center md:text-left">
-                        <h2 class="text-xl font-semibold mb-3 flex items-center justify-center md:justify-start gap-2">
-                            <span class="text-2xl">🐺</span>
-                            <span>Pourquoi "ulk" ?</span>
-                        </h2>
-                        <p class="text-sm text-zed-muted leading-relaxed mb-3">
-                            <strong class="text-zed-text">Bruce</strong>, de son vrai nom <strong class="text-zed-text">Ulk</strong>, est un Vallhund suedois — une race de chien viking millenaire, trapue et intrepide, surnommee "le chien des Vikings".
-                        </p>
-                        <p class="text-sm text-zed-muted leading-relaxed mb-3">
-                            Comme son ancetre qui accompagnait les drakkars a travers les mers nordiques, Ulk accompagne les developpeurs a travers les oceans de code. Petit mais costaud, il ne recule devant aucun defi : audits de securite, refactoring de legacy code, ou deploiement a 3h du matin.
-                        </p>
-                        <p class="text-xs text-zed-muted italic">
-                            Le nom "ulk" signifie "loup" en vieux norrois. Car sous ses airs adorables, Bruce est un gardien feroce de la qualite du code.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features -->
-    <section class="py-12 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="card p-6">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="iconify w-5 h-5 text-zed-accent" data-icon="fluent:flash-24-filled"></span>
-                        <span class="font-semibold">Rapide</span>
-                    </div>
-                    <p class="text-sm text-zed-muted leading-relaxed">
-                        Installation en une commande. Agents optimises pour des resultats immediats.
-                    </p>
-                </div>
-                <div class="card p-6">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="iconify w-5 h-5 text-zed-accent" data-icon="fluent:brain-circuit-24-regular"></span>
-                        <span class="font-semibold">Intelligent</span>
-                    </div>
-                    <p class="text-sm text-zed-muted leading-relaxed">
-                        60+ agents specialises pour chaque aspect du developpement et de l'infrastructure.
-                    </p>
-                </div>
-                <div class="card p-6">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="iconify w-5 h-5 text-zed-accent" data-icon="fluent:branch-fork-24-regular"></span>
-                        <span class="font-semibold">Extensible</span>
-                    </div>
-                    <p class="text-sm text-zed-muted leading-relaxed">
-                        Open source et contributable. Ajoutez vos propres agents facilement.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Claude Code Native Features -->
-    <section class="py-12 px-6 bg-white border-y border-zed-border dark:bg-neutral-900 dark:border-neutral-800">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-8">
-                <p class="section-title mb-3">Intégrations natives</p>
-                <h2 class="text-2xl font-semibold mb-4">Features Claude Code intégrées</h2>
-                <p class="text-zed-muted text-sm">Les agents exploitent les capacités natives de Claude Code pour plus d'autonomie</p>
-            </div>
-            <div class="grid md:grid-cols-3 lg:grid-cols-6 gap-4">
-                <div class="card p-4 text-center">
-                    <div class="text-lg font-mono font-bold text-zed-accent mb-1">/batch</div>
-                    <p class="text-xs text-zed-muted">Exécution autonome multi-tâches</p>
-                </div>
-                <div class="card p-4 text-center">
-                    <div class="text-lg font-mono font-bold text-zed-accent mb-1">Automemory</div>
-                    <p class="text-xs text-zed-muted">Persistance inter-sessions</p>
-                </div>
-                <div class="card p-4 text-center">
-                    <div class="text-lg font-mono font-bold text-zed-accent mb-1">/schedule</div>
-                    <p class="text-xs text-zed-muted">Audits et checkpoints planifiés</p>
-                </div>
-                <div class="card p-4 text-center">
-                    <div class="text-lg font-mono font-bold text-zed-accent mb-1">Code Review</div>
-                    <p class="text-xs text-zed-muted">Quality gate PR-level</p>
-                </div>
-                <div class="card p-4 text-center">
-                    <div class="text-lg font-mono font-bold text-zed-accent mb-1">/simplify</div>
-                    <p class="text-xs text-zed-muted">3 agents parallèles</p>
-                </div>
-                <div class="card p-4 text-center">
-                    <div class="text-lg font-mono font-bold text-zed-accent mb-1">Agent Teams</div>
-                    <p class="text-xs text-zed-muted">Teammates communicants</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Install -->
-    <section id="install" class="py-16 px-6">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-10">
-                <p class="section-title mb-3">Installation</p>
-                <h2 class="text-3xl font-semibold mb-4">Une seule commande</h2>
-                <p class="text-zed-muted">Installez tous les agents ulk globalement</p>
-            </div>
-            <div class="code-block">
-                <div class="code-header">
-                    <div class="code-dot bg-red-500"></div>
-                    <div class="code-dot bg-yellow-500"></div>
-                    <div class="code-dot bg-green-500"></div>
-                    <span class="text-gray-400 text-sm ml-2 font-mono">Terminal</span>
-                    <button onclick="copyInstall()" class="ml-auto text-gray-400 hover:text-white transition-colors">
-                        <span class="iconify w-4 h-4" data-icon="fluent:copy-24-regular"></span>
-                    </button>
-                </div>
-                <div class="p-6">
-                    <pre class="text-gray-300 font-mono text-sm"><span class="text-gray-500"># Installation globale via curl</span>
-<span class="text-green-400">curl</span> <span class="text-gray-400">-fsSL</span> <span class="text-yellow-300">https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh</span> <span class="text-gray-400">|</span> <span class="text-green-400">bash</span></pre>
-                </div>
-            </div>
-            <p class="text-center text-sm text-zed-muted mt-6">
-                Apres installation, utilisez <code class="font-mono bg-gray-100 px-2 py-1 rounded">/ulk:update</code> pour mettre a jour
-            </p>
-        </div>
-    </section>
-
-    <!-- Orchestrators -->
-    <section id="orchestrators" class="py-16 px-6 bg-white border-y border-zed-border">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <p class="section-title mb-3">Orchestrateurs</p>
-                <h2 class="text-3xl font-semibold mb-4">Workflows automatises</h2>
-                <p class="text-zed-muted">Combinez plusieurs agents en un seul workflow</p>
-            </div>
-            <!-- Black Emperor - Unified -->
-            <!-- Bruce — Primary Entry Point -->
-            <div class="card p-8 mb-8 border-2 border-purple-200">
-                <div class="flex flex-col md:flex-row items-start gap-6">
-                    <div class="flex-shrink-0">
-                        <div class="w-14 h-14 rounded-xl bg-purple-100 flex items-center justify-center">
-                            <span class="iconify w-7 h-7 text-purple-600" data-icon="fluent:animal-dog-24-filled"></span>
-                        </div>
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex items-center gap-3 mb-2">
-                            <h3 class="font-mono font-bold text-lg">bruce</h3>
-                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-medium">point d'entree principal</span>
-                        </div>
-                        <p class="text-sm text-zed-muted mb-5">
-                            Votre seul interlocuteur. Diagnostique l'etat du projet via Godspeed, puis orchestre les 30+ agents au bon moment.
-                        </p>
-                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                            <div class="bg-gray-50 rounded-lg p-3">
-                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">Start</code>
-                                <p class="text-xs text-zed-muted">Nouveau projet → idee a production</p>
-                            </div>
-                            <div class="bg-gray-50 rounded-lg p-3">
-                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">Resume</code>
-                                <p class="text-xs text-zed-muted">Reprend ou tu en etais</p>
-                            </div>
-                            <div class="bg-gray-50 rounded-lg p-3">
-                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">Revival</code>
-                                <p class="text-xs text-zed-muted">Projet legacy → modernisation</p>
-                            </div>
-                            <div class="bg-gray-50 rounded-lg p-3">
-                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">Ship</code>
-                                <p class="text-xs text-zed-muted">Audits → GO/NO-GO → release</p>
-                            </div>
-                        </div>
-                        <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block mt-4">/ulk:agents:bruce</code>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Blackemperor -->
-            <div class="card p-8 mb-8">
-                <div class="flex flex-col md:flex-row items-start gap-6">
-                    <div class="flex-shrink-0">
-                        <div class="w-14 h-14 rounded-xl bg-purple-100 flex items-center justify-center">
-                            <span class="iconify w-7 h-7 text-purple-600" data-icon="fluent:flash-24-filled"></span>
-                        </div>
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex items-center gap-3 mb-2">
-                            <h3 class="font-mono font-bold text-lg">blackemperor</h3>
-                            <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-medium">orchestrateur unifie</span>
-                        </div>
-                        <p class="text-sm text-zed-muted mb-5">
-                            5 modes en un seul agent. Phase 0 universelle : verifie docs/todo.md (detecte format kanban, propose conversion si legacy). Mode review ecrit des cartes #REV-NNN en format Monoboard Kanban.
-                        </p>
-                        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                            <div class="bg-gray-50 rounded-lg p-3">
-                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">"audit-complet"</code>
-                                <p class="text-xs text-zed-muted">spec + code + perf + a11y + todo</p>
-                            </div>
-                            <div class="bg-gray-50 rounded-lg p-3">
-                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">"legacy-revival"</code>
-                                <p class="text-xs text-zed-muted">doc + simplify + fix + optimize</p>
-                            </div>
-                            <div class="bg-gray-50 rounded-lg p-3">
-                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">"pre-release"</code>
-                                <p class="text-xs text-zed-muted">audits + tests → GO/NO-GO</p>
-                            </div>
-                            <div class="bg-gray-50 rounded-lg p-3">
-                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">"review"</code>
-                                <p class="text-xs text-zed-muted">completude vs spec → cartes #REV-NNN kanban</p>
-                            </div>
-                            <div class="bg-gray-50 rounded-lg p-3">
-                                <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">"ship"</code>
-                                <p class="text-xs text-zed-muted">simplify + docs + sync + release</p>
-                            </div>
-                        </div>
-                        <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block mt-4">/ulk:agents:blackemperor</code>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Other orchestrators -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                <!-- Steve -->
-                <div class="card p-6 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
-                            <span class="iconify w-6 h-6 text-purple-600" data-icon="fluent:phone-24-regular"></span>
-                        </div>
-                        <div>
-                            <h3 class="font-mono font-semibold">steve</h3>
-                            <p class="text-xs text-zed-muted">API mobile + SwiftUI</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-zed-muted mb-4">
-                        Audit web → design API → starter kit SwiftUI multi-plateforme
-                    </p>
-                    <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block">/ulk:agents:steve</code>
-                </div>
-
-                <!-- Robocop -->
-                <div class="card p-6 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
-                            <span class="iconify w-6 h-6 text-purple-600" data-icon="fluent:bug-24-regular"></span>
-                        </div>
-                        <div>
-                            <h3 class="font-mono font-semibold">robocop</h3>
-                            <p class="text-xs text-zed-muted">Auto-fix erreurs</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-zed-muted mb-4">
-                        Detective et fixeur d'erreurs : runtime, compilation, tests, linting. Met a jour docs/todo.md apres chaque fix (marque done ou cree carte #FIX-NNN kanban).
-                    </p>
-                    <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block">/ulk:agents:robocop</code>
-                </div>
-
-                <!-- Brigitte -->
-                <div class="card p-6 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
-                            <span class="iconify w-6 h-6 text-purple-600" data-icon="fluent:chat-sparkle-24-regular"></span>
-                        </div>
-                        <div>
-                            <h3 class="font-mono font-semibold">brigitte</h3>
-                            <p class="text-xs text-zed-muted">Comms + Sync externe</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-zed-muted mb-4">
-                        Communications non-tech + sync bidirectionnelle Notion/Linear
-                    </p>
-                    <code class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded block">/ulk:agents:brigitte</code>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Agent Teams -->
-    <section id="agent-teams" class="py-16 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <p class="section-title mb-3">Experimental</p>
-                <h2 class="text-3xl font-semibold mb-4">Agent Teams</h2>
-                <p class="text-zed-muted max-w-2xl mx-auto">
-                    Coordonnez plusieurs instances Claude Code qui travaillent ensemble,
-                    communiquent entre elles et se coordonnent automatiquement.
-                </p>
-            </div>
-
-            <!-- Subagents vs Agent Teams -->
-            <div class="grid md:grid-cols-2 gap-6 mb-10">
-                <div class="card p-6">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-                            <span class="iconify w-5 h-5 text-blue-600" data-icon="fluent:branch-fork-24-regular"></span>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold">Subagents</h3>
-                            <p class="text-xs text-zed-muted">Mode classique</p>
-                        </div>
-                    </div>
-                    <ul class="space-y-2 text-sm text-zed-muted">
-                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Rapide, moins de tokens</li>
-                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Resultat retourne au parent</li>
-                        <li class="flex items-start gap-2"><span class="text-zed-muted mt-0.5">-</span> Pas de communication inter-agents</li>
-                    </ul>
-                </div>
-                <div class="card p-6 border-purple-200">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
-                            <span class="iconify w-5 h-5 text-purple-600" data-icon="fluent:people-team-24-regular"></span>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold">Agent Teams</h3>
-                            <p class="text-xs text-zed-muted">Experimental</p>
-                        </div>
-                    </div>
-                    <ul class="space-y-2 text-sm text-zed-muted">
-                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Teammates communiquent entre eux</li>
-                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Findings croises et enrichis</li>
-                        <li class="flex items-start gap-2"><span class="text-zed-muted mt-0.5">-</span> Cout tokens plus eleve</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Use cases -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-                <div class="card p-5">
-                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:search-24-regular"></span>
-                    <h4 class="font-mono text-sm font-semibold mb-1">Audit parallele</h4>
-                    <p class="text-xs text-zed-muted">3 reviewers (secu, perf, tests) qui partagent leurs findings</p>
-                </div>
-                <div class="card p-5">
-                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:bug-24-regular"></span>
-                    <h4 class="font-mono text-sm font-semibold mb-1">Debug adversarial</h4>
-                    <p class="text-xs text-zed-muted">Hypotheses concurrentes, les teammates debattent et invalidant les theories</p>
-                </div>
-                <div class="card p-5">
-                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:layer-24-regular"></span>
-                    <h4 class="font-mono text-sm font-semibold mb-1">Feature multi-layer</h4>
-                    <p class="text-xs text-zed-muted">Frontend + Backend + Tests en parallele, chacun sur ses fichiers</p>
-                </div>
-                <div class="card p-5">
-                    <span class="iconify w-6 h-6 text-purple-500 mb-3" data-icon="fluent:branch-request-24-regular"></span>
-                    <h4 class="font-mono text-sm font-semibold mb-1">Code review</h4>
-                    <p class="text-xs text-zed-muted">Perspectives multiples (securite, performance, couverture tests)</p>
-                </div>
-            </div>
-
-            <!-- Activation -->
-            <div class="max-w-3xl mx-auto">
-                <div class="code-block mb-6">
-                    <div class="code-header">
-                        <div class="code-dot bg-red-500"></div>
-                        <div class="code-dot bg-yellow-500"></div>
-                        <div class="code-dot bg-green-500"></div>
-                        <span class="text-gray-400 text-sm ml-2 font-mono">Terminal</span>
-                    </div>
-                    <div class="p-6">
-                        <pre class="text-gray-300 font-mono text-sm"><span class="text-gray-500"># Activation via l'installateur</span>
-<span class="text-green-400">./install.sh</span> <span class="text-yellow-300">--with-teams</span>
-
-<span class="text-gray-500"># Ou manuellement dans ~/.claude/settings.json</span>
-{
-  <span class="text-yellow-300">"env"</span>: {
-    <span class="text-yellow-300">"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"</span>: <span class="text-green-400">"1"</span>
-  }
-}</pre>
-                    </div>
-                </div>
-
-                <!-- Display modes -->
-                <div class="grid sm:grid-cols-3 gap-4 mb-6">
-                    <div class="card p-4 text-center">
-                        <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">auto</code>
-                        <p class="text-xs text-zed-muted">Split si tmux, sinon in-process</p>
-                    </div>
-                    <div class="card p-4 text-center">
-                        <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">in-process</code>
-                        <p class="text-xs text-zed-muted">Tous dans le terminal principal</p>
-                    </div>
-                    <div class="card p-4 text-center">
-                        <code class="text-xs font-mono font-semibold text-purple-600 block mb-1">split panes</code>
-                        <p class="text-xs text-zed-muted">Chaque teammate dans son panneau</p>
-                    </div>
-                </div>
-
-                <p class="text-center text-sm text-zed-muted">
-                    Les orchestrateurs <code class="font-mono bg-gray-100 px-2 py-1 rounded">blackemperor</code> et
-                    <code class="font-mono bg-gray-100 px-2 py-1 rounded">bruce</code> proposent automatiquement le mode Agent Team
-                    pour leurs phases paralleles.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- CLI Tools + Skills -->
-    <section id="cli-tools" class="py-16 px-6 bg-white border-y border-zed-border">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <p class="section-title mb-3">CLI-first</p>
-                <h2 class="text-3xl font-semibold mb-4">CLI Tools & Skills</h2>
-                <p class="text-zed-muted max-w-2xl mx-auto">
-                    Les agents preferent les CLI aux MCP pour reduire la consommation de contexte.
-                    Un CLI documente dans CLAUDE.md coute 0 tokens. Un MCP injecte tout son schema des l'init.
-                </p>
-            </div>
-
-            <!-- CLI vs MCP -->
-            <div class="grid md:grid-cols-2 gap-6 mb-10">
-                <div class="card p-6 border-green-200">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
-                            <span class="iconify w-5 h-5 text-green-600" data-icon="fluent:terminal-24-regular"></span>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold">CLI Tools</h3>
-                            <p class="text-xs text-zed-muted">Prioritaire</p>
-                        </div>
-                    </div>
-                    <ul class="space-y-2 text-sm text-zed-muted">
-                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> 0 tokens de contexte au chargement</li>
-                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Composable via pipes Unix</li>
-                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Connu nativement par les modeles</li>
-                    </ul>
-                </div>
-                <div class="card p-6">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center">
-                            <span class="iconify w-5 h-5 text-orange-600" data-icon="fluent:plug-connected-24-regular"></span>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold">MCP Servers</h3>
-                            <p class="text-xs text-zed-muted">Fallback</p>
-                        </div>
-                    </div>
-                    <ul class="space-y-2 text-sm text-zed-muted">
-                        <li class="flex items-start gap-2"><span class="text-zed-muted mt-0.5">-</span> 40-50% du contexte consomme a l'init</li>
-                        <li class="flex items-start gap-2"><span class="text-zed-muted mt-0.5">-</span> Schemas non composables</li>
-                        <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">+</span> Necessaire pour Figma, Notion, Linear</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- CLI recommandes -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-                <div class="card p-5">
-                    <code class="text-xs font-mono font-semibold text-green-600 block mb-1">gh</code>
-                    <p class="text-xs text-zed-muted">GitHub CLI — remplace GitHub MCP</p>
-                </div>
-                <div class="card p-5">
-                    <code class="text-xs font-mono font-semibold text-green-600 block mb-1">vercel</code>
-                    <p class="text-xs text-zed-muted">Vercel CLI — remplace Vercel MCP</p>
-                </div>
-                <div class="card p-5">
-                    <code class="text-xs font-mono font-semibold text-green-600 block mb-1">neonctl</code>
-                    <p class="text-xs text-zed-muted">Neon CLI — remplace Neon MCP</p>
-                </div>
-                <div class="card p-5">
-                    <code class="text-xs font-mono font-semibold text-green-600 block mb-1">asc</code>
-                    <p class="text-xs text-zed-muted">App Store Connect CLI + 13 skills</p>
-                </div>
-            </div>
-
-            <!-- Skills -->
-            <div class="max-w-3xl mx-auto">
-                <div class="code-block mb-6">
-                    <div class="code-header">
-                        <div class="code-dot bg-red-500"></div>
-                        <div class="code-dot bg-yellow-500"></div>
-                        <div class="code-dot bg-green-500"></div>
-                        <span class="text-gray-400 text-sm ml-2 font-mono">Terminal</span>
-                    </div>
-                    <div class="p-6">
-                        <pre class="text-gray-300 font-mono text-sm"><span class="text-gray-500"># Diagnostic CLI + Skills</span>
-<span class="text-green-400">./tools/check-tools.sh</span>
-
-<span class="text-gray-500"># Skills custom ulk (installes automatiquement)</span>
-<span class="text-green-400">./install.sh</span>  <span class="text-gray-500"># 12 skills dans ~/.claude/skills/ulk-*/</span>
-
-<span class="text-gray-500"># Skills communautaires (opt-in)</span>
-<span class="text-green-400">./install.sh</span> <span class="text-yellow-300">--with-community-skills</span>
-
-<span class="text-gray-500"># Ou manuellement (shadcn/ui pour agents frontend)</span>
-<span class="text-cyan-400">bunx</span> <span class="text-yellow-300">--bun skills add shadcn/ui</span></pre>
-                    </div>
-                </div>
-
-                <p class="text-center text-sm text-zed-muted">
-                    12 skills custom ulk + skills communautaires recommandes
-                    (<code class="font-mono bg-gray-100 px-2 py-1 rounded">frontend-design</code>,
-                    <code class="font-mono bg-gray-100 px-2 py-1 rounded">react-best-practices</code>,
-                    <code class="font-mono bg-gray-100 px-2 py-1 rounded">shadcn/ui</code>).
-                    Registre complet dans <code class="font-mono bg-gray-100 px-2 py-1 rounded">tools/skills-registry.json</code>.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Commands -->
-    <section id="commands" class="py-16 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <p class="section-title mb-3">Tous les agents</p>
-                <h2 class="text-3xl font-semibold mb-4">59 agents specialises</h2>
-                <p class="text-zed-muted">Un agent pour chaque aspect du developpement — cliquez pour voir le detail</p>
-            </div>
-            <div id="commands-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                <!-- Commands will be loaded here -->
-            </div>
-        </div>
-    </section>
-
-    <!-- VPS -->
-    <section id="vps" class="py-16 px-6 bg-white border-y border-zed-border">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <p class="section-title mb-3">Infrastructure</p>
-                <h2 class="text-3xl font-semibold mb-4">Agents VPS</h2>
-                <p class="text-zed-muted">17 agents pour gerer vos serveurs multi-projets</p>
-            </div>
-            <div id="vps-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                <!-- VPS commands will be loaded here -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Workflows -->
-    <section id="workflows" class="py-16 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <p class="section-title mb-3">Workflows</p>
-                <h2 class="text-3xl font-semibold mb-4">Enchainements recommandes</h2>
-                <p class="text-zed-muted">Combinez les agents pour des workflows complets</p>
-            </div>
-            <div id="workflows-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Workflows will be loaded here -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Contribute -->
-    <section class="py-16 px-6 bg-white border-y border-zed-border">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="inline-flex items-center justify-center w-12 h-12 bg-zed-accent/10 rounded-xl mb-6">
-                <span class="iconify w-6 h-6 text-zed-accent" data-icon="fluent:branch-request-24-regular"></span>
-            </div>
-            <h2 class="text-2xl font-semibold mb-4">Open Source</h2>
-            <p class="text-zed-muted mb-8 max-w-xl mx-auto">
-                Les commandes sont definies dans un fichier JSON contributable.
-                Ajoutez vos propres agents ou ameliorez les existants.
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-4">
-                <a href="https://github.com/izo/ulk/blob/main/site/data/commands.json" target="_blank"
-                   class="flex items-center gap-2 px-5 py-2.5 bg-zed-text text-white font-medium rounded-lg hover:bg-gray-800 transition-colors">
-                    <span class="iconify w-4 h-4" data-icon="fluent:document-javascript-24-regular"></span>
-                    <span>commands.json</span>
-                </a>
-                <a href="https://github.com/izo/ulk/issues/new" target="_blank"
-                   class="flex items-center gap-2 px-5 py-2.5 border border-zed-border font-medium rounded-lg hover:bg-gray-50 transition-colors">
-                    <span class="iconify w-4 h-4" data-icon="fluent:add-24-regular"></span>
-                    <span>Proposer un agent</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-12 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="flex items-center gap-4">
-                    <a href="https://github.com/izo/ulk" target="_blank" class="text-zed-muted hover:text-zed-text transition-colors">
-                        <span class="iconify w-5 h-5" data-icon="mdi:github"></span>
-                    </a>
-                </div>
-                <p class="text-sm text-zed-muted">
-                    Réalisé par <span class="text-zed-text font-medium">Mathieu Drouet</span> pour <a href="https://regrets.app" target="_blank" class="text-zed-accent hover:underline">regrets.app</a>
-                </p>
-                <p class="text-sm text-zed-muted">
-                    Made for <a href="https://claude.ai/code" target="_blank" class="text-zed-accent hover:underline">Claude Code</a>
-                </p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Theme management
-        function getThemePreference() {
-            const stored = localStorage.getItem('theme');
-            if (stored) return stored;
-            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-
-        function applyTheme(theme) {
-            document.documentElement.classList.remove('light', 'dark');
-            document.documentElement.classList.add(theme);
-        }
-
-        function toggleTheme() {
-            const current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-            const next = current === 'dark' ? 'light' : 'dark';
-            localStorage.setItem('theme', next);
-            applyTheme(next);
-        }
-
-        // Apply theme immediately to prevent flash
-        applyTheme(getThemePreference());
-
-        // Listen for system preference changes
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-            if (!localStorage.getItem('theme')) {
-                applyTheme(e.matches ? 'dark' : 'light');
-            }
-        });
-
-        // Keyboard shortcuts
-        document.addEventListener('keydown', (e) => {
-            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-
-            // Ignore if modifier keys are pressed (Cmd, Ctrl, Alt, Shift)
-            if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-
-            switch(e.key.toLowerCase()) {
-                case 't':
-                    e.preventDefault();
-                    toggleTheme();
-                    break;
-                case 'd':
-                    e.preventDefault();
-                    document.getElementById('install').scrollIntoView({ behavior: 'smooth' });
-                    break;
-                case 'c':
-                    e.preventDefault();
-                    window.open('https://github.com/izo/ulk', '_blank');
-                    break;
-                case 's':
-                    e.preventDefault();
-                    window.open('https://github.com/izo/ulk', '_blank');
-                    break;
-            }
-        });
-
-        // Icon mapping - Fluent Icons via Iconify
-        const iconMap = {
-            'file-text': 'fluent:document-24-regular',
-            'list-checks': 'fluent:task-list-square-24-regular',
-            'play': 'fluent:play-24-filled',
-            'refresh-cw': 'fluent:arrow-sync-24-regular',
-            'refresh-ccw': 'fluent:arrow-sync-24-regular',
-            'search-code': 'fluent:search-24-regular',
-            'minimize-2': 'fluent:arrow-minimize-24-regular',
-            'accessibility': 'fluent:accessibility-24-regular',
-            'gauge': 'fluent:gauge-24-regular',
-            'arrow-left-right': 'fluent:arrow-swap-24-regular',
-            'brain': 'fluent:brain-circuit-24-regular',
-            'folder-open': 'fluent:folder-open-24-regular',
-            'figma': 'logos:figma',
-            'repeat': 'fluent:arrow-repeat-all-24-regular',
-            'layout': 'fluent:panel-left-24-regular',
-            'hexagon': 'fluent:hexagon-24-regular',
-            'triangle': 'fluent:triangle-24-regular',
-            'rocket': 'fluent:rocket-24-regular',
-            'smartphone': 'fluent:phone-24-regular',
-            'database': 'fluent:database-24-regular',
-            'globe': 'fluent:globe-24-regular',
-            'cloud': 'fluent:cloud-24-regular',
-            'container': 'fluent:box-24-regular',
-            'box': 'fluent:box-24-regular',
-            'server': 'fluent:server-24-regular',
-            'check-circle': 'fluent:checkmark-circle-24-regular',
-            'monitor-check': 'fluent:desktop-checkmark-24-regular',
-            'network': 'fluent:connected-24-regular',
-            'clipboard-list': 'fluent:clipboard-task-list-24-regular',
-            'shield': 'fluent:shield-24-regular',
-            'upload': 'fluent:arrow-upload-24-regular',
-            'git-branch': 'fluent:branch-24-regular',
-            'activity': 'fluent:pulse-24-regular',
-            'hard-drive': 'fluent:hard-drive-24-regular',
-            'alert-triangle': 'fluent:warning-24-regular',
-            'move': 'fluent:arrow-move-24-regular',
-            'trash-2': 'fluent:delete-24-regular',
-            'book-open': 'fluent:book-open-24-regular',
-            'shield-check': 'fluent:shield-checkmark-24-regular',
-            'coins': 'fluent:money-24-regular',
-            'layers': 'fluent:layer-24-regular',
-            'download': 'fluent:arrow-download-24-regular',
-            'plus-circle': 'fluent:add-circle-24-regular',
-            'search': 'fluent:search-24-regular',
-            'calendar': 'fluent:calendar-24-regular',
-            'bot': 'fluent:bot-24-regular',
-            'zap': 'fluent:flash-24-filled',
-            'git-fork': 'fluent:branch-fork-24-regular',
-            'copy': 'fluent:copy-24-regular',
-            'sun': 'fluent:weather-sunny-24-regular',
-            'moon': 'fluent:weather-moon-24-regular',
-            'github': 'mdi:github',
-            'chevron-right': 'fluent:chevron-right-24-regular',
-            'git-pull-request': 'fluent:branch-request-24-regular',
-            'file-json': 'fluent:document-javascript-24-regular',
-            'plus': 'fluent:add-24-regular',
-            'terminal': 'fluent:terminal-24-regular',
-            'image': 'fluent:image-24-regular',
-            'file-import': 'fluent:document-arrow-down-24-regular',
-            'apple': 'mdi:apple',
-            'message-circle-heart': 'fluent:chat-sparkle-24-regular',
-            'presentation': 'fluent:presenter-24-regular',
-            'component': 'fluent:puzzle-piece-24-regular',
-            'flask-conical': 'fluent:beaker-24-regular',
-            'people-team': 'fluent:people-team-24-regular',
-            'bug': 'fluent:bug-24-regular',
-            'crown': 'fluent:premium-24-regular',
-            'notebook': 'fluent:notebook-24-regular',
-            'anchor': 'fluent:anchor-24-regular',
-            'workflow': 'fluent:flow-24-regular',
-            'dog': 'fluent:animal-dog-24-filled',
-            'palette': 'fluent:paint-brush-24-regular'
-        };
-
-        const colorClasses = {
-            'violet': { bg: 'bg-purple-100', text: 'text-purple-600' },
-            'blue': { bg: 'bg-blue-100', text: 'text-blue-600' },
-            'orange': { bg: 'bg-orange-100', text: 'text-orange-600' },
-            'green': { bg: 'bg-green-100', text: 'text-green-600' },
-            'pink': { bg: 'bg-pink-100', text: 'text-pink-600' },
-            'purple': { bg: 'bg-purple-100', text: 'text-purple-600' }
-        };
-
-        function copyInstall() {
-            navigator.clipboard.writeText('curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash');
-        }
-
-        function createIcon(name, className) {
-            const span = document.createElement('span');
-            span.className = 'iconify ' + className;
-            span.setAttribute('data-icon', iconMap[name] || 'fluent:terminal-24-regular');
-            return span;
-        }
-
-        async function loadCommands() {
-            try {
-                const response = await fetch('data/commands.json');
-                const data = await response.json();
-
-                renderCommands(data.categories.filter(c => c.id !== 'vps'));
-                renderVPS(data.categories.find(c => c.id === 'vps'));
-                renderWorkflows(data.workflows);
-            } catch (error) {
-                console.error('Failed to load commands:', error);
-            }
-        }
-
-        function renderCommands(categories) {
-            const container = document.getElementById('commands-grid');
-            while (container.firstChild) container.removeChild(container.firstChild);
-
-            categories.forEach(category => {
-                const colors = colorClasses[category.color] || colorClasses.blue;
-
-                // Category header (spans full width)
-                const sectionHeader = document.createElement('div');
-                sectionHeader.className = 'col-span-full flex items-center gap-3 mt-8 first:mt-0 pb-2 border-b border-zed-border';
-
-                const hdrIcon = document.createElement('div');
-                hdrIcon.className = `w-8 h-8 rounded-lg ${colors.bg} flex items-center justify-center`;
-                hdrIcon.appendChild(createIcon(category.icon, `w-4 h-4 ${colors.text}`));
-
-                const hdrText = document.createElement('div');
-                const hdrTitle = document.createElement('h3');
-                hdrTitle.className = 'font-mono font-semibold';
-                hdrTitle.textContent = category.name;
-                const hdrSub = document.createElement('p');
-                hdrSub.className = 'text-xs text-zed-muted';
-                hdrSub.textContent = category.description + ' — ' + category.commands.length + ' agents';
-                hdrText.appendChild(hdrTitle);
-                hdrText.appendChild(hdrSub);
-
-                sectionHeader.appendChild(hdrIcon);
-                sectionHeader.appendChild(hdrText);
-                container.appendChild(sectionHeader);
-
-                // Individual agent cards
-                category.commands.forEach(cmd => {
-                    const card = document.createElement('div');
-                    card.className = 'card p-5 hover:shadow-lg transition-shadow';
-
-                    const qualifiedKey = category.id + ':' + cmd.name;
-                    const fileKey = agentFileMap[qualifiedKey] ? qualifiedKey : (agentFileMap[cmd.name] ? cmd.name : null);
-                    if (fileKey) {
-                        card.className += ' cursor-pointer';
-                        card.setAttribute('title', 'Cliquer pour voir le detail');
-                        card.onclick = () => {
-                            const link = document.getElementById('modal-github-link');
-                            link.href = 'https://github.com/izo/Ulk/blob/main/' + agentFileMap[fileKey];
-                            openAgentModal(fileKey, category.prefix.replace(/^\//, ''));
-                        };
-                    }
-
-                    // Header: icon + name
-                    const header = document.createElement('div');
-                    header.className = 'flex items-center gap-3 mb-3';
-
-                    const agentIcon = document.createElement('div');
-                    agentIcon.className = `w-10 h-10 rounded-lg ${colors.bg} flex items-center justify-center flex-shrink-0`;
-                    agentIcon.appendChild(createIcon(cmd.icon, `w-5 h-5 ${colors.text}`));
-
-                    const name = document.createElement('h4');
-                    name.className = 'font-mono font-semibold text-sm';
-                    name.textContent = cmd.name;
-
-                    header.appendChild(agentIcon);
-                    header.appendChild(name);
-                    card.appendChild(header);
-
-                    // Description
-                    const desc = document.createElement('p');
-                    desc.className = 'text-xs text-zed-muted mb-3';
-                    desc.style.display = '-webkit-box';
-                    desc.style.webkitLineClamp = '3';
-                    desc.style.webkitBoxOrient = 'vertical';
-                    desc.style.overflow = 'hidden';
-                    desc.textContent = cmd.description;
-                    card.appendChild(desc);
-
-                    // Command path
-                    const cmdCode = document.createElement('code');
-                    cmdCode.className = 'text-xs font-mono bg-gray-100 px-2 py-1 rounded block text-zed-muted truncate';
-                    cmdCode.textContent = category.prefix + ':' + cmd.name;
-                    card.appendChild(cmdCode);
-
-                    container.appendChild(card);
-                });
-            });
-        }
-
-        function renderVPS(category) {
-            const container = document.getElementById('vps-grid');
-            while (container.firstChild) container.removeChild(container.firstChild);
-
-            category.commands.forEach(cmd => {
-                const card = document.createElement('div');
-                card.className = 'card p-5 hover:shadow-lg transition-shadow';
-
-                const fileKey = 'vps:' + cmd.name;
-                if (agentFileMap[fileKey]) {
-                    card.className += ' cursor-pointer';
-                    card.setAttribute('title', 'Cliquer pour voir le detail');
-                    card.onclick = () => {
-                        const link = document.getElementById('modal-github-link');
-                        link.href = 'https://github.com/izo/Ulk/blob/main/' + agentFileMap[fileKey];
-                        openAgentModal(fileKey, 'ulk:vps');
-                    };
-                }
-
-                const header = document.createElement('div');
-                header.className = 'flex items-center gap-3 mb-3';
-
-                const agentIcon = document.createElement('div');
-                agentIcon.className = 'w-10 h-10 rounded-lg bg-pink-100 flex items-center justify-center flex-shrink-0';
-                agentIcon.appendChild(createIcon(cmd.icon, 'w-5 h-5 text-pink-600'));
-
-                const name = document.createElement('h4');
-                name.className = 'font-mono font-semibold text-sm';
-                name.textContent = cmd.name;
-
-                header.appendChild(agentIcon);
-                header.appendChild(name);
-                card.appendChild(header);
-
-                const desc = document.createElement('p');
-                desc.className = 'text-xs text-zed-muted mb-3';
-                desc.textContent = cmd.description;
-                card.appendChild(desc);
-
-                const cmdCode = document.createElement('code');
-                cmdCode.className = 'text-xs font-mono bg-gray-100 px-2 py-1 rounded block text-zed-muted';
-                cmdCode.textContent = '/ulk:vps:' + cmd.name;
-                card.appendChild(cmdCode);
-
-                container.appendChild(card);
-            });
-        }
-
-        function renderWorkflows(workflows) {
-            const container = document.getElementById('workflows-grid');
-            while (container.firstChild) container.removeChild(container.firstChild);
-
-            workflows.forEach(workflow => {
-                const card = document.createElement('div');
-                card.className = 'card p-6';
-
-                // Header
-                const header = document.createElement('div');
-                header.className = 'flex items-center gap-3 mb-4';
-
-                const iconWrapper = document.createElement('div');
-                iconWrapper.className = 'w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center';
-                iconWrapper.appendChild(createIcon(workflow.icon, 'w-5 h-5 text-zed-accent'));
-
-                const titleWrapper = document.createElement('div');
-                const title = document.createElement('h3');
-                title.className = 'font-semibold';
-                title.textContent = workflow.name;
-                const desc = document.createElement('p');
-                desc.className = 'text-xs text-zed-muted';
-                desc.textContent = workflow.description;
-                titleWrapper.appendChild(title);
-                titleWrapper.appendChild(desc);
-
-                header.appendChild(iconWrapper);
-                header.appendChild(titleWrapper);
-                card.appendChild(header);
-
-                // Steps
-                const steps = document.createElement('div');
-                steps.className = 'flex flex-wrap items-center gap-2';
-
-                workflow.steps.forEach((step, index) => {
-                    const stepEl = document.createElement('code');
-                    stepEl.className = 'text-xs font-mono bg-gray-100 px-2 py-1 rounded';
-                    stepEl.textContent = step;
-                    steps.appendChild(stepEl);
-
-                    if (index < workflow.steps.length - 1) {
-                        steps.appendChild(createIcon('chevron-right', 'w-3 h-3 text-zed-muted'));
-                    }
-                });
-
-                card.appendChild(steps);
-                container.appendChild(card);
-            });
-        }
-
-        // ═══════════════════════════════════════
-        // Agent Modal
-        // ═══════════════════════════════════════
-
-        const agentFileMap = {
-            'bruce': 'agents/25-bruce.md',
-            'godspeed': 'agents/00-godspeed.md',
-            'shuri': 'agents/01-shuri.md',
-            'task-runner': 'agents/04-task-runner.md',
-            'vision': 'agents/05-vision.md',
-            'a11y-auditor': 'agents/06-a11y-auditor.md',
-            'perf-auditor': 'agents/07-perf-auditor.md',
-            '2b3': 'agents/08-2b3.md',
-            'friday': 'agents/09-friday.md',
-            'robocop': 'agents/11-robocop.md',
-            'bifrost': 'agents/21-bifrost.md',
-            'brigitte': 'agents/24-brigitte.md',
-            'picsou': 'agents/26-picsou.md',
-            'steve': 'agents/27-steve.md',
-            'blackemperor': 'agents/18-blackemperor.md',
-            'gandalf': 'agents/34-gandalf.md',
-            'ranma': 'agents/31-ranma.md',
-            'seo-auditor': 'agents/32-seo-auditor.md',
-            'marketing-maestro': 'agents/36-marketing-maestro.md',
-            'sensei': 'agents/38-sensei.md',
-            'astride': 'agents/40-astride.md',
-            'obsidian-vault': 'agents/39-obsidian-vault.md',
-            'strange': 'agents/16-strange.md',
-            'amiral': 'agents/41-amiral.md',
-            'claude-md-optimizer': 'agents/42-claude-md-optimizer.md',
-            // Analyze
-            'nuxt': 'agents/10-analyze/nuxt.md',
-            'next': 'agents/10-analyze/next.md',
-            'astro': 'agents/10-analyze/astro.md',
-            'swiftui': 'agents/10-analyze/swiftui.md',
-            'spip': 'agents/10-analyze/spip.md',
-            // Frontend
-            'frontend:orchestrateur': 'agents/15-frontend/00-orchestrateur.md',
-            'brique': 'agents/15-frontend/01-brique.md',
-            'frontend-qa': 'agents/15-frontend/02-frontend-qa.md',
-            'visual-auditor': 'agents/15-frontend/03-visual-auditor.md',
-            'backoffice-auditor': 'agents/15-frontend/04-backoffice-auditor.md',
-            'svg-analyzer': 'agents/15-frontend/05-svg-analyzer.md',
-            'pencil-generator': 'agents/15-frontend/06-pencil-generator.md',
-            'shadcn-migrator': 'agents/15-frontend/07-shadcn-migrator.md',
-            'project-decomposer': 'agents/35-project-decomposer.md',
-            // Deploy
-            'deploy:vercel': 'agents/11-deploy/vercel.md',
-            'deploy:netlify': 'agents/11-deploy/netlify.md',
-            'deploy:cloudflare': 'agents/11-deploy/cloudflare.md',
-            'deploy:docker': 'agents/11-deploy/docker.md',
-            'deploy:aws': 'agents/11-deploy/aws.md',
-            // Test
-            'test:unit': 'agents/12-test/unit.md',
-            'test:e2e': 'agents/12-test/e2e.md',
-            // VPS
-            'vps:orchestrateur': 'agents/agents-vps/00-orchestrateur.md',
-            'vps:audit': 'agents/agents-vps/01-audit.md',
-            'vps:securite': 'agents/agents-vps/02-securite.md',
-            'vps:reseau': 'agents/agents-vps/03-reseau.md',
-            'vps:docker': 'agents/agents-vps/04-docker.md',
-            'vps:deploiement': 'agents/agents-vps/05-deploiement.md',
-            'vps:cicd': 'agents/agents-vps/06-cicd.md',
-            'vps:monitoring': 'agents/agents-vps/07-monitoring.md',
-            'vps:backups': 'agents/agents-vps/08-backups.md',
-            'vps:incidents': 'agents/agents-vps/10-incidents.md',
-            'vps:migration': 'agents/agents-vps/11-migration.md',
-            'vps:cleanup': 'agents/agents-vps/14-cleanup.md',
-            'vps:documentation': 'agents/agents-vps/12-documentation.md',
-            'vps:compliance': 'agents/agents-vps/13-compliance.md',
-            'vps:couts-ressources': 'agents/agents-vps/09-couts-ressources.md',
-            'vps:environnements': 'agents/agents-vps/15-environnements.md',
-            'vps:installateur': 'agents/agents-vps/16-installateur.md',
-            // Tools
-            'tools:check': 'tools/check-tools.sh',
-            'tools:list': 'tools/cli-registry.json',
-        };
-
-        function renderMarkdown(text) {
-            // Strip frontmatter
-            let body = text;
-            let frontmatter = '';
-            const fmMatch = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-            if (fmMatch) {
-                frontmatter = fmMatch[1];
-                body = fmMatch[2];
-            }
-
-            let html = '';
-            if (frontmatter) {
-                html += '<div class="md-frontmatter">' + escapeHtml(frontmatter) + '</div>';
-            }
-
-            const lines = body.split('\n');
-            let i = 0;
-            while (i < lines.length) {
-                const line = lines[i];
-
-                // Code blocks
-                if (line.startsWith('```')) {
-                    const lang = line.slice(3).trim();
-                    let code = '';
-                    i++;
-                    while (i < lines.length && !lines[i].startsWith('```')) {
-                        code += lines[i] + '\n';
-                        i++;
-                    }
-                    i++; // skip closing ```
-                    html += '<div class="md-code">' + escapeHtml(code.trimEnd()) + '</div>';
-                    continue;
-                }
-
-                // Tables
-                if (line.includes('|') && line.trim().startsWith('|')) {
-                    const tableLines = [];
-                    while (i < lines.length && lines[i].includes('|') && lines[i].trim().startsWith('|')) {
-                        tableLines.push(lines[i]);
-                        i++;
-                    }
-                    html += renderTable(tableLines);
-                    continue;
-                }
-
-                // Headers
-                if (line.startsWith('#### ')) {
-                    html += '<div class="md-h4">' + escapeHtml(line.slice(5)) + '</div>';
-                } else if (line.startsWith('### ')) {
-                    html += '<div class="md-h3">' + escapeHtml(line.slice(4)) + '</div>';
-                } else if (line.startsWith('## ')) {
-                    html += '<div class="md-h2">' + escapeHtml(line.slice(3)) + '</div>';
-                } else if (line.startsWith('# ')) {
-                    html += '<div class="md-h1">' + escapeHtml(line.slice(2)) + '</div>';
-                }
-                // Horizontal rule
-                else if (/^---+$/.test(line.trim())) {
-                    html += '<hr class="md-hr">';
-                }
-                // Blockquote
-                else if (line.startsWith('> ')) {
-                    html += '<div class="md-blockquote">' + inlineFormat(line.slice(2)) + '</div>';
-                }
-                // List items
-                else if (/^[-*] /.test(line.trim())) {
-                    html += '<div class="md-li">' + inlineFormat(line.trim().slice(2)) + '</div>';
-                }
-                // Numbered list
-                else if (/^\d+\. /.test(line.trim())) {
-                    html += '<div class="md-li">' + inlineFormat(line.trim().replace(/^\d+\.\s*/, '')) + '</div>';
-                }
-                // Empty line
-                else if (line.trim() === '') {
-                    // skip
-                }
-                // Paragraph
-                else {
-                    html += '<div class="md-p">' + inlineFormat(line) + '</div>';
-                }
-                i++;
-            }
-            return html;
-        }
-
-        function escapeHtml(str) {
-            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        }
-
-        function inlineFormat(str) {
-            let s = escapeHtml(str);
-            // Bold
-            s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-            // Inline code
-            s = s.replace(/`([^`]+)`/g, '<code class="md-inline-code" style="padding:1px 5px;border-radius:3px;font-size:0.9em">$1</code>');
-            return s;
-        }
-
-        function renderTable(lines) {
-            if (lines.length < 2) return '';
-            const parseRow = line => line.split('|').slice(1, -1).map(c => c.trim());
-            const headers = parseRow(lines[0]);
-            // Skip separator line (line 1)
-            const rows = lines.slice(2).map(parseRow);
-
-            let html = '<div class="md-table-wrap"><table class="md-table"><thead><tr>';
-            headers.forEach(h => { html += '<th>' + inlineFormat(h) + '</th>'; });
-            html += '</tr></thead><tbody>';
-            rows.forEach(row => {
-                html += '<tr>';
-                row.forEach(cell => { html += '<td>' + inlineFormat(cell) + '</td>'; });
-                html += '</tr>';
-            });
-            html += '</tbody></table></div>';
-            return html;
-        }
-
-        const modalCache = {};
-
-        async function openAgentModal(agentName, category) {
-            const backdrop = document.getElementById('modal-backdrop');
-            const panel = document.getElementById('modal-panel');
-            const title = document.getElementById('modal-title');
-            const prefix = document.getElementById('modal-prefix');
-            const body = document.getElementById('modal-body');
-
-            const displayName = agentName.includes(':') ? agentName.split(':').pop() : agentName;
-            title.textContent = displayName;
-            prefix.textContent = '/' + (category || 'ulk:agents') + ':' + displayName;
-            body.innerHTML = '<div class="flex items-center justify-center py-12 text-zed-muted"><span class="iconify w-5 h-5 animate-spin mr-2" data-icon="fluent:spinner-ios-20-regular"></span>Chargement...</div>';
-
-            backdrop.classList.add('active');
-            panel.classList.add('active');
-            document.body.style.overflow = 'hidden';
-
-            const filePath = agentFileMap[agentName];
-            if (!filePath) {
-                body.innerHTML = '<div class="text-zed-muted text-center py-8">Contenu non disponible pour cet agent.</div>';
-                return;
-            }
-
-            if (modalCache[agentName]) {
-                body.innerHTML = modalCache[agentName];
-                return;
-            }
-
-            try {
-                const url = 'https://raw.githubusercontent.com/izo/Ulk/main/' + filePath;
-                const response = await fetch(url);
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                const text = await response.text();
-                const rendered = renderMarkdown(text);
-                modalCache[agentName] = rendered;
-                body.innerHTML = rendered;
-            } catch (err) {
-                body.innerHTML = '<div class="text-zed-muted text-center py-8">Impossible de charger le contenu.<br><a href="https://github.com/izo/Ulk/blob/main/' + filePath + '" target="_blank" class="text-zed-accent underline mt-2 inline-block">Voir sur GitHub</a></div>';
-            }
-        }
-
-        function closeAgentModal() {
-            document.getElementById('modal-backdrop').classList.remove('active');
-            document.getElementById('modal-panel').classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        // Close on Escape
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') closeAgentModal();
-        });
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            loadCommands();
-        });
-    </script>
-
-    <!-- Agent Modal -->
-    <div id="modal-backdrop" class="modal-backdrop" onclick="closeAgentModal()"></div>
-    <div id="modal-panel" class="modal-panel" onclick="event.stopPropagation()">
-        <div class="flex items-center justify-between px-6 py-4 border-b border-zed-border">
-            <div>
-                <h2 id="modal-title" class="font-mono font-semibold text-lg"></h2>
-                <p id="modal-prefix" class="text-xs text-zed-muted font-mono mt-0.5"></p>
-            </div>
-            <div class="flex items-center gap-2">
-                <a id="modal-github-link" href="#" target="_blank" class="flex items-center gap-1 text-xs text-zed-muted hover:text-zed-text transition-colors px-2 py-1 rounded hover:bg-gray-100">
-                    <span class="iconify w-3.5 h-3.5" data-icon="mdi:github"></span>
-                    <span>Source</span>
-                </a>
-                <button onclick="closeAgentModal()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors" aria-label="Fermer">
-                    <span class="iconify w-5 h-5 text-zed-muted" data-icon="fluent:dismiss-24-regular"></span>
-                </button>
-            </div>
-        </div>
-        <div id="modal-body" class="modal-body"></div>
+<body x-data="ulkApp()" x-init="init()">
+
+  <!-- NAV -->
+  <nav id="nav" style="background:#01043d; border-bottom:1px solid rgba(255,154,4,0.2);"
+       class="sticky top-0 z-50 flex items-center justify-between px-6 py-3">
+    <div class="flex items-center gap-3">
+      <span class="font-mono font-black text-white text-lg tracking-tight">ulk</span>
+      <span class="text-xs font-mono px-2 py-0.5 rounded"
+            style="background:rgba(255,154,4,0.12); color:#FF9A04; border:1px solid rgba(255,154,4,0.2);">
+        v3.5.0
+      </span>
     </div>
+    <div class="flex items-center gap-6">
+      <a href="#use-cases" class="text-xs font-mono text-white/50 hover:text-swiss transition-colors hidden md:block">Use Cases</a>
+      <a href="#agents" class="text-xs font-mono text-white/50 hover:text-swiss transition-colors hidden md:block">Agents</a>
+      <a href="#install" class="text-xs font-mono text-white/50 hover:text-swiss transition-colors hidden md:block">Install</a>
+      <a href="https://github.com/izo/ulk" target="_blank"
+         class="text-xs font-mono px-3 py-1.5 rounded transition-all"
+         style="background:#FF9A04; color:#000; font-weight:700;">
+        GitHub &rarr;
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="min-h-screen md:grid" style="grid-template-columns: 38% 62%;">
+
+    <!-- Left col — Swiss identity -->
+    <div class="split-left">
+      <div class="text-xs font-mono tracking-widest uppercase" style="color:rgba(255,255,255,0.3);">
+        AI Development Toolkit
+      </div>
+
+      <div>
+        <div class="font-mono font-black leading-none mb-6" style="font-size:clamp(3rem,8vw,5.5rem);">
+          <div class="text-white">AI</div>
+          <div class="text-white">Dev</div>
+          <div style="color:#FF9A04;">ulk.</div>
+        </div>
+        <div class="flex gap-3">
+          <div class="swiss-circle" style="width:48px;height:48px;"></div>
+          <div class="swiss-circle-ring" style="width:48px;height:48px;"></div>
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(255,154,4,0.2);"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-mono mb-1" style="color:rgba(255,255,255,0.3);">
+          71 agents · zero config
+        </div>
+        <div class="text-xs font-mono" style="color:rgba(255,255,255,0.3);">
+          ships today
+        </div>
+      </div>
+    </div>
+
+    <!-- Right col — Tagline + Install -->
+    <div class="flex flex-col justify-center px-8 md:px-16 py-16" style="background:#01043d;">
+      <div class="text-xs font-mono tracking-widest uppercase mb-6" style="color:#FF9A04;">
+        for Claude Code
+      </div>
+
+      <h1 class="font-sans font-black mb-4 text-white leading-tight"
+          style="font-size:clamp(2rem,5vw,3.5rem);">
+        Ship faster.<br>
+        <span style="color:rgba(255,255,255,0.4);">Think less.</span>
+      </h1>
+
+      <p class="font-sans text-base mb-10" style="color:rgba(255,255,255,0.55); max-width:480px;">
+        71 agents IA spécialisés qui détectent votre stack, orchestrent le travail, et committent proprement.
+        Bruce s'en charge. Vous tapez une commande.
+      </p>
+
+      <!-- Terminal animation -->
+      <div class="code-block p-4 mb-8" style="max-width:480px;">
+        <div class="text-xs font-mono mb-3" style="color:rgba(255,255,255,0.2);">$ claude</div>
+        <div class="font-mono text-sm space-y-1">
+          <span class="terminal-line terminal-line-1" style="color:#FF9A04;">/ulk:bruce go</span>
+          <span class="terminal-line terminal-line-2" style="color:rgba(255,255,255,0.5);">scanning project...</span>
+          <span class="terminal-line terminal-line-3" style="color:#4ade80;">&#10003; ready &mdash; Next.js 14 detected</span>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="flex flex-col sm:flex-row gap-3" style="max-width:480px;">
+        <div class="code-block flex items-center justify-between px-4 py-3 flex-1">
+          <code class="text-sm" style="color:#FF9A04;">
+            curl -fsSL &hellip;/install-remote.sh | bash
+          </code>
+          <button @click="copyInstall()"
+                  class="ml-3 text-xs font-mono px-2 py-1 rounded transition-all flex-shrink-0"
+                  style="background:rgba(255,154,4,0.15); color:#FF9A04; border:1px solid rgba(255,154,4,0.2);"
+                  x-text="copied ? '✓ copied' : 'copy'">
+          </button>
+        </div>
+        <a href="https://github.com/izo/ulk" target="_blank"
+           class="text-sm font-mono px-4 py-3 rounded border transition-all text-center"
+           style="border-color:rgba(255,255,255,0.15); color:rgba(255,255,255,0.6);">
+          View source &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section id="use-cases" style="background:#010230; padding:5rem 0;">
+    <div style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+
+      <div class="section-header">
+        <span class="section-header-label">Use Cases</span>
+        <span style="font-size:11px; color:rgba(255,255,255,0.2); font-family:monospace;">10 workflows</span>
+        <span class="section-header-num">02 / 06</span>
+      </div>
+
+      <div class="space-y-0">
+        <template x-for="(uc, i) in useCases" :key="i">
+          <div class="use-case-row px-0 py-0" :class="{ 'open': uc.open }">
+            <!-- Row header -->
+            <button class="w-full text-left px-4 py-5 md:px-6 flex items-center gap-4 md:gap-8"
+                    @click="uc.open = !uc.open">
+              <span class="font-mono font-black text-2xl md:text-4xl flex-shrink-0"
+                    style="color:#FF9A04; width:3rem;" x-text="String(i+1).padStart(2,'0')"></span>
+              <span class="font-mono font-bold text-white text-sm md:text-base flex-1" x-text="uc.title"></span>
+              <span class="hidden md:flex items-center gap-2 text-xs font-mono flex-shrink-0"
+                    style="color:rgba(255,255,255,0.35);">
+                <template x-for="(step, si) in uc.flow" :key="si">
+                  <span class="flex items-center gap-1">
+                    <span x-text="step"></span>
+                    <span x-show="si < uc.flow.length - 1" style="color:rgba(255,154,4,0.4);">&rarr;</span>
+                  </span>
+                </template>
+              </span>
+              <span class="font-mono text-xs px-2 py-1 rounded flex-shrink-0"
+                    style="background:rgba(255,154,4,0.12); color:#FF9A04; border:1px solid rgba(255,154,4,0.2);"
+                    x-text="uc.agent"></span>
+              <span class="font-mono text-xs ml-2 flex-shrink-0" style="color:rgba(255,154,4,0.5);"
+                    x-text="uc.open ? '↑' : '↓'"></span>
+            </button>
+            <!-- Expanded content -->
+            <div x-show="uc.open" x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 -translate-y-2"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 class="px-4 md:px-6 pb-6 pt-0">
+              <div class="grid md:grid-cols-2 gap-6" style="border-top:1px solid rgba(255,154,4,0.1); padding-top:1.5rem;">
+                <div>
+                  <div class="text-xs font-mono uppercase tracking-wider mb-3" style="color:#FF9A04;">Description</div>
+                  <p class="text-sm font-sans" style="color:rgba(255,255,255,0.6); line-height:1.6;" x-text="uc.desc"></p>
+                </div>
+                <div>
+                  <div class="text-xs font-mono uppercase tracking-wider mb-3" style="color:#FF9A04;">Commandes</div>
+                  <div class="space-y-2">
+                    <template x-for="cmd in uc.commands" :key="cmd">
+                      <div class="code-block px-3 py-2 text-xs font-mono" style="color:#FF9A04;" x-text="cmd"></div>
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTS GRID -->
+  <section id="agents" style="background:#02065D; padding:5rem 0;">
+    <div style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+
+      <div class="section-header">
+        <span class="section-header-label">Agents</span>
+        <span style="font-size:11px; color:rgba(255,255,255,0.2); font-family:monospace;"
+              x-text="filteredAgents.length + ' agents'"></span>
+        <span class="section-header-num">03 / 06</span>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-wrap gap-2 mb-8">
+        <template x-for="cat in categories" :key="cat.id">
+          <button class="filter-pill font-mono"
+                  :class="{ 'active': activeCategory === cat.id }"
+                  @click="activeCategory = cat.id"
+                  x-text="cat.name"></button>
+        </template>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <template x-for="agent in filteredAgents" :key="agent.name">
+          <div class="agent-card p-4" @click="openModal(agent)">
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded flex items-center justify-center"
+                   style="background:rgba(255,154,4,0.1);">
+                <span class="iconify text-swiss" :data-icon="'mdi:' + (agent.icon || 'robot')"
+                      style="width:16px;height:16px;"></span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="font-mono font-bold text-sm text-white" x-text="agent.name"></span>
+                  <span class="text-xs font-mono px-1.5 py-0.5 rounded" x-show="agent.model === 'opus'"
+                        style="background:rgba(255,154,4,0.12);color:#FF9A04;font-size:10px;">opus</span>
+                </div>
+                <p class="text-xs font-sans line-clamp-2" style="color:rgba(255,255,255,0.45);"
+                   x-text="agent.description"></p>
+              </div>
+            </div>
+            <div class="mt-3 text-xs font-mono" style="color:rgba(255,154,4,0.5);">
+              <span x-text="'/ulk:' + agent.name"></span>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" style="background:#010230; padding:5rem 0;">
+    <div style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+
+      <div class="section-header">
+        <span class="section-header-label">Pourquoi ulk</span>
+        <span class="section-header-num">04 / 06</span>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="space-y-4">
+          <div class="flex gap-3 items-start">
+            <div class="swiss-circle flex-shrink-0" style="width:40px;height:40px;margin-top:4px;"></div>
+            <div>
+              <h3 class="font-mono font-black text-white text-lg mb-2">Z&eacute;ro config</h3>
+              <p class="font-sans text-sm" style="color:rgba(255,255,255,0.5); line-height:1.6;">
+                D&eacute;tection automatique de stack. Next.js, Nuxt, Astro, SPIP, Swift, Go, Python &mdash; aucun fichier &agrave; cr&eacute;er. Bruce d&eacute;tecte et orchestre.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="space-y-4">
+          <div class="flex gap-3 items-start">
+            <div style="width:40px;height:40px;background:#FF9A04;border-radius:4px;flex-shrink:0;margin-top:4px;
+                        animation:pulse-slow 4s cubic-bezier(0.4,0,0.6,1) infinite 1s;"></div>
+            <div>
+              <h3 class="font-mono font-black text-white text-lg mb-2">M&eacute;moire inter-sessions</h3>
+              <p class="font-sans text-sm" style="color:rgba(255,255,255,0.5); line-height:1.6;">
+                8 agents persistent leur &eacute;tat. Bruce se souvient du projet, de la stack, des pr&eacute;f&eacute;rences. Task Runner ajuste ses estimations.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="space-y-4">
+          <div class="flex gap-3 items-start">
+            <div style="width:40px;height:40px;flex-shrink:0;margin-top:4px;
+                        border:3px solid #FF9A04;transform:rotate(45deg);
+                        animation:spin 12s linear infinite;"></div>
+            <div>
+              <h3 class="font-mono font-black text-white text-lg mb-2">CLI &gt; MCP</h3>
+              <p class="font-sans text-sm" style="color:rgba(255,255,255,0.5); line-height:1.6;">
+                Les outils CLI consomment 0 token. ulk utilise <code class="text-swiss">gh</code>, <code class="text-swiss">vercel</code>, <code class="text-swiss">neonctl</code> en priorit&eacute;. MCP r&eacute;serv&eacute; &agrave; Figma, Notion, Linear.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="install" style="background:#000010; padding:5rem 0 6rem;">
+    <div style="max-width:700px; margin:0 auto; padding:0 2rem; text-align:center;">
+
+      <div class="font-mono font-black mb-2" style="font-size:clamp(2.5rem,8vw,5rem); color:#FF9A04; line-height:1;">
+        SHIP
+      </div>
+      <div class="font-mono font-black mb-10" style="font-size:clamp(2.5rem,8vw,5rem); color:rgba(255,255,255,0.15); line-height:1;">
+        TODAY.
+      </div>
+
+      <div class="code-block p-4 mb-4 text-left">
+        <div class="text-xs font-mono mb-2" style="color:rgba(255,255,255,0.2);">Installation</div>
+        <div class="flex items-center justify-between">
+          <code class="text-sm font-mono" style="color:#FF9A04;">
+            curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash
+          </code>
+          <button @click="copyInstall()" class="ml-4 flex-shrink-0 text-xs font-mono px-3 py-1.5 rounded transition-all"
+                  style="background:rgba(255,154,4,0.15); color:#FF9A04; border:1px solid rgba(255,154,4,0.2);"
+                  x-text="copied ? '✓' : 'copy'"></button>
+        </div>
+      </div>
+
+      <div class="code-block p-4 mb-10 text-left text-xs font-mono space-y-1"
+           style="color:rgba(255,255,255,0.4);">
+        <div><span style="color:#FF9A04;">./install.sh</span>                    # base</div>
+        <div><span style="color:#FF9A04;">./install.sh</span> --with-vps          # + 16 agents VPS</div>
+        <div><span style="color:#FF9A04;">./install.sh</span> --with-addy-skills  # + checklists</div>
+        <div><span style="color:rgba(255,255,255,0.2);">./uninstall.sh</span>               # d&eacute;sinstaller</div>
+      </div>
+
+      <div class="text-xs font-mono" style="color:rgba(255,255,255,0.2);">
+        MIT &middot; <a href="https://github.com/izo/ulk" class="hover:text-swiss transition-colors">github.com/izo/ulk</a> &middot; made with ulk
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" x-show="modal.open" x-transition @click.self="modal.open = false"
+       style="display:none;">
+    <div class="modal-panel p-6">
+      <div class="flex items-center justify-between mb-4">
+        <span class="font-mono font-bold text-white text-lg" x-text="modal.agent?.name"></span>
+        <button @click="modal.open = false"
+                class="text-xs font-mono px-3 py-1 rounded"
+                style="background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.5);">esc</button>
+      </div>
+      <div x-show="modal.loading" class="text-xs font-mono text-center py-8" style="color:#FF9A04;">
+        loading...
+      </div>
+      <div x-show="!modal.loading" class="font-sans text-sm" style="color:rgba(255,255,255,0.7); line-height:1.7;"
+           x-html="modal.content"></div>
+    </div>
+  </div>
+
+  <script>
+    function ulkApp() {
+      return {
+        copied: false,
+        activeCategory: 'all',
+        categories: [],
+        allAgents: [],
+        modal: { open: false, agent: null, content: '', loading: false },
+
+        useCases: [
+          {
+            open: false,
+            title: 'Nouveau projet',
+            flow: ['brief', 'spec', 'todo', 'ship'],
+            agent: 'bruce',
+            desc: 'Partez de z\u00e9ro. Bruce interroge votre id\u00e9e, Shuri g\u00e9n\u00e8re la spec et le backlog Kanban, Task Runner ex\u00e9cute les premi\u00e8res t\u00e2ches.',
+            commands: ['/ulk:bruce go', '/ulk:shuri mode=spec', '/ulk:task-runner']
+          },
+          {
+            open: false,
+            title: 'Session de d\u00e9veloppement',
+            flow: ['scan', 't\u00e2che', 'commit', 'clear'],
+            agent: 'task-runner + 2b3',
+            desc: 'Godspeed scanne le projet en 30s, Task Runner prend la prochaine t\u00e2che, 2b3 checkpoint en fin de session.',
+            commands: ['/ulk:godspeed', '/ulk:bruce next', '/ulk:2b3']
+          },
+          {
+            open: false,
+            title: 'Audit pr\u00e9-release',
+            flow: ['10 axes', 'score', 'GO/NO-GO'],
+            agent: 'sargeras',
+            desc: 'Audit omniscient sur 10 axes avec m\u00e9triques quantitatives. Verdict production-ready avec liste des top 20 actions.',
+            commands: ['/ulk:sargeras', '/ulk:blackemperor', '# mode: audit-complet']
+          },
+          {
+            open: false,
+            title: 'Fixer des erreurs',
+            flow: ['erreur', 'diagnostic', 'patch'],
+            agent: 'robocop',
+            desc: 'Robocop d\u00e9tecte et corrige toutes les erreurs\u00a0: runtime, compilation, tests, linting. Supporte tous les stacks.',
+            commands: ['/ulk:robocop', '/ulk:bruce fix', "# ou passer l'issue GitHub"]
+          },
+          {
+            open: false,
+            title: 'Documenter du code existant',
+            flow: ['code', 'spec', 'todo', 'sync'],
+            agent: 'strange',
+            desc: 'Strange reconstitue 6 documents depuis le code source (cahier des charges, doc technique, user stories, glossaire, architecture).',
+            commands: ['/ulk:strange', '/ulk:shuri mode=sync', '/ulk:friday mode=context']
+          },
+          {
+            open: false,
+            title: 'App mobile',
+            flow: ['web', 'API', 'iOS + Android'],
+            agent: 'happy \u2192 steve + fluke',
+            desc: "Happy audite le projet web et g\u00e9n\u00e8re l'API compl\u00e8te (OpenAPI 3.1). Steve produit le starter SwiftUI, Fluke le starter Kotlin/Flutter.",
+            commands: ['/ulk:happy', '/ulk:steve', '/ulk:fluke']
+          },
+          {
+            open: false,
+            title: 'Migration de stack',
+            flow: ['source', 'plan', 'ex\u00e9cution'],
+            agent: 'ranma',
+            desc: 'Ranma planifie les migrations entre stacks\u00a0: WordPress \u2192 SPIP, Next.js \u2192 Nuxt, PHP \u2192 Node, etc. Plan d\u00e9taill\u00e9 + ex\u00e9cution.',
+            commands: ['/ulk:ranma', '# ex: WordPress \u2192 Next.js']
+          },
+          {
+            open: false,
+            title: 'D\u00e9ploiement',
+            flow: ['build', 'deploy', 'verify'],
+            agent: 'deploy:vercel',
+            desc: '5 agents de d\u00e9ploiement\u00a0: Vercel, Netlify, Cloudflare, Docker, AWS. D\u00e9tection automatique du framework, preview + production.',
+            commands: ['/ulk:deploy:vercel', '/ulk:deploy:docker', '/ulk:deploy:aws']
+          },
+          {
+            open: false,
+            title: 'Optimisation performance',
+            flow: ['CWV', 'bundle', 'DB', 'fix'],
+            agent: 'perf-auditor + vision',
+            desc: 'Perf Auditor mesure Core Web Vitals, bundle size et requ\u00eates DB. Vision simplifie le code. Rapport avec priorit\u00e9s et fixes.',
+            commands: ['/ulk:perf-auditor', '/ulk:vision mode=simplify', '/ulk:blackemperor']
+          },
+          {
+            open: false,
+            title: 'Reverse design system',
+            flow: ['Figma', 'tokens', 'composants'],
+            agent: 'agamotto',
+            desc: 'Agamotto reconstitue le design system depuis Figma (MCP), Pencil ou Penpot\u00a0: tokens, composants, patterns, guidelines \u2192 docs/design-system/.',
+            commands: ['/ulk:agamotto', '# n\u00e9cessite Figma MCP ou fichier .pen']
+          },
+        ],
+
+        get filteredAgents() {
+          if (this.activeCategory === 'all') return this.allAgents;
+          return this.allAgents.filter(a => a.category === this.activeCategory);
+        },
+
+        async init() {
+          try {
+            const res = await fetch('/data/commands.json');
+            const data = await res.json();
+            this.categories = [{ id: 'all', name: 'Tous' }, ...data.categories.map(c => ({ id: c.id, name: c.name }))];
+            this.allAgents = data.categories.flatMap(c =>
+              c.commands.map(cmd => ({ ...cmd, category: c.id, prefix: c.prefix }))
+            );
+          } catch(e) { console.warn('commands.json not loaded', e); }
+        },
+
+        copyInstall() {
+          navigator.clipboard.writeText('curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash');
+          this.copied = true;
+          setTimeout(() => this.copied = false, 2000);
+        },
+
+        async openModal(agent) {
+          this.modal = { open: true, agent, content: '', loading: true };
+          try {
+            const agentFileMap = {
+              bruce: 'agents/orchestrators/25-bruce.md',
+              godspeed: 'agents/00-godspeed.md',
+              shuri: 'agents/docs/01-shuri.md',
+              'task-runner': 'agents/session/04-task-runner.md',
+              vision: 'agents/audit/05-vision.md',
+              '2b3': 'agents/session/08-2b3.md',
+              robocop: 'agents/session/11-robocop.md',
+              sargeras: 'agents/audit/45-sargeras.md',
+              gandalf: 'agents/session/34-gandalf.md',
+            };
+            const file = agentFileMap[agent.name] || `agents/${agent.name}.md`;
+            const url = `https://raw.githubusercontent.com/izo/ulk/main/${file}`;
+            const resp = await fetch(url);
+            if (resp.ok) {
+              const text = await resp.text();
+              this.modal.content = this.renderMarkdown(text.replace(/^---[\s\S]*?---\n/, '').slice(0, 3000));
+            } else {
+              this.modal.content = `<p style="color:#FF9A04">${agent.description}</p>`;
+            }
+          } catch(e) {
+            this.modal.content = `<p style="color:rgba(255,255,255,0.5)">${agent.description}</p>`;
+          }
+          this.modal.loading = false;
+        },
+
+        renderMarkdown(md) {
+          return md
+            .replace(/^#{1,3} (.+)$/gm, '<h3 style="color:#FF9A04;font-weight:700;margin:1em 0 0.5em;font-family:monospace;">$1</h3>')
+            .replace(/`([^`]+)`/g, '<code style="background:rgba(255,154,4,0.1);color:#FF9A04;padding:1px 4px;border-radius:3px;">$1</code>')
+            .replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#fff;">$1</strong>')
+            .replace(/\n\n/g, '<br><br>')
+            .replace(/^- (.+)$/gm, '<li style="color:rgba(255,255,255,0.6);margin:4px 0;">$1</li>');
+        },
+      }
+    }
+  </script>
 </body>
 </html>
