@@ -34,6 +34,7 @@ node cheatheet/generate-registry.cjs     # Regenerate agents/registry.json + reg
 ./install.sh --with-vps                   # + agents VPS
 ./install.sh --with-teams                 # + Agent Teams (expérimental)
 ./install.sh --with-addy-skills           # + skills addyosmani
+./install.sh --with-a11y-skills           # + skills accessibilité (RAWeb/RAAM)
 ./install.sh --with-memory-loop           # + hooks memory loop
 ./install.sh --dry-run                    # Simuler sans modifier
 ```
