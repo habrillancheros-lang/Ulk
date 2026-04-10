@@ -41,6 +41,17 @@ DIM='\033[2m'
 BOLD='\033[1m'
 NC='\033[0m'
 
+# Respect NO_COLOR (https://no-color.org), TERM=dumb, non-TTY, --no-color
+_no_color=false
+[ ! -t 1 ] && _no_color=true
+[ -n "${NO_COLOR+x}" ] && _no_color=true
+[ "${TERM:-}" = "dumb" ] && _no_color=true
+for _arg in "$@"; do [ "$_arg" = "--no-color" ] && _no_color=true && break; done
+if [ "$_no_color" = "true" ]; then
+    GREEN='' YELLOW='' BLUE='' RED='' CYAN='' DIM='' BOLD='' NC=''
+fi
+unset _no_color _arg
+
 # Options
 MODE="symlink"
 INSTALL_VPS=false
@@ -81,6 +92,9 @@ for arg in "$@"; do
         --verify|-v)
             VERIFY_ONLY=true
             ;;
+        --no-color)
+            : # already handled before arg parsing
+            ;;
         --help|-h)
             cat << 'EOF'
 Usage: ./install.sh [OPTIONS]
@@ -95,6 +109,7 @@ Options:
   --with-addy-skills Installer addyosmani/agent-skills via Claude marketplace
   --check-tools      Exécuter uniquement le diagnostic CLI + Skills
   --verify, -v       Vérifier l'installation existante
+  --no-color         Désactiver les couleurs
   --help, -h         Afficher cette aide
 
 Examples:
@@ -153,7 +168,7 @@ print_item() {
     case "$status" in
         ok)      echo -e "  ${GREEN}✓${NC} $text" ;;
         warn)    echo -e "  ${YELLOW}○${NC} $text" ;;
-        error)   echo -e "  ${RED}✗${NC} $text" ;;
+        error)   echo -e "  ${RED}✗${NC} $text" >&2 ;;
         info)    echo -e "  ${BLUE}→${NC} $text" ;;
         pending) echo -e "  ${DIM}◦${NC} ${DIM}$text${NC}" ;;
     esac
@@ -185,7 +200,6 @@ spinner() {
 
 # Mode vérification uniquement
 if [ "$VERIFY_ONLY" == "true" ]; then
-    clear
     print_header
     echo -e "  ${CYAN}Mode: Vérification${NC}"
     echo ""
@@ -207,7 +221,6 @@ if [ "$CHECK_TOOLS_ONLY" == "true" ]; then
     exec bash "$SCRIPT_DIR/tools/check-tools.sh"
 fi
 
-clear
 print_header
 
 # Mode info

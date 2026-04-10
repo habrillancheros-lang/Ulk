@@ -20,10 +20,40 @@ DIM='\033[2m'
 BOLD='\033[1m'
 NC='\033[0m'
 
+# Respect NO_COLOR (https://no-color.org), TERM=dumb, non-TTY, --no-color
+_no_color=false
+[ ! -t 1 ] && _no_color=true
+[ -n "${NO_COLOR+x}" ] && _no_color=true
+[ "${TERM:-}" = "dumb" ] && _no_color=true
+for _arg in "$@"; do [ "$_arg" = "--no-color" ] && _no_color=true && break; done
+if [ "$_no_color" = "true" ]; then
+    GREEN='' YELLOW='' BLUE='' RED='' CYAN='' DIM='' BOLD='' NC=''
+fi
+unset _no_color _arg
+
 COMPACT=false
 for arg in "$@"; do
     case "$arg" in
         --compact) COMPACT=true ;;
+        --no-color)
+            : # already handled above
+            ;;
+        --help|-h)
+            cat << 'EOF'
+Usage: ./tools/check-tools.sh [OPTIONS]
+
+Options:
+  --compact    Sortie compacte (utilisé par install.sh)
+  --no-color   Désactiver les couleurs
+  --help, -h   Afficher cette aide
+
+Examples:
+  ./tools/check-tools.sh           # Diagnostic complet CLI + Skills
+  ./tools/check-tools.sh --compact # Sortie compacte
+
+EOF
+            exit 0
+            ;;
     esac
 done
 
@@ -48,7 +78,7 @@ print_item() {
     case "$status" in
         ok)      echo -e "  ${GREEN}✓${NC} $text" ;;
         warn)    echo -e "  ${YELLOW}○${NC} $text" ;;
-        error)   echo -e "  ${RED}✗${NC} $text" ;;
+        error)   echo -e "  ${RED}✗${NC} $text" >&2 ;;
         info)    echo -e "  ${BLUE}→${NC} $text" ;;
         pending) echo -e "  ${DIM}◦${NC} ${DIM}$text${NC}" ;;
     esac
