@@ -11,16 +11,34 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **packages/status-board** — Project tracking dashboard
 - **site/** — Documentation (GitHub Pages)
 - **cheatheet/** — Doc generator (Node.js, no dependencies)
+- **cmd/ulk/** — Go CLI (Charmbracelet TUI) — binaire `bin/ulk`
 
 ## Essential Commands
 
 ```bash
 node cheatheet/generate-unified-docs.js   # Generate ulk.md
 node cheatheet/generate-registry.cjs     # Regenerate agents/registry.json + registry.md
-./install.sh                              # Install agents globally
+./install.sh                              # Install agents (compile + run ulk install)
 ./install.sh --with-vps --with-teams     # With VPS + Agent Teams
 ./uninstall.sh                            # Remove installation
 ./tools/check-tools.sh                   # CLI + Skills diagnostic
+```
+
+### Binaire Go (ulk CLI)
+
+```bash
+# Build
+make -C cmd/ulk build          # → bin/ulk
+make -C cmd/ulk cross          # darwin-arm64/amd64 + linux-amd64/arm64
+
+# Commandes
+bin/ulk install [--global] [--with-vps] [--with-teams] ...
+bin/ulk uninstall [--force] [--dry-run]
+bin/ulk check [--compact]
+bin/ulk verify
+
+# Démo GIF (requiert vhs + ffmpeg)
+vhs demo.tape                  # → demo.gif
 ```
 
 ## CLI Tools

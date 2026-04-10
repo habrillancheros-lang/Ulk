@@ -29,6 +29,8 @@ logs/
 # Build artifacts
 dist/
 build/
+bin/ulk
+bin/ulk-*
 
 # Environment variables
 .env

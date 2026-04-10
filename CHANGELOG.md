@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **CLI Go — Charmbracelet TUI** — Réécriture des scripts shell en binaire Go unique `bin/ulk`
+  - `ulk install` — installeur avec spinner Bubbles + table stats Lip Gloss
+  - `ulk uninstall` — désinstalleur avec confirmation interactive via Huh
+  - `ulk check` — diagnostic CLI/Skills avec table Bubbles + parsing JSON natif (plus besoin de `jq`)
+  - `ulk verify` — 9 vérifications d'installation avec rapport pass/fail structuré (Log)
+  - Shell wrappers rétrocompatibles (`./install.sh`, `./uninstall.sh`, etc.)
+  - Cross-compilation `make -C cmd/ulk cross` : darwin-arm64/amd64 + linux-amd64/arm64
+  - `demo.tape` — script VHS pour générer le GIF de démo (`vhs demo.tape`)
+  - Binaires pré-compilés (~4.5 MB) disponibles sur GitHub Releases
+  - `install-remote.sh` télécharge le binaire natif ou compile depuis les sources si Go disponible
+
+- **CLIG compliance** — Conformité clig.dev sur tous les scripts shell
+  - Support `NO_COLOR`, `TERM=dumb`, non-TTY, `--no-color`
+  - Flags `--help` / `-h` sur tous les scripts
+  - Messages d'erreur sur stderr, codes de sortie cohérents
+  - Usage standardisé `./script.sh [OPTIONS]`
+
 - **Site refonte — Swiss International Style** — Réécriture complète de `site/index.html`
   - Layout split asymétrique 38/62 (colonne gauche sticky, colonne droite scrollable)
   - Palette navy `#02065D` + orange `#FF9A04` (référence CBC annual report)
