@@ -1,0 +1,11 @@
+{
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "docs",
+  "useMarkdownLinks": false,
+  "attachmentFolderPath": "assets",
+  "showUnsupportedFiles": false,
+  "defaultViewMode": "preview",
+  "foldHeading": false,
+  "showFrontmatter": false
+}
