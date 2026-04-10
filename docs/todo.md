@@ -10,7 +10,6 @@ spec: docs/spec.md
 
 ## Backlog
 
-- [ ] #ULK-054 [P3] Tests scripts shell — `bats-core` sur `install.sh` (5 modes), `node:test` sur `cheatheet/*.cjs`, CI coverage Bash #tests #effort-M
 - [ ] #ULK-047 [P2] Intégrer kepano/obsidian-skills — flag `./install.sh --with-obsidian-skills` (pattern community-skills existant), ship `obsidian-markdown` + `defuddle` par défaut, refactor agent 39 (obsidian-vault) pour déléguer formatting wiki/frontmatter aux skills kepano, brancher `defuddle` dans shuri (01) et strange (16), PoC `obsidian-bases` gated derrière flag pour lovecraft (47) memory loop, guide `docs/guides/obsidian-skills-integration.md`. NE PAS remplacer Monoboard Kanban (phase 2 ultérieure). Licence MIT, créditer kepano dans site/. Branche: `claude/review-obsidian-skills-G5TQY` #skills #obsidian #integration #effort-L
 - [ ] #ULK-046 [P3] Monoboard event-driven — hooks PostToolUse + tools/monoboard-watcher.js + .events.jsonl + règles webhook (CI/VPS). Inspiré agenthub event-bus, zero broker (filesystem only) #hooks #experimental #effort-L
 
@@ -26,6 +25,7 @@ spec: docs/spec.md
 
 ## Done
 
+- [x] #ULK-054 [P3] Tests scripts shell — `tests/install.bats` (9 cas), `tests/cheatheet.test.mjs` (17 tests 100%), CI job test-shell <!--done:2026-04-10-->
 - [x] #ULK-045 [P2] Boilerplate audit `_shared/` — 0 n-grams dupliqués, convention `extends:` documentée, rapport boilerplate-audit-2026-04-10.md <!--done:2026-04-10-->
 - [x] #ULK-053 [P2] Extraire Python inline de `install.sh` — `tools/check-tools.py` standalone, appel externe depuis `cmd_check()` <!--done:2026-04-10-->
 - [x] #ULK-055 [P3] CHANGELOG breaking changes explicites — sections Migration/Breaking Changes pour v1.9.2, v2.0.0, v3.0.0, v4.0.0 <!--done:2026-04-10-->

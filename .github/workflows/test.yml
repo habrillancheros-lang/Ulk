@@ -35,3 +35,22 @@ jobs:
       - name: Typecheck @ulk/core
         working-directory: packages/core
         run: npx tsc --noEmit
+
+      - name: Test cheatheet generators (node:test)
+        run: node --test tests/cheatheet.test.mjs
+
+      - name: Test tools/check-tools.py
+        run: python3 tools/check-tools.py tools/cli-registry.json --no-color
+
+  test-shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install bats-core
+        run: |
+          git clone --depth 1 https://github.com/bats-core/bats-core.git /tmp/bats
+          sudo /tmp/bats/install.sh /usr/local
+
+      - name: Test install.sh (bats)
+        run: bats tests/install.bats
