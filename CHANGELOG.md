@@ -5,6 +5,34 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0] - 2026-04-10
+
+### Added
+
+- **Site refonte — Swiss International Style** — Réécriture complète de `site/index.html`
+  - Layout split asymétrique 38/62 (colonne gauche sticky, colonne droite scrollable)
+  - Palette navy `#02065D` + orange `#FF9A04` (référence CBC annual report)
+  - 10 use cases numérotés et expandables (Alpine.js accordion)
+  - Grille 71 agents avec filtres par catégorie et modal markdown
+  - Terminal typing animation (3 lignes), cercles géométriques animés
+  - Section Features 3 piliers, section Install "SHIP TODAY"
+  - Mobile responsive (layout stack vertical < 768px)
+
+- **Doc refonte** — Réécriture de la documentation
+  - `README.md` réduit à 49 lignes (vitrine projet)
+  - `docs/guide.md` — 3 workflows, FAQ, tips
+  - `docs/reference.md` — 71+ agents par catégorie
+  - `docs/adr.md` — 10 ADR (ADR-001 à ADR-010)
+  - `docs/glossaire.md` — 32 termes et agents
+
+### Changed
+
+- `site/index.html` — Réécriture complète (Swiss design, Alpine.js, Tailwind CDN v3)
+- `site/data/commands.json` — Version bump 4.0.0
+- Alpine.js pinné à `@3.14.1` (était `@3.x.x`)
+- `agentFileMap` complet avec chemins post-réorganisation (29 agents)
+- Fetch `./data/commands.json` (relatif, compatible GitHub Pages subpath)
+
 ## [3.5.0] - 2026-03-22
 
 ### Added

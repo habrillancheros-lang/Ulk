@@ -1,9 +1,9 @@
 ---
 title: "Spécification projet — ulk"
 type: spec
-version: "3.0.1"
+version: "4.0.0"
 date: 2026-04-03
-updated: 2026-04-03
+updated: 2026-04-10
 status: active
 author: shuri
 tags:

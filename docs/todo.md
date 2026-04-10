@@ -1,7 +1,7 @@
 ---
 kanban-plugin: board
 project: ulk — AI Development Toolkit
-version: "3.0.1"
+version: "4.0.0"
 updated: 2026-04-09
 enriched: 2026-04-03
 generated-by: shuri (mode=todo)
