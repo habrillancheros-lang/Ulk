@@ -26,6 +26,42 @@ invocation: /ulk:name or "name" or "trigger phrase"
 **Champs optionnels :**
 - `memory: local` — uniquement pour les subagents `.claude/agents/` (persistent memory)
 - `isolation: worktree` — si l'agent doit travailler en worktree isolé
+- `extends:` — liste des fichiers `_shared/` dont l'agent hérite (convention documentaire, voir ci-dessous)
+
+## Convention `extends:` (documentaire)
+
+Le champ `extends:` dans le frontmatter documente de quels fichiers `_shared/` l'agent hérite ses règles et protocoles. Il est **purement documentaire** — Claude Code ne le traite pas nativement, mais il permet :
+
+1. **Lisibilité** : savoir rapidement quels protocoles un agent applique
+2. **Audit** : détecter les agents qui n'importent pas `_shared/base-rules.md` alors qu'ils le devraient
+3. **Outillage futur** : le générateur de registre peut créer une carte de dépendances
+
+```yaml
+---
+name: my-agent
+extends:
+  - _shared/base-rules.md           # Règles communes, formats, scoring
+  - _shared/update-protocol.md      # Mises à jour incrémentales spec/todo
+  - _shared/stack-detection.md      # Détection de stack (si applicable)
+  - _shared/context-protocol.md     # Passage de contexte inter-agents (orchestrateurs)
+  - _shared/cli-tools-protocol.md   # Priorité CLI > MCP (agents avec outils externes)
+  - _shared/auditor-base.md         # Template de rapport d'audit (agents d'audit)
+---
+```
+
+**Quand utiliser quoi :**
+
+| `_shared/` file | Agents concernés |
+|----------------|-----------------|
+| `base-rules.md` | Tous les agents |
+| `update-protocol.md` | Agents qui modifient spec.md/todo.md |
+| `stack-detection.md` | Agents qui analysent des projets |
+| `context-protocol.md` | Orchestrateurs et sous-agents recevant un contexte |
+| `cli-tools-protocol.md` | Agents avec outils CLI/MCP externes |
+| `auditor-base.md` | Agents qui produisent des rapports d'audit scorés |
+| `agent-teams.md` | Orchestrateurs supportant Agent Teams |
+| `memory-protocol.md` | Agents avec mémoire persistante |
+| `simplify-principles.md` | Agents avec mode simplification |
 
 ## Phase (champ obligatoire)
 
