@@ -57,16 +57,18 @@ OPT_TEAMS=false
 OPT_ADDY=false
 OPT_A11Y=false
 OPT_MEMORY=false
+OPT_OBSIDIAN=false
 OPT_DRY=false
 MODE=install
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --with-vps)         OPT_VPS=true ;;
-    --with-teams)       OPT_TEAMS=true ;;
-    --with-addy-skills) OPT_ADDY=true ;;
-    --with-a11y-skills) OPT_A11Y=true ;;
-    --with-memory-loop) OPT_MEMORY=true ;;
+    --with-vps)             OPT_VPS=true ;;
+    --with-teams)           OPT_TEAMS=true ;;
+    --with-addy-skills)     OPT_ADDY=true ;;
+    --with-a11y-skills)     OPT_A11Y=true ;;
+    --with-memory-loop)     OPT_MEMORY=true ;;
+    --with-obsidian-skills) OPT_OBSIDIAN=true ;;
     --dry-run)          OPT_DRY=true ;;
     --uninstall)        MODE=uninstall ;;
     --check)            MODE=check ;;
@@ -105,9 +107,10 @@ cmd_help() {
   printf "  ${B}Install:${NC}\n"
   printf "    ${C}--with-vps${NC}          Include VPS agents\n"
   printf "    ${C}--with-teams${NC}        Enable Agent Teams (experimental)\n"
-  printf "    ${C}--with-addy-skills${NC}  Install addyosmani community skills\n"
-  printf "    ${C}--with-a11y-skills${NC}  Install Luxembourg accessibility skills\n"
-  printf "    ${C}--with-memory-loop${NC}  Install memory loop hooks\n"
+  printf "    ${C}--with-addy-skills${NC}       Install addyosmani community skills\n"
+  printf "    ${C}--with-a11y-skills${NC}       Install Luxembourg accessibility skills\n"
+  printf "    ${C}--with-obsidian-skills${NC}   Install kepano Obsidian skills (obsidian-markdown + defuddle)\n"
+  printf "    ${C}--with-memory-loop${NC}       Install memory loop hooks\n"
   printf "    ${C}--dry-run${NC}           Simulate without making changes\n"
   echo
   printf "  ${B}Commands:${NC}\n"
@@ -244,6 +247,24 @@ cmd_install() {
     printf "  ${OK}  %-14s ${D}%s skills (RAWeb + RAAM)${NC}\n" "A11y skills" "$n_a11y"
   fi
 
+  # Kepano/Obsidian skills (obsidian-markdown + defuddle)
+  # Source: community-skills/kepano/ — MIT licence, crédits Steph Ango (kepano)
+  if [ "$OPT_OBSIDIAN" = true ]; then
+    local n_obsidian=0
+    local kepano_src="$SCRIPT_DIR/community-skills/kepano"
+    if [ -d "$kepano_src" ]; then
+      for skill_dir in "$kepano_src"/*/; do
+        [ -f "${skill_dir}SKILL.md" ] || continue
+        local name
+        name="$(basename "$skill_dir")"
+        run rm -rf "$SKILLS_DIR/kepano-$name"
+        run cp -r "$skill_dir" "$SKILLS_DIR/kepano-$name"
+        n_obsidian=$((n_obsidian + 1))
+      done
+    fi
+    printf "  ${OK}  %-14s ${D}%s skills (obsidian-markdown + defuddle)${NC}\n" "Obsidian skills" "$n_obsidian"
+  fi
+
   # Agent Teams
   if [ "$OPT_TEAMS" = true ]; then
     _enable_teams
@@ -278,6 +299,11 @@ cmd_install() {
     printf "  ${OK}  A11y skills    included (RAWeb + RAAM)\n"
   else
     printf "  ${WARN}  A11y skills    ${D}skipped  (--with-a11y-skills)${NC}\n"
+  fi
+  if [ "$OPT_OBSIDIAN" = true ]; then
+    printf "  ${OK}  Obsidian skills included (obsidian-markdown + defuddle)\n"
+  else
+    printf "  ${WARN}  Obsidian skills ${D}skipped  (--with-obsidian-skills)${NC}\n"
   fi
   if [ "$OPT_MEMORY" = true ]; then
     printf "  ${OK}  Memory loop    hooks installed\n"
