@@ -9,16 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **CLI Go — Charmbracelet TUI** — Réécriture des scripts shell en binaire Go unique `bin/ulk`
-  - `ulk install` — installeur avec spinner Bubbles + table stats Lip Gloss
-  - `ulk uninstall` — désinstalleur avec confirmation interactive via Huh
-  - `ulk check` — diagnostic CLI/Skills avec table Bubbles + parsing JSON natif (plus besoin de `jq`)
-  - `ulk verify` — 9 vérifications d'installation avec rapport pass/fail structuré (Log)
-  - Shell wrappers rétrocompatibles (`./install.sh`, `./uninstall.sh`, etc.)
-  - Cross-compilation `make -C cmd/ulk cross` : darwin-arm64/amd64 + linux-amd64/arm64
-  - `demo.tape` — script VHS pour générer le GIF de démo (`vhs demo.tape`)
-  - Binaires pré-compilés (~4.5 MB) disponibles sur GitHub Releases
-  - `install-remote.sh` télécharge le binaire natif ou compile depuis les sources si Go disponible
+- **install.sh v5 — Pure Bash** — Installateur unifié zero-dépendance
+  - `./install.sh` — installation avec rapport coloré (NO_COLOR aware)
+  - `./install.sh --uninstall` — désinstallation (remplace `uninstall.sh`)
+  - `./install.sh --check` — diagnostic CLI/Skills via `tools/cli-registry.json` (python3 natif, plus besoin de `jq`)
+  - `./install.sh --verify` — 6 vérifications d'installation avec rapport pass/fail
+  - `./install.sh --dry-run` — simulation sans modification
+  - `./install.sh --with-teams/vps/addy-skills/memory-loop` — options d'installation
+  - Wrappers rétrocompatibles : `uninstall.sh`, `tools/check-tools.sh`, `diagnostic-skills.sh`
+  - `install-remote.sh` simplifié : download tarball + exécute `install.sh`
 
 - **CLIG compliance** — Conformité clig.dev sur tous les scripts shell
   - Support `NO_COLOR`, `TERM=dumb`, non-TTY, `--no-color`
