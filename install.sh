@@ -411,57 +411,9 @@ cmd_check() {
 
   local registry="$SCRIPT_DIR/tools/cli-registry.json"
 
-  if [ -f "$registry" ] && command -v python3 >/dev/null 2>&1; then
-    python3 - "$registry" "${NO_COLOR+x}" <<'PY'
-import json, sys, subprocess, os
-
-path = sys.argv[1]
-no_color = len(sys.argv) > 2 or os.environ.get("NO_COLOR") or os.environ.get("TERM") == "dumb"
-
-G = "" if no_color else "\033[0;32m"
-Y = "" if no_color else "\033[0;33m"
-R = "" if no_color else "\033[0;31m"
-D = "" if no_color else "\033[2m"
-B = "" if no_color else "\033[1m"
-NC = "" if no_color else "\033[0m"
-
-tools = json.load(open(path)).get("tools", [])
-ok_n = 0
-
-for t in tools:
-    cmd = t.get("command")
-    if not cmd:
-        continue  # MCP-only, skip
-    name  = t.get("name", cmd)
-    check = t.get("check", f"{cmd} --version")
-    prio  = t.get("priority", "optional")
-
-    try:
-        r = subprocess.run(check, shell=True, capture_output=True, text=True, timeout=3)
-        available = r.returncode == 0
-    except subprocess.TimeoutExpired:
-        available = False
-
-    if available:
-        ver = (r.stdout.strip() or r.stderr.strip()).split("\n")[0][:28]
-        mark = f"{G}✓{NC}"
-        ok_n += 1
-    else:
-        ver = "not installed"
-        mark = f"{R}✗{NC}" if prio == "essential" else f"{Y}○{NC}"
-        install = t.get("install", {})
-        hint = install.get("global") or install.get("macos") or ""
-        if hint:
-            ver = f"not installed  {D}install: {hint}{NC}"
-
-    print(f"  {mark}  {cmd:<20} {D}{ver}{NC}")
-
-print()
-
-# Score
-total = sum(1 for t in tools if t.get("command"))
-print(f"  {G if ok_n == total else Y}{ok_n}/{total}{NC} tools available")
-PY
+  local check_script="$SCRIPT_DIR/tools/check-tools.py"
+  if [ -f "$registry" ] && command -v python3 >/dev/null 2>&1 && [ -f "$check_script" ]; then
+    python3 "$check_script" "$registry" ${NO_COLOR+--no-color}
   else
     # Minimal fallback without python3 or registry
     printf "  ${B}Key tools:${NC}\n"

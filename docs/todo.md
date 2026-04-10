@@ -10,7 +10,6 @@ spec: docs/spec.md
 
 ## Backlog
 
-- [ ] #ULK-053 [P2] Extraire Python inline de `install.sh` — déplacer le bloc `<<'PY'` (cmd_check) dans `tools/check-tools.py`, appel externe depuis Bash, testable séparément #refactor #shell #effort-S
 - [ ] #ULK-054 [P3] Tests scripts shell — `bats-core` sur `install.sh` (5 modes), `node:test` sur `cheatheet/*.cjs`, CI coverage Bash #tests #effort-M
 - [ ] #ULK-047 [P2] Intégrer kepano/obsidian-skills — flag `./install.sh --with-obsidian-skills` (pattern community-skills existant), ship `obsidian-markdown` + `defuddle` par défaut, refactor agent 39 (obsidian-vault) pour déléguer formatting wiki/frontmatter aux skills kepano, brancher `defuddle` dans shuri (01) et strange (16), PoC `obsidian-bases` gated derrière flag pour lovecraft (47) memory loop, guide `docs/guides/obsidian-skills-integration.md`. NE PAS remplacer Monoboard Kanban (phase 2 ultérieure). Licence MIT, créditer kepano dans site/. Branche: `claude/review-obsidian-skills-G5TQY` #skills #obsidian #integration #effort-L
 - [ ] #ULK-046 [P3] Monoboard event-driven — hooks PostToolUse + tools/monoboard-watcher.js + .events.jsonl + règles webhook (CI/VPS). Inspiré agenthub event-bus, zero broker (filesystem only) #hooks #experimental #effort-L
@@ -28,6 +27,7 @@ spec: docs/spec.md
 
 ## Done
 
+- [x] #ULK-053 [P2] Extraire Python inline de `install.sh` — `tools/check-tools.py` standalone, appel externe depuis `cmd_check()` <!--done:2026-04-10-->
 - [x] #ULK-055 [P3] CHANGELOG breaking changes explicites — sections Migration/Breaking Changes pour v1.9.2, v2.0.0, v3.0.0, v4.0.0 <!--done:2026-04-10-->
 - [x] #ULK-052 [P2] Version schizophrène — `install.sh` lit `package.json`, fix symlink crash, `v4.0.1` partout <!--done:2026-04-10-->
 - [x] #ULK-044 [P1] Agent Registry auto-généré — `cheatheet/generate-registry.cjs` → `agents/registry.json` + `registry.md`, `_shared/discovery-protocol.md`, refonte Bruce (1302 → 848 lignes, -35%) <!--done:2026-04-09-->
