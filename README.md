@@ -23,12 +23,23 @@ curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | ba
 Ou depuis le dépôt cloné :
 
 ```bash
-./install.sh                          # Installation de base
+./install.sh                          # Installation de base (compile bin/ulk si Go présent)
 ./install.sh --with-vps               # + agents VPS
-./install.sh --with-addy-skills       # + checklists addyosmani
+./install.sh --with-teams             # + Agent Teams
 ```
 
 Mise à jour : `git pull && ./install.sh` — Désinstallation : `./uninstall.sh`
+
+### CLI Go (v4+)
+
+```bash
+bin/ulk install   # Installeur TUI (Charmbracelet)
+bin/ulk check     # Diagnostic CLI + Skills
+bin/ulk verify    # Vérification installation
+bin/ulk uninstall # Désinstallation interactive
+```
+
+Binaires pré-compilés disponibles sur [GitHub Releases](https://github.com/izo/ulk/releases).
 
 ## Par où commencer
 
