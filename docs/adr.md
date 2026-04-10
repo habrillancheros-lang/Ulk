@@ -1,3 +1,12 @@
+---
+title: "Architecture Decision Records — ulk"
+type: adr
+category: docs
+date: 2026-04-10
+tags: [adr, architecture, decisions]
+status: active
+---
+
 # Architecture Decision Records — ulk
 
 Décisions architecturales documentées : pourquoi chaque choix structurant a été fait.

@@ -1,3 +1,12 @@
+---
+title: "Glossaire ulk"
+type: glossaire
+category: docs
+date: 2026-04-10
+tags: [glossaire, terminologie]
+status: active
+---
+
 # Glossaire ulk
 
 ## Agents principaux

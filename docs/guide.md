@@ -1,3 +1,12 @@
+---
+title: "Guide ulk"
+type: guide
+category: docs
+date: 2026-04-10
+tags: [guide, getting-started, installation]
+status: active
+---
+
 # Guide ulk
 
 ## Démarrage rapide

@@ -1,3 +1,12 @@
+---
+title: "Documentation ulk"
+type: readme
+category: meta
+date: 2026-04-10
+tags: [index, navigation]
+status: active
+---
+
 # Documentation ulk
 
 | Fichier | Pour qui | Contenu |
