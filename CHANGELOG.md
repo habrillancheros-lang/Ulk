@@ -17,6 +17,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [4.0.0] - 2026-04-10
 
+### Breaking Changes
+
+- **`install.sh` interface redesigned** — Le script `install.sh` est réécrit en Bash pur. Les arguments et comportements changent :
+  - `--check-tools` → remplacé par `--check` (l'ancien flag n'existe plus)
+  - `--with-community-skills` → remplacé par `--with-addy-skills` (plus précis)
+  - `--with-obsidian-skills` — nouveau flag, non présent en v3.x
+- **Agent 47 renommé** : `obsidian-doc` → `lovecraft` — l'invocation `/ulk:obsidian-doc` ne fonctionne plus
+- **Commande `uninstall.sh`** — reste fonctionnelle mais est désormais un wrapper ; utiliser `./install.sh --uninstall`
+
+### Migration depuis v3.x
+
+```bash
+# Mettre à jour l'installation
+git pull
+./install.sh
+
+# Si vous utilisiez --check-tools
+./install.sh --check      # remplace --check-tools
+
+# Si vous utilisiez /ulk:obsidian-doc
+# Utiliser désormais :
+/ulk:lovecraft
+```
+
 ### Added
 
 - **install.sh v5 — Pure Bash** — Installateur unifié zero-dépendance
@@ -164,6 +188,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Agent renamed**: C3PO → Bruce — the Viking dog becomes the main orchestrator
 - **Godspeed demoted**: Now a diagnostic sub-agent called by Bruce automatically
 - **Agent consolidation**: Niche agents removed, unified agents introduced
+
+### Migration depuis v2.x
+
+```bash
+# Mettre à jour l'installation
+git pull
+./install.sh
+
+# L'agent d'entrée change
+# Avant (v2.x) :
+/ulk:agents:godspeed   # ou /ulk:agents:c3po
+
+# Après (v3.x) :
+/ulk:agents:bruce      # nouveau point d'entrée principal
+
+# Les agents supprimés/consolidés :
+# - c3po.md → renommé bruce.md (symlink cassé à supprimer manuellement)
+# - Agents niche supprimés : beetlejuice intégré dans bifrost
+```
 
 ### Added
 
@@ -321,14 +364,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated all 50+ agent markdown files with new invocations
 - Updated CLAUDE.md, README.md with new project name
 
-### Migration
+### Migration depuis v1.x (Woodman)
 
-Old installations will be automatically cleaned up when running the new installer.
+Les anciennes installations Woodman sont automatiquement nettoyées par le nouvel installateur.
 
 ```bash
-# New installation command
+# Désinstaller l'ancienne version (Woodman)
+# Supprimer manuellement les anciennes commandes si elles existent :
+rm -f ~/.claude/commands/woodman* ~/.claude/commands/wm*
+
+# Installer ulk
 curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash
+
+# Mettre à jour toutes les invocations dans vos projets
+# Avant (v1.x) :
+/woodman:agents:godspeed
+/wm:agents:bruce
+
+# Après (v2.x) :
+/ulk:agents:godspeed
+/ulk:agents:bruce
 ```
+
+> Note: Les noms d'agents eux-mêmes n'ont pas changé, seul le préfixe `/ulk:` remplace `/woodman:` et `/wm:`.
 
 ---
 
@@ -451,6 +509,28 @@ curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | ba
 - Have a PM that orchestrates everything for you
 
 ## [1.9.2] - 2026-01-26
+
+### Breaking Changes
+
+- **Structure /docs standardisée** — Les rapports d'agents sont maintenant dans des sous-dossiers organisés (plus de fichiers à la racine de `docs/`)
+  - `docs/audits/` — Tous les rapports d'audit
+  - `docs/reports/` — Outputs orchestrateurs
+  - `docs/imports/` — Imports externes (Notion)
+  - `docs/communications/` — Outputs brigitte
+
+### Migration depuis v1.9.1
+
+```bash
+# Créer les nouveaux sous-dossiers
+mkdir -p docs/audits docs/reports docs/imports docs/communications
+
+# Déplacer les anciens rapports
+mv docs/audit-*.md docs/audits/ 2>/dev/null || true
+mv docs/update-*.md docs/communications/ 2>/dev/null || true
+mv docs/spec_notion.md docs/imports/ 2>/dev/null || true
+mv docs/todo_notion.md docs/imports/ 2>/dev/null || true
+mv docs/.notion-import-meta.json docs/imports/ 2>/dev/null || true
+```
 
 ### Changed
 
