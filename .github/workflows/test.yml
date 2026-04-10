@@ -1,0 +1,37 @@
+name: Test & Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Build @ulk/core
+        working-directory: packages/core
+        run: npm install && npm run build
+
+      - name: Test @ulk/core
+        working-directory: packages/core
+        run: npm test
+
+      - name: Test @ulk/sdk
+        working-directory: packages/ulk-sdk
+        run: node --test tests/*.test.js
+
+      - name: Test status-board
+        working-directory: packages/status-board
+        run: node --test tests/*.test.js
+
+      - name: Typecheck @ulk/core
+        working-directory: packages/core
+        run: npx tsc --noEmit
