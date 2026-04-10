@@ -35,6 +35,7 @@ enum AppConstants {
 
     enum Paths {
         static let agentsDirectory = "agents"
+        static let registryJSON = "agents/registry.json"
         static let installScript = "install.sh"
         static let claudeCommandsDir = ".claude/commands"
         static let ulkCommandsDir = ".claude/commands/ulk"
@@ -72,10 +73,20 @@ enum AppConstants {
         static let frontmatterDelimiter = "---"
         static let excludedNames: Set<String> = ["readme", "claude", "_shared"]
 
-        /// Map of subdirectory names to agent categories for repository agents.
+        /// Subdirectories scanned when registry.json is absent (Markdown fallback).
         static let repoSubdirs: [(String, AgentCategory)] = [
-            ("10-analyze", .analyzer),
-            ("15-frontend", .specialist),
+            ("orchestrators", .orchestrator),
+            ("docs", .workflow),
+            ("audit", .auditor),
+            ("session", .workflow),
+            ("specials", .specialist),
+            ("analyze", .analyzer),
+            ("deploy", .deploy),
+            ("test", .test),
+            ("frontend", .specialist),
+            ("mobile", .specialist),
+            ("sync", .specialist),
+            ("vps", .vps),
         ]
 
         /// Map of subdirectory names to categories for installed commands.

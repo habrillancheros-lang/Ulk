@@ -45,26 +45,32 @@ struct Agent: Identifiable, Hashable {
 
     // swiftlint:disable:next line_length
     private static let iconMap: [String: String] = [
-        // Entry Points
+        // Orchestrators
         "godspeed": "bolt.circle.fill", "bruce": "pawprint.fill",
-        // Workflow
-        "spec-writer": "doc.text.fill", "todo-generator": "checklist",
-        "sync-local": "arrow.triangle.2.circlepath", "task-runner": "play.circle.fill",
-        "context-generator": "text.document",
+        "blackemperor": "crown.fill", "lovecraft": "books.vertical.fill",
+        // Workflow / Session / Docs
+        "shuri": "doc.text.fill", "task-runner": "play.circle.fill",
+        "2b3": "checkmark.circle.fill", "robocop": "shield.checkered",
+        "friday": "folder.badge.questionmark", "gandalf": "brain.head.profile",
         // Auditors
-        "code-auditor": "magnifyingglass.circle.fill", "a11y-auditor": "accessibility",
+        "vision": "magnifyingglass.circle.fill", "a11y-auditor": "accessibility",
         "perf-auditor": "gauge.with.dots.needle.33percent", "frontend-qa": "checkmark.seal.fill",
         "seo-auditor": "globe", "visual-auditor": "eye.fill", "backoffice-auditor": "tablecells.fill",
+        "sargeras": "eye.trianglebadge.exclamationmark",
         // Specialists
-        "robocop": "shield.checkered", "documentalist": "folder.fill",
-        "brique": "square.grid.2x2.fill", "code-simplifier": "scissors",
-        "blackemperor": "crown.fill", "notion-importer": "square.and.arrow.down.fill",
+        "rodin": "bubble.left.and.text.bubble.right.fill",
+        "brique": "square.grid.2x2.fill", "strange": "arrow.triangle.turn.up.right.diamond.fill",
         "brigitte": "bubble.left.and.bubble.right.fill", "picsou": "dollarsign.circle.fill",
         "steve": "apple.logo", "svg-analyzer": "photo.artframe",
         "ranma": "arrow.right.arrow.left", "pencil-generator": "pencil.and.outline",
-        "gandalf": "brain.head.profile", "marketing-maestro": "megaphone.fill",
-        "beetlejuice": "text.badge.checkmark", "sensei": "graduationcap.fill",
-        "astride": "theatermask.and.paintbrush.fill",
+        "marketing-maestro": "megaphone.fill", "sensei": "graduationcap.fill",
+        "astride": "theatermask.and.paintbrush.fill", "agamotto": "clock.arrow.trianglehead.counterclockwise.rotate.90",
+        "amiral": "flag.fill", "bifrost": "arrow.left.arrow.right.circle.fill",
+        "claude-md-optimizer": "doc.badge.gearshape", "project-decomposer": "list.bullet.indent",
+        "tools-checker": "wrench.and.screwdriver", "cutkiller": "scissors.circle.fill",
+        "tony": "hammer.fill", "happy": "wand.and.stars",
+        // Mobile
+        "fluke": "antenna.radiowaves.left.and.right", "obsidian-vault": "diamond.fill",
         // Stack Analyzers
         "analyze-astro": "sparkles", "analyze-next": "arrowshape.right.fill",
         "analyze-nuxt": "leaf.fill", "analyze-spip": "globe.europe.africa.fill",
@@ -94,7 +100,7 @@ enum AgentModel: String {
 }
 
 enum AgentCategory: String, CaseIterable, Identifiable {
-    case entryPoint = "Entry Points"
+    case orchestrator = "Orchestrators"
     case workflow = "Workflow"
     case auditor = "Auditors"
     case specialist = "Specialists"
@@ -107,7 +113,7 @@ enum AgentCategory: String, CaseIterable, Identifiable {
 
     var iconName: String {
         switch self {
-        case .entryPoint: return "star.fill"
+        case .orchestrator: return "star.fill"
         case .workflow: return "arrow.triangle.branch"
         case .auditor: return "magnifyingglass"
         case .specialist: return "wrench.and.screwdriver.fill"
@@ -115,6 +121,21 @@ enum AgentCategory: String, CaseIterable, Identifiable {
         case .deploy: return "icloud.and.arrow.up.fill"
         case .test: return "testtube.2"
         case .vps: return "server.rack"
+        }
+    }
+
+    /// Maps registry.json category strings to UI categories.
+    static func fromRegistry(_ category: String) -> AgentCategory {
+        switch category {
+        case "orchestrators":                           return .orchestrator
+        case "audit":                                   return .auditor
+        case "docs", "session":                         return .workflow
+        case "specials", "sync", "mobile", "frontend": return .specialist
+        case "analyze":                                 return .analyzer
+        case "deploy":                                  return .deploy
+        case "test":                                    return .test
+        case "vps":                                     return .vps
+        default:                                        return .specialist
         }
     }
 }

@@ -58,13 +58,13 @@ final class AgentParserTests: XCTestCase {
 
         let bruce = agents.first { $0.id == "bruce" }
         XCTAssertNotNil(bruce)
-        XCTAssertEqual(bruce?.category, .entryPoint)
+        XCTAssertEqual(bruce?.category, .orchestrator)
         XCTAssertEqual(bruce?.source, .repository)
     }
 
     func testAgentCategorization() {
-        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "bruce", num: 25))?.category, .entryPoint)
-        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "godspeed", num: 0))?.category, .entryPoint)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "bruce", num: 25))?.category, .orchestrator)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "godspeed", num: 0))?.category, .orchestrator)
     }
 
     func testAuditorCategorization() {
@@ -85,8 +85,12 @@ final class AgentParserTests: XCTestCase {
     func testSpecialistCategorization() {
         XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "robocop", num: 11))?.category, .specialist)
         XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "brique", num: 14))?.category, .specialist)
-        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "blackemperor", num: 18))?.category, .specialist)
         XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "sensei", num: 38))?.category, .specialist)
+    }
+
+    func testOrchestratorCategorization() {
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "blackemperor", num: 18))?.category, .orchestrator)
+        XCTAssertEqual(AgentParser.parseAgentFile(makeTempAgent(name: "lovecraft", num: 47))?.category, .orchestrator)
     }
 
     // MARK: - Name-based categorization (deploy, test, vps, analyzer)

@@ -46,16 +46,19 @@ struct AgentParser {
         return sortAgents(Array(agentsByID.values))
     }
 
-    // MARK: - Repository loading (agents/)
+    // MARK: - Repository loading (registry-first, Markdown fallback)
 
     static func loadFromRepository(_ repositoryRoot: URL) -> [Agent] {
-        let agentsDir = repositoryRoot.appendingPathComponent(AppConstants.Paths.agentsDirectory)
+        // Primary: read pre-generated agents/registry.json (zero Markdown parsing)
+        let fromRegistry = RegistryLoader.load(from: repositoryRoot)
+        if !fromRegistry.isEmpty { return fromRegistry }
 
+        // Fallback: scan Markdown files when registry.json is absent
+        let agentsDir = repositoryRoot.appendingPathComponent(AppConstants.Paths.agentsDirectory)
         var agents = parseDirectory(agentsDir, category: nil, source: .repository)
         for (name, category) in AppConstants.Parser.repoSubdirs {
             agents += parseDirectory(agentsDir.appendingPathComponent(name), category: category, source: .repository)
         }
-
         return agents
     }
 
@@ -170,7 +173,9 @@ struct AgentParser {
     }
 
     private static func categorize(filename: String, name: String) -> AgentCategory {
-        if name == "bruce" || name == "godspeed" { return .entryPoint }
+        if name == "bruce" || name == "godspeed" || name == "blackemperor" || name == "lovecraft" {
+            return .orchestrator
+        }
         if name.hasSuffix("-vps") { return .vps }
         if name.hasPrefix("deploy-") { return .deploy }
         if name.hasPrefix("test-") { return .test }
@@ -178,7 +183,7 @@ struct AgentParser {
         let prefix = filename.prefix(while: { $0.isNumber })
         if let num = Int(prefix) {
             switch num {
-            case 0...4, 9: return .workflow
+            case 0...4, 9, 25: return .workflow
             case 5...8, 16, 32, 35, 39: return .auditor
             default: return .specialist
             }
