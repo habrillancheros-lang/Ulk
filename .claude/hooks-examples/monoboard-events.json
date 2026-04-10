@@ -1,0 +1,97 @@
+{
+  "_comment": "Monoboard Event-Driven hooks for ulk (ULK-046). Copy the 'hooks' block into your ~/.claude/settings.json to activate. Events are written to .events.jsonl (filesystem-only, zero broker). See tools/monoboard-watcher.js for the event bus implementation.",
+  "_install": "Manual merge required into ~/.claude/settings.json. Run: node tools/monoboard-watcher.cjs help",
+  "_architecture": "Zero-broker, filesystem-only event bus. .events.jsonl is append-only. Consumers poll the file or use `tail` for streaming. No external dependencies.",
+
+  "hooks": {
+
+    "PostToolUse": [
+      {
+        "_comment": "Detect task completions in todo.md edits. When a task is marked [x], emit task.completed event.",
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"${CLAUDE_TOOL_INPUT:-}\" | grep -q 'todo.md'; then DONE=$(echo \"${CLAUDE_TOOL_INPUT:-}\" | grep '\\[x\\].*#ULK-' | grep -o '#ULK-[0-9]*[a-z]*' | head -1); if [ -n \"$DONE\" ]; then node tools/monoboard-watcher.cjs emit task.completed task_id=\"$DONE\" source=PostToolUse 2>/dev/null || true; fi; fi"
+          }
+        ]
+      },
+      {
+        "_comment": "Detect git commits. When a Bash tool call includes 'git commit', emit commit.created event.",
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"${CLAUDE_TOOL_INPUT:-}\" | grep -q 'git commit'; then HASH=$(git rev-parse --short HEAD 2>/dev/null || echo 'unknown'); node tools/monoboard-watcher.cjs emit commit.created git_hash=\"$HASH\" source=PostToolUse 2>/dev/null || true; fi"
+          }
+        ]
+      }
+    ],
+
+    "SessionStart": [
+      {
+        "_comment": "Emit session.started event and show recent Monoboard activity.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f tools/monoboard-watcher.js ]; then node tools/monoboard-watcher.cjs emit session.started source=hook 2>/dev/null || true; EVENTS=$(wc -l < .events.jsonl 2>/dev/null || echo 0); echo \"📊 Monoboard: $EVENTS events tracked (.events.jsonl)\"; fi"
+          }
+        ]
+      }
+    ],
+
+    "Stop": [
+      {
+        "_comment": "Emit session.ended event on session close.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f tools/monoboard-watcher.js ]; then node tools/monoboard-watcher.cjs emit session.ended source=hook 2>/dev/null || true; fi"
+          }
+        ]
+      }
+    ]
+  },
+
+  "_webhook_rules": {
+    "_comment": "Future: webhook integration for CI/VPS. Poll .events.jsonl for new events and forward to webhook endpoints. Example cron: */5 * * * * node tools/monoboard-watcher.cjs replay ci | curl -X POST $WEBHOOK_URL -d @-",
+
+    "ci_trigger": {
+      "event_types": ["task.completed", "commit.created"],
+      "condition": "payload.git_branch === 'main'",
+      "action": "POST to CI webhook URL",
+      "example": "curl -X POST $CI_WEBHOOK -H 'Content-Type: application/json' -d @.events.jsonl"
+    },
+
+    "vps_deploy": {
+      "event_types": ["ci.passed"],
+      "condition": "payload.pipeline === 'deploy'",
+      "action": "SSH to VPS and pull",
+      "example": "ssh $VPS_HOST 'cd /app && git pull && pm2 restart all'"
+    }
+  },
+
+  "_event_format": {
+    "_comment": "All events follow this schema. See tools/monoboard-watcher.js for createEvent().",
+    "schema": {
+      "id": "evt_<timestamp>_<random5> — unique event ID",
+      "type": "dot-separated event type (e.g. task.completed)",
+      "ts": "ISO 8601 timestamp",
+      "project": "project name from package.json",
+      "payload": "event-specific data (task_id, git_hash, etc.)"
+    },
+    "example": {
+      "id": "evt_1744300000000_a1b2c",
+      "type": "task.completed",
+      "ts": "2026-04-10T12:00:00.000Z",
+      "project": "ulk",
+      "payload": {
+        "task_id": "ULK-046",
+        "task_title": "Monoboard event-driven",
+        "source": "PostToolUse"
+      }
+    }
+  }
+}

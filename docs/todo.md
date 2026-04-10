@@ -10,7 +10,6 @@ spec: docs/spec.md
 
 ## Backlog
 
-- [ ] #ULK-046 [P3] Monoboard event-driven — hooks PostToolUse + tools/monoboard-watcher.js + .events.jsonl + règles webhook (CI/VPS). Inspiré agenthub event-bus, zero broker (filesystem only) #hooks #experimental #effort-L
 
 ## Todo
 - [ ] #ULK-041b [P3] App macOS SwiftUI (34 fichiers Swift) — débloquer : xcodegen + build Xcode, puis ship TestFlight #native #effort-M
@@ -23,6 +22,7 @@ spec: docs/spec.md
 
 ## Done
 
+- [x] #ULK-046 [P3] Monoboard event-driven — `monoboard-watcher.cjs` (emit/status/tail/replay), `.events.jsonl` append-only, hooks PostToolUse/SessionStart/Stop <!--done:2026-04-10-->
 - [x] #ULK-047 [P2] Intégrer kepano/obsidian-skills — flag `--with-obsidian-skills`, skills obsidian-markdown + defuddle, guide docs/guides/, crédits site/ <!--done:2026-04-10-->
 - [x] #ULK-041 [P3] Bridge JS↔Swift — RegistryLoader.swift lit registry.json (Codable, zéro Markdown parsing), AgentCategory aligné sur registry, fallback Markdown, 72 agents chargés <!--done:2026-04-10-->
 - [x] #ULK-054 [P3] Tests scripts shell — `tests/install.bats` (9 cas), `tests/cheatheet.test.mjs` (17 tests 100%), CI job test-shell <!--done:2026-04-10-->

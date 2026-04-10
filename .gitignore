@@ -53,3 +53,7 @@ DerivedData/
 !default.pbxuser
 !default.perspectivev3
 .superpowers/
+
+# Monoboard event bus (ULK-046) — local only, not committed
+.events.jsonl
+.tmp-*
