@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`generate-commands.cjs`** — l'alias de commande dérive désormais du champ `name:` du frontmatter (source de vérité) plutôt que du nom de fichier. Fallback sur `stripNumber(filename)` si absent — aucune régression.
 - **`47-obsidian-doc.md` → `47-lovecraft.md`** — nom de fichier aligné sur `name: lovecraft` du frontmatter ; `/ulk:lovecraft` fonctionne désormais correctement.
 - **`site/index.html`** — `agentFileMap` mis à jour avec le nouveau chemin `47-lovecraft.md`.
+- **Version schizophrène** — `install.sh` lit désormais la version depuis `package.json` (source de vérité unique) au lieu du `VERSION="4.0.0"` hardcodé. `package.json` aligné sur `4.0.1`.
+- **`install.sh` symlink crash** — `cp` échouait avec code 1 sur les subagents symlinked (macOS "identical file" error) + `set -e` tuait le script avant l'écriture de `.version`. Fix : `rm -f` avant `cp`.
 
 ## [4.0.0] - 2026-04-10
 

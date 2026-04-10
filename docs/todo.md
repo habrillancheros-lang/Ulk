@@ -9,7 +9,7 @@ spec: docs/spec.md
 ---
 
 ## Backlog
-- [ ] #ULK-052 [P2] Version schizophrène — aligner `package.json` (3.0.1) et `install.sh` (4.0.0) sur source de vérité unique, lire la version depuis `package.json` dans le script Bash #quality #effort-XS
+
 - [ ] #ULK-053 [P2] Extraire Python inline de `install.sh` — déplacer le bloc `<<'PY'` (cmd_check) dans `tools/check-tools.py`, appel externe depuis Bash, testable séparément #refactor #shell #effort-S
 - [ ] #ULK-054 [P3] Tests scripts shell — `bats-core` sur `install.sh` (5 modes), `node:test` sur `cheatheet/*.cjs`, CI coverage Bash #tests #effort-M
 - [ ] #ULK-055 [P3] CHANGELOG breaking changes explicites — documenter ce qui casse entre versions majeures (section "Migration" ou "Breaking changes" par release) #docs #effort-XS
@@ -29,6 +29,7 @@ spec: docs/spec.md
 
 ## Done
 
+- [x] #ULK-052 [P2] Version schizophrène — `install.sh` lit `package.json`, fix symlink crash, `v4.0.1` partout <!--done:2026-04-10-->
 - [x] #ULK-044 [P1] Agent Registry auto-généré — `cheatheet/generate-registry.cjs` → `agents/registry.json` + `registry.md`, `_shared/discovery-protocol.md`, refonte Bruce (1302 → 848 lignes, -35%) <!--done:2026-04-09-->
 - [x] #ULK-048 [P2] Intégrer addyosmani/agent-skills — checklists dans `_shared/checklists/`, grille 6 phases + `phase:` frontmatter sur 71 agents, enrichissement `/simplify`, flag `--with-addy-skills` <!--done:2026-04-09-->
 - [x] #ULK-043 [P3] Dashboard local status-board v2 — section AGENTS, @ulk/sdk integration #packages #effort-XL <!--done:2026-04-04-->

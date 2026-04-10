@@ -20,7 +20,6 @@ set -e
 
 # ── Version ────────────────────────────────────────────────────────────────────
 
-VERSION="4.0.0"
 REPO="izo/ulk"
 
 # ── Colors ─────────────────────────────────────────────────────────────────────
@@ -40,6 +39,11 @@ setup_colors
 # ── Paths ──────────────────────────────────────────────────────────────────────
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# Read version from package.json (single source of truth)
+VERSION="$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$SCRIPT_DIR/package.json")"
+[ -z "$VERSION" ] && VERSION="0.0.0"
+
 CLAUDE_DIR="$HOME/.claude"
 COMMANDS_DIR="$CLAUDE_DIR/commands"
 AGENTS_DIR="$CLAUDE_DIR/agents"
@@ -172,7 +176,9 @@ cmd_install() {
   if [ -d "$SCRIPT_DIR/.claude/agents" ]; then
     for f in "$SCRIPT_DIR/.claude/agents"/*.md; do
       [ -f "$f" ] || continue
-      run cp "$f" "$AGENTS_DIR/ulk-$(basename "$f")"
+      local dest="$AGENTS_DIR/ulk-$(basename "$f")"
+      { [ -e "$dest" ] || [ -L "$dest" ]; } && run rm -f "$dest"
+      run cp "$f" "$dest"
       n_agents=$((n_agents + 1))
     done
   fi
