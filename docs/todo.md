@@ -10,21 +10,22 @@ spec: docs/spec.md
 
 ## Backlog
 
-- [ ] #ULK-047 [P2] Intégrer kepano/obsidian-skills — flag `./install.sh --with-obsidian-skills` (pattern community-skills existant), ship `obsidian-markdown` + `defuddle` par défaut, refactor agent 39 (obsidian-vault) pour déléguer formatting wiki/frontmatter aux skills kepano, brancher `defuddle` dans shuri (01) et strange (16), PoC `obsidian-bases` gated derrière flag pour lovecraft (47) memory loop, guide `docs/guides/obsidian-skills-integration.md`. NE PAS remplacer Monoboard Kanban (phase 2 ultérieure). Licence MIT, créditer kepano dans site/. Branche: `claude/review-obsidian-skills-G5TQY` #skills #obsidian #integration #effort-L
+- [~] #ULK-047 [P2] Intégrer kepano/obsidian-skills
+  > 🔄 **En cours** depuis 2026-04-10 — flag `./install.sh --with-obsidian-skills` (pattern community-skills existant), ship `obsidian-markdown` + `defuddle` par défaut, refactor agent 39 (obsidian-vault) pour déléguer formatting wiki/frontmatter aux skills kepano, brancher `defuddle` dans shuri (01) et strange (16), PoC `obsidian-bases` gated derrière flag pour lovecraft (47) memory loop, guide `docs/guides/obsidian-skills-integration.md`. NE PAS remplacer Monoboard Kanban (phase 2 ultérieure). Licence MIT, créditer kepano dans site/. Branche: `claude/review-obsidian-skills-G5TQY` #skills #obsidian #integration #effort-L
 - [ ] #ULK-046 [P3] Monoboard event-driven — hooks PostToolUse + tools/monoboard-watcher.js + .events.jsonl + règles webhook (CI/VPS). Inspiré agenthub event-bus, zero broker (filesystem only) #hooks #experimental #effort-L
 
 ## Todo
-- [ ] #ULK-041 [P3] Bridge JS↔Swift finalisé — schemas + implémentation #native #effort-XXL
+- [ ] #ULK-041b [P3] App macOS SwiftUI (34 fichiers Swift) — débloquer : xcodegen + build Xcode, puis ship TestFlight #native #effort-M
 
 ## In Progress
 
 ## Blocked
 
 - [ ] #ULK-042 [P3] Nested Agent Teams — bloqué sur limitation Claude Code (teammates cannot spawn teammates) #experimental #effort-L
-- [ ] #ULK-041b [P3] App macOS SwiftUI (34 fichiers Swift) — bloqué sur bridge JS↔Swift (ULK-041) #native #effort-XXL
 
 ## Done
 
+- [x] #ULK-041 [P3] Bridge JS↔Swift — RegistryLoader.swift lit registry.json (Codable, zéro Markdown parsing), AgentCategory aligné sur registry, fallback Markdown, 72 agents chargés <!--done:2026-04-10-->
 - [x] #ULK-054 [P3] Tests scripts shell — `tests/install.bats` (9 cas), `tests/cheatheet.test.mjs` (17 tests 100%), CI job test-shell <!--done:2026-04-10-->
 - [x] #ULK-045 [P2] Boilerplate audit `_shared/` — 0 n-grams dupliqués, convention `extends:` documentée, rapport boilerplate-audit-2026-04-10.md <!--done:2026-04-10-->
 - [x] #ULK-053 [P2] Extraire Python inline de `install.sh` — `tools/check-tools.py` standalone, appel externe depuis `cmd_check()` <!--done:2026-04-10-->
