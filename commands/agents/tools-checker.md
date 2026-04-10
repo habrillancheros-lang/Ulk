@@ -4,7 +4,8 @@ type: custom-command
 description: Vérifie l'état des CLI et Skills ulk installés sur la machine. Lit tools/cli-registry.json, teste chaque outil, retourne un rapport ✅/❌ avec les commandes d'installation manquantes. Utiliser pour diagnostiquer l'environnement, avant de lancer un agent qui nécessite un CLI spécifique, ou après une mise à jour ulk.
 tools: Bash, Read
 model: sonnet
-invocation: /ulk:agents:tools-checker or "check tools" or "quels cli sont installés"
+phase: review
+invocation: /ulk:tools-checker or "check tools" or "quels cli sont installés"
 ---
 
 # Agent Tools Checker (43)

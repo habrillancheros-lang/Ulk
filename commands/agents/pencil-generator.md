@@ -1,1 +1,0 @@
-../../agents/frontend/06-pencil-generator.md

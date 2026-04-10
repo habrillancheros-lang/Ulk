@@ -131,6 +131,16 @@ cmd_install() {
   printf "  ${ARR} Installing to ${D}%s/${NC}\n\n" "$ULK_DIR"
 
   local src="$SCRIPT_DIR/commands"
+
+  # Regenerate commands/ from agents/ source of truth
+  if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/cheatheet/generate-commands.cjs" ]; then
+    if [ "$OPT_DRY" = true ]; then
+      printf "  ${D}[dry-run] node cheatheet/generate-commands.cjs${NC}\n" >&2
+    else
+      node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" > /dev/null 2>&1 || true
+    fi
+  fi
+
   if [ ! -d "$src" ]; then
     printf "  ${ERR}  commands/ not found in %s\n" "$SCRIPT_DIR" >&2
     printf "  ${D}  Run from the ulk repository root.${NC}\n" >&2

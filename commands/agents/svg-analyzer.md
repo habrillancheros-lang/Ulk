@@ -1,1 +1,0 @@
-../../agents/frontend/05-svg-analyzer.md

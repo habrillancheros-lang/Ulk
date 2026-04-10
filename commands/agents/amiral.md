@@ -4,7 +4,8 @@ type: custom-command
 description: Audit de généralisabilité d'un projet — analyse code, features, état du développement, dépendances, secrets, couplages pour préparer une version autonome, open-source ou réutilisable. Génère un rapport complet et propose la création d'une branche amiral avec liste de tâches. Utiliser quand on veut diffuser, forker, nettoyer ou rendre un projet indépendant.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
-invocation: /ulk:agents:amiral or "amiral" or "généraliser" or "open-source" or "fork propre"
+phase: review
+invocation: /ulk:amiral or "amiral" or "généraliser" or "open-source" or "fork propre"
 ---
 
 # Agent Amiral ⚓

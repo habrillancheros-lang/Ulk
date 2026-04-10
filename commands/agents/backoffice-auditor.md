@@ -1,1 +1,0 @@
-../../agents/frontend/04-backoffice-auditor.md

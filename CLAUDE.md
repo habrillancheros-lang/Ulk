@@ -18,6 +18,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 node cheatheet/generate-unified-docs.js   # Generate ulk.md
 node cheatheet/generate-registry.cjs     # Regenerate agents/registry.json + registry.md
+node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (auto-run by install.sh)
 ./install.sh                              # Install agents (compile + run ulk install)
 ./install.sh --with-vps --with-teams     # With VPS + Agent Teams
 ./uninstall.sh                            # Remove installation
