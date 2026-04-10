@@ -116,6 +116,13 @@
       "installs": "N/A",
       "useful_for": ["vision", "sargeras", "2b3", "a11y-auditor", "perf-auditor", "task-runner"],
       "note": "20 design patterns (code review, simplification, testing, security, CI/CD). ulk intègre déjà les checklists et principes clés en local (_shared/). Ce plugin ajoute les skills complets en natif."
+    },
+    {
+      "id": "geoffreycrofte/luxembourg-accessibility-skillset",
+      "source": "./install.sh --with-a11y-skills",
+      "installs": "N/A",
+      "useful_for": ["sargeras", "brique", "frontend-qa", "visual-auditor"],
+      "note": "4 skills accessibilité (raweb-code, raweb-audit, raam-code, raam-audit) basés sur RAWeb 1.1 (web) et RAAM 1.1 (mobile). Inclut 136+ critères, méthodologies de test, glossaire et 30 patterns WAI-ARIA APG. Requiert jq."
     }
   ]
 }

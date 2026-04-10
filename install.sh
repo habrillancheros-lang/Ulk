@@ -7,6 +7,7 @@
 #   --with-vps          Include VPS agents
 #   --with-teams        Enable Agent Teams (experimental)
 #   --with-addy-skills  Install addyosmani community skills
+#   --with-a11y-skills  Install Luxembourg accessibility skills (RAWeb/RAAM)
 #   --with-memory-loop  Install memory loop hooks
 #   --dry-run           Simulate without making changes
 #   --uninstall         Remove ulk installation
@@ -50,6 +51,7 @@ ULK_DIR="$COMMANDS_DIR/ulk"
 OPT_VPS=false
 OPT_TEAMS=false
 OPT_ADDY=false
+OPT_A11Y=false
 OPT_MEMORY=false
 OPT_DRY=false
 MODE=install
@@ -59,6 +61,7 @@ while [ $# -gt 0 ]; do
     --with-vps)         OPT_VPS=true ;;
     --with-teams)       OPT_TEAMS=true ;;
     --with-addy-skills) OPT_ADDY=true ;;
+    --with-a11y-skills) OPT_A11Y=true ;;
     --with-memory-loop) OPT_MEMORY=true ;;
     --dry-run)          OPT_DRY=true ;;
     --uninstall)        MODE=uninstall ;;
@@ -99,6 +102,7 @@ cmd_help() {
   printf "    ${C}--with-vps${NC}          Include VPS agents\n"
   printf "    ${C}--with-teams${NC}        Enable Agent Teams (experimental)\n"
   printf "    ${C}--with-addy-skills${NC}  Install addyosmani community skills\n"
+  printf "    ${C}--with-a11y-skills${NC}  Install Luxembourg accessibility skills\n"
   printf "    ${C}--with-memory-loop${NC}  Install memory loop hooks\n"
   printf "    ${C}--dry-run${NC}           Simulate without making changes\n"
   echo
@@ -195,6 +199,35 @@ cmd_install() {
     printf "  ${OK}  %-14s ${D}%s skills${NC}\n" "Addy skills" "$n_addy"
   fi
 
+  # Luxembourg accessibility skills (RAWeb / RAAM)
+  # Source: geoffreycrofte/luxembourg-accessibility-skillset
+  if [ "$OPT_A11Y" = true ]; then
+    local n_a11y=0
+    local a11y_src="$SCRIPT_DIR/community-skills/a11y"
+    if [ -d "$a11y_src" ]; then
+      # Install skill folders (prefixed a11y-)
+      for skill_dir in "$a11y_src"/*/; do
+        [ -f "${skill_dir}SKILL.md" ] || continue
+        local name
+        name="$(basename "$skill_dir")"
+        run rm -rf "$SKILLS_DIR/a11y-$name"
+        run cp -r "$skill_dir" "$SKILLS_DIR/a11y-$name"
+        n_a11y=$((n_a11y + 1))
+      done
+      # Shared references + scripts (must be siblings for CLAUDE_SKILL_DIR/../ paths)
+      if [ -d "$a11y_src/references" ]; then
+        run rm -rf "$SKILLS_DIR/references"
+        run cp -r "$a11y_src/references" "$SKILLS_DIR/references"
+      fi
+      if [ -d "$a11y_src/scripts" ]; then
+        run rm -rf "$SKILLS_DIR/scripts"
+        run cp -r "$a11y_src/scripts" "$SKILLS_DIR/scripts"
+        run chmod +x "$SKILLS_DIR/scripts"/*.sh
+      fi
+    fi
+    printf "  ${OK}  %-14s ${D}%s skills (RAWeb + RAAM)${NC}\n" "A11y skills" "$n_a11y"
+  fi
+
   # Agent Teams
   if [ "$OPT_TEAMS" = true ]; then
     _enable_teams
@@ -224,6 +257,11 @@ cmd_install() {
     printf "  ${OK}  VPS agents     included\n"
   else
     printf "  ${WARN}  VPS agents     ${D}skipped  (--with-vps)${NC}\n"
+  fi
+  if [ "$OPT_A11Y" = true ]; then
+    printf "  ${OK}  A11y skills    included (RAWeb + RAAM)\n"
+  else
+    printf "  ${WARN}  A11y skills    ${D}skipped  (--with-a11y-skills)${NC}\n"
   fi
   if [ "$OPT_MEMORY" = true ]; then
     printf "  ${OK}  Memory loop    hooks installed\n"
@@ -322,6 +360,27 @@ cmd_uninstall() {
     removed=$((removed + 1))
   fi
 
+  # A11y skills (community)
+  local n_a11y=0
+  for d in "$SKILLS_DIR"/a11y-*/; do
+    [ -d "$d" ] || continue
+    run rm -rf "$d"
+    n_a11y=$((n_a11y + 1))
+  done
+  # Shared references/scripts installed by a11y skillset
+  if [ -d "$SKILLS_DIR/references/raweb" ] || [ -d "$SKILLS_DIR/references/raam" ]; then
+    run rm -rf "$SKILLS_DIR/references"
+    n_a11y=$((n_a11y + 1))
+  fi
+  if [ -f "$SKILLS_DIR/scripts/raweb-lookup.sh" ] || [ -f "$SKILLS_DIR/scripts/raam-lookup.sh" ]; then
+    run rm -rf "$SKILLS_DIR/scripts"
+    n_a11y=$((n_a11y + 1))
+  fi
+  if [ $n_a11y -gt 0 ]; then
+    printf "  ${OK}  Removed  ${D}a11y skills + references${NC}\n"
+    removed=$((removed + 1))
+  fi
+
   [ $removed -eq 0 ] && printf "  ${WARN}  Nothing found — ulk not installed.\n"
 
   [ "$OPT_DRY" = true ] && printf "\n  ${Y}${B}Dry-run — nothing was changed.${NC}\n"
@@ -409,7 +468,7 @@ PY
   echo
   printf "  ${C}${B}Installed skills:${NC}\n\n"
   local n=0
-  for d in "$SKILLS_DIR"/ulk-*/; do
+  for d in "$SKILLS_DIR"/ulk-*/ "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/; do
     [ -d "$d" ] || continue
     printf "  ${OK}  %s\n" "$(basename "$d")"
     n=$((n + 1))
