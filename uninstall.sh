@@ -26,6 +26,17 @@ DIM='\033[2m'
 BOLD='\033[1m'
 NC='\033[0m'
 
+# Respect NO_COLOR (https://no-color.org), TERM=dumb, non-TTY, --no-color
+_no_color=false
+[ ! -t 1 ] && _no_color=true
+[ -n "${NO_COLOR+x}" ] && _no_color=true
+[ "${TERM:-}" = "dumb" ] && _no_color=true
+for _arg in "$@"; do [ "$_arg" = "--no-color" ] && _no_color=true && break; done
+if [ "$_no_color" = "true" ]; then
+    GREEN='' YELLOW='' BLUE='' RED='' CYAN='' DIM='' BOLD='' NC=''
+fi
+unset _no_color _arg
+
 # Options
 FORCE=false
 DRY_RUN=false
@@ -37,6 +48,27 @@ for arg in "$@"; do
             ;;
         --dry-run|-n)
             DRY_RUN=true
+            ;;
+        --no-color)
+            : # already handled before arg parsing
+            ;;
+        --help|-h)
+            cat << 'EOF'
+Usage: ./uninstall.sh [OPTIONS]
+
+Options:
+  --force, -f    Supprimer sans confirmation
+  --dry-run, -n  Prévisualiser sans supprimer
+  --no-color     Désactiver les couleurs
+  --help, -h     Afficher cette aide
+
+Examples:
+  ./uninstall.sh           # Mode interactif (avec confirmation)
+  ./uninstall.sh --force   # Suppression immédiate sans confirmation
+  ./uninstall.sh --dry-run # Prévisualiser ce qui sera supprimé
+
+EOF
+            exit 0
             ;;
     esac
 done
@@ -79,7 +111,7 @@ print_item() {
     case "$status" in
         ok)      echo -e "  ${GREEN}✓${NC} $text" ;;
         warn)    echo -e "  ${YELLOW}○${NC} $text" ;;
-        error)   echo -e "  ${RED}✗${NC} $text" ;;
+        error)   echo -e "  ${RED}✗${NC} $text" >&2 ;;
         info)    echo -e "  ${BLUE}→${NC} $text" ;;
         pending) echo -e "  ${DIM}◦${NC} ${DIM}$text${NC}" ;;
         delete)  echo -e "  ${RED}−${NC} $text" ;;
@@ -90,7 +122,6 @@ print_item() {
 # Main
 # ═══════════════════════════════════════════════════════════════
 
-clear
 print_header
 
 # Mode info

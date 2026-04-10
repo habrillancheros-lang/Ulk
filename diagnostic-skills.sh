@@ -11,6 +11,41 @@ DIM='\033[2m'
 BOLD='\033[1m'
 NC='\033[0m'
 
+# Respect NO_COLOR (https://no-color.org), TERM=dumb, non-TTY, --no-color
+_no_color=false
+[ ! -t 1 ] && _no_color=true
+[ -n "${NO_COLOR+x}" ] && _no_color=true
+[ "${TERM:-}" = "dumb" ] && _no_color=true
+for _arg in "$@"; do [ "$_arg" = "--no-color" ] && _no_color=true && break; done
+if [ "$_no_color" = "true" ]; then
+    GREEN='' YELLOW='' BLUE='' RED='' CYAN='' DIM='' BOLD='' NC=''
+fi
+unset _no_color _arg
+
+# Options
+for arg in "$@"; do
+    case "$arg" in
+        --no-color)
+            : # already handled above
+            ;;
+        --help|-h)
+            cat << 'EOF'
+Usage: ./diagnostic-skills.sh [OPTIONS]
+
+Options:
+  --no-color   Désactiver les couleurs
+  --help, -h   Afficher cette aide
+
+Examples:
+  ./diagnostic-skills.sh        # Vérification complète de l'installation
+  ./diagnostic-skills.sh --help # Cette aide
+
+EOF
+            exit 0
+            ;;
+    esac
+done
+
 # Header
 echo ""
 echo -e "${BLUE}╔══════════════════════════════════════════════╗${NC}"
@@ -33,7 +68,7 @@ check_pass() {
 }
 
 check_fail() {
-    echo -e "   ${RED}✗${NC} $1"
+    echo -e "   ${RED}✗${NC} $1" >&2
     ((TOTAL_CHECKS++))
     ((FAILED_CHECKS++))
 }
@@ -104,7 +139,7 @@ fi
 
 section "3. Vérification des symlinks critiques"
 
-CRITICAL_FILES=("bruce.md" "25-bruce.md" "spec-writer.md" "01-spec-writer.md" "robocop.md" "11-robocop.md")
+CRITICAL_FILES=("bruce.md" "25-bruce.md" "shuri.md" "01-shuri.md" "robocop.md" "11-robocop.md")
 
 for file in "${CRITICAL_FILES[@]}"; do
     FILE_PATH=~/.claude/commands/ulk/agents/$file
