@@ -72,6 +72,23 @@ function stripNumber(filename) {
   return filename.replace(/^\d+-/, '');
 }
 
+// Read `name:` from YAML frontmatter — returns null if absent
+function readFrontmatterName(filepath) {
+  try {
+    const content = fs.readFileSync(filepath, 'utf8');
+    const match = content.match(/^---\n[\s\S]*?^name:\s*(\S+)/m);
+    return match ? match[1].trim() : null;
+  } catch {
+    return null;
+  }
+}
+
+// Derive alias filename: frontmatter name > stripped filename
+function aliasFilename(srcFile, filename) {
+  const name = readFrontmatterName(srcFile);
+  return name ? `${name}.md` : stripNumber(filename);
+}
+
 // Skip non-agent MD files
 const SKIP_FILES = new Set([
   'Readme.md', 'CLAUDE.md', 'registry.md', 'README.md',
@@ -102,11 +119,11 @@ for (const cat of MIRROR_CATS) {
     if (isSkipped(filename)) continue;
     // Numbered copy (e.g. 00-orchestrateur.md)
     cp(file, path.join(dest, rel));
-    // De-numbered alias (e.g. orchestrateur.md) when name has a prefix
-    const stripped = stripNumber(filename);
-    if (stripped !== filename) {
+    // De-numbered alias: prefer frontmatter name:, fall back to stripped filename
+    const alias = aliasFilename(file, filename);
+    if (alias !== filename) {
       const relDir = path.dirname(rel);
-      cp(file, path.join(dest, relDir === '.' ? stripped : path.join(relDir, stripped)));
+      cp(file, path.join(dest, relDir === '.' ? alias : path.join(relDir, alias)));
     }
   }
 }
@@ -134,13 +151,13 @@ for (const cat of FLATTEN_CATS) {
   const files = fs.readdirSync(src).filter(f => f.endsWith('.md') && !isSkipped(f));
   for (const filename of files) {
     const srcFile   = path.join(src, filename);
-    const numbered  = path.join(destAgents, filename);
-    const denumbered = path.join(destAgents, stripNumber(filename));
+    const numbered = path.join(destAgents, filename);
+    const alias    = aliasFilename(srcFile, filename);
 
     cp(srcFile, numbered);
-    // Only write de-numbered if different name
-    if (stripNumber(filename) !== filename) {
-      cp(srcFile, denumbered);
+    // Only write alias if different from numbered name
+    if (alias !== filename) {
+      cp(srcFile, path.join(destAgents, alias));
     }
   }
 }

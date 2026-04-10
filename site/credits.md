@@ -40,7 +40,7 @@ ulk stands on the shoulders of the open-source community. This page lists extern
 **License**: MIT
 **Status**: pending integration (ULK-047 backlog)
 
-Planned integration via `install.sh --with-obsidian-skills` (pattern aligned with `--with-community-skills`). Will power `39-obsidian-vault`, `47-obsidian-doc` (lovecraft), and `16-strange` delegation for wiki/frontmatter formatting.
+Planned integration via `install.sh --with-obsidian-skills` (pattern aligned with `--with-community-skills`). Will power `39-obsidian-vault`, `47-lovecraft` (lovecraft), and `16-strange` delegation for wiki/frontmatter formatting.
 
 ---
 

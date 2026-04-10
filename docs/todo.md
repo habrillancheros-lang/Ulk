@@ -2,13 +2,17 @@
 kanban-plugin: board
 project: ulk — AI Development Toolkit
 version: "4.0.0"
-updated: 2026-04-09
+updated: 2026-04-10
 enriched: 2026-04-03
 generated-by: shuri (mode=todo)
 spec: docs/spec.md
 ---
 
 ## Backlog
+- [ ] #ULK-052 [P2] Version schizophrène — aligner `package.json` (3.0.1) et `install.sh` (4.0.0) sur source de vérité unique, lire la version depuis `package.json` dans le script Bash #quality #effort-XS
+- [ ] #ULK-053 [P2] Extraire Python inline de `install.sh` — déplacer le bloc `<<'PY'` (cmd_check) dans `tools/check-tools.py`, appel externe depuis Bash, testable séparément #refactor #shell #effort-S
+- [ ] #ULK-054 [P3] Tests scripts shell — `bats-core` sur `install.sh` (5 modes), `node:test` sur `cheatheet/*.cjs`, CI coverage Bash #tests #effort-M
+- [ ] #ULK-055 [P3] CHANGELOG breaking changes explicites — documenter ce qui casse entre versions majeures (section "Migration" ou "Breaking changes" par release) #docs #effort-XS
 - [ ] #ULK-047 [P2] Intégrer kepano/obsidian-skills — flag `./install.sh --with-obsidian-skills` (pattern community-skills existant), ship `obsidian-markdown` + `defuddle` par défaut, refactor agent 39 (obsidian-vault) pour déléguer formatting wiki/frontmatter aux skills kepano, brancher `defuddle` dans shuri (01) et strange (16), PoC `obsidian-bases` gated derrière flag pour lovecraft (47) memory loop, guide `docs/guides/obsidian-skills-integration.md`. NE PAS remplacer Monoboard Kanban (phase 2 ultérieure). Licence MIT, créditer kepano dans site/. Branche: `claude/review-obsidian-skills-G5TQY` #skills #obsidian #integration #effort-L
 - [ ] #ULK-046 [P3] Monoboard event-driven — hooks PostToolUse + tools/monoboard-watcher.js + .events.jsonl + règles webhook (CI/VPS). Inspiré agenthub event-bus, zero broker (filesystem only) #hooks #experimental #effort-L
 - [ ] #ULK-045 [P2] Boilerplate audit `_shared/` — détecter n-grams dupliqués ≥10 lignes/≥3 agents, extraire memory-protocol/todo-board-protocol/git-safety/sub-agent-handoff, convention `extends:` dans frontmatter. Inspiré agenthub (380→29 lignes) #refactor #agents #effort-M

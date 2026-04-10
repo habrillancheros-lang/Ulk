@@ -50,7 +50,7 @@
     },
     {
       "name": "lovecraft",
-      "file": "agents/orchestrators/47-obsidian-doc.md",
+      "file": "agents/orchestrators/47-lovecraft.md",
       "category": "orchestrators",
       "model": "opus",
       "phase": "orchestrator",

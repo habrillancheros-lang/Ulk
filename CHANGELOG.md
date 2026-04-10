@@ -5,6 +5,14 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.1] - 2026-04-10
+
+### Fixed
+
+- **`generate-commands.cjs`** — l'alias de commande dérive désormais du champ `name:` du frontmatter (source de vérité) plutôt que du nom de fichier. Fallback sur `stripNumber(filename)` si absent — aucune régression.
+- **`47-obsidian-doc.md` → `47-lovecraft.md`** — nom de fichier aligné sur `name: lovecraft` du frontmatter ; `/ulk:lovecraft` fonctionne désormais correctement.
+- **`site/index.html`** — `agentFileMap` mis à jour avec le nouveau chemin `47-lovecraft.md`.
+
 ## [4.0.0] - 2026-04-10
 
 ### Added
