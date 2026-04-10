@@ -2,7 +2,7 @@
   "generated": "2026-04-10",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 71,
+  "count": 72,
   "agents": [
     {
       "name": "blackemperor",
@@ -649,6 +649,29 @@
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:astride or \"astride\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "cutkiller",
+      "file": "agents/specials/51-cutkiller.md",
+      "category": "specials",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub Actions d'un projet, identifie les gaspillages, calcule les économies potentielles et génère un plan d'action priorisé. Modèle de tarification 2026 intégré. Invocation : /ulk:cutkiller ou \"cutkiller\" ou \"coupe les coûts\" ou \"optimise le budget\".",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "WebSearch",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:cutkiller or \"cutkiller\" or \"coupe les coûts\" or \"optimise le budget\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**71 agents** — machine-readable: `agents/registry.json`
+**72 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -80,6 +80,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 |-------|--------|-------|---------|
 | `/ulk:agamotto` | **opus** | 🔍review | Reverse design system agent - analyse un fichier Figma, Pencil ou Penpot pour... |
 | `/ulk:astride` | sonnet | 💡define | Snobisme de combat & commentaires du réel - conseils en vraie vie, mauvaise f... |
+| `/ulk:cutkiller` | sonnet | 🔍review | Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub A... |
 | `/ulk:marketing-maestro` | sonnet | 🚀ship | Orchestrateur marketing pour sites vitrines - audite, optimise et améliore la... |
 | `/ulk:picsou` | sonnet | 📋plan | Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare... |
 | `/ulk:project-decomposer` | sonnet | 📋plan | Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdo... |
