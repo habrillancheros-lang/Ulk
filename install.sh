@@ -1,28 +1,492 @@
 #!/bin/bash
-# ulk — Installation Script (wrapper)
-# Délègue au binaire Go dans bin/ulk ou le compile à la volée.
+# ulk — Install / Uninstall / Check / Verify
 #
-# Usage: ./install.sh [OPTIONS]   (identique à ulk install)
+# Usage: ./install.sh [OPTIONS]
 #
-# Installation one-liner depuis GitHub:
-#   curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash
+# Options:
+#   --with-vps          Include VPS agents
+#   --with-teams        Enable Agent Teams (experimental)
+#   --with-addy-skills  Install addyosmani community skills
+#   --with-memory-loop  Install memory loop hooks
+#   --dry-run           Simulate without making changes
+#   --uninstall         Remove ulk installation
+#   --check             Diagnose CLI tools and skills
+#   --verify            Verify current installation
+#   --no-color          Disable colors
+#   -h, --help          Show this help
 
 set -e
 
+# ── Version ────────────────────────────────────────────────────────────────────
+
+VERSION="4.0.0"
+REPO="izo/ulk"
+
+# ── Colors ─────────────────────────────────────────────────────────────────────
+
+setup_colors() {
+  if [ -n "${NO_COLOR+x}" ] || [ "${TERM:-}" = "dumb" ] || [ ! -t 1 ]; then
+    G=""; Y=""; R=""; C=""; D=""; B=""; NC=""
+  else
+    G='\033[0;32m'; Y='\033[0;33m'; R='\033[0;31m'
+    C='\033[0;36m'; D='\033[2m';    B='\033[1m'; NC='\033[0m'
+  fi
+  OK="${G}✓${NC}"; WARN="${Y}○${NC}"; ERR="${R}✗${NC}"; ARR="${D}→${NC}"
+}
+
+setup_colors
+
+# ── Paths ──────────────────────────────────────────────────────────────────────
+
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-BIN="$SCRIPT_DIR/bin/ulk"
+CLAUDE_DIR="$HOME/.claude"
+COMMANDS_DIR="$CLAUDE_DIR/commands"
+AGENTS_DIR="$CLAUDE_DIR/agents"
+SKILLS_DIR="$CLAUDE_DIR/skills"
+ULK_DIR="$COMMANDS_DIR/ulk"
 
-# Build le binaire si absent ou si le source est plus récent
-if [ ! -x "$BIN" ] || [ "$SCRIPT_DIR/cmd/ulk/main.go" -nt "$BIN" ]; then
-    if command -v go > /dev/null 2>&1; then
-        echo "  → Compilation du binaire ulk..."
-        (cd "$SCRIPT_DIR/cmd/ulk" && go build -o "$BIN" .)
-        echo "  ✓ Binaire prêt : $BIN"
-    else
-        echo "  ✗ Go non installé et binaire bin/ulk absent." >&2
-        echo "    Installer Go (https://go.dev/dl/) puis relancer." >&2
-        exit 1
+# ── Flags ──────────────────────────────────────────────────────────────────────
+
+OPT_VPS=false
+OPT_TEAMS=false
+OPT_ADDY=false
+OPT_MEMORY=false
+OPT_DRY=false
+MODE=install
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --with-vps)         OPT_VPS=true ;;
+    --with-teams)       OPT_TEAMS=true ;;
+    --with-addy-skills) OPT_ADDY=true ;;
+    --with-memory-loop) OPT_MEMORY=true ;;
+    --dry-run)          OPT_DRY=true ;;
+    --uninstall)        MODE=uninstall ;;
+    --check)            MODE=check ;;
+    --verify)           MODE=verify ;;
+    --no-color)         G=""; Y=""; R=""; C=""; D=""; B=""; NC=""; setup_colors ;;
+    -h|--help)          MODE=help ;;
+    *) echo "Unknown option: $1" >&2; exit 1 ;;
+  esac
+  shift
+done
+
+# ── Helpers ────────────────────────────────────────────────────────────────────
+
+# Print the ulk header
+header() {
+  echo
+  printf "  ${C}${B}ulk${NC}  ${D}—  AI Development Toolkit${NC}\n"
+  printf "  ${D}github.com/%s · v%s${NC}\n" "$REPO" "$VERSION"
+  echo
+}
+
+# Wrap a command for dry-run mode
+run() {
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] %s${NC}\n" "$*" >&2
+  else
+    "$@"
+  fi
+}
+
+# ── Help ───────────────────────────────────────────────────────────────────────
+
+cmd_help() {
+  header
+  printf "  ${B}Usage:${NC} ./install.sh [OPTIONS]\n\n"
+  printf "  ${B}Install:${NC}\n"
+  printf "    ${C}--with-vps${NC}          Include VPS agents\n"
+  printf "    ${C}--with-teams${NC}        Enable Agent Teams (experimental)\n"
+  printf "    ${C}--with-addy-skills${NC}  Install addyosmani community skills\n"
+  printf "    ${C}--with-memory-loop${NC}  Install memory loop hooks\n"
+  printf "    ${C}--dry-run${NC}           Simulate without making changes\n"
+  echo
+  printf "  ${B}Commands:${NC}\n"
+  printf "    ${C}--uninstall${NC}         Remove ulk installation\n"
+  printf "    ${C}--check${NC}             Diagnose CLI tools and skills\n"
+  printf "    ${C}--verify${NC}            Verify current installation\n"
+  printf "    ${C}--no-color${NC}          Disable colors\n"
+  printf "    ${C}-h, --help${NC}          Show this help\n"
+  echo
+  printf "  ${B}Examples:${NC}\n"
+  printf "    ${D}./install.sh${NC}                        # Basic install\n"
+  printf "    ${D}./install.sh --with-teams --with-vps${NC} # Full install\n"
+  printf "    ${D}./install.sh --check${NC}                # Diagnose tools\n"
+  printf "    ${D}./install.sh --verify${NC}               # Verify install\n"
+  printf "    ${D}./install.sh --uninstall${NC}            # Remove\n"
+  echo
+  printf "  Update: ${D}git pull && ./install.sh${NC}\n"
+  echo
+}
+
+# ── Install ────────────────────────────────────────────────────────────────────
+
+cmd_install() {
+  header
+  printf "  ${ARR} Installing to ${D}%s/${NC}\n\n" "$ULK_DIR"
+
+  local src="$SCRIPT_DIR/commands"
+  if [ ! -d "$src" ]; then
+    printf "  ${ERR}  commands/ not found in %s\n" "$SCRIPT_DIR" >&2
+    printf "  ${D}  Run from the ulk repository root.${NC}\n" >&2
+    exit 1
+  fi
+
+  # Create target dirs
+  run mkdir -p "$COMMANDS_DIR" "$AGENTS_DIR" "$SKILLS_DIR"
+
+  # Remove legacy dirs
+  local legacy_n=0
+  for legacy in "$COMMANDS_DIR/woodman" "$COMMANDS_DIR/wm" "$COMMANDS_DIR/ulk-old"; do
+    if [ -e "$legacy" ] || [ -L "$legacy" ]; then
+      run rm -rf "$legacy"
+      legacy_n=$((legacy_n + 1))
     fi
-fi
+  done
 
-exec "$BIN" install "$@"
+  # Commands
+  run rm -rf "$ULK_DIR"
+  run cp -r "$src" "$ULK_DIR"
+  [ "$OPT_VPS" = false ] && [ -d "$ULK_DIR/vps" ] && run rm -rf "$ULK_DIR/vps"
+  local n_cmds
+  n_cmds=$(find "$src" -name "*.md" | wc -l | tr -d ' ')
+  printf "  ${OK}  %-14s ${D}%s agents${NC}\n" "Commands" "$n_cmds"
+
+  # Subagents
+  local n_agents=0
+  if [ -d "$SCRIPT_DIR/.claude/agents" ]; then
+    for f in "$SCRIPT_DIR/.claude/agents"/*.md; do
+      [ -f "$f" ] || continue
+      run cp "$f" "$AGENTS_DIR/ulk-$(basename "$f")"
+      n_agents=$((n_agents + 1))
+    done
+  fi
+  printf "  ${OK}  %-14s ${D}%s memory agents${NC}\n" "Subagents" "$n_agents"
+
+  # Skills
+  local n_skills=0
+  if [ -d "$SCRIPT_DIR/skills" ]; then
+    for skill_dir in "$SCRIPT_DIR/skills"/*/; do
+      [ -f "${skill_dir}SKILL.md" ] || continue
+      local name
+      name="$(basename "$skill_dir")"
+      run rm -rf "$SKILLS_DIR/ulk-$name"
+      run cp -r "$skill_dir" "$SKILLS_DIR/ulk-$name"
+      n_skills=$((n_skills + 1))
+    done
+  fi
+  printf "  ${OK}  %-14s ${D}%s skills${NC}\n" "Skills" "$n_skills"
+
+  # Addyosmani community skills
+  if [ "$OPT_ADDY" = true ]; then
+    local n_addy=0
+    local addy_src="$SCRIPT_DIR/community-skills/addy"
+    if [ -d "$addy_src" ]; then
+      for skill_dir in "$addy_src"/*/; do
+        [ -f "${skill_dir}SKILL.md" ] || continue
+        local name
+        name="$(basename "$skill_dir")"
+        run rm -rf "$SKILLS_DIR/addy-$name"
+        run cp -r "$skill_dir" "$SKILLS_DIR/addy-$name"
+        n_addy=$((n_addy + 1))
+      done
+    fi
+    printf "  ${OK}  %-14s ${D}%s skills${NC}\n" "Addy skills" "$n_addy"
+  fi
+
+  # Agent Teams
+  if [ "$OPT_TEAMS" = true ]; then
+    _enable_teams
+  fi
+
+  # Memory loop hooks
+  if [ "$OPT_MEMORY" = true ]; then
+    _enable_memory_loop
+  fi
+
+  # Write version + source
+  run sh -c "printf '%s' '$VERSION' > '$ULK_DIR/.version'"
+  run sh -c "printf 'https://github.com/%s' '$REPO' > '$ULK_DIR/.source'"
+
+  # Legacy cleanup note
+  [ $legacy_n -gt 0 ] && printf "  ${OK}  %-14s ${D}%s legacy dirs removed${NC}\n" "Cleanup" "$legacy_n"
+
+  # Options summary
+  echo
+  printf "  ${D}Options:${NC}\n"
+  if [ "$OPT_TEAMS" = true ]; then
+    printf "  ${OK}  Agent Teams    activated\n"
+  else
+    printf "  ${WARN}  Agent Teams    ${D}not activated  (--with-teams)${NC}\n"
+  fi
+  if [ "$OPT_VPS" = true ]; then
+    printf "  ${OK}  VPS agents     included\n"
+  else
+    printf "  ${WARN}  VPS agents     ${D}skipped  (--with-vps)${NC}\n"
+  fi
+  if [ "$OPT_MEMORY" = true ]; then
+    printf "  ${OK}  Memory loop    hooks installed\n"
+  else
+    printf "  ${WARN}  Memory loop    ${D}not activated  (--with-memory-loop)${NC}\n"
+  fi
+
+  if [ "$OPT_DRY" = true ]; then
+    echo
+    printf "  ${Y}${B}Dry-run — nothing was changed.${NC}\n"
+  fi
+
+  echo
+  printf "  ${D}────────────────────────────────────────────────${NC}\n"
+  echo
+  printf "  ${G}${B}Installation complete${NC}  ${D}v%s${NC}\n" "$VERSION"
+  echo
+  printf "  Entry point  ${C}/ulk:bruce${NC}\n"
+  printf "  Update       ${D}git pull && ./install.sh${NC}\n"
+  printf "  Verify       ${D}./install.sh --verify${NC}\n"
+  printf "  Uninstall    ${D}./install.sh --uninstall${NC}\n"
+  echo
+}
+
+_enable_teams() {
+  local settings="$CLAUDE_DIR/settings.local.json"
+  local key="CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"
+  if [ -f "$settings" ] && grep -q "$key" "$settings" 2>/dev/null; then
+    printf "  ${OK}  %-14s ${D}already active${NC}\n" "Agent Teams"
+    return
+  fi
+  if command -v python3 >/dev/null 2>&1; then
+    run python3 - "$settings" "$key" <<'PY'
+import json, sys, os
+path, key = sys.argv[1], sys.argv[2]
+data = json.load(open(path)) if os.path.exists(path) else {}
+data.setdefault("env", {})[key] = "1"
+json.dump(data, open(path, "w"), indent=2)
+PY
+    printf "  ${OK}  %-14s ${D}activated${NC}\n" "Agent Teams"
+  else
+    printf "  ${WARN}  %-14s ${D}python3 required to edit settings.local.json${NC}\n" "Agent Teams"
+  fi
+}
+
+_enable_memory_loop() {
+  local src="$SCRIPT_DIR/.claude/hooks-examples/memory-loop.json"
+  local dst="$CLAUDE_DIR/hooks/memory-loop.json"
+  if [ -f "$src" ]; then
+    run mkdir -p "$CLAUDE_DIR/hooks"
+    run cp "$src" "$dst"
+    printf "  ${OK}  %-14s ${D}hooks installed (merge into settings.json manually)${NC}\n" "Memory loop"
+  else
+    printf "  ${WARN}  %-14s ${D}hooks-examples/memory-loop.json not found${NC}\n" "Memory loop"
+  fi
+}
+
+# ── Uninstall ──────────────────────────────────────────────────────────────────
+
+cmd_uninstall() {
+  header
+  printf "  ${ARR} Removing ulk from ${D}%s${NC}\n\n" "$CLAUDE_DIR"
+
+  local removed=0
+
+  # Commands dir
+  for target in "$ULK_DIR" "$COMMANDS_DIR/woodman" "$COMMANDS_DIR/wm"; do
+    if [ -e "$target" ] || [ -L "$target" ]; then
+      run rm -rf "$target"
+      printf "  ${OK}  Removed  ${D}%s${NC}\n" "$target"
+      removed=$((removed + 1))
+    fi
+  done
+
+  # Subagents
+  local n_agents=0
+  for f in "$AGENTS_DIR"/ulk-*.md; do
+    [ -f "$f" ] || continue
+    run rm -f "$f"
+    n_agents=$((n_agents + 1))
+  done
+  if [ $n_agents -gt 0 ]; then
+    printf "  ${OK}  Removed  ${D}%s subagents from %s${NC}\n" "$n_agents" "$AGENTS_DIR"
+    removed=$((removed + 1))
+  fi
+
+  # Skills
+  local n_skills=0
+  for d in "$SKILLS_DIR"/ulk-*/; do
+    [ -d "$d" ] || continue
+    run rm -rf "$d"
+    n_skills=$((n_skills + 1))
+  done
+  if [ $n_skills -gt 0 ]; then
+    printf "  ${OK}  Removed  ${D}%s skills from %s${NC}\n" "$n_skills" "$SKILLS_DIR"
+    removed=$((removed + 1))
+  fi
+
+  [ $removed -eq 0 ] && printf "  ${WARN}  Nothing found — ulk not installed.\n"
+
+  [ "$OPT_DRY" = true ] && printf "\n  ${Y}${B}Dry-run — nothing was changed.${NC}\n"
+  echo
+}
+
+# ── Check ──────────────────────────────────────────────────────────────────────
+
+cmd_check() {
+  header
+  printf "  ${C}${B}CLI Tools & Skills${NC}\n\n"
+
+  local registry="$SCRIPT_DIR/tools/cli-registry.json"
+
+  if [ -f "$registry" ] && command -v python3 >/dev/null 2>&1; then
+    python3 - "$registry" "${NO_COLOR+x}" <<'PY'
+import json, sys, subprocess, os
+
+path = sys.argv[1]
+no_color = len(sys.argv) > 2 or os.environ.get("NO_COLOR") or os.environ.get("TERM") == "dumb"
+
+G = "" if no_color else "\033[0;32m"
+Y = "" if no_color else "\033[0;33m"
+R = "" if no_color else "\033[0;31m"
+D = "" if no_color else "\033[2m"
+B = "" if no_color else "\033[1m"
+NC = "" if no_color else "\033[0m"
+
+tools = json.load(open(path)).get("tools", [])
+ok_n = 0
+
+for t in tools:
+    cmd = t.get("command")
+    if not cmd:
+        continue  # MCP-only, skip
+    name  = t.get("name", cmd)
+    check = t.get("check", f"{cmd} --version")
+    prio  = t.get("priority", "optional")
+
+    try:
+        r = subprocess.run(check, shell=True, capture_output=True, text=True, timeout=3)
+        available = r.returncode == 0
+    except subprocess.TimeoutExpired:
+        available = False
+
+    if available:
+        ver = (r.stdout.strip() or r.stderr.strip()).split("\n")[0][:28]
+        mark = f"{G}✓{NC}"
+        ok_n += 1
+    else:
+        ver = "not installed"
+        mark = f"{R}✗{NC}" if prio == "essential" else f"{Y}○{NC}"
+        install = t.get("install", {})
+        hint = install.get("global") or install.get("macos") or ""
+        if hint:
+            ver = f"not installed  {D}install: {hint}{NC}"
+
+    print(f"  {mark}  {cmd:<20} {D}{ver}{NC}")
+
+print()
+
+# Score
+total = sum(1 for t in tools if t.get("command"))
+print(f"  {G if ok_n == total else Y}{ok_n}/{total}{NC} tools available")
+PY
+  else
+    # Minimal fallback without python3 or registry
+    printf "  ${B}Key tools:${NC}\n"
+    local ok=0 total=0
+    for cmd in gh node python3 vercel docker go; do
+      total=$((total + 1))
+      if command -v "$cmd" >/dev/null 2>&1; then
+        printf "  ${OK}  %s\n" "$cmd"
+        ok=$((ok + 1))
+      else
+        printf "  ${WARN}  %s  ${D}not found${NC}\n" "$cmd"
+      fi
+    done
+    echo
+    printf "  %s/%s tools found\n" "$ok" "$total"
+    [ ! -f "$registry" ] && printf "  ${D}(tools/cli-registry.json not found for full check)${NC}\n"
+  fi
+
+  # Skills
+  echo
+  printf "  ${C}${B}Installed skills:${NC}\n\n"
+  local n=0
+  for d in "$SKILLS_DIR"/ulk-*/; do
+    [ -d "$d" ] || continue
+    printf "  ${OK}  %s\n" "$(basename "$d")"
+    n=$((n + 1))
+  done
+  [ $n -eq 0 ] && printf "  ${WARN}  No ulk skills  ${D}(./install.sh to install)${NC}\n"
+  echo
+}
+
+# ── Verify ─────────────────────────────────────────────────────────────────────
+
+cmd_verify() {
+  header
+  printf "  ${C}${B}Verifying installation${NC}\n\n"
+
+  local pass=0 fail=0
+
+  _check() {
+    local label="$1" ok="$2" detail="${3:-}"
+    if [ "$ok" = true ]; then
+      printf "  ${OK}  %-24s ${D}%s${NC}\n" "$label" "$detail"
+      pass=$((pass + 1))
+    else
+      printf "  ${ERR}  %-24s ${D}%s${NC}\n" "$label" "${detail:-not found}"
+      fail=$((fail + 1))
+    fi
+  }
+
+  local n_agents n_skills installed_ver
+
+  [ -d "$ULK_DIR" ] \
+    && _check "Commands dir" true "$ULK_DIR" \
+    || _check "Commands dir" false "$ULK_DIR"
+
+  [ -f "$ULK_DIR/agents/bruce.md" ] \
+    && _check "bruce.md" true \
+    || _check "bruce.md" false
+
+  [ -f "$ULK_DIR/agents/00-godspeed.md" ] \
+    && _check "godspeed.md" true \
+    || _check "godspeed.md" false
+
+  n_agents=$(ls "$AGENTS_DIR"/ulk-*.md 2>/dev/null | wc -l | tr -d ' ')
+  [ "$n_agents" -gt 0 ] \
+    && _check "Subagents" true "$n_agents memory agents" \
+    || _check "Subagents" false "none found"
+
+  n_skills=$(ls -d "$SKILLS_DIR"/ulk-*/ 2>/dev/null | wc -l | tr -d ' ')
+  [ "$n_skills" -gt 0 ] \
+    && _check "Skills" true "$n_skills skills" \
+    || _check "Skills" false "none found"
+
+  installed_ver="unknown"
+  [ -f "$ULK_DIR/.version" ] && installed_ver="$(cat "$ULK_DIR/.version")"
+  [ "$installed_ver" != "unknown" ] \
+    && _check "Version" true "v$installed_ver" \
+    || _check "Version" false
+
+  echo
+  printf "  ${D}────────────────────────────────────────────────${NC}\n"
+  echo
+  if [ $fail -eq 0 ]; then
+    printf "  ${G}${B}✓  Installation OK${NC}  ${D}(%s checks)${NC}\n" "$pass"
+  else
+    printf "  ${R}${B}✗  %s check(s) failed${NC}  ${D}(%s passed)${NC}\n" "$fail" "$pass"
+    printf "  ${D}  Run ./install.sh to fix.${NC}\n"
+  fi
+  echo
+
+  [ $fail -eq 0 ]
+}
+
+# ── Dispatch ───────────────────────────────────────────────────────────────────
+
+case "$MODE" in
+  install)   cmd_install ;;
+  uninstall) cmd_uninstall ;;
+  check)     cmd_check ;;
+  verify)    cmd_verify ;;
+  help)      cmd_help ;;
+esac

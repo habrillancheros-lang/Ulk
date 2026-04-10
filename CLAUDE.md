@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **packages/status-board** — Project tracking dashboard
 - **site/** — Documentation (GitHub Pages)
 - **cheatheet/** — Doc generator (Node.js, no dependencies)
-- **cmd/ulk/** — Go CLI (Charmbracelet TUI) — binaire `bin/ulk`
+- **install.sh** — Installateur (install / uninstall / check / verify)
 
 ## Essential Commands
 
@@ -22,23 +22,20 @@ node cheatheet/generate-registry.cjs     # Regenerate agents/registry.json + reg
 ./install.sh --with-vps --with-teams     # With VPS + Agent Teams
 ./uninstall.sh                            # Remove installation
 ./tools/check-tools.sh                   # CLI + Skills diagnostic
+./install.sh --check                      # idem
+./install.sh --verify                     # Vérifier l'installation
+./install.sh --uninstall                  # Désinstaller
 ```
 
-### Binaire Go (ulk CLI)
+### Options install.sh
 
 ```bash
-# Build
-make -C cmd/ulk build          # → bin/ulk
-make -C cmd/ulk cross          # darwin-arm64/amd64 + linux-amd64/arm64
-
-# Commandes
-bin/ulk install [--global] [--with-vps] [--with-teams] ...
-bin/ulk uninstall [--force] [--dry-run]
-bin/ulk check [--compact]
-bin/ulk verify
-
-# Démo GIF (requiert vhs + ffmpeg)
-vhs demo.tape                  # → demo.gif
+./install.sh                              # Installation de base
+./install.sh --with-vps                   # + agents VPS
+./install.sh --with-teams                 # + Agent Teams (expérimental)
+./install.sh --with-addy-skills           # + skills addyosmani
+./install.sh --with-memory-loop           # + hooks memory loop
+./install.sh --dry-run                    # Simuler sans modifier
 ```
 
 ## CLI Tools

@@ -25,6 +25,8 @@ model: opus | sonnet
 [Detailed instructions, phases, and workflows]
 ```
 
+> **Référence complète et auto-générée** : `agents/registry.md`
+
 ### Available Agents
 
 | Agent | File | Model | Purpose |
@@ -54,9 +56,9 @@ model: opus | sonnet
 | **sensei** | `38-sensei.md` | sonnet | Learning/explaining agent: code explanations, ASCII diagrams, HTML visualizations |
 | **obsidian-vault** | `39-obsidian-vault.md` | sonnet | Transform /docs into a complete Obsidian vault: .obsidian setup, frontmatter, wikilinks, MOC, todos → Kanban boards |
 | **lovecraft** | `47-obsidian-doc.md` | opus | Super agent documentation Obsidian: orchestrates audit, reconstruction, organization, and vault maintenance + **harmonize** (smart state detection + migration plan + execution) + **memory loop** (capture/distribute/surface). Coordinates shuri (01), strange (16), friday (09), obsidian-vault (39). Generates REQUIREMENTS.md. Mode `memory` powers the automatic knowledge vault loop — see `_shared/memory-protocol.md` |
-| **astride** | `40-astride.md` | sonnet | Astride agent |
+| **astride** | `40-astride.md` | sonnet | Code review sarcastique (3 modes : review, roast, consultant McKinsey). Critique constructive emballée dans du mépris bienveillant |
 | **amiral** | `41-amiral.md` | sonnet | Generalizability audit: analyzes code, secrets, couplings, deps to prepare autonomous/open-source version. Report + amiral branch prompts |
-| **claude-md-optimizer** | `42-claude-md-optimizer.md` | sonnet | CLAUDE.md optimizer |
+| **claude-md-optimizer** | `42-claude-md-optimizer.md` | sonnet | Audit et optimisation CLAUDE.md : score /10, taille, spécificité, conflits, extraction rules/, imports @path |
 | **tools-checker** | `43-tools-checker.md` | sonnet | Environment diagnostic: checks CLI tools and Skills installation, returns ✅/❌ report with install commands |
 | **sargeras** | `45-sargeras.md` | opus | Audit omniscient: 10-axis exhaustive audit with quantitative metrics, scores, violations, and production-readiness verdict → docs/audits/sargeras-YYYY-MM-DD.md |
 | **rodin** | `46-rodin.md` | opus | Interlocuteur socratique anti-chambre d'écho: steelmanning, classification des affirmations, débats sociétaux profonds |
