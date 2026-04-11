@@ -12,16 +12,17 @@ spec: docs/spec.md
 
 
 ## Todo
-- [ ] #ULK-041b [P3] App macOS SwiftUI (34 fichiers Swift) — débloquer : xcodegen + build Xcode, puis ship TestFlight #native #effort-M
 
 ## In Progress
 
 ## Blocked
 
+- [ ] #ULK-041c [P3] Ship UlkApp TestFlight — bloqué : pas de credentials ASC (asc auth login) ni de certificat Developer ID/Mac App Store Distribution installé (seul un Apple Development est présent). À lever : `asc auth login` + créer certificat distribution + profile appstore + `asc publish testflight` #native #effort-S
 - [ ] #ULK-042 [P3] Nested Agent Teams — bloqué sur limitation Claude Code (teammates cannot spawn teammates) #experimental #effort-L
 
 ## Done
 
+- [x] #ULK-041b [P3] UlkApp macOS — xcodegen régénéré, scheme UlkApp avec test action, fix PRODUCT_NAME (test host), `xcodebuild build/test/archive` verts (22/22 tests), archive Release OK; TestFlight déplacé en #ULK-041c (bloqué sur credentials asc) <!--done:2026-04-11-->
 - [x] #ULK-046 [P3] Monoboard event-driven — `monoboard-watcher.cjs` (emit/status/tail/replay), `.events.jsonl` append-only, hooks PostToolUse/SessionStart/Stop <!--done:2026-04-10-->
 - [x] #ULK-047 [P2] Intégrer kepano/obsidian-skills — flag `--with-obsidian-skills`, skills obsidian-markdown + defuddle, guide docs/guides/, crédits site/ <!--done:2026-04-10-->
 - [x] #ULK-041 [P3] Bridge JS↔Swift — RegistryLoader.swift lit registry.json (Codable, zéro Markdown parsing), AgentCategory aligné sur registry, fallback Markdown, 72 agents chargés <!--done:2026-04-10-->

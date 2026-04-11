@@ -193,17 +193,33 @@ final class AgentParserTests: XCTestCase {
         XCTAssertNil(AgentParser.parseAgentFile(file))
     }
 
+    @MainActor
     func testDynamicAgentLoading() throws {
-        // Verify that SidebarViewModel loads agents dynamically (no bundled fallback)
+        // Verify that SidebarViewModel loads agents dynamically via an isolated
+        // working directory (so results don't depend on the tester's environment).
+        let tempDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ulk-test-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        // Case 1: working directory without agents/ -> repository loader yields nothing.
+        let repoAgents = AgentParser.loadFromRepository(tempDir)
+        XCTAssertTrue(repoAgents.isEmpty)
+
+        // Case 2: working directory with a minimal agents/ tree -> parser finds them.
+        let agentsDir = tempDir.appendingPathComponent("agents")
+        try FileManager.default.createDirectory(at: agentsDir, withIntermediateDirectories: true)
+        let agentFile = agentsDir.appendingPathComponent("25-bruce.md")
+        try "---\nname: bruce\ndescription: Orchestrator\nmodel: opus\n---".write(
+            to: agentFile, atomically: true, encoding: .utf8
+        )
+        let populated = AgentParser.loadFromRepository(tempDir)
+        XCTAssertTrue(populated.contains(where: { $0.id == "bruce" }))
+
+        // Case 3: ViewModel.loadAgents(workingDirectory:) should honour the override.
         let vm = SidebarViewModel()
-        vm.loadAgents()
-        // With no repo or installed commands, agents should be empty
-        // (unless running from within the ulk repo)
-        let repoRoot = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-        if !FileManager.default.fileExists(atPath: repoRoot.appendingPathComponent("agents").path) {
-            XCTAssertTrue(vm.agents.isEmpty)
-            XCTAssertFalse(vm.commandsInstalled)
-        }
+        vm.loadAgents(workingDirectory: tempDir)
+        XCTAssertTrue(vm.agents.contains(where: { $0.id == "bruce" }))
     }
 
     // MARK: - Helpers

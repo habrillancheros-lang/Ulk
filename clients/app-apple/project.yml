@@ -26,7 +26,6 @@ targets:
           - "**/*.xcassets/Contents.json"
     settings:
       base:
-        PRODUCT_NAME: Ulk
         INFOPLIST_KEY_CFBundleDisplayName: Ulk
         INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright 2025 Ulk contributors"
         CODE_SIGN_ENTITLEMENTS: UlkApp/Resources/Ulk.entitlements
@@ -42,3 +41,18 @@ targets:
       - path: UlkAppTests
     dependencies:
       - target: UlkApp
+
+schemes:
+  UlkApp:
+    build:
+      targets:
+        UlkApp: all
+        UlkAppTests: [test]
+    test:
+      targets:
+        - UlkAppTests
+      gatherCoverageData: false
+    run:
+      config: Debug
+    archive:
+      config: Release
