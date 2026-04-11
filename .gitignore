@@ -57,3 +57,7 @@ DerivedData/
 # Monoboard event bus (ULK-046) — local only, not committed
 .events.jsonl
 .tmp-*
+
+# Remember session runtime artifacts
+.remember/tmp/
+
