@@ -1,0 +1,153 @@
+---
+/**
+ * /credits — acknowledgments for upstream projects.
+ * Hand-authored Astro port of site/_legacy/credits.md.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Card from '~/components/srcl/Card.astro';
+import Divider from '~/components/srcl/Divider.astro';
+---
+
+<BaseLayout
+  title="credits — ulk"
+  description="Upstream projects and patterns that ulk borrows from."
+>
+  <section class="u-container">
+    <header class="u-stack">
+      <p class="u-muted">// ACKNOWLEDGMENTS</p>
+      <h1 class="u-h1">credits</h1>
+      <p class="u-muted">
+        ulk stands on the shoulders of the open-source community. This page
+        lists external projects, patterns, and content that have been imported,
+        adapted, or that meaningfully inspired parts of the ulk codebase.
+      </p>
+    </header>
+  </section>
+
+  <Divider />
+
+  <section class="u-container u-stack-lg">
+    <h2 class="u-h2">// IMPORTED CONTENT</h2>
+
+    <Card title="addyosmani/agent-skills — MIT">
+      <p class="u-muted">
+        <a href="https://github.com/addyosmani/agent-skills">
+          github.com/addyosmani/agent-skills
+        </a> · by Addy Osmani · imported 2026-04-09 · ULK-048
+      </p>
+      <p>Imported verbatim with attribution headers:</p>
+      <ul>
+        <li>
+          <code>agents/_shared/checklists/accessibility-checklist.md</code> —
+          WCAG 2.1 AA quick reference
+        </li>
+        <li>
+          <code>agents/_shared/checklists/performance-checklist.md</code> —
+          Core Web Vitals targets, frontend/backend checklists
+        </li>
+        <li>
+          <code>agents/_shared/checklists/security-checklist.md</code> —
+          OWASP Top 10, auth, headers, CORS
+        </li>
+        <li>
+          <code>agents/_shared/checklists/testing-patterns.md</code> —
+          AAA pattern, React/API/E2E patterns
+        </li>
+      </ul>
+      <p>
+        Wired into <code>06-a11y-auditor</code>, <code>07-perf-auditor</code>,
+        <code>45-sargeras</code>, <code>frontend-qa</code>, and the test agents.
+        We did <em>not</em> import the 20 skills, 3 personas, 7 slash commands,
+        or the <code>simplify-ignore</code> hook — users can install the full
+        plugin separately.
+      </p>
+    </Card>
+
+    <Card title="kepano/obsidian-skills — MIT">
+      <p class="u-muted">
+        <a href="https://github.com/kepano/obsidian-skills">
+          github.com/kepano/obsidian-skills
+        </a> · by Steph Ango · pending integration (ULK-047 backlog)
+      </p>
+      <p>
+        Planned integration via
+        <code>install.sh --with-obsidian-skills</code>. Will power
+        <code>39-obsidian-vault</code>, <code>47-lovecraft</code>, and
+        <code>16-strange</code> for wiki/frontmatter formatting.
+      </p>
+    </Card>
+
+    <Card title="shadcn/ui — MIT">
+      <p class="u-muted">
+        <a href="https://ui.shadcn.com">ui.shadcn.com</a>
+      </p>
+      <p>
+        Referenced by <code>15-frontend/01-brique.md</code> (Figma → shadcn/ui
+        conversion) and <code>15-frontend/07-shadcn-migrator.md</code>.
+        Installed via <code>./install.sh --with-community-skills</code>.
+      </p>
+    </Card>
+
+    <Card title="internet-development/www-sacred — MIT">
+      <p class="u-muted">
+        <a href="https://github.com/internet-development/www-sacred">
+          github.com/internet-development/www-sacred
+        </a> · the Sacred Computer design system
+      </p>
+      <p>
+        This site is a native Astro port of <strong>Sacred Computer</strong>,
+        the terminal-aesthetic component library by
+        <a href="https://www.sacred.computer/">Internet Development Studio Company</a>.
+        Every component under <code>site/src/components/srcl/</code> mirrors a
+        component from <code>www-sacred</code>, rewritten as a pure
+        <code>.astro</code> component with the same visual grammar — 1ch grid,
+        IBM Plex Mono, box-drawing characters, and the original
+        <code>colors.json</code> palette (<code>#e4f221</code> lime brand,
+        monochrome terminal surfaces).
+      </p>
+    </Card>
+  </section>
+
+  <Divider />
+
+  <section class="u-container u-stack">
+    <h2 class="u-h2">// PRINCIPLES</h2>
+    <Card>
+      <ol>
+        <li>
+          <strong>No vendoring by default.</strong> We prefer referencing
+          upstream projects via install-path flags rather than copying source
+          code. Exception: small, tactical files (checklists, patterns,
+          snippets) that evolve slowly and benefit from being inlined for
+          zero-latency reference by agents.
+        </li>
+        <li>
+          <strong>Preserve attribution.</strong> Every imported file carries an
+          HTML comment header pointing to upstream source, license, author,
+          import date, and ticket number.
+        </li>
+        <li>
+          <strong>Credit upstream authors.</strong> This page is the central
+          registry. Contributions upstream remain with their original authors.
+        </li>
+        <li>
+          <strong>Licenses compatible with ulk (MIT).</strong> We only import
+          from MIT, Apache-2.0, BSD, or similar permissive licenses.
+        </li>
+      </ol>
+    </Card>
+  </section>
+
+  <Divider />
+
+  <section class="u-container">
+    <Card title="REPORTING ATTRIBUTION ISSUES">
+      <p>
+        If you are an upstream author and believe this page under-credits your
+        work, or if you would prefer a specific import to be removed, please
+        open an issue at
+        <a href="https://github.com/izo/ulk/issues">github.com/izo/ulk/issues</a>.
+      </p>
+    </Card>
+  </section>
+</BaseLayout>

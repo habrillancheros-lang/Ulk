@@ -1,0 +1,57 @@
+---
+/**
+ * ASCII logo — ulk wordmark in ANSI Shadow font.
+ *
+ * Rendered inside a <pre> so IBM Plex Mono + the 1ch grid keep every
+ * box-drawing glyph on column. 26ch wide, 6 lines tall — fits mobile.
+ * A tagline line sits underneath, dimmed.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const logo = String.raw`
+ ██╗   ██╗██╗     ██╗  ██╗
+ ██║   ██║██║     ██║ ██╔╝
+ ██║   ██║██║     █████╔╝
+ ██║   ██║██║     ██╔═██╗
+ ╚██████╔╝███████╗██║  ██╗
+  ╚═════╝ ╚══════╝╚═╝  ╚═╝
+`;
+
+const kicker = '// AI-assisted development toolkit';
+---
+
+<div class:list={['srcl-ascii', className]}>
+  <pre class="srcl-ascii__logo" aria-label="ulk">{logo}</pre>
+  <p class="srcl-ascii__kicker">{kicker}</p>
+</div>
+
+<style>
+  .srcl-ascii {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .srcl-ascii__logo {
+    color: var(--theme-brand);
+    font-family: var(--font-mono);
+    line-height: 1;
+    margin: 0;
+    white-space: pre;
+    overflow-x: auto;
+    font-size: clamp(8px, 1.6vw, 14px);
+    text-shadow: 0 0 12px rgba(228, 242, 33, 0.15);
+  }
+
+  .srcl-ascii__kicker {
+    color: var(--theme-neutral);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-base);
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+</style>

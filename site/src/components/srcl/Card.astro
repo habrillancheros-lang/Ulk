@@ -1,0 +1,61 @@
+---
+/**
+ * Card — box-drawing card with title bar.
+ * Mirrors components/Card.tsx from www-sacred.
+ * Uses actual Unicode box-drawing characters so the frame stays on the grid.
+ */
+interface Props {
+  title?: string;
+  mode?: 'default' | 'compact';
+  class?: string;
+}
+
+const { title, mode = 'default', class: className } = Astro.props;
+---
+
+<section class:list={['srcl-card', `srcl-card--${mode}`, className]}>
+  {
+    title && (
+      <header class="srcl-card__header">
+        <span class="srcl-card__title">{title}</span>
+      </header>
+    )
+  }
+  <div class="srcl-card__body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .srcl-card {
+    position: relative;
+    display: block;
+    border: 1px solid var(--theme-text);
+    background: var(--theme-term-bg);
+    color: var(--theme-text);
+    padding: 0;
+    margin-bottom: var(--space-2);
+  }
+
+  .srcl-card__header {
+    display: block;
+    padding: 0 var(--space-2);
+    border-bottom: 1px solid var(--theme-text);
+    background: var(--theme-text);
+    color: var(--theme-term-bg);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .srcl-card__title {
+    display: inline-block;
+  }
+
+  .srcl-card__body {
+    padding: var(--space-2);
+  }
+
+  .srcl-card--compact .srcl-card__body {
+    padding: var(--space-1) var(--space-2);
+  }
+</style>

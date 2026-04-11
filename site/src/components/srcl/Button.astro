@@ -1,0 +1,95 @@
+---
+/**
+ * Button — two-theme HTML button.
+ * Mirrors components/Button.tsx from www-sacred.
+ */
+interface Props {
+  theme?: 'primary' | 'secondary';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  isDisabled?: boolean;
+  class?: string;
+}
+
+const {
+  theme = 'primary',
+  href,
+  type = 'button',
+  isDisabled = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const isLink = typeof href === 'string' && !isDisabled;
+---
+
+{
+  isLink ? (
+    <a
+      class:list={['srcl-button', `srcl-button--${theme}`, className]}
+      href={href}
+      {...rest}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      class:list={['srcl-button', `srcl-button--${theme}`, className]}
+      type={type}
+      disabled={isDisabled}
+      {...rest}
+    >
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .srcl-button {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--theme-btn-label-text);
+    background: var(--theme-btn-label);
+    border: 1px solid var(--theme-btn-label);
+    text-decoration: none;
+    cursor: pointer;
+    transition: none;
+    white-space: nowrap;
+  }
+
+  .srcl-button:hover {
+    color: var(--theme-term-bg);
+    background: var(--theme-brand);
+    border-color: var(--theme-brand);
+  }
+
+  .srcl-button--primary {
+    color: var(--theme-term-bg);
+    background: var(--theme-brand);
+    border-color: var(--theme-brand);
+  }
+
+  .srcl-button--primary:hover {
+    color: var(--theme-brand);
+    background: var(--theme-term-bg);
+  }
+
+  .srcl-button--secondary {
+    color: var(--theme-text);
+    background: transparent;
+    border-color: var(--theme-text);
+  }
+
+  .srcl-button--secondary:hover {
+    color: var(--theme-term-bg);
+    background: var(--theme-text);
+  }
+
+  .srcl-button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+</style>

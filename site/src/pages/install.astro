@@ -1,0 +1,101 @@
+---
+/**
+ * /install — installation & uninstall guide.
+ * Hand-authored (not sourced from the Content Collection) so we can
+ * surface the exact commands in Sacred CodeBlocks.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Card from '~/components/srcl/Card.astro';
+import CodeBlock from '~/components/srcl/CodeBlock.astro';
+import Divider from '~/components/srcl/Divider.astro';
+import Badge from '~/components/srcl/Badge.astro';
+---
+
+<BaseLayout
+  title="install — ulk"
+  description="Install, verify, and uninstall the ulk agent collection."
+  scanlines={true}
+>
+  <section class="u-container">
+    <header class="u-stack">
+      <p class="u-muted">// GET STARTED</p>
+      <h1 class="u-h1">install</h1>
+      <p class="u-muted">
+        ulk is a collection of Markdown agents for Claude Code. No runtime,
+        no dependencies — just a folder of files copied into
+        <code>~/.claude/</code>.
+      </p>
+      <div class="u-cluster">
+        <Badge tone="success">MIT</Badge>
+        <Badge tone="brand">v4.0.1</Badge>
+        <Badge tone="muted">macOS · Linux · WSL</Badge>
+      </div>
+    </header>
+  </section>
+
+  <Divider />
+
+  <section class="u-container u-stack-lg">
+    <Card title="1. CLONE">
+      <p>Grab the repo anywhere on your machine.</p>
+      <CodeBlock language="bash">{`git clone https://github.com/izo/ulk
+cd ulk`}</CodeBlock>
+    </Card>
+
+    <Card title="2. INSTALL">
+      <p>
+        The installer compiles agents into the shapes Claude Code expects
+        and copies them into your user config.
+      </p>
+      <CodeBlock language="bash">./install.sh</CodeBlock>
+      <p class="u-muted">Optional flags:</p>
+      <CodeBlock language="bash">{`./install.sh --with-vps        # + VPS agents
+./install.sh --with-teams      # + Agent Teams (experimental)
+./install.sh --with-memory-loop # + Obsidian memory loop hooks
+./install.sh --dry-run         # simulate without writing`}</CodeBlock>
+    </Card>
+
+    <Card title="3. VERIFY">
+      <p>
+        Confirm the agents are wired up and the CLI helpers can be found.
+      </p>
+      <CodeBlock language="bash">{`./install.sh --verify
+./tools/check-tools.sh`}</CodeBlock>
+    </Card>
+
+    <Card title="4. INVOKE BRUCE">
+      <p>
+        From inside any project, open Claude Code and run the orchestrator.
+        Bruce auto-detects project state and routes to the right agent.
+      </p>
+      <CodeBlock language="text">{`/ulk:bruce
+
+# or simply type
+bruce`}</CodeBlock>
+    </Card>
+
+    <Card title="UPDATE">
+      <p>ulk releases are pulled by re-running the installer.</p>
+      <CodeBlock language="bash">{`cd /path/to/ulk
+git pull
+./install.sh`}</CodeBlock>
+    </Card>
+
+    <Card title="UNINSTALL">
+      <p>Removes installed agents from <code>~/.claude/</code>.</p>
+      <CodeBlock language="bash">./uninstall.sh</CodeBlock>
+    </Card>
+  </section>
+
+  <Divider />
+
+  <section class="u-container">
+    <Card title="NEXT">
+      <p>
+        Learn how agents are organized in <a href="/agents">/agents</a>, or
+        dig into the <a href="/docs">/docs</a> tree for architecture and
+        protocols.
+      </p>
+    </Card>
+  </section>
+</BaseLayout>

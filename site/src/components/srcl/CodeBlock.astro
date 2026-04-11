@@ -1,0 +1,72 @@
+---
+/**
+ * CodeBlock — monospace code block with optional language label.
+ * Mirrors components/CodeBlock.tsx from www-sacred.
+ * Use it with the default slot for raw code (no syntax highlighting — stays pure Sacred).
+ */
+interface Props {
+  language?: string;
+  /** Optional caption printed above the block, dimmed. */
+  caption?: string;
+  class?: string;
+}
+
+const { language, caption, class: className } = Astro.props;
+---
+
+<figure class:list={['srcl-code', className]}>
+  {caption && <figcaption class="srcl-code__caption">{caption}</figcaption>}
+  <div class="srcl-code__frame">
+    {
+      language && (
+        <header class="srcl-code__lang">
+          <span>// {language}</span>
+        </header>
+      )
+    }
+    <pre class="srcl-code__pre"><code><slot /></code></pre>
+  </div>
+</figure>
+
+<style>
+  .srcl-code {
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .srcl-code__caption {
+    color: var(--theme-neutral);
+    margin-bottom: var(--space-1);
+  }
+
+  .srcl-code__frame {
+    border: 1px solid var(--theme-text);
+    background: var(--theme-shadow);
+  }
+
+  .srcl-code__lang {
+    padding: 0 var(--space-2);
+    border-bottom: 1px solid var(--theme-text);
+    background: var(--theme-text);
+    color: var(--theme-term-bg);
+    text-transform: uppercase;
+    font-size: var(--font-size-base);
+  }
+
+  .srcl-code__pre {
+    margin: 0;
+    padding: var(--space-2);
+    font-family: var(--font-mono);
+    color: var(--theme-success);
+    overflow-x: auto;
+    white-space: pre;
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+  }
+
+  .srcl-code__pre code {
+    font-family: inherit;
+    color: inherit;
+    background: transparent;
+    padding: 0;
+  }
+</style>

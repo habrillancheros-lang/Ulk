@@ -1,0 +1,25 @@
+{
+  "name": "@ulk/site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ulk documentation site — Astro + Sacred Computer design system",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@iconify-json/streamline-pixel": "^1.2.0",
+    "astro": "^6.1.5",
+    "astro-icon": "^1.1.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.8",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "typescript": "^5.9.3"
+  }
+}

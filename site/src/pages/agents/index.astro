@@ -1,0 +1,220 @@
+---
+/**
+ * /agents — catalogue of all numbered agents.
+ * Groups by primary phase (define / plan / build / verify / review / ship / orchestrator)
+ * and renders one mono table per group.
+ */
+import { getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Badge from '~/components/srcl/Badge.astro';
+import Divider from '~/components/srcl/Divider.astro';
+import { iconForAgent } from '~/lib/agent-icons';
+
+const agents = await getCollection('agents');
+
+const primaryPhase = (phase?: string) => {
+  if (!phase) return 'unclassified';
+  return phase.split(',')[0]?.trim() || 'unclassified';
+};
+
+const numericPrefix = (id: string) => {
+  const base = id.split('/').pop() ?? id;
+  const match = base.match(/^(\d+)/);
+  return match ? parseInt(match[1], 10) : 999;
+};
+
+const withSlug = agents
+  .map((a) => ({
+    ...a,
+    slug: a.id,
+    primaryPhase: primaryPhase(a.data.phase as string | undefined),
+    num: numericPrefix(a.id),
+  }))
+  .sort((a, b) => a.num - b.num);
+
+const phaseOrder = [
+  'define',
+  'plan',
+  'build',
+  'verify',
+  'review',
+  'ship',
+  'orchestrator',
+  'unclassified',
+];
+
+const byPhase: Record<string, typeof withSlug> = Object.fromEntries(
+  phaseOrder.map((p) => [p, [] as typeof withSlug]),
+);
+for (const a of withSlug) {
+  (byPhase[a.primaryPhase] ?? byPhase.unclassified).push(a);
+}
+
+const phaseLabels: Record<string, string> = {
+  define: 'DEFINE — cadrage, ideation, spec',
+  plan: 'PLAN — roadmap, décomposition',
+  build: 'BUILD — implémentation, génération',
+  verify: 'VERIFY — tests, validation',
+  review: 'REVIEW — audits, qualité',
+  ship: 'SHIP — déploiement, release',
+  orchestrator: 'ORCHESTRATOR — multi-phase coordination',
+  unclassified: 'UNCLASSIFIED',
+};
+
+const shorten = (s: unknown, n = 140) => {
+  const str = (s ?? '').toString().replace(/\s+/g, ' ').trim();
+  return str.length > n ? str.slice(0, n - 1) + '…' : str;
+};
+---
+
+<BaseLayout
+  title="agents — ulk"
+  description="Browse the full catalogue of ulk agents, grouped by phase."
+  scanlines={true}
+>
+  <section class="u-container-wide">
+    <header class="u-stack">
+      <p class="u-muted">// CATALOGUE</p>
+      <h1 class="u-h1">agents ({agents.length})</h1>
+      <p class="u-muted">
+        Every numbered agent in <code>agents/</code>, grouped by lifecycle phase.
+        Click a row to open the full agent page.
+      </p>
+    </header>
+  </section>
+
+  <Divider />
+
+  {
+    phaseOrder.map((phase) => {
+      const list = byPhase[phase];
+      if (!list || list.length === 0) return null;
+
+      return (
+        <section class="u-container-wide u-phase">
+          <header class="u-cluster u-phase__header">
+            <h2 class="u-h2">// {phaseLabels[phase]}</h2>
+            <Badge tone="muted">{list.length} agents</Badge>
+          </header>
+
+          <table class="srcl-table">
+            <thead>
+              <tr>
+                <th class="u-col-icon" aria-label="icon"> </th>
+                <th class="u-col-num">#</th>
+                <th class="u-col-name">NAME</th>
+                <th class="u-col-model">MODEL</th>
+                <th class="u-col-desc">DESCRIPTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((a) => (
+                <tr>
+                  <td class="u-col-icon">
+                    <Icon
+                      name={iconForAgent(a.id, a.data.phase as string | undefined)}
+                      class="u-agent-icon"
+                      aria-hidden="true"
+                    />
+                  </td>
+                  <td class="u-col-num">{a.num.toString().padStart(2, '0')}</td>
+                  <td class="u-col-name">
+                    <a href={`/agents/${a.slug}`}>{a.data.name ?? a.id}</a>
+                  </td>
+                  <td class="u-col-model">{a.data.model ?? '—'}</td>
+                  <td class="u-col-desc">{shorten(a.data.description)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      );
+    })
+  }
+</BaseLayout>
+
+<style>
+  .u-phase {
+    margin-block: var(--space-4);
+  }
+
+  .u-phase__header {
+    margin-bottom: var(--space-2);
+  }
+
+  .srcl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--theme-text);
+    table-layout: fixed;
+  }
+
+  .srcl-table th,
+  .srcl-table td {
+    padding: 0 var(--space-2);
+    border: 1px solid var(--theme-btn-label);
+    vertical-align: top;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .srcl-table td.u-col-desc {
+    white-space: normal;
+  }
+
+  .srcl-table th {
+    background: var(--theme-table-header);
+    color: var(--theme-text);
+    font-weight: 400;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .srcl-table tbody tr:hover {
+    background: var(--theme-window-bg);
+  }
+
+  .u-col-icon {
+    width: 4ch;
+    text-align: center;
+    padding: 0;
+    color: var(--theme-brand);
+  }
+
+  .u-agent-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    vertical-align: middle;
+    image-rendering: pixelated;
+  }
+
+  .u-col-num {
+    width: 4ch;
+    color: var(--theme-neutral);
+  }
+
+  .u-col-name {
+    width: 22ch;
+  }
+
+  .u-col-name a {
+    color: var(--theme-brand);
+    text-decoration: none;
+  }
+
+  .u-col-name a:hover {
+    text-decoration: underline;
+  }
+
+  .u-col-model {
+    width: 10ch;
+    color: var(--theme-neutral);
+  }
+</style>

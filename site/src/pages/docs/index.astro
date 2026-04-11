@@ -1,0 +1,135 @@
+---
+/**
+ * /docs — documentation landing.
+ * Lists every markdown file from the `docs/` collection, grouped by top-level folder.
+ */
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Divider from '~/components/srcl/Divider.astro';
+import Badge from '~/components/srcl/Badge.astro';
+
+const docs = await getCollection('docs');
+
+const titleFor = (id: string, data: Record<string, unknown>) => {
+  if (data.title) return data.title as string;
+  const base = id.split('/').pop() ?? id;
+  return base.replace(/\.md$/i, '').replace(/[-_]/g, ' ');
+};
+
+const sectionFor = (id: string) => {
+  const parts = id.split('/');
+  if (parts.length === 1) return 'root';
+  return parts[0];
+};
+
+const items = docs
+  .map((d) => ({
+    id: d.id,
+    slug: d.id, // preserve full path incl. subfolders
+    title: titleFor(d.id, d.data),
+    description: (d.data.description as string | undefined) ?? '',
+    section: sectionFor(d.id),
+  }))
+  .sort((a, b) => a.id.localeCompare(b.id));
+
+const sections: Record<string, typeof items> = {};
+for (const d of items) {
+  (sections[d.section] ??= []).push(d);
+}
+
+const sectionOrder = Object.keys(sections).sort((a, b) => {
+  if (a === 'root') return -1;
+  if (b === 'root') return 1;
+  return a.localeCompare(b);
+});
+
+const sectionLabel = (s: string) =>
+  s === 'root' ? '// ROOT DOCS' : `// ${s.toUpperCase().replace(/[-_]/g, ' ')}`;
+---
+
+<BaseLayout
+  title="docs — ulk"
+  description="Browse the full ulk documentation tree."
+  scanlines={true}
+>
+  <section class="u-container-wide">
+    <header class="u-stack">
+      <p class="u-muted">// DOCUMENTATION</p>
+      <h1 class="u-h1">docs ({items.length})</h1>
+      <p class="u-muted">
+        The full <code>docs/</code> tree of the ulk monorepo. Sourced directly from
+        the Content Collection — no duplication.
+      </p>
+    </header>
+  </section>
+
+  <Divider />
+
+  {
+    sectionOrder.map((section) => (
+      <section class="u-container-wide u-section">
+        <header class="u-cluster u-section__header">
+          <h2 class="u-h2">{sectionLabel(section)}</h2>
+          <Badge tone="muted">{sections[section].length}</Badge>
+        </header>
+
+        <ul class="doc-list">
+          {sections[section].map((d) => (
+            <li class="doc-list__item">
+              <a class="doc-list__link" href={`/docs/${d.slug}`}>
+                {d.title}
+              </a>
+              {d.description && (
+                <p class="doc-list__desc u-muted">{d.description}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .u-section {
+    margin-block: var(--space-4);
+  }
+
+  .u-section__header {
+    margin-bottom: var(--space-2);
+  }
+
+  .doc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .doc-list__item {
+    padding: var(--space-1) var(--space-2);
+    border-left: 2px solid var(--theme-btn-label);
+  }
+
+  .doc-list__item:hover {
+    border-left-color: var(--theme-brand);
+    background: var(--theme-shadow);
+  }
+
+  .doc-list__link {
+    color: var(--theme-text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .doc-list__link:hover {
+    color: var(--theme-brand);
+  }
+
+  .doc-list__desc {
+    margin: 0;
+    font-size: var(--font-size-base);
+  }
+</style>

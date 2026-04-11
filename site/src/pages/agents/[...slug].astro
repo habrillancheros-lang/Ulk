@@ -1,0 +1,84 @@
+---
+/**
+ * /agents/[...slug] — individual agent page.
+ * Renders the raw markdown of each numbered agent file,
+ * with a header showing frontmatter (name, model, phase, invocation).
+ */
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+
+import DocLayout from '~/layouts/DocLayout.astro';
+import Badge from '~/components/srcl/Badge.astro';
+import { iconForAgent } from '~/lib/agent-icons';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const agents = await getCollection('agents');
+  return agents.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+};
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const name = entry.data.name ?? entry.id;
+const description = (entry.data.description ?? '').toString();
+const model = (entry.data.model as string | undefined) ?? '—';
+const phase = (entry.data.phase as string | undefined) ?? 'unclassified';
+const invocation = entry.data.invocation as string | undefined;
+const memory = entry.data.memory as string | undefined;
+const tools = entry.data.tools as string | string[] | undefined;
+
+const toolList = Array.isArray(tools)
+  ? tools
+  : tools
+    ? tools.split(',').map((t) => t.trim()).filter(Boolean)
+    : [];
+
+const crumbs = [
+  { label: 'home', href: '/' },
+  { label: 'agents', href: '/agents' },
+  { label: name },
+];
+
+const icon = iconForAgent(entry.id, phase);
+---
+
+<DocLayout
+  title={name}
+  description={description.slice(0, 160)}
+  kicker={`AGENT · ${phase.toUpperCase()}`}
+  crumbs={crumbs}
+  icon={icon}
+>
+  <aside class="agent-meta">
+    <div class="u-cluster">
+      <Badge tone="brand">{model}</Badge>
+      <Badge tone="muted">phase: {phase}</Badge>
+      {memory && <Badge tone="success">memory: {memory}</Badge>}
+      {invocation && <Badge tone="default">{invocation}</Badge>}
+    </div>
+
+    {
+      toolList.length > 0 && (
+        <p class="u-muted agent-meta__tools">
+          <strong>tools:</strong> {toolList.join(', ')}
+        </p>
+      )
+    }
+  </aside>
+
+  <Content />
+</DocLayout>
+
+<style>
+  .agent-meta {
+    margin-block: var(--space-2);
+  }
+
+  .agent-meta__tools {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-base);
+  }
+</style>

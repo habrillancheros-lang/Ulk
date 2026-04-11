@@ -1,0 +1,75 @@
+---
+/**
+ * BreadCrumbs — terminal-style crumb trail.
+ * Mirrors components/BreadCrumbs.tsx from www-sacred.
+ * Uses > as separator to stay on the 1ch grid.
+ */
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<nav class:list={['srcl-breadcrumbs', className]} aria-label="Breadcrumb">
+  <ol class="srcl-breadcrumbs__list">
+    {
+      items.map((item, i) => (
+        <li class="srcl-breadcrumbs__item">
+          {item.href && i < items.length - 1 ? (
+            <a href={item.href}>{item.label}</a>
+          ) : (
+            <span aria-current={i === items.length - 1 ? 'page' : undefined}>
+              {item.label}
+            </span>
+          )}
+          {i < items.length - 1 && <span class="srcl-breadcrumbs__sep"> &gt; </span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .srcl-breadcrumbs {
+    font-family: var(--font-mono);
+    color: var(--theme-neutral);
+  }
+
+  .srcl-breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+  }
+
+  .srcl-breadcrumbs__item {
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .srcl-breadcrumbs a {
+    color: var(--theme-neutral);
+    text-decoration: none;
+  }
+
+  .srcl-breadcrumbs a:hover {
+    color: var(--theme-brand);
+  }
+
+  .srcl-breadcrumbs [aria-current='page'] {
+    color: var(--theme-text);
+  }
+
+  .srcl-breadcrumbs__sep {
+    color: var(--theme-btn-label);
+  }
+</style>

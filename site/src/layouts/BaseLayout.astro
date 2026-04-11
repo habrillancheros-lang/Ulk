@@ -1,0 +1,147 @@
+---
+/**
+ * BaseLayout — root layout for every page.
+ * Wires in design tokens, fonts, navigation, footer.
+ */
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/700.css';
+
+import '~/styles/tokens.css';
+import '~/styles/reset.css';
+import '~/styles/global.css';
+
+import Navigation from '~/components/srcl/Navigation.astro';
+import Divider from '~/components/srcl/Divider.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Enable the faint CRT scanline overlay on the body. */
+  scanlines?: boolean;
+}
+
+const {
+  title = 'ulk — AI-assisted development toolkit',
+  description = 'An open-source AI-assisted development toolkit — 70+ specialized agents that extend Claude Code.',
+  scanlines = false,
+} = Astro.props;
+
+const navLeft = [
+  { label: 'agents', href: '/agents', hotkey: '1' },
+  { label: 'docs', href: '/docs', hotkey: '2' },
+  { label: 'install', href: '/install', hotkey: '3' },
+];
+
+const navRight = [
+  { label: 'github', href: 'https://github.com/izo/ulk' },
+  { label: 'credits', href: '/credits' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#000000" />
+
+    {/* Anti-flash theme bootstrap — runs before first paint. */}
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('ulk-theme');
+          var prefersLight =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = stored || (prefersLight ? 'light' : 'dark');
+          if (theme === 'light') {
+            document.documentElement.dataset.theme = 'light';
+          }
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = theme === 'light' ? '#f7f3e9' : '#000000';
+        } catch (_) {
+          /* localStorage blocked — fall through to dark default */
+        }
+      })();
+    </script>
+
+    <title>{title}</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).toString()} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site?.toString()} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body class:list={[scanlines && 'u-scanlines']}>
+    <a class="u-skip" href="#main">Skip to content</a>
+
+    <Navigation left={navLeft} right={navRight} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="u-footer">
+      <Divider />
+      <div class="u-container-wide u-cluster">
+        <span class="u-muted">ulk v4.0.1 · MIT License · built with Astro &amp; Sacred Computer</span>
+        <span class="u-footer__spacer"></span>
+        <a href="/credits">credits</a>
+        <a href="https://github.com/izo/ulk">github</a>
+      </div>
+    </footer>
+
+    <style>
+      .u-skip {
+        position: absolute;
+        left: -9999px;
+        top: auto;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+
+      .u-skip:focus {
+        position: fixed;
+        left: var(--space-2);
+        top: var(--space-2);
+        width: auto;
+        height: auto;
+        padding: 0 var(--space-2);
+        background: var(--theme-brand);
+        color: var(--theme-term-bg);
+        z-index: 100;
+      }
+
+      main {
+        display: block;
+        padding-block: var(--space-4);
+      }
+
+      .u-footer {
+        padding-block-end: var(--space-4);
+      }
+
+      .u-footer__spacer {
+        flex: 1 1 auto;
+      }
+
+      .u-footer a {
+        color: var(--theme-neutral);
+      }
+
+      .u-footer a:hover {
+        color: var(--theme-brand);
+      }
+    </style>
+  </body>
+</html>

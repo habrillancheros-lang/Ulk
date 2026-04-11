@@ -1,0 +1,109 @@
+/*
+ * ulk — Sacred Computer design tokens
+ * Source of truth: https://raw.githubusercontent.com/internet-development/www-sacred/main/scripts/cli/colors.json
+ * Terminal monochrome palette with lime accent.
+ * All 13 tokens mirror colors.json one-to-one.
+ */
+
+:root {
+  /* Surfaces */
+  --theme-term-bg: #000000;
+  --theme-window-bg: #3a3a3a;
+  --theme-shadow: #262626;
+
+  /* Tables */
+  --theme-table-header: #585858;
+
+  /* Text */
+  --theme-text: #ffffff;
+  --theme-neutral: #a8a8a8;
+
+  /* Buttons */
+  --theme-btn-hotkey: #8a8a8a;
+  --theme-btn-label: #4e4e4e;
+  --theme-btn-label-text: #a8a8a8;
+
+  /* States */
+  --theme-success: #00ff00;
+
+  /* Brand */
+  --theme-brand: #e4f221;
+
+  /* Gradients */
+  --theme-gradient-start: #ffffff;
+  --theme-gradient-end: #585858;
+
+  /* ——— Derived scale ——— */
+  /* Typography — monospace 1ch grid */
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco,
+    Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --font-size-base: 14px;
+  --line-height-base: 1.5rem;
+  --ch-width: 1ch;
+
+  /* Spacing — all units are expressed in characters to preserve grid alignment */
+  --space-1: 1ch;
+  --space-2: 2ch;
+  --space-3: 3ch;
+  --space-4: 4ch;
+  --space-6: 6ch;
+  --space-8: 8ch;
+  --space-12: 12ch;
+
+  /* Borders — single-stroke box drawing */
+  --border-thin: 1px solid var(--theme-neutral);
+  --border-muted: 1px solid var(--theme-btn-label);
+
+  /* Focus ring */
+  --focus-ring: 2px solid var(--theme-brand);
+  --focus-ring-offset: 2px;
+}
+
+/*
+ * Light theme — Zed.dev inspired.
+ * Warm cream surfaces, near-black text, violet accent.
+ * Activated via <html data-theme="light">.
+ */
+:root[data-theme='light'] {
+  /* Surfaces — warm paper */
+  --theme-term-bg: #f7f3e9;
+  --theme-window-bg: #efead9;
+  --theme-shadow: #e5dfcc;
+
+  /* Tables */
+  --theme-table-header: #ddd6bf;
+
+  /* Text — warm near-black */
+  --theme-text: #1f1f1f;
+  --theme-neutral: #6b6860;
+
+  /* Buttons */
+  --theme-btn-hotkey: #8a8880;
+  --theme-btn-label: #d4ceb9;
+  --theme-btn-label-text: #6b6860;
+
+  /* States — readable green on cream */
+  --theme-success: #3a7a3d;
+
+  /* Brand — Zed violet-600 */
+  --theme-brand: #7c3aed;
+
+  /* Gradients */
+  --theme-gradient-start: #1f1f1f;
+  --theme-gradient-end: #8a8880;
+
+  /* Focus ring — stays violet for visibility */
+  --focus-ring: 2px solid var(--theme-brand);
+}
+
+/* Reduced motion users */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

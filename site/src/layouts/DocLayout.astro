@@ -1,0 +1,85 @@
+---
+/**
+ * DocLayout — layout used for rendered markdown content.
+ * Wraps BaseLayout, adds breadcrumbs, a title/description header,
+ * and a .prose slot for the body.
+ */
+import { Icon } from 'astro-icon/components';
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import BreadCrumbs from '~/components/srcl/BreadCrumbs.astro';
+import Divider from '~/components/srcl/Divider.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  crumbs?: Crumb[];
+  /** Optional kicker line above the title (e.g. "AGENT · REVIEW"). */
+  kicker?: string;
+  /** Optional Iconify icon name (e.g. "streamline-pixel:pet-animals-dog"). */
+  icon?: string;
+}
+
+const { title, description, crumbs = [], kicker, icon } = Astro.props;
+---
+
+<BaseLayout title={`${title} — ulk`} description={description}>
+  <article class="u-container">
+    {crumbs.length > 0 && <BreadCrumbs items={crumbs} />}
+
+    <header class="doc-header">
+      {kicker && <p class="doc-header__kicker u-muted">{kicker}</p>}
+      <div class="doc-header__title-row">
+        {icon && <Icon name={icon} class="doc-header__icon" aria-hidden="true" />}
+        <h1 class="u-h1 doc-header__title">{title}</h1>
+      </div>
+      {description && <p class="doc-header__desc u-muted">{description}</p>}
+    </header>
+
+    <Divider />
+
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .doc-header {
+    margin-block: var(--space-2);
+  }
+
+  .doc-header__kicker {
+    text-transform: uppercase;
+    font-size: var(--font-size-base);
+    margin-bottom: var(--space-1);
+  }
+
+  .doc-header__title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .doc-header__icon {
+    width: 40px;
+    height: 40px;
+    color: var(--theme-brand);
+    flex-shrink: 0;
+    image-rendering: pixelated;
+  }
+
+  .doc-header__title {
+    margin: 0;
+  }
+
+  .doc-header__desc {
+    margin-top: var(--space-1);
+    max-width: 80ch;
+  }
+</style>

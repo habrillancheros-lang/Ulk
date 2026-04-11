@@ -1,0 +1,23 @@
+---
+/**
+ * Text — semantic paragraph wrapper.
+ * Mirrors components/Text.tsx from www-sacred.
+ */
+interface Props {
+  as?: 'p' | 'span' | 'div';
+  class?: string;
+}
+
+const { as: Tag = 'p', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['srcl-text', className]} {...rest}><slot /></Tag>
+
+<style>
+  .srcl-text {
+    color: var(--theme-text);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+  }
+</style>

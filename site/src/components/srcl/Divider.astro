@@ -1,0 +1,44 @@
+---
+/**
+ * Divider — horizontal rule.
+ * Mirrors components/Divider.tsx from www-sacred.
+ * Renders characters (not <hr>) to stay on the 1ch grid.
+ */
+interface Props {
+  type?: 'single' | 'double' | 'gradient';
+  class?: string;
+}
+
+const { type = 'single', class: className } = Astro.props;
+
+const char = type === 'double' ? '=' : '─';
+---
+
+<div class:list={['srcl-divider', `srcl-divider--${type}`, className]} aria-hidden="true">
+  <span>{char.repeat(120)}</span>
+</div>
+
+<style>
+  .srcl-divider {
+    color: var(--theme-btn-label);
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+    line-height: 1;
+    margin: var(--space-2) 0;
+  }
+
+  .srcl-divider--gradient {
+    background: linear-gradient(
+      to right,
+      var(--theme-gradient-start),
+      var(--theme-gradient-end)
+    );
+    height: 1px;
+    margin: var(--space-2) 0;
+  }
+
+  .srcl-divider--gradient span {
+    display: none;
+  }
+</style>

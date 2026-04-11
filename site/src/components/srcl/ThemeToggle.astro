@@ -1,0 +1,103 @@
+---
+/**
+ * ThemeToggle — switches between the dark Sacred theme and the
+ * Zed-inspired light theme. Persists choice in localStorage under
+ * 'ulk-theme'. Works with the anti-flash script in BaseLayout so the
+ * correct theme is applied before first paint.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['srcl-theme-toggle', className]}
+  aria-label="Toggle color theme"
+  data-theme-toggle
+>
+  <span class="srcl-theme-toggle__icon" aria-hidden="true">
+    <span class="srcl-theme-toggle__dark">●</span>
+    <span class="srcl-theme-toggle__light">○</span>
+  </span>
+  <span class="srcl-theme-toggle__label">
+    <span class="srcl-theme-toggle__dark">dark</span>
+    <span class="srcl-theme-toggle__light">light</span>
+  </span>
+</button>
+
+<script>
+  // Module script — runs once, idempotent. Anti-flash lives in BaseLayout
+  // so this only wires up click-to-toggle.
+  const STORAGE_KEY = 'ulk-theme';
+
+  function currentTheme(): 'dark' | 'light' {
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme: 'dark' | 'light') {
+    const root = document.documentElement;
+    if (theme === 'light') {
+      root.dataset.theme = 'light';
+    } else {
+      delete root.dataset.theme;
+    }
+    root.style.colorScheme = theme;
+    // Update <meta name="theme-color"> so iOS/Android chrome matches.
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta) meta.content = theme === 'light' ? '#f7f3e9' : '#000000';
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = currentTheme() === 'light' ? 'dark' : 'light';
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        /* localStorage can throw in private mode — ignore */
+      }
+      applyTheme(next);
+    });
+  });
+</script>
+
+<style>
+  .srcl-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 1ch;
+    padding: 0 1ch;
+    background: transparent;
+    border: 1px solid var(--theme-neutral);
+    color: var(--theme-text);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-base);
+    line-height: 1.5rem;
+    cursor: pointer;
+    text-transform: lowercase;
+  }
+
+  .srcl-theme-toggle:hover {
+    color: var(--theme-brand);
+    border-color: var(--theme-brand);
+  }
+
+  .srcl-theme-toggle:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .srcl-theme-toggle__icon {
+    color: var(--theme-brand);
+  }
+
+  /* Show the label of the theme we would switch TO, not the current one. */
+  :root:not([data-theme='light']) .srcl-theme-toggle__dark {
+    display: none;
+  }
+  :root[data-theme='light'] .srcl-theme-toggle__light {
+    display: none;
+  }
+</style>

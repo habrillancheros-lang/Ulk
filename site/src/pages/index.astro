@@ -1,0 +1,157 @@
+---
+/**
+ * Home page — /
+ */
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import AsciiLogo from '~/components/ulk/AsciiLogo.astro';
+import Card from '~/components/srcl/Card.astro';
+import Button from '~/components/srcl/Button.astro';
+import Badge from '~/components/srcl/Badge.astro';
+import Divider from '~/components/srcl/Divider.astro';
+
+// Stats live — derived from the collections, not hard-coded
+const allAgents = await getCollection('agents');
+const agentCount = allAgents.length;
+
+// Phase grid distribution — useful tiny stat for the hero
+const byPhase = allAgents.reduce<Record<string, number>>((acc, a) => {
+  const phase = a.data.phase ?? 'unclassified';
+  acc[phase] = (acc[phase] ?? 0) + 1;
+  return acc;
+}, {});
+
+// Tagline — stays under 80 chars and auto-tracks the collection size,
+// so it never drifts from the actual number of agents in the repo.
+const tagline = `${agentCount} agents. One orchestrator. From first spark to production.`;
+
+const features = [
+  {
+    title: 'ORCHESTRATED',
+    body: 'Bruce auto-detects project state and routes to the right agent. One entrypoint, full lifecycle.',
+  },
+  {
+    title: 'DEEP AUDITS',
+    body: 'Parallel audits for code, perf, a11y, SEO, visual. Honest scores, prioritized fixes.',
+  },
+  {
+    title: 'PERSISTENT MEMORY',
+    body: '8 agents with local memory. Context survives /clear. Obsidian vault loop for cross-session knowledge.',
+  },
+  {
+    title: 'ZERO LOCK-IN',
+    body: 'Plain Markdown agents, no runtime deps, MIT licensed. Your shell, your rules.',
+  },
+];
+---
+
+<BaseLayout
+  title="ulk — AI-assisted development toolkit"
+  description={tagline}
+  scanlines={true}
+>
+  {/* ——— Hero ——————————————————————————————————————— */}
+  <section class="u-container-wide u-hero">
+    <AsciiLogo class="u-hero__logo" />
+
+    <p class="u-hero__tagline">{tagline}</p>
+
+    <div class="u-cluster u-hero__cta">
+      <Button theme="primary" href="/install">get started</Button>
+      <Button theme="secondary" href="/agents">browse {agentCount} agents</Button>
+      <Button theme="secondary" href="https://github.com/izo/ulk">github →</Button>
+    </div>
+
+    <div class="u-cluster u-hero__stats">
+      <Badge tone="brand">v4.0.1</Badge>
+      <Badge tone="success">MIT</Badge>
+      <Badge tone="muted">{agentCount} agents</Badge>
+      {
+        Object.entries(byPhase)
+          .filter(([phase]) => phase !== 'unclassified')
+          .map(([phase, n]) => (
+            <Badge tone="muted">
+              {phase}: {n}
+            </Badge>
+          ))
+      }
+    </div>
+  </section>
+
+  <Divider />
+
+  {/* ——— Features ——————————————————————————————————— */}
+  <section class="u-container-wide">
+    <h2 class="u-h2">// WHY ULK</h2>
+    <div class="u-grid u-grid--2">
+      {
+        features.map((f) => (
+          <Card title={f.title}>
+            <p>{f.body}</p>
+          </Card>
+        ))
+      }
+    </div>
+  </section>
+
+  <Divider />
+
+  {/* ——— Quick install ————————————————————————————— */}
+  <section class="u-container-wide">
+    <h2 class="u-h2">// QUICK START</h2>
+    <Card title="INSTALL">
+      <pre class="u-pre"><code>{`git clone https://github.com/izo/ulk
+cd ulk && ./install.sh`}</code></pre>
+      <p class="u-muted" style="margin-top: var(--space-2);">
+        Runs in your terminal. No data leaves your machine. Full install doc in
+        <a href="/install">/install</a>.
+      </p>
+    </Card>
+  </section>
+</BaseLayout>
+
+<style>
+  .u-hero {
+    padding-block: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .u-hero__logo {
+    margin-block-end: var(--space-2);
+  }
+
+  .u-hero__tagline {
+    font-size: 1.125rem;
+    max-width: 72ch;
+    color: var(--theme-neutral);
+  }
+
+  .u-hero__cta {
+    margin-block-start: var(--space-2);
+  }
+
+  .u-hero__stats {
+    margin-block-start: var(--space-2);
+  }
+
+  .u-grid {
+    display: grid;
+    gap: var(--space-2);
+    margin-block: var(--space-2);
+  }
+
+  .u-grid--2 {
+    grid-template-columns: repeat(auto-fit, minmax(36ch, 1fr));
+  }
+
+  .u-pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    color: var(--theme-success);
+    white-space: pre;
+    overflow-x: auto;
+  }
+</style>

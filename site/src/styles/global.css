@@ -1,0 +1,177 @@
+/*
+ * Global styles — typography, layout primitives, prose.
+ */
+
+/* Typography scale ——————————————————————————————— */
+.u-h1 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 400;
+  color: var(--theme-text);
+  letter-spacing: 0;
+}
+
+.u-h2 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 400;
+  color: var(--theme-text);
+}
+
+.u-h3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  color: var(--theme-text);
+  text-transform: uppercase;
+}
+
+.u-muted {
+  color: var(--theme-neutral);
+}
+
+.u-brand {
+  color: var(--theme-brand);
+}
+
+.u-success {
+  color: var(--theme-success);
+}
+
+/* Layout primitives —————————————————————————————— */
+.u-stack > * + * {
+  margin-top: var(--space-2);
+}
+
+.u-stack-lg > * + * {
+  margin-top: var(--space-4);
+}
+
+.u-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.u-container {
+  max-width: 96ch;
+  padding-inline: var(--space-3);
+  margin-inline: auto;
+}
+
+.u-container-wide {
+  max-width: 120ch;
+  padding-inline: var(--space-3);
+  margin-inline: auto;
+}
+
+/* Prose — for rendered markdown ————————————————— */
+.prose {
+  max-width: 80ch;
+  color: var(--theme-text);
+}
+
+.prose > * + * {
+  margin-top: var(--space-2);
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  color: var(--theme-brand);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-1);
+  text-transform: uppercase;
+}
+
+.prose h1 {
+  font-size: 1.5rem;
+}
+.prose h2 {
+  font-size: 1.25rem;
+}
+.prose h3 {
+  font-size: 1rem;
+}
+
+.prose a {
+  color: var(--theme-brand);
+}
+
+.prose code {
+  background: var(--theme-window-bg);
+  padding: 0 0.5ch;
+  border-radius: 0;
+}
+
+.prose pre {
+  background: var(--theme-window-bg);
+  padding: var(--space-2);
+  overflow-x: auto;
+  border: var(--border-muted);
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: var(--space-3);
+}
+
+.prose li {
+  margin-top: var(--space-1);
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--theme-brand);
+  padding-left: var(--space-2);
+  color: var(--theme-neutral);
+}
+
+.prose hr {
+  border: 0;
+  border-top: var(--border-muted);
+  margin: var(--space-4) 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: var(--space-1) var(--space-2);
+  border-bottom: var(--border-muted);
+}
+
+.prose th {
+  background: var(--theme-table-header);
+  color: var(--theme-text);
+}
+
+/* Scanline effect (optional — body::after in BaseLayout) */
+.u-scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Scanlines are a CRT-green-on-black affordance — kill them on the cream light theme */
+:root[data-theme='light'] .u-scanlines::after {
+  display: none;
+}

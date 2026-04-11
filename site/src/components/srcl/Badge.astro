@@ -1,0 +1,46 @@
+---
+/**
+ * Badge — short status/version chip.
+ * Mirrors components/Badge.tsx from www-sacred.
+ */
+interface Props {
+  tone?: 'default' | 'brand' | 'success' | 'muted';
+  class?: string;
+}
+
+const { tone = 'default', class: className } = Astro.props;
+---
+
+<span class:list={['srcl-badge', `srcl-badge--${tone}`, className]}>
+  <slot />
+</span>
+
+<style>
+  .srcl-badge {
+    display: inline-block;
+    padding: 0 1ch;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    border: var(--border-muted);
+    background: transparent;
+    color: var(--theme-text);
+    white-space: nowrap;
+  }
+
+  .srcl-badge--brand {
+    color: var(--theme-term-bg);
+    background: var(--theme-brand);
+    border-color: var(--theme-brand);
+  }
+
+  .srcl-badge--success {
+    color: var(--theme-success);
+    border-color: var(--theme-success);
+  }
+
+  .srcl-badge--muted {
+    color: var(--theme-neutral);
+    border-color: var(--theme-btn-label);
+  }
+</style>

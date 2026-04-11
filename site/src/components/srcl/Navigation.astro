@@ -1,0 +1,154 @@
+---
+/**
+ * Navigation — top navbar with logo + left/right slots + theme toggle.
+ * Mirrors components/Navigation.tsx from www-sacred.
+ */
+import ThemeToggle from '~/components/srcl/ThemeToggle.astro';
+
+interface NavLink {
+  label: string;
+  href: string;
+  hotkey?: string;
+}
+
+interface Props {
+  logo?: string;
+  logoHref?: string;
+  left?: NavLink[];
+  right?: NavLink[];
+  class?: string;
+}
+
+const {
+  logo = 'ulk',
+  logoHref = '/',
+  left = [],
+  right = [],
+  class: className,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<nav class:list={['srcl-nav', className]} aria-label="Primary">
+  <a class="srcl-nav__logo" href={logoHref} aria-label={`${logo} — home`}>
+    <span class="srcl-nav__brand">{logo}</span>
+  </a>
+
+  {
+    left.length > 0 && (
+      <ul class="srcl-nav__group srcl-nav__group--left" role="list">
+        {left.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['srcl-nav__link', isActive(item.href) && 'is-active']}
+            >
+              {item.hotkey && <span class="srcl-nav__hotkey">[{item.hotkey}]</span>}
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <div class="srcl-nav__spacer"></div>
+
+  {
+    right.length > 0 && (
+      <ul class="srcl-nav__group srcl-nav__group--right" role="list">
+        {right.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['srcl-nav__link', isActive(item.href) && 'is-active']}
+            >
+              {item.hotkey && <span class="srcl-nav__hotkey">[{item.hotkey}]</span>}
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <ThemeToggle class="srcl-nav__toggle" />
+</nav>
+
+<style>
+  .srcl-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0 var(--space-3);
+    height: calc(var(--line-height-base) * 2);
+    border-bottom: 1px solid var(--theme-text);
+    background: var(--theme-term-bg);
+    color: var(--theme-text);
+    font-family: var(--font-mono);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .srcl-nav__logo {
+    text-decoration: none;
+    color: var(--theme-brand);
+    font-weight: 400;
+  }
+
+  .srcl-nav__brand {
+    text-transform: uppercase;
+    letter-spacing: 0.1ch;
+  }
+
+  .srcl-nav__group {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .srcl-nav__spacer {
+    flex: 1 1 auto;
+  }
+
+  .srcl-nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 1ch;
+    padding: 0 1ch;
+    color: var(--theme-text);
+    text-decoration: none;
+  }
+
+  .srcl-nav__link:hover,
+  .srcl-nav__link.is-active {
+    color: var(--theme-brand);
+  }
+
+  .srcl-nav__hotkey {
+    color: var(--theme-btn-hotkey);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 640px) {
+    .srcl-nav {
+      flex-wrap: wrap;
+      height: auto;
+      padding: var(--space-1) var(--space-2);
+    }
+
+    .srcl-nav__group {
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+  }
+</style>
