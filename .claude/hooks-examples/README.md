@@ -3,6 +3,62 @@
 > Recettes de hooks Claude Code prêtes à copier dans `~/.claude/settings.json`.
 > Ces fichiers ne sont **jamais activés automatiquement** — c'est intentionnel.
 
+## Nouvelles fonctionnalités hooks (CC v2.1.85–89)
+
+### Hooks conditionnels `if` (v2.1.85)
+
+Conditionne un hook à une variable d'environnement ou une valeur. Évite des scripts
+bash `if [ ... ]` dans la commande elle-même :
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Bash",
+      "if": "env:CI",
+      "hooks": [{ "type": "command", "command": "echo 'CI context detected'" }]
+    }]
+  }
+}
+```
+
+Syntaxes supportées : `"if": "env:VAR"` (variable définie), `"if": "env:VAR=value"` (valeur exacte).
+Voir `conditional-hooks.json` pour un exemple complet.
+
+### `defer` pour PreToolUse (v2.1.89)
+
+Dans les sessions headless (`--headless`), un hook peut retourner `{"action": "defer"}`
+pour **pauser la session** jusqu'à ce qu'un humain soit disponible, au lieu de bloquer ou échouer.
+Utile pour les agents de nuit qui peuvent demander confirmation avant des actions critiques.
+
+```json
+{
+  "type": "command",
+  "command": "echo '{\"action\": \"defer\"}' # pause headless session"
+}
+```
+
+### Nouvel event `PermissionDenied` (v2.1.89)
+
+Se déclenche quand Claude Code refuse automatiquement une action (mode auto, permission
+refusée). Permet de **logger ou alerter** les refus sans intervention manuelle :
+
+```json
+{
+  "hooks": {
+    "PermissionDenied": [{
+      "matcher": "*",
+      "hooks": [{
+        "type": "command",
+        "command": "echo \"[DENIED] $(date -u +%FT%TZ) tool=$CLAUDE_TOOL_NAME\" >> ~/.claude/denied.log"
+      }]
+    }]
+  }
+}
+```
+
+---
+
 ## Pourquoi des exemples et pas des hooks installés ?
 
 Les hooks modifient le comportement de Claude Code à chaque session. Les installer
@@ -15,6 +71,7 @@ manuellement après les avoir lues.
 |---|---|---|
 | `memory-loop.json` | Boucle de mémoire automatique (vault Obsidian) | Tu utilises lovecraft (47) et tu veux que la capture/distribution se fasse automatiquement en début/fin de session |
 | `simplify-ignore.json` + `simplify-ignore.sh` | Protection bloc-par-bloc contre `/simplify` (perf-critical, crypto, code manuellement optimisé) | Tu as du code qui ne doit jamais être touché par vision (05) ou 2b3 (08) Phase 4 |
+| `conditional-hooks.json` | Exemples hooks conditionnels (`if`), `defer` headless, `PermissionDenied` | Tu veux utiliser les fonctionnalités hooks de CC v2.1.85+ |
 
 ## Installation
 

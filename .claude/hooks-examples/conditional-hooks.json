@@ -1,0 +1,64 @@
+{
+  "_comment": "Exemples de fonctionnalités hooks avancées Claude Code (v2.1.85+). Ce fichier est purement documentaire — copiez les blocs qui vous intéressent dans votre ~/.claude/settings.json. Nécessite Claude Code >= 2.1.85.",
+  "_install": "Merge manuel dans ~/.claude/settings.json. Sélectionnez uniquement les hooks pertinents à votre workflow.",
+
+  "hooks": {
+
+    "PreToolUse": [
+      {
+        "_comment": "Hooks conditionnels `if` (v2.1.85) — conditionne l'exécution à une variable d'environnement. Ici : skip les confirmations Bash si on est en CI. Évite un script if [ ] dans la commande.",
+        "matcher": "Bash",
+        "if": "env:CI",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[CI] Bash auto-approved in CI context'"
+          }
+        ]
+      },
+      {
+        "_comment": "Exemple `if` avec valeur exacte : active un mode verbose uniquement pour les projets marqués DEBUG=true.",
+        "matcher": "Edit|Write",
+        "if": "env:DEBUG=true",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[DEBUG] Edit/Write hook active — tool=$CLAUDE_TOOL_NAME file=$CLAUDE_TOOL_INPUT'"
+          }
+        ]
+      },
+      {
+        "_comment": "`defer` (v2.1.89) — dans les sessions headless, retourner {\"action\": \"defer\"} pause la session jusqu'à ce qu'un humain soit disponible. Utile pour les agents de nuit qui doivent demander confirmation avant des opérations critiques (rm, deploy, migration DB).",
+        "matcher": "Bash",
+        "if": "env:CLAUDE_HEADLESS",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"${CLAUDE_TOOL_INPUT:-}\" | grep -qE '(rm -rf|DROP TABLE|kubectl delete|git push --force)'; then echo '{\"action\": \"defer\"}'; fi"
+          }
+        ]
+      }
+    ],
+
+    "PermissionDenied": [
+      {
+        "_comment": "Nouvel event PermissionDenied (v2.1.89) — se déclenche quand Claude Code refuse automatiquement une action (mode auto, permission refusée). Utile pour auditer les refus ou alerter l'équipe.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"[DENIED] $(date -u +%FT%TZ) project=${CLAUDE_PROJECT_DIR##*/} tool=${CLAUDE_TOOL_NAME:-unknown}\" >> ~/.claude/permission-denied.log"
+          }
+        ]
+      }
+    ]
+
+  },
+
+  "_notes": {
+    "if_syntax": "Syntaxes supportées pour le champ 'if' : 'env:VAR' (variable définie et non-vide), 'env:VAR=value' (valeur exacte). Si la condition est fausse, le hook est ignoré silencieusement.",
+    "defer_contract": "Pour activer le defer, le hook doit écrire {\"action\": \"defer\"} sur stdout et sortir avec code 0. La session headless se met en pause jusqu'à la prochaine interaction humaine.",
+    "permission_denied_env": "Dans le hook PermissionDenied, $CLAUDE_TOOL_NAME et $CLAUDE_PROJECT_DIR sont disponibles. $CLAUDE_TOOL_INPUT peut être absent selon le contexte de refus.",
+    "requires": "Claude Code >= 2.1.85 pour 'if', >= 2.1.89 pour 'defer' et 'PermissionDenied'"
+  }
+}

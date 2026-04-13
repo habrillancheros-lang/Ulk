@@ -23,11 +23,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Agent `brique` (frontend/01)** — intègre le workflow figma-implement-design + design system rules
 - **Agent `agamotto` (17)** — étend figma-protocol
 - **Plugins officiels Anthropic** (v4.1.0 release) — délégation vers `feature-dev`, `code-simplifier`, `commit-commands`, `pr-review-toolkit`, `frontend-design`, `claude-md-management`, `claude-code-setup`
+- **Hooks avancés (CC v2.1.85–89)** — Documentation et exemples des nouvelles fonctionnalités hooks
+  - `conditional-hooks.json` — nouvel exemple dans `.claude/hooks-examples/` couvrant hooks conditionnels `if`, `defer` headless, et event `PermissionDenied`
+  - `.claude/hooks-examples/README.md` — nouvelle section "Nouvelles fonctionnalités hooks" avec syntaxe et cas d'usage
 
 ### Changed
 
 - **`install.sh`** — Figma skills (7) installés par défaut au même titre que Swift (7) et Flutter (2)
 - **`CLAUDE.md`**, **`README.md`**, **`site/`** — documentation mise à jour
+- **`native-features.md`** — nouvelle section "Settings récents (CC v2.1.84–91)" documentant :
+  - `disableSkillShellExecution` — bloquer le shell dans les 12 skills ulk
+  - Hooks conditionnels `if`, `defer`, `PermissionDenied`
+  - `managed-settings.d/` — répertoire drop-in pour fragments de policy
+  - `worktree.sparsePaths` — sparse checkout monorepo
+  - `sandbox.failIfUnavailable` — exit CI si sandbox indisponible
+  - Taille résultats MCP jusqu'à 500K
+  - `modelOverrides` — mapping model IDs vers providers custom
+- **`agents/vps/vps-mcp.md`** — note sur l'override de taille résultats MCP (500K) en Vue d'ensemble, avec exemple de configuration
 
 ## [4.0.1] - 2026-04-10
 

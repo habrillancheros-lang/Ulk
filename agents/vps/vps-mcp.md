@@ -4,6 +4,11 @@
 
 Ce document liste les 15 MCP (Model Context Protocol) nécessaires pour permettre à Claude Code de gérer un VPS de manière complète et automatisée.
 
+> **Taille des résultats MCP (CC v2.1.91)** — Claude Code permet désormais d'overrider la taille maximale des résultats d'outils MCP jusqu'à **500K** par serveur. Particulièrement utile pour les agents VPS qui reçoivent de gros outputs (logs, `docker ps`, `journalctl`). Configuration dans `~/.claude/settings.json` :
+> ```json
+> { "mcp": { "servers": { "ssh": { "maxToolResultSize": 500000 } } } }
+> ```
+
 ---
 
 ## 1. MCP SSH
