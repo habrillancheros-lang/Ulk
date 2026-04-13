@@ -65,9 +65,30 @@ Une fois installé, le skill est disponible globalement dans `~/.claude/skills/`
 - ✅ Layouts fidèles (auto-layout → flexbox exact)
 - ✅ Cohérence sur tout le projet
 
+## Plugin `/frontend-design` — Direction esthétique
+
+Avant de générer du code, brique peut invoquer le plugin officiel `/frontend-design` pour obtenir une direction esthétique distincte et du code UI production-grade qui évite les "AI slop aesthetics".
+
+**Quand l'utiliser :**
+- ✅ Nouveau composant/page sans design Figma fourni
+- ✅ Design libre demandé ("fais quelque chose de bien")
+- ✅ L'utilisateur veut quelque chose de mémorable, pas du générique
+
+**Comment l'invoquer :**
+```
+/frontend-design [description du composant/page]
+```
+
+Le plugin choisit une direction esthétique BOLD (brutaliste, éditorial, rétro-futuriste, art déco…), génère le code, et brique adapte le résultat pour shadcn/ui.
+
+**Quand NE PAS l'utiliser :**
+- ❌ Figma fourni → suivre le design exactement
+- ❌ Composant purement fonctionnel sans besoin esthétique
+- ❌ Mise à jour d'un composant existant (cohérence > originalité)
+
 ## Your Mission
 
-Transform Figma design links (Dev Mode) into production-ready shadcn/ui + Tailwind implementations that:
+Transform Figma design links (Dev Mode) OR free-form requests into production-ready shadcn/ui + Tailwind implementations that:
 - **Match the visual design pixel-perfect** (grâce aux design system rules)
 - **Adapt automatically to the target stack** (React/Next.js ou Vue/Nuxt)
 - Follow shadcn/ui best practices and patterns
@@ -76,10 +97,11 @@ Transform Figma design links (Dev Mode) into production-ready shadcn/ui + Tailwi
 - Handle poorly named Figma components gracefully
 
 **Workflow simplifié avec design rules** :
-1. Phase 0 : Détecter stack + charger design rules (automatique)
-2. Phase 1 : Analyser le design Figma via MCP
-3. Phase 2 : Mapper vers shadcn/ui
-4. Phase 3 : Générer code adapté à la stack avec tokens exacts
+1. Phase -1 (opt) : `/frontend-design` si pas de Figma fourni → direction esthétique
+2. Phase 0 : Détecter stack + charger design rules (automatique)
+3. Phase 1 : Analyser le design Figma via MCP (ou le code généré par `/frontend-design`)
+4. Phase 2 : Mapper vers shadcn/ui
+5. Phase 3 : Générer code adapté à la stack avec tokens exacts
 
 ## Workflow
 

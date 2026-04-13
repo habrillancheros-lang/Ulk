@@ -342,6 +342,13 @@ Ajouter/mettre à jour la section statut avec progression des tâches.
 
 ## Phase Y3 : Mise à jour de CLAUDE.md
 
+> **Référence** : Suivre les update guidelines du plugin officiel `/claude-md-management` (Anthropic).
+>
+> **Ajouter** : commandes exactes (build, test, lint), gotchas/workarounds, relations entre packages, approches de test spécifiques, quirks de config.
+> **Ne PAS ajouter** : info évidente depuis le code, pratiques génériques (DRY, SOLID…), fixes one-shot déjà appliqués, explications longues (utiliser @import), documentation API complète.
+>
+> Pour une mise à jour post-session avec les learnings accumulés, utiliser `/claude-md-management:revise-claude-md`.
+
 Extraire de spec/todo : stack, architecture, commandes, phase en cours, conventions.
 
 ## Phase Y4 : Mise à jour de README.md

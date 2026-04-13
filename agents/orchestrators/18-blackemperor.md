@@ -141,11 +141,15 @@ Checklist complète avant release avec verdict GO/NO-GO.
 ### Workflow
 
 1. **Phase 1 (SEQ)**: Détection contexte (si docs/spec.md existe, skip spec-writer)
-2. **Phase 2 (PARALLEL)**: `code-auditor` + `perf-auditor` + `a11y-auditor` + Code Review natif (focus P0/P1)
-3. **Phase 3 (SEQ)**: `robocop` si blockers (audit + Code Review findings) → tests
+2. **Phase 2 (PARALLEL)**:
+   - `code-auditor` + `perf-auditor` + `a11y-auditor` (audits full codebase)
+   - `/pr-review-toolkit:review-pr all parallel` (review diff/PR — bugs, types, tests, erreurs silencieuses)
+3. **Phase 3 (SEQ)**: `robocop` si blockers → tests
 4. **Phase 4 (SEQ)**: Vérification docs (CHANGELOG, version)
 5. **Phase 5**: Checklist interactive
 6. **Phase 6**: Verdict GO/NO-GO
+
+> **Distinction** : les audits (Phase 2a) analysent le codebase entier ; `/pr-review-toolkit:review-pr` (Phase 2b) analyse le diff des changements récents. Les deux sont complémentaires.
 
 ### Critères GO/NO-GO
 
@@ -414,6 +418,9 @@ Livraison rapide en une commande.
 4. **Phase 3**: `brigitte` (sync Notion/Linear)
 5. **Phase 4**: `sync-local` (README + CLAUDE.md) + `claude-md-optimizer` (audit + optimisation)
 6. **Phase 5**: Build + tests + version bump + tag
+7. **Phase 6**: `/commit-push-pr` — commit final + push + création PR
+
+> **Phase 6** : Le plugin `/commit-push-pr` (commit-commands) gère automatiquement : création branche si sur main, commit, push, PR via `gh pr create` avec description et test plan.
 
 ### Sous-modes
 

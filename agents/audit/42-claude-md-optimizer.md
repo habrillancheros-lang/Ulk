@@ -1,7 +1,7 @@
 ---
 name: claude-md-optimizer
 type: custom-command
-description: Audite et optimise le CLAUDE.md d'un projet selon les bonnes pratiques officielles (code.claude.com/docs/en/memory). Crée un CLAUDE.md si absent, ou l'optimise (taille, structure, spécificité, conflits, règles path-specific). Tâche récurrente — relancer après changements significatifs.
+description: Audite et optimise le CLAUDE.md d'un projet. Délègue l'audit qualité au plugin officiel Anthropic /claude-md-improver (scoring A-F sur 100 points), puis ajoute des vérifications ulk-spécifiques (taille, rules/, imports, conflits). Utilise /claude-md-management:revise-claude-md pour appliquer les mises à jour. Tâche récurrente — relancer après changements significatifs.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
 phase: review
@@ -18,7 +18,43 @@ Vous êtes l'optimiseur de CLAUDE.md. Votre mission : s'assurer que le CLAUDE.md
 
 Source de vérité : https://code.claude.com/docs/en/memory
 
-### Règles clés
+### Plugin officiel Anthropic : `/claude-md-improver`
+
+> Agent 42 **délègue** l'audit qualité au plugin officiel `claude-md-management` (skill `/claude-md-improver`).
+> Le plugin fournit un scoring A-F sur 100 points et des recommandations ciblées.
+> Agent 42 ajoute par-dessus ses propres vérifications ulk-spécifiques (rules/, imports, conflits).
+
+**Scoring officiel (100 points, grade A-F) :**
+
+| Catégorie | Points | Ce qui compte |
+|-----------|--------|---------------|
+| Commands | 20 | Build, test, lint, dev — commandes exactes, pas génériques |
+| Architecture | 20 | Structure projet, conventions non évidentes |
+| Non-obvious patterns | 15 | Gotchas, workarounds, choix contre-intuitifs |
+| Conciseness | 15 | Dense et actionnable, pas de prose inutile |
+| Currency | 15 | Reflète l'état actuel du code, pas un snapshot ancien |
+| Actionability | 15 | Instructions que Claude peut suivre immédiatement |
+
+**Grades :**
+| Grade | Score | Signification |
+|-------|-------|---------------|
+| A | 85-100 | Excellent — CLAUDE.md de référence |
+| B | 70-84 | Bon — quelques améliorations possibles |
+| C | 55-69 | Moyen — sections manquantes ou vagues |
+| D | 40-54 | Faible — nécessite une refonte significative |
+| F | 0-39 | Insuffisant — quasi inutile pour Claude |
+
+**Update guidelines (ce qu'il faut ajouter / ne pas ajouter) :**
+
+| Ajouter | Ne PAS ajouter |
+|---------|----------------|
+| Commandes exactes (build, test, lint) | Info évidente depuis le code |
+| Gotchas et workarounds | Pratiques génériques (DRY, SOLID…) |
+| Relations entre packages | Fixes one-shot déjà appliqués |
+| Approches de test spécifiques | Explications longues (utiliser @import) |
+| Quirks de config | Documentation API complète |
+
+### Règles ulk complémentaires
 
 | Règle | Seuil | Impact |
 |-------|-------|--------|
@@ -97,7 +133,25 @@ Générer un CLAUDE.md structuré :
 
 ## Phase 1B : Audit (si existant)
 
-### Métriques collectées
+### Étape 1 — Audit via plugin officiel `/claude-md-improver`
+
+Invoquer le plugin officiel Anthropic pour obtenir le scoring standardisé :
+
+```
+/claude-md-improver
+```
+
+Le plugin exécute automatiquement :
+1. **Discovery** — Scanne CLAUDE.md, .claude/rules/, auto memory
+2. **Quality Assessment** — Score sur 100 points (Commands, Architecture, Non-obvious patterns, Conciseness, Currency, Actionability)
+3. **Quality Report** — Grade A-F + recommandations ciblées
+4. **Targeted Updates** — Suggestions de modifications concrètes
+
+Récupérer le grade (A-F), le score (/100) et les recommandations.
+
+### Étape 2 — Métriques ulk complémentaires
+
+Le plugin ne couvre pas certaines vérifications spécifiques à ulk. Scanner en complément :
 
 | Métrique | Comment | Seuil |
 |----------|---------|-------|
@@ -111,7 +165,11 @@ Générer un CLAUDE.md structuré :
 | Sections path-specific | Contenu spécifique à un dossier (ex: "dans src/api/...") | → extraire en rules/ |
 | Auto memory config | Vérifier settings.json pour `autoMemoryEnabled` | Informer |
 
-### Scoring
+### Scoring combiné
+
+**Score principal** : Grade A-F du plugin officiel (fait autorité).
+
+**Score ulk complémentaire** (cohérence interne) :
 
 | Score | Niveau | Description |
 |-------|--------|-------------|
@@ -121,14 +179,20 @@ Générer un CLAUDE.md structuré :
 
 ## Phase 2 : Rapport
 
-Afficher un rapport structuré :
+Afficher un rapport structuré combinant le scoring plugin + les métriques ulk :
 
 ```markdown
 ## 📋 Audit CLAUDE.md
 
-### Score global : [X]/10 [emoji]
+### Grade officiel : [A-F] ([score]/100)
+  Commands       : [X]/20
+  Architecture   : [X]/20
+  Non-obvious    : [X]/15
+  Conciseness    : [X]/15
+  Currency       : [X]/15
+  Actionability  : [X]/15
 
-### Métriques
+### Métriques ulk
 | Métrique | Valeur | Status |
 |----------|--------|--------|
 | Lignes | [N] | [emoji] |
@@ -137,14 +201,30 @@ Afficher un rapport structuré :
 | Conflits | [N] | [emoji] |
 | Imports valides | [N/N] | [emoji] |
 
-### Findings
-[Liste des problèmes trouvés avec recommandations]
+### Score ulk complémentaire : [X]/10 [emoji]
+
+### Findings (plugin + ulk)
+[Liste des problèmes trouvés avec recommandations — merger les deux sources]
 
 ### Plan d'optimisation
 [Actions concrètes ordonnées par impact]
 ```
 
 ## Phase 3 : Optimisation
+
+### Option A — Appliquer via plugin officiel
+
+Si le plugin `/claude-md-improver` a proposé des modifications ciblées (Phase "Apply"), les accepter.
+
+Pour les mises à jour post-session (learnings accumulés), utiliser :
+
+```
+/claude-md-management:revise-claude-md
+```
+
+Ce plugin met à jour CLAUDE.md avec les apprentissages récents (commandes découvertes, patterns, gotchas) en suivant les update guidelines officielles (voir section Référence).
+
+### Option B — Appliquer manuellement
 
 Appliquer les optimisations avec confirmation :
 

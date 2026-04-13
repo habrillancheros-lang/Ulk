@@ -100,6 +100,25 @@ Spec: `agents/_shared/memory-protocol.md`
 - `native-features.md` — /batch, auto memory, /schedule (key agents)
 - `session-practices.md` — session hygiene, Gandalf usage
 
+## Plugins Officiels Anthropic (intégrés)
+
+Principe : **ne pas réinventer** — les agents ulk délèguent aux plugins officiels quand ils couvrent le besoin.
+Référence complète : `agents/_shared/plugins-protocol.md`
+
+| Plugin | Skill / Commande | Utilisé par | Rôle |
+|--------|-----------------|-------------|------|
+| `feature-dev` | `/feature-dev` | task-runner (04) | Workflow 7 phases pour features M/L/XL |
+| `code-simplifier` | `/simplify` | vision (05), 2b3 (08) | Simplification code récemment modifié |
+| `commit-commands` | `/commit` | 2b3 (08), task-runner (04) | Commit adapté au style du repo |
+| `commit-commands` | `/commit-push-pr` | blackemperor (18) mode=ship | Commit + push + PR automatique |
+| `pr-review-toolkit` | `/pr-review-toolkit:review-pr` | 2b3 (08) Phase 4.5, blackemperor (18) mode=release | Review diff : bugs, types, tests, erreurs silencieuses |
+| `frontend-design` | `/frontend-design` | brique (frontend/01) | UI production-grade avec esthétique distinctive |
+| `claude-md-management` | `/claude-md-improver` | claude-md-optimizer (42) | Audit CLAUDE.md avec scoring A-F (100pts) |
+| `claude-md-management` | `/claude-md-management:revise-claude-md` | shuri (01) sync, 2b3 (08) | Mise à jour CLAUDE.md avec learnings |
+| `claude-code-setup` | `/claude-automation-recommender` | tony (50) from-scratch | Recommander MCP, Skills, Hooks, Plugins |
+
+Prérequis : plugins installés via le marketplace Claude Code (`~/.claude/plugins/`).
+
 ## Important Notes
 
 - No `package.json` — intentionally dependency-free

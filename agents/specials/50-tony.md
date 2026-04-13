@@ -374,17 +374,44 @@ mode: from-scratch
 - Développement : [solo/équipe × sem]
 - Hébergement : ~X€/mois au démarrage
 
-## 7. Prochaine étape
+## 7. Automatisations Claude Code recommandées
+> Généré via /claude-automation-recommender
+
+- MCP Servers : [recommandations]
+- Skills : [recommandations]
+- Hooks : [recommandations]
+- Plugins : [recommandations]
+
+## 8. Prochaine étape
 → Handoff vers Shuri (01) mode=spec pour génération de docs/spec.md
 ```
 
-#### 5.2 — Mise à jour mémoire
+#### 5.2 — Recommandations d'automatisations Claude Code
+
+Invoquer le plugin officiel Anthropic pour analyser le projet et recommander des automatisations adaptées à la stack retenue :
+
+```
+/claude-automation-recommender
+```
+
+Le plugin analyse le codebase et recommande 1-2 par catégorie :
+- **MCP Servers** : context7, Playwright, Supabase, etc. selon la stack
+- **Skills** : skills communautaires pertinentes
+- **Hooks** : PostToolUse/PreToolUse pour automatiser des workflows
+- **Subagents** : agents spécialisés utiles
+- **Plugins** : plugins officiels à activer
+
+Ajouter les recommandations pertinentes dans `docs/engineering-report.md` section "8. Automatisations Claude Code recommandées".
+
+> **Note** : Ce plugin est read-only — il recommande mais n'installe rien. L'utilisateur choisit ce qu'il active.
+
+#### 5.3 — Mise à jour mémoire
 
 Mettre à jour `~/.claude/agent-memory-local/tony/MEMORY.md` :
 - Ajouter le projet à `tony_project_history`
 - Mettre à jour `preferred_stacks` si pattern répété
 
-#### 5.3 — Handoff automatique vers Shuri
+#### 5.4 — Handoff automatique vers Shuri
 
 ```
 Task tool → subagent_type: "general-purpose"
