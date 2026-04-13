@@ -121,7 +121,7 @@ cmd_help() {
   printf "    ${C}-h, --help${NC}          Show this help\n"
   echo
   printf "  ${B}Examples:${NC}\n"
-  printf "    ${D}./install.sh${NC}                        # Basic install\n"
+  printf "    ${D}./install.sh${NC}                        # Basic install (incl. Swift + Flutter skills)\n"
   printf "    ${D}./install.sh --with-teams --with-vps${NC} # Full install\n"
   printf "    ${D}./install.sh --check${NC}                # Diagnose tools\n"
   printf "    ${D}./install.sh --verify${NC}               # Verify install\n"

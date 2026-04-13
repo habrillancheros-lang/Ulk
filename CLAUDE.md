@@ -31,14 +31,22 @@ node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (au
 ### Options install.sh
 
 ```bash
-./install.sh                              # Installation de base
+./install.sh                              # Installation de base (inclut Swift + Flutter skills)
 ./install.sh --with-vps                   # + agents VPS
 ./install.sh --with-teams                 # + Agent Teams (expérimental)
 ./install.sh --with-addy-skills           # + skills addyosmani
 ./install.sh --with-a11y-skills           # + skills accessibilité (RAWeb/RAAM)
+./install.sh --with-obsidian-skills       # + skills Obsidian (kepano)
 ./install.sh --with-memory-loop           # + hooks memory loop
 ./install.sh --dry-run                    # Simuler sans modifier
 ```
+
+### Community Skills (bundlés par défaut)
+
+Swift (7) : SwiftUI Pro, SwiftData Pro, Concurrency Pro, Testing Pro, iOS A11y, Architecture, Security — installés sous `~/.claude/skills/swift-*/`
+Flutter (2) : Flutter Tester, OWASP Mobile Security — installés sous `~/.claude/skills/flutter-*/`
+
+Sources : `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior)
 
 ## CLI Tools
 
@@ -47,7 +55,7 @@ node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (au
 Key CLIs: `gh` (GitHub), `vercel` (deploy), `neonctl` (DB), `gws` (Google), `resend` (email).
 MCP-only: Figma, Notion, Linear (no viable CLI).
 
-Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/`
+Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/` · `swift-*/` · `flutter-*/`
 
 ## Agent System
 

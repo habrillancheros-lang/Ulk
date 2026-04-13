@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-4.0.0-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-4.0.1-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -23,10 +23,13 @@ curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | ba
 Ou depuis le dépôt cloné :
 
 ```bash
-./install.sh                          # Installation de base
+./install.sh                          # Installation de base (inclut Swift + Flutter skills)
 ./install.sh --with-vps               # + agents VPS
 ./install.sh --with-teams             # + Agent Teams
 ./install.sh --with-addy-skills       # + skills addyosmani
+./install.sh --with-a11y-skills       # + skills accessibilité (RAWeb/RAAM)
+./install.sh --with-obsidian-skills   # + skills Obsidian (kepano)
+./install.sh --with-memory-loop       # + hooks memory loop
 ./install.sh --check                  # Diagnostic CLI + Skills
 ./install.sh --verify                 # Vérifier l'installation
 ```
@@ -42,6 +45,28 @@ Mise à jour : `git pull && ./install.sh` — Désinstallation : `./install.sh -
 | `/ulk:shuri` | Pipeline doc : spec → todo Kanban → sync |
 | `/ulk:sargeras` | Audit omniscient 10 axes avec score et verdict |
 | `/ulk:2b3` | Checkpoint fin de session : lint → docs → commit |
+
+## Mobile Natif
+
+Pipeline complet web-vers-mobile en 3 agents :
+
+```
+happy (49)  →  docs/api/  →  steve (27) + fluke (48)
+   API architect      OpenAPI 3.1      iOS/macOS    Android/Flutter
+```
+
+- **Happy** audite le projet web, conçoit l'API REST/GraphQL complète (auth, push, offline sync)
+- **Steve** lit `docs/api/` et génère un starter kit SwiftUI compilable (+ 7 Swift skills bundlés)
+- **Fluke** lit `docs/api/` et génère un starter kit Kotlin/Compose ou Flutter (+ 2 Flutter skills bundlés)
+
+## Community Skills (bundlés)
+
+| Collection | Skills | Source |
+|-----------|--------|--------|
+| Swift (7) | SwiftUI Pro, SwiftData Pro, Concurrency, Testing, A11y, Architecture, Security | twostraws + communauté |
+| Flutter (2) | Flutter Tester, OWASP Mobile Security | Harishwarrior |
+
+Installés automatiquement par `./install.sh`. Optionnels : `--with-a11y-skills` (RAWeb/RAAM), `--with-obsidian-skills` (kepano).
 
 ## Documentation
 
