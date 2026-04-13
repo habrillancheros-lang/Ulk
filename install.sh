@@ -58,6 +58,7 @@ OPT_ADDY=false
 OPT_A11Y=false
 OPT_MEMORY=false
 OPT_OBSIDIAN=false
+OPT_FIGMA_MCP=false
 OPT_DRY=false
 MODE=install
 
@@ -69,6 +70,7 @@ while [ $# -gt 0 ]; do
     --with-a11y-skills)     OPT_A11Y=true ;;
     --with-memory-loop)     OPT_MEMORY=true ;;
     --with-obsidian-skills) OPT_OBSIDIAN=true ;;
+    --with-figma-mcp)       OPT_FIGMA_MCP=true ;;
     --dry-run)          OPT_DRY=true ;;
     --uninstall)        MODE=uninstall ;;
     --check)            MODE=check ;;
@@ -105,12 +107,16 @@ cmd_help() {
   header
   printf "  ${B}Usage:${NC} ./install.sh [OPTIONS]\n\n"
   printf "  ${B}Bundled by default:${NC}\n"
+  printf "    Figma skills (7)  figma-use · figma-implement-design · figma-code-connect\n"
+  printf "                      figma-generate-library · figma-generate-design\n"
+  printf "                      figma-create-design-system-rules · figma-create-new-file\n"
   printf "    Swift skills (7)  SwiftUI Pro · SwiftData · Concurrency · Testing · A11y · Architecture · Security\n"
   printf "    Flutter skills (2) Flutter Tester · OWASP Mobile Security\n"
   echo
   printf "  ${B}Install options:${NC}\n"
   printf "    ${C}--with-vps${NC}              Include VPS agents\n"
   printf "    ${C}--with-teams${NC}            Enable Agent Teams (experimental)\n"
+  printf "    ${C}--with-figma-mcp${NC}        Configure Figma MCP server (claude mcp add)\n"
   printf "    ${C}--with-addy-skills${NC}       Install addyosmani community skills\n"
   printf "    ${C}--with-a11y-skills${NC}       Install accessibility skills (RAWeb/RAAM)\n"
   printf "    ${C}--with-obsidian-skills${NC}   Install kepano Obsidian skills\n"
@@ -255,6 +261,15 @@ cmd_install() {
     printf "  ${OK}  %-14s ${D}%s skills (RAWeb + RAAM)${NC}\n" "A11y skills" "$n_a11y"
   fi
 
+  # Figma MCP skills (officiel Figma)
+  # Source: community-skills/figma/ — vendored from github.com/figma/mcp-server-guide (Figma Terms)
+  _install_figma_skills
+
+  # Optional: configure Figma MCP server
+  if [ "$OPT_FIGMA_MCP" = true ]; then
+    _configure_figma_mcp
+  fi
+
   # Swift/Apple developer skills (twostraws + dadederk + efremidze + ivan-magda)
   # Source: community-skills/swift/ — vendored from respective GitHub repos (MIT/Apache)
   _install_swift_skills
@@ -301,8 +316,14 @@ cmd_install() {
   # Options summary
   echo
   printf "  ${D}Options:${NC}\n"
+  printf "  ${OK}  Figma skills   included (7 skills — figma-use · implement · code-connect…)\n"
   printf "  ${OK}  Swift skills   included (SwiftUI · SwiftData · Testing · A11y…)\n"
   printf "  ${OK}  Flutter skills included (Testing · OWASP Security)\n"
+  if [ "$OPT_FIGMA_MCP" = true ]; then
+    printf "  ${OK}  Figma MCP      configured (https://mcp.figma.com/mcp)\n"
+  else
+    printf "  ${WARN}  Figma MCP      ${D}not configured  (--with-figma-mcp to auto-configure)${NC}\n"
+  fi
   if [ "$OPT_TEAMS" = true ]; then
     printf "  ${OK}  Agent Teams    activated\n"
   else
@@ -344,6 +365,44 @@ cmd_install() {
   printf "  Verify       ${D}./install.sh --verify${NC}\n"
   printf "  Uninstall    ${D}./install.sh --uninstall${NC}\n"
   echo
+}
+
+_install_figma_skills() {
+  local n=0
+  local figma_src="$SCRIPT_DIR/community-skills/figma"
+  if [ ! -d "$figma_src" ]; then
+    printf "  ${WARN}  %-14s ${D}community-skills/figma/ not found${NC}\n" "Figma skills"
+    return
+  fi
+  for skill_dir in "$figma_src"/*/; do
+    [ -f "${skill_dir}SKILL.md" ] || continue
+    local name
+    name="$(basename "$skill_dir")"
+    run rm -rf "$SKILLS_DIR/figma-$name"
+    run cp -r "$skill_dir" "$SKILLS_DIR/figma-$name"
+    n=$((n + 1))
+  done
+  printf "  ${OK}  %-14s ${D}%s skills (figma-use · implement · code-connect · generate-library · generate-design · ds-rules · new-file)${NC}\n" "Figma skills" "$n"
+}
+
+_configure_figma_mcp() {
+  if ! command -v claude >/dev/null 2>&1; then
+    printf "  ${WARN}  %-14s ${D}claude CLI not found — configure manually:${NC}\n" "Figma MCP"
+    printf "  ${D}    claude mcp add --transport http figma https://mcp.figma.com/mcp${NC}\n"
+    return
+  fi
+  # Check if already configured
+  if claude mcp list 2>/dev/null | grep -q "figma"; then
+    printf "  ${OK}  %-14s ${D}already configured${NC}\n" "Figma MCP"
+    return
+  fi
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] claude mcp add --transport http figma https://mcp.figma.com/mcp${NC}\n" >&2
+  else
+    claude mcp add --transport http figma https://mcp.figma.com/mcp 2>/dev/null && \
+      printf "  ${OK}  %-14s ${D}configured (https://mcp.figma.com/mcp)${NC}\n" "Figma MCP" || \
+      printf "  ${WARN}  %-14s ${D}failed — run manually: claude mcp add --transport http figma https://mcp.figma.com/mcp${NC}\n" "Figma MCP"
+  fi
 }
 
 _install_swift_skills() {

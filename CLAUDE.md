@@ -31,9 +31,10 @@ node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (au
 ### Options install.sh
 
 ```bash
-./install.sh                              # Installation de base (inclut Swift + Flutter skills)
+./install.sh                              # Installation de base (inclut Figma + Swift + Flutter skills)
 ./install.sh --with-vps                   # + agents VPS
 ./install.sh --with-teams                 # + Agent Teams (expérimental)
+./install.sh --with-figma-mcp             # + configurer le serveur MCP Figma automatiquement
 ./install.sh --with-addy-skills           # + skills addyosmani
 ./install.sh --with-a11y-skills           # + skills accessibilité (RAWeb/RAAM)
 ./install.sh --with-obsidian-skills       # + skills Obsidian (kepano)
@@ -43,10 +44,11 @@ node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (au
 
 ### Community Skills (bundlés par défaut)
 
+Figma (7) : figma-use, figma-implement-design, figma-code-connect, figma-generate-library, figma-generate-design, figma-create-design-system-rules, figma-create-new-file — installés sous `~/.claude/skills/figma-*/`
 Swift (7) : SwiftUI Pro, SwiftData Pro, Concurrency Pro, Testing Pro, iOS A11y, Architecture, Security — installés sous `~/.claude/skills/swift-*/`
 Flutter (2) : Flutter Tester, OWASP Mobile Security — installés sous `~/.claude/skills/flutter-*/`
 
-Sources : `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior)
+Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior)
 
 ## CLI Tools
 
@@ -118,6 +120,24 @@ Référence complète : `agents/_shared/plugins-protocol.md`
 | `claude-code-setup` | `/claude-automation-recommender` | tony (50) from-scratch | Recommander MCP, Skills, Hooks, Plugins |
 
 Prérequis : plugins installés via le marketplace Claude Code (`~/.claude/plugins/`).
+
+## Skills Figma (bundlées)
+
+Skills officielles Figma pour design → code. Installées dans `~/.claude/skills/figma-*/`.  
+Référence complète : `agents/_shared/figma-protocol.md` · Source : `community-skills/figma/`
+
+| Skill | Invocation | Agent principal |
+|-------|-----------|----------------|
+| figma-implement-design | `/figma-implement-design [url]` | brique (frontend/01) |
+| figma-use | `/figma-use [demande]` | brique (frontend/01) |
+| figma-create-design-system-rules | `/figma-create-design-system-rules` | brique (frontend/01) |
+| figma-code-connect | `/figma-code-connect` | brique (frontend/01) |
+| figma-generate-library | `/figma-generate-library` | agamotto (17) |
+| figma-generate-design | `/figma-generate-design` | brique (frontend/01) |
+| figma-create-new-file | `/figma-create-new-file [type] [nom]` | brique (frontend/01) |
+
+MCP Figma : `claude mcp add --transport http figma https://mcp.figma.com/mcp`  
+Ou via install.sh : `./install.sh --with-figma-mcp`
 
 ## Important Notes
 

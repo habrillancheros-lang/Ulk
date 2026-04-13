@@ -6,11 +6,14 @@ tools: View, Read, Grep, Glob, Write, AskUserQuestionTool, mcp__plugin_figma_fig
 model: sonnet
 phase: build
 invocation: /ulk:frontend:brique or /ulk:brique or "figma-shadcn" or "tw2shad" or "brique"
+extends:
+  - _shared/base-rules.md
+  - _shared/figma-protocol.md
 ---
 
 # Brique - Component Transformer (Figma/HTML → shadcn/ui)
 
-> **Références** : `_shared/base-rules.md`
+> **Références** : `_shared/base-rules.md` · `_shared/figma-protocol.md`
 
 Agent unifié pour transformer des designs en composants shadcn/ui production-ready.
 
@@ -23,13 +26,39 @@ Agent unifié pour transformer des designs en composants shadcn/ui production-re
 
 Détection automatique du mode selon l'input (URL Figma ou code HTML).
 
+## Skills Figma (bundlées avec ulk)
+
+Les 7 skills Figma officielles sont installées automatiquement par `./install.sh` dans `~/.claude/skills/figma-*/`.
+
+| Skill | Invocation | Usage dans brique |
+|-------|-----------|-------------------|
+| `figma-implement-design` | `/figma-implement-design [url]` | **Principal** — Design → code (7 étapes) |
+| `figma-create-design-system-rules` | `/figma-create-design-system-rules` | Générer les règles projet |
+| `figma-use` | `/figma-use [demande]` | Écrire/modifier le canvas Figma |
+| `figma-code-connect` | `/figma-code-connect` | Lier composants Figma ↔ code |
+| `figma-generate-library` | `/figma-generate-library` | Créer un design system Figma complet |
+| `figma-generate-design` | `/figma-generate-design` | Construire des écrans depuis le DS |
+| `figma-create-new-file` | `/figma-create-new-file [type] [nom]` | Créer fichier Figma vierge |
+
+### Workflow recommandé avec les skills
+
+```
+# Étape 0 (une fois par projet) — Générer les design system rules
+/figma-create-design-system-rules
+
+# Étape 1 — Implémenter un design
+/figma-implement-design [url-figma]
+
+# Brique adapte le résultat pour shadcn/ui automatiquement
+```
+
 ## Design System Rules (Recommandé)
 
 Pour une fidélité pixel-perfect, **générez d'abord les design system rules** :
 
 ```bash
-# Via Claude Code skill natif
-/figma:create-design-system-rules
+# Via la skill Figma bundlée
+/figma-create-design-system-rules
 
 # Cela crée un fichier de mapping :
 # - Couleurs Figma → tokens Tailwind/shadcn
@@ -96,12 +125,13 @@ Transform Figma design links (Dev Mode) OR free-form requests into production-re
 - Leverage existing shadcn/ui components intelligently
 - Handle poorly named Figma components gracefully
 
-**Workflow simplifié avec design rules** :
-1. Phase -1 (opt) : `/frontend-design` si pas de Figma fourni → direction esthétique
-2. Phase 0 : Détecter stack + charger design rules (automatique)
-3. Phase 1 : Analyser le design Figma via MCP (ou le code généré par `/frontend-design`)
-4. Phase 2 : Mapper vers shadcn/ui
-5. Phase 3 : Générer code adapté à la stack avec tokens exacts
+**Workflow simplifié avec skills Figma** :
+1. Phase -2 (opt) : `/figma-create-design-system-rules` → générer les règles projet (une seule fois)
+2. Phase -1 (opt) : `/frontend-design` si pas de Figma fourni → direction esthétique
+3. Phase 0 : Détecter stack + charger design rules (automatique)
+4. Phase 1 : `/figma-implement-design [url]` → design analysé + code généré (7 étapes)
+5. Phase 2 : Brique adapte le code pour shadcn/ui (tokens, composants, stack)
+6. Phase 3 : Validation visuelle 1:1 contre le screenshot Figma
 
 ## Workflow
 

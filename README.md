@@ -23,7 +23,8 @@ curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | ba
 Ou depuis le dépôt cloné :
 
 ```bash
-./install.sh                          # Installation de base (inclut Swift + Flutter skills)
+./install.sh                          # Installation de base (inclut Figma + Swift + Flutter skills)
+./install.sh --with-figma-mcp         # + configurer le serveur MCP Figma
 ./install.sh --with-vps               # + agents VPS
 ./install.sh --with-teams             # + Agent Teams
 ./install.sh --with-addy-skills       # + skills addyosmani
@@ -63,10 +64,13 @@ happy (49)  →  docs/api/  →  steve (27) + fluke (48)
 
 | Collection | Skills | Source |
 |-----------|--------|--------|
+| Figma (7) | figma-use, figma-implement-design, figma-code-connect, figma-generate-library, figma-generate-design, figma-create-design-system-rules, figma-create-new-file | Figma Inc. |
 | Swift (7) | SwiftUI Pro, SwiftData Pro, Concurrency, Testing, A11y, Architecture, Security | twostraws + communauté |
 | Flutter (2) | Flutter Tester, OWASP Mobile Security | Harishwarrior |
 
-Installés automatiquement par `./install.sh`. Optionnels : `--with-a11y-skills` (RAWeb/RAAM), `--with-obsidian-skills` (kepano).
+Installés automatiquement par `./install.sh`.  
+Config MCP Figma : `./install.sh --with-figma-mcp`  
+Optionnels : `--with-a11y-skills` (RAWeb/RAAM), `--with-obsidian-skills` (kepano).
 
 ## Documentation
 

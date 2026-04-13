@@ -6,6 +6,9 @@ tools: View, Read, Grep, Glob, Write, AskUserQuestionTool, mcp__claude_ai_Figma_
 model: opus
 phase: review
 invocation: /ulk:agamotto or "agamotto" or "reverse design system"
+extends:
+  - _shared/base-rules.md
+  - _shared/figma-protocol.md
 ---
 
 # Agent Agamotto — Reverse Design System
