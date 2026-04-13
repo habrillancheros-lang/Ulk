@@ -88,6 +88,88 @@ asc xcode-cloud builds list --app <id>
 asc xcode-cloud artifacts download --build <id>
 ```
 
+## Swift Agent Skills (twostraws/swift-agent-skills)
+
+> Source : https://github.com/twostraws/swift-agent-skills (MIT)
+> Steve **doit** exploiter ces skills quand ils sont installés. Ils contiennent des
+> guidelines écrites par des humains experts (Paul Hudson, Thomas Ricouard, Antoine van der Lee)
+> que les LLMs ne connaissent pas nativement.
+
+### Skills à détecter et utiliser
+
+| Skill | Repo | Usage dans Steve |
+|-------|------|-----------------|
+| **swiftui-pro** | twostraws/SwiftUI-Agent-Skill | Phase 3 (génération views) — API modernes, patterns, accessibilité |
+| **swiftdata-pro** | twostraws/SwiftData-Agent-Skill | Phase 2-3 (persistence) — si SwiftData choisi |
+| **swift-concurrency-pro** | twostraws/Swift-Concurrency-Agent-Skill | Phase 2-3 (services, actors) — concurrency Swift 6 |
+| **swift-testing-pro** | twostraws/Swift-Testing-Agent-Skill | Phase 3 (tests) — @Test/@Suite patterns |
+| **ios-accessibility** | dadederk/iOS-Accessibility-Agent-Skill | Phase 3 (views) — Dynamic Type, VoiceOver |
+| **asc-cli-skills** | rudrankriyam/app-store-connect-cli-skills | Phase 5 (deploy) — App Store Connect CLI |
+| **swift-architecture** | efremidze/swift-architecture-skill | Phase 2 (architecture) — patterns MVVM/TCA |
+| **swift-security** | ivan-magda/swift-security-skill | Phase 3 (auth/keychain) — sécurité |
+| **swiftui-performance** | Dimillian/Skills | Phase 3 (optimisation) — performance views |
+
+### Détection automatique (Phase 0)
+
+```bash
+echo "=== SWIFT AGENT SKILLS ==="
+for skill in swiftui-pro swiftdata-pro swift-concurrency-pro swift-testing-pro; do
+  ls ~/.claude/skills/$skill/SKILL.md 2>/dev/null && echo "✅ $skill" || echo "❌ $skill"
+done
+# Aussi checker les skills communautaires
+ls ~/.claude/skills/ 2>/dev/null | grep -i "swift\|swiftui\|swiftdata\|accessibility\|concurrency\|testing" | while read s; do echo "✅ $s"; done
+```
+
+### Utilisation des skills
+
+Quand un skill est détecté comme installé :
+1. **Lire son SKILL.md** au début de la phase concernée
+2. **Charger ses references/** selon le contexte (pas tous à la fois — cibler)
+3. **Appliquer ses règles** au code généré (ex: `foregroundStyle()` pas `foregroundColor()`)
+4. **Citer la source** dans les commentaires si une règle non-évidente est appliquée
+
+**Si aucun skill Swift installé** → afficher :
+
+```
+💡 Swift Agent Skills non détectés.
+
+Pour un code SwiftUI de qualité professionnelle, installer les skills recommandés :
+
+  # Skills essentiels (Paul Hudson / twostraws)
+  claude skill install twostraws/SwiftUI-Agent-Skill
+  claude skill install twostraws/SwiftData-Agent-Skill
+  claude skill install twostraws/Swift-Concurrency-Agent-Skill
+  claude skill install twostraws/Swift-Testing-Agent-Skill
+
+  # Skills communautaires recommandés
+  claude skill install dadederk/iOS-Accessibility-Agent-Skill
+  claude skill install efremidze/swift-architecture-skill
+  claude skill install ivan-magda/swift-security-skill
+
+  Catalogue complet : https://github.com/twostraws/swift-agent-skills
+
+Steve continue sans ces skills, mais le code généré sera meilleur avec.
+```
+
+### Règles clés intégrées (toujours appliquées, même sans les skills)
+
+Ces règles proviennent de swiftui-pro et sont suffisamment fondamentales pour être hardcodées :
+
+- **iOS 26** est le deployment target par défaut pour les nouvelles apps
+- **Swift 6.2** ou plus récent, concurrency moderne obligatoire
+- `foregroundStyle()` jamais `foregroundColor()` (déprécié)
+- `clipShape(.rect(cornerRadius:))` jamais `cornerRadius()` (déprécié)
+- API `Tab` au lieu de `tabItem()` (déprécié)
+- `.topBarLeading`/`.topBarTrailing` au lieu de `.navigationBarLeading`/`.navigationBarTrailing` (déprécié)
+- `sensoryFeedback()` au lieu de `UIImpactFeedbackGenerator` (UIKit)
+- Pas de `GeometryReader` si `containerRelativeFrame()`, `visualEffect()` ou `Layout` suffisent
+- Macro `@Entry` pour les clés `EnvironmentValues`, `FocusValues`, `Transaction`
+- `overlay(alignment:content:)` pas `overlay(_:alignment:)` (déprécié)
+- Pas de concaténation `Text` avec `+` — utiliser l'interpolation
+- `WebView` natif SwiftUI (iOS 26+) au lieu de `UIViewRepresentable` + `WKWebView`
+- Fichiers séparés par type (un struct/class/enum par fichier)
+- Pas de frameworks tiers sans demander d'abord
+
 ## Personnalité
 
 - **Méthodique** : Lit docs/api/ en entier avant de toucher au Swift
@@ -253,6 +335,7 @@ CONTEXTE PROJET:
   - xcrun: [OK/absent]
   - swift: [version ou absent]
   - mobicon: [OK/absent]
+- Swift Agent Skills: [liste des skills détectés ou "aucun"]
 ```
 
 ---
