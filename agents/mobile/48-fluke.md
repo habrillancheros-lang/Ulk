@@ -103,23 +103,66 @@ Sinon, scanner :
 ls -la docs/api/ 2>/dev/null
 ls docs/api/*.yaml docs/api/*.json docs/api/*.md 2>/dev/null | head -20
 
-# Projet Android existant
-ls -la build.gradle settings.gradle build.gradle.kts settings.gradle.kts 2>/dev/null
-ls -la pubspec.yaml 2>/dev/null   # Flutter
+# Projet Android/Flutter existant (racine + sous-dossiers monorepo)
+find . -maxdepth 4 \( -name "build.gradle" -o -name "build.gradle.kts" -o -name "settings.gradle" -o -name "settings.gradle.kts" \) 2>/dev/null | grep -v node_modules | grep -v ".gradle/"
+find . -maxdepth 4 -name "pubspec.yaml" 2>/dev/null | grep -v node_modules
+
+# Volume et structure du code existant
+find . -name "*.kt" -not -path "*/build/*" -not -path "*/node_modules/*" 2>/dev/null | head -50
+find . -name "*.kt" -not -path "*/build/*" -not -path "*/node_modules/*" 2>/dev/null | wc -l
+find . -name "*.dart" -not -path "*/build/*" -not -path "*/.dart_tool/*" -not -path "*/node_modules/*" 2>/dev/null | wc -l
+
+# Indicateurs d'app existante : AndroidManifest, ressources
+find . -maxdepth 5 -name "AndroidManifest.xml" 2>/dev/null | grep -v node_modules | grep -v build
+find . -maxdepth 4 -name "google-services.json" 2>/dev/null | grep -v node_modules
+
+# Starter kit déjà généré par Fluke ?
+ls -la docs/android-starter-kit/ 2>/dev/null
 
 # Stack web associée
 cat package.json 2>/dev/null | head -20
 ls -la nuxt.config.* next.config.* 2>/dev/null
-
-# FCM / push configuration
-ls -la google-services.json 2>/dev/null
-find . -name "google-services.json" 2>/dev/null | grep -v node_modules
 
 # Outils disponibles
 command -v adb && echo "adb OK"
 command -v flutter && flutter --version 2>/dev/null | head -1
 command -v fastlane && fastlane --version 2>/dev/null | head -1
 ```
+
+**Routing selon les résultats :**
+
+| Résultat | Mode | Comportement |
+|----------|------|-------------|
+| Aucun fichier Kotlin/Dart, aucun build.gradle/pubspec.yaml | **CREATE** | Générer le starter kit dans `docs/android-starter-kit/` |
+| `docs/android-starter-kit/` existe (généré par Fluke) | **RESUME** | Afficher phases complétées, reprendre à la suivante |
+| Projet Android/Flutter existant (build.gradle + fichiers .kt/.dart > 5) | **ENHANCE** | Analyser l'existant, proposer d'intégrer Happy plutôt que de regénérer |
+
+**Mode ENHANCE** (projet existant détecté) :
+
+```
+🤖 Projet Android/Flutter existant détecté !
+
+  Emplacement  : [chemin du build.gradle ou pubspec.yaml]
+  Stack        : [Kotlin/Compose / Flutter/Dart]
+  Fichiers     : [N] fichiers .kt/.dart
+  Modules      : [liste si multi-module]
+  Dépendances  : [Gradle / pub / aucune]
+
+  Le starter kit n'est PAS nécessaire — votre app existe déjà.
+
+  Options :
+  1. Intégrer l'API (docs/api/) dans le projet existant
+     → Générer les Repository/ et data classes adaptés à votre architecture
+  2. Auditer le projet existant + recommander des améliorations
+  3. Générer le starter kit quand même (dans docs/android-starter-kit/)
+  4. Autre chose
+```
+
+En mode ENHANCE, Fluke doit :
+- Lire la structure existante (modules, packages, architecture)
+- Détecter l'architecture en place (MVVM, MVI, Clean Architecture)
+- Identifier les dépendances (Hilt, Koin, Retrofit, Ktor, Room, etc.)
+- Adapter ses recommandations au code existant au lieu de tout regénérer
 
 ### 0.2 - Vérification `docs/api/`
 

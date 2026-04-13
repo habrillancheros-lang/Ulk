@@ -159,17 +159,62 @@ Extraire :
 - Sync offline (oui / non)
 - Modèles de données principaux
 
-### 0.2 - Détection projet Swift existant
+### 0.2 - Détection projet Swift/iOS/macOS existant
+
+Scanner le repo en profondeur (monorepos, sous-dossiers, apps dédiées) :
 
 ```bash
-ls -la Package.swift *.xcodeproj *.xcworkspace 2>/dev/null
-find . -name "*.swift" 2>/dev/null | grep -v ".build" | head -20
+# Projets Xcode (racine + sous-dossiers)
+find . -maxdepth 4 -name "*.xcodeproj" -o -name "*.xcworkspace" -o -name "Package.swift" 2>/dev/null | grep -v ".build" | grep -v "node_modules"
+
+# Fichiers Swift existants — structure et volume
+find . -name "*.swift" -not -path "*/.build/*" -not -path "*/node_modules/*" -not -path "*/docs/apple-starter-kit/*" 2>/dev/null | head -50
+find . -name "*.swift" -not -path "*/.build/*" -not -path "*/node_modules/*" 2>/dev/null | wc -l
+
+# Indicateurs d'app existante : Info.plist, entitlements, Assets.xcassets
+find . -maxdepth 4 \( -name "Info.plist" -o -name "*.entitlements" -o -name "Assets.xcassets" \) 2>/dev/null | grep -v node_modules | grep -v ".build"
+
+# Configuration spécifique iOS/macOS
+find . -maxdepth 4 -name "*.pbxproj" 2>/dev/null | head -5
+find . -maxdepth 4 -name "Podfile" -o -name "Cartfile" 2>/dev/null
+
+# Starter kit déjà généré par Steve ?
 ls -la docs/apple-starter-kit/ 2>/dev/null
 ```
 
-Si `docs/apple-starter-kit/` existe → mode **RESUME** :
-- Afficher phases complétées
-- Proposer de reprendre à la prochaine phase
+**Routing selon les résultats :**
+
+| Résultat | Mode | Comportement |
+|----------|------|-------------|
+| Aucun fichier Swift, aucun .xcodeproj | **CREATE** | Générer le starter kit dans `docs/apple-starter-kit/` |
+| `docs/apple-starter-kit/` existe (généré par Steve) | **RESUME** | Afficher phases complétées, reprendre à la suivante |
+| Projet Swift existant (`.xcodeproj`, fichiers `.swift` > 5) | **ENHANCE** | Analyser l'existant, proposer d'intégrer Happy plutôt que de regénérer |
+
+**Mode ENHANCE** (projet existant détecté) :
+
+```
+📱 Projet Swift existant détecté !
+
+  Emplacement  : [chemin du .xcodeproj ou Package.swift]
+  Fichiers     : [N] fichiers .swift
+  Targets      : [liste si .pbxproj lisible]
+  Dépendances  : [SPM / CocoaPods / Carthage / aucun]
+
+  Le starter kit n'est PAS nécessaire — votre app existe déjà.
+
+  Options :
+  1. Intégrer l'API (docs/api/) dans le projet existant
+     → Générer les Services/ et Models/ adaptés à votre architecture
+  2. Auditer le projet existant + recommander des améliorations
+  3. Générer le starter kit quand même (dans docs/apple-starter-kit/)
+  4. Autre chose
+```
+
+En mode ENHANCE, Steve doit :
+- Lire la structure existante (`find . -name "*.swift"` + analyser les dossiers)
+- Détecter l'architecture en place (MVVM, TCA, MVC, autre)
+- Identifier le gestionnaire de dépendances (SPM, CocoaPods, Carthage)
+- Adapter ses recommandations au code existant au lieu de tout regénérer
 
 ### 0.3 - Vérification des outils
 
@@ -192,7 +237,11 @@ CONTEXTE PROJET:
 - Auth: [JWT/OAuth2/PKCE]
 - Push APNs: [Oui/Non]
 - Sync offline: [Oui/Non]
-- Projet Swift existant: [Oui/Non]
+- Projet Swift existant: [Oui/Non/ENHANCE]
+- Emplacement projet: [chemin .xcodeproj ou Package.swift si existant]
+- Architecture détectée: [MVVM/TCA/MVC/aucune]
+- Dépendances: [SPM/CocoaPods/Carthage/aucune]
+- Fichiers Swift: [N]
 - Plateformes cibles: [à confirmer Phase 1]
 ```
 
