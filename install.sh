@@ -247,6 +247,10 @@ cmd_install() {
     printf "  ${OK}  %-14s ${D}%s skills (RAWeb + RAAM)${NC}\n" "A11y skills" "$n_a11y"
   fi
 
+  # Swift/Apple developer skills (twostraws + dadederk + efremidze + ivan-magda)
+  # Source: community-skills/swift/ — vendored from respective GitHub repos (MIT/Apache)
+  _install_swift_skills
+
   # Kepano/Obsidian skills (obsidian-markdown + defuddle)
   # Source: community-skills/kepano/ — MIT licence, crédits Steph Ango (kepano)
   if [ "$OPT_OBSIDIAN" = true ]; then
@@ -285,6 +289,7 @@ cmd_install() {
   # Options summary
   echo
   printf "  ${D}Options:${NC}\n"
+  printf "  ${OK}  Swift skills   included (SwiftUI · SwiftData · Testing · A11y…)\n"
   if [ "$OPT_TEAMS" = true ]; then
     printf "  ${OK}  Agent Teams    activated\n"
   else
@@ -326,6 +331,24 @@ cmd_install() {
   printf "  Verify       ${D}./install.sh --verify${NC}\n"
   printf "  Uninstall    ${D}./install.sh --uninstall${NC}\n"
   echo
+}
+
+_install_swift_skills() {
+  local n=0
+  local swift_src="$SCRIPT_DIR/community-skills/swift"
+  if [ ! -d "$swift_src" ]; then
+    printf "  ${WARN}  %-14s ${D}community-skills/swift/ not found${NC}\n" "Swift skills"
+    return
+  fi
+  for skill_dir in "$swift_src"/*/; do
+    [ -f "${skill_dir}SKILL.md" ] || continue
+    local name
+    name="$(basename "$skill_dir")"
+    run rm -rf "$SKILLS_DIR/swift-$name"
+    run cp -r "$skill_dir" "$SKILLS_DIR/swift-$name"
+    n=$((n + 1))
+  done
+  printf "  ${OK}  %-14s ${D}%s skills (SwiftUI · SwiftData · Concurrency · Testing · A11y · Architecture · Security)${NC}\n" "Swift skills" "$n"
 }
 
 _enable_teams() {
@@ -402,6 +425,18 @@ cmd_uninstall() {
     removed=$((removed + 1))
   fi
 
+  # Swift skills (community)
+  local n_swift=0
+  for d in "$SKILLS_DIR"/swift-*/; do
+    [ -d "$d" ] || continue
+    run rm -rf "$d"
+    n_swift=$((n_swift + 1))
+  done
+  if [ $n_swift -gt 0 ]; then
+    printf "  ${OK}  Removed  ${D}%s Swift skills${NC}\n" "$n_swift"
+    removed=$((removed + 1))
+  fi
+
   # A11y skills (community)
   local n_a11y=0
   for d in "$SKILLS_DIR"/a11y-*/; do
@@ -462,7 +497,7 @@ cmd_check() {
   echo
   printf "  ${C}${B}Installed skills:${NC}\n\n"
   local n=0
-  for d in "$SKILLS_DIR"/ulk-*/ "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/; do
+  for d in "$SKILLS_DIR"/ulk-*/ "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/ "$SKILLS_DIR"/swift-*/; do
     [ -d "$d" ] || continue
     printf "  ${OK}  %s\n" "$(basename "$d")"
     n=$((n + 1))

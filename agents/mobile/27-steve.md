@@ -112,12 +112,11 @@ asc xcode-cloud artifacts download --build <id>
 ### Détection automatique (Phase 0)
 
 ```bash
-echo "=== SWIFT AGENT SKILLS ==="
-for skill in swiftui-pro swiftdata-pro swift-concurrency-pro swift-testing-pro; do
-  ls ~/.claude/skills/$skill/SKILL.md 2>/dev/null && echo "✅ $skill" || echo "❌ $skill"
+echo "=== SWIFT AGENT SKILLS (ulk bundled) ==="
+# ulk installe les skills avec le préfixe swift- dans ~/.claude/skills/
+for skill in swiftui-pro swiftdata-pro swift-concurrency-pro swift-testing-pro ios-accessibility swift-architecture swift-security; do
+  ls ~/.claude/skills/swift-$skill/SKILL.md 2>/dev/null && echo "✅ swift-$skill" || echo "❌ swift-$skill"
 done
-# Aussi checker les skills communautaires
-ls ~/.claude/skills/ 2>/dev/null | grep -i "swift\|swiftui\|swiftdata\|accessibility\|concurrency\|testing" | while read s; do echo "✅ $s"; done
 ```
 
 ### Utilisation des skills
@@ -131,24 +130,12 @@ Quand un skill est détecté comme installé :
 **Si aucun skill Swift installé** → afficher :
 
 ```
-💡 Swift Agent Skills non détectés.
+⚠️ Swift Agent Skills non détectés dans ~/.claude/skills/swift-*/
 
-Pour un code SwiftUI de qualité professionnelle, installer les skills recommandés :
+Ces skills sont normalement installés par ulk (./install.sh).
+Pour les réinstaller : git pull && ./install.sh (depuis le dépôt ulk)
 
-  # Skills essentiels (Paul Hudson / twostraws)
-  claude skill install twostraws/SwiftUI-Agent-Skill
-  claude skill install twostraws/SwiftData-Agent-Skill
-  claude skill install twostraws/Swift-Concurrency-Agent-Skill
-  claude skill install twostraws/Swift-Testing-Agent-Skill
-
-  # Skills communautaires recommandés
-  claude skill install dadederk/iOS-Accessibility-Agent-Skill
-  claude skill install efremidze/swift-architecture-skill
-  claude skill install ivan-magda/swift-security-skill
-
-  Catalogue complet : https://github.com/twostraws/swift-agent-skills
-
-Steve continue sans ces skills, mais le code généré sera meilleur avec.
+Steve continue sans ces skills, mais le code généré sera moins précis.
 ```
 
 ### Règles clés intégrées (toujours appliquées, même sans les skills)
