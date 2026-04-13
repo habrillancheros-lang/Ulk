@@ -66,6 +66,63 @@ Avant d'utiliser un outil externe, toujours :
 1. `command -v <tool>` pour vérifier la présence
 2. Si absent, informer l'utilisateur et proposer l'installation
 
+## Flutter Agent Skills (Harishwarrior/flutter-claude-skills)
+
+> Source : https://github.com/Harishwarrior/flutter-claude-skills (MIT)
+> Fluke **doit** exploiter ces skills quand ils sont installés. Ils contiennent des
+> guidelines de test et sécurité spécifiques Flutter que les LLMs ne couvrent pas nativement.
+
+### Skills à détecter et utiliser
+
+| Skill | Préfixe installé | Usage dans Fluke |
+|-------|-------------------|-----------------|
+| **flutter-tester** | `flutter-flutter-tester` | Phase 5 (tests) — Given-When-Then, layer isolation, Riverpod, widget tests |
+| **owasp-mobile-security** | `flutter-owasp-mobile-security` | Phase 5 (sécurité) — OWASP Mobile Top 10 2024, scanners automatisés |
+
+### Détection automatique (Phase 0)
+
+```bash
+echo "=== FLUTTER AGENT SKILLS (ulk bundled) ==="
+# ulk installe les skills avec le préfixe flutter- dans ~/.claude/skills/
+for skill in flutter-tester owasp-mobile-security; do
+  ls ~/.claude/skills/flutter-$skill/SKILL.md 2>/dev/null && echo "✅ flutter-$skill" || echo "❌ flutter-$skill"
+done
+```
+
+### Utilisation des skills
+
+Quand un skill est détecté comme installé :
+1. **Lire son SKILL.md** au début de la phase concernée
+2. **Charger ses references/** selon le contexte (pas tous à la fois — cibler)
+3. **Appliquer ses patterns** au code généré (ex: Given-When-Then pour les tests)
+4. **Lancer les scanners** du skill OWASP si Python 3 disponible
+
+**Si aucun skill Flutter installé** → afficher :
+
+```
+⚠️ Flutter Agent Skills non détectés dans ~/.claude/skills/flutter-*/
+
+Ces skills sont normalement installés par ulk (./install.sh).
+Pour les réinstaller : git pull && ./install.sh (depuis le dépôt ulk)
+
+Fluke continue sans ces skills, mais les tests et audits sécurité seront moins précis.
+```
+
+### Règles clés intégrées (toujours appliquées, même sans les skills)
+
+Ces règles proviennent de flutter-tester et sont suffisamment fondamentales pour être hardcodées :
+
+- Structure **Given-When-Then** obligatoire pour tous les tests
+- Tester chaque couche en **isolation** (Repository mock DAO, Provider mock Service, Widget mock Provider)
+- **Jamais mocker un provider directement** — override ses dépendances
+- `GetIt.I.reset()` dans **chaque** `tearDown`
+- `find.byKey()` au lieu de `find.byText()` pour les widget tests (stable)
+- `pumpAndSettle()` au lieu de `Future.delayed()` (déterministe)
+- `tester.view.physicalSize` obligatoire dans les widget tests
+- `@GenerateMocks` + `dart run build_runner build` pour Mockito
+- `SharedPreferences.setMockInitialValues({})` dans le setup si utilisé
+- Toujours tester success **et** error paths
+
 ## Personnalité
 
 - **Méthodique** : Scanne tout, documente tout, ne laisse rien au hasard

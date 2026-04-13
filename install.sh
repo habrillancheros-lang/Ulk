@@ -251,6 +251,10 @@ cmd_install() {
   # Source: community-skills/swift/ — vendored from respective GitHub repos (MIT/Apache)
   _install_swift_skills
 
+  # Flutter/Dart developer skills (Harishwarrior)
+  # Source: community-skills/flutter/ — vendored from github.com/Harishwarrior/flutter-claude-skills (MIT)
+  _install_flutter_skills
+
   # Kepano/Obsidian skills (obsidian-markdown + defuddle)
   # Source: community-skills/kepano/ — MIT licence, crédits Steph Ango (kepano)
   if [ "$OPT_OBSIDIAN" = true ]; then
@@ -290,6 +294,7 @@ cmd_install() {
   echo
   printf "  ${D}Options:${NC}\n"
   printf "  ${OK}  Swift skills   included (SwiftUI · SwiftData · Testing · A11y…)\n"
+  printf "  ${OK}  Flutter skills included (Testing · OWASP Security)\n"
   if [ "$OPT_TEAMS" = true ]; then
     printf "  ${OK}  Agent Teams    activated\n"
   else
@@ -349,6 +354,24 @@ _install_swift_skills() {
     n=$((n + 1))
   done
   printf "  ${OK}  %-14s ${D}%s skills (SwiftUI · SwiftData · Concurrency · Testing · A11y · Architecture · Security)${NC}\n" "Swift skills" "$n"
+}
+
+_install_flutter_skills() {
+  local n=0
+  local flutter_src="$SCRIPT_DIR/community-skills/flutter"
+  if [ ! -d "$flutter_src" ]; then
+    printf "  ${WARN}  %-14s ${D}community-skills/flutter/ not found${NC}\n" "Flutter skills"
+    return
+  fi
+  for skill_dir in "$flutter_src"/*/; do
+    [ -f "${skill_dir}SKILL.md" ] || continue
+    local name
+    name="$(basename "$skill_dir")"
+    run rm -rf "$SKILLS_DIR/flutter-$name"
+    run cp -r "$skill_dir" "$SKILLS_DIR/flutter-$name"
+    n=$((n + 1))
+  done
+  printf "  ${OK}  %-14s ${D}%s skills (Testing · OWASP Security)${NC}\n" "Flutter skills" "$n"
 }
 
 _enable_teams() {
@@ -437,6 +460,18 @@ cmd_uninstall() {
     removed=$((removed + 1))
   fi
 
+  # Flutter skills (community)
+  local n_flutter=0
+  for d in "$SKILLS_DIR"/flutter-*/; do
+    [ -d "$d" ] || continue
+    run rm -rf "$d"
+    n_flutter=$((n_flutter + 1))
+  done
+  if [ $n_flutter -gt 0 ]; then
+    printf "  ${OK}  Removed  ${D}%s Flutter skills${NC}\n" "$n_flutter"
+    removed=$((removed + 1))
+  fi
+
   # A11y skills (community)
   local n_a11y=0
   for d in "$SKILLS_DIR"/a11y-*/; do
@@ -497,7 +532,7 @@ cmd_check() {
   echo
   printf "  ${C}${B}Installed skills:${NC}\n\n"
   local n=0
-  for d in "$SKILLS_DIR"/ulk-*/ "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/ "$SKILLS_DIR"/swift-*/; do
+  for d in "$SKILLS_DIR"/ulk-*/ "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/ "$SKILLS_DIR"/swift-*/ "$SKILLS_DIR"/flutter-*/; do
     [ -d "$d" ] || continue
     printf "  ${OK}  %s\n" "$(basename "$d")"
     n=$((n + 1))
