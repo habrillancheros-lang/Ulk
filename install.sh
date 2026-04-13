@@ -378,8 +378,8 @@ _install_figma_skills() {
     [ -f "${skill_dir}SKILL.md" ] || continue
     local name
     name="$(basename "$skill_dir")"
-    run rm -rf "$SKILLS_DIR/figma-$name"
-    run cp -r "$skill_dir" "$SKILLS_DIR/figma-$name"
+    run rm -rf "$SKILLS_DIR/$name"
+    run cp -r "$skill_dir" "$SKILLS_DIR/$name"
     n=$((n + 1))
   done
   printf "  ${OK}  %-14s ${D}%s skills (figma-use · implement · code-connect · generate-library · generate-design · ds-rules · new-file)${NC}\n" "Figma skills" "$n"
@@ -539,6 +539,42 @@ cmd_uninstall() {
     removed=$((removed + 1))
   fi
 
+  # Figma skills (community, official Figma)
+  local n_figma=0
+  for d in "$SKILLS_DIR"/figma-*/; do
+    [ -d "$d" ] || continue
+    run rm -rf "$d"
+    n_figma=$((n_figma + 1))
+  done
+  if [ $n_figma -gt 0 ]; then
+    printf "  ${OK}  Removed  ${D}%s Figma skills${NC}\n" "$n_figma"
+    removed=$((removed + 1))
+  fi
+
+  # Addy Osmani skills (community, optional)
+  local n_addy=0
+  for d in "$SKILLS_DIR"/addy-*/; do
+    [ -d "$d" ] || continue
+    run rm -rf "$d"
+    n_addy=$((n_addy + 1))
+  done
+  if [ $n_addy -gt 0 ]; then
+    printf "  ${OK}  Removed  ${D}%s Addy skills${NC}\n" "$n_addy"
+    removed=$((removed + 1))
+  fi
+
+  # Kepano/Obsidian skills (community, optional)
+  local n_kepano=0
+  for d in "$SKILLS_DIR"/kepano-*/; do
+    [ -d "$d" ] || continue
+    run rm -rf "$d"
+    n_kepano=$((n_kepano + 1))
+  done
+  if [ $n_kepano -gt 0 ]; then
+    printf "  ${OK}  Removed  ${D}%s Obsidian skills${NC}\n" "$n_kepano"
+    removed=$((removed + 1))
+  fi
+
   # A11y skills (community)
   local n_a11y=0
   for d in "$SKILLS_DIR"/a11y-*/; do
@@ -599,7 +635,7 @@ cmd_check() {
   echo
   printf "  ${C}${B}Installed skills:${NC}\n\n"
   local n=0
-  for d in "$SKILLS_DIR"/ulk-*/ "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/ "$SKILLS_DIR"/swift-*/ "$SKILLS_DIR"/flutter-*/; do
+  for d in "$SKILLS_DIR"/ulk-*/ "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/ "$SKILLS_DIR"/figma-*/ "$SKILLS_DIR"/kepano-*/ "$SKILLS_DIR"/swift-*/ "$SKILLS_DIR"/flutter-*/; do
     [ -d "$d" ] || continue
     printf "  ${OK}  %s\n" "$(basename "$d")"
     n=$((n + 1))

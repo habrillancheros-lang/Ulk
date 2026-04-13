@@ -5,6 +5,30 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.0] - 2026-04-13
+
+### Added
+
+- **Figma Skills (7)** — Skills officiels Figma pour MCP, vendorisés depuis `github.com/figma/mcp-server-guide` :
+  - `figma-use` — skill général Figma MCP (lecture, écriture, inspection)
+  - `figma-implement-design` — implémenter un design Figma en code production
+  - `figma-generate-library` — générer une design library complète (variables, composants, doc)
+  - `figma-create-design-system-rules` — extraire les règles d'un design system existant
+  - `figma-create-new-file` — créer un nouveau fichier Figma depuis Claude Code
+  - `figma-generate-design` — générer des écrans Figma depuis une description
+  - `figma-code-connect` — connecter des composants Figma au code source
+- **`community-skills/figma/`** — 45 fichiers vendorisés (7 SKILL.md + 11 références + 9 wwds + 9 scripts JS + 9 autres)
+- **`agents/_shared/figma-protocol.md`** — référence partagée : 15+ outils MCP, config, skills, workflow
+- **`install.sh --with-figma-mcp`** — configure automatiquement le MCP server Figma (`https://mcp.figma.com/mcp`)
+- **Agent `brique` (frontend/01)** — intègre le workflow figma-implement-design + design system rules
+- **Agent `agamotto` (17)** — étend figma-protocol
+- **Plugins officiels Anthropic** (v4.1.0 release) — délégation vers `feature-dev`, `code-simplifier`, `commit-commands`, `pr-review-toolkit`, `frontend-design`, `claude-md-management`, `claude-code-setup`
+
+### Changed
+
+- **`install.sh`** — Figma skills (7) installés par défaut au même titre que Swift (7) et Flutter (2)
+- **`CLAUDE.md`**, **`README.md`**, **`site/`** — documentation mise à jour
+
 ## [4.0.1] - 2026-04-10
 
 ### Fixed
