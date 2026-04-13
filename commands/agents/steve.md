@@ -218,12 +218,17 @@ En mode ENHANCE, Steve doit :
 
 ### 0.3 - Vérification des outils
 
+**OBLIGATOIRE** : exécuter ce bloc bash et **noter les résultats** — ils conditionnent la Phase 5.
+
 ```bash
-command -v asc       && echo "ASC: OK"          || echo "ASC: absent → npm i -g @apple/asc && asc auth login"
-command -v xcrun     && echo "Xcode CLI: OK"     || echo "Xcode CLI: absent → xcode-select --install"
-command -v swift     && swift --version          || echo "Swift: absent"
-command -v mobicon   && echo "mobicon: OK"       || echo "mobicon: absent → npm i -g mobicon-cli"
+echo "=== OUTILS APPLE ==="
+command -v asc       && echo "✅ ASC: $(asc --version 2>/dev/null || echo 'OK')" || echo "❌ ASC: absent → npm i -g @apple/asc && asc auth login"
+command -v xcrun     && echo "✅ Xcode CLI: OK"     || echo "❌ Xcode CLI: absent → xcode-select --install"
+command -v swift     && echo "✅ Swift: $(swift --version 2>&1 | head -1)" || echo "❌ Swift: absent"
+command -v mobicon   && echo "✅ mobicon: OK"       || echo "❌ mobicon: absent → npm i -g mobicon-cli"
 ```
+
+**Reporter les résultats dans le bloc CONTEXTE PROJET ci-dessous.** Ne pas deviner — si le bash n'a pas été exécuté, les outils sont considérés comme inconnus.
 
 Si `asc` est installé → proposer `asc install-skills` (13+ skills Claude Code).
 
@@ -243,6 +248,11 @@ CONTEXTE PROJET:
 - Dépendances: [SPM/CocoaPods/Carthage/aucune]
 - Fichiers Swift: [N]
 - Plateformes cibles: [à confirmer Phase 1]
+- Outils:
+  - asc: [OK/absent]
+  - xcrun: [OK/absent]
+  - swift: [version ou absent]
+  - mobicon: [OK/absent]
 ```
 
 ---
@@ -835,9 +845,12 @@ Ajouter les tâches #SWIFT-XXX dans `docs/todo.md` (format Monoboard Kanban).
 
 ### 5.1 - Vérification pré-déploiement
 
+> **Rappel** : les outils ont déjà été vérifiés en Phase 0.3 et sont dans le CONTEXTE PROJET.
+> Si `asc: OK` dans le contexte → il est installé, ne pas re-vérifier inutilement.
+
 ```bash
-command -v asc && asc auth status || echo "asc absent → npm i -g @apple/asc && asc auth login"
-command -v xcrun && xcrun simctl list devices | head -5
+# Vérifier la session ASC (auth peut avoir expiré)
+asc auth status 2>&1 || echo "Session expirée → asc auth login"
 ```
 
 ### 5.2 - Signing & Provisioning
