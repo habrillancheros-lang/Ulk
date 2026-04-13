@@ -18,10 +18,10 @@
   --theme-text: #ffffff;
   --theme-neutral: #a8a8a8;
 
-  /* Buttons */
+  /* Buttons — adjusted for WCAG AA 4.5:1 contrast */
   --theme-btn-hotkey: #8a8a8a;
   --theme-btn-label: #4e4e4e;
-  --theme-btn-label-text: #a8a8a8;
+  --theme-btn-label-text: #bfbfbf;
 
   /* States */
   --theme-success: #00ff00;
@@ -77,10 +77,10 @@
   --theme-text: #1f1f1f;
   --theme-neutral: #6b6860;
 
-  /* Buttons */
-  --theme-btn-hotkey: #8a8880;
+  /* Buttons — adjusted for WCAG AA 4.5:1 contrast */
+  --theme-btn-hotkey: #5d5a52;
   --theme-btn-label: #d4ceb9;
-  --theme-btn-label-text: #6b6860;
+  --theme-btn-label-text: #504d46;
 
   /* States — readable green on cream */
   --theme-success: #3a7a3d;

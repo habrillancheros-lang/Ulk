@@ -52,7 +52,9 @@ function parseFrontmatter(content: string): {
     currentKey = key;
 
     if (value === '' || value === '|') {
-      // Possibly start of array or multiline
+      // Start of array or multiline — next lines may be "  - item"
+      inArray = true;
+      arrayValues.length = 0;
       continue;
     }
 

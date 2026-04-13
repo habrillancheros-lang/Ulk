@@ -75,7 +75,7 @@ while [ $# -gt 0 ]; do
     --uninstall)        MODE=uninstall ;;
     --check)            MODE=check ;;
     --verify)           MODE=verify ;;
-    --no-color)         G=""; Y=""; R=""; C=""; D=""; B=""; NC=""; setup_colors ;;
+    --no-color)         export NO_COLOR=1; setup_colors ;;
     -h|--help)          MODE=help ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
