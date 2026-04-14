@@ -17,7 +17,7 @@
 #   --no-color          Disable colors
 #   -h, --help          Show this help
 
-set -e
+set -euo pipefail
 
 # ── Version ────────────────────────────────────────────────────────────────────
 
@@ -98,6 +98,9 @@ header() {
   echo
 }
 
+# Log a warning (visible but non-fatal)
+warn() { printf "  ${WARN}  %s${NC}\n" "$*" >&2; }
+
 # Wrap a command for dry-run mode
 run() {
   if [ "$OPT_DRY" = true ]; then
@@ -164,17 +167,15 @@ _gum_ok() {
   command -v gum >/dev/null 2>&1 && { [ -t 1 ] || test -r /dev/tty; }
 }
 
+_has_explicit_opts() {
+  [ "$OPT_VPS$OPT_TEAMS$OPT_ADDY$OPT_A11Y$OPT_MEMORY$OPT_OBSIDIAN$OPT_FIGMA_MCP$OPT_NOTHING" \
+    != "falsefalsefalsefalsefalsefalsefalsefalse" ]
+}
+
 _should_wizard() {
   [ "$MODE" = "install" ] && \
   [ "$OPT_NO_INTERACTIVE" = false ] && \
-  [ "$OPT_VPS" = false ] && \
-  [ "$OPT_TEAMS" = false ] && \
-  [ "$OPT_ADDY" = false ] && \
-  [ "$OPT_A11Y" = false ] && \
-  [ "$OPT_MEMORY" = false ] && \
-  [ "$OPT_OBSIDIAN" = false ] && \
-  [ "$OPT_FIGMA_MCP" = false ] && \
-  [ "$OPT_NOTHING" = false ] && \
+  ! _has_explicit_opts && \
   [ -t 1 ] && \
   _gum_ok
 }
@@ -227,21 +228,25 @@ cmd_wizard() {
   _wizard_steps 1
 
   local node_v claude_v gh_v py_v figma_configured ulk_v
-  gum spin --spinner dot --title "Analyse de l'environnement..." -- sh -c '
-    node --version >/dev/null 2>&1
-    claude --version >/dev/null 2>&1
-    gh --version >/dev/null 2>&1
-    python3 --version >/dev/null 2>&1
-  ' || true
+  local _env_cache
+  _env_cache="$(mktemp)"
 
-  node_v="$(node --version 2>/dev/null || true)"
-  claude_v="$(claude --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)"
-  gh_v="$(gh --version 2>/dev/null | awk 'NR==1 {print $3}' || true)"
-  py_v="$(python3 --version 2>/dev/null | awk '{print $2}' || true)"
-  figma_configured=false
-  command -v claude >/dev/null 2>&1 && \
-    claude mcp list 2>/dev/null | grep -q "figma" && \
-    figma_configured=true
+  gum spin --spinner dot --title "Analyse de l'environnement..." -- sh -c "
+    printf 'node_v=%s\n' \"\$(node --version 2>/dev/null || true)\" > '$_env_cache'
+    printf 'claude_v=%s\n' \"\$(claude --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)\" >> '$_env_cache'
+    printf 'gh_v=%s\n' \"\$(gh --version 2>/dev/null | awk 'NR==1 {print \$3}' || true)\" >> '$_env_cache'
+    printf 'py_v=%s\n' \"\$(python3 --version 2>/dev/null | awk '{print \$2}' || true)\" >> '$_env_cache'
+    printf 'figma_configured=%s\n' \"\$(command -v claude >/dev/null 2>&1 && claude mcp list 2>/dev/null | grep -q figma && echo true || echo false)\" >> '$_env_cache'
+  " || true
+
+  # Read cached results (single execution, no double-run)
+  node_v="$(sed -n 's/^node_v=//p' "$_env_cache")"
+  claude_v="$(sed -n 's/^claude_v=//p' "$_env_cache")"
+  gh_v="$(sed -n 's/^gh_v=//p' "$_env_cache")"
+  py_v="$(sed -n 's/^py_v=//p' "$_env_cache")"
+  figma_configured="$(sed -n 's/^figma_configured=//p' "$_env_cache")"
+  [ -z "$figma_configured" ] && figma_configured=false
+  rm -f "$_env_cache"
   ulk_v="$(cat "$ULK_DIR/.version" 2>/dev/null || true)"
 
   # Build environment table
@@ -371,9 +376,9 @@ cmd_install() {
       printf "  ${D}[dry-run] node cheatheet/generate-commands.cjs${NC}\n" >&2
     elif [ "$OPT_WIZARD_DONE" = true ] && _gum_ok; then
       gum spin --spinner dot --title "Compilation des agents…" -- \
-        node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" 2>/dev/null || true
+        node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" || warn "Agent compilation failed (non-fatal)"
     else
-      node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" > /dev/null 2>&1 || true
+      node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" > /dev/null || warn "Agent compilation failed (non-fatal)"
     fi
   fi
 

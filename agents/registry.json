@@ -149,7 +149,7 @@
       "category": "docs",
       "model": "opus",
       "phase": "review",
-      "description": "Reverse documentation agent - analyse le code source d'un projet pour en extraire toute la documentation manquante ou existante. Produit doc technique, doc utilisateur, cahier des charges, user stories, glossaire et architecture. Utiliser quand on veut documenter un projet existant à partir de son code, ou quand la documentation est absente, obsolète ou incomplète.",
+      "description": "Reverse documentation agent. Deux modes : - (défaut) Analyse le code source d'un projet pour reconstituer toute la documentation manquante : doc technique, doc utilisateur, cahier des charges, user stories, glossaire, architecture → docs/rewrite/. - mode=prompt : Reconstruit le(s) prompt(s) probable(s) qui ont généré un output IA donné — réponse, agent, comportement, interface. Produit docs/rewrite/prompt-reverse-YYYY-MM-DD.md avec le prompt reconstitué, les contraintes détectées, et un score de confiance par section. Utiliser strange (défaut) pour documenter un projet legacy. Utiliser strange mode=prompt pour faire de la rétro-ingénierie de prompt sur n'importe quel output IA.",
       "tools": [
         "View",
         "Read",
@@ -161,7 +161,7 @@
         "AskUserQuestionTool",
         "Task"
       ],
-      "invocation": "/ulk:strange or \"strange\"",
+      "invocation": "/ulk:strange or \"strange\" or \"strange mode=prompt\" or \"reverse prompt\" or \"retroingénierie prompt\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

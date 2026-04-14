@@ -1,8 +1,8 @@
 ---
 kanban-plugin: board
 project: ulk — AI Development Toolkit
-version: "4.0.0"
-updated: 2026-04-11
+version: "4.1.0"
+updated: 2026-04-14
 enriched: 2026-04-03
 generated-by: shuri (mode=todo)
 spec: docs/spec.md
@@ -13,6 +13,7 @@ spec: docs/spec.md
 
 ## Todo
 
+
 ## In Progress
 
 ## Blocked
@@ -22,6 +23,11 @@ spec: docs/spec.md
 
 ## Done
 
+- [x] #ULK-057 [P1] Durcir install.sh — `set -euo pipefail` (était `set -e` seul) #quality #effort-XS <!--done:2026-04-14-->
+- [x] #ULK-058 [P2] Remplacer `|| true` aveugles dans install.sh — ajout `warn()`, compilation agents loggée au lieu de silencieuse #quality #effort-S <!--done:2026-04-14-->
+- [x] #ULK-059 [P2] Corriger CLAUDE.md "dependency-free" → clarifier que package.json sert aux workspaces, agents sont dependency-free #docs #effort-XS <!--done:2026-04-14-->
+- [x] #ULK-060 [P2] Refactorer `_should_wizard()` — extraction `_has_explicit_opts()` avec concaténation au lieu de 10 conditions individuelles #quality #effort-XS <!--done:2026-04-14-->
+- [x] #ULK-061 [P3] Optimiser `gum spin` env check — capture des résultats dans un fichier temporaire pendant le spin, plus de double exécution #perf #effort-S <!--done:2026-04-14-->
 - [x] #ULK-056 [P2] Site refonte Astro + Sacred Computer — `site/` migré de HTML statique vers Astro 6.1.5 ; design system Sacred Computer (IBM Plex Mono, 1ch grid, box-drawing, lime brand) ; 86 pages générées (/agents, /docs, /install, /credits + pages dynamiques) ; theme switcher dark↔light (Zed-inspired : crème #f7f3e9 + violet #7c3aed, anti-flash script, localStorage) ; icônes Streamline Pixel via `astro-icon` + `@iconify-json/streamline-pixel` (CC BY 4.0, 662 icônes, mapping 79 agents) <!--done:2026-04-11-->
 - [x] #ULK-041b [P3] UlkApp macOS — xcodegen régénéré, scheme UlkApp avec test action, fix PRODUCT_NAME (test host), `xcodebuild build/test/archive` verts (22/22 tests), archive Release OK; TestFlight déplacé en #ULK-041c (bloqué sur credentials asc) <!--done:2026-04-11-->
 - [x] #ULK-046 [P3] Monoboard event-driven — `monoboard-watcher.cjs` (emit/status/tail/replay), `.events.jsonl` append-only, hooks PostToolUse/SessionStart/Stop <!--done:2026-04-10-->

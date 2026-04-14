@@ -40,7 +40,7 @@ model: opus | sonnet
 | **2b3** | `08-2b3.md` | sonnet | End-of-session checkpoint: verify code (diff only), CLAUDE.md conformity check, update docs, update todo, simplify, commit |
 | **friday** | `09-friday.md` | sonnet | Docs manager: context.md snapshot (15K chars) + /docs organization, frontmatter, index, health. Fusionne context-generator + documentalist |
 | **robocop** | `11-robocop.md` | opus | Detective and fixer for all error types (runtime, compilation, tests, linting) - works directly or via GitHub issues |
-| **strange** | `16-strange.md` | opus | Reverse documentation: reconstitue cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture à partir du code source → docs/rewrite/ |
+| **strange** | `16-strange.md` | opus | Reverse documentation (défaut) : reconstitue cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture à partir du code source → docs/rewrite/. **mode=prompt** : reverse-engineering de prompt — reconstruit le(s) prompt(s) probable(s) depuis un output IA (réponse, agent, comportement) avec scores de confiance → docs/rewrite/prompt-reverse-YYYY-MM-DD.md |
 | **agamotto** | `17-agamotto.md` | opus | Reverse design system: reconstitue tokens, composants, patterns, guidelines et brief design depuis Figma (MCP), Pencil (.pen), Penpot ou tokens locaux → docs/design-system/ |
 | **blackemperor** | `18-blackemperor.md` | opus | Unified orchestrator: 4 modes (audit, legacy, release, ship) + Agent Teams support |
 | **bifrost** | `21-bifrost.md` | sonnet | Notion bridge: import (Notion → local) + export (Markdown → Notion QA with User Stories). Fusionne notion-importer + beetlejuice |
@@ -312,6 +312,11 @@ Agents follow `update-protocol.md` to avoid file conflicts:
   → Scans: code source, tests, configs, entry points
   → Compares: code reality vs existing documentation
   → Generates: docs/rewrite/ (6 documents: cahier des charges, doc technique, doc utilisateur, user stories, glossaire, architecture)
+
+"Quel est le prompt derrière ce système ?" / "reverse prompt [output]" → strange mode=prompt (16)
+  → Accepts: text output, AI response, agent file, behavior description
+  → Analyzes: 8 forensic dimensions (persona, format, scope, refusals, role, RAG, compliance, meta)
+  → Generates: docs/rewrite/prompt-reverse-YYYY-MM-DD.md (prompt reconstitué + scores de confiance)
 
 "Combien coûtera l'hébergement ?" → picsou (26)
   → Scans: stack, DB, storage, external services

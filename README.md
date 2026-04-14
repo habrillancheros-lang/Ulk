@@ -50,6 +50,7 @@ Mise à jour : `git pull && ./install.sh` — Désinstallation : `./install.sh -
 | `/ulk:shuri` | Pipeline doc : spec → todo Kanban → sync |
 | `/ulk:sargeras` | Audit omniscient 10 axes avec score et verdict |
 | `/ulk:2b3` | Checkpoint fin de session : lint → docs → commit |
+| `/ulk:strange` | Reverse doc (code → docs) · `mode=prompt` : reverse-engineering de prompt (output IA → prompt probable) |
 
 ## Mobile Natif
 

@@ -65,7 +65,7 @@ Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/` ·
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · ED-209 (52) security audit
+Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit
 
 Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `specials/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/`
 
@@ -143,7 +143,7 @@ Ou via install.sh : `./install.sh --with-figma-mcp`
 
 ## Important Notes
 
-- No `package.json` — intentionally dependency-free
+- `package.json` at root is for workspaces (packages/*, site) — agents themselves are dependency-free Markdown
 - `ulk.png` optimized (1.8MB → 179KB via pngquant — ULK-020 done)
 - Agent Teams: experimental, activated via `.claude/settings.local.json`
 - GitHub Pages: https://izo.github.io/ulk/ — auto-deploy on `main` push

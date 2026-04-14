@@ -34,7 +34,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:friday` | sonnet | 🚀ship | Gestionnaire de documentation unifié : génère le contexte LLM (docs/context.m... |
 | `/ulk:obsidian-vault` | sonnet | 🚀ship | Transforme le dossier /docs en vault Obsidian complet — structure, frontmatte... |
 | `/ulk:shuri` | sonnet | 💡define, 📋plan | Pipeline documentaire unifié : analyse projet → spec.md → todo.md Kanban → sy... |
-| `/ulk:strange` | **opus** | 🔍review | Reverse documentation agent - analyse le code source d'un projet pour en extr... |
+| `/ulk:strange` | **opus** | 🔍review | Reverse documentation agent. Deux modes : - (défaut) Analyse le code source d... |
 
 ## Audit & Quality
 
