@@ -74,7 +74,7 @@ brew install Arthur-Ficial/tap/apfel   # installer
 ./install.sh --check                   # verifier la detection
 ```
 
-Les agents 2b3, godspeed, lovecraft et friday l'utilisent automatiquement si present. Sans apfel, tout fonctionne normalement (fallback Claude).
+10 agents l'utilisent automatiquement si present : godspeed, 2b3, vision, robocop, shuri, friday, strange, lovecraft, sargeras, ed209. Chaque invocation est tracee dans `docs/apfel-report.md` (stats cumulatives). Sans apfel, tout fonctionne normalement (fallback Claude).
 
 ## Community Skills (bundlés)
 
