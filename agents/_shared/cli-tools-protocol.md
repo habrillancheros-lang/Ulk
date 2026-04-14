@@ -20,7 +20,6 @@ Avant d'utiliser un outil, vérifier sa disponibilité :
 - **Figma** : MCP requis (pas de CLI pour lire les nodes/tokens)
 - **Notion** : MCP préféré (API REST possible mais verbose)
 - **Linear** : MCP préféré (API GraphQL possible mais verbose)
-- **Bulk filesystem** : MCP optionnel pour lire/écrire N fichiers en 1 appel (réduit les tokens de ~50%). Voir `_shared/bulk-operations-protocol.md`. Config : `claude mcp add filesystem-bulk -- uvx filesystem_operations_mcp`
 
 ## LLM local (macOS uniquement)
 - **apfel** : CLI Apple Intelligence — deleguer les micro-taches (extraction, classification, resume) a Apple Intelligence au lieu de consommer des tokens Claude. Gratuit, local, ~1-3s. Voir `_shared/apfel-protocol.md`. Install : `brew install Arthur-Ficial/tap/apfel`

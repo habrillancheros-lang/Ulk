@@ -96,22 +96,3 @@ Pour une session typique (godspeed → audit → 2b3) :
 
 A $15/M tokens (Opus), ca represente ~$0.35/session economise.
 Sur 100 sessions/mois : **~$35/mois**.
-
-## Composition avec le bulk MCP
-
-Les deux protocoles sont complementaires :
-
-```
-bulk MCP       → reduit le nombre d'appels (N fichiers en 1 requete)
-apfel          → reduit le consommateur (Apple Intelligence au lieu de Claude)
-bulk + apfel   → gain maximal (apfel traite le batch en local)
-```
-
-Exemple combine :
-```bash
-# Lire N fichiers via bulk MCP, puis classifier chacun via apfel
-for file in $files; do
-  type=$(apfel -q -f "$file" "what framework? reply in one word")
-  echo "$file: $type"
-done
-```
