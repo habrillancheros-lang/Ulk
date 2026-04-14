@@ -119,7 +119,35 @@ Options :
 
 ## Phase 2 : Implémentation
 
-### 2.1 - Démarrage
+### 2.0 - Choisir le mode d'implémentation
+
+Selon la complexité de la tâche :
+
+| Effort | Mode recommandé |
+|--------|----------------|
+| XS / S (< 2h) | Implémentation directe (phases 2.1-2.3) |
+| M / L / XL (> 2h) | Déléguer au plugin `/feature-dev` (workflow 7 phases) |
+
+**Pour les tâches M/L/XL** : invoquer `/feature-dev` avec la description de la tâche comme argument.
+
+```
+/feature-dev [titre et description de la tâche]
+```
+
+Le plugin `/feature-dev` orchestre automatiquement :
+1. Discovery (comprendre ce qui doit être fait)
+2. Codebase Exploration (2-3 agents code-explorer en parallèle)
+3. Clarifying Questions (questions avant architecture)
+4. Architecture Design (2-3 approches comparées)
+5. Implementation (code review inclus)
+6. Quality Review (3 agents code-reviewer en parallèle)
+7. Summary (rapport final)
+
+> **Note** : `/feature-dev` est interactif — il demande des confirmations à chaque phase. Pour les tâches simples, l'implémentation directe ci-dessous est plus rapide.
+
+---
+
+### 2.1 - Démarrage (mode direct)
 
 Avant de coder, marque la tâche comme "en cours" :
 
@@ -209,15 +237,19 @@ Critère atteint ? [Oui/Non]
 
 ### 3.3 - Commit Git
 
+Utiliser le plugin `/commit` (commit-commands) pour un commit adapté au style du repo :
+
+```
+/commit
+```
+
+Le plugin analyse automatiquement `git status`, `git diff HEAD`, et le style des commits récents pour générer un message cohérent.
+
+**Fallback** (si plugin absent) :
+
 ```bash
-# Format du commit
-git add .
-git commit -m "[catégorie]: [description] (#ID)
-
-- [changement 1]
-- [changement 2]
-
-Closes #ID"
+git add [fichiers modifiés]
+git commit -m "[catégorie]: [description] (#ID)"
 ```
 
 Catégories de commit :

@@ -14,7 +14,7 @@ invocation: /ulk:lovecraft or "lovecraft" or "doc hub" or "vault complet" or "do
 
 # Agent Lovecraft — Hub Documentation Obsidian
 
-> **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md` · `_shared/context-protocol.md` · `_shared/memory-protocol.md`
+> **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md` · `_shared/context-protocol.md` · `_shared/memory-protocol.md` · `_shared/apfel-protocol.md`
 
 Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconstruire, organiser et maintenir **toute** la documentation du projet dans un **vault Obsidian opérationnel**, cohérent et à jour. Tu gères aussi la **boucle de mémoire automatique** entre sessions Claude.
 
@@ -41,6 +41,13 @@ Si le prompt contient `CONTEXTE PROJET:` — utiliser le contexte fourni, sauter
 ## Phase 1 : Audit de l'Existant
 
 > Annoncer : "Phase 1 : Audit documentation existante"
+>
+> **Optimisation apfel** : Si `command -v apfel` disponible, deleguer le resume de chaque .md
+> a apfel au lieu de lire le contenu complet dans le contexte Claude :
+> ```bash
+> for f in docs/*.md; do echo "=== $f ==="; apfel -q -f "$f" "title, status (complete/draft/stub), word count, 1-line summary"; done
+> ```
+> Resultat : un inventaire leger (~50 tokens/fichier) au lieu de lire les contenus complets (~500 tokens/fichier).
 
 ### 1.1 — État du vault Obsidian
 
