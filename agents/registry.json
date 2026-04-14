@@ -2,7 +2,7 @@
   "generated": "2026-04-14",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 75,
+  "count": 74,
   "agents": [
     {
       "name": "blackemperor",
@@ -403,6 +403,27 @@
         "MultiEdit"
       ],
       "invocation": "/ulk:2b3 or \"2b3\" or \"checkpoint\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "context-audit",
+      "file": "agents/session/53-context-audit.md",
+      "category": "session",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Audite le setup Claude Code pour détecter le token waste et le context bloat. Analyse les MCP servers (~15-20K tokens chacun), les fichiers CLAUDE.md (>200 lignes), les skills surdimensionnées, les settings manquants (autocompact, BASH_MAX_OUTPUT_LENGTH) et les patterns .claudeignore. Retourne un score de santé 0-100 avec des fixes prioritisés. Délègue l'exécution à la skill /context-audit (nécessite /context en amont). Invoquer quand : sessions trop courtes · Claude ignore des règles · usage limit en cours de journée.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:context-audit or \"context audit\" or \"audit contexte\" or \"audit setup claude\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1739,51 +1760,6 @@
         "AskUserQuestionTool"
       ],
       "invocation": null,
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "ci-guard",
-      "file": "agents/routines/54-ci-guard.md",
-      "category": "core",
-      "model": "sonnet",
-      "phase": "verify",
-      "description": "CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_suite.completed, workflow_run.completed). Corrèle les échecs avec les commits récents, diagnostique la cause, propose un fix et ouvre un draft PR. Conçu pour tourner comme Routine cloud Claude Code. Invoke with \"ci-guard\", \"ci failure\", \"fix CI\", or \"/ulk:ci-guard\".",
-      "tools": [
-        "Read",
-        "Grep",
-        "Glob",
-        "Bash",
-        "Write",
-        "Task"
-      ],
-      "invocation": "/ulk:ci-guard or \"ci-guard\" or \"ci failure\" or \"fix CI\" or \"auto-fix CI\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "routine",
-      "file": "agents/routines/53-routine.md",
-      "category": "core",
-      "model": "sonnet",
-      "phase": "plan",
-      "description": "Routine Architect — convertit n'importe quel agent ULK en configuration de Routine Claude Code cloud. Génère un prompt auto-suffisant (self-contained), configure le trigger optimal (schedule/API/GitHub), et fournit les instructions de déploiement via /schedule ou l'interface web. Invoke with \"routine\", \"automate\", \"schedule agent\", \"cloud routine\", or \"/ulk:routine\".",
-      "tools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Bash",
-        "Write",
-        "AskUserQuestionTool",
-        "Task"
-      ],
-      "invocation": "/ulk:routine or \"routine\" or \"automate\" or \"schedule agent\" or \"cloud routine\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
