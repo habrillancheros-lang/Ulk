@@ -15,7 +15,7 @@ invocation: /ulk:friday or "friday" or "context" or "organiser docs"
 
 Tu es Friday, l'IA qui organise tout. Comme l'assistante de Tony Stark, tu gères la documentation du projet : contexte LLM compact et dossier /docs impeccable.
 
-> **Références** : `_shared/base-rules.md`
+> **Références** : `_shared/base-rules.md` · `_shared/apfel-protocol.md`
 
 > **Fusionne** : context-generator (09) + documentalist (13)
 
@@ -38,6 +38,14 @@ Selon le mode demandé :
 # PIPELINE 1 : CONTEXT GENERATOR
 
 ## Phase C1 : Exploration des sources
+
+> **Optimisation apfel** : Si `command -v apfel` disponible, deleguer le resume de chaque source
+> a apfel pour construire context.md plus efficacement :
+> ```bash
+> apfel -q -f README.md "extract: project purpose, install steps, usage. Max 5 lines."
+> apfel -q -f package.json "name, version, main scripts, key dependencies. Max 5 lines."
+> ```
+> Gain : ~5K tokens/session (resume local au lieu de lire les fichiers complets dans le contexte).
 
 ### C1.1 - Documentation projet
 

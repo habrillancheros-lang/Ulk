@@ -56,8 +56,9 @@ Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skil
 **Priority rule**: CLI available → use it (0 tokens). No CLI + MCP configured → use MCP. Neither → inform user.
 
 Key CLIs: `gh` (GitHub), `vercel` (deploy), `neonctl` (DB), `gws` (Google), `resend` (email).
+LLM-local: `apfel` (macOS 26+) — delegue les micro-taches (extraction, classification, resume) a Apple Intelligence (gratuit, local, 0 tokens Claude). Install : `brew install Arthur-Ficial/tap/apfel`. Protocole : `agents/_shared/apfel-protocol.md`.
 MCP-only: Figma, Notion, Linear (no viable CLI).
-MCP-optional: `filesystem-bulk` (bulk read/write N fichiers en 1 appel — réduit les tokens de ~50% pour les agents lourds). Config : `claude mcp add filesystem-bulk -- uvx filesystem_operations_mcp`. Protocole : `agents/_shared/bulk-operations-protocol.md`.
+MCP-optional: `filesystem-bulk` (bulk read/write N fichiers en 1 appel — reduit les tokens de ~50% pour les agents lourds). Config : `claude mcp add filesystem-bulk -- uvx filesystem_operations_mcp`. Protocole : `agents/_shared/bulk-operations-protocol.md`.
 
 Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/` · `swift-*/` · `flutter-*/`
 

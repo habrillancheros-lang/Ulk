@@ -682,6 +682,31 @@
       ],
       "priority": "recommended",
       "category": "docs"
+    },
+    {
+      "id": "apfel",
+      "name": "Apfel (Apple Intelligence CLI)",
+      "command": "apfel",
+      "check": "apfel --version",
+      "install": {
+        "macos": "brew install Arthur-Ficial/tap/apfel",
+        "note": "macOS 26+ Apple Silicon uniquement. Delegue les micro-taches a Apple Intelligence (gratuit, local)."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "2b3",
+        "godspeed",
+        "lovecraft",
+        "friday"
+      ],
+      "priority": "optional",
+      "category": "llm-local",
+      "examples": [
+        "apfel -f file.md \"extract YAML frontmatter as JSON\"",
+        "apfel -q -f file.ts \"list TODO and FIXME with line numbers\"",
+        "apfel -q \"commit message for: $(git diff --stat)\"",
+        "apfel -f doc.md \"summarize in 3 bullets\""
+      ]
     }
   ]
 }
