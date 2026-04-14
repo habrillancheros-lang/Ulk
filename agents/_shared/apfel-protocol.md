@@ -31,6 +31,91 @@ command -v apfel >/dev/null 2>&1 && echo "apfel:yes" || echo "apfel:no"
 **Regle d'or** : `apfel` est une **optimisation**, pas une dependance.
 Si absent → l'agent fait le travail lui-meme (comportement actuel, aucune regression).
 
+## Pattern Standard
+
+### Détection (une seule fois par agent, Phase 0 ou Phase 1)
+
+```bash
+APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+Déclarer `APFEL` une seule fois au début de l'agent. Toutes les phases suivantes lisent cette variable.
+
+### Invocation conditionnelle
+
+```bash
+if [ "$APFEL" = "yes" ]; then
+  result=$(apfel -q -f "$file" "prompt...")
+  # Mémoriser pour le rapport : tâche|fichier|~tokens_estimés
+else
+  # Lire et analyser avec Claude directement (comportement actuel)
+fi
+```
+
+**Règle** : `$file` peut être omis pour les prompts sans fichier (ex : commit message depuis git diff — utiliser `apfel -q "prompt..."`).
+**Règle** : Toujours vérifier que le fichier < 200 lignes avant d'invoquer apfel sur un fichier.
+
+### Rapport inline (fin de chaque agent)
+
+Ajouter cette section au rapport final de l'agent. Si aucune invocation → ne pas afficher.
+
+```
+🍏 Apfel — N invocations (~N tokens économisés)
+  • tâche 1 (fichier ou "—")
+  • tâche 2 (fichier ou "—")
+  → Log : docs/apfel-report.md
+```
+
+Si apfel non disponible → afficher une seule fois en début d'agent (pas dans chaque phase) :
+```
+ℹ️ Apfel non disponible — analyses effectuées par Claude (macOS 26+ requis)
+```
+
+### Log cumulatif `docs/apfel-report.md`
+
+Après chaque session où apfel a été invoqué, **appender** au log. Règles :
+- Append uniquement — jamais de réécriture complète
+- Section `## YYYY-MM-DD` créée si absente, réutilisée si présente
+- Stats JSON mises à jour à chaque écriture
+
+Format du bloc agent à appender :
+
+```markdown
+### agent-name (NN) — HH:MM
+| Tâche | Fichier | Tokens économisés |
+|-------|---------|-------------------|
+| résumé spec | docs/spec.md | ~200 |
+| classification stack | package.json | ~500 |
+**Total session : ~700 tokens**
+```
+
+Format complet du fichier `docs/apfel-report.md` (à créer si absent) :
+
+```markdown
+# Apfel Usage Report
+
+> Log cumulatif des invocations Apple Intelligence via `apfel` CLI.
+> Mis à jour automatiquement par les agents ulk.
+
+<!-- apfel:stats
+{
+  "total_calls": 0,
+  "total_tokens_saved": 0,
+  "by_agent": {}
+}
+-->
+
+---
+
+## YYYY-MM-DD
+
+### agent-name (NN) — HH:MM
+| Tâche | Fichier | Tokens économisés |
+|-------|---------|-------------------|
+| résumé spec | docs/spec.md | ~200 |
+**Total session : ~200 tokens**
+```
+
 ## Taches delegables
 
 | Tache | Commande apfel | Agent(s) concerne(s) | Tokens economises |
