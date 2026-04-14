@@ -60,6 +60,8 @@ OPT_MEMORY=false
 OPT_OBSIDIAN=false
 OPT_FIGMA_MCP=false
 OPT_DRY=false
+OPT_NO_INTERACTIVE=false
+OPT_WIZARD_DONE=false
 MODE=install
 
 while [ $# -gt 0 ]; do
@@ -75,8 +77,9 @@ while [ $# -gt 0 ]; do
     --uninstall)        MODE=uninstall ;;
     --check)            MODE=check ;;
     --verify)           MODE=verify ;;
-    --no-color)         export NO_COLOR=1; setup_colors ;;
-    -h|--help)          MODE=help ;;
+    --no-color)          export NO_COLOR=1; setup_colors ;;
+    --no-interactive)    OPT_NO_INTERACTIVE=true ;;
+    -h|--help)           MODE=help ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
   shift
@@ -113,6 +116,10 @@ cmd_help() {
   printf "    Swift skills (7)  SwiftUI Pro · SwiftData · Concurrency · Testing · A11y · Architecture · Security\n"
   printf "    Flutter skills (2) Flutter Tester · OWASP Mobile Security\n"
   echo
+  printf "  ${B}Interactive wizard:${NC}\n"
+  printf "    ${D}./install.sh${NC}  (no args, requires gum)  — scan env + select modules + confirm\n"
+  printf "    Install gum: ${D}brew install gum${NC}  or  ${D}go install github.com/charmbracelet/gum@latest${NC}\n"
+  echo
   printf "  ${B}Install options:${NC}\n"
   printf "    ${C}--with-vps${NC}              Include VPS agents\n"
   printf "    ${C}--with-teams${NC}            Enable Agent Teams (experimental)\n"
@@ -121,6 +128,7 @@ cmd_help() {
   printf "    ${C}--with-a11y-skills${NC}       Install accessibility skills (RAWeb/RAAM)\n"
   printf "    ${C}--with-obsidian-skills${NC}   Install kepano Obsidian skills\n"
   printf "    ${C}--with-memory-loop${NC}       Install memory loop hooks\n"
+  printf "    ${C}--no-interactive${NC}         Force non-interactive mode (skip wizard)\n"
   printf "    ${C}--dry-run${NC}               Simulate without making changes\n"
   echo
   printf "  ${B}Official plugins (recommend installing via marketplace):${NC}\n"
@@ -135,20 +143,180 @@ cmd_help() {
   printf "    ${C}-h, --help${NC}              Show this help\n"
   echo
   printf "  ${B}Examples:${NC}\n"
-  printf "    ${D}./install.sh${NC}                         # Basic install (incl. Swift + Flutter skills)\n"
+  printf "    ${D}./install.sh${NC}                          # Wizard interactif (si gum installé)\n"
+  printf "    ${D}./install.sh --no-interactive${NC}         # Install direct sans wizard\n"
   printf "    ${D}./install.sh --with-teams --with-vps${NC}  # With VPS + Agent Teams\n"
-  printf "    ${D}./install.sh --check${NC}                 # Diagnose tools\n"
-  printf "    ${D}./install.sh --verify${NC}                # Verify install\n"
-  printf "    ${D}./install.sh --uninstall${NC}             # Remove\n"
+  printf "    ${D}./install.sh --check${NC}                  # Diagnose tools\n"
+  printf "    ${D}./install.sh --verify${NC}                 # Verify install\n"
+  printf "    ${D}./install.sh --uninstall${NC}              # Remove\n"
   echo
   printf "  Update: ${D}git pull && ./install.sh${NC}\n"
   echo
 }
 
+# ── Interactive Wizard (requires gum) ─────────────────────────────────────────
+
+_gum_ok() {
+  command -v gum >/dev/null 2>&1 && [ -t 1 ]
+}
+
+_should_wizard() {
+  [ "$MODE" = "install" ] && \
+  [ "$OPT_NO_INTERACTIVE" = false ] && \
+  [ "$OPT_VPS" = false ] && \
+  [ "$OPT_TEAMS" = false ] && \
+  [ "$OPT_ADDY" = false ] && \
+  [ "$OPT_A11Y" = false ] && \
+  [ "$OPT_MEMORY" = false ] && \
+  [ "$OPT_OBSIDIAN" = false ] && \
+  [ "$OPT_FIGMA_MCP" = false ] && \
+  [ -t 0 ] && [ -t 1 ] && \
+  _gum_ok
+}
+
+cmd_wizard() {
+
+  # ── Header ──────────────────────────────────────────────────────────────────
+  echo
+  gum style \
+    --border rounded \
+    --border-foreground 6 \
+    --padding "0 3" \
+    --bold \
+    "ulk  —  AI Development Toolkit" \
+    "v${VERSION}  ·  github.com/${REPO}"
+  echo
+
+  # ── Step 1 : Environment ─────────────────────────────────────────────────────
+  gum style --bold --foreground 6 "  1 / 3  —  Environment"
+  echo
+
+  local node_v claude_v gh_v py_v figma_configured ulk_v
+  node_v="$(node --version 2>/dev/null || true)"
+  claude_v="$(claude --version 2>/dev/null | awk 'NR==1 {print $NF}' || true)"
+  gh_v="$(gh --version 2>/dev/null | awk 'NR==1 {print $3}' || true)"
+  py_v="$(python3 --version 2>/dev/null | awk '{print $2}' || true)"
+  figma_configured=false
+  command -v claude >/dev/null 2>&1 && \
+    claude mcp list 2>/dev/null | grep -q "figma" && \
+    figma_configured=true
+  ulk_v="$(cat "$ULK_DIR/.version" 2>/dev/null || true)"
+
+  _ev() {
+    local lbl="$1" val="$2" opt="${3:-}"
+    if [ -n "$val" ]; then
+      printf "  ${OK}  %-14s ${D}%s${NC}\n" "$lbl" "$val"
+    elif [ "$opt" = "opt" ]; then
+      printf "  ${D}     %-14s not installed${NC}\n" "$lbl"
+    else
+      printf "  ${WARN}  %-14s ${D}not found${NC}\n" "$lbl"
+    fi
+  }
+
+  _ev "Node.js"    "$node_v"
+  _ev "Claude CLI" "$claude_v"
+  _ev "gh CLI"     "$gh_v"  opt
+  _ev "Python 3"   "$py_v"  opt
+  if [ "$figma_configured" = true ]; then
+    printf "  ${OK}  %-14s ${D}configured${NC}\n" "Figma MCP"
+  else
+    printf "  ${WARN}  %-14s ${D}not configured${NC}\n" "Figma MCP"
+  fi
+  if [ -n "$ulk_v" ]; then
+    printf "  ${OK}  %-14s ${D}v%s → upgrade to v%s${NC}\n" "ulk" "$ulk_v" "$VERSION"
+  else
+    printf "  ${D}     %-14s first install${NC}\n" "ulk"
+  fi
+  echo
+
+  # ── Step 2 : Module selection ─────────────────────────────────────────────────
+  gum style --bold --foreground 6 "  2 / 3  —  Modules optionnels"
+  printf "  ${D}Inclus par défaut : Figma (7) · Swift (7) · Flutter (2)${NC}\n"
+  printf "  ${D}Espace pour sélectionner · Entrée pour confirmer${NC}\n\n"
+
+  local figma_label="Figma MCP         Configurer le serveur MCP Figma"
+  [ "$figma_configured" = true ] && figma_label="${figma_label} (déjà configuré)"
+
+  local CHOICES
+  CHOICES="$(gum choose --no-limit \
+    --cursor.foreground 212 \
+    --selected.foreground 212 \
+    --height 9 \
+    "VPS agents        Serveurs distants · déploiement · SSH" \
+    "Agent Teams       Orchestration multi-agents (expérimental)" \
+    "$figma_label" \
+    "Memory loop       Hooks mémoire cross-session (Obsidian-compatible)" \
+    "Addy skills       Web performance · Core Web Vitals · addyosmani" \
+    "A11y skills       Accessibilité RAWeb/RAAM (Luxembourg)" \
+    "Obsidian skills   Markdown + defuddle · kepano" 2>/dev/null)" || {
+    printf "\n  ${WARN}  Annulé.\n\n"
+    exit 0
+  }
+
+  echo "$CHOICES" | grep -q "^VPS"      && OPT_VPS=true
+  echo "$CHOICES" | grep -q "^Agent"    && OPT_TEAMS=true
+  echo "$CHOICES" | grep -q "^Figma"    && OPT_FIGMA_MCP=true
+  echo "$CHOICES" | grep -q "^Memory"   && OPT_MEMORY=true
+  echo "$CHOICES" | grep -q "^Addy"     && OPT_ADDY=true
+  echo "$CHOICES" | grep -q "^A11y"     && OPT_A11Y=true
+  echo "$CHOICES" | grep -q "^Obsidian" && OPT_OBSIDIAN=true
+
+  echo
+
+  # ── Résumé avant install ──────────────────────────────────────────────────────
+  local skills_line="Skills    Figma(7) · Swift(7) · Flutter(2)"
+  [ "$OPT_ADDY" = true ]     && skills_line="${skills_line} · Addy"
+  [ "$OPT_A11Y" = true ]     && skills_line="${skills_line} · A11y"
+  [ "$OPT_OBSIDIAN" = true ] && skills_line="${skills_line} · Obsidian"
+
+  local opts_line=""
+  [ "$OPT_VPS" = true ]       && opts_line="${opts_line} VPS"
+  [ "$OPT_TEAMS" = true ]     && opts_line="${opts_line} Teams"
+  [ "$OPT_FIGMA_MCP" = true ] && opts_line="${opts_line} FigmaMCP"
+  [ "$OPT_MEMORY" = true ]    && opts_line="${opts_line} Memory"
+
+  local summary="Agents    45+ commandes · 8 subagents
+${skills_line}"
+  [ -n "$opts_line" ] && summary="${summary}
+Options  ${opts_line}"
+
+  gum style \
+    --border rounded \
+    --border-foreground 8 \
+    --padding "0 2" \
+    --margin "0 1" \
+    "$summary"
+  echo
+
+  # ── Confirm ───────────────────────────────────────────────────────────────────
+  if ! gum confirm "  Lancer l'installation ?" --default=yes 2>/dev/null; then
+    printf "\n  ${WARN}  Annulé.\n\n"
+    exit 0
+  fi
+
+  echo
+  printf "  ${D}────────────────────────────────────────────────${NC}\n"
+  echo
+
+  # ── Lancer l'install ──────────────────────────────────────────────────────────
+  OPT_WIZARD_DONE=true
+  cmd_install
+}
+
 # ── Install ────────────────────────────────────────────────────────────────────
 
 cmd_install() {
-  header
+  if [ "$OPT_WIZARD_DONE" = false ]; then
+    # Non-interactive path: show classic header
+    header
+    # Hint about wizard if in a TTY but gum not installed
+    if [ -t 1 ] && ! command -v gum >/dev/null 2>&1; then
+      printf "  ${D}Tip: brew install gum  puis ./install.sh  pour le wizard interactif${NC}\n\n"
+    fi
+  else
+    gum style --bold --foreground 6 "  3 / 3  —  Installation"
+    echo
+  fi
   printf "  ${ARR} Installing to ${D}%s/${NC}\n\n" "$ULK_DIR"
 
   local src="$SCRIPT_DIR/commands"
@@ -157,6 +325,9 @@ cmd_install() {
   if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/cheatheet/generate-commands.cjs" ]; then
     if [ "$OPT_DRY" = true ]; then
       printf "  ${D}[dry-run] node cheatheet/generate-commands.cjs${NC}\n" >&2
+    elif [ "$OPT_WIZARD_DONE" = true ] && _gum_ok; then
+      gum spin --spinner dot --title "Compilation des agents…" -- \
+        node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" 2>/dev/null || true
     else
       node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" > /dev/null 2>&1 || true
     fi
@@ -710,7 +881,13 @@ cmd_verify() {
 # ── Dispatch ───────────────────────────────────────────────────────────────────
 
 case "$MODE" in
-  install)   cmd_install ;;
+  install)
+    if _should_wizard; then
+      cmd_wizard
+    else
+      cmd_install
+    fi
+    ;;
   uninstall) cmd_uninstall ;;
   check)     cmd_check ;;
   verify)    cmd_verify ;;
