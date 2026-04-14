@@ -38,16 +38,30 @@ Si le prompt contient `CONTEXTE PROJET:` — utiliser le contexte fourni, sauter
 
 ---
 
+### Détection apfel (Phase 0)
+
+```bash
+APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+---
+
 ## Phase 1 : Audit de l'Existant
 
 > Annoncer : "Phase 1 : Audit documentation existante"
->
-> **Optimisation apfel** : Si `command -v apfel` disponible, deleguer le resume de chaque .md
-> a apfel au lieu de lire le contenu complet dans le contexte Claude :
-> ```bash
-> for f in docs/*.md; do echo "=== $f ==="; apfel -q -f "$f" "title, status (complete/draft/stub), word count, 1-line summary"; done
-> ```
-> Resultat : un inventaire leger (~50 tokens/fichier) au lieu de lire les contenus complets (~500 tokens/fichier).
+
+**Inventaire docs via apfel** : Si `APFEL=yes` :
+```bash
+for f in docs/*.md; do
+  [ $(wc -l < "$f") -lt 200 ] && \
+  echo "=== $f ===" && \
+  apfel -q -f "$f" "title, status (complete/draft/stub), word count, 1-line summary"
+  # Ajouter à APFEL_LOG : "inventaire doc|$f|~50"
+done
+```
+Résultat : inventaire léger (~50 tokens/fichier) au lieu de lire les contenus complets (~500 tokens/fichier).
+
+Sinon : lire chaque fichier et extraire titre + résumé directement.
 
 ### 1.1 — État du vault Obsidian
 
@@ -432,6 +446,19 @@ tags: [requirements, obsidian, setup]
 │   "shuri sync"         → MAJ spec.md + CLAUDE.md            │
 │   "friday context"     → Régénérer context.md               │
 └──────────────────────────────────────────────────────────────┘
+
+🍏 Apfel — N invocations (~N tokens économisés)
+  • inventaire docs (N fichiers résumés)
+  → Log : docs/apfel-report.md
+```
+
+### Log apfel (si invocations > 0)
+
+Si `APFEL=yes` et au moins une invocation, appender à `docs/apfel-report.md` :
+```bash
+# Section ## YYYY-MM-DD si absente
+# ### lovecraft (47) — HH:MM + tableau tâche/fichier/tokens
+# Mettre à jour JSON stats : by_agent["lovecraft"] += invocations
 ```
 
 ---
