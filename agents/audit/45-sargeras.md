@@ -142,6 +142,7 @@ APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
 
 **Résumé fichiers audit** : Si `APFEL=yes` et fichier < 200 lignes :
 ```bash
+echo "🍏 → classification ($file)"
 apfel -q -f "$file" "what framework/language, main responsibility, obvious issues? 3 lines."
 # Ajouter à APFEL_LOG : "résumé audit|$file|~300"
 ```
@@ -149,6 +150,7 @@ Sinon : lire et analyser directement.
 
 **Détection dette technique** : Si `APFEL=yes` :
 ```bash
+echo "🍏 → dette technique ($file)"
 apfel -q -f "$file" "list TODO, FIXME, HACK, deprecated calls, obvious code smells. Format: LINE:TYPE:TEXT"
 # Ajouter à APFEL_LOG : "dette technique|$file|~400"
 ```
