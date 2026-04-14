@@ -161,7 +161,7 @@ cmd_help() {
 # ── Interactive Wizard (requires gum) ─────────────────────────────────────────
 
 _gum_ok() {
-  command -v gum >/dev/null 2>&1 && [ -t 1 ]
+  command -v gum >/dev/null 2>&1 && { [ -t 1 ] || test -r /dev/tty; }
 }
 
 _should_wizard() {
@@ -174,30 +174,68 @@ _should_wizard() {
   [ "$OPT_MEMORY" = false ] && \
   [ "$OPT_OBSIDIAN" = false ] && \
   [ "$OPT_FIGMA_MCP" = false ] && \
-  [ -t 0 ] && [ -t 1 ] && \
+  [ "$OPT_NOTHING" = false ] && \
+  [ -t 1 ] && \
   _gum_ok
+}
+
+_wizard_steps() {
+  local current="$1" b1 b2 b3 label
+  b1="$(gum style --foreground 8 "░░░░░░░░░░")"
+  b2="$(gum style --foreground 8 "░░░░░░░░░░")"
+  b3="$(gum style --foreground 8 "░░░░░░░░░░")"
+  [ "$current" -ge 1 ] && b1="$(gum style --foreground 6 "▓▓▓▓▓▓▓▓▓▓")"
+  [ "$current" -ge 2 ] && b2="$(gum style --foreground 6 "▓▓▓▓▓▓▓▓▓▓")"
+  [ "$current" -ge 3 ] && b3="$(gum style --foreground 6 "▓▓▓▓▓▓▓▓▓▓")"
+  case "$current" in
+    1) label="$(gum style --bold --foreground 6 "  1 / 3  —  Environnement")" ;;
+    2) label="$(gum style --bold --foreground 6 "  2 / 3  —  Modules")" ;;
+    3) label="$(gum style --bold --foreground 6 "  3 / 3  —  Confirmation")" ;;
+  esac
+  gum join --horizontal "$b1" "$b2" "$b3" "$label"
+  echo
 }
 
 cmd_wizard() {
 
-  # ── Header ──────────────────────────────────────────────────────────────────
+  # ── Header / Logo ──────────────────────────────────────────────────────────
   echo
-  gum style \
-    --border rounded \
-    --border-foreground 6 \
-    --padding "0 3" \
-    --bold \
-    "ulk  —  AI Development Toolkit" \
-    "v${VERSION}  ·  github.com/${REPO}"
+  local _wolf _logo _info
+  _wolf="$(gum style --foreground 6 --bold \
+    "   /\ /\  " \
+    "  ( ö ö ) " \
+    "  =( ω )= " \
+    "   )'--'( " \
+    "  (  ulk )" \
+    "   \_____/ ")"
+  _logo="$(gum style --bold --foreground 6 \
+    "██╗   ██╗██╗     ██╗  ██╗" \
+    "██║   ██║██║     ██║ ██╔╝" \
+    "██║   ██║██║     █████╔╝ " \
+    "██║   ██║██║     ██╔═██╗ " \
+    "╚██████╔╝███████╗██║  ██╗" \
+    " ╚═════╝ ╚══════╝╚═╝  ╚═╝")"
+  _info="$(gum style --padding "1 3" \
+    "$(gum style --bold --foreground 7 "AI Development Toolkit")" \
+    "" \
+    "$(gum style --foreground 8 "v${VERSION}  ·  github.com/${REPO}")" \
+    "$(gum style --foreground 8 "45+ agents  ·  skills  ·  orchestration")")"
+  gum join --horizontal --align center "$_wolf" "  " "$_logo" "$_info"
   echo
 
   # ── Step 1 : Environment ─────────────────────────────────────────────────────
-  gum style --bold --foreground 6 "  1 / 3  —  Environment"
-  echo
+  _wizard_steps 1
 
   local node_v claude_v gh_v py_v figma_configured ulk_v
+  gum spin --spinner dot --title "Analyse de l'environnement..." -- sh -c '
+    node --version >/dev/null 2>&1
+    claude --version >/dev/null 2>&1
+    gh --version >/dev/null 2>&1
+    python3 --version >/dev/null 2>&1
+  ' || true
+
   node_v="$(node --version 2>/dev/null || true)"
-  claude_v="$(claude --version 2>/dev/null | awk 'NR==1 {print $NF}' || true)"
+  claude_v="$(claude --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)"
   gh_v="$(gh --version 2>/dev/null | awk 'NR==1 {print $3}' || true)"
   py_v="$(python3 --version 2>/dev/null | awk '{print $2}' || true)"
   figma_configured=false
@@ -206,94 +244,96 @@ cmd_wizard() {
     figma_configured=true
   ulk_v="$(cat "$ULK_DIR/.version" 2>/dev/null || true)"
 
-  _ev() {
-    local lbl="$1" val="$2" opt="${3:-}"
-    if [ -n "$val" ]; then
-      printf "  ${OK}  %-14s ${D}%s${NC}\n" "$lbl" "$val"
-    elif [ "$opt" = "opt" ]; then
-      printf "  ${D}     %-14s not installed${NC}\n" "$lbl"
-    else
-      printf "  ${WARN}  %-14s ${D}not found${NC}\n" "$lbl"
-    fi
-  }
+  # Build environment table
+  local _n_s _c_s _gh_s _py_s _fig_s _fig_v _ulk_s _ulk_v_line
+  [ -n "$node_v" ]             && _n_s="✓"  || _n_s="✗"
+  [ -n "$claude_v" ]           && _c_s="✓"  || _c_s="✗"
+  [ -n "$gh_v" ]               && _gh_s="✓" || _gh_s="○"
+  [ -n "$py_v" ]               && _py_s="✓" || _py_s="○"
+  [ "$figma_configured" = true ] && { _fig_s="✓"; _fig_v="configuré"; } \
+                                 || { _fig_s="○"; _fig_v="—  (→ option étape 2)"; }
+  [ -n "$ulk_v" ]              && { _ulk_s="↑"; _ulk_v_line="v${ulk_v} → v${VERSION}"; } \
+                                 || { _ulk_s="+"; _ulk_v_line="v${VERSION}  (première install)"; }
 
-  _ev "Node.js"    "$node_v"
-  _ev "Claude CLI" "$claude_v"
-  _ev "gh CLI"     "$gh_v"  opt
-  _ev "Python 3"   "$py_v"  opt
-  if [ "$figma_configured" = true ]; then
-    printf "  ${OK}  %-14s ${D}configured${NC}\n" "Figma MCP"
-  else
-    printf "  ${WARN}  %-14s ${D}not configured${NC}\n" "Figma MCP"
-  fi
-  if [ -n "$ulk_v" ]; then
-    printf "  ${OK}  %-14s ${D}v%s → upgrade to v%s${NC}\n" "ulk" "$ulk_v" "$VERSION"
-  else
-    printf "  ${D}     %-14s first install${NC}\n" "ulk"
-  fi
+  local tbl
+  tbl=" |Outil|Version|Usage"
+  tbl="$tbl"$'\n'"${_n_s}|Node.js|${node_v:----}|compilation des agents  [requis]"
+  tbl="$tbl"$'\n'"${_c_s}|Claude CLI|${claude_v:----}|point d'entrée ulk  [requis]"
+  tbl="$tbl"$'\n'"${_gh_s}|gh CLI|${gh_v:----}|commandes GitHub (PR, issues)"
+  tbl="$tbl"$'\n'"${_py_s}|Python 3|${py_v:----}|diagnostic --check"
+  tbl="$tbl"$'\n'"${_fig_s}|Figma MCP|${_fig_v}|design → code"
+  tbl="$tbl"$'\n'"${_ulk_s}|ulk|${_ulk_v_line}|"
+
+  echo "$tbl" | gum table -p -s "|" \
+    --border rounded \
+    --border.foreground 8 \
+    --header.foreground 6
   echo
 
   # ── Step 2 : Module selection ─────────────────────────────────────────────────
-  gum style --bold --foreground 6 "  2 / 3  —  Modules optionnels"
-  printf "  ${D}Inclus par défaut : Figma (7) · Swift (7) · Flutter (2)${NC}\n"
-  printf "  ${D}Espace pour sélectionner · Entrée pour confirmer${NC}\n\n"
+  _wizard_steps 2
+  printf "  ${D}Inclus par défaut : Figma (7) · Swift (7) · Flutter (2)${NC}\n\n"
 
   local figma_label="Figma MCP         Configurer le serveur MCP Figma"
   [ "$figma_configured" = true ] && figma_label="${figma_label} (déjà configuré)"
 
   local CHOICES
   CHOICES="$(gum choose --no-limit \
+    --header "  ↑↓ naviguer   espace sélectionner   entrée confirmer" \
     --cursor.foreground 212 \
     --selected.foreground 212 \
-    --height 9 \
+    --height 10 \
     "VPS agents        Serveurs distants · déploiement · SSH" \
     "Agent Teams       Orchestration multi-agents (expérimental)" \
     "$figma_label" \
     "Memory loop       Hooks mémoire cross-session (Obsidian-compatible)" \
+    "Nothing design    Système de design minimaliste · dominikmartn" \
     "Addy skills       Web performance · Core Web Vitals · addyosmani" \
     "A11y skills       Accessibilité RAWeb/RAAM (Luxembourg)" \
-    "Obsidian skills   Markdown + defuddle · kepano" 2>/dev/null)" || {
+    "Obsidian skills   Markdown + defuddle · kepano")" || {
     printf "\n  ${WARN}  Annulé.\n\n"
     exit 0
   }
 
-  echo "$CHOICES" | grep -q "^VPS"      && OPT_VPS=true
-  echo "$CHOICES" | grep -q "^Agent"    && OPT_TEAMS=true
-  echo "$CHOICES" | grep -q "^Figma"    && OPT_FIGMA_MCP=true
-  echo "$CHOICES" | grep -q "^Memory"   && OPT_MEMORY=true
-  echo "$CHOICES" | grep -q "^Addy"     && OPT_ADDY=true
-  echo "$CHOICES" | grep -q "^A11y"     && OPT_A11Y=true
-  echo "$CHOICES" | grep -q "^Obsidian" && OPT_OBSIDIAN=true
+  echo "$CHOICES" | grep -q "^VPS"            && OPT_VPS=true
+  echo "$CHOICES" | grep -q "^Agent"          && OPT_TEAMS=true
+  echo "$CHOICES" | grep -q "^Figma"          && OPT_FIGMA_MCP=true
+  echo "$CHOICES" | grep -q "^Memory"         && OPT_MEMORY=true
+  echo "$CHOICES" | grep -q "^Nothing design" && OPT_NOTHING=true
+  echo "$CHOICES" | grep -q "^Addy"           && OPT_ADDY=true
+  echo "$CHOICES" | grep -q "^A11y"           && OPT_A11Y=true
+  echo "$CHOICES" | grep -q "^Obsidian"       && OPT_OBSIDIAN=true
 
   echo
 
   # ── Résumé avant install ──────────────────────────────────────────────────────
-  local skills_line="Skills    Figma(7) · Swift(7) · Flutter(2)"
-  [ "$OPT_ADDY" = true ]     && skills_line="${skills_line} · Addy"
-  [ "$OPT_A11Y" = true ]     && skills_line="${skills_line} · A11y"
-  [ "$OPT_OBSIDIAN" = true ] && skills_line="${skills_line} · Obsidian"
+  _wizard_steps 3
+  local skills_v="Figma(7) · Swift(7) · Flutter(2)"
+  [ "$OPT_ADDY" = true ]     && skills_v="${skills_v} · Addy"
+  [ "$OPT_A11Y" = true ]     && skills_v="${skills_v} · A11y"
+  [ "$OPT_OBSIDIAN" = true ] && skills_v="${skills_v} · Obsidian"
+  [ "$OPT_NOTHING" = true ]  && skills_v="${skills_v} · Nothing"
 
-  local opts_line=""
-  [ "$OPT_VPS" = true ]       && opts_line="${opts_line} VPS"
-  [ "$OPT_TEAMS" = true ]     && opts_line="${opts_line} Teams"
-  [ "$OPT_FIGMA_MCP" = true ] && opts_line="${opts_line} FigmaMCP"
-  [ "$OPT_MEMORY" = true ]    && opts_line="${opts_line} Memory"
+  local opts_v="aucun"
+  [ "$OPT_VPS" = true ]       && { [ "$opts_v" = "aucun" ] && opts_v="VPS"      || opts_v="${opts_v} · VPS"; }
+  [ "$OPT_TEAMS" = true ]     && { [ "$opts_v" = "aucun" ] && opts_v="Teams"    || opts_v="${opts_v} · Teams"; }
+  [ "$OPT_FIGMA_MCP" = true ] && { [ "$opts_v" = "aucun" ] && opts_v="FigmaMCP" || opts_v="${opts_v} · FigmaMCP"; }
+  [ "$OPT_MEMORY" = true ]    && { [ "$opts_v" = "aucun" ] && opts_v="Memory"   || opts_v="${opts_v} · Memory"; }
 
-  local summary="Agents    45+ commandes · 8 subagents
-${skills_line}"
-  [ -n "$opts_line" ] && summary="${summary}
-Options  ${opts_line}"
+  local summary_tbl
+  summary_tbl="Composant|Contenu"
+  summary_tbl="$summary_tbl"$'\n'"Agents|45+ commandes · 8 subagents"
+  summary_tbl="$summary_tbl"$'\n'"Skills|${skills_v}"
+  summary_tbl="$summary_tbl"$'\n'"Modules optionnels|${opts_v}"
 
-  gum style \
+  echo "$summary_tbl" | gum table -p -s "|" \
     --border rounded \
-    --border-foreground 8 \
-    --padding "0 2" \
-    --margin "0 1" \
-    "$summary"
+    --border.foreground 8 \
+    --header.foreground 6
   echo
 
   # ── Confirm ───────────────────────────────────────────────────────────────────
-  if ! gum confirm "  Lancer l'installation ?" --default=yes 2>/dev/null; then
+  if ! gum confirm "  Lancer l'installation ?" --default=yes; then
     printf "\n  ${WARN}  Annulé.\n\n"
     exit 0
   fi
