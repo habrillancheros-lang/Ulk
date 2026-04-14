@@ -9,7 +9,7 @@
     "site"
   ],
   "scripts": {
-    "build": "npm run build --workspaces",
+    "build": "npm run build --workspaces --if-present",
     "build:core": "npm run build -w @ulk/core",
     "build:status-board": "npm run build -w @ulk/status-board",
     "build:site": "npm run build -w @ulk/site",
