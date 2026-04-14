@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.js
-date: 2026-04-10
+date: 2026-04-13
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**72 agents** — machine-readable: `agents/registry.json`
+**73 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -42,7 +42,8 @@ Prompt: "Read [agent.file] then follow its instructions.
 |-------|--------|-------|---------|
 | `/ulk:a11y-auditor` | sonnet | 🔍review | Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le co... |
 | `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité d'un projet — analyse code, features, état du dével... |
-| `/ulk:claude-md-optimizer` | sonnet | 🔍review | Audite et optimise le CLAUDE.md d'un projet selon les bonnes pratiques offici... |
+| `/ulk:claude-md-optimizer` | sonnet | 🔍review | Audite et optimise le CLAUDE.md d'un projet. Délègue l'audit qualité au plugi... |
+| `/ulk:ed209` | **opus** | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |
 | `/ulk:perf-auditor` | sonnet | 🔍review | Audit complet de performance frontend et backend. Analyse bundle size, Core W... |
 | `/ulk:sargeras` | **opus** | 🔍review | Audit omniscient complet d'un projet. Auto-detecte le stack, la structure, le... |
 | `/ulk:seo-auditor` | sonnet | 🔍review | Audit SEO et GEO complet. Analyse technique (meta, sitemap, schema.org), on-p... |
@@ -53,7 +54,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:2b3` | sonnet | 🚀ship | Routine de fin de session. Enchaîne 5 étapes rapides sur les fichiers modifié... |
+| `/ulk:2b3` | sonnet | 🚀ship | |- |
 | `/ulk:gandalf` | sonnet | 🔍review | Context guardian - monitors context usage, enforces session discipline, and p... |
 | `/ulk:godspeed` | sonnet | 🔍review | Sous-agent diagnostic - scanne un projet, détecte la stack, classifie l'état,... |
 | `/ulk:robocop` | **opus** | 🔍review | Detective and fixer for all types of errors - runtime, compilation, tests, li... |

@@ -1,8 +1,8 @@
 {
-  "generated": "2026-04-10",
+  "generated": "2026-04-13",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 72,
+  "count": 73,
   "agents": [
     {
       "name": "blackemperor",
@@ -223,7 +223,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Audite et optimise le CLAUDE.md d'un projet selon les bonnes pratiques officielles (code.claude.com/docs/en/memory). Crée un CLAUDE.md si absent, ou l'optimise (taille, structure, spécificité, conflits, règles path-specific). Tâche récurrente — relancer après changements significatifs.",
+      "description": "Audite et optimise le CLAUDE.md d'un projet. Délègue l'audit qualité au plugin officiel Anthropic /claude-md-improver (scoring A-F sur 100 points), puis ajoute des vérifications ulk-spécifiques (taille, rules/, imports, conflits). Utilise /claude-md-management:revise-claude-md pour appliquer les mises à jour. Tâche récurrente — relancer après changements significatifs.",
       "tools": [
         "View",
         "Read",
@@ -235,6 +235,29 @@
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:claude-md-optimizer or \"optimize claude.md\" or \"audit claude.md\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "ed209",
+      "file": "agents/audit/52-ed209.md",
+      "category": "audit",
+      "model": "opus",
+      "phase": "review",
+      "description": "Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, autorisation, dependances, config serveur, RGPD, upload, rate limiting, logging). Rapport structure avec criticite, preuves (fichier:ligne), CWE/OWASP, et remediation concrete. Paranoiaque, methodique, impitoyable. Utiliser pour auditer la securite d'un codebase avant mise en production.",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:ed209 or \"ed209\" or \"audit securite\" or \"security audit\" or \"audit secu\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -369,7 +392,7 @@
       "category": "session",
       "model": "sonnet",
       "phase": "ship",
-      "description": "Routine de fin de session. Enchaîne 5 étapes rapides sur les fichiers modifiés depuis le dernier commit : vérification du code (typecheck, lint, tests, détection console.log/secrets), mise à jour documentaire incrémentale, mise à jour de la todo, simplification légère, puis commit propre. Léger et non-interactif — à lancer avant de fermer l'IDE.",
+      "description": "|-",
       "tools": [
         "View",
         "Read",
