@@ -1,7 +1,6 @@
 ---
 /**
  * Text — semantic paragraph wrapper.
- * Mirrors components/Text.tsx from www-sacred.
  */
 interface Props {
   as?: 'p' | 'span' | 'div';
@@ -11,13 +10,13 @@ interface Props {
 const { as: Tag = 'p', class: className, ...rest } = Astro.props;
 ---
 
-<Tag class:list={['srcl-text', className]} {...rest}><slot /></Tag>
+<Tag class:list={['nd-text', className]} {...rest}><slot /></Tag>
 
 <style>
-  .srcl-text {
-    color: var(--theme-text);
-    font-family: var(--font-mono);
-    font-size: var(--font-size-base);
-    line-height: var(--line-height-base);
+  .nd-text {
+    color: var(--nd-text-primary);
+    font-family: var(--font-ui);
+    font-size: var(--text-body);
+    line-height: 1.6;
   }
 </style>

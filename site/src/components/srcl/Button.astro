@@ -1,10 +1,10 @@
 ---
 /**
- * Button — two-theme HTML button.
- * Mirrors components/Button.tsx from www-sacred.
+ * Button — Nothing design system pill button.
+ * Space Mono ALL CAPS. Primary = filled white/black. Secondary = outline.
  */
 interface Props {
-  theme?: 'primary' | 'secondary';
+  theme?: 'primary' | 'secondary' | 'ghost';
   href?: string;
   type?: 'button' | 'submit' | 'reset';
   isDisabled?: boolean;
@@ -26,7 +26,7 @@ const isLink = typeof href === 'string' && !isDisabled;
 {
   isLink ? (
     <a
-      class:list={['srcl-button', `srcl-button--${theme}`, className]}
+      class:list={['nd-button', `nd-button--${theme}`, className]}
       href={href}
       {...rest}
     >
@@ -34,7 +34,7 @@ const isLink = typeof href === 'string' && !isDisabled;
     </a>
   ) : (
     <button
-      class:list={['srcl-button', `srcl-button--${theme}`, className]}
+      class:list={['nd-button', `nd-button--${theme}`, className]}
       type={type}
       disabled={isDisabled}
       {...rest}
@@ -45,51 +45,69 @@ const isLink = typeof href === 'string' && !isDisabled;
 }
 
 <style>
-  .srcl-button {
-    display: inline-block;
-    padding: 0 var(--space-2);
+  .nd-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    min-height: 44px;
     font-family: var(--font-mono);
-    font-size: var(--font-size-base);
-    line-height: var(--line-height-base);
-    color: var(--theme-btn-label-text);
-    background: var(--theme-btn-label);
-    border: 1px solid var(--theme-btn-label);
+    font-size: var(--text-label);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
-    transition: none;
     white-space: nowrap;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition:
+      background var(--motion-fast),
+      color var(--motion-fast),
+      border-color var(--motion-fast);
   }
 
-  .srcl-button:hover {
-    color: var(--theme-term-bg);
-    background: var(--theme-brand);
-    border-color: var(--theme-brand);
+  /* Primary — filled, inverted */
+  .nd-button--primary {
+    background: var(--nd-text-display);
+    color: var(--nd-bg);
+    border-color: var(--nd-text-display);
   }
 
-  .srcl-button--primary {
-    color: var(--theme-term-bg);
-    background: var(--theme-brand);
-    border-color: var(--theme-brand);
+  .nd-button--primary:hover {
+    background: var(--nd-text-primary);
+    border-color: var(--nd-text-primary);
+    text-decoration: none;
   }
 
-  .srcl-button--primary:hover {
-    color: var(--theme-brand);
-    background: var(--theme-term-bg);
-  }
-
-  .srcl-button--secondary {
-    color: var(--theme-text);
+  /* Secondary — outline */
+  .nd-button--secondary {
     background: transparent;
-    border-color: var(--theme-text);
+    color: var(--nd-text-primary);
+    border-color: var(--nd-border-visible);
   }
 
-  .srcl-button--secondary:hover {
-    color: var(--theme-term-bg);
-    background: var(--theme-text);
+  .nd-button--secondary:hover {
+    border-color: var(--nd-text-primary);
+    color: var(--nd-text-display);
+    text-decoration: none;
   }
 
-  .srcl-button[disabled] {
-    opacity: 0.5;
+  /* Ghost — text only */
+  .nd-button--ghost {
+    background: transparent;
+    color: var(--nd-text-secondary);
+    border-color: transparent;
+    padding-inline: var(--space-sm);
+  }
+
+  .nd-button--ghost:hover {
+    color: var(--nd-text-primary);
+    text-decoration: none;
+  }
+
+  .nd-button[disabled] {
+    opacity: 0.4;
     cursor: not-allowed;
   }
 </style>

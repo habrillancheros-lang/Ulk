@@ -1,5 +1,5 @@
 /*
- * Minimal reset — tuned for monospace 1ch grid.
+ * Minimal reset — Nothing design system.
  */
 
 *,
@@ -10,19 +10,17 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  -moz-tab-size: 4;
-  tab-size: 4;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height-base);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: 1.5;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--theme-term-bg);
-  color: var(--theme-text);
-  font-feature-settings: 'calt' 0; /* disable ligatures to preserve grid */
+  background-color: var(--nd-bg);
+  color: var(--nd-text-primary);
+  font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -72,13 +70,12 @@ button {
 }
 
 a {
-  color: var(--theme-text);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  color: var(--nd-interactive);
+  text-decoration: none;
 }
 
 a:hover {
-  color: var(--theme-brand);
+  text-decoration: underline;
 }
 
 :focus-visible {
@@ -87,6 +84,6 @@ a:hover {
 }
 
 ::selection {
-  background: var(--theme-brand);
-  color: var(--theme-term-bg);
+  background: var(--nd-text-display);
+  color: var(--nd-bg);
 }

@@ -1,8 +1,7 @@
 ---
 /**
- * Card — box-drawing card with title bar.
- * Mirrors components/Card.tsx from www-sacred.
- * Uses actual Unicode box-drawing characters so the frame stays on the grid.
+ * Card — Nothing design system surface card.
+ * Flat, border-separated, no shadows. Label title in Space Mono ALL CAPS.
  */
 interface Props {
   title?: string;
@@ -13,49 +12,50 @@ interface Props {
 const { title, mode = 'default', class: className } = Astro.props;
 ---
 
-<section class:list={['srcl-card', `srcl-card--${mode}`, className]}>
-  {
-    title && (
-      <header class="srcl-card__header">
-        <span class="srcl-card__title">{title}</span>
-      </header>
-    )
-  }
-  <div class="srcl-card__body">
+<section class:list={['nd-card', `nd-card--${mode}`, className]}>
+  {title && (
+    <header class="nd-card__header">
+      <span class="nd-card__title">{title}</span>
+    </header>
+  )}
+  <div class="nd-card__body">
     <slot />
   </div>
 </section>
 
 <style>
-  .srcl-card {
-    position: relative;
+  .nd-card {
     display: block;
-    border: 1px solid var(--theme-text);
-    background: var(--theme-term-bg);
-    color: var(--theme-text);
-    padding: 0;
-    margin-bottom: var(--space-2);
+    background: var(--nd-surface);
+    border: 1px solid var(--nd-border-visible);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: var(--space-md);
   }
 
-  .srcl-card__header {
-    display: block;
-    padding: 0 var(--space-2);
-    border-bottom: 1px solid var(--theme-text);
-    background: var(--theme-text);
-    color: var(--theme-term-bg);
-    text-transform: uppercase;
+  .nd-card__header {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--nd-border);
+  }
+
+  .nd-card__title {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
     font-weight: 400;
+    color: var(--nd-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
   }
 
-  .srcl-card__title {
-    display: inline-block;
+  .nd-card__body {
+    padding: var(--space-md);
+    color: var(--nd-text-primary);
+    font-family: var(--font-ui);
+    font-size: var(--text-body-sm);
+    line-height: 1.6;
   }
 
-  .srcl-card__body {
-    padding: var(--space-2);
-  }
-
-  .srcl-card--compact .srcl-card__body {
-    padding: var(--space-1) var(--space-2);
+  .nd-card--compact .nd-card__body {
+    padding: var(--space-sm) var(--space-md);
   }
 </style>

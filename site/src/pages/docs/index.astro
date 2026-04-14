@@ -45,18 +45,17 @@ const sectionOrder = Object.keys(sections).sort((a, b) => {
 });
 
 const sectionLabel = (s: string) =>
-  s === 'root' ? '// ROOT DOCS' : `// ${s.toUpperCase().replace(/[-_]/g, ' ')}`;
+  s === 'root' ? 'ROOT' : s.toUpperCase().replace(/[-_]/g, ' ');
 ---
 
 <BaseLayout
   title="docs — ulk"
   description="Browse the full ulk documentation tree."
-  scanlines={true}
 >
   <section class="u-container-wide">
     <header class="u-stack">
-      <p class="u-muted">// DOCUMENTATION</p>
-      <h1 class="u-h1">docs ({items.length})</h1>
+      <p class="u-label">DOCUMENTATION</p>
+      <h1 class="u-h1">Docs ({items.length})</h1>
       <p class="u-muted">
         The full <code>docs/</code> tree of the ulk monorepo. Sourced directly from
         the Content Collection — no duplication.
@@ -70,7 +69,7 @@ const sectionLabel = (s: string) =>
     sectionOrder.map((section) => (
       <section class="u-container-wide u-section">
         <header class="u-cluster u-section__header">
-          <h2 class="u-h2">{sectionLabel(section)}</h2>
+          <h2 class="u-label">{sectionLabel(section)}</h2>
           <Badge tone="muted">{sections[section].length}</Badge>
         </header>
 
@@ -93,11 +92,11 @@ const sectionLabel = (s: string) =>
 
 <style>
   .u-section {
-    margin-block: var(--space-4);
+    margin-block: var(--space-xl);
   }
 
   .u-section__header {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-md);
   }
 
   .doc-list {
@@ -105,31 +104,42 @@ const sectionLabel = (s: string) =>
     padding: 0;
     margin: 0;
     display: grid;
-    gap: var(--space-1);
+    gap: 0;
   }
 
   .doc-list__item {
-    padding: var(--space-1) var(--space-2);
-    border-left: 2px solid var(--theme-btn-label);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--nd-border);
+    transition: background var(--motion-fast);
+  }
+
+  .doc-list__item:first-child {
+    border-top: 1px solid var(--nd-border);
   }
 
   .doc-list__item:hover {
-    border-left-color: var(--theme-brand);
-    background: var(--theme-shadow);
+    background: var(--nd-surface);
   }
 
   .doc-list__link {
-    color: var(--theme-text);
+    font-family: var(--font-ui);
+    font-size: var(--text-body-sm);
+    color: var(--nd-text-primary);
     text-decoration: none;
     font-weight: 500;
+    transition: color var(--motion-fast);
   }
 
   .doc-list__link:hover {
-    color: var(--theme-brand);
+    color: var(--nd-interactive);
+    text-decoration: none;
   }
 
   .doc-list__desc {
-    margin: 0;
-    font-size: var(--font-size-base);
+    margin: var(--space-xs) 0 0;
+    font-size: var(--text-label);
+    color: var(--nd-text-secondary);
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
   }
 </style>

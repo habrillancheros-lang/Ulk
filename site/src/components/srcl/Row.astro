@@ -1,7 +1,6 @@
 ---
 /**
- * Row — block-level row.
- * Mirrors components/Row.tsx from www-sacred.
+ * Row — block-level row wrapper.
  */
 interface Props {
   class?: string;
@@ -10,16 +9,16 @@ interface Props {
 const { class: className, ...rest } = Astro.props;
 ---
 
-<div class:list={['srcl-row', className]} {...rest}><slot /></div>
+<div class:list={['nd-row', className]} {...rest}><slot /></div>
 
 <style>
-  .srcl-row {
+  .nd-row {
     display: block;
     padding: 0;
-    color: var(--theme-text);
+    color: var(--nd-text-primary);
   }
 
-  .srcl-row:focus-within {
+  .nd-row:focus-within {
     outline: var(--focus-ring);
     outline-offset: var(--focus-ring-offset);
   }

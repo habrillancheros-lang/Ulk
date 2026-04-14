@@ -19,9 +19,7 @@ interface Props {
   title: string;
   description?: string;
   crumbs?: Crumb[];
-  /** Optional kicker line above the title (e.g. "AGENT · REVIEW"). */
   kicker?: string;
-  /** Optional Iconify icon name (e.g. "streamline-pixel:pet-animals-dog"). */
   icon?: string;
 }
 
@@ -33,7 +31,7 @@ const { title, description, crumbs = [], kicker, icon } = Astro.props;
     {crumbs.length > 0 && <BreadCrumbs items={crumbs} />}
 
     <header class="doc-header">
-      {kicker && <p class="doc-header__kicker u-muted">{kicker}</p>}
+      {kicker && <p class="doc-header__kicker">{kicker}</p>}
       <div class="doc-header__title-row">
         {icon && <Icon name={icon} class="doc-header__icon" aria-hidden="true" />}
         <h1 class="u-h1 doc-header__title">{title}</h1>
@@ -51,25 +49,28 @@ const { title, description, crumbs = [], kicker, icon } = Astro.props;
 
 <style>
   .doc-header {
-    margin-block: var(--space-2);
+    margin-block: var(--space-xl) var(--space-lg);
   }
 
   .doc-header__kicker {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    color: var(--nd-text-disabled);
     text-transform: uppercase;
-    font-size: var(--font-size-base);
-    margin-bottom: var(--space-1);
+    letter-spacing: 0.08em;
+    margin-bottom: var(--space-sm);
   }
 
   .doc-header__title-row {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-md);
   }
 
   .doc-header__icon {
     width: 40px;
     height: 40px;
-    color: var(--theme-brand);
+    color: var(--nd-text-secondary);
     flex-shrink: 0;
     image-rendering: pixelated;
   }
@@ -79,7 +80,8 @@ const { title, description, crumbs = [], kicker, icon } = Astro.props;
   }
 
   .doc-header__desc {
-    margin-top: var(--space-1);
-    max-width: 80ch;
+    margin-top: var(--space-sm);
+    max-width: 680px;
+    font-size: var(--text-body-sm);
   }
 </style>

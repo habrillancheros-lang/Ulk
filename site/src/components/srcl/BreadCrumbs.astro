@@ -1,8 +1,7 @@
 ---
 /**
- * BreadCrumbs — terminal-style crumb trail.
- * Mirrors components/BreadCrumbs.tsx from www-sacred.
- * Uses > as separator to stay on the 1ch grid.
+ * BreadCrumbs — Nothing design system crumb trail.
+ * Space Mono ALL CAPS, slash separator.
  */
 interface Crumb {
   label: string;
@@ -17,19 +16,21 @@ interface Props {
 const { items, class: className } = Astro.props;
 ---
 
-<nav class:list={['srcl-breadcrumbs', className]} aria-label="Breadcrumb">
-  <ol class="srcl-breadcrumbs__list">
+<nav class:list={['nd-breadcrumbs', className]} aria-label="Breadcrumb">
+  <ol class="nd-breadcrumbs__list">
     {
       items.map((item, i) => (
-        <li class="srcl-breadcrumbs__item">
+        <li class="nd-breadcrumbs__item">
           {item.href && i < items.length - 1 ? (
-            <a href={item.href}>{item.label}</a>
+            <a href={item.href}>{item.label.toUpperCase()}</a>
           ) : (
             <span aria-current={i === items.length - 1 ? 'page' : undefined}>
-              {item.label}
+              {item.label.toUpperCase()}
             </span>
           )}
-          {i < items.length - 1 && <span class="srcl-breadcrumbs__sep"> &gt; </span>}
+          {i < items.length - 1 && (
+            <span class="nd-breadcrumbs__sep" aria-hidden="true">/</span>
+          )}
         </li>
       ))
     }
@@ -37,39 +38,45 @@ const { items, class: className } = Astro.props;
 </nav>
 
 <style>
-  .srcl-breadcrumbs {
+  .nd-breadcrumbs {
     font-family: var(--font-mono);
-    color: var(--theme-neutral);
+    font-size: var(--text-label);
+    letter-spacing: 0.06em;
+    margin-bottom: var(--space-md);
   }
 
-  .srcl-breadcrumbs__list {
+  .nd-breadcrumbs__list {
     display: flex;
     flex-wrap: wrap;
     list-style: none;
     padding: 0;
     margin: 0;
     gap: 0;
+    align-items: center;
   }
 
-  .srcl-breadcrumbs__item {
+  .nd-breadcrumbs__item {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
   }
 
-  .srcl-breadcrumbs a {
-    color: var(--theme-neutral);
+  .nd-breadcrumbs a {
+    color: var(--nd-text-disabled);
+    text-decoration: none;
+    transition: color var(--motion-fast);
+  }
+
+  .nd-breadcrumbs a:hover {
+    color: var(--nd-text-primary);
     text-decoration: none;
   }
 
-  .srcl-breadcrumbs a:hover {
-    color: var(--theme-brand);
+  .nd-breadcrumbs [aria-current='page'] {
+    color: var(--nd-text-primary);
   }
 
-  .srcl-breadcrumbs [aria-current='page'] {
-    color: var(--theme-text);
-  }
-
-  .srcl-breadcrumbs__sep {
-    color: var(--theme-btn-label);
+  .nd-breadcrumbs__sep {
+    color: var(--nd-border-visible);
+    padding: 0 var(--space-xs);
   }
 </style>

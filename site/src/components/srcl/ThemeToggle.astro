@@ -1,9 +1,11 @@
 ---
 /**
- * ThemeToggle — switches between the dark Sacred theme and the
- * Zed-inspired light theme. Persists choice in localStorage under
- * 'ulk-theme'. Works with the anti-flash script in BaseLayout so the
- * correct theme is applied before first paint.
+ * ThemeToggle — switches between light (default) and dark themes.
+ * Persists choice in localStorage under 'ulk-theme'.
+ * Works with the anti-flash script in BaseLayout so the correct theme
+ * is applied before first paint.
+ *
+ * Light is the default (no attribute). Dark = [data-theme='dark'].
  */
 interface Props {
   class?: string;
@@ -14,49 +16,42 @@ const { class: className } = Astro.props;
 
 <button
   type="button"
-  class:list={['srcl-theme-toggle', className]}
+  class:list={['nd-toggle', className]}
   aria-label="Toggle color theme"
   data-theme-toggle
 >
-  <span class="srcl-theme-toggle__icon" aria-hidden="true">
-    <span class="srcl-theme-toggle__dark">●</span>
-    <span class="srcl-theme-toggle__light">○</span>
-  </span>
-  <span class="srcl-theme-toggle__label">
-    <span class="srcl-theme-toggle__dark">dark</span>
-    <span class="srcl-theme-toggle__light">light</span>
+  <span class="nd-toggle__label">
+    <span class="nd-toggle__dark">DARK</span>
+    <span class="nd-toggle__light">LIGHT</span>
   </span>
 </button>
 
 <script>
-  // Module script — runs once, idempotent. Anti-flash lives in BaseLayout
-  // so this only wires up click-to-toggle.
   const STORAGE_KEY = 'ulk-theme';
 
   function currentTheme(): 'dark' | 'light' {
-    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   }
 
   function applyTheme(theme: 'dark' | 'light') {
     const root = document.documentElement;
-    if (theme === 'light') {
-      root.dataset.theme = 'light';
+    if (theme === 'dark') {
+      root.dataset.theme = 'dark';
     } else {
       delete root.dataset.theme;
     }
     root.style.colorScheme = theme;
-    // Update <meta name="theme-color"> so iOS/Android chrome matches.
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'light' ? '#f7f3e9' : '#000000';
+    if (meta) meta.content = theme === 'dark' ? '#000000' : '#F5F5F5';
   }
 
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const next = currentTheme() === 'light' ? 'dark' : 'light';
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
       try {
         localStorage.setItem(STORAGE_KEY, next);
       } catch {
-        /* localStorage can throw in private mode — ignore */
+        /* localStorage can throw in private mode */
       }
       applyTheme(next);
     });
@@ -64,40 +59,39 @@ const { class: className } = Astro.props;
 </script>
 
 <style>
-  .srcl-theme-toggle {
+  .nd-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 1ch;
-    padding: 0 1ch;
+    padding: var(--space-xs) var(--space-sm);
     background: transparent;
-    border: 1px solid var(--theme-neutral);
-    color: var(--theme-text);
+    border: 1px solid var(--nd-border-visible);
+    color: var(--nd-text-secondary);
     font-family: var(--font-mono);
-    font-size: var(--font-size-base);
-    line-height: 1.5rem;
+    font-size: var(--text-label);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     cursor: pointer;
-    text-transform: lowercase;
+    border-radius: 4px;
+    transition: border-color var(--motion-fast), color var(--motion-fast);
+    line-height: 1;
   }
 
-  .srcl-theme-toggle:hover {
-    color: var(--theme-brand);
-    border-color: var(--theme-brand);
+  .nd-toggle:hover {
+    border-color: var(--nd-text-primary);
+    color: var(--nd-text-primary);
   }
 
-  .srcl-theme-toggle:focus-visible {
+  .nd-toggle:focus-visible {
     outline: var(--focus-ring);
     outline-offset: var(--focus-ring-offset);
   }
 
-  .srcl-theme-toggle__icon {
-    color: var(--theme-brand);
-  }
+  /* In light mode (default): show "DARK" (switch to dark) */
+  :root:not([data-theme='dark']) .nd-toggle__dark  { display: inline; }
+  :root:not([data-theme='dark']) .nd-toggle__light { display: none;   }
 
-  /* Show the label of the theme we would switch TO, not the current one. */
-  :root:not([data-theme='light']) .srcl-theme-toggle__dark {
-    display: none;
-  }
-  :root[data-theme='light'] .srcl-theme-toggle__light {
-    display: none;
-  }
+  /* In dark mode: show "LIGHT" (switch to light) */
+  :root[data-theme='dark'] .nd-toggle__dark  { display: none;   }
+  :root[data-theme='dark'] .nd-toggle__light { display: inline; }
 </style>

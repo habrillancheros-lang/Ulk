@@ -1,12 +1,8 @@
 ---
 /**
  * BaseLayout — root layout for every page.
- * Wires in design tokens, fonts, navigation, footer.
+ * Wires in Nothing design tokens, fonts (Google Fonts CDN), navigation, footer.
  */
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
-import '@fontsource/ibm-plex-mono/latin-700.css';
-
 import '~/styles/tokens.css';
 import '~/styles/reset.css';
 import '~/styles/global.css';
@@ -17,20 +13,17 @@ import Divider from '~/components/srcl/Divider.astro';
 interface Props {
   title?: string;
   description?: string;
-  /** Enable the faint CRT scanline overlay on the body. */
-  scanlines?: boolean;
 }
 
 const {
   title = 'ulk — AI-assisted development toolkit',
   description = 'An open-source AI-assisted development toolkit — 70+ specialized agents that extend Claude Code.',
-  scanlines = false,
 } = Astro.props;
 
 const navLeft = [
-  { label: 'agents', href: '/agents', hotkey: '1' },
-  { label: 'docs', href: '/docs', hotkey: '2' },
-  { label: 'install', href: '/install', hotkey: '3' },
+  { label: 'agents', href: '/agents' },
+  { label: 'docs', href: '/docs' },
+  { label: 'install', href: '/install' },
 ];
 
 const navRight = [
@@ -46,26 +39,33 @@ const navRight = [
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F5F5F5" />
 
-    {/* Anti-flash theme bootstrap — runs before first paint. */}
+    {/* Google Fonts — Doto (display) + Space Grotesk (UI) + Space Mono (labels/data) */}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..1,100..900&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    {/* Anti-flash theme bootstrap — runs before first paint. Light is default. */}
     <script is:inline>
       (function () {
         try {
           var stored = localStorage.getItem('ulk-theme');
-          var prefersLight =
-            window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: light)').matches;
-          var theme = stored || (prefersLight ? 'light' : 'dark');
-          if (theme === 'light') {
-            document.documentElement.dataset.theme = 'light';
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored || (prefersDark ? 'dark' : 'light');
+          if (theme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
           }
           document.documentElement.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.content = theme === 'light' ? '#f7f3e9' : '#000000';
+          if (meta) meta.content = theme === 'dark' ? '#000000' : '#F5F5F5';
         } catch (_) {
-          /* localStorage blocked — fall through to dark default */
+          /* localStorage blocked — fall through to light default */
         }
       })();
     </script>
@@ -81,8 +81,8 @@ const navRight = [
     <meta property="og:url" content={Astro.site?.toString()} />
     <meta name="twitter:card" content="summary" />
   </head>
-  <body class:list={[scanlines && 'u-scanlines']}>
-    <a class="u-skip" href="#main">Skip to content</a>
+  <body>
+    <a class="nd-skip" href="#main">Skip to content</a>
 
     <Navigation left={navLeft} right={navRight} />
 
@@ -90,18 +90,18 @@ const navRight = [
       <slot />
     </main>
 
-    <footer class="u-footer">
+    <footer class="nd-footer">
       <Divider />
-      <div class="u-container-wide u-cluster">
-        <span class="u-muted">ulk v4.0.1 · MIT License · built with Astro &amp; Sacred Computer</span>
-        <span class="u-footer__spacer"></span>
-        <a href="/credits">credits</a>
-        <a href="https://github.com/izo/ulk">github</a>
+      <div class="u-container-wide nd-footer__inner">
+        <span class="nd-footer__copy">ulk v4.1.0 · MIT License · built with Astro</span>
+        <span class="nd-footer__spacer"></span>
+        <a href="/credits">CREDITS</a>
+        <a href="https://github.com/izo/ulk">GITHUB</a>
       </div>
     </footer>
 
     <style>
-      .u-skip {
+      .nd-skip {
         position: absolute;
         left: -9999px;
         top: auto;
@@ -110,37 +110,65 @@ const navRight = [
         overflow: hidden;
       }
 
-      .u-skip:focus {
+      .nd-skip:focus {
         position: fixed;
-        left: var(--space-2);
-        top: var(--space-2);
+        left: var(--space-md);
+        top: var(--space-md);
         width: auto;
         height: auto;
-        padding: 0 var(--space-2);
-        background: var(--theme-brand);
-        color: var(--theme-term-bg);
+        padding: var(--space-xs) var(--space-md);
+        background: var(--nd-accent);
+        color: #fff;
         z-index: 100;
+        border-radius: 4px;
+        font-family: var(--font-mono);
+        font-size: var(--text-label);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        text-decoration: none;
       }
 
       main {
         display: block;
-        padding-block: var(--space-4);
+        padding-block: var(--space-2xl);
       }
 
-      .u-footer {
-        padding-block-end: var(--space-4);
+      .nd-footer {
+        padding-block-end: var(--space-2xl);
       }
 
-      .u-footer__spacer {
+      .nd-footer__inner {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        padding-block-start: var(--space-md);
+      }
+
+      .nd-footer__copy {
+        font-family: var(--font-mono);
+        font-size: var(--text-label);
+        color: var(--nd-text-disabled);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .nd-footer__spacer {
         flex: 1 1 auto;
       }
 
-      .u-footer a {
-        color: var(--theme-neutral);
+      .nd-footer a {
+        font-family: var(--font-mono);
+        font-size: var(--text-label);
+        color: var(--nd-text-disabled);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        transition: color var(--motion-fast);
       }
 
-      .u-footer a:hover {
-        color: var(--theme-brand);
+      .nd-footer a:hover {
+        color: var(--nd-text-primary);
+        text-decoration: none;
       }
     </style>
   </body>

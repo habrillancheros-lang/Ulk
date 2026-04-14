@@ -1,106 +1,93 @@
 /*
- * ulk — Sacred Computer design tokens
- * Source of truth: https://raw.githubusercontent.com/internet-development/www-sacred/main/scripts/cli/colors.json
- * Terminal monochrome palette with lime accent.
- * All 13 tokens mirror colors.json one-to-one.
+ * ulk — Nothing-inspired design tokens
+ * Swiss typography, industrial design aesthetics (Braun, Teenage Engineering).
+ * Monochromatic palette. Light mode default, dark via [data-theme='dark'].
  */
 
 :root {
-  /* Surfaces */
-  --theme-term-bg: #000000;
-  --theme-window-bg: #3a3a3a;
-  --theme-shadow: #262626;
+  /* ── Surfaces ── */
+  --nd-bg:             #F5F5F5;  /* warm off-white page */
+  --nd-surface:        #FFFFFF;  /* card / elevated surface */
+  --nd-surface-raised: #F0F0F0;  /* secondary elevation */
+  --nd-border:         #E8E8E8;  /* subtle, decorative */
+  --nd-border-visible: #CCCCCC;  /* intentional borders */
 
-  /* Tables */
-  --theme-table-header: #585858;
+  /* ── Text hierarchy (4 levels max) ── */
+  --nd-text-disabled:  #999999;  /* disabled, timestamps */
+  --nd-text-secondary: #666666;  /* labels, captions, metadata */
+  --nd-text-primary:   #1A1A1A;  /* body text */
+  --nd-text-display:   #000000;  /* headlines, hero numbers */
 
-  /* Text */
-  --theme-text: #ffffff;
-  --theme-neutral: #a8a8a8;
+  /* ── Accent & status — use sparingly ── */
+  --nd-accent:         #D71921;  /* signal light: urgent, destructive */
+  --nd-accent-subtle:  rgba(215, 25, 33, 0.15);
+  --nd-success:        #4A9E5C;  /* confirmed, connected */
+  --nd-warning:        #D4A843;  /* caution, pending */
+  --nd-interactive:    #007AFF;  /* links, tappable text */
 
-  /* Buttons — adjusted for WCAG AA 4.5:1 contrast */
-  --theme-btn-hotkey: #8a8a8a;
-  --theme-btn-label: #4e4e4e;
-  --theme-btn-label-text: #bfbfbf;
+  /* ── Typography ── */
+  --font-display: 'Doto', 'Space Mono', monospace;
+  --font-ui:      'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --font-mono:    'Space Mono', 'JetBrains Mono', 'SF Mono', monospace;
 
-  /* States */
-  --theme-success: #00ff00;
+  /* ── Type scale ── */
+  --text-display-xl: 72px;
+  --text-display-lg: 48px;
+  --text-display-md: 36px;
+  --text-heading:    24px;
+  --text-subheading: 18px;
+  --text-body:       16px;
+  --text-body-sm:    14px;
+  --text-caption:    12px;
+  --text-label:      11px;
 
-  /* Brand */
-  --theme-brand: #e4f221;
+  /* ── Spacing (8px base) ── */
+  --space-2xs: 2px;
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
 
-  /* Gradients */
-  --theme-gradient-start: #ffffff;
-  --theme-gradient-end: #585858;
+  /* ── Motion ── */
+  --motion-fast: 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --motion-base: 250ms cubic-bezier(0.25, 0.1, 0.25, 1);
 
-  /* ——— Derived scale ——— */
-  /* Typography — monospace 1ch grid */
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco,
-    Consolas, 'Liberation Mono', 'Courier New', monospace;
-  --font-size-base: 14px;
-  --line-height-base: 1.5rem;
-  --ch-width: 1ch;
-
-  /* Spacing — all units are expressed in characters to preserve grid alignment */
-  --space-1: 1ch;
-  --space-2: 2ch;
-  --space-3: 3ch;
-  --space-4: 4ch;
-  --space-6: 6ch;
-  --space-8: 8ch;
-  --space-12: 12ch;
-
-  /* Borders — single-stroke box drawing */
-  --border-thin: 1px solid var(--theme-neutral);
-  --border-muted: 1px solid var(--theme-btn-label);
-
-  /* Focus ring */
-  --focus-ring: 2px solid var(--theme-brand);
+  /* ── Focus ── */
+  --focus-ring:        2px solid var(--nd-accent);
   --focus-ring-offset: 2px;
+
+  /* ── Legacy spacing aliases (used by inline styles and utility classes) ── */
+  --space-1: var(--space-sm);
+  --space-2: var(--space-md);
+  --space-3: var(--space-lg);
+  --space-4: var(--space-xl);
+  --space-6: var(--space-2xl);
+  --space-8: var(--space-3xl);
+  --space-12: var(--space-4xl);
+  --font-size-base: var(--text-body);
+  --line-height-base: 1.5;
 }
 
-/*
- * Light theme — Zed.dev inspired.
- * Warm cream surfaces, near-black text, violet accent.
- * Activated via <html data-theme="light">.
- */
-:root[data-theme='light'] {
-  /* Surfaces — warm paper */
-  --theme-term-bg: #f7f3e9;
-  --theme-window-bg: #efead9;
-  --theme-shadow: #e5dfcc;
-
-  /* Tables */
-  --theme-table-header: #ddd6bf;
-
-  /* Text — warm near-black */
-  --theme-text: #1f1f1f;
-  --theme-neutral: #6b6860;
-
-  /* Buttons — adjusted for WCAG AA 4.5:1 contrast */
-  --theme-btn-hotkey: #5d5a52;
-  --theme-btn-label: #d4ceb9;
-  --theme-btn-label-text: #504d46;
-
-  /* States — readable green on cream */
-  --theme-success: #3a7a3d;
-
-  /* Brand — Zed violet-600 */
-  --theme-brand: #7c3aed;
-
-  /* Gradients */
-  --theme-gradient-start: #1f1f1f;
-  --theme-gradient-end: #8a8880;
-
-  /* Focus ring — stays violet for visibility */
-  --focus-ring: 2px solid var(--theme-brand);
+/* ── Dark mode — OLED black, instrument panel in a dark room ── */
+:root[data-theme='dark'] {
+  --nd-bg:             #000000;
+  --nd-surface:        #111111;
+  --nd-surface-raised: #1A1A1A;
+  --nd-border:         #222222;
+  --nd-border-visible: #333333;
+  --nd-text-disabled:  #666666;
+  --nd-text-secondary: #999999;
+  --nd-text-primary:   #E8E8E8;
+  --nd-text-display:   #FFFFFF;
+  --nd-interactive:    #5B9BF6;
 }
 
-/* Reduced motion users */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

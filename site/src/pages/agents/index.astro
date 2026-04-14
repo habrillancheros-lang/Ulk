@@ -72,12 +72,11 @@ const shorten = (s: unknown, n = 140) => {
 <BaseLayout
   title="agents — ulk"
   description="Browse the full catalogue of ulk agents, grouped by phase."
-  scanlines={true}
 >
   <section class="u-container-wide">
     <header class="u-stack">
-      <p class="u-muted">// CATALOGUE</p>
-      <h1 class="u-h1">agents ({agents.length})</h1>
+      <p class="u-label">CATALOGUE</p>
+      <h1 class="u-h1">Agents ({agents.length})</h1>
       <p class="u-muted">
         Every numbered agent in <code>agents/</code>, grouped by lifecycle phase.
         Click a row to open the full agent page.
@@ -95,7 +94,7 @@ const shorten = (s: unknown, n = 140) => {
       return (
         <section class="u-container-wide u-phase">
           <header class="u-cluster u-phase__header">
-            <h2 class="u-h2">// {phaseLabels[phase]}</h2>
+            <h2 class="u-label">{phaseLabels[phase]}</h2>
             <Badge tone="muted">{list.length} agents</Badge>
           </header>
 
@@ -137,27 +136,36 @@ const shorten = (s: unknown, n = 140) => {
 
 <style>
   .u-phase {
-    margin-block: var(--space-4);
+    margin-block: var(--space-xl);
   }
 
   .u-phase__header {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-md);
   }
 
   .srcl-table {
     width: 100%;
     border-collapse: collapse;
     font-family: var(--font-mono);
-    font-size: var(--font-size-base);
-    line-height: var(--line-height-base);
-    color: var(--theme-text);
+    font-size: var(--text-body-sm);
+    color: var(--nd-text-primary);
     table-layout: fixed;
   }
 
-  .srcl-table th,
+  .srcl-table th {
+    padding: var(--space-xs) var(--space-sm);
+    border-bottom: 1px solid var(--nd-border-visible);
+    color: var(--nd-text-secondary);
+    font-weight: 400;
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-align: left;
+  }
+
   .srcl-table td {
-    padding: 0 var(--space-2);
-    border: 1px solid var(--theme-btn-label);
+    padding: var(--space-xs) var(--space-sm);
+    border-bottom: 1px solid var(--nd-border);
     vertical-align: top;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -166,25 +174,21 @@ const shorten = (s: unknown, n = 140) => {
 
   .srcl-table td.u-col-desc {
     white-space: normal;
+    color: var(--nd-text-secondary);
+    font-size: var(--text-label);
+    line-height: 1.5;
+    padding-block: var(--space-sm);
   }
 
-  .srcl-table th {
-    background: var(--theme-table-header);
-    color: var(--theme-text);
-    font-weight: 400;
-    text-transform: uppercase;
-    text-align: left;
-  }
-
-  .srcl-table tbody tr:hover {
-    background: var(--theme-window-bg);
+  .srcl-table tbody tr:hover td {
+    background: var(--nd-surface);
   }
 
   .u-col-icon {
-    width: 4ch;
+    width: 32px;
     text-align: center;
     padding: 0;
-    color: var(--theme-brand);
+    color: var(--nd-text-disabled);
   }
 
   .u-agent-icon {
@@ -196,16 +200,17 @@ const shorten = (s: unknown, n = 140) => {
   }
 
   .u-col-num {
-    width: 4ch;
-    color: var(--theme-neutral);
+    width: 40px;
+    color: var(--nd-text-disabled);
+    font-size: var(--text-label);
   }
 
   .u-col-name {
-    width: 22ch;
+    width: 200px;
   }
 
   .u-col-name a {
-    color: var(--theme-brand);
+    color: var(--nd-interactive);
     text-decoration: none;
   }
 
@@ -214,7 +219,8 @@ const shorten = (s: unknown, n = 140) => {
   }
 
   .u-col-model {
-    width: 10ch;
-    color: var(--theme-neutral);
+    width: 80px;
+    color: var(--nd-text-disabled);
+    font-size: var(--text-label);
   }
 </style>
