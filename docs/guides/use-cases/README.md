@@ -1,8 +1,8 @@
 ---
 title: Use Cases ulk
-description: 35 scénarios concrets d'utilisation des agents ulk, regroupés par domaine
+description: 38 scénarios concrets d'utilisation des agents ulk, regroupés par domaine
 updated: 2026-04-14
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Use Cases ulk
@@ -90,6 +90,14 @@ Format d'une fiche : contexte → prérequis → étapes → exemple → variant
 | [34](./34-rodin-socratic.md) | Product discovery socratique | `rodin` (46) |
 | [35](./35-marketing-maestro.md) | Campagne marketing technique | `marketing-maestro` (36) |
 
+### Cloud Routines
+
+| Ref | Titre | Agents |
+|-----|-------|--------|
+| [36](./36-routine-architect.md) | Automatiser un agent ULK en Routine cloud | `routine` (53) |
+| [37](./37-ci-guard-auto-fix.md) | Auto-fix CI/CD sans intervention humaine | `ci-guard` (54) |
+| [38](./38-docs-drift-post-merge.md) | Détection dérive documentaire post-merge | `strange` (16) + `routine` (53) |
+
 ## Enchaînements recommandés
 
 - **Nouveau projet :** `bruce` → `tony` → `shuri` → `task-runner`
@@ -97,6 +105,7 @@ Format d'une fiche : contexte → prérequis → étapes → exemple → variant
 - **Legacy revival :** `godspeed` → `blackemperor mode=legacy` → `robocop` → `amiral`
 - **Web→Mobile :** `happy` → `steve` (iOS) et `fluke` (Flutter) en parallèle
 - **Documentation :** `shuri` → `friday` → `obsidian-vault` → `lovecraft memory capture`
+- **Cloud Routines :** `routine` (53) → déployer sur `claude.ai/code/routines` → `ci-guard` + `docs-drift` en parallèle
 
 ## Conventions des fiches
 
