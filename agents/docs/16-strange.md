@@ -53,6 +53,12 @@ Produire un ensemble complet de documents dans `docs/rewrite/` en analysant le c
 
 ## Phase 1 : Reconnaissance du code
 
+### 1.0 — Détection apfel
+
+```bash
+APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
 ### 1.1 — Scan structurel
 
 ```bash
@@ -89,6 +95,14 @@ Identifier et lire :
 Pour chaque module/composant important :
 
 1. **Lire le code source** — comprendre la logique métier
+
+   **Résumé fichiers source** : Si `APFEL=yes` et fichier < 200 lignes :
+   ```bash
+   apfel -q -f "$file" "summarize in 3 bullets: purpose, inputs, outputs, key functions"
+   # Ajouter à APFEL_LOG : "résumé source|$file|~400"
+   ```
+   Sinon : lire et analyser directement.
+
 2. **Lire les tests** — comprendre les cas d'usage et edge cases
 3. **Lire les types/interfaces** — comprendre les contrats
 4. **Tracer les flux** — de l'entrée utilisateur à la persistance
@@ -151,6 +165,12 @@ find . -name "*.md" -not -path "*/node_modules/*" -not -path "*/.git/*" | sort
 find . -name "*.txt" -path "*/docs/*" | sort
 ls docs/ 2>/dev/null
 ls README* CHANGELOG* CONTRIBUTING* ARCHITECTURE* 2>/dev/null
+```
+
+**Résumé docs existantes** : Si `APFEL=yes` et fichier .md < 200 lignes :
+```bash
+apfel -q -f "$doc" "title, status (complete/draft/stub), 1-line summary"
+# Ajouter à APFEL_LOG : "résumé doc|$doc|~150"
 ```
 
 Lire chaque fichier de doc et noter :
@@ -714,6 +734,20 @@ Couverture :
   Features avec code  : [N]
   Features avec tests : [N]
   Features documentées: [N] (avant) → [N] (après)
+
+🍏 Apfel — N invocations (~N tokens économisés)
+  • résumé source (N fichiers)
+  • résumé docs (N fichiers)
+  → Log : docs/apfel-report.md
+```
+
+### Log apfel (si invocations > 0)
+
+Si `APFEL=yes` et au moins une invocation, appender à `docs/apfel-report.md` :
+```bash
+# Section ## YYYY-MM-DD si absente
+# ### strange (16) — HH:MM + tableau tâche/fichier/tokens
+# Mettre à jour JSON stats : by_agent["strange"] += invocations
 ```
 
 ---
