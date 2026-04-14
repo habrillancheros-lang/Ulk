@@ -27,7 +27,7 @@ const DRY_RUN = process.argv.includes('--dry-run');
 const MIRROR_CATS = ['analyze', 'deploy', 'frontend', 'test', 'vps'];
 
 // Categories flattened into commands/agents/ (numbered + de-numbered)
-const FLATTEN_CATS = ['orchestrators', 'session', 'docs', 'audit', 'specials', 'sync', 'mobile'];
+const FLATTEN_CATS = ['orchestrators', 'session', 'docs', 'audit', 'specials', 'sync', 'mobile', 'routines'];
 
 // Root-level short aliases: { 'bruce.md': 'orchestrators/25-bruce.md' }
 const ROOT_ALIASES = {

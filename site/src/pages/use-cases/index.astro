@@ -29,7 +29,7 @@ const items = all
   })
   .sort((a, b) => a.num.localeCompare(b.num));
 
-// Regroupement par tranche de 5 pour matcher l'index README (Orchestration, Frontend, Mobile, Docs, Audit, Session, Deploy, Specials)
+// Regroupement par tranche de 5 pour matcher l'index README (Orchestration, Frontend, Mobile, Docs, Audit, Session, Deploy, Specials, Cloud Routines)
 const sections: Array<{ name: string; range: [number, number] }> = [
   { name: 'Orchestration', range: [1, 3] },
   { name: 'Frontend', range: [4, 10] },
@@ -39,6 +39,7 @@ const sections: Array<{ name: string; range: [number, number] }> = [
   { name: 'Session', range: [25, 29] },
   { name: 'Deploy / VPS', range: [30, 32] },
   { name: 'Specials', range: [33, 35] },
+  { name: 'Cloud Routines', range: [36, 38] },
 ];
 
 const grouped = sections.map((s) => ({
@@ -52,7 +53,7 @@ const grouped = sections.map((s) => ({
 
 <BaseLayout
   title="use cases — ulk"
-  description="35 scénarios concrets d'utilisation des agents ulk, regroupés par domaine."
+  description="38 scénarios concrets d'utilisation des agents ulk, regroupés par domaine."
 >
   <section class="u-container-wide">
     <header class="u-stack">
@@ -62,6 +63,7 @@ const grouped = sections.map((s) => ({
         Catalogue exhaustif de scenarios concrets d'utilisation du toolkit. Chaque
         fiche comprend contexte, prerequis, etapes, exemple de sortie, variantes,
         agents enchaines et troubleshooting. Source depuis <code>docs/guides/use-cases/</code>.
+        Inclut les Cloud Routines (sessions autonomes sur infra Anthropic).
       </p>
     </header>
   </section>
