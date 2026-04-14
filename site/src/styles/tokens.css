@@ -21,9 +21,9 @@
   /* ── Accent & status — use sparingly ── */
   --nd-accent:         #D71921;  /* signal light: urgent, destructive */
   --nd-accent-subtle:  rgba(215, 25, 33, 0.15);
-  --nd-success:        #4A9E5C;  /* confirmed, connected */
+  --nd-success:        #357A44;  /* confirmed, connected */
   --nd-warning:        #D4A843;  /* caution, pending */
-  --nd-interactive:    #007AFF;  /* links, tappable text */
+  --nd-interactive:    #0066D6;  /* links, tappable text */
 
   /* ── Typography ── */
   --font-display: 'Doto', 'Space Mono', monospace;

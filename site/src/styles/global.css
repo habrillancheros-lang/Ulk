@@ -36,6 +36,13 @@
   color: var(--nd-text-secondary);
 }
 
+/* Links inside text blocks must be underlined for accessibility (WCAG link-in-text-block) */
+p a,
+.u-muted a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .u-brand {
   color: var(--nd-interactive);
 }

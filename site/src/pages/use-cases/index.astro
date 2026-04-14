@@ -1,0 +1,167 @@
+---
+/**
+ * /use-cases — landing page dédiée aux 35 fiches use cases.
+ * Source : docs/guides/use-cases/*.md — content collection `docs`.
+ */
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Divider from '~/components/srcl/Divider.astro';
+import Badge from '~/components/srcl/Badge.astro';
+
+const all = await getCollection('docs');
+
+// Filtre : uniquement les fiches numérotées dans guides/use-cases/
+const items = all
+  .filter((d) => /^guides\/use-cases\/\d{2}-/.test(d.id))
+  .map((d) => {
+    const id = d.id;
+    const base = id.split('/').pop() ?? id;
+    const slug = base.replace(/\.md$/i, '');
+    const num = slug.slice(0, 2);
+    const title = (d.data.title as string | undefined) ?? slug.replace(/^\d{2}-/, '').replace(/-/g, ' ');
+    const description = (d.data.description as string | undefined) ?? '';
+    const agent = (d.data.agent as string | undefined) ?? '';
+    const phase = (d.data.phase as string | undefined) ?? '';
+    const duration = (d.data.duration as string | undefined) ?? '';
+    const complexity = (d.data.complexity as string | undefined) ?? '';
+    return { id, slug, num, title, description, agent, phase, duration, complexity };
+  })
+  .sort((a, b) => a.num.localeCompare(b.num));
+
+// Regroupement par tranche de 5 pour matcher l'index README (Orchestration, Frontend, Mobile, Docs, Audit, Session, Deploy, Specials)
+const sections: Array<{ name: string; range: [number, number] }> = [
+  { name: 'Orchestration', range: [1, 3] },
+  { name: 'Frontend', range: [4, 10] },
+  { name: 'Mobile', range: [11, 13] },
+  { name: 'Documentation', range: [14, 17] },
+  { name: 'Audit', range: [18, 24] },
+  { name: 'Session', range: [25, 29] },
+  { name: 'Deploy / VPS', range: [30, 32] },
+  { name: 'Specials', range: [33, 35] },
+];
+
+const grouped = sections.map((s) => ({
+  name: s.name,
+  items: items.filter((it) => {
+    const n = parseInt(it.num, 10);
+    return n >= s.range[0] && n <= s.range[1];
+  }),
+}));
+---
+
+<BaseLayout
+  title="use cases — ulk"
+  description="35 scénarios concrets d'utilisation des agents ulk, regroupés par domaine."
+>
+  <section class="u-container-wide">
+    <header class="u-stack">
+      <p class="u-label">USE CASES</p>
+      <h1 class="u-h1">Use Cases ({items.length})</h1>
+      <p class="u-muted">
+        Catalogue exhaustif de scenarios concrets d'utilisation du toolkit. Chaque
+        fiche comprend contexte, prerequis, etapes, exemple de sortie, variantes,
+        agents enchaines et troubleshooting. Source depuis <code>docs/guides/use-cases/</code>.
+      </p>
+    </header>
+  </section>
+
+  <Divider />
+
+  {
+    grouped.map((section) => (
+      <section class="u-container-wide u-section">
+        <header class="u-cluster u-section__header">
+          <h2 class="u-label">{section.name.toUpperCase()}</h2>
+          <Badge tone="muted">{section.items.length}</Badge>
+        </header>
+
+        <ul class="uc-list">
+          {section.items.map((d) => (
+            <li class="uc-list__item">
+              <a class="uc-list__link" href={`/docs/${d.id}`}>
+                <span class="uc-list__num">{d.num}</span>
+                <span class="uc-list__title">{d.title}</span>
+              </a>
+              <div class="uc-list__meta">
+                {d.agent && <Badge tone="muted">{d.agent}</Badge>}
+                {d.phase && <Badge tone="muted">{d.phase}</Badge>}
+                {d.duration && <Badge tone="muted">{d.duration}</Badge>}
+                {d.complexity && <Badge tone="muted">{d.complexity}</Badge>}
+              </div>
+              {d.description && <p class="uc-list__desc u-muted">{d.description}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .u-section {
+    margin-block: var(--space-xl);
+  }
+
+  .u-section__header {
+    margin-bottom: var(--space-md);
+  }
+
+  .uc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  .uc-list__item {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--nd-border);
+    transition: background var(--motion-fast);
+  }
+
+  .uc-list__item:first-child {
+    border-top: 1px solid var(--nd-border);
+  }
+
+  .uc-list__item:hover {
+    background: var(--nd-surface);
+  }
+
+  .uc-list__link {
+    font-family: var(--font-ui);
+    font-size: var(--text-body-sm);
+    color: var(--nd-text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    gap: var(--space-sm);
+    align-items: baseline;
+  }
+
+  .uc-list__num {
+    font-family: var(--font-mono);
+    color: var(--nd-text-secondary);
+    font-size: var(--text-label);
+  }
+
+  .uc-list__link:hover {
+    color: var(--nd-interactive);
+  }
+
+  .uc-list__meta {
+    display: inline-flex;
+    gap: var(--space-xs);
+    margin-left: var(--space-sm);
+    vertical-align: middle;
+  }
+
+  .uc-list__desc {
+    margin: var(--space-xs) 0 0;
+    font-size: var(--text-label);
+    color: var(--nd-text-secondary);
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+  }
+</style>

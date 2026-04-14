@@ -61,3 +61,4 @@ DerivedData/
 # Remember session runtime artifacts
 .remember/tmp/
 
+.vercel
