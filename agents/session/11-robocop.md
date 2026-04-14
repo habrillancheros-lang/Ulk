@@ -145,6 +145,12 @@ Avant toute analyse, vérifier l'état de `docs/todo.md` :
 
 ### Phase 1: Error Analysis
 
+### 1.0 — Détection apfel
+
+```bash
+APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
 **Gather context efficiently:**
 
 1. **Parse the error:**
@@ -156,6 +162,13 @@ Avant toute analyse, vérifier l'état de `docs/todo.md` :
    - Read files mentioned in error (±20 lines context)
    - Read related imports/dependencies if needed
    - Use Grep to find similar patterns
+
+   **Résumé contexte** : Si `APFEL=yes` et fichier < 200 lignes :
+   ```bash
+   apfel -q -f "$file" "summarize the purpose of this file and identify any obvious errors or issues. 5 lines max."
+   # Ajouter à APFEL_LOG : "résumé contexte erreur|$file|~300"
+   ```
+   Sinon : lire et analyser directement.
 
 3. **Reproduce if needed:**
    - Run tests/commands that trigger the error
@@ -492,8 +505,21 @@ Always structure your work clearly:
 - docs/todo.md: [updated|skipped (absent)]
 - Tâche: [#PREFIX-NNN marquée Done | #FIX-NNN créée]
 
+🍏 Apfel — N invocations (~N tokens économisés)
+  • résumé contexte erreur (fichier)
+  → Log : docs/apfel-report.md
+
 📝 **Notes**
 - [Any relevant context]
+```
+
+### Log apfel (si invocations > 0)
+
+Si `APFEL=yes` et au moins une invocation, appender à `docs/apfel-report.md` :
+```bash
+# Section ## YYYY-MM-DD si absente
+# ### robocop (11) — HH:MM + tableau tâche/fichier/tokens
+# Mettre à jour JSON stats : by_agent["robocop"] += invocations
 ```
 
 ---
