@@ -48,8 +48,9 @@ node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (au
 Figma (7) : figma-use, figma-implement-design, figma-code-connect, figma-generate-library, figma-generate-design, figma-create-design-system-rules, figma-create-new-file — installés sous `~/.claude/skills/figma-*/`
 Swift (7) : SwiftUI Pro, SwiftData Pro, Concurrency Pro, Testing Pro, iOS A11y, Architecture, Security — installés sous `~/.claude/skills/swift-*/`
 Flutter (2) : Flutter Tester, OWASP Mobile Security — installés sous `~/.claude/skills/flutter-*/`
+context-audit (1) : `/context-audit` — health score 0-100, détecte token waste (MCP inutiles · CLAUDE.md bloaté · skills surdimensionnées · settings manquants) — installé sous `~/.claude/skills/context-audit/`
 
-Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior) · `community-skills/nothing/` (dominikmartn, MIT)
+Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior) · `community-skills/nothing/` (dominikmartn, MIT) · `community-skills/context-audit/` (Vesely/skills)
 
 ## CLI Tools
 

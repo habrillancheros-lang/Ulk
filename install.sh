@@ -481,6 +481,10 @@ cmd_install() {
     printf "  ${OK}  %-14s ${D}%s skills (RAWeb + RAAM)${NC}\n" "A11y skills" "$n_a11y"
   fi
 
+  # Context audit skill (Vesely/skills)
+  # Source: community-skills/context-audit/ — health score + token-waste analysis for Claude Code setups
+  _install_context_audit_skill
+
   # Figma MCP skills (officiel Figma)
   # Source: community-skills/figma/ — vendored from github.com/figma/mcp-server-guide (Figma Terms)
   _install_figma_skills
@@ -596,6 +600,17 @@ cmd_install() {
   printf "  Verify       ${D}./install.sh --verify${NC}\n"
   printf "  Uninstall    ${D}./install.sh --uninstall${NC}\n"
   echo
+}
+
+_install_context_audit_skill() {
+  local src="$SCRIPT_DIR/community-skills/context-audit"
+  if [ ! -f "${src}/SKILL.md" ]; then
+    printf "  ${WARN}  %-14s ${D}community-skills/context-audit/SKILL.md not found${NC}\n" "context-audit"
+    return
+  fi
+  run rm -rf "$SKILLS_DIR/context-audit"
+  run cp -r "$src" "$SKILLS_DIR/context-audit"
+  printf "  ${OK}  %-14s ${D}/context-audit — token waste + health score${NC}\n" "context-audit"
 }
 
 _install_figma_skills() {
