@@ -65,11 +65,11 @@ Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/` ·
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit
+Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit · **Routine (53)** cloud routine architect · **CI Guard (54)** CI/CD auto-fix
 
-Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `specials/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/`
+Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `specials/` · `routines/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/`
 
-Agent numbering: numéros globaux préservés, prochain: **53**. Registry: `agents/registry.json` (auto-généré via `node cheatheet/generate-registry.cjs`).
+Agent numbering: numéros globaux préservés, prochain: **55**. Registry: `agents/registry.json` (auto-généré via `node cheatheet/generate-registry.cjs`).
 
 Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `agents/_shared/phase-grid.md`.
 
@@ -140,6 +140,27 @@ Référence complète : `agents/_shared/figma-protocol.md` · Source : `communit
 
 MCP Figma : `claude mcp add --transport http figma https://mcp.figma.com/mcp`  
 Ou via install.sh : `./install.sh --with-figma-mcp`
+
+## Cloud Routines (Claude Code Routines)
+
+Sessions Claude Code cloud autonomes — tournent sans machine locale, sans approbation humaine.
+Docs : `https://code.claude.com/docs/en/routines` · Protocole partagé : `agents/_shared/routines-protocol.md`
+
+**Créer une routine** : `/schedule` en CLI · ou `https://claude.ai/code/routines` · ou `"routine"` → agent 53
+
+| Agent → Routine | Trigger optimal | Fréquence/Event |
+|-----------------|----------------|-----------------|
+| `2b3` (08) checkpoint | Schedule | Daily 18h |
+| `godspeed` (00) diagnostic | Schedule | Weekly |
+| `robocop` (11) / `ci-guard` (54) | GitHub `check_suite.completed` (failed) | Réactif |
+| `strange` (16) reverse doc | GitHub `pull_request.closed` (merged) | Réactif |
+| `sargeras` (45) audit | Schedule | Weekly Monday |
+| `lovecraft` (47) memory loop | Schedule | Daily 8h |
+| `ed209` (52) security | Schedule | Monthly |
+
+**Agents Routines** (`agents/routines/`) :
+- `53-routine.md` — Routine Architect : convertit un agent ULK en prompt self-contained + config trigger
+- `54-ci-guard.md` — CI Guard : GitHub trigger `check_suite.completed` → corrèle + draft PR fix
 
 ## Important Notes
 
