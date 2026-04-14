@@ -35,6 +35,13 @@ C'est tout. Pas de routing, pas de suggestions, pas de conversation.
 
 ## Phase 1 : Scan Rapide
 
+### 1.0 — Détection apfel
+
+```bash
+APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+[ "$APFEL" = "no" ] && echo "ℹ️ Apfel non disponible — analyses effectuées par Claude"
+```
+
 ### 1.1 - Détection des fichiers clés
 
 ```bash
@@ -76,12 +83,19 @@ test -d .claude/rules && find .claude/rules -name "*.md" | wc -l | xargs -I {} e
 
 ### 1.2 - Analyse du contenu
 
-> **Optimisation apfel** : Si `command -v apfel` disponible, deleguer le resume de spec.md et
-> la classification des fichiers config a apfel au lieu de les analyser dans le contexte Claude :
-> ```bash
-> apfel -q -f docs/spec.md "project name, stack, status in 3 lines"
-> ```
-> Sinon, lire et analyser directement.
+**Résumé spec.md** : Si `docs/spec.md` existe et < 200 lignes et `APFEL=yes` :
+```bash
+apfel -q -f docs/spec.md "project name, stack, status in 3 lines"
+# Mémoriser : "résumé spec|docs/spec.md|~200 tokens"
+```
+Sinon : lire les premières lignes directement.
+
+**Description structure** : Si `APFEL=yes` :
+```bash
+apfel -q "describe this project structure: $(ls -la | head -20)"
+# Mémoriser : "description structure|—|~500 tokens"
+```
+Sinon : analyser la sortie ls directement.
 
 Si `docs/spec.md` existe :
 - Lire les premières lignes pour comprendre le projet
@@ -222,7 +236,24 @@ vault:                                       (omis si vault absent ET MEMORY.md 
 
 resume_projet: [2-3 phrases décrivant le projet, extraites de spec.md ou du code]
 
+apfel:                                       (omis si APFEL=no ou aucune invocation)
+  invocations: N
+  taches: [résumé spec, description structure]
+  tokens_economies: ~N
+  log: docs/apfel-report.md
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+### 3.1 — Log apfel (si invocations > 0)
+
+Si `APFEL=yes` et au moins une invocation effectuée, appender à `docs/apfel-report.md` :
+
+```bash
+# Créer docs/apfel-report.md si absent
+# Appender section ## YYYY-MM-DD si absente
+# Appender : ### godspeed (00) — HH:MM + tableau des invocations
+# Mettre à jour JSON stats : by_agent["godspeed"].calls += N, total_calls += N, total_tokens_saved += N
 ```
 
 ---

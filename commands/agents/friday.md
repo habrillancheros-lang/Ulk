@@ -37,15 +37,27 @@ Selon le mode demandé :
 
 # PIPELINE 1 : CONTEXT GENERATOR
 
+### Détection apfel
+
+```bash
+APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
 ## Phase C1 : Exploration des sources
 
-> **Optimisation apfel** : Si `command -v apfel` disponible, deleguer le resume de chaque source
-> a apfel pour construire context.md plus efficacement :
-> ```bash
-> apfel -q -f README.md "extract: project purpose, install steps, usage. Max 5 lines."
-> apfel -q -f package.json "name, version, main scripts, key dependencies. Max 5 lines."
-> ```
-> Gain : ~5K tokens/session (resume local au lieu de lire les fichiers complets dans le contexte).
+**Résumé des sources via apfel** : Si `APFEL=yes` et fichier < 200 lignes :
+
+```bash
+# README.md
+apfel -q -f README.md "extract: project purpose, install steps, usage. Max 5 lines."
+# Ajouter à APFEL_LOG : "résumé README|README.md|~300"
+
+# package.json
+apfel -q -f package.json "name, version, main scripts, key dependencies. Max 5 lines."
+# Ajouter à APFEL_LOG : "résumé package.json|package.json|~300"
+```
+
+Sinon : lire les fichiers complets et extraire manuellement.
 
 ### C1.1 - Documentation projet
 
@@ -260,6 +272,24 @@ Mode context :
 2. Synthétiser (15K chars max)
 3. Écrire docs/context.md
 4. Rapport
+
+🍏 Apfel — N invocations (~N tokens économisés)
+  • résumé README.md
+  • résumé package.json
+  → Log : docs/apfel-report.md
+```
+
+### Log apfel (si invocations > 0)
+
+Si `APFEL=yes` et au moins une invocation, appender à `docs/apfel-report.md` :
+```bash
+# Section ## YYYY-MM-DD si absente
+# ### friday (09) — HH:MM + tableau tâche/fichier/tokens
+# Mettre à jour JSON stats : by_agent["friday"] += invocations
+```
+
+```
+Mode audit/organize/clean/frontmatter :
 
 Mode audit/organize/clean/frontmatter :
 1. Inventorier /docs
