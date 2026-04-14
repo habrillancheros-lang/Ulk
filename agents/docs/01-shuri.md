@@ -87,6 +87,7 @@ Commence par `View` sur la racine du projet.
 
 **Classification stack** : Si `APFEL=yes` et fichier < 200 lignes :
 ```bash
+echo "🍏 → classification stack (package.json)"
 apfel -q -f "package.json" "what framework and language? main scripts? key dependencies? 3 lines."
 # Ajouter à APFEL_LOG : "classification stack|package.json|~500"
 ```
@@ -94,6 +95,7 @@ Sinon : lire et analyser directement.
 
 **Extraction frontmatter YAML** (fichiers .md) : Si `APFEL=yes` :
 ```bash
+echo "🍏 → frontmatter YAML ($file)"
 apfel -q -f "$file" "extract YAML frontmatter as JSON"
 # Ajouter à APFEL_LOG : "frontmatter|$file|~200"
 ```

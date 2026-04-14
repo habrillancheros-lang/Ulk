@@ -54,6 +54,7 @@ APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
 ```bash
 for f in docs/*.md; do
   [ $(wc -l < "$f") -lt 200 ] && \
+  echo "🍏 → inventaire doc ($f)" && \
   echo "=== $f ===" && \
   apfel -q -f "$f" "title, status (complete/draft/stub), word count, 1-line summary"
   # Ajouter à APFEL_LOG : "inventaire doc|$f|~50"

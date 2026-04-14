@@ -45,6 +45,7 @@ Déclarer `APFEL` une seule fois au début de l'agent. Toutes les phases suivant
 
 ```bash
 if [ "$APFEL" = "yes" ]; then
+  echo "🍏 → [description]${file:+ ($file)}"
   result=$(apfel -q -f "$file" "prompt...")
   # Mémoriser pour le rapport : tâche|fichier|~tokens_estimés
 else
