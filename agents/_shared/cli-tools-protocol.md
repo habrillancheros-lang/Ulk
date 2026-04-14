@@ -21,6 +21,9 @@ Avant d'utiliser un outil, vérifier sa disponibilité :
 - **Notion** : MCP préféré (API REST possible mais verbose)
 - **Linear** : MCP préféré (API GraphQL possible mais verbose)
 
+## LLM local (macOS uniquement)
+- **apfel** : CLI Apple Intelligence — deleguer les micro-taches (extraction, classification, resume) a Apple Intelligence au lieu de consommer des tokens Claude. Gratuit, local, ~1-3s. Voir `_shared/apfel-protocol.md`. Install : `brew install Arthur-Ficial/tap/apfel`
+
 ## Composition
 Utiliser les pipes Unix pour chaîner :
 ```bash

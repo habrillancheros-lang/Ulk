@@ -33,6 +33,9 @@ Ou depuis le dépôt cloné :
 ./install.sh --with-memory-loop       # + hooks memory loop
 ./install.sh --check                  # Diagnostic CLI + Skills
 ./install.sh --verify                 # Vérifier l'installation
+
+# Optionnel (macOS 26+ Apple Silicon)
+brew install Arthur-Ficial/tap/apfel  # LLM local Apple Intelligence
 ```
 
 Mise à jour : `git pull && ./install.sh` — Désinstallation : `./install.sh --uninstall`
@@ -59,6 +62,17 @@ happy (49)  →  docs/api/  →  steve (27) + fluke (48)
 - **Happy** audite le projet web, conçoit l'API REST/GraphQL complète (auth, push, offline sync)
 - **Steve** lit `docs/api/` et génère un starter kit SwiftUI compilable (+ 7 Swift skills bundlés)
 - **Fluke** lit `docs/api/` et génère un starter kit Kotlin/Compose ou Flutter (+ 2 Flutter skills bundlés)
+
+## Apple Intelligence (optionnel)
+
+Sur macOS 26+, ulk delegue les micro-taches (extraction, classification, resume) a [Apfel](https://github.com/Arthur-Ficial/apfel) — Apple Intelligence en local, gratuit, 0 tokens Claude.
+
+```bash
+brew install Arthur-Ficial/tap/apfel   # installer
+./install.sh --check                   # verifier la detection
+```
+
+Les agents 2b3, godspeed, lovecraft et friday l'utilisent automatiquement si present. Sans apfel, tout fonctionne normalement (fallback Claude).
 
 ## Community Skills (bundlés)
 
