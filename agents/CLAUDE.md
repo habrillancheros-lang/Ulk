@@ -155,6 +155,7 @@ The `_shared/` directory contains common templates and protocols used across age
 | `_shared/simplify-principles.md` | 5 principes de simplification + process 4 étapes + red flags. Adapté de addyosmani/agent-skills (MIT). Grille de décision avant `/simplify`. | vision (05), 2b3 (08), blackemperor (18) mode=legacy |
 | `_shared/phase-grid.md` | Grille 6 phases (define/plan/build/verify/review/ship) + orchestrator. Cartographie des 71 agents. Converge ULK-044. Adapté de addyosmani/agent-skills (MIT). | Tous les agents (champ `phase:` frontmatter), bruce (25), blackemperor (18) |
 | `_shared/discovery-protocol.md` | Spec frontmatter étendu (triggers/inputs/outputs/stack/cost) + pattern d'invocation générique + guide mise à jour registre. ULK-044. | bruce (25), blackemperor (18), tous les orchestrateurs |
+| `_shared/bulk-operations-protocol.md` | Bulk filesystem MCP pour lire/écrire N fichiers en 1 appel. Réduit tokens ~50% pour agents lourds. Optionnel (fallback Read/Write natif). | lovecraft (47), 2b3 (08), godspeed (00), strange (16), sargeras (45), vision (05) |
 
 ### Context Protocol (Token Optimization)
 

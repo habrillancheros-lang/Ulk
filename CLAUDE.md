@@ -39,6 +39,7 @@ node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (au
 ./install.sh --with-a11y-skills           # + skills accessibilité (RAWeb/RAAM)
 ./install.sh --with-obsidian-skills       # + skills Obsidian (kepano)
 ./install.sh --with-memory-loop           # + hooks memory loop
+./install.sh --with-bulk-mcp              # + MCP bulk filesystem (optimisation tokens)
 ./install.sh --dry-run                    # Simuler sans modifier
 ```
 
@@ -56,6 +57,7 @@ Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skil
 
 Key CLIs: `gh` (GitHub), `vercel` (deploy), `neonctl` (DB), `gws` (Google), `resend` (email).
 MCP-only: Figma, Notion, Linear (no viable CLI).
+MCP-optional: `filesystem-bulk` (bulk read/write N fichiers en 1 appel — réduit les tokens de ~50% pour les agents lourds). Config : `claude mcp add filesystem-bulk -- uvx filesystem_operations_mcp`. Protocole : `agents/_shared/bulk-operations-protocol.md`.
 
 Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/` · `swift-*/` · `flutter-*/`
 

@@ -9,6 +9,7 @@
 #   --with-addy-skills  Install addyosmani community skills
 #   --with-a11y-skills  Install Luxembourg accessibility skills (RAWeb/RAAM)
 #   --with-memory-loop  Install memory loop hooks
+#   --with-bulk-mcp     Configure bulk filesystem MCP server
 #   --dry-run           Simulate without making changes
 #   --uninstall         Remove ulk installation
 #   --check             Diagnose CLI tools and skills
@@ -59,6 +60,7 @@ OPT_A11Y=false
 OPT_MEMORY=false
 OPT_OBSIDIAN=false
 OPT_FIGMA_MCP=false
+OPT_BULK_MCP=false
 OPT_DRY=false
 MODE=install
 
@@ -71,6 +73,7 @@ while [ $# -gt 0 ]; do
     --with-memory-loop)     OPT_MEMORY=true ;;
     --with-obsidian-skills) OPT_OBSIDIAN=true ;;
     --with-figma-mcp)       OPT_FIGMA_MCP=true ;;
+    --with-bulk-mcp)        OPT_BULK_MCP=true ;;
     --dry-run)          OPT_DRY=true ;;
     --uninstall)        MODE=uninstall ;;
     --check)            MODE=check ;;
@@ -136,6 +139,7 @@ cmd_help() {
   echo
   printf "  ${B}Examples:${NC}\n"
   printf "    ${D}./install.sh${NC}                         # Basic install (incl. Swift + Flutter skills)\n"
+  printf "    ${D}./install.sh --with-bulk-mcp${NC}           # With bulk filesystem MCP (token optimization)\n"
   printf "    ${D}./install.sh --with-teams --with-vps${NC}  # With VPS + Agent Teams\n"
   printf "    ${D}./install.sh --check${NC}                 # Diagnose tools\n"
   printf "    ${D}./install.sh --verify${NC}                # Verify install\n"
@@ -306,6 +310,11 @@ cmd_install() {
     _enable_memory_loop
   fi
 
+  # Bulk filesystem MCP server
+  if [ "$OPT_BULK_MCP" = true ]; then
+    _configure_bulk_mcp
+  fi
+
   # Write version + source
   run sh -c "printf '%s' '$VERSION' > '$ULK_DIR/.version'"
   run sh -c "printf 'https://github.com/%s' '$REPO' > '$ULK_DIR/.source'"
@@ -348,6 +357,11 @@ cmd_install() {
     printf "  ${OK}  Memory loop    hooks installed\n"
   else
     printf "  ${WARN}  Memory loop    ${D}not activated  (--with-memory-loop)${NC}\n"
+  fi
+  if [ "$OPT_BULK_MCP" = true ]; then
+    printf "  ${OK}  Bulk MCP       configured (filesystem-operations-mcp)\n"
+  else
+    printf "  ${WARN}  Bulk MCP       ${D}not configured  (--with-bulk-mcp)${NC}\n"
   fi
 
   if [ "$OPT_DRY" = true ]; then
@@ -471,6 +485,37 @@ _enable_memory_loop() {
     printf "  ${OK}  %-14s ${D}hooks installed (merge into settings.json manually)${NC}\n" "Memory loop"
   else
     printf "  ${WARN}  %-14s ${D}hooks-examples/memory-loop.json not found${NC}\n" "Memory loop"
+  fi
+}
+
+_configure_bulk_mcp() {
+  if ! command -v claude >/dev/null 2>&1; then
+    printf "  ${WARN}  %-14s ${D}claude CLI not found — configure manually:${NC}\n" "Bulk MCP"
+    printf "  ${D}    claude mcp add filesystem-bulk -- uvx filesystem_operations_mcp${NC}\n"
+    return
+  fi
+  # Check if already configured
+  if claude mcp list 2>/dev/null | grep -q "filesystem-bulk"; then
+    printf "  ${OK}  %-14s ${D}already configured${NC}\n" "Bulk MCP"
+    return
+  fi
+  # Check uvx or pip availability
+  local runner=""
+  if command -v uvx >/dev/null 2>&1; then
+    runner="uvx"
+  elif command -v pip >/dev/null 2>&1 || command -v pip3 >/dev/null 2>&1; then
+    runner="pip"
+  fi
+  if [ -z "$runner" ]; then
+    printf "  ${WARN}  %-14s ${D}uvx or pip required — install uv first: curl -LsSf https://astral.sh/uv/install.sh | sh${NC}\n" "Bulk MCP"
+    return
+  fi
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] claude mcp add filesystem-bulk -- uvx filesystem_operations_mcp${NC}\n" >&2
+  else
+    claude mcp add filesystem-bulk -- uvx filesystem_operations_mcp 2>/dev/null && \
+      printf "  ${OK}  %-14s ${D}configured (filesystem-operations-mcp via uvx)${NC}\n" "Bulk MCP" || \
+      printf "  ${WARN}  %-14s ${D}failed — run manually: claude mcp add filesystem-bulk -- uvx filesystem_operations_mcp${NC}\n" "Bulk MCP"
   fi
 }
 
