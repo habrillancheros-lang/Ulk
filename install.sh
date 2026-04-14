@@ -8,6 +8,7 @@
 #   --with-teams        Enable Agent Teams (experimental)
 #   --with-addy-skills  Install addyosmani community skills
 #   --with-a11y-skills  Install Luxembourg accessibility skills (RAWeb/RAAM)
+#   --with-nothing-design Install Nothing design system skill
 #   --with-memory-loop  Install memory loop hooks
 #   --dry-run           Simulate without making changes
 #   --uninstall         Remove ulk installation
@@ -57,6 +58,7 @@ OPT_TEAMS=false
 OPT_ADDY=false
 OPT_A11Y=false
 OPT_MEMORY=false
+OPT_NOTHING=false
 OPT_OBSIDIAN=false
 OPT_FIGMA_MCP=false
 OPT_DRY=false
@@ -71,6 +73,7 @@ while [ $# -gt 0 ]; do
     --with-addy-skills)     OPT_ADDY=true ;;
     --with-a11y-skills)     OPT_A11Y=true ;;
     --with-memory-loop)     OPT_MEMORY=true ;;
+    --with-nothing-design)  OPT_NOTHING=true ;;
     --with-obsidian-skills) OPT_OBSIDIAN=true ;;
     --with-figma-mcp)       OPT_FIGMA_MCP=true ;;
     --dry-run)          OPT_DRY=true ;;
@@ -126,6 +129,7 @@ cmd_help() {
   printf "    ${C}--with-figma-mcp${NC}        Configure Figma MCP server (claude mcp add)\n"
   printf "    ${C}--with-addy-skills${NC}       Install addyosmani community skills\n"
   printf "    ${C}--with-a11y-skills${NC}       Install accessibility skills (RAWeb/RAAM)\n"
+  printf "    ${C}--with-nothing-design${NC}    Install Nothing design system skill\n"
   printf "    ${C}--with-obsidian-skills${NC}   Install kepano Obsidian skills\n"
   printf "    ${C}--with-memory-loop${NC}       Install memory loop hooks\n"
   printf "    ${C}--no-interactive${NC}         Force non-interactive mode (skip wizard)\n"
@@ -467,6 +471,12 @@ cmd_install() {
     printf "  ${OK}  %-14s ${D}%s skills (obsidian-markdown + defuddle)${NC}\n" "Obsidian skills" "$n_obsidian"
   fi
 
+  # Nothing design skill (dominikmartn)
+  # Source: community-skills/nothing/ — vendored from github.com/dominikmartn/nothing-design-skill (MIT)
+  if [ "$OPT_NOTHING" = true ]; then
+    _install_nothing_skills
+  fi
+
   # Agent Teams
   if [ "$OPT_TEAMS" = true ]; then
     _enable_teams
@@ -509,6 +519,11 @@ cmd_install() {
     printf "  ${OK}  A11y skills    included (RAWeb + RAAM)\n"
   else
     printf "  ${WARN}  A11y skills    ${D}skipped  (--with-a11y-skills)${NC}\n"
+  fi
+  if [ "$OPT_NOTHING" = true ]; then
+    printf "  ${OK}  Nothing design  included (nothing-design)\n"
+  else
+    printf "  ${WARN}  Nothing design  ${D}skipped  (--with-nothing-design)${NC}\n"
   fi
   if [ "$OPT_OBSIDIAN" = true ]; then
     printf "  ${OK}  Obsidian skills included (obsidian-markdown + defuddle)\n"
@@ -610,6 +625,24 @@ _install_flutter_skills() {
     n=$((n + 1))
   done
   printf "  ${OK}  %-14s ${D}%s skills (Testing · OWASP Security)${NC}\n" "Flutter skills" "$n"
+}
+
+_install_nothing_skills() {
+  local n=0
+  local nothing_src="$SCRIPT_DIR/community-skills/nothing"
+  if [ ! -d "$nothing_src" ]; then
+    printf "  ${WARN}  %-14s ${D}community-skills/nothing/ not found${NC}\n" "Nothing design"
+    return
+  fi
+  for skill_dir in "$nothing_src"/*/; do
+    [ -f "${skill_dir}SKILL.md" ] || continue
+    local name
+    name="$(basename "$skill_dir")"
+    run rm -rf "$SKILLS_DIR/nothing-$name"
+    run cp -r "$skill_dir" "$SKILLS_DIR/nothing-$name"
+    n=$((n + 1))
+  done
+  printf "  ${OK}  %-14s ${D}%s skills (nothing-design)${NC}\n" "Nothing design" "$n"
 }
 
 _enable_teams() {
@@ -734,6 +767,18 @@ cmd_uninstall() {
     removed=$((removed + 1))
   fi
 
+  # Nothing design skills (community, optional)
+  local n_nothing=0
+  for d in "$SKILLS_DIR"/nothing-*/; do
+    [ -d "$d" ] || continue
+    run rm -rf "$d"
+    n_nothing=$((n_nothing + 1))
+  done
+  if [ $n_nothing -gt 0 ]; then
+    printf "  ${OK}  Removed  ${D}%s Nothing design skills${NC}\n" "$n_nothing"
+    removed=$((removed + 1))
+  fi
+
   # Kepano/Obsidian skills (community, optional)
   local n_kepano=0
   for d in "$SKILLS_DIR"/kepano-*/; do
@@ -806,7 +851,7 @@ cmd_check() {
   echo
   printf "  ${C}${B}Installed skills:${NC}\n\n"
   local n=0
-  for d in "$SKILLS_DIR"/ulk-*/ "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/ "$SKILLS_DIR"/figma-*/ "$SKILLS_DIR"/kepano-*/ "$SKILLS_DIR"/swift-*/ "$SKILLS_DIR"/flutter-*/; do
+  for d in "$SKILLS_DIR"/ulk-*/ "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/ "$SKILLS_DIR"/figma-*/ "$SKILLS_DIR"/kepano-*/ "$SKILLS_DIR"/nothing-*/ "$SKILLS_DIR"/swift-*/ "$SKILLS_DIR"/flutter-*/; do
     [ -d "$d" ] || continue
     printf "  ${OK}  %s\n" "$(basename "$d")"
     n=$((n + 1))

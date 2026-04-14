@@ -30,6 +30,7 @@ Ou depuis le dépôt cloné :
 ./install.sh --with-addy-skills       # + skills addyosmani
 ./install.sh --with-a11y-skills       # + skills accessibilité (RAWeb/RAAM)
 ./install.sh --with-obsidian-skills   # + skills Obsidian (kepano)
+./install.sh --with-nothing-design    # + skill Nothing design system (dominikmartn)
 ./install.sh --with-memory-loop       # + hooks memory loop
 ./install.sh --check                  # Diagnostic CLI + Skills
 ./install.sh --verify                 # Vérifier l'installation
@@ -84,7 +85,7 @@ Les agents 2b3, godspeed, lovecraft et friday l'utilisent automatiquement si pre
 
 Installés automatiquement par `./install.sh`.  
 Config MCP Figma : `./install.sh --with-figma-mcp`  
-Optionnels : `--with-a11y-skills` (RAWeb/RAAM), `--with-obsidian-skills` (kepano).
+Optionnels : `--with-a11y-skills` (RAWeb/RAAM), `--with-obsidian-skills` (kepano), `--with-nothing-design` (dominikmartn).
 
 ## Documentation
 

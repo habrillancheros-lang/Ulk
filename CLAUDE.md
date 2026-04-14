@@ -38,6 +38,7 @@ node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (au
 ./install.sh --with-addy-skills           # + skills addyosmani
 ./install.sh --with-a11y-skills           # + skills accessibilité (RAWeb/RAAM)
 ./install.sh --with-obsidian-skills       # + skills Obsidian (kepano)
+./install.sh --with-nothing-design        # + skill Nothing design system (dominikmartn)
 ./install.sh --with-memory-loop           # + hooks memory loop
 ./install.sh --dry-run                    # Simuler sans modifier
 ```
@@ -48,7 +49,7 @@ Figma (7) : figma-use, figma-implement-design, figma-code-connect, figma-generat
 Swift (7) : SwiftUI Pro, SwiftData Pro, Concurrency Pro, Testing Pro, iOS A11y, Architecture, Security — installés sous `~/.claude/skills/swift-*/`
 Flutter (2) : Flutter Tester, OWASP Mobile Security — installés sous `~/.claude/skills/flutter-*/`
 
-Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior)
+Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior) · `community-skills/nothing/` (dominikmartn, MIT)
 
 ## CLI Tools
 
