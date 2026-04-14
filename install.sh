@@ -121,6 +121,7 @@ cmd_help() {
   printf "                      figma-create-design-system-rules · figma-create-new-file\n"
   printf "    Swift skills (7)  SwiftUI Pro · SwiftData · Concurrency · Testing · A11y · Architecture · Security\n"
   printf "    Flutter skills (2) Flutter Tester · OWASP Mobile Security\n"
+  printf "    context-audit (1) /context-audit — health score 0-100 · MCP · CLAUDE.md · settings\n"
   echo
   printf "  ${B}Interactive wizard:${NC}\n"
   printf "    ${D}./install.sh${NC}  (no args, requires gum)  — scan env + select modules + confirm\n"
@@ -277,7 +278,7 @@ cmd_wizard() {
 
   # ── Step 2 : Module selection ─────────────────────────────────────────────────
   _wizard_steps 2
-  printf "  ${D}Inclus par défaut : Figma (7) · Swift (7) · Flutter (2)${NC}\n\n"
+  printf "  ${D}Inclus par défaut : Figma (7) · Swift (7) · Flutter (2) · context-audit${NC}\n\n"
 
   local figma_label="Figma MCP         Configurer le serveur MCP Figma"
   [ "$figma_configured" = true ] && figma_label="${figma_label} (déjà configuré)"
@@ -313,7 +314,7 @@ cmd_wizard() {
 
   # ── Résumé avant install ──────────────────────────────────────────────────────
   _wizard_steps 3
-  local skills_v="Figma(7) · Swift(7) · Flutter(2)"
+  local skills_v="Figma(7) · Swift(7) · Flutter(2) · context-audit"
   [ "$OPT_ADDY" = true ]     && skills_v="${skills_v} · Addy"
   [ "$OPT_A11Y" = true ]     && skills_v="${skills_v} · A11y"
   [ "$OPT_OBSIDIAN" = true ] && skills_v="${skills_v} · Obsidian"
@@ -549,6 +550,7 @@ cmd_install() {
   printf "  ${OK}  Figma skills   included (7 skills — figma-use · implement · code-connect…)\n"
   printf "  ${OK}  Swift skills   included (SwiftUI · SwiftData · Testing · A11y…)\n"
   printf "  ${OK}  Flutter skills included (Testing · OWASP Security)\n"
+  printf "  ${OK}  context-audit  included (/context-audit — health score 0-100)\n"
   if [ "$OPT_FIGMA_MCP" = true ]; then
     printf "  ${OK}  Figma MCP      configured (https://mcp.figma.com/mcp)\n"
   else
