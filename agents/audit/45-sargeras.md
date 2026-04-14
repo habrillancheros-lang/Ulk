@@ -134,6 +134,25 @@ Rules       : $HAS_RULES
 
 ## Phase 1 — Lecture du contexte projet
 
+### 1.0 — Détection apfel
+
+```bash
+APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+**Résumé fichiers audit** : Si `APFEL=yes` et fichier < 200 lignes :
+```bash
+apfel -q -f "$file" "what framework/language, main responsibility, obvious issues? 3 lines."
+# Ajouter à APFEL_LOG : "résumé audit|$file|~300"
+```
+Sinon : lire et analyser directement.
+
+**Détection dette technique** : Si `APFEL=yes` :
+```bash
+apfel -q -f "$file" "list TODO, FIXME, HACK, deprecated calls, obvious code smells. Format: LINE:TYPE:TEXT"
+# Ajouter à APFEL_LOG : "dette technique|$file|~400"
+```
+
 Lire dans cet ordre (ignorer les fichiers absents) :
 
 1. `CLAUDE.md` ou `AGENTS.md` ou `CURSORRULES` ou `.cursorrules` — conventions du projet
@@ -487,6 +506,21 @@ Si un audit precedent existe dans le projet (chercher `sargeras-*.md` ou `audit-
 1. **Le projet est-il pret pour la production / le prochain jalon ?** Oui/Non et pourquoi.
 2. **Les 3 risques majeurs.**
 3. **Les 3 atouts majeurs.**
+
+## Apfel
+- Invocations : N
+- Tokens économisés : ~N
+- Fichiers résumés : N
+- Log : docs/apfel-report.md
+```
+
+### Log apfel (si invocations > 0)
+
+Si `APFEL=yes` et au moins une invocation, appender à `docs/apfel-report.md` :
+```bash
+# Section ## YYYY-MM-DD si absente
+# ### sargeras (45) — HH:MM + tableau tâche/fichier/tokens
+# Mettre à jour JSON stats : by_agent["sargeras"] += invocations
 ```
 
 ---
