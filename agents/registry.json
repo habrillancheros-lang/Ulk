@@ -2,7 +2,7 @@
   "generated": "2026-04-14",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 74,
+  "count": 76,
   "agents": [
     {
       "name": "blackemperor",
@@ -411,7 +411,7 @@
     },
     {
       "name": "context-audit",
-      "file": "agents/session/53-context-audit.md",
+      "file": "agents/session/55-context-audit.md",
       "category": "session",
       "model": "sonnet",
       "phase": "review",
@@ -1760,6 +1760,51 @@
         "AskUserQuestionTool"
       ],
       "invocation": null,
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "ci-guard",
+      "file": "agents/routines/54-ci-guard.md",
+      "category": "core",
+      "model": "sonnet",
+      "phase": "verify",
+      "description": "CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_suite.completed, workflow_run.completed). Corrèle les échecs avec les commits récents, diagnostique la cause, propose un fix et ouvre un draft PR. Conçu pour tourner comme Routine cloud Claude Code. Invoke with \"ci-guard\", \"ci failure\", \"fix CI\", or \"/ulk:ci-guard\".",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write",
+        "Task"
+      ],
+      "invocation": "/ulk:ci-guard or \"ci-guard\" or \"ci failure\" or \"fix CI\" or \"auto-fix CI\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "routine",
+      "file": "agents/routines/53-routine.md",
+      "category": "core",
+      "model": "sonnet",
+      "phase": "plan",
+      "description": "Routine Architect — convertit n'importe quel agent ULK en configuration de Routine Claude Code cloud. Génère un prompt auto-suffisant (self-contained), configure le trigger optimal (schedule/API/GitHub), et fournit les instructions de déploiement via /schedule ou l'interface web. Invoke with \"routine\", \"automate\", \"schedule agent\", \"cloud routine\", or \"/ulk:routine\".",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "AskUserQuestionTool",
+        "Task"
+      ],
+      "invocation": "/ulk:routine or \"routine\" or \"automate\" or \"schedule agent\" or \"cloud routine\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

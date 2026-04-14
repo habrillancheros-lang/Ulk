@@ -16,7 +16,7 @@ extends:
   - _shared/base-rules.md
 ---
 
-# Agent Context Audit (53)
+# Agent Context Audit (55)
 
 > Référence : `agents/_shared/base-rules.md`
 
