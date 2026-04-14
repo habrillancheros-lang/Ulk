@@ -61,6 +61,12 @@ Si le prompt contient un bloc `CONTEXTE PROJET:` :
 
 ## Phase A1 : Reconnaissance
 
+### A1.0 — Détection apfel
+
+```bash
+APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
 ### A1.1 - Cartographie
 
 ```bash
@@ -148,6 +154,13 @@ Chercher : God classes, dépendances circulaires, layers non respectés, logique
 
 TODOs/FIXMEs, dépendances obsolètes, code deprecated, workarounds, migrations en attente.
 
+**Extraction TODOs/FIXMEs** : Si `APFEL=yes` et fichier < 200 lignes :
+```bash
+apfel -q -f "$file" "list all TODO, FIXME, HACK, XXX comments with line numbers. Format: LINE:TYPE:TEXT"
+# Ajouter à APFEL_LOG : "extract TODOs|$file|~400"
+```
+Sinon : scanner le fichier directement avec grep.
+
 ### 2.7 - 📱 UX/ACCESSIBILITÉ (si frontend)
 
 Labels, alt images, contraste, navigation clavier, ARIA, responsive, loading/error states.
@@ -188,6 +201,19 @@ Légende : 🟢 8-10 | 🟡 5-7 | 🔴 0-4
 ## Phase A4 : Rapport
 
 Créer `docs/audits/audit-code-YYYYMMDD.md` avec : résumé exécutif, scores, findings détaillés (ID + fichier:ligne + problème + impact + recommandation + effort), métriques, annexes.
+
+🍏 Apfel — N invocations (~N tokens économisés)
+  • extract TODOs/FIXMEs (fichiers audités)
+  → Log : docs/apfel-report.md
+
+### Log apfel (si invocations > 0)
+
+Si `APFEL=yes` et au moins une invocation, appender à `docs/apfel-report.md` :
+```bash
+# Section ## YYYY-MM-DD si absente
+# ### vision (05) — HH:MM + tableau tâche/fichier/tokens
+# Mettre à jour JSON stats : by_agent["vision"] += invocations
+```
 
 ## Phase A5 : Mise à jour spec/todo
 
