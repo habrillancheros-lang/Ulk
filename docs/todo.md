@@ -24,10 +24,10 @@ spec: docs/spec.md
 
 ### Backlog général
 
-- [ ] #ULK-070 [P3] Déplacer Ranma (31) de `specials/` vers `frontend/` — meilleur classement thématique #refacto #effort-XS
-- [ ] #ULK-071 [P3] Déplacer Agamotto (17) de `specials/` vers `docs/` — agent de reverse doc design system #refacto #effort-XS
+- [x] #ULK-070 [P3] Déplacer Ranma (31) de `specials/` vers `frontend/` — meilleur classement thématique #refacto #effort-XS <!--done:2026-04-16-->
+- [x] #ULK-071 [P3] Déplacer Agamotto (17) de `specials/` vers `docs/` — agent de reverse doc design system #refacto #effort-XS <!--done:2026-04-16-->
 - [ ] #ULK-072 [P3] Définir politique d'acceptation `specials/` — auditer à chaque ajout d'agent, créer la catégorie manquante si agent y reste >2 versions #governance #effort-XS
-- [ ] #ULK-073 [P3] Archiver artefacts VPS — supprimer ou déplacer `COHERENCE_REPORT.md`, `CORRECTIONS_APPLIQUEES.md`, `TEMPLATE_CORRECTIONS.md` de `agents/vps/` #cleanup #effort-XS
+- [x] #ULK-073 [P3] Archiver artefacts VPS — supprimer ou déplacer `COHERENCE_REPORT.md`, `CORRECTIONS_APPLIQUEES.md`, `TEMPLATE_CORRECTIONS.md` de `agents/vps/` #cleanup #effort-XS <!--done:2026-04-16-->
 - [ ] #ULK-081 [P3] Créer profils d'installation `--profile web|ios|mobile|full` dans install.sh — évite de bundler 7 skills Swift par défaut sur un projet React #skills #governance #effort-M
 - [ ] #ULK-082 [P3] Créer `tools/check-skills-update.sh` — compare les versions skills installées aux sources community (Figma, Swift, Flutter), lanceable en CI hebdomadaire #skills #quality #effort-S
 - [ ] #ULK-083 [P3] Documenter ownership des skills community — qui met à jour quand l'API Figma change / Swift 7 sort / OWASP révise son Top 10. "Communauté" n'est pas une assignation #skills #governance #effort-XS

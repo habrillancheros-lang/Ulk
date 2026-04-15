@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.js
-date: 2026-04-14
+date: 2026-04-15
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**76 agents** — machine-readable: `agents/registry.json`
+**77 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -31,6 +31,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
+| `/ulk:agamotto` | **opus** | 🔍review | Reverse design system agent - analyse un fichier Figma, Pencil ou Penpot pour... |
 | `/ulk:friday` | sonnet | 🚀ship | Gestionnaire de documentation unifié : génère le contexte LLM (docs/context.m... |
 | `/ulk:obsidian-vault` | sonnet | 🚀ship | Transforme le dossier /docs en vault Obsidian complet — structure, frontmatte... |
 | `/ulk:shuri` | sonnet | 💡define, 📋plan | Pipeline documentaire unifié : analyse projet → spec.md → todo.md Kanban → sy... |
@@ -80,13 +81,11 @@ Prompt: "Read [agent.file] then follow its instructions.
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:agamotto` | **opus** | 🔍review | Reverse design system agent - analyse un fichier Figma, Pencil ou Penpot pour... |
 | `/ulk:astride` | sonnet | 💡define | Snobisme de combat & commentaires du réel - conseils en vraie vie, mauvaise f... |
 | `/ulk:cutkiller` | sonnet | 🔍review | Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub A... |
 | `/ulk:marketing-maestro` | sonnet | 🚀ship | Orchestrateur marketing pour sites vitrines - audite, optimise et améliore la... |
 | `/ulk:picsou` | sonnet | 📋plan | Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare... |
 | `/ulk:project-decomposer` | sonnet | 📋plan | Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdo... |
-| `/ulk:ranma` | sonnet | 📋plan | Planificateur de migration technologique - analyse un projet source et génère... |
 | `/ulk:rodin` | **opus** | 💡define | Interlocuteur socratique pour discussions sociétales profondes — anti-chambre... |
 | `/ulk:sensei` | sonnet | 💡define | Mode apprentissage - explique le code, génère des visualisations, enseigne le... |
 | `/ulk:tony` | **opus** | 💡define | Tony — Ingénieur en chef. Analyse un brief/intention et propose via questionn... |
@@ -108,6 +107,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:deploy-aws` | sonnet | 🚀ship | Déploie sur AWS (S3 + CloudFront pour sites statiques, ou ECS/Elastic Beansta... |
 | `/ulk:deploy-cloudflare` | sonnet | 🚀ship | Déploie sur Cloudflare Pages ou Workers. Configure les Pages avec builds auto... |
 | `/ulk:deploy-docker` | sonnet | 🚀ship | Créé et déploie des containers Docker. Génère Dockerfile et docker-compose.ym... |
+| `/ulk:deploy:fly` | sonnet | 🚀ship | Déploie automatiquement un projet sur Fly.io. Configure l'app, gère les secre... |
 | `/ulk:deploy-netlify` | sonnet | 🚀ship | Déploie automatiquement un projet sur Netlify. Configure le site, gère les va... |
 | `/ulk:deploy-vercel` | sonnet | 🚀ship | Déploie automatiquement un projet sur Vercel. Configure le projet, gère les v... |
 
@@ -127,6 +127,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:frontend:orchestrateur` | sonnet | 🎭orchestrator | Orchestrateur frontend - route vers le bon sous-agent selon l'intention (tran... |
 | `/ulk:frontend:frontend-qa` | sonnet | ✅verify, 🔍review | Agent QA frontend unifié avec 3 modes d'audit : - Mode complet (full) : UX, U... |
 | `/ulk:frontend:pencil-generator` | sonnet | 🔨build | Analyse un projet Next.js et génère des fichiers .pen (Pencil) pour chaque pa... |
+| `/ulk:ranma` | sonnet | 📋plan | Planificateur de migration technologique - analyse un projet source et génère... |
 | `/ulk:frontend:shadcn-migrator` | sonnet | 🔍review | Audit et plan de migration shadcn/ui. Analyse le code source (composants, pag... |
 | `/ulk:frontend:svg-analyzer` | sonnet | 🔨build | Analyse exhaustive d'un projet React/Next.js - identifie pages, layouts et co... |
 | `/ulk:frontend:visual-auditor` | sonnet | ✅verify | Audit visuel complet utilisant Chrome DevTools MCP - screenshots comparatifs,... |
