@@ -171,6 +171,22 @@ const navRight = [
         color: var(--nd-text-primary);
         text-decoration: none;
       }
+
+      @media (max-width: 640px) {
+        main {
+          padding-block: var(--space-xl);
+        }
+
+        .nd-footer__inner {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: var(--space-sm);
+        }
+
+        .nd-footer__spacer {
+          display: none;
+        }
+      }
     </style>
   </body>
 </html>

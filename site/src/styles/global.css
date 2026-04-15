@@ -228,3 +228,61 @@ p a,
   background-image: radial-gradient(circle, var(--nd-border-visible) 1px, transparent 1px);
   background-size: 16px 16px;
 }
+
+/* ── Mobile responsive ──────────────────────────── */
+@media (max-width: 640px) {
+  .u-container,
+  .u-container-wide {
+    padding-inline: var(--space-md);
+  }
+
+  .u-h1 {
+    font-size: var(--text-subheading);
+  }
+
+  .u-h2 {
+    font-size: var(--text-body);
+  }
+
+  .u-stack-lg > * + * {
+    margin-top: var(--space-lg);
+  }
+
+  /* Prose — mobile adjustments */
+  .prose {
+    font-size: var(--text-body-sm);
+  }
+
+  .prose h1 {
+    font-size: var(--text-subheading);
+    margin-top: var(--space-xl);
+  }
+
+  .prose h2 {
+    font-size: var(--text-body);
+    margin-top: var(--space-lg);
+  }
+
+  .prose pre {
+    padding: var(--space-sm);
+    border-radius: 6px;
+    font-size: var(--text-caption);
+  }
+
+  /* Scrollable prose tables on mobile */
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+
+  .prose th {
+    white-space: nowrap;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .prose td {
+    padding: var(--space-xs) var(--space-sm);
+  }
+}

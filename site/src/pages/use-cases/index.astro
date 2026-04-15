@@ -166,4 +166,23 @@ const grouped = sections.map((s) => ({
     font-family: var(--font-mono);
     letter-spacing: 0.02em;
   }
+
+  @media (max-width: 640px) {
+    .uc-list__item {
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .uc-list__meta {
+      margin-left: 0;
+      flex-wrap: wrap;
+    }
+
+    .uc-list__link {
+      min-height: 44px;
+      align-items: center;
+    }
+  }
 </style>

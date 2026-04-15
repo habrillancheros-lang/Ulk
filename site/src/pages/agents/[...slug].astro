@@ -81,4 +81,16 @@ const icon = iconForAgent(entry.id, phase);
     margin-top: var(--space-1);
     font-size: var(--font-size-base);
   }
+
+  @media (max-width: 640px) {
+    .agent-meta .u-cluster {
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .agent-meta__tools {
+      font-size: var(--text-body-sm);
+      word-break: break-word;
+    }
+  }
 </style>

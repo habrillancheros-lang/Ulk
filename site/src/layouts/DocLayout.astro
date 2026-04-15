@@ -84,4 +84,19 @@ const { title, description, crumbs = [], kicker, icon } = Astro.props;
     max-width: 680px;
     font-size: var(--text-body-sm);
   }
+
+  @media (max-width: 640px) {
+    .doc-header {
+      margin-block: var(--space-lg) var(--space-md);
+    }
+
+    .doc-header__title-row {
+      gap: var(--space-sm);
+    }
+
+    .doc-header__icon {
+      width: 28px;
+      height: 28px;
+    }
+  }
 </style>

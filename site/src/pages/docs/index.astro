@@ -142,4 +142,18 @@ const sectionLabel = (s: string) =>
     font-family: var(--font-mono);
     letter-spacing: 0.02em;
   }
+
+  @media (max-width: 640px) {
+    .doc-list__item {
+      padding: var(--space-sm);
+    }
+
+    .doc-list__link {
+      display: block;
+      padding-block: var(--space-xs);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+  }
 </style>
