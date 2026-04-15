@@ -223,4 +223,44 @@ const shorten = (s: unknown, n = 140) => {
     color: var(--nd-text-disabled);
     font-size: var(--text-label);
   }
+
+  @media (max-width: 640px) {
+    .srcl-table {
+      table-layout: auto;
+    }
+
+    .u-col-icon,
+    .u-col-model,
+    .u-col-desc {
+      display: none;
+    }
+
+    .u-col-num {
+      width: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .u-col-name {
+      width: auto;
+    }
+
+    .srcl-table td {
+      white-space: normal;
+    }
+
+    .srcl-table th,
+    .srcl-table td {
+      padding: var(--space-sm) var(--space-sm);
+    }
+
+    /* Increase touch target height */
+    .srcl-table tbody tr {
+      min-height: 44px;
+    }
+
+    .u-col-name a {
+      display: block;
+      padding-block: var(--space-xs);
+    }
+  }
 </style>
