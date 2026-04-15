@@ -156,6 +156,7 @@ TODOs/FIXMEs, dépendances obsolètes, code deprecated, workarounds, migrations 
 
 **Extraction TODOs/FIXMEs** : Si `APFEL=yes` et fichier < 200 lignes :
 ```bash
+echo "🍏 → TODOs/FIXMEs ($file)"
 apfel -q -f "$file" "list all TODO, FIXME, HACK, XXX comments with line numbers. Format: LINE:TYPE:TEXT"
 # Ajouter à APFEL_LOG : "extract TODOs|$file|~400"
 ```

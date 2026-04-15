@@ -85,6 +85,7 @@ test -d .claude/rules && find .claude/rules -name "*.md" | wc -l | xargs -I {} e
 
 **Résumé spec.md** : Si `docs/spec.md` existe et < 200 lignes et `APFEL=yes` :
 ```bash
+echo "🍏 → résumé spec (docs/spec.md)"
 apfel -q -f docs/spec.md "project name, stack, status in 3 lines"
 # Mémoriser : "résumé spec|docs/spec.md|~200 tokens"
 ```
@@ -92,6 +93,7 @@ Sinon : lire les premières lignes directement.
 
 **Description structure** : Si `APFEL=yes` :
 ```bash
+echo "🍏 → description structure"
 apfel -q "describe this project structure: $(ls -la | head -20)"
 # Mémoriser : "description structure|—|~500 tokens"
 ```

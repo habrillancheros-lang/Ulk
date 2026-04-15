@@ -165,6 +165,7 @@ APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
 
    **Résumé contexte** : Si `APFEL=yes` et fichier < 200 lignes :
    ```bash
+   echo "🍏 → résumé contexte ($file)"
    apfel -q -f "$file" "summarize the purpose of this file and identify any obvious errors or issues. 5 lines max."
    # Ajouter à APFEL_LOG : "résumé contexte erreur|$file|~300"
    ```

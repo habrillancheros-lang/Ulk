@@ -49,10 +49,12 @@ APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
 
 ```bash
 # README.md
+echo "🍏 → résumé README"
 apfel -q -f README.md "extract: project purpose, install steps, usage. Max 5 lines."
 # Ajouter à APFEL_LOG : "résumé README|README.md|~300"
 
 # package.json
+echo "🍏 → résumé package.json"
 apfel -q -f package.json "name, version, main scripts, key dependencies. Max 5 lines."
 # Ajouter à APFEL_LOG : "résumé package.json|package.json|~300"
 ```

@@ -98,6 +98,7 @@ Pour chaque module/composant important :
 
    **Résumé fichiers source** : Si `APFEL=yes` et fichier < 200 lignes :
    ```bash
+   echo "🍏 → résumé source ($file)"
    apfel -q -f "$file" "summarize in 3 bullets: purpose, inputs, outputs, key functions"
    # Ajouter à APFEL_LOG : "résumé source|$file|~400"
    ```
@@ -169,6 +170,7 @@ ls README* CHANGELOG* CONTRIBUTING* ARCHITECTURE* 2>/dev/null
 
 **Résumé docs existantes** : Si `APFEL=yes` et fichier .md < 200 lignes :
 ```bash
+echo "🍏 → résumé doc ($doc)"
 apfel -q -f "$doc" "title, status (complete/draft/stub), 1-line summary"
 # Ajouter à APFEL_LOG : "résumé doc|$doc|~150"
 ```
