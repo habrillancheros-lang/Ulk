@@ -88,7 +88,15 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
   `agents/analyze/` (analyseurs stack), `agents/deploy/` (déploiement),
   `agents/test/` (tests), `agents/frontend/` (frontend)
   > ⚠️ robocop (11) est maintenant dans `agents/session/11-robocop.md` — plus de collision avec deploy/.
-  
+
+- **Politique `specials/`** (ULK-072) : dossier de quarantaine pour les agents sans catégorie évidente.
+  Un agent peut entrer dans `specials/` mais **ne doit pas y rester plus de 2 versions**.
+  À chaque ajout d'agent ou revue de sprint :
+  1. L'agent appartient-il à une catégorie existante ? → déplacer immédiatement
+  2. Plusieurs agents `specials/` partagent-ils un thème ? → créer la catégorie
+  3. L'agent reste vraiment unique ? → le laisser, mais le noter dans le backlog
+  Catégories actuelles : `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `orchestrators/` · `frontend/` · `analyze/` · `deploy/` · `test/` · `vps/` · `routines/` · `specials/` (quarantaine)
+
 - **Phases** : annoncer clairement ("Phase 1 : Exploration", "Phase 2 : Questions", etc.)
 - **Ne jamais générer** de contenu sans collecte d'information suffisante
 - **Pattern detection** (Swift, Nuxt, Next.js, SPIP…) doit driver le comportement

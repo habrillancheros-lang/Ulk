@@ -20,19 +20,19 @@ spec: docs/spec.md
 - [ ] #ULK-098 [P2] Impact reporting — `check-tools.py --impact` affiche quels agents sont débloqués/dégradés par chaque CLI manquant (lecture de `tools:` frontmatter) #install #epic-cli #effort-M
 - [ ] #ULK-099 [P3] Usage telemetry locale — tracker quels CLIs sont effectivement invoqués via les hooks, rapport via `rtk gain`-style analytics #install #epic-cli #effort-L
 - [ ] #ULK-100 [P3] Graceful config updates — backup automatique des configs modifiées avant overwrite (`settings.json`, `CLAUDE.md`), diff affiché, confirmation si divergence #install #epic-cli #effort-M
-- [ ] #ULK-101 [P3] `check-tools.sh` wrapper — script shell léger qui appelle `check-tools.py` sans dépendre de l'utilisateur sachant que c'est du Python #install #epic-cli #effort-XS
+- [x] #ULK-101 [P3] `check-tools.sh` wrapper — script shell léger qui appelle `check-tools.py` sans dépendre de l'utilisateur sachant que c'est du Python #install #epic-cli #effort-XS <!--done:2026-04-16-->
 
 ### Backlog général
 
 - [x] #ULK-070 [P3] Déplacer Ranma (31) de `specials/` vers `frontend/` — meilleur classement thématique #refacto #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-071 [P3] Déplacer Agamotto (17) de `specials/` vers `docs/` — agent de reverse doc design system #refacto #effort-XS <!--done:2026-04-16-->
-- [ ] #ULK-072 [P3] Définir politique d'acceptation `specials/` — auditer à chaque ajout d'agent, créer la catégorie manquante si agent y reste >2 versions #governance #effort-XS
+- [x] #ULK-072 [P3] Définir politique d'acceptation `specials/` — auditer à chaque ajout d'agent, créer la catégorie manquante si agent y reste >2 versions #governance #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-073 [P3] Archiver artefacts VPS — supprimer ou déplacer `COHERENCE_REPORT.md`, `CORRECTIONS_APPLIQUEES.md`, `TEMPLATE_CORRECTIONS.md` de `agents/vps/` #cleanup #effort-XS <!--done:2026-04-16-->
 - [ ] #ULK-081 [P3] Créer profils d'installation `--profile web|ios|mobile|full` dans install.sh — évite de bundler 7 skills Swift par défaut sur un projet React #skills #governance #effort-M
 - [ ] #ULK-082 [P3] Créer `tools/check-skills-update.sh` — compare les versions skills installées aux sources community (Figma, Swift, Flutter), lanceable en CI hebdomadaire #skills #quality #effort-S
-- [ ] #ULK-083 [P3] Documenter ownership des skills community — qui met à jour quand l'API Figma change / Swift 7 sort / OWASP révise son Top 10. "Communauté" n'est pas une assignation #skills #governance #effort-XS
-- [ ] #ULK-084 [P3] Ajouter `source-url:` + `source-version:` dans les SKILL.md community (figma/, swift/, flutter/) — traçabilité + détection staleness #skills #quality #effort-XS
-- [ ] #ULK-085 [P3] Évaluer bundling par défaut des 4 skills a11y RAWeb/RAAM — elles sont opt-in alors que les 7 skills Swift sont bundlées ; inverser si l'audience principale est web #skills #governance #effort-XS
+- [x] #ULK-083 [P3] Documenter ownership des skills community — qui met à jour quand l'API Figma change / Swift 7 sort / OWASP révise son Top 10. "Communauté" n'est pas une assignation #skills #governance #effort-XS <!--done:2026-04-16-->
+- [x] #ULK-084 [P3] Ajouter `source-url:` + `source-version:` dans les SKILL.md community (figma/, swift/, flutter/) — traçabilité + détection staleness #skills #quality #effort-XS <!--done:2026-04-16-->
+- [x] #ULK-085 [P3] Évaluer bundling par défaut des 4 skills a11y RAWeb/RAAM — elles sont opt-in alors que les 7 skills Swift sont bundlées ; inverser si l'audience principale est web #skills #governance #effort-XS <!--done:2026-04-16-->
 
 ## Todo
 

@@ -2,6 +2,9 @@
 name: figma-create-design-system-rules
 description: Generates custom design system rules for the user's codebase. Use when user says "create design system rules", "generate rules for my project", "set up design rules", "customize design system guidelines", or wants to establish project-specific conventions for Figma-to-code workflows. Requires Figma MCP server connection.
 disable-model-invocation: false
+source-url: https://github.com/figma/figma-developer-mcp
+source-version: 2025-04
+maintainer: izo
 ---
 
 # Create Design System Rules

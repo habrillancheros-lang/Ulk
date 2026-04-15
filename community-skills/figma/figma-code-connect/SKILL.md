@@ -2,6 +2,9 @@
 name: figma-code-connect
 description: Creates and maintains Figma Code Connect template files that map Figma components to code snippets. Use when the user mentions Code Connect, Figma component mapping, design-to-code translation, or asks to create/update .figma.ts or .figma.js files.
 disable-model-invocation: false
+source-url: https://github.com/figma/figma-developer-mcp
+source-version: 2025-04
+maintainer: izo
 ---
 
 # Code Connect

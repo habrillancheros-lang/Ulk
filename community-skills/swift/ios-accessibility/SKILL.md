@@ -1,6 +1,9 @@
 ---
 name: ios-accessibility
 description: 'Expert guidance on iOS accessibility best practices, patterns, and implementation. Use when developers mention: (1) iOS accessibility, VoiceOver, Dynamic Type, or assistive technologies, (2) accessibility labels, traits, hints, or values, (3) automated accessibility testing, auditing, or manual testing, (4) Switch Control, Voice Control, or Full Keyboard Access, (5) inclusive design or accessibility culture, (6) making apps work for users with disabilities.'
+source-url: https://github.com/twostraws/wwdc
+source-version: swift-6.1
+maintainer: izo
 ---
 
 # iOS Accessibility

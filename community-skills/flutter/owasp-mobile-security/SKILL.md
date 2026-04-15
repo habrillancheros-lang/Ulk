@@ -5,6 +5,9 @@ compatibility: Requires Python 3 for automated scanners. Flutter/Dart project wi
 metadata:
   author: harish
   version: 1.0.0
+source-url: https://github.com/Harishwarrior/claude-code-skills
+source-version: flutter-3.x
+maintainer: izo
 ---
 
 # OWASP Mobile Security Checker
