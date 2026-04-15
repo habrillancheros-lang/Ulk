@@ -1,7 +1,47 @@
 {
   "$schema": "../schemas/cli-registry.schema.json",
-  "version": "2.1.0",
+  "version": "2.3.0",
   "tools": [
+    {
+      "id": "node",
+      "name": "Node.js",
+      "command": "node",
+      "check": "node --version",
+      "install": {
+        "macos": "brew install node",
+        "linux": "curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash - && sudo apt-get install -y nodejs",
+        "note": "Requis pour la compilation des agents ulk (generate-commands.cjs)."
+      },
+      "required_by": ["install.sh"],
+      "priority": "essential",
+      "category": "runtime"
+    },
+    {
+      "id": "python3",
+      "name": "Python 3",
+      "command": "python3",
+      "check": "python3 --version",
+      "install": {
+        "macos": "brew install python3",
+        "linux": "apt install python3",
+        "note": "Requis pour install.sh --check (check-tools.py)."
+      },
+      "required_by": ["install.sh --check"],
+      "priority": "essential",
+      "category": "runtime"
+    },
+    {
+      "id": "claude",
+      "name": "Claude Code CLI",
+      "command": "claude",
+      "check": "claude --version",
+      "install": {
+        "note": "Voir https://claude.ai/code — point d'entrée principal de ulk."
+      },
+      "required_by": ["all agents"],
+      "priority": "essential",
+      "category": "ai-agent"
+    },
     {
       "id": "gh",
       "name": "GitHub CLI",
@@ -55,6 +95,29 @@
       ]
     },
     {
+      "id": "wrangler",
+      "name": "Wrangler CLI (Cloudflare)",
+      "command": "wrangler",
+      "check": "wrangler --version",
+      "install": {
+        "global": "npm i -g wrangler",
+        "note": "Puis `wrangler login`. Déploiement Cloudflare Workers et Pages."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "deploy:cloudflare"
+      ],
+      "priority": "optional",
+      "category": "deploy",
+      "examples": [
+        "wrangler pages deploy dist",
+        "wrangler deploy",
+        "wrangler tail",
+        "wrangler d1 create my-database",
+        "wrangler pages domains list"
+      ]
+    },
+    {
       "id": "neonctl",
       "name": "Neon CLI",
       "command": "neonctl",
@@ -78,9 +141,10 @@
     },
     {
       "id": "linear",
-      "name": "Linear CLI (via API)",
-      "command": "curl",
+      "name": "Linear API Key",
+      "command": null,
       "check": "test -n \"$LINEAR_API_KEY\"",
+      "check_type": "config",
       "install": {
         "note": "Export LINEAR_API_KEY dans .zshrc/.bashrc. Pas de CLI officiel, utiliser curl + API GraphQL."
       },
@@ -119,11 +183,12 @@
     },
     {
       "id": "notion",
-      "name": "Notion (MCP ou API)",
-      "command": "curl",
+      "name": "Notion API Key",
+      "command": null,
       "check": "test -n \"$NOTION_API_KEY\"",
+      "check_type": "config",
       "install": {
-        "note": "Export NOTION_API_KEY. Pas de CLI officiel."
+        "note": "Export NOTION_API_KEY dans .zshrc/.bashrc. Pas de CLI officiel."
       },
       "replaces_mcp": "notion-mcp",
       "required_by": [
@@ -134,6 +199,243 @@
       "category": "project-management",
       "fallback": "mcp",
       "fallback_reason": "Pas de CLI officiel. Le MCP Notion reste plus pratique pour les opérations structurées."
+    },
+    {
+      "id": "jq",
+      "name": "jq (JSON processor)",
+      "command": "jq",
+      "check": "jq --version",
+      "install": {
+        "macos": "brew install jq",
+        "linux": "apt install jq",
+        "note": "Processeur JSON indispensable. Remplace grep/sed pour tout parsing de réponse API."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "brigitte",
+        "ranma",
+        "godspeed",
+        "picsou",
+        "seo-auditor"
+      ],
+      "priority": "recommended",
+      "category": "dev-tools",
+      "examples": [
+        "gh api repos/owner/repo/pulls | jq '[.[] | {number, title, state}]'",
+        "neonctl branches list --output json | jq '.[0].connection_string'",
+        "cat package.json | jq '.dependencies | keys[]'",
+        "curl -s api.example.com/data | jq '.items[] | select(.active == true)'"
+      ]
+    },
+    {
+      "id": "httpie",
+      "name": "HTTPie (http)",
+      "command": "http",
+      "check": "http --version",
+      "install": {
+        "macos": "brew install httpie",
+        "linux": "pip install httpie",
+        "global": "pip install httpie",
+        "note": "Alternative lisible à curl. Syntax naturelle, JSON auto-formaté, sessions persistantes."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "brigitte",
+        "ranma",
+        "ed209"
+      ],
+      "priority": "optional",
+      "category": "dev-tools",
+      "examples": [
+        "http POST api.linear.app/graphql Authorization:'Bearer $TOKEN' query='...'",
+        "http GET api.example.com/users page==1 limit==10",
+        "http --session=./session.json POST auth/login username=admin password=pass",
+        "http PUT api.example.com/items/1 name='Updated' active:=true"
+      ]
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe CLI",
+      "command": "stripe",
+      "check": "stripe --version",
+      "install": {
+        "macos": "brew install stripe/stripe-cli/stripe",
+        "linux": "curl -s https://packages.stripe.dev/api/security/keypair/stripe-cli-gpg/public | gpg --dearmor | sudo tee /usr/share/keyrings/stripe.gpg && echo 'deb [signed-by=/usr/share/keyrings/stripe.gpg] https://packages.stripe.dev/stripe-cli-mirror/debian stable main' | sudo tee -a /etc/apt/sources.list.d/stripe.list && sudo apt update && sudo apt install stripe",
+        "note": "Puis `stripe login`. Webhooks locaux, logs en temps réel, fixtures."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "picsou",
+        "marketing-maestro",
+        "ed209"
+      ],
+      "priority": "optional",
+      "category": "payments",
+      "examples": [
+        "stripe listen --forward-to localhost:3000/api/webhooks/stripe",
+        "stripe logs tail",
+        "stripe customers list --limit 10",
+        "stripe products list",
+        "stripe trigger payment_intent.succeeded",
+        "stripe fixtures --file ./fixtures/setup.json"
+      ]
+    },
+    {
+      "id": "mkcert",
+      "name": "mkcert (HTTPS local)",
+      "command": "mkcert",
+      "check": "mkcert --version",
+      "install": {
+        "macos": "brew install mkcert && mkcert -install",
+        "linux": "sudo apt install libnss3-tools && curl -L https://github.com/FiloSottile/mkcert/releases/latest/download/mkcert-linux-amd64 -o /usr/local/bin/mkcert && chmod +x /usr/local/bin/mkcert && mkcert -install",
+        "note": "Certificats TLS locaux reconnus par les navigateurs. Zero config. `mkcert -install` à faire une seule fois."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "vps:securite",
+        "vps:installateur",
+        "ed209"
+      ],
+      "priority": "optional",
+      "category": "security",
+      "examples": [
+        "mkcert -install",
+        "mkcert localhost 127.0.0.1 ::1",
+        "mkcert myapp.local '*.myapp.local'",
+        "mkcert -cert-file cert.pem -key-file key.pem localhost"
+      ]
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase CLI",
+      "command": "supabase",
+      "check": "supabase --version",
+      "install": {
+        "macos": "brew install supabase/tap/supabase",
+        "global": "npm i -g supabase",
+        "note": "Puis `supabase login`. DB locale, migrations, types TypeScript, edge functions."
+      },
+      "replaces_mcp": "supabase-mcp (partiel)",
+      "required_by": [
+        "deploy:supabase (futur)",
+        "picsou",
+        "ranma",
+        "bruce"
+      ],
+      "priority": "recommended",
+      "category": "database",
+      "examples": [
+        "supabase init",
+        "supabase start",
+        "supabase db push",
+        "supabase db pull",
+        "supabase gen types typescript --local > types/supabase.ts",
+        "supabase functions deploy my-function",
+        "supabase migration new add_users_table"
+      ]
+    },
+    {
+      "id": "fly",
+      "name": "Fly.io CLI (flyctl)",
+      "command": "fly",
+      "check": "fly version",
+      "install": {
+        "macos": "brew install flyctl",
+        "linux": "curl -L https://fly.io/install.sh | sh",
+        "note": "Puis `fly auth login`. PaaS Heroku-like, Docker natif, régions globales, Postgres managé."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "deploy:fly",
+        "picsou",
+        "blackemperor",
+        "bruce"
+      ],
+      "priority": "recommended",
+      "category": "deploy",
+      "examples": [
+        "fly deploy",
+        "fly logs --tail",
+        "fly ssh console",
+        "fly secrets set DATABASE_URL=postgres://...",
+        "fly scale count 2",
+        "fly postgres create --name myapp-db",
+        "fly status"
+      ]
+    },
+    {
+      "id": "rtk",
+      "name": "RTK (Rust Token Killer)",
+      "command": "rtk",
+      "check": "rtk --version",
+      "install": {
+        "note": "Proxy CLI transparent — réécrit automatiquement les commandes via le hook Claude Code pour économiser 60-90% de tokens. Vérifier la documentation interne. ⚠️ Collision de nom avec reachingforthejack/rtk (Rust Type Kit) : vérifier avec `rtk gain`."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "install.sh hook",
+        "all agents (transparent)"
+      ],
+      "priority": "recommended",
+      "category": "dev-tools",
+      "examples": [
+        "rtk gain",
+        "rtk gain --history",
+        "rtk discover",
+        "rtk proxy git status"
+      ]
+    },
+    {
+      "id": "wp-env",
+      "name": "wp-env (WordPress local)",
+      "command": "wp-env",
+      "check": "wp-env --version",
+      "install": {
+        "global": "npm i -g @wordpress/env",
+        "note": "Environnement WordPress local via Docker (zero-config). Requis: Docker."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "analyze:wordpress (futur)",
+        "vps:installateur"
+      ],
+      "priority": "optional",
+      "category": "cms",
+      "examples": [
+        "wp-env start",
+        "wp-env stop",
+        "wp-env run cli wp plugin list",
+        "wp-env destroy"
+      ]
+    },
+    {
+      "id": "wp-cli",
+      "name": "WP-CLI (WordPress)",
+      "command": "wp",
+      "check": "wp --version",
+      "install": {
+        "macos": "brew install wp-cli",
+        "linux": "curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar && chmod +x wp-cli.phar && sudo mv wp-cli.phar /usr/local/bin/wp",
+        "note": "CLI officiel WordPress. Requis dans le répertoire du projet WordPress (où se trouve wp-config.php)."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "ranma",
+        "analyze:wordpress (futur)",
+        "vps:installateur"
+      ],
+      "priority": "optional",
+      "category": "cms",
+      "examples": [
+        "wp core version",
+        "wp plugin list --status=active",
+        "wp theme list",
+        "wp option get siteurl",
+        "wp db export backup.sql",
+        "wp cache flush",
+        "wp cron run --due-now",
+        "wp search-replace 'http://old.com' 'https://new.com' --dry-run"
+      ]
     },
     {
       "id": "gws",
@@ -186,6 +488,31 @@
       ],
       "priority": "optional",
       "category": "infra"
+    },
+    {
+      "id": "composer",
+      "name": "Composer (PHP)",
+      "command": "composer",
+      "check": "composer --version",
+      "install": {
+        "macos": "brew install composer",
+        "linux": "curl -sS https://getcomposer.org/installer | php && sudo mv composer.phar /usr/local/bin/composer",
+        "note": "Gestionnaire de dépendances PHP. Prérequis pour SPIP-Cli et le développement WordPress/plugins."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "spip (install)",
+        "ranma",
+        "vps:installateur"
+      ],
+      "priority": "recommended",
+      "category": "cms",
+      "examples": [
+        "composer install",
+        "composer update",
+        "composer require vendor/package",
+        "composer dump-autoload"
+      ]
     },
     {
       "id": "spip",
@@ -363,8 +690,7 @@
       "command": "gemini",
       "check": "gemini --version",
       "install": {
-        "macos": "brew install gemini-cli",
-        "global": "npm i -g @anthropic-ai/gemini-cli",
+        "global": "npm i -g @google/gemini-cli",
         "note": "Gemini CLI par Google. Agent concurrent, utile pour validation croisée multi-model."
       },
       "replaces_mcp": null,

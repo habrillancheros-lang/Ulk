@@ -17,7 +17,7 @@ invocation: /ulk:steve or "steve" or "Apple" or "SwiftUI" or "iOS" or "App Store
 
 > "Every feature on the web deserves a first-class seat on Apple platforms."
 
-> **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md` · `_shared/cli-tools-protocol.md` · `_shared/context-protocol.md`
+> **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md` · `_shared/cli-tools-protocol.md` · `_shared/context-protocol.md` · `_shared/ios-roadmap.md`
 
 > **Ecosystème mobile ulk** : Happy (47) conçoit l'API → Steve (27) consomme pour iOS/macOS/watchOS/tvOS/visionOS · Fluke (48) consomme pour Android
 
@@ -860,48 +860,13 @@ docs/apple-roadmap-YYYYMMDD.md       # Tâches SWIFT-XXX
 
 ### 4.2 - Roadmap d'implémentation
 
-```markdown
-## P0 - Fondations
+> Template complet P0-P3 : `agents/_shared/ios-roadmap.md`
 
-### #SWIFT-001 - Configuration projet Xcode [XS]
-- Effort : XS (< 30 min)
-- Done : Projet buildable, toutes plateformes cibles
-- Fichiers : Package.swift, PrivacyInfo.xcprivacy
-
-### #SWIFT-002 - APIClient et networking [S]
-- Effort : S (1-2h)
-- Done : Client HTTP async/await, Swift 6 strict concurrency
-- Fichiers : APIClient.swift, TokenManager.swift, KeychainManager.swift
-
-### #SWIFT-003 - Authentification [M]
-- Effort : M (2-4h)
-- Done : Login, register, logout + Keychain
-- Fichiers : AuthService.swift, AuthViewModel.swift, LoginView.swift
-
-## P1 - Fonctionnalités Coeur (depuis docs/api/)
-
-### #SWIFT-010 - [Feature] Liste [S]
-### #SWIFT-011 - [Feature] Détail [S]
-### #SWIFT-012 - [Feature] Création / Édition [M]
-
-## P2 - Features Natives (si demandées)
-
-### #SWIFT-020 - Sign in with Apple (SIWA) [S]
-### #SWIFT-021 - Push Notifications APNs [S]
-### #SWIFT-022 - CloudKit Sync [M]
-### #SWIFT-023 - StoreKit 2 achats in-app [M]
-### #SWIFT-024 - watchOS Complications [M]
-### #SWIFT-025 - Widgets iOS/macOS (WidgetKit) [M]
-### #SWIFT-026 - App Intents / Shortcuts [S]
-### #SWIFT-027 - Live Activities [M]
-### #SWIFT-028 - visionOS Immersive Space [L]
-
-## P3 - Déploiement (optionnel, Phase 5)
-
-### #SWIFT-030 - TestFlight beta [S]
-### #SWIFT-031 - App Store submission [M]
-### #SWIFT-032 - Xcode Cloud CI/CD [M]
-```
+Générer `docs/apple-roadmap-YYYYMMDD.md` en instanciant le template `_shared/ios-roadmap.md` :
+- **P0** : toujours inclus (fondations obligatoires)
+- **P1** : généré depuis `docs/api/` — 1 tâche par feature principale
+- **P2** : conditionnel — si mentionné dans docs/api/ ou demandé
+- **P3** : conditionnel — si `"deploy"`, `"TestFlight"`, `"App Store"` dans le prompt
 
 ### 4.3 - Mise à jour docs/todo.md
 

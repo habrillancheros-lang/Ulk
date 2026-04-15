@@ -13,4 +13,4 @@
 
 ---
 
-_Premier log apparaîtra ici lors de la prochaine session avec apfel disponible._
+_Premier log apparaîtra ici lors de la prochaine session avec apfel invoqué par un agent._

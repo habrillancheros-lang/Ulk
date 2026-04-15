@@ -2,7 +2,7 @@
 kanban-plugin: board
 project: ulk — AI Development Toolkit
 version: "4.1.0"
-updated: 2026-04-14
+updated: 2026-04-15
 enriched: 2026-04-03
 generated-by: shuri (mode=todo)
 spec: docs/spec.md
@@ -10,8 +10,40 @@ spec: docs/spec.md
 
 ## Backlog
 
+### Epic : Installateur CLI Intelligent (Astride Edition)
+
+- [x] #ULK-102 [P1] ASCII banner au démarrage — logo ulk box-drawing + version + tagline, gum si disponible, fallback ANSI pur, respect `NO_COLOR` #install #epic-cli #ux #effort-XS <!--done:2026-04-16-->
+- [x] #ULK-103 [P1] gum spin en dehors du wizard — compilation agents avec spinner même en mode non-interactif si gum disponible #install #epic-cli #ux #effort-XS <!--done:2026-04-16-->
+- [x] #ULK-104 [P1] Résumé final gum box — `gum style --border rounded` : agents/skills/modules actifs + hints CLIs ; fallback box-drawing Unicode ASCII #install #epic-cli #ux #effort-S <!--done:2026-04-16-->
+- [x] #ULK-105 [P2] `install.sh --status` — health check instantané : table gum agents/skills/version + CLIs recommandés manquants, sans réinstaller #install #epic-cli #ux #effort-M <!--done:2026-04-16-->
+- [ ] #ULK-097 [P2] Smart detection — `--install-deps` analyse `package.json`, `Dockerfile`, `go.mod` etc. pour recommander uniquement les CLIs réellement utilisés par le projet #install #epic-cli #effort-M
+- [ ] #ULK-098 [P2] Impact reporting — `check-tools.py --impact` affiche quels agents sont débloqués/dégradés par chaque CLI manquant (lecture de `tools:` frontmatter) #install #epic-cli #effort-M
+- [ ] #ULK-099 [P3] Usage telemetry locale — tracker quels CLIs sont effectivement invoqués via les hooks, rapport via `rtk gain`-style analytics #install #epic-cli #effort-L
+- [ ] #ULK-100 [P3] Graceful config updates — backup automatique des configs modifiées avant overwrite (`settings.json`, `CLAUDE.md`), diff affiché, confirmation si divergence #install #epic-cli #effort-M
+- [ ] #ULK-101 [P3] `check-tools.sh` wrapper — script shell léger qui appelle `check-tools.py` sans dépendre de l'utilisateur sachant que c'est du Python #install #epic-cli #effort-XS
+
+### Backlog général
+
+- [ ] #ULK-070 [P3] Déplacer Ranma (31) de `specials/` vers `frontend/` — meilleur classement thématique #refacto #effort-XS
+- [ ] #ULK-071 [P3] Déplacer Agamotto (17) de `specials/` vers `docs/` — agent de reverse doc design system #refacto #effort-XS
+- [ ] #ULK-072 [P3] Définir politique d'acceptation `specials/` — auditer à chaque ajout d'agent, créer la catégorie manquante si agent y reste >2 versions #governance #effort-XS
+- [ ] #ULK-073 [P3] Archiver artefacts VPS — supprimer ou déplacer `COHERENCE_REPORT.md`, `CORRECTIONS_APPLIQUEES.md`, `TEMPLATE_CORRECTIONS.md` de `agents/vps/` #cleanup #effort-XS
+- [ ] #ULK-081 [P3] Créer profils d'installation `--profile web|ios|mobile|full` dans install.sh — évite de bundler 7 skills Swift par défaut sur un projet React #skills #governance #effort-M
+- [ ] #ULK-082 [P3] Créer `tools/check-skills-update.sh` — compare les versions skills installées aux sources community (Figma, Swift, Flutter), lanceable en CI hebdomadaire #skills #quality #effort-S
+- [ ] #ULK-083 [P3] Documenter ownership des skills community — qui met à jour quand l'API Figma change / Swift 7 sort / OWASP révise son Top 10. "Communauté" n'est pas une assignation #skills #governance #effort-XS
+- [ ] #ULK-084 [P3] Ajouter `source-url:` + `source-version:` dans les SKILL.md community (figma/, swift/, flutter/) — traçabilité + détection staleness #skills #quality #effort-XS
+- [ ] #ULK-085 [P3] Évaluer bundling par défaut des 4 skills a11y RAWeb/RAAM — elles sont opt-in alors que les 7 skills Swift sont bundlées ; inverser si l'audience principale est web #skills #governance #effort-XS
 
 ## Todo
+
+- [x] #ULK-074 [P1] Résoudre le paradoxe apfel/CONTEXTE PROJET — documenter dans `_shared/apfel-protocol.md` + créer le pattern "Phase 0.5" : invocations apfel sur fichiers modifiés (`git diff --name-only`) même quand Phase 1 est sautée #apfel #quality #effort-S <!--done:2026-04-15-->
+- [x] #ULK-075 [P1] Valider le flow apfel end-to-end — tester une vraie session 2b3 ou godspeed avec apfel disponible, vérifier que `docs/apfel-report.md` est bien appendé #apfel #quality #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-076 [P1] Renforcer détection apfel — remplacer `command -v apfel` par un test de validation réelle (`apfel -q "ok"`) dans les 10 agents intégrés #apfel #quality #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-077 [P2] Intégrer apfel dans les 3 auditors manquants (a11y-auditor, perf-auditor, seo-auditor) — classification Phase 1 : type de composant, métriques config, métadonnées SEO. Pattern identique aux auditors existants #apfel #effort-S <!--done:2026-04-15-->
+- [x] #ULK-078 [P2] Intégrer apfel dans les 5 agents analyze/ (next, astro, nuxt, spip, swiftui) — extraction frontmatter / classification stack au démarrage #apfel #effort-S <!--done:2026-04-15-->
+- [x] #ULK-079 [P2] Intégrer apfel dans brigitte (24) — résumé docs avant sync Notion/Linear (tâche mécanique, ~300 tokens/doc) #apfel #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-080 [P2] Corriger robocop (11) — limiter apfel à la classification (ce fichier est-il pertinent ?), retirer `"identify any obvious errors"` qui nécessite du raisonnement Claude #apfel #quality #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-066 [P2] Extraire `reverse-doc-base.md` — factoriser 60-70% de duplication entre Strange (16) et Agamotto (17) dans `_shared/reverse-doc-base.md`. Gain : ~400 lignes #refacto #effort-M <!--done:2026-04-15-->
 
 
 ## In Progress
@@ -23,6 +55,29 @@ spec: docs/spec.md
 
 ## Done
 
+### Epic : Installateur CLI Intelligent (Astride Edition)
+
+- [x] #ULK-091 [P1] Registry v2.3 — fix Linear/Notion `check_type: "config"`, fix Gemini CLI package `@google/gemini-cli`, ajout tier `essential` (node, python3, claude) #install #epic-cli #effort-S <!--done:2026-04-15-->
+- [x] #ULK-092 [P1] Rewrite `check-tools.py` — output groupé par priorité, flag `--missing-recommended`, exit code 1 si essentiels manquants, affichage contextuel (non configuré vs non installé) #install #epic-cli #effort-M <!--done:2026-04-15-->
+- [x] #ULK-093 [P1] `install.sh --install-deps` — installation automatique des CLIs essentiels/recommandés via brew/npm, détection OS, support `--dry-run`, hint post-install #install #epic-cli #effort-M <!--done:2026-04-15-->
+- [x] #ULK-094 [P2] +15 CLIs au registry — rtk, wrangler, wp-cli, wp-env, composer, jq, httpie, stripe, mkcert, supabase, fly + catégories (cms, dev-tools, payments, security) #install #epic-cli #effort-S <!--done:2026-04-15-->
+- [x] #ULK-095 [P2] Intégration agents — stack-detection.md (jq, supabase, stripe, fly), picsou (CLIs deploy), brigitte (jq), securite (mkcert), marketing-maestro (stripe) #install #epic-cli #effort-M <!--done:2026-04-15-->
+- [x] #ULK-096 [P2] Nouvel agent `deploy/fly.md` — déploiement Fly.io, detection Dockerfile/fly.toml, secrets, postgres, scaling multi-région #install #epic-cli #effort-S <!--done:2026-04-15-->
+
+### Done général
+
+- [x] #ULK-065 [P2] Décomposer Lovecraft (47) — `_shared/vault-harmonize.md` + `_shared/vault-memory.md` créés ; agent réduit de 1 357 → ~270 lignes (-80%) #refacto #effort-M <!--done:2026-04-15-->
+- [x] #ULK-069 [P2] Extraire spec `.pen` de pencil-generator (06) — `_shared/pencil-spec.md` créé (~220 lignes), agent réduit de 940 → 430 lignes (-54%) #refacto #effort-S <!--done:2026-04-15-->
+- [x] #ULK-068 [P2] Externaliser roadmap iOS de Steve (27) — `_shared/ios-roadmap.md` créé (P0-P3), Steve orchestre, Phase 4.2 réduite de ~42 lignes à 6 #refacto #effort-S <!--done:2026-04-15-->
+- [x] #ULK-064 [P2] Migrer "Règles et Démarrage" vers extends — supprimé `Langue: Tout en français` + `Idempotent` dupliqués dans 6 agents (task-runner, shuri, friday, vision, strange, bifrost) #refacto #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-062 [P2] Enrichir `auditor-base.md` — ajout template Mode orchestré, table FOCUS PRE-RELEASE, patron Règles et Démarrage #refacto #effort-S <!--done:2026-04-15-->
+- [x] #ULK-063 [P2] Comprimer "Mode orchestré" dans 06-a11y, 07-perf, 32-seo — 7 lignes → 2 lignes avec référence auditor-base.md #refacto #effort-S <!--done:2026-04-15-->
+- [x] #ULK-067 [P2] Réduire 2b3 (08) — phases 4, 4.5, 5.5, 5.6, 5.7 compressées ; Phase 3 corrigée pour format Monoboard Kanban (déplacement → Done vs cochage) #refacto #effort-S <!--done:2026-04-15-->
+- [x] #ULK-086 [P2] Fixer `cmd_uninstall()` — ajout suppression `context-audit`, memory-loop hooks, Agent Teams flag #install #quality #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-087 [P2] Fixer `cmd_verify()` — comptage toutes familles skills (community + ulk) + vérification Node.js et Claude CLI #install #quality #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-088 [P2] Remplacer `_has_explicit_opts()` — 8 conditions `||` au lieu de la concaténation fragile de 8 "false" #install #quality #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-089 [P2] Memory loop install — merge automatique dans settings.json via python3 au lieu du faux `✓` avec merge manuel #install #ux #effort-S <!--done:2026-04-15-->
+- [x] #ULK-090 [P2] Version pinning `install-remote.sh` — `--version` flag, résolution latest release via GitHub API, `set -euo pipefail` #install #quality #effort-XS <!--done:2026-04-15-->
 - [x] #ULK-057 [P1] Durcir install.sh — `set -euo pipefail` (était `set -e` seul) #quality #effort-XS <!--done:2026-04-14-->
 - [x] #ULK-058 [P2] Remplacer `|| true` aveugles dans install.sh — ajout `warn()`, compilation agents loggée au lieu de silencieuse #quality #effort-S <!--done:2026-04-14-->
 - [x] #ULK-059 [P2] Corriger CLAUDE.md "dependency-free" → clarifier que package.json sert aux workspaces, agents sont dependency-free #docs #effort-XS <!--done:2026-04-14-->

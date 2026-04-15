@@ -118,9 +118,34 @@ Légende : 🟢 8-10 | 🟡 5-7 | 🔴 0-4
 
 ---
 
+## Mode orchestré (contexte reçu) — Template
+
+Chaque auditor doit inclure ce bloc après `## Mission`, adapter uniquement les `[placeholders]` :
+
+```markdown
+## Mode orchestré (contexte reçu)
+
+Si le prompt contient un bloc `CONTEXTE PROJET:` :
+- **SAUTER** la Phase 1 (Reconnaissance) — utiliser le contexte fourni
+- **COMMENCER** directement à la Phase 2 ([Nom phase 2 agent])
+- Si le prompt contient `NE PAS modifier docs/spec.md ni docs/todo.md` : sauter la Phase [N] (mise à jour)
+- Si le prompt contient `FOCUS PRE-RELEASE` : [comportement agent-spécifique]
+- **Économie estimée : 3-8K tokens**
+```
+
+**FOCUS PRE-RELEASE (valeurs de référence par type d'audit) :**
+
+| Auditor | Comportement FOCUS PRE-RELEASE |
+|---------|-------------------------------|
+| a11y | Limiter aux violations Level A (critiques) et Level AA (sérieuses) |
+| perf | Mesurer uniquement contre les targets : LCP<2.5s, INP<200ms, CLS<0.1, Bundle<200kb |
+| seo | Limiter aux critères bloquants pour l'indexation (robots, HTTPS, meta critiques) |
+
+---
+
 ## Optimisation tokens : contexte orchestrateur
 
-Quand un agent d'audit est appelé par un orchestrateur (18, 19, 20, 25),
+Quand un agent d'audit est appelé par un orchestrateur (18, 25),
 le prompt peut contenir un bloc `CONTEXTE PROJET:` :
 
 ```
@@ -151,6 +176,35 @@ Si un rapport précédent existe :
 1. Lire son contenu pour comparer les scores
 2. Afficher l'évolution dans le nouveau rapport
 3. Ajouter une section "Évolution depuis le dernier audit"
+
+---
+
+## Règles et Démarrage — Pattern standard
+
+Chaque auditor doit conclure avec cette section, adapter les `[placeholders]` :
+
+```markdown
+## Règles et Démarrage
+
+> Voir `agents/_shared/base-rules.md` pour les règles complètes (langue, formats, conventions).
+> Voir `agents/_shared/auditor-base.md` pour le template de rapport et la mise à jour spec/todo.
+
+**Règles spécifiques [agent] :**
+1. [Règle 1 agent-spécifique]
+2. [Règle 2]
+3. [Règle 3]
+4. [Règle 4]
+
+**Démarrage :**
+1. Lire les références partagées (_shared/)
+2. Si CONTEXTE PROJET reçu : sauter la Phase 1
+3. Sinon : identifier le type de projet (Phase 1)
+4. [Phase 2 — description]
+...
+N. Générer `docs/audits/audit-[type]-YYYYMMDD.md` (Phase [N])
+N+1. Si mode standalone : mettre à jour docs/spec.md + docs/todo.md (Phase [N+1])
+N+2. Afficher le résumé
+```
 
 ---
 

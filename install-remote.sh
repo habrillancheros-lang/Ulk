@@ -4,12 +4,38 @@
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash
 #   curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash -s -- --with-teams
+#   curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash -s -- --version 4.1.0
 
-set -e
+set -euo pipefail
 
 REPO="izo/ulk"
-BRANCH="main"
+VERSION=""
 TMP_DIR=$(mktemp -d)
+
+# Parse --version flag (consumed here, remaining args forwarded to install.sh)
+FORWARD_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --version) VERSION="$2"; shift ;;
+    --version=*) VERSION="${1#--version=}" ;;
+    *) FORWARD_ARGS+=("$1") ;;
+  esac
+  shift
+done
+
+# Resolve version: explicit > latest release > fallback to main
+if [ -z "$VERSION" ]; then
+  VERSION="$(curl -sL "https://api.github.com/repos/$REPO/releases/latest" \
+    | grep -oE '"tag_name":\s*"v?[^"]*"' | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)"
+fi
+
+if [ -n "$VERSION" ]; then
+  BRANCH="v${VERSION}"
+  EXTRACT_DIR="ulk-${VERSION}"
+else
+  BRANCH="main"
+  EXTRACT_DIR="ulk-main"
+fi
 
 cleanup() { rm -rf "$TMP_DIR"; }
 trap cleanup EXIT
@@ -23,19 +49,19 @@ fi
 
 echo
 printf "  ${C}${B}ulk${NC}  ${D}— AI Development Toolkit${NC}\n"
-printf "  ${D}source: github.com/%s${NC}\n" "$REPO"
+printf "  ${D}source: github.com/%s  ref: %s${NC}\n" "$REPO" "$BRANCH"
 echo
 
 # Download sources
 printf "  ${D}→${NC} Downloading from GitHub...\n"
-curl -sL "https://github.com/$REPO/archive/$BRANCH.tar.gz" | tar xz -C "$TMP_DIR"
-SOURCE_DIR="$TMP_DIR/ulk-$BRANCH"
+curl -sfL "https://github.com/$REPO/archive/$BRANCH.tar.gz" | tar xz -C "$TMP_DIR"
+SOURCE_DIR="$TMP_DIR/$EXTRACT_DIR"
 
 if [ ! -d "$SOURCE_DIR/commands" ]; then
-  printf "  ✗ Failed to extract repository\n" >&2
+  printf "  ✗ Failed to extract repository (ref: %s)\n" "$BRANCH" >&2
   exit 1
 fi
 printf "  ${G}✓${NC} Sources downloaded\n\n"
 
 # Run install.sh from extracted sources
-exec bash "$SOURCE_DIR/install.sh" "$@"
+exec bash "$SOURCE_DIR/install.sh" "${FORWARD_ARGS[@]}"

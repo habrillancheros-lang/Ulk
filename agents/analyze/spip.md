@@ -26,7 +26,23 @@ Analyser exhaustivement un projet SPIP pour inventorier les squelettes, optimise
 
 ## Phase 1 : Détection de la stack
 
+### 1.0 — Détection apfel
+
+```bash
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — extraction effectuée par Claude (macOS 26+ requis)`
+
 ### 1.1 - Version et configuration
+
+**Classification** : Si `APFEL=yes` et `ecrire/inc_version.php` présent et < 200 lignes :
+```bash
+echo "🍏 → classification version SPIP (inc_version.php)"
+apfel -q -f "ecrire/inc_version.php" "what SPIP version is declared? One line answer: version number only."
+# Log : "classification version SPIP|ecrire/inc_version.php|~100"
+```
+Sinon : analyser directement.
 
 ```bash
 # Version SPIP

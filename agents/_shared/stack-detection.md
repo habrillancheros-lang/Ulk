@@ -8,6 +8,13 @@
 ## Commandes de détection
 
 ```bash
+# === Extraction JSON (si jq disponible) ===
+if command -v jq >/dev/null 2>&1; then
+  jq -r '[.dependencies, .devDependencies] | add | keys[]' package.json 2>/dev/null
+else
+  cat package.json 2>/dev/null | grep -E '"[a-z@]' | grep -v "^{" | head -40
+fi
+
 # === Frontend ===
 cat package.json 2>/dev/null | grep -E "react|vue|svelte|angular|next|nuxt|astro"
 
@@ -34,6 +41,20 @@ cat tsconfig.json 2>/dev/null
 
 # === Base de données / ORM ===
 grep -rl "prisma\|typeorm\|mongoose\|sequelize\|drizzle\|eloquent" package.json composer.json 2>/dev/null
+
+# === BaaS / Hosted DB ===
+grep -rl "supabase\|createClient" package.json 2>/dev/null && echo "baas:supabase"
+test -f supabase/config.toml && echo "supabase:local-configured"
+grep -rl "neon\|@neondatabase" package.json 2>/dev/null && echo "db:neon"
+grep -rl "turso\|@libsql" package.json 2>/dev/null && echo "db:turso"
+
+# === Paiements ===
+grep -rl "stripe" package.json 2>/dev/null && echo "payments:stripe"
+
+# === Deploy / Infra ===
+test -f fly.toml && echo "deploy:fly"
+test -f supabase/config.toml && echo "infra:supabase-local"
+command -v fly >/dev/null 2>&1 && fly status 2>/dev/null | head -3
 
 # === CI/CD ===
 ls .github/workflows/*.yml 2>/dev/null

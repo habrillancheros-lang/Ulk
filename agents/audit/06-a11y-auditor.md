@@ -22,18 +22,29 @@ Analyser exhaustivement l'accessibilité du projet, identifier les violations WC
 
 ## Mode orchestré (contexte reçu)
 
-Si le prompt contient un bloc `CONTEXTE PROJET:` :
-- **SAUTER** la Phase 1 (Reconnaissance) — utiliser le contexte fourni
-- **COMMENCER** directement à la Phase 2 (Audit automatisé)
-- Si le prompt contient `NE PAS modifier docs/spec.md ni docs/todo.md` : sauter la Phase 7
-- Si le prompt contient `FOCUS PRE-RELEASE` : se limiter aux violations critiques (Level A) et sérieuses (Level AA)
-- **Économie estimée : 3-8K tokens**
+> Protocole général : `agents/_shared/auditor-base.md`. COMMENCER à la Phase 2 (Audit automatisé). Si `NE PAS modifier` : sauter Phase 7. Si `FOCUS PRE-RELEASE` : violations Level A (critiques) et Level AA (sérieuses) uniquement.
 
 ---
 
 ## Phase 1 : Reconnaissance
 
+### 1.0 — Détection apfel
+
+```bash
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — classification effectuée par Claude (macOS 26+ requis)`
+
 ### 1.1 - Identifier le type de projet
+
+**Classification** : Si `APFEL=yes` et `package.json` présent et < 200 lignes :
+```bash
+echo "🍏 → classification stack a11y (package.json)"
+apfel -q -f "package.json" "what frontend framework is used? (React/Vue/Svelte/Angular/Next/Nuxt/Astro/Vanilla). One word answer."
+# Log : "classification stack a11y|package.json|~200"
+```
+Sinon : analyser directement.
 
 ```bash
 # Frontend framework

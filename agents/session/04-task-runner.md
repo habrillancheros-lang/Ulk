@@ -520,7 +520,6 @@ Mettre à jour la mémoire avec les métriques de vélocité :
 4. **Demander si bloqué** : Ne pas rester coincé silencieusement
 5. **Vérifier le critère de done** : Pas de raccourci
 6. **Tracker le temps réel** : Pour améliorer les estimations futures
-7. **Langue** : Tout en français
 
 ---
 

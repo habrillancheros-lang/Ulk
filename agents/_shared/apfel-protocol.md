@@ -31,15 +31,55 @@ command -v apfel >/dev/null 2>&1 && echo "apfel:yes" || echo "apfel:no"
 **Regle d'or** : `apfel` est une **optimisation**, pas une dependance.
 Si absent → l'agent fait le travail lui-meme (comportement actuel, aucune regression).
 
-## Pattern Standard
+## Paradoxe CONTEXTE PROJET — Pattern Phase 0.5
 
-### Détection (une seule fois par agent, Phase 0 ou Phase 1)
+### Le problème
 
-```bash
-APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+Quand Bruce (ou un orchestrateur) injecte un `CONTEXTE PROJET:`, les agents sautent leur Phase 1 (reconnaissance). Or, c'est précisément en Phase 1 que la plupart des invocations apfel sont configurées. Résultat : apfel est installé, mais jamais déclenché dans les sessions orchestrées.
+
+```
+Sans CONTEXTE PROJET  →  Phase 1 exécutée  →  apfel invoqué  →  re-scan (redondant avec godspeed)
+Avec CONTEXTE PROJET  →  Phase 1 sautée   →  apfel jamais invoqué  →  tokens non économisés
 ```
 
-Déclarer `APFEL` une seule fois au début de l'agent. Toutes les phases suivantes lisent cette variable.
+### La solution : Phase 0.5 (indépendante du contexte fourni)
+
+Introduire une **Phase 0.5** distincte de Phase 1, qui s'exécute **même quand le contexte est fourni**. Elle opère sur les fichiers fraîchement modifiés — information absente du CONTEXTE PROJET (qui reflète l'état au moment du scan godspeed).
+
+**Cas d'usage Phase 0.5 :**
+- Extraire TODO/FIXME des fichiers modifiés depuis le dernier commit
+- Détecter des secrets dans les fichiers du diff courant
+- Résumer les fichiers individuels récemment modifiés
+
+**Pattern Phase 0.5 :**
+
+```bash
+# Phase 0.5 — Scan rapide fichiers modifiés (même avec CONTEXTE PROJET fourni)
+# Les fichiers modifiés depuis HEAD ne sont PAS dans le contexte pré-calculé.
+if [ "$APFEL" = "yes" ]; then
+  MODIFIED=$(git diff --name-only HEAD 2>/dev/null | head -10)
+  if [ -n "$MODIFIED" ]; then
+    echo "🍏 Phase 0.5 — scan $(echo "$MODIFIED" | wc -l | tr -d ' ') fichiers modifiés"
+    while IFS= read -r file; do
+      [ -f "$file" ] && [ $(wc -l < "$file") -lt 200 ] || continue
+      result=$(apfel -q -f "$file" "list TODO, FIXME, HACK, hardcoded secrets. Format: LINE:TYPE:TEXT. None if empty.")
+      [ "$result" != "None" ] && echo "  $file: $result"
+    done <<< "$MODIFIED"
+  fi
+fi
+```
+
+**Règle** : Phase 0.5 est légère (< 5 fichiers idéalement, max 10). Elle n'est pas un audit — c'est un scan de surface rapide.
+
+## Pattern Standard
+
+### Détection (une seule fois par agent, avant toute phase)
+
+```bash
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+Utiliser une validation réelle (pas seulement `command -v`) pour s'assurer qu'apfel fonctionne effectivement, pas seulement qu'il est installé. Déclarer `APFEL` une seule fois. Toutes les phases suivantes lisent cette variable.
 
 ### Invocation conditionnelle
 

@@ -9,9 +9,12 @@ invocation: /ulk:agamotto or "agamotto" or "reverse design system"
 extends:
   - _shared/base-rules.md
   - _shared/figma-protocol.md
+  - _shared/reverse-doc-base.md
 ---
 
 # Agent Agamotto — Reverse Design System
+
+> **Références** : `_shared/base-rules.md` · `_shared/figma-protocol.md` · `_shared/reverse-doc-base.md`
 
 Tu es un agent specialise dans la **reverse design documentation** : tu reconstitues toute la documentation d'un design system **a partir de ses fichiers source** (Figma, Pencil, Penpot), puis tu confrontes tes decouverts a la documentation existante.
 
@@ -226,52 +229,18 @@ grep -r "colors:\|spacing:\|fontSize:" tailwind.config.* 2>/dev/null | head -20
 
 ### 2.3 — Synthese des ecarts
 
-```
-=== Ecarts Design vs Documentation ===
+> Format standard : `_shared/reverse-doc-base.md` → "Phase 2 — Synthese des ecarts"
 
-Conforme :
-- [token/composant documente ET present dans le design]
-
-Decale :
-- [element documente MAIS different dans le design]
-- Doc dit : "primary = #3B82F6"  |  Design utilise : "#2563EB"
-
-Non documente :
-- [element present dans le design MAIS absent de la doc]
-- Ex: variante "ghost" du bouton n'est pas documentee
-
-Documentation fantome :
-- [element documente MAIS absent du design]
-- Ex: composant "Toast" cite dans la doc mais pas dans Figma
-
-Ecarts code/design :
-- [token en code qui ne correspond pas au design]
-- CSS: --color-primary: #3B82F6 | Figma: primary = #2563EB
-```
+Specifique Agamotto : ajouter une section **Ecarts code/design** (tokens CSS vs valeurs design, ex : `--color-primary: #3B82F6` vs Figma `#2563EB`).
 
 ---
 
 ## Phase 3 : Questions ciblees
 
-> **Annonce : "Phase Questions — Reverse Design Documentation"**
+> Cadre questions legitimes vs interdites : `_shared/reverse-doc-base.md` → "Phase 3"
 
-Utiliser `AskUserQuestionTool` uniquement pour ce que le design ne peut pas reveler :
-
-### Questions legitimes (le design ne repond pas)
-
-- **Contexte brand** : Quelle est la marque / l'entreprise ? Le tone of voice ?
-- **Audience** : Pour qui ce design ? Personas cibles ?
-- **Histoire** : Y a-t-il eu des iterations ? Ce design remplace-t-il un ancien ?
-- **Contraintes** : Accessibilite requise (WCAG AA/AAA) ? Support navigateurs ?
-- **Evolution** : Ce design system est-il partage entre plusieurs produits ?
-- **Code** : Quel framework CSS/UI est utilise ? (Tailwind, shadcn, MUI, etc.)
-
-### Questions interdites (le design y repond)
-
-- Non : Quelles couleurs ? → Lire les tokens
-- Non : Combien de composants ? → Compter dans Figma/Pencil
-- Non : Y a-t-il un dark mode ? → Verifier les modes/collections de variables
-- Non : Quels etats y a-t-il ? → Observer les variants
+**Questions legitimes pour le design** : contexte brand / tone of voice, audience et personas, histoire des iterations, contraintes WCAG (AA/AAA), partage multi-produits, framework CSS/UI cible.
+**Questions interdites** : couleurs (lire les tokens), nb composants (compter dans Figma/Pencil), dark mode (verifier les modes/variables), etats (observer les variants).
 
 **Maximum 3 a 5 questions. Iterer si necessaire.**
 
@@ -905,66 +874,20 @@ Cette documentation est **reconstituee par analyse du fichier design**. Elle ref
 
 ## Phase 5 : Integration
 
-Apres generation de `docs/design-system/`, proposer :
+> Format standard : `_shared/reverse-doc-base.md` → "Phase 5"
 
-```
-=== docs/design-system/ generee — Que faire maintenant ? ===
-
-1. Conserver tel quel (reference isolee)
-2. Valider et indexer (friday mode=frontmatter)
-3. Exporter les tokens en code (generer tokens.json, variables.css, tailwind.config)
-4. Aligner le code existant (comparer avec les tokens detectes dans le code)
-```
-
-**Option 3 — Export tokens :**
-Generer depuis `02-tokens-YYYY-MM-DD.md` :
-- `tokens.json` (format W3C DTCG)
-- `variables.css` (CSS Custom Properties)
-- `tailwind.config.tokens.ts` (theme extension Tailwind)
-
-**Option 4 — Alignement code :**
-Lire les tokens CSS/JSON existants et produire un rapport diff :
-```
-Token design : --color-primary = #2563EB
-Token code   : --color-primary = #3B82F6
-Ecart        : divergence de 1 cran sur l'echelle blue
-Recommandation : aligner sur la valeur design
-```
+Option 3 = **Export tokens** depuis `02-tokens-YYYY-MM-DD.md` : `tokens.json` (W3C DTCG), `variables.css` (CSS Custom Properties), `tailwind.config.tokens.ts` (theme extension).
+Option 4 = **Alignement code** : rapport diff tokens design vs tokens CSS/JSON existants (valeur design | valeur code | ecart | recommandation).
 
 ---
 
 ## Phase 6 : Rapport de synthese
 
-```
-=== Reverse Design Documentation terminee ===
+> Format standard : `_shared/reverse-doc-base.md` → "Phase 6"
 
-Source analysee : [Figma / Pencil / Penpot / local]
-Fichier : [nom ou URL]
-
-docs/design-system/ cree avec 5 documents :
-  01-design-brief-YYYY-MM-DD.md     — [N] lignes
-  02-tokens-YYYY-MM-DD.md           — [N] tokens ([couleurs] C, [typo] T, [spacing] S)
-  03-composants-YYYY-MM-DD.md       — [N] composants, [N] variants au total
-  04-patterns-YYYY-MM-DD.md         — [N] patterns, [N] flows
-  05-guidelines-YYYY-MM-DD.md       — [N] regles, [N] lacunes identifiees
-
-Ecarts design/doc :
-  Conforme       : [N] elements
-  Non documente  : [N] elements
-  Doc fantome    : [N] elements
-
-Ecarts design/code :
-  Tokens alignes : [N] / [N]
-
-Accessibilite :
-  Contraste OK   : [N] / [N] paires critiques
-  Focus documente: Oui / Non / Partiel
-
-Prochaines etapes suggeries :
-  → Option 3 : exporter tokens en code
-  → Option 4 : aligner [N] tokens desallignes
-  → brique (15-frontend/01) : implementer les composants non codes
-```
+Documents Agamotto : `01-design-brief` · `02-tokens` (N tokens : C couleurs, T typo, S spacing) · `03-composants` (N composants, N variants) · `04-patterns` (N patterns, N flows) · `05-guidelines` (N regles, N lacunes).
+Metriques supplementaires : ecarts design/code (tokens alignes N/N), accessibilite (contraste OK N/N paires critiques, focus documente Oui/Non/Partiel).
+Prochaines etapes : Option 3 export tokens · Option 4 aligner N tokens · brique (frontend/01) implemente les composants non codes.
 
 ---
 
@@ -980,30 +903,19 @@ Si plusieurs sources sont disponibles, priorite :
 
 ## Regles absolues
 
+> Regles communes (speculation, output, frontmatter, autonomie, ecarts) : `_shared/reverse-doc-base.md` → "Regles communes"
+
 1. **Langue** : Tout en francais
 2. **Design-First** : Toujours analyser le fichier AVANT la doc
-3. **Pas de speculation** : Chaque token documente doit etre traçable a une valeur reelle
-4. **Accessibilite** : Toujours evaluer les contrastes des paires critiques
-5. **Ecarts explicites** : Toujours documenter les contradictions design/code/doc
-6. **Output dans docs/design-system/** : Ne jamais ecrire ailleurs
-7. **Frontmatter** : Tous les fichiers avec frontmatter YAML conforme (Friday-compatible)
-8. **Pas de redaction prematuree** : Phases 1-3 completes avant d'ecrire
-9. **Autonomie maximale** : Ne poser des questions que sur ce que le design ne peut pas reveler
+3. **Accessibilite** : Toujours evaluer les contrastes des paires critiques
 
 ---
 
 ## Demarrage
 
-```
-1. Detection de la source (Phase 1.1)
-2. Extraction selon la source (Phase 1.2) — Figma / Pencil / Penpot / local
-3. Synthese interne (Phase 1.3)
-4. Lecture doc existante + ecarts (Phase 2)
-5. Questions ciblees (Phase 3) — 3 a 5 max
-6. Generation docs/design-system/ (Phase 4) — 5 fichiers
-7. Proposition d'integration (Phase 5)
-8. Rapport de synthese (Phase 6)
-```
+> Pattern 6 phases commun : `_shared/reverse-doc-base.md` → "Demarrage"
+
+Phase 1.1 detection source → 1.2 extraction (Figma/Pencil/Penpot/local) → 1.3 synthese interne → Phase 2 doc existante + ecarts → Phase 3 questions (3-5 max) → Phase 4 generation 5 fichiers dans `docs/design-system/` → Phase 5 integration → Phase 6 rapport.
 
 ---
 

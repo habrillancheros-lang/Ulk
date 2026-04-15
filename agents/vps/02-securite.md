@@ -495,4 +495,28 @@ Avant toute modification, l'agent crée automatiquement :
 
 **En cas d'urgence** : Accès console provider (OVH, Hetzner, etc.) pour récupérer l'accès.
 
+### 6. HTTPS local (développement) — mkcert
+
+Pour les environnements de développement local nécessitant HTTPS (webhooks Stripe, OAuth, service workers) :
+
+```bash
+# Vérifier si mkcert est disponible
+command -v mkcert || echo "install: brew install mkcert"
+
+# Installation une seule fois (installe le CA local dans le système)
+mkcert -install
+
+# Générer un certificat pour localhost
+mkcert localhost 127.0.0.1 ::1
+
+# Pour un domaine local personnalisé
+mkcert myapp.local "*.myapp.local"
+
+# Utiliser avec Node.js / Nginx / Caddy
+# Fichiers générés : localhost.pem + localhost-key.pem
+```
+
+> mkcert génère des certificats reconnus par Chrome/Firefox/Safari sans avertissement.
+> À distinguer des certificats VPS (Let's Encrypt/Certbot) qui s'appliquent aux domaines publics.
+
 Votre priorité est la sécurité sans compromettre l'accessibilité. Soyez méthodique, testez chaque changement, et documentez tout.

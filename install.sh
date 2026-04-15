@@ -80,6 +80,8 @@ while [ $# -gt 0 ]; do
     --uninstall)        MODE=uninstall ;;
     --check)            MODE=check ;;
     --verify)           MODE=verify ;;
+    --install-deps)     MODE=install-deps ;;
+    --status)           MODE=status ;;
     --no-color)          export NO_COLOR=1; setup_colors ;;
     --no-interactive)    OPT_NO_INTERACTIVE=true ;;
     -h|--help)           MODE=help ;;
@@ -90,11 +92,33 @@ done
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
-# Print the ulk header
+# Print the ulk header (ASCII banner + gum logo si disponible)
 header() {
   echo
-  printf "  ${C}${B}ulk${NC}  ${D}—  AI Development Toolkit${NC}\n"
-  printf "  ${D}github.com/%s · v%s${NC}\n" "$REPO" "$VERSION"
+  if _gum_ok; then
+    local _logo _info
+    _logo="$(gum style --bold --foreground 6 \
+      "██╗   ██╗██╗     ██╗  ██╗" \
+      "██║   ██║██║     ██║ ██╔╝" \
+      "██║   ██║██║     █████╔╝ " \
+      "██║   ██║██║     ██╔═██╗ " \
+      "╚██████╔╝███████╗██║  ██╗" \
+      " ╚═════╝ ╚══════╝╚═╝  ╚═╝")"
+    _info="$(gum style --padding "0 3" \
+      "$(gum style --bold --foreground 7 "AI Development Toolkit")" \
+      "" \
+      "$(gum style --foreground 8 "v${VERSION}  ·  github.com/${REPO}")" \
+      "$(gum style --foreground 8 "45+ agents  ·  skills  ·  orchestration")")"
+    gum join --horizontal --align center "$_logo" "  " "$_info"
+  else
+    printf "  ${C}${B}██╗   ██╗██╗     ██╗  ██╗${NC}\n"
+    printf "  ${C}${B}██║   ██║██║     ██║ ██╔╝${NC}\n"
+    printf "  ${C}${B}██║   ██║██║     █████╔╝ ${NC}\n"
+    printf "  ${C}${B}██║   ██║██║     ██╔═██╗ ${NC}\n"
+    printf "  ${C}${B}╚██████╔╝███████╗██║  ██╗${NC}\n"
+    printf "  ${C}${B} ╚═════╝ ╚══════╝╚═╝  ╚═╝${NC}\n"
+    printf "\n  ${B}AI Development Toolkit${NC}  ${D}v%s  ·  github.com/%s${NC}\n" "$VERSION" "$REPO"
+  fi
   echo
 }
 
@@ -146,6 +170,7 @@ cmd_help() {
   printf "  ${B}Commands:${NC}\n"
   printf "    ${C}--uninstall${NC}             Remove ulk installation\n"
   printf "    ${C}--check${NC}                 Diagnose CLI tools and skills\n"
+  printf "    ${C}--install-deps${NC}          Install missing recommended CLIs (brew/npm)\n"
   printf "    ${C}--verify${NC}                Verify current installation\n"
   printf "    ${C}--no-color${NC}              Disable colors\n"
   printf "    ${C}-h, --help${NC}              Show this help\n"
@@ -155,6 +180,8 @@ cmd_help() {
   printf "    ${D}./install.sh --no-interactive${NC}         # Install direct sans wizard\n"
   printf "    ${D}./install.sh --with-teams --with-vps${NC}  # With VPS + Agent Teams\n"
   printf "    ${D}./install.sh --check${NC}                  # Diagnose tools\n"
+  printf "    ${D}./install.sh --install-deps${NC}           # Install CLIs recommandés manquants\n"
+  printf "    ${D}./install.sh --install-deps --dry-run${NC} # Aperçu sans modifier\n"
   printf "    ${D}./install.sh --verify${NC}                 # Verify install\n"
   printf "    ${D}./install.sh --uninstall${NC}              # Remove\n"
   echo
@@ -169,8 +196,9 @@ _gum_ok() {
 }
 
 _has_explicit_opts() {
-  [ "$OPT_VPS$OPT_TEAMS$OPT_ADDY$OPT_A11Y$OPT_MEMORY$OPT_OBSIDIAN$OPT_FIGMA_MCP$OPT_NOTHING" \
-    != "falsefalsefalsefalsefalsefalsefalsefalse" ]
+  [ "$OPT_VPS" = true ] || [ "$OPT_TEAMS" = true ] || [ "$OPT_ADDY" = true ] ||
+  [ "$OPT_A11Y" = true ] || [ "$OPT_MEMORY" = true ] || [ "$OPT_OBSIDIAN" = true ] ||
+  [ "$OPT_FIGMA_MCP" = true ] || [ "$OPT_NOTHING" = true ]
 }
 
 _should_wizard() {
@@ -353,6 +381,20 @@ cmd_wizard() {
   cmd_install
 }
 
+# ── Install step reporter ──────────────────────────────────────────────────────
+# _step_ok "Label" "detail"  — ligne de résultat d'une étape d'installation
+_step_ok() {
+  local label="$1" detail="${2:-}"
+  if _gum_ok; then
+    printf "%s  %s  %s\n" \
+      "$(gum style --bold --foreground 2 " ✓")" \
+      "$(gum style --bold --foreground 15 "$(printf "%-18s" "$label")")" \
+      "$(gum style --faint "$detail")"
+  else
+    printf "  ${OK}  %-18s ${D}%s${NC}\n" "$label" "$detail"
+  fi
+}
+
 # ── Install ────────────────────────────────────────────────────────────────────
 
 cmd_install() {
@@ -375,7 +417,7 @@ cmd_install() {
   if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/cheatheet/generate-commands.cjs" ]; then
     if [ "$OPT_DRY" = true ]; then
       printf "  ${D}[dry-run] node cheatheet/generate-commands.cjs${NC}\n" >&2
-    elif [ "$OPT_WIZARD_DONE" = true ] && _gum_ok; then
+    elif _gum_ok; then
       gum spin --spinner dot --title "Compilation des agents…" -- \
         node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" || warn "Agent compilation failed (non-fatal)"
     else
@@ -407,7 +449,7 @@ cmd_install() {
   [ "$OPT_VPS" = false ] && [ -d "$ULK_DIR/vps" ] && run rm -rf "$ULK_DIR/vps"
   local n_cmds
   n_cmds=$(find "$src" -name "*.md" | wc -l | tr -d ' ')
-  printf "  ${OK}  %-14s ${D}%s agents${NC}\n" "Commands" "$n_cmds"
+  _step_ok "Agents" "${n_cmds} commandes"
 
   # Subagents
   local n_agents=0
@@ -420,7 +462,7 @@ cmd_install() {
       n_agents=$((n_agents + 1))
     done
   fi
-  printf "  ${OK}  %-14s ${D}%s memory agents${NC}\n" "Subagents" "$n_agents"
+  _step_ok "Subagents" "${n_agents} memory agents"
 
   # Skills
   local n_skills=0
@@ -434,7 +476,7 @@ cmd_install() {
       n_skills=$((n_skills + 1))
     done
   fi
-  printf "  ${OK}  %-14s ${D}%s skills${NC}\n" "Skills" "$n_skills"
+  _step_ok "Skills ulk" "${n_skills} skills"
 
   # Addyosmani community skills
   if [ "$OPT_ADDY" = true ]; then
@@ -450,7 +492,7 @@ cmd_install() {
         n_addy=$((n_addy + 1))
       done
     fi
-    printf "  ${OK}  %-14s ${D}%s skills${NC}\n" "Addy skills" "$n_addy"
+    _step_ok "Addy skills" "${n_addy} skills"
   fi
 
   # Luxembourg accessibility skills (RAWeb / RAAM)
@@ -479,7 +521,7 @@ cmd_install() {
         run chmod +x "$SKILLS_DIR/scripts"/*.sh
       fi
     fi
-    printf "  ${OK}  %-14s ${D}%s skills (RAWeb + RAAM)${NC}\n" "A11y skills" "$n_a11y"
+    _step_ok "A11y skills" "${n_a11y} skills (RAWeb + RAAM)"
   fi
 
   # Context audit skill (Vesely/skills)
@@ -518,7 +560,7 @@ cmd_install() {
         n_obsidian=$((n_obsidian + 1))
       done
     fi
-    printf "  ${OK}  %-14s ${D}%s skills (obsidian-markdown + defuddle)${NC}\n" "Obsidian skills" "$n_obsidian"
+    _step_ok "Obsidian skills" "${n_obsidian} skills (obsidian-markdown + defuddle)"
   fi
 
   # Nothing design skill (dominikmartn)
@@ -542,66 +584,104 @@ cmd_install() {
   run sh -c "printf 'https://github.com/%s' '$REPO' > '$ULK_DIR/.source'"
 
   # Legacy cleanup note
-  [ $legacy_n -gt 0 ] && printf "  ${OK}  %-14s ${D}%s legacy dirs removed${NC}\n" "Cleanup" "$legacy_n"
+  [ $legacy_n -gt 0 ] && _step_ok "Cleanup" "${legacy_n} legacy dirs removed"
 
-  # Options summary
+  # ── Options summary ────────────────────────────────────────────────────────────
   echo
-  printf "  ${D}Options:${NC}\n"
-  printf "  ${OK}  Figma skills   included (7 skills — figma-use · implement · code-connect…)\n"
-  printf "  ${OK}  Swift skills   included (SwiftUI · SwiftData · Testing · A11y…)\n"
-  printf "  ${OK}  Flutter skills included (Testing · OWASP Security)\n"
-  printf "  ${OK}  context-audit  included (/context-audit — health score 0-100)\n"
-  if [ "$OPT_FIGMA_MCP" = true ]; then
-    printf "  ${OK}  Figma MCP      configured (https://mcp.figma.com/mcp)\n"
+  if _gum_ok; then
+    local tbl="  |Module|Info"
+    tbl="$tbl"$'\n'"✓|Figma skills|7 skills — figma-use · implement · code-connect…"
+    tbl="$tbl"$'\n'"✓|Swift skills|SwiftUI · SwiftData · Concurrency · Testing · A11y…"
+    tbl="$tbl"$'\n'"✓|Flutter skills|Flutter Tester · OWASP Security"
+    tbl="$tbl"$'\n'"✓|context-audit|/context-audit — health score 0-100"
+    tbl="$tbl"$'\n'"$([ "$OPT_FIGMA_MCP" = true ] && echo "✓|Figma MCP|configuré" || echo "○|Figma MCP|--with-figma-mcp")"
+    tbl="$tbl"$'\n'"$([ "$OPT_VPS" = true ] && echo "✓|VPS agents|inclus" || echo "○|VPS agents|--with-vps")"
+    tbl="$tbl"$'\n'"$([ "$OPT_TEAMS" = true ] && echo "✓|Agent Teams|activé" || echo "○|Agent Teams|--with-teams")"
+    tbl="$tbl"$'\n'"$([ "$OPT_A11Y" = true ] && echo "✓|A11y skills|RAWeb + RAAM" || echo "○|A11y skills|--with-a11y-skills")"
+    tbl="$tbl"$'\n'"$([ "$OPT_NOTHING" = true ] && echo "✓|Nothing design|inclus" || echo "○|Nothing design|--with-nothing-design")"
+    tbl="$tbl"$'\n'"$([ "$OPT_OBSIDIAN" = true ] && echo "✓|Obsidian skills|obsidian-markdown + defuddle" || echo "○|Obsidian skills|--with-obsidian-skills")"
+    tbl="$tbl"$'\n'"$([ "$OPT_MEMORY" = true ] && echo "✓|Memory loop|hooks installés" || echo "○|Memory loop|--with-memory-loop")"
+    echo "$tbl" | gum table -p -s "|" \
+      --border rounded \
+      --border.foreground 8 \
+      --header.foreground 6
   else
-    printf "  ${WARN}  Figma MCP      ${D}not configured  (--with-figma-mcp to auto-configure)${NC}\n"
-  fi
-  if [ "$OPT_TEAMS" = true ]; then
-    printf "  ${OK}  Agent Teams    activated\n"
-  else
-    printf "  ${WARN}  Agent Teams    ${D}not activated  (--with-teams)${NC}\n"
-  fi
-  if [ "$OPT_VPS" = true ]; then
-    printf "  ${OK}  VPS agents     included\n"
-  else
-    printf "  ${WARN}  VPS agents     ${D}skipped  (--with-vps)${NC}\n"
-  fi
-  if [ "$OPT_A11Y" = true ]; then
-    printf "  ${OK}  A11y skills    included (RAWeb + RAAM)\n"
-  else
-    printf "  ${WARN}  A11y skills    ${D}skipped  (--with-a11y-skills)${NC}\n"
-  fi
-  if [ "$OPT_NOTHING" = true ]; then
-    printf "  ${OK}  Nothing design  included (nothing-design)\n"
-  else
-    printf "  ${WARN}  Nothing design  ${D}skipped  (--with-nothing-design)${NC}\n"
-  fi
-  if [ "$OPT_OBSIDIAN" = true ]; then
-    printf "  ${OK}  Obsidian skills included (obsidian-markdown + defuddle)\n"
-  else
-    printf "  ${WARN}  Obsidian skills ${D}skipped  (--with-obsidian-skills)${NC}\n"
-  fi
-  if [ "$OPT_MEMORY" = true ]; then
-    printf "  ${OK}  Memory loop    hooks installed\n"
-  else
-    printf "  ${WARN}  Memory loop    ${D}not activated  (--with-memory-loop)${NC}\n"
+    printf "  ${D}Options:${NC}\n"
+    printf "  ${OK}  Figma skills    7 skills — figma-use · implement · code-connect…\n"
+    printf "  ${OK}  Swift skills    SwiftUI · SwiftData · Testing · A11y…\n"
+    printf "  ${OK}  Flutter skills  Testing · OWASP Security\n"
+    printf "  ${OK}  context-audit   /context-audit — health score 0-100\n"
+    [ "$OPT_FIGMA_MCP" = true ] \
+      && printf "  ${OK}  Figma MCP       configuré\n" \
+      || printf "  ${WARN}  Figma MCP       ${D}--with-figma-mcp${NC}\n"
+    [ "$OPT_VPS" = true ]   && printf "  ${OK}  VPS agents      inclus\n"     || printf "  ${WARN}  VPS agents      ${D}--with-vps${NC}\n"
+    [ "$OPT_TEAMS" = true ] && printf "  ${OK}  Agent Teams     activé\n"     || printf "  ${WARN}  Agent Teams     ${D}--with-teams${NC}\n"
+    [ "$OPT_A11Y" = true ]  && printf "  ${OK}  A11y skills     RAWeb + RAAM\n" || printf "  ${WARN}  A11y skills     ${D}--with-a11y-skills${NC}\n"
+    [ "$OPT_NOTHING" = true ] && printf "  ${OK}  Nothing design  inclus\n"   || printf "  ${WARN}  Nothing design  ${D}--with-nothing-design${NC}\n"
+    [ "$OPT_OBSIDIAN" = true ] && printf "  ${OK}  Obsidian skills inclus\n"  || printf "  ${WARN}  Obsidian skills ${D}--with-obsidian-skills${NC}\n"
+    [ "$OPT_MEMORY" = true ] && printf "  ${OK}  Memory loop     installé\n"  || printf "  ${WARN}  Memory loop     ${D}--with-memory-loop${NC}\n"
   fi
 
   if [ "$OPT_DRY" = true ]; then
     echo
     printf "  ${Y}${B}Dry-run — nothing was changed.${NC}\n"
+    echo
+    return
   fi
 
+  # ── Success box ───────────────────────────────────────────────────────────────
+  local total_skills=$((n_skills + n_agents))
   echo
-  printf "  ${D}────────────────────────────────────────────────${NC}\n"
+  if _gum_ok; then
+    local _enabled_list=""
+    [ "$OPT_FIGMA_MCP" = true ] && _enabled_list="${_enabled_list}  Figma MCP\n"
+    [ "$OPT_TEAMS" = true ]     && _enabled_list="${_enabled_list}  Agent Teams\n"
+    [ "$OPT_VPS" = true ]       && _enabled_list="${_enabled_list}  VPS agents\n"
+    [ "$OPT_MEMORY" = true ]    && _enabled_list="${_enabled_list}  Memory loop\n"
+    [ "$OPT_A11Y" = true ]      && _enabled_list="${_enabled_list}  A11y skills\n"
+    [ "$OPT_NOTHING" = true ]   && _enabled_list="${_enabled_list}  Nothing design\n"
+    [ "$OPT_OBSIDIAN" = true ]  && _enabled_list="${_enabled_list}  Obsidian skills\n"
+    [ -z "$_enabled_list" ] && _enabled_list="  (base only)\n"
+
+    gum style \
+      --border rounded \
+      --border.foreground 2 \
+      --padding "1 3" \
+      --margin "0 2" \
+      "$(gum style --bold --foreground 2 "✓  Installation complète  —  v${VERSION}")" \
+      "" \
+      "$(gum style --foreground 7 "  $(printf "%-10s" "Agents")  ${n_cmds} commandes  ·  ${n_agents} subagents")" \
+      "$(gum style --foreground 7 "  $(printf "%-10s" "Skills")  $(ls -d "$SKILLS_DIR"/*/ 2>/dev/null | wc -l | tr -d ' ') installées")" \
+      "" \
+      "$(gum style --bold --foreground 8 "  Modules actifs :")" \
+      "$(printf "%b" "$_enabled_list" | gum style --foreground 6)" \
+      "" \
+      "$(gum style --foreground 8 "  /ulk:bruce          point d'entrée")" \
+      "$(gum style --foreground 8 "  ./install.sh --status     health check")" \
+      "$(gum style --foreground 8 "  git pull && ./install.sh  mise à jour")"
+  else
+    printf "  ${D}╔══════════════════════════════════════════════════╗${NC}\n"
+    printf "  ${D}║${NC}  ${G}${B}✓  Installation complète${NC}  ${D}v%s${NC}" "$VERSION"
+    printf "  ${D}║${NC}\n"
+    printf "  ${D}╠══════════════════════════════════════════════════╣${NC}\n"
+    printf "  ${D}║${NC}  Agents  : %-6s commandes · %s subagents" "$n_cmds" "$n_agents"
+    printf "  ${D}║${NC}\n"
+    printf "  ${D}╠══════════════════════════════════════════════════╣${NC}\n"
+    printf "  ${D}║${NC}  ${C}/ulk:bruce${NC}  —  point d'entrée principale"
+    printf "         ${D}║${NC}\n"
+    printf "  ${D}║${NC}  ${D}git pull && ./install.sh${NC}  —  mise à jour"
+    printf "      ${D}║${NC}\n"
+    printf "  ${D}╚══════════════════════════════════════════════════╝${NC}\n"
+  fi
   echo
-  printf "  ${G}${B}Installation complete${NC}  ${D}v%s${NC}\n" "$VERSION"
-  echo
-  printf "  Entry point  ${C}/ulk:bruce${NC}\n"
-  printf "  Update       ${D}git pull && ./install.sh${NC}\n"
-  printf "  Verify       ${D}./install.sh --verify${NC}\n"
-  printf "  Uninstall    ${D}./install.sh --uninstall${NC}\n"
-  echo
+
+  # ── Post-install CLI hint ─────────────────────────────────────────────────────
+  local registry="$SCRIPT_DIR/tools/cli-registry.json"
+  local check_script="$SCRIPT_DIR/tools/check-tools.py"
+  if [ -f "$registry" ] && command -v python3 >/dev/null 2>&1 && [ -f "$check_script" ]; then
+    python3 "$check_script" "$registry" --missing-recommended ${NO_COLOR+--no-color} || true
+    echo
+  fi
 }
 
 _install_context_audit_skill() {
@@ -730,13 +810,43 @@ PY
 
 _enable_memory_loop() {
   local src="$SCRIPT_DIR/.claude/hooks-examples/memory-loop.json"
-  local dst="$CLAUDE_DIR/hooks/memory-loop.json"
-  if [ -f "$src" ]; then
-    run mkdir -p "$CLAUDE_DIR/hooks"
-    run cp "$src" "$dst"
-    printf "  ${OK}  %-14s ${D}hooks installed (merge into settings.json manually)${NC}\n" "Memory loop"
-  else
+  local settings="$CLAUDE_DIR/settings.json"
+  if [ ! -f "$src" ]; then
     printf "  ${WARN}  %-14s ${D}hooks-examples/memory-loop.json not found${NC}\n" "Memory loop"
+    return
+  fi
+  if command -v python3 >/dev/null 2>&1; then
+    if [ "$OPT_DRY" = true ]; then
+      printf "  ${D}[dry-run] merge memory-loop hooks into settings.json${NC}\n" >&2
+    else
+      python3 - "$src" "$settings" <<'PY'
+import json, sys, os
+
+hooks_path, settings_path = sys.argv[1], sys.argv[2]
+hooks_data = json.load(open(hooks_path))
+settings = json.load(open(settings_path)) if os.path.exists(settings_path) else {}
+
+existing_hooks = settings.get("hooks", {})
+for event, handlers in hooks_data.items():
+    if event not in existing_hooks:
+        existing_hooks[event] = []
+    # Avoid duplicates by checking matcher + command
+    existing_matchers = {(h.get("matcher", ""), h.get("command", "")) for h in existing_hooks[event]}
+    for h in handlers:
+        key = (h.get("matcher", ""), h.get("command", ""))
+        if key not in existing_matchers:
+            existing_hooks[event].append(h)
+
+settings["hooks"] = existing_hooks
+json.dump(settings, open(settings_path, "w"), indent=2)
+PY
+      printf "  ${OK}  %-14s ${D}hooks merged into settings.json${NC}\n" "Memory loop"
+    fi
+  else
+    # Fallback: copy file with honest warning
+    run mkdir -p "$CLAUDE_DIR/hooks"
+    run cp "$src" "$CLAUDE_DIR/hooks/memory-loop.json"
+    printf "  ${WARN}  %-14s ${D}python3 absent — hooks copied to ~/.claude/hooks/ (manual merge needed)${NC}\n" "Memory loop"
   fi
 }
 
@@ -874,6 +984,41 @@ cmd_uninstall() {
     removed=$((removed + 1))
   fi
 
+  # Context audit skill (no prefix — installed as context-audit/)
+  if [ -d "$SKILLS_DIR/context-audit" ]; then
+    run rm -rf "$SKILLS_DIR/context-audit"
+    printf "  ${OK}  Removed  ${D}context-audit skill${NC}\n"
+    removed=$((removed + 1))
+  fi
+
+  # Memory loop hooks
+  if [ -f "$CLAUDE_DIR/hooks/memory-loop.json" ]; then
+    run rm -f "$CLAUDE_DIR/hooks/memory-loop.json"
+    printf "  ${OK}  Removed  ${D}memory-loop hooks${NC}\n"
+    removed=$((removed + 1))
+  fi
+
+  # Agent Teams env flag in settings.local.json
+  local settings="$CLAUDE_DIR/settings.local.json"
+  if [ -f "$settings" ] && grep -q "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS" "$settings" 2>/dev/null; then
+    if command -v python3 >/dev/null 2>&1; then
+      run python3 - "$settings" <<'PY'
+import json, sys, os
+path = sys.argv[1]
+data = json.load(open(path))
+if "env" in data and "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS" in data["env"]:
+    del data["env"]["CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"]
+    if not data["env"]:
+        del data["env"]
+    json.dump(data, open(path, "w"), indent=2)
+PY
+      printf "  ${OK}  Removed  ${D}Agent Teams flag from settings.local.json${NC}\n"
+      removed=$((removed + 1))
+    else
+      printf "  ${WARN}  %-14s ${D}python3 required to clean settings.local.json${NC}\n" "Agent Teams"
+    fi
+  fi
+
   [ $removed -eq 0 ] && printf "  ${WARN}  Nothing found — ulk not installed.\n"
 
   [ "$OPT_DRY" = true ] && printf "\n  ${Y}${B}Dry-run — nothing was changed.${NC}\n"
@@ -922,6 +1067,99 @@ cmd_check() {
   echo
 }
 
+# ── Install Dependencies ───────────────────────────────────────────────────────
+
+cmd_install_deps() {
+  header
+  printf "  ${C}${B}Installation des CLIs recommandés${NC}\n\n"
+
+  local registry="$SCRIPT_DIR/tools/cli-registry.json"
+  local check_script="$SCRIPT_DIR/tools/check-tools.py"
+
+  if [ ! -f "$registry" ]; then
+    printf "  ${ERR}  registry introuvable : %s\n" "$registry" >&2; exit 1
+  fi
+  if ! command -v python3 >/dev/null 2>&1; then
+    printf "  ${ERR}  python3 requis pour --install-deps\n" >&2; exit 1
+  fi
+
+  # Detect OS for install hints
+  local os_type
+  if [[ "$OSTYPE" == darwin* ]]; then
+    os_type="macos"
+  else
+    os_type="linux"
+  fi
+
+  # Read registry and install missing recommended/essential tools
+  local installed=0 skipped=0
+  while IFS= read -r line; do
+    local t_id t_name t_cmd t_check t_prio t_install
+    t_id="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('id',''))")"
+    t_name="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('name',''))")"
+    t_cmd="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('command') or '')")"
+    t_check="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('check') or (d.get('command') + ' --version' if d.get('command') else ''))")"
+    t_prio="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('priority','optional'))")"
+    t_install_global="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('install',{}).get('global',''))")"
+    t_install_macos="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('install',{}).get('macos',''))")"
+    t_install_note="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('install',{}).get('note',''))")"
+
+    [ "$t_prio" = "essential" ] || [ "$t_prio" = "recommended" ] || continue
+    [ -n "$t_cmd" ] || continue
+    [ -n "$t_check" ] || continue
+
+    # Already installed?
+    if eval "$t_check" >/dev/null 2>&1; then
+      printf "  ${OK}  %-28s ${D}déjà installé${NC}\n" "$t_name"
+      continue
+    fi
+
+    # Pick install command
+    local install_cmd=""
+    [ "$os_type" = "macos" ] && install_cmd="$t_install_macos"
+    [ -z "$install_cmd" ] && install_cmd="$t_install_global"
+
+    if [ -z "$install_cmd" ]; then
+      printf "  ${WARN}  %-28s ${D}install manuelle requise${NC}\n" "$t_name"
+      [ -n "$t_install_note" ] && printf "  ${D}     %s${NC}\n" "$t_install_note"
+      skipped=$((skipped + 1))
+      continue
+    fi
+
+    printf "  ${ARR}  %-28s ${D}%s${NC}\n" "$t_name" "$install_cmd"
+    if [ "$OPT_DRY" = true ]; then
+      printf "  ${D}     [dry-run] %s${NC}\n" "$install_cmd"
+    else
+      if eval "$install_cmd"; then
+        printf "  ${OK}  %-28s ${D}installé${NC}\n" "$t_name"
+        installed=$((installed + 1))
+      else
+        printf "  ${ERR}  %-28s ${D}échec — voir ci-dessus${NC}\n" "$t_name"
+      fi
+    fi
+  done < <(python3 - "$registry" <<'PY'
+import json, sys
+registry = json.load(open(sys.argv[1]))
+for t in registry.get("tools", []):
+    print(json.dumps(t))
+PY
+)
+
+  echo
+  printf "  ${D}────────────────────────────────────────────────${NC}\n"
+  echo
+  if [ "$OPT_DRY" = false ]; then
+    printf "  ${G}${B}%s outil(s) installé(s)${NC}" "$installed"
+    [ $skipped -gt 0 ] && printf "  ${Y}%s nécessitent une install manuelle${NC}" "$skipped"
+    echo
+    echo
+    printf "  ${D}→ ./install.sh --check  pour vérifier${NC}\n"
+  else
+    printf "  ${Y}${B}Dry-run — rien n'a été modifié.${NC}\n"
+  fi
+  echo
+}
+
 # ── Verify ─────────────────────────────────────────────────────────────────────
 
 cmd_verify() {
@@ -962,14 +1200,33 @@ cmd_verify() {
 
   n_skills=$(ls -d "$SKILLS_DIR"/ulk-*/ 2>/dev/null | wc -l | tr -d ' ')
   [ "$n_skills" -gt 0 ] \
-    && _check "Skills" true "$n_skills skills" \
-    || _check "Skills" false "none found"
+    && _check "Skills (ulk)" true "$n_skills skills" \
+    || _check "Skills (ulk)" false "none found"
+
+  # Community skills — count all families
+  local n_community=0
+  for d in "$SKILLS_DIR"/figma-*/ "$SKILLS_DIR"/swift-*/ "$SKILLS_DIR"/flutter-*/ "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/ "$SKILLS_DIR"/kepano-*/ "$SKILLS_DIR"/nothing-*/; do
+    [ -d "$d" ] && n_community=$((n_community + 1))
+  done
+  [ -d "$SKILLS_DIR/context-audit" ] && n_community=$((n_community + 1))
+  [ "$n_community" -gt 0 ] \
+    && _check "Skills (community)" true "$n_community skills" \
+    || _check "Skills (community)" false "none found"
 
   installed_ver="unknown"
   [ -f "$ULK_DIR/.version" ] && installed_ver="$(cat "$ULK_DIR/.version")"
   [ "$installed_ver" != "unknown" ] \
     && _check "Version" true "v$installed_ver" \
     || _check "Version" false
+
+  # Prerequisites
+  command -v node >/dev/null 2>&1 \
+    && _check "Node.js" true "$(node --version 2>/dev/null)" \
+    || _check "Node.js" false "required for agent compilation"
+
+  command -v claude >/dev/null 2>&1 \
+    && _check "Claude CLI" true "$(claude --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)" \
+    || _check "Claude CLI" false "required for ulk"
 
   echo
   printf "  ${D}────────────────────────────────────────────────${NC}\n"
@@ -985,6 +1242,62 @@ cmd_verify() {
   [ $fail -eq 0 ]
 }
 
+# ── Status ─────────────────────────────────────────────────────────────────────
+
+cmd_status() {
+  header
+
+  # ── Gather data ───────────────────────────────────────────────────────────────
+  local n_cmds=0 n_agents=0 n_skills_ulk=0 n_community=0 installed_ver="—"
+  [ -d "$ULK_DIR" ] && n_cmds=$(find "$ULK_DIR" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+  n_agents=$(ls "$AGENTS_DIR"/ulk-*.md 2>/dev/null | wc -l | tr -d ' ')
+  n_skills_ulk=$(ls -d "$SKILLS_DIR"/ulk-*/ 2>/dev/null | wc -l | tr -d ' ')
+  for d in "$SKILLS_DIR"/figma-*/ "$SKILLS_DIR"/swift-*/ "$SKILLS_DIR"/flutter-*/ \
+            "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/ "$SKILLS_DIR"/kepano-*/ \
+            "$SKILLS_DIR"/nothing-*/; do
+    [ -d "$d" ] && n_community=$((n_community + 1))
+  done
+  [ -d "$SKILLS_DIR/context-audit" ] && n_community=$((n_community + 1))
+  [ -f "$ULK_DIR/.version" ] && installed_ver="$(cat "$ULK_DIR/.version")"
+
+  local n_total_skills=$((n_skills_ulk + n_community))
+
+  # ── Installation table ────────────────────────────────────────────────────────
+  if _gum_ok; then
+    local tbl
+    tbl="Composant|État|Détail"
+    [ "$n_cmds" -gt 0 ] \
+      && tbl="$tbl"$'\n'"✓|Agents|${n_cmds} commandes  ·  ${n_agents} subagents" \
+      || tbl="$tbl"$'\n'"✗|Agents|non installé  →  ./install.sh"
+    [ "$n_total_skills" -gt 0 ] \
+      && tbl="$tbl"$'\n'"✓|Skills|${n_skills_ulk} ulk  ·  ${n_community} community" \
+      || tbl="$tbl"$'\n'"✗|Skills|non installé  →  ./install.sh"
+    [ "$installed_ver" != "—" ] \
+      && tbl="$tbl"$'\n'"✓|Version|v${installed_ver}" \
+      || tbl="$tbl"$'\n'"○|Version|inconnue"
+    echo "$tbl" | gum table -p -s "|" \
+      --border rounded \
+      --border.foreground 8 \
+      --header.foreground 6
+  else
+    printf "  ${B}Installation${NC}\n\n"
+    printf "  ${OK}  %-12s  ${D}%s commandes · %s subagents${NC}\n" "Agents" "$n_cmds" "$n_agents"
+    printf "  ${OK}  %-12s  ${D}%s ulk · %s community${NC}\n" "Skills" "$n_skills_ulk" "$n_community"
+    printf "  ${OK}  %-12s  ${D}v%s${NC}\n" "Version" "$installed_ver"
+  fi
+
+  echo
+
+  # ── CLIs recommandés manquants ────────────────────────────────────────────────
+  local registry="$SCRIPT_DIR/tools/cli-registry.json"
+  local check_script="$SCRIPT_DIR/tools/check-tools.py"
+  if [ -f "$registry" ] && command -v python3 >/dev/null 2>&1 && [ -f "$check_script" ]; then
+    printf "  ${C}${B}CLIs${NC}\n\n"
+    python3 "$check_script" "$registry" --missing-recommended ${NO_COLOR+--no-color} || true
+  fi
+  echo
+}
+
 # ── Dispatch ───────────────────────────────────────────────────────────────────
 
 case "$MODE" in
@@ -995,8 +1308,10 @@ case "$MODE" in
       cmd_install
     fi
     ;;
-  uninstall) cmd_uninstall ;;
-  check)     cmd_check ;;
-  verify)    cmd_verify ;;
-  help)      cmd_help ;;
+  uninstall)     cmd_uninstall ;;
+  check)         cmd_check ;;
+  verify)        cmd_verify ;;
+  install-deps)  cmd_install_deps ;;
+  status)        cmd_status ;;
+  help)          cmd_help ;;
 esac
