@@ -11,13 +11,13 @@ status: active
 
 | Fichier | Pour qui | Contenu |
 |---------|----------|---------|
-| [guide.md](guide.md) | Utilisateurs | Démarrage rapide, workflows types, FAQ |
-| [reference.md](reference.md) | Utilisateurs | Tous les agents par catégorie + invocations |
-| [adr.md](adr.md) | Contributeurs | 10 décisions d'architecture avec rationale |
-| [glossaire.md](glossaire.md) | Tous | Terminologie, concepts, abréviations |
-| [spec.md](spec.md) | Contributeurs | Spec du projet, état, roadmap |
-| [todo.md](todo.md) | Contributeurs | Backlog Monoboard Kanban |
+| [guide.md](/docs/guide) | Utilisateurs | Démarrage rapide, workflows types, FAQ |
+| [reference.md](/docs/reference) | Utilisateurs | Tous les agents par catégorie + invocations |
+| [adr.md](/docs/adr) | Contributeurs | 10 décisions d'architecture avec rationale |
+| [glossaire.md](/docs/glossaire) | Tous | Terminologie, concepts, abréviations |
+| [spec.md](/docs/spec) | Contributeurs | Spec du projet, état, roadmap |
+| [todo.md](/docs/todo) | Contributeurs | Backlog Monoboard Kanban |
 
 ---
 
-*Registry agents auto-généré : [`agents/registry.md`](../agents/registry.md) via `node cheatheet/generate-registry.cjs`*
+*Registry agents auto-généré : [`agents/registry.md`](/agents) via `node cheatheet/generate-registry.cjs`*

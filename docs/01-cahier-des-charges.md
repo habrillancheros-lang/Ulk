@@ -164,9 +164,9 @@ ulk vise a devenir le standard pour le developpement assiste par IA avec Claude 
 
 ## 8. References
 
-- [Specification complete](../spec.md)
-- [Guide utilisateur](../guide.md)
-- [Architecture Decision Records](../adr.md)
-- [Glossaire](../glossaire.md)
-- [Documentation technique](./02-doc-technique.md)
-- [Architecture](./06-architecture.md)
+- [Specification complete](/docs/spec)
+- [Guide utilisateur](/docs/guide)
+- [Architecture Decision Records](/docs/adr)
+- [Glossaire](/docs/glossaire)
+- [Documentation technique](/docs/02-doc-technique)
+- [Architecture](/docs/06-architecture)

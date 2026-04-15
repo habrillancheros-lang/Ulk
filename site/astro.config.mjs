@@ -9,6 +9,11 @@ export default defineConfig({
   trailingSlash: 'ignore',
   redirects: {
     '/docs/guides/use-cases': '/use-cases',
+    '/docs/guides': '/docs',
+    '/docs/superpowers': '/docs',
+    '/docs/superpowers/plans': '/docs',
+    '/docs/superpowers/specs': '/docs',
+    '/docs/reports': '/docs',
   },
   build: {
     format: 'directory',

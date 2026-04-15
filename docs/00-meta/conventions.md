@@ -301,7 +301,5 @@ Tout en francais : rapports, messages, commentaires dans les documents generes.
 
 ## 8. References
 
-- [Documentation technique](../02-doc-technique.md)
-- [Specification](../../spec.md)
-- [Regles de base](../../../agents/_shared/base-rules.md)
-- [Agent Authoring Rules](../../../.claude/rules/agents-authoring.md)
+- [Documentation technique](/docs/02-doc-technique)
+- [Specification](/docs/spec)

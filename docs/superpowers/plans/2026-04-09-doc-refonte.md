@@ -74,7 +74,7 @@ git commit -m "chore(docs): supprimer fichiers stale et dossiers obsolètes"
 
 Écrire le fichier suivant à `/Users/izo/Dev/Docs/Ulk/README.md` :
 
-```markdown
+````markdown
 # ulk
 
 AI Development Toolkit pour Claude Code.
@@ -124,7 +124,7 @@ Mise à jour : `git pull && ./install.sh` — Désinstallation : `./uninstall.sh
 - **[ADR](docs/adr.md)** — Décisions d'architecture et leurs raisons
 - **[Glossaire](docs/glossaire.md)** — Terminologie ulk
 - **[Spec projet](docs/spec.md)** — État et roadmap du projet
-```
+````
 
 - [ ] **Step 2 : Vérifier le rendu**
 
@@ -189,7 +189,7 @@ git commit -m "docs: ajouter index docs/README.md"
 
 Écrire le fichier suivant à `/Users/izo/Dev/Docs/Ulk/docs/guide.md` :
 
-```markdown
+````markdown
 # Guide ulk
 
 ## Démarrage rapide
@@ -352,7 +352,7 @@ Le format de `docs/todo.md` utilisé par Task Runner et Shuri. Colonnes : Backlo
 
 **Q : Comment ajouter un agent custom ?**
 Créer `agents/NN-nom.md` avec le frontmatter YAML requis (name, type, description, tools, model, phase, invocation). Voir `.claude/rules/agents-authoring.md`.
-```
+````
 
 - [ ] **Step 2 : Vérifier le fichier**
 
@@ -391,7 +391,7 @@ Expected : `✓ agents/registry.json — 71 agents` + `✓ agents/registry.md`
 
 Écrire le fichier suivant à `/Users/izo/Dev/Docs/Ulk/docs/reference.md` :
 
-```markdown
+````markdown
 # Référence des agents ulk
 
 > **71 agents** organisés par catégorie. Source machine-readable : [`agents/registry.json`](../agents/registry.json)
@@ -538,7 +538,7 @@ Suite de 16+ agents pour la gestion infrastructure VPS : orchestrateur, audit s�
 ---
 
 *Référence générée depuis [`agents/registry.json`](../agents/registry.json). Pour tout voir : `cat agents/registry.md`*
-```
+````
 
 - [ ] **Step 3 : Commit**
 
