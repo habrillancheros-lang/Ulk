@@ -48,8 +48,9 @@ node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (au
 Figma (7) : figma-use, figma-implement-design, figma-code-connect, figma-generate-library, figma-generate-design, figma-create-design-system-rules, figma-create-new-file — installés sous `~/.claude/skills/figma-*/`
 Swift (7) : SwiftUI Pro, SwiftData Pro, Concurrency Pro, Testing Pro, iOS A11y, Architecture, Security — installés sous `~/.claude/skills/swift-*/`
 Flutter (2) : Flutter Tester, OWASP Mobile Security — installés sous `~/.claude/skills/flutter-*/`
+context-audit (1) : `/context-audit` — health score 0-100, détecte token waste (MCP inutiles · CLAUDE.md bloaté · skills surdimensionnées · settings manquants) — installé sous `~/.claude/skills/context-audit/`
 
-Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior) · `community-skills/nothing/` (dominikmartn, MIT)
+Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior) · `community-skills/nothing/` (dominikmartn, MIT) · `community-skills/context-audit/` (Vesely/skills)
 
 ## CLI Tools
 
@@ -65,11 +66,11 @@ Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/` ·
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit · **Routine (53)** cloud routine architect · **CI Guard (54)** CI/CD auto-fix
+Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit · **Routine (53)** cloud routine architect · **CI Guard (54)** CI/CD auto-fix · **Context Audit (55)** token waste + health score
 
 Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `specials/` · `routines/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/`
 
-Agent numbering: numéros globaux préservés, prochain: **55**. Registry: `agents/registry.json` (auto-généré via `node cheatheet/generate-registry.cjs`).
+Agent numbering: numéros globaux préservés, prochain: **56**. Registry: `agents/registry.json` (auto-généré via `node cheatheet/generate-registry.cjs`).
 
 Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `agents/_shared/phase-grid.md`.
 

@@ -2,7 +2,7 @@
   "generated": "2026-04-14",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 75,
+  "count": 76,
   "agents": [
     {
       "name": "blackemperor",
@@ -403,6 +403,27 @@
         "MultiEdit"
       ],
       "invocation": "/ulk:2b3 or \"2b3\" or \"checkpoint\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "context-audit",
+      "file": "agents/session/55-context-audit.md",
+      "category": "session",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Audite le setup Claude Code pour détecter le token waste et le context bloat. Analyse les MCP servers (~15-20K tokens chacun), les fichiers CLAUDE.md (>200 lignes), les skills surdimensionnées, les settings manquants (autocompact, BASH_MAX_OUTPUT_LENGTH) et les patterns .claudeignore. Retourne un score de santé 0-100 avec des fixes prioritisés. Délègue l'exécution à la skill /context-audit (nécessite /context en amont). Invoquer quand : sessions trop courtes · Claude ignore des règles · usage limit en cours de journée.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:context-audit or \"context audit\" or \"audit contexte\" or \"audit setup claude\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

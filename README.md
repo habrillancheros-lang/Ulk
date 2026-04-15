@@ -84,8 +84,9 @@ brew install Arthur-Ficial/tap/apfel   # installer
 | Swift (7) | SwiftUI Pro, SwiftData Pro, Concurrency, Testing, A11y, Architecture, Security | twostraws + communauté |
 | Flutter (2) | Flutter Tester, OWASP Mobile Security | Harishwarrior |
 | Nothing design (1) | nothing-design — design system minimaliste (Swiss typography, Braun/Teenage Engineering) | dominikmartn |
+| context-audit (1) | `/context-audit` — health score 0-100 : MCP servers, CLAUDE.md bloat, skills, settings | Vesely/skills |
 
-Installés automatiquement par `./install.sh` : Figma, Swift, Flutter.  
+Installés automatiquement par `./install.sh` : Figma, Swift, Flutter, context-audit.  
 Config MCP Figma : `./install.sh --with-figma-mcp`  
 Optionnels : `--with-nothing-design` (dominikmartn) · `--with-a11y-skills` (RAWeb/RAAM) · `--with-obsidian-skills` (kepano).
 

@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**75 agents** — machine-readable: `agents/registry.json`
+**76 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -55,6 +55,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:2b3` | sonnet | 🚀ship | |- |
+| `/ulk:context-audit` | sonnet | 🔍review | Audite le setup Claude Code pour détecter le token waste et le context bloat.... |
 | `/ulk:gandalf` | sonnet | 🔍review | Context guardian - monitors context usage, enforces session discipline, and p... |
 | `/ulk:godspeed` | sonnet | 🔍review | Sous-agent diagnostic - scanne un projet, détecte la stack, classifie l'état,... |
 | `/ulk:robocop` | **opus** | 🔍review | Detective and fixer for all types of errors - runtime, compilation, tests, li... |
