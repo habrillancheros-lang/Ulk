@@ -2,7 +2,7 @@
 title: "ulk — Documentation Hub"
 type: moc
 category: meta
-date: 2026-04-10
+date: 2026-04-16
 tags: [moc, navigation, home]
 status: active
 ---
@@ -10,7 +10,7 @@ status: active
 # ulk — Documentation Hub
 
 > **Toolkit d'agents IA pour Claude Code** — 45+ agents spécialisés.
-> Version 4.0.0 · Mis à jour : 2026-04-10 · Généré par lovecraft (47)
+> Version 4.1.0 · Mis à jour : 2026-04-16 · Généré par lovecraft (47)
 
 ---
 
