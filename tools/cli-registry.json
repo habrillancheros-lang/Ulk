@@ -364,6 +364,61 @@
       ]
     },
     {
+      "id": "gum",
+      "name": "Gum (Charmbracelet)",
+      "command": "gum",
+      "check": "gum --version",
+      "install": {
+        "macos": "brew install gum",
+        "linux": "go install github.com/charmbracelet/gum@latest",
+        "note": "Interface interactive (spinners, tables, confirmations, styles). Requis pour l'expérience complète de install.sh."
+      },
+      "required_by": ["install.sh", "tools-checker (43)"],
+      "priority": "recommended",
+      "category": "dev-tools",
+      "examples": [
+        "gum spin --spinner globe --title 'Installation...' -- sleep 2",
+        "gum style --border double --padding '1 4' 'Hello'",
+        "gum table -p -s '|' --border rounded"
+      ]
+    },
+    {
+      "id": "freeze",
+      "name": "Freeze (Charmbracelet)",
+      "command": "freeze",
+      "check": "freeze --version",
+      "install": {
+        "macos": "brew install charmbracelet/tap/freeze",
+        "linux": "go install github.com/charmbracelet/freeze@latest",
+        "note": "Screenshots de terminal en PNG/SVG. Idéal pour documenter l'installateur ulk."
+      },
+      "required_by": ["agents/_shared/"],
+      "priority": "optional",
+      "category": "dev-tools",
+      "examples": [
+        "freeze --output ulk-install.png",
+        "freeze --language bash --theme catppuccin-mocha install.sh"
+      ]
+    },
+    {
+      "id": "vhs",
+      "name": "VHS (Charmbracelet)",
+      "command": "vhs",
+      "check": "vhs --version",
+      "install": {
+        "macos": "brew install vhs",
+        "linux": "go install github.com/charmbracelet/vhs@latest",
+        "note": "Enregistrement de GIF/vidéo de terminal. Pour documenter et démontrer ulk."
+      },
+      "required_by": [],
+      "priority": "optional",
+      "category": "dev-tools",
+      "examples": [
+        "vhs demo.tape",
+        "vhs record --output demo.gif"
+      ]
+    },
+    {
       "id": "rtk",
       "name": "RTK (Rust Token Killer)",
       "command": "rtk",

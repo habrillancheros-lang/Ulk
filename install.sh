@@ -92,24 +92,24 @@ done
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
-# Print the ulk header (ASCII banner + gum logo si disponible)
+# Print the ulk header
 header() {
   echo
   if _gum_ok; then
-    local _logo _info
-    _logo="$(gum style --bold --foreground 6 \
-      "██╗   ██╗██╗     ██╗  ██╗" \
-      "██║   ██║██║     ██║ ██╔╝" \
-      "██║   ██║██║     █████╔╝ " \
-      "██║   ██║██║     ██╔═██╗ " \
-      "╚██████╔╝███████╗██║  ██╗" \
-      " ╚═════╝ ╚══════╝╚═╝  ╚═╝")"
+    local _l1 _l2 _l3 _l4 _l5 _l6 _logo _info
+    _l1="$(gum style --bold --foreground "#FF5F87" "██╗   ██╗██╗     ██╗  ██╗")"
+    _l2="$(gum style --bold --foreground "#E05FAF" "██║   ██║██║     ██║ ██╔╝")"
+    _l3="$(gum style --bold --foreground "#AF5FFF" "██║   ██║██║     █████╔╝ ")"
+    _l4="$(gum style --bold --foreground "#875FFF" "██║   ██║██║     ██╔═██╗ ")"
+    _l5="$(gum style --bold --foreground "#5F87FF" "╚██████╔╝███████╗██║  ██╗")"
+    _l6="$(gum style --bold --foreground "#5FAFFF" " ╚═════╝ ╚══════╝╚═╝  ╚═╝")"
+    _logo="$(gum join --vertical "$_l1" "$_l2" "$_l3" "$_l4" "$_l5" "$_l6")"
     _info="$(gum style --padding "0 3" \
-      "$(gum style --bold --foreground 7 "AI Development Toolkit")" \
+      "$(gum style --bold --foreground "#FFFDF5" "AI Development Toolkit")" \
       "" \
-      "$(gum style --foreground 8 "v${VERSION}  ·  github.com/${REPO}")" \
-      "$(gum style --foreground 8 "45+ agents  ·  skills  ·  orchestration")")"
-    gum join --horizontal --align center "$_logo" "  " "$_info"
+      "$(gum style --foreground "#AF5FFF" "v${VERSION}  ·  github.com/${REPO}")" \
+      "$(gum style --foreground "#626880" "45+ agents  ·  skills  ·  orchestration")")"
+    gum join --horizontal --align center "$_logo" "   " "$_info"
   else
     printf "  ${C}${B}██╗   ██╗██╗     ██╗  ██╗${NC}\n"
     printf "  ${C}${B}██║   ██║██║     ██║ ██╔╝${NC}\n"
@@ -211,16 +211,16 @@ _should_wizard() {
 
 _wizard_steps() {
   local current="$1" b1 b2 b3 label
-  b1="$(gum style --foreground 8 "░░░░░░░░░░")"
-  b2="$(gum style --foreground 8 "░░░░░░░░░░")"
-  b3="$(gum style --foreground 8 "░░░░░░░░░░")"
-  [ "$current" -ge 1 ] && b1="$(gum style --foreground 6 "▓▓▓▓▓▓▓▓▓▓")"
-  [ "$current" -ge 2 ] && b2="$(gum style --foreground 6 "▓▓▓▓▓▓▓▓▓▓")"
-  [ "$current" -ge 3 ] && b3="$(gum style --foreground 6 "▓▓▓▓▓▓▓▓▓▓")"
+  b1="$(gum style --foreground "#3D3D5C" "██████████")"
+  b2="$(gum style --foreground "#3D3D5C" "██████████")"
+  b3="$(gum style --foreground "#3D3D5C" "██████████")"
+  [ "$current" -ge 1 ] && b1="$(gum style --foreground "#FF5F87" "██████████")"
+  [ "$current" -ge 2 ] && b2="$(gum style --foreground "#AF5FFF" "██████████")"
+  [ "$current" -ge 3 ] && b3="$(gum style --foreground "#5FAFFF" "██████████")"
   case "$current" in
-    1) label="$(gum style --bold --foreground 6 "  1 / 3  —  Environnement")" ;;
-    2) label="$(gum style --bold --foreground 6 "  2 / 3  —  Modules")" ;;
-    3) label="$(gum style --bold --foreground 6 "  3 / 3  —  Confirmation")" ;;
+    1) label="$(gum style --bold --foreground "#FF5F87" "   1 / 3  —  Environnement")" ;;
+    2) label="$(gum style --bold --foreground "#AF5FFF" "   2 / 3  —  Modules")" ;;
+    3) label="$(gum style --bold --foreground "#5FAFFF" "   3 / 3  —  Confirmation")" ;;
   esac
   gum join --horizontal "$b1" "$b2" "$b3" "$label"
   echo
@@ -231,26 +231,29 @@ cmd_wizard() {
   # ── Header / Logo ──────────────────────────────────────────────────────────
   echo
   local _wolf _logo _info
-  _wolf="$(gum style --foreground 6 --bold \
+  _wolf="$(gum style --foreground "#FF5F87" --bold \
     "   /\ /\  " \
     "  ( ö ö ) " \
-    "  =( ω )= " \
+    "  =( Y )= " \
     "   )'--'( " \
     "  (  ulk )" \
     "   \_____/ ")"
-  _logo="$(gum style --bold --foreground 6 \
-    "██╗   ██╗██╗     ██╗  ██╗" \
-    "██║   ██║██║     ██║ ██╔╝" \
-    "██║   ██║██║     █████╔╝ " \
-    "██║   ██║██║     ██╔═██╗ " \
-    "╚██████╔╝███████╗██║  ██╗" \
-    " ╚═════╝ ╚══════╝╚═╝  ╚═╝")"
+  local _l1 _l2 _l3 _l4 _l5 _l6
+  _l1="$(gum style --bold --foreground "#FF5F87" "██╗   ██╗██╗     ██╗  ██╗")"
+  _l2="$(gum style --bold --foreground "#E05FAF" "██║   ██║██║     ██║ ██╔╝")"
+  _l3="$(gum style --bold --foreground "#AF5FFF" "██║   ██║██║     █████╔╝ ")"
+  _l4="$(gum style --bold --foreground "#875FFF" "██║   ██║██║     ██╔═██╗ ")"
+  _l5="$(gum style --bold --foreground "#5F87FF" "╚██████╔╝███████╗██║  ██╗")"
+  _l6="$(gum style --bold --foreground "#5FAFFF" " ╚═════╝ ╚══════╝╚═╝  ╚═╝")"
+  _logo="$(gum join --vertical "$_l1" "$_l2" "$_l3" "$_l4" "$_l5" "$_l6")"
   _info="$(gum style --padding "1 3" \
-    "$(gum style --bold --foreground 7 "AI Development Toolkit")" \
+    "$(gum style --bold --foreground "#FFFDF5" "AI Development Toolkit")" \
     "" \
-    "$(gum style --foreground 8 "v${VERSION}  ·  github.com/${REPO}")" \
-    "$(gum style --foreground 8 "45+ agents  ·  skills  ·  orchestration")")"
-  gum join --horizontal --align center "$_wolf" "  " "$_logo" "$_info"
+    "$(gum style --foreground "#AF5FFF" "v${VERSION}  ·  github.com/${REPO}")" \
+    "$(gum style --foreground "#626880" "45+ agents  ·  skills  ·  orchestration")" \
+    "" \
+    "$(gum style --italic --foreground "#626880" "Charmant, non ?")")"
+  gum join --horizontal --align center "$_wolf" "   " "$_logo" "$_info"
   echo
 
   # ── Step 1 : Environment ─────────────────────────────────────────────────────
@@ -260,7 +263,7 @@ cmd_wizard() {
   local _env_cache
   _env_cache="$(mktemp)"
 
-  gum spin --spinner dot --title "Analyse de l'environnement..." -- sh -c "
+  gum spin --spinner pulse --title "$(gum style --foreground "#AF5FFF" "✦") Scan de l'environnement…" -- sh -c "
     printf 'node_v=%s\n' \"\$(node --version 2>/dev/null || true)\" > '$_env_cache'
     printf 'claude_v=%s\n' \"\$(claude --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)\" >> '$_env_cache'
     printf 'gh_v=%s\n' \"\$(gh --version 2>/dev/null | awk 'NR==1 {print \$3}' || true)\" >> '$_env_cache'
@@ -382,16 +385,23 @@ cmd_wizard() {
 }
 
 # ── Install step reporter ──────────────────────────────────────────────────────
-# _step_ok "Label" "detail"  — ligne de résultat d'une étape d'installation
 _step_ok() {
   local label="$1" detail="${2:-}"
   if _gum_ok; then
-    printf "%s  %s  %s\n" \
-      "$(gum style --bold --foreground 2 " ✓")" \
-      "$(gum style --bold --foreground 15 "$(printf "%-18s" "$label")")" \
-      "$(gum style --faint "$detail")"
+    gum style \
+      "  $(gum style --bold --foreground "#A9DC76" "✓")  $(gum style --bold --foreground "#FFFDF5" "$(printf "%-20s" "$label")")  $(gum style --foreground "#626880" "$detail")"
   else
-    printf "  ${OK}  %-18s ${D}%s${NC}\n" "$label" "$detail"
+    printf "  ${OK}  %-20s ${D}%s${NC}\n" "$label" "$detail"
+  fi
+}
+
+_step_warn() {
+  local label="$1" detail="${2:-}"
+  if _gum_ok; then
+    gum style \
+      "  $(gum style --foreground "#FFB86C" "○")  $(gum style --foreground "#626880" "$(printf "%-20s" "$label")")  $(gum style --faint "$detail")"
+  else
+    printf "  ${WARN}  %-20s ${D}%s${NC}\n" "$label" "$detail"
   fi
 }
 
@@ -399,17 +409,24 @@ _step_ok() {
 
 cmd_install() {
   if [ "$OPT_WIZARD_DONE" = false ]; then
-    # Non-interactive path: show classic header
     header
-    # Hint about wizard if in a TTY but gum not installed
     if [ -t 1 ] && ! command -v gum >/dev/null 2>&1; then
-      printf "  ${D}Tip: brew install gum  puis ./install.sh  pour le wizard interactif${NC}\n\n"
+      printf "  ${D}Tip: brew install gum  pour l'expérience complète${NC}\n\n"
     fi
   else
-    gum style --bold --foreground 6 "  3 / 3  —  Installation"
+    gum style \
+      --bold --foreground 6 --margin "0 2" \
+      "  3 / 3  —  Installation"
     echo
   fi
-  printf "  ${ARR} Installing to ${D}%s/${NC}\n\n" "$ULK_DIR"
+
+  if _gum_ok; then
+    gum style --foreground 8 --margin "0 2" \
+      "$(gum style --faint "→")  $(gum style --bold --foreground 6 "$ULK_DIR")"
+    echo
+  else
+    printf "  ${ARR} Installing to ${D}%s/${NC}\n\n" "$ULK_DIR"
+  fi
 
   local src="$SCRIPT_DIR/commands"
 
@@ -418,7 +435,7 @@ cmd_install() {
     if [ "$OPT_DRY" = true ]; then
       printf "  ${D}[dry-run] node cheatheet/generate-commands.cjs${NC}\n" >&2
     elif _gum_ok; then
-      gum spin --spinner dot --title "Compilation des agents…" -- \
+      gum spin --spinner pulse --title "$(gum style --foreground "#FF5F87" "✦") Compilation des agents…" -- \
         node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" || warn "Agent compilation failed (non-fatal)"
     else
       node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" > /dev/null || warn "Agent compilation failed (non-fatal)"
@@ -447,6 +464,12 @@ cmd_install() {
   run rm -rf "$ULK_DIR"
   run cp -r "$src" "$ULK_DIR"
   [ "$OPT_VPS" = false ] && [ -d "$ULK_DIR/vps" ] && run rm -rf "$ULK_DIR/vps"
+  if _gum_ok; then
+    echo
+    gum style --bold --foreground 6 --margin "0 2" "  Composants"
+    echo
+  fi
+
   local n_cmds
   n_cmds=$(find "$src" -name "*.md" | wc -l | tr -d ' ')
   _step_ok "Agents" "${n_cmds} commandes"
@@ -630,48 +653,42 @@ cmd_install() {
   fi
 
   # ── Success box ───────────────────────────────────────────────────────────────
-  local total_skills=$((n_skills + n_agents))
+  local n_total_skills
+  n_total_skills=$(ls -d "$SKILLS_DIR"/*/ 2>/dev/null | wc -l | tr -d ' ')
   echo
   if _gum_ok; then
-    local _enabled_list=""
-    [ "$OPT_FIGMA_MCP" = true ] && _enabled_list="${_enabled_list}  Figma MCP\n"
-    [ "$OPT_TEAMS" = true ]     && _enabled_list="${_enabled_list}  Agent Teams\n"
-    [ "$OPT_VPS" = true ]       && _enabled_list="${_enabled_list}  VPS agents\n"
-    [ "$OPT_MEMORY" = true ]    && _enabled_list="${_enabled_list}  Memory loop\n"
-    [ "$OPT_A11Y" = true ]      && _enabled_list="${_enabled_list}  A11y skills\n"
-    [ "$OPT_NOTHING" = true ]   && _enabled_list="${_enabled_list}  Nothing design\n"
-    [ "$OPT_OBSIDIAN" = true ]  && _enabled_list="${_enabled_list}  Obsidian skills\n"
-    [ -z "$_enabled_list" ] && _enabled_list="  (base only)\n"
+    local _mods=""
+    [ "$OPT_FIGMA_MCP" = true ] && _mods="${_mods}$(gum style --foreground "#AF5FFF" "  ✦  Figma MCP")\n"
+    [ "$OPT_TEAMS" = true ]     && _mods="${_mods}$(gum style --foreground "#AF5FFF" "  ✦  Agent Teams")\n"
+    [ "$OPT_VPS" = true ]       && _mods="${_mods}$(gum style --foreground "#AF5FFF" "  ✦  VPS agents")\n"
+    [ "$OPT_MEMORY" = true ]    && _mods="${_mods}$(gum style --foreground "#AF5FFF" "  ✦  Memory loop")\n"
+    [ "$OPT_A11Y" = true ]      && _mods="${_mods}$(gum style --foreground "#AF5FFF" "  ✦  A11y skills")\n"
+    [ "$OPT_NOTHING" = true ]   && _mods="${_mods}$(gum style --foreground "#AF5FFF" "  ✦  Nothing design")\n"
+    [ "$OPT_OBSIDIAN" = true ]  && _mods="${_mods}$(gum style --foreground "#AF5FFF" "  ✦  Obsidian skills")\n"
+    [ -z "$_mods" ] && _mods="$(gum style --faint --foreground "#626880" "  installation de base")\n"
 
     gum style \
-      --border rounded \
-      --border.foreground 2 \
-      --padding "1 3" \
-      --margin "0 2" \
-      "$(gum style --bold --foreground 2 "✓  Installation complète  —  v${VERSION}")" \
+      --border double \
+      --border.foreground "#FF5F87" \
+      --padding "1 5" \
+      --margin "1 2" \
+      --align center \
+      "$(gum style --bold --foreground "#FF5F87" "✨  Vous êtes prêt  ✨")" \
+      "$(gum style --foreground "#626880" "v${VERSION}  ·  $(date +%Y-%m-%d)")" \
       "" \
-      "$(gum style --foreground 7 "  $(printf "%-10s" "Agents")  ${n_cmds} commandes  ·  ${n_agents} subagents")" \
-      "$(gum style --foreground 7 "  $(printf "%-10s" "Skills")  $(ls -d "$SKILLS_DIR"/*/ 2>/dev/null | wc -l | tr -d ' ') installées")" \
+      "$(gum style --foreground "#FFFDF5" "$(printf "%-10s" "Agents")  $(gum style --foreground "#5FAFFF" "${n_cmds} commandes")  ·  $(gum style --foreground "#5FAFFF" "${n_agents} subagents")")" \
+      "$(gum style --foreground "#FFFDF5" "$(printf "%-10s" "Skills")  $(gum style --foreground "#5FAFFF" "${n_total_skills} installées")")" \
       "" \
-      "$(gum style --bold --foreground 8 "  Modules actifs :")" \
-      "$(printf "%b" "$_enabled_list" | gum style --foreground 6)" \
+      "$(printf "%b" "$_mods")" \
       "" \
-      "$(gum style --foreground 8 "  /ulk:bruce          point d'entrée")" \
-      "$(gum style --foreground 8 "  ./install.sh --status     health check")" \
-      "$(gum style --foreground 8 "  git pull && ./install.sh  mise à jour")"
+      "$(gum style --bold --foreground "#AF5FFF" "/ulk:bruce")$(gum style --foreground "#626880" "  —  commencez ici")" \
+      "$(gum style --faint --foreground "#626880" "./install.sh --status  ·  git pull && ./install.sh")"
   else
-    printf "  ${D}╔══════════════════════════════════════════════════╗${NC}\n"
-    printf "  ${D}║${NC}  ${G}${B}✓  Installation complète${NC}  ${D}v%s${NC}" "$VERSION"
-    printf "  ${D}║${NC}\n"
-    printf "  ${D}╠══════════════════════════════════════════════════╣${NC}\n"
-    printf "  ${D}║${NC}  Agents  : %-6s commandes · %s subagents" "$n_cmds" "$n_agents"
-    printf "  ${D}║${NC}\n"
-    printf "  ${D}╠══════════════════════════════════════════════════╣${NC}\n"
-    printf "  ${D}║${NC}  ${C}/ulk:bruce${NC}  —  point d'entrée principale"
-    printf "         ${D}║${NC}\n"
-    printf "  ${D}║${NC}  ${D}git pull && ./install.sh${NC}  —  mise à jour"
-    printf "      ${D}║${NC}\n"
-    printf "  ${D}╚══════════════════════════════════════════════════╝${NC}\n"
+    echo
+    printf "  ${G}${B}✓  Vous êtes prêt${NC}  ${D}v%s${NC}\n\n" "$VERSION"
+    printf "  Agents  : %s commandes · %s subagents\n" "$n_cmds" "$n_agents"
+    printf "  Skills  : %s installées\n\n" "$n_total_skills"
+    printf "  ${C}/ulk:bruce${NC}  —  commencez ici\n"
   fi
   echo
 
@@ -692,7 +709,7 @@ _install_context_audit_skill() {
   fi
   run rm -rf "$SKILLS_DIR/context-audit"
   run cp -r "$src" "$SKILLS_DIR/context-audit"
-  printf "  ${OK}  %-14s ${D}/context-audit — token waste + health score${NC}\n" "context-audit"
+  _step_ok "context-audit" "/context-audit — token waste + health score"
 }
 
 _install_figma_skills() {
@@ -710,71 +727,59 @@ _install_figma_skills() {
     run cp -r "$skill_dir" "$SKILLS_DIR/$name"
     n=$((n + 1))
   done
-  printf "  ${OK}  %-14s ${D}%s skills (figma-use · implement · code-connect · generate-library · generate-design · ds-rules · new-file)${NC}\n" "Figma skills" "$n"
+  _step_ok "Figma skills" "${n} skills  figma-use · implement · code-connect · generate-library…"
 }
 
 _configure_figma_mcp() {
   if ! command -v claude >/dev/null 2>&1; then
-    printf "  ${WARN}  %-14s ${D}claude CLI not found — configure manually:${NC}\n" "Figma MCP"
-    printf "  ${D}    claude mcp add --transport http figma https://mcp.figma.com/mcp${NC}\n"
+    _step_warn "Figma MCP" "claude CLI absent — configurez manuellement"
     return
   fi
-  # Check if already configured
   if claude mcp list 2>/dev/null | grep -q "figma"; then
-    printf "  ${OK}  %-14s ${D}already configured${NC}\n" "Figma MCP"
+    _step_ok "Figma MCP" "déjà configuré"
     return
   fi
   if [ "$OPT_DRY" = true ]; then
     printf "  ${D}[dry-run] claude mcp add --transport http figma https://mcp.figma.com/mcp${NC}\n" >&2
   else
-    claude mcp add --transport http figma https://mcp.figma.com/mcp 2>/dev/null && \
-      printf "  ${OK}  %-14s ${D}configured (https://mcp.figma.com/mcp)${NC}\n" "Figma MCP" || \
-      printf "  ${WARN}  %-14s ${D}failed — run manually: claude mcp add --transport http figma https://mcp.figma.com/mcp${NC}\n" "Figma MCP"
+    claude mcp add --transport http figma https://mcp.figma.com/mcp 2>/dev/null \
+      && _step_ok "Figma MCP" "configuré" \
+      || _step_warn "Figma MCP" "échec — claude mcp add --transport http figma https://mcp.figma.com/mcp"
   fi
 }
 
 _install_swift_skills() {
   local n=0
   local swift_src="$SCRIPT_DIR/community-skills/swift"
-  if [ ! -d "$swift_src" ]; then
-    printf "  ${WARN}  %-14s ${D}community-skills/swift/ not found${NC}\n" "Swift skills"
-    return
-  fi
+  if [ ! -d "$swift_src" ]; then _step_warn "Swift skills" "community-skills/swift/ not found"; return; fi
   for skill_dir in "$swift_src"/*/; do
     [ -f "${skill_dir}SKILL.md" ] || continue
-    local name
-    name="$(basename "$skill_dir")"
+    local name; name="$(basename "$skill_dir")"
     run rm -rf "$SKILLS_DIR/swift-$name"
     run cp -r "$skill_dir" "$SKILLS_DIR/swift-$name"
     n=$((n + 1))
   done
-  printf "  ${OK}  %-14s ${D}%s skills (SwiftUI · SwiftData · Concurrency · Testing · A11y · Architecture · Security)${NC}\n" "Swift skills" "$n"
+  _step_ok "Swift skills" "${n} skills  SwiftUI · SwiftData · Concurrency · Testing · A11y…"
 }
 
 _install_flutter_skills() {
   local n=0
   local flutter_src="$SCRIPT_DIR/community-skills/flutter"
-  if [ ! -d "$flutter_src" ]; then
-    printf "  ${WARN}  %-14s ${D}community-skills/flutter/ not found${NC}\n" "Flutter skills"
-    return
-  fi
+  if [ ! -d "$flutter_src" ]; then _step_warn "Flutter skills" "community-skills/flutter/ not found"; return; fi
   for skill_dir in "$flutter_src"/*/; do
     [ -f "${skill_dir}SKILL.md" ] || continue
-    local name
-    name="$(basename "$skill_dir")"
+    local name; name="$(basename "$skill_dir")"
     run rm -rf "$SKILLS_DIR/flutter-$name"
     run cp -r "$skill_dir" "$SKILLS_DIR/flutter-$name"
     n=$((n + 1))
   done
-  printf "  ${OK}  %-14s ${D}%s skills (Testing · OWASP Security)${NC}\n" "Flutter skills" "$n"
+  _step_ok "Flutter skills" "${n} skills  Flutter Tester · OWASP Security"
 }
 
 _install_nothing_skills() {
   local n=0
   local nothing_src="$SCRIPT_DIR/community-skills/nothing"
-  if [ ! -d "$nothing_src" ]; then
-    printf "  ${WARN}  %-14s ${D}community-skills/nothing/ not found${NC}\n" "Nothing design"
-    return
+  if [ ! -d "$nothing_src" ]; then _step_warn "Nothing design" "community-skills/nothing/ not found"; return
   fi
   for skill_dir in "$nothing_src"/*/; do
     [ -f "${skill_dir}SKILL.md" ] || continue
@@ -784,14 +789,14 @@ _install_nothing_skills() {
     run cp -r "$skill_dir" "$SKILLS_DIR/nothing-$name"
     n=$((n + 1))
   done
-  printf "  ${OK}  %-14s ${D}%s skills (nothing-design)${NC}\n" "Nothing design" "$n"
+  _step_ok "Nothing design" "${n} skills"
 }
 
 _enable_teams() {
   local settings="$CLAUDE_DIR/settings.local.json"
   local key="CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"
   if [ -f "$settings" ] && grep -q "$key" "$settings" 2>/dev/null; then
-    printf "  ${OK}  %-14s ${D}already active${NC}\n" "Agent Teams"
+    _step_ok "Agent Teams" "déjà actif"
     return
   fi
   if command -v python3 >/dev/null 2>&1; then
@@ -802,9 +807,9 @@ data = json.load(open(path)) if os.path.exists(path) else {}
 data.setdefault("env", {})[key] = "1"
 json.dump(data, open(path, "w"), indent=2)
 PY
-    printf "  ${OK}  %-14s ${D}activated${NC}\n" "Agent Teams"
+    _step_ok "Agent Teams" "activé"
   else
-    printf "  ${WARN}  %-14s ${D}python3 required to edit settings.local.json${NC}\n" "Agent Teams"
+    _step_warn "Agent Teams" "python3 requis"
   fi
 }
 
@@ -812,7 +817,7 @@ _enable_memory_loop() {
   local src="$SCRIPT_DIR/.claude/hooks-examples/memory-loop.json"
   local settings="$CLAUDE_DIR/settings.json"
   if [ ! -f "$src" ]; then
-    printf "  ${WARN}  %-14s ${D}hooks-examples/memory-loop.json not found${NC}\n" "Memory loop"
+    _step_warn "Memory loop" "hooks-examples/memory-loop.json introuvable"
     return
   fi
   if command -v python3 >/dev/null 2>&1; then
@@ -840,13 +845,12 @@ for event, handlers in hooks_data.items():
 settings["hooks"] = existing_hooks
 json.dump(settings, open(settings_path, "w"), indent=2)
 PY
-      printf "  ${OK}  %-14s ${D}hooks merged into settings.json${NC}\n" "Memory loop"
+      _step_ok "Memory loop" "hooks fusionnés dans settings.json"
     fi
   else
-    # Fallback: copy file with honest warning
     run mkdir -p "$CLAUDE_DIR/hooks"
     run cp "$src" "$CLAUDE_DIR/hooks/memory-loop.json"
-    printf "  ${WARN}  %-14s ${D}python3 absent — hooks copied to ~/.claude/hooks/ (manual merge needed)${NC}\n" "Memory loop"
+    _step_warn "Memory loop" "python3 absent — merge manuel requis dans ~/.claude/hooks/"
   fi
 }
 
@@ -1229,13 +1233,33 @@ cmd_verify() {
     || _check "Claude CLI" false "required for ulk"
 
   echo
-  printf "  ${D}────────────────────────────────────────────────${NC}\n"
-  echo
-  if [ $fail -eq 0 ]; then
-    printf "  ${G}${B}✓  Installation OK${NC}  ${D}(%s checks)${NC}\n" "$pass"
+  if _gum_ok; then
+    if [ $fail -eq 0 ]; then
+      gum style \
+        --border double \
+        --border.foreground "#A9DC76" \
+        --padding "1 5" \
+        --margin "1 2" \
+        --align center \
+        "$(gum style --bold --foreground "#A9DC76" "✓  Tout est en ordre")" \
+        "$(gum style --foreground "#626880" "${pass} vérifications passées")"
+    else
+      gum style \
+        --border double \
+        --border.foreground "#FF5F87" \
+        --padding "1 5" \
+        --margin "1 2" \
+        --align center \
+        "$(gum style --bold --foreground "#FF5F87" "✗  ${fail} problème(s) détecté(s)")" \
+        "$(gum style --foreground "#626880" "${pass} passés  ·  ./install.sh pour corriger")"
+    fi
   else
-    printf "  ${R}${B}✗  %s check(s) failed${NC}  ${D}(%s passed)${NC}\n" "$fail" "$pass"
-    printf "  ${D}  Run ./install.sh to fix.${NC}\n"
+    printf "  ${D}────────────────────────────────────────────────${NC}\n"
+    echo
+    [ $fail -eq 0 ] \
+      && printf "  ${G}${B}✓  Installation OK${NC}  ${D}(%s checks)${NC}\n" "$pass" \
+      || { printf "  ${R}${B}✗  %s check(s) failed${NC}  ${D}(%s passed)${NC}\n" "$fail" "$pass"
+           printf "  ${D}  Run ./install.sh to fix.${NC}\n"; }
   fi
   echo
 
