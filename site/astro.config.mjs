@@ -7,6 +7,9 @@ export default defineConfig({
   site: 'https://ulk.regrets.app',
   output: 'static',
   trailingSlash: 'ignore',
+  redirects: {
+    '/docs/guides/use-cases': '/use-cases',
+  },
   build: {
     format: 'directory',
   },
