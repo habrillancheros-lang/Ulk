@@ -871,35 +871,177 @@ Pour reprendre le projet dans une session fraîche :
 > Transplanter des modules sélectionnés d'un projet source vers un projet cible.
 > Exemple concret : "je veux l'admin et le CMS de heya dans sonicband-2."
 
-### Sous-modes
+### Sous-modes opératoires
 
-| Sous-mode | Déclencheur | Comportement |
-|-----------|-------------|--------------|
-| `selective` (défaut) | "graft admin+cms de heya" | Transplante les modules nommés uniquement |
-| `base` | "repose sonicband-2 sur heya-clean" | Repose toute l'infrastructure cible sur la base source |
+| Commande | Projet courant | Input | Output |
+|----------|---------------|-------|--------|
+| `amiral graft scan` | **Cible** | — | `docs/reports/graft-scan-YYYYMMDD.md` — ce que le projet a, ce qu'il manque |
+| `amiral graft match [doc]` | **Source** | doc scan OU prompt/spec/PROJECT_PROMPT | Menu de sélection → GRF-NNN |
+| `amiral graft [modules] from [source]` | **Cible** | chemin git source (si dispo localement) | Plan de greffe complet |
+
+> **Principe clé** : la source n'a pas besoin d'être un repo git accessible.
+> Elle peut être n'importe quel document : graft-scan, PROJECT_PROMPT.md, spec.md, description textuelle.
+> Les deux projets n'ont pas besoin d'être sur la même machine.
 
 ---
 
 ### Phase G0 : Cadrage
 
-Via `AskUserQuestionTool` :
+Via `AskUserQuestionTool` — détecter d'abord le sous-mode :
 
-1. **Projet source** : chemin ou nom du repo (ex: `../heya` ou branche `amiral/heya-clean`)
-2. **Modules à greffer** : liste libre (ex: "admin, cms, auth") — ou "tout" pour mode=base
-3. **Projet cible** : chemin (ex: `../sonicband-2`) — ou repo courant si non précisé
-4. **Niveau d'adaptation** :
-   - Minimal (copier les fichiers, adapter les imports uniquement)
-   - Standard (+ renommer les configs, adapter les env vars)
-   - Profond (+ refactoring des interfaces, tests, documentation)
+```
+Comment souhaitez-vous procéder ?
+
+1. Scanner CE projet pour préparer une greffe (amiral graft scan)
+   → Génère un doc décrivant stack, modules disponibles, gaps
+   → À envoyer ensuite au projet source pour matching
+
+2. Matcher avec un doc source (amiral graft match)
+   → Vous avez un graft-scan, PROJECT_PROMPT ou spec d'un autre projet
+   → Je trouve les modules compatibles et vous proposez ce que vous voulez prendre
+
+3. Greffe directe (accès aux deux repos localement)
+   → Je scanne source + cible et génère le plan complet
+```
+
+**Si sous-mode 1 (scan)** → aller en Phase G0-SCAN  
+**Si sous-mode 2 (match)** → demander le doc/prompt source, aller en Phase G0-MATCH  
+**Si sous-mode 3 (direct)** → questions classiques :
+- Projet source : chemin (ex: `../heya` ou branche `amiral/heya-clean`)
+- Modules à greffer : liste libre (ex: "admin, cms, auth") — ou "tout" pour base complète
+- Niveau d'adaptation : Minimal / Standard / Profond
 
 ```
 Exemples d'invocation naturelle :
 "greffe l'admin et le CMS de heya dans sonicband-2"
-→ source=heya, modules=["admin","cms"], cible=sonicband-2, mode=selective
+→ sous-mode 3, source=../heya, modules=["admin","cms"]
 
-"refais sonicband-2 sur la base heya-clean"
-→ source=amiral/heya-clean, modules=ALL, cible=sonicband-2, mode=base
+"scanne ce projet pour préparer une greffe"
+→ sous-mode 1, génère graft-scan-YYYYMMDD.md
+
+"j'ai le PROJECT_PROMPT de heya, montre-moi ce que je peux prendre"
+→ sous-mode 2, input=PROJECT_PROMPT.md
 ```
+
+---
+
+### Phase G0-SCAN : Scanner la cible (sous-mode 1)
+
+> Lancer sur le **projet cible** pour générer le doc de scan.
+
+```bash
+# Stack du projet courant
+cat package.json | grep -E '"(next|nuxt|react|vue|framework|prisma|drizzle|auth)"'
+
+# Modules existants (structure)
+find src -maxdepth 3 -type d | grep -v node_modules | grep -v .git | sort
+
+# Ce qui manque / gaps courants
+# (admin, cms, auth, billing, analytics, notifications, search...)
+find src -type d -name "admin" -o -name "cms" -o -name "dashboard" \
+  -o -name "billing" -o -name "analytics" 2>/dev/null | grep -v node_modules
+```
+
+Générer `docs/reports/graft-scan-YYYYMMDD.md` :
+
+```markdown
+---
+title: Graft Scan — [Nom du Projet]
+date: YYYY-MM-DD
+type: graft-scan
+stack: [stack]
+---
+
+# Graft Scan — [Nom du Projet]
+
+## Stack
+[Stack complète : framework, DB, auth, CSS, runtime]
+
+## Modules existants
+| Module | Chemin | État |
+|--------|--------|------|
+| auth | src/lib/auth/ | ✅ Présent |
+| api | src/app/api/ | ✅ Présent |
+| admin | — | ❌ Absent |
+| cms | — | ❌ Absent |
+
+## Besoins identifiés
+[Ce qui manque ou est insuffisant — basé sur la structure et les patterns manquants]
+
+## Points d'intégration disponibles
+- Auth : [système utilisé, ex: NextAuth v5 avec JWT]
+- DB : [ORM + type de DB, ex: Prisma + PostgreSQL]
+- UI : [composants, ex: shadcn/ui + Tailwind 4]
+- Router : [ex: Next.js App Router, /src/app/]
+
+## Contraintes
+[Ce qui ne peut pas changer : DB schema figé, auth imposée, etc.]
+```
+
+Afficher :
+```
+⚓ AMIRAL SCAN — Terminé
+Doc généré : docs/reports/graft-scan-YYYYMMDD.md
+
+Prochaine étape :
+  → Partager ce fichier au projet source
+  → Sur le projet source : "amiral graft match docs/reports/graft-scan-YYYYMMDD.md"
+```
+
+---
+
+### Phase G0-MATCH : Matcher depuis un doc (sous-mode 2)
+
+> Lancer sur le **projet source** avec le doc scan comme input.
+> Fonctionne aussi avec un PROJECT_PROMPT.md, spec.md ou description textuelle.
+
+**Parser le doc reçu** pour extraire :
+- Stack cible (framework, DB, auth, CSS)
+- Modules manquants ou insuffisants
+- Points d'intégration (comment le projet s'attend à recevoir les modules)
+- Contraintes
+
+**Scanner les modules disponibles dans la source** :
+
+```bash
+# Identifier les modules candidats
+find src -maxdepth 3 -type d | grep -v node_modules | sort
+
+# Pour chaque module candidat : compter les fichiers et décrire
+for dir in admin cms auth dashboard billing; do
+  count=$(find src -path "*$dir*" -type f | grep -v node_modules | wc -l)
+  [ $count -gt 0 ] && echo "$dir: $count fichiers"
+done
+```
+
+**Afficher le menu de sélection** via `AskUserQuestionTool` :
+
+```
+Modules disponibles dans [source] compatibles avec [cible] :
+
+  ✅ COMPATIBLE DIRECTE
+  □ admin      — Panel admin RBAC (23 fichiers, Next.js App Router, Prisma)
+                 Auth: NextAuth v5 ← identique à cible ✅
+                 DB: 3 tables (Role, Permission, AdminLog)
+
+  □ cms        — CMS Markdown + DB (18 fichiers, MDX + Prisma)
+                 Auth: utilise session → compatible ✅
+                 DB: 2 tables (Page, Category)
+
+  ⚠️  ADAPTATION REQUISE (~2h)
+  □ dashboard  — Analytics (Recharts, 9 fichiers)
+                 CSS: Tailwind 3 → cible utilise Tailwind 4 ⚠️
+                 Adaptation: classes config
+
+  ❌ INCOMPATIBLE (refactoring majeur)
+  □ billing    — Stripe (8 fichiers)
+                 Auth: Clerk → cible utilise NextAuth ❌
+                 Effort estimé: 1-2 jours
+
+Sélectionnez les modules à greffer (ex: "admin, cms") :
+```
+
+**Après sélection** → continuer en Phase G1 uniquement pour les modules choisis.
 
 ---
 
