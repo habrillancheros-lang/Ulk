@@ -61,6 +61,7 @@ OPT_MEMORY=false
 OPT_NOTHING=false
 OPT_OBSIDIAN=false
 OPT_FIGMA_MCP=false
+OPT_STITCH_MCP=false
 OPT_DRY=false
 OPT_NO_INTERACTIVE=false
 OPT_WIZARD_DONE=false
@@ -76,12 +77,21 @@ while [ $# -gt 0 ]; do
     --with-nothing-design)  OPT_NOTHING=true ;;
     --with-obsidian-skills) OPT_OBSIDIAN=true ;;
     --with-figma-mcp)       OPT_FIGMA_MCP=true ;;
+    --with-stitch-mcp)      OPT_STITCH_MCP=true ;;
     --dry-run)          OPT_DRY=true ;;
     --uninstall)        MODE=uninstall ;;
     --check)            MODE=check ;;
     --verify)           MODE=verify ;;
-    --install-deps)     MODE=install-deps ;;
+    --install-deps)
+      MODE=install-deps
+      if [ $# -gt 1 ] && [ "${2#-}" = "$2" ] && [ -d "$2" ]; then
+        DEPS_DIR="$2"; shift
+      else
+        DEPS_DIR="$PWD"
+      fi
+      ;;
     --status)           MODE=status ;;
+    --impact)           OPT_IMPACT=true ;;
     --no-color)          export NO_COLOR=1; setup_colors ;;
     --no-interactive)    OPT_NO_INTERACTIVE=true ;;
     -h|--help)           MODE=help ;;
@@ -155,6 +165,7 @@ cmd_help() {
   printf "    ${C}--with-vps${NC}              Include VPS agents\n"
   printf "    ${C}--with-teams${NC}            Enable Agent Teams (experimental)\n"
   printf "    ${C}--with-figma-mcp${NC}        Configure Figma MCP server (claude mcp add)\n"
+  printf "    ${C}--with-stitch-mcp${NC}       Configure Stitch MCP server (cle API requise)\n"
   printf "    ${C}--with-addy-skills${NC}       Install addyosmani community skills\n"
   printf "    ${C}--with-a11y-skills${NC}       Install accessibility skills (RAWeb/RAAM)\n"
   printf "    ${C}--with-nothing-design${NC}    Install Nothing design system skill\n"
@@ -182,6 +193,7 @@ cmd_help() {
   printf "    ${D}./install.sh --check${NC}                  # Diagnose tools\n"
   printf "    ${D}./install.sh --install-deps${NC}           # Install CLIs recommandés manquants\n"
   printf "    ${D}./install.sh --install-deps --dry-run${NC} # Aperçu sans modifier\n"
+  printf "    ${D}./install.sh --check --impact${NC}         # Impact des CLIs manquants sur les agents\n"
   printf "    ${D}./install.sh --verify${NC}                 # Verify install\n"
   printf "    ${D}./install.sh --uninstall${NC}              # Remove\n"
   echo
@@ -198,7 +210,7 @@ _gum_ok() {
 _has_explicit_opts() {
   [ "$OPT_VPS" = true ] || [ "$OPT_TEAMS" = true ] || [ "$OPT_ADDY" = true ] ||
   [ "$OPT_A11Y" = true ] || [ "$OPT_MEMORY" = true ] || [ "$OPT_OBSIDIAN" = true ] ||
-  [ "$OPT_FIGMA_MCP" = true ] || [ "$OPT_NOTHING" = true ]
+  [ "$OPT_FIGMA_MCP" = true ] || [ "$OPT_NOTHING" = true ] || [ "$OPT_STITCH_MCP" = true ]
 }
 
 _should_wizard() {
@@ -323,6 +335,7 @@ cmd_wizard() {
     "VPS agents        Serveurs distants · déploiement · SSH" \
     "Agent Teams       Orchestration multi-agents (expérimental)" \
     "$figma_label" \
+    "Stitch MCP        Design system AI Google (clé API requise)" \
     "Memory loop       Hooks mémoire cross-session (Obsidian-compatible)" \
     "Nothing design    Système de design minimaliste · dominikmartn" \
     "Addy skills       Web performance · Core Web Vitals · addyosmani" \
@@ -335,6 +348,7 @@ cmd_wizard() {
   echo "$CHOICES" | grep -q "^VPS"            && OPT_VPS=true
   echo "$CHOICES" | grep -q "^Agent"          && OPT_TEAMS=true
   echo "$CHOICES" | grep -q "^Figma"          && OPT_FIGMA_MCP=true
+  echo "$CHOICES" | grep -q "^Stitch"         && OPT_STITCH_MCP=true
   echo "$CHOICES" | grep -q "^Memory"         && OPT_MEMORY=true
   echo "$CHOICES" | grep -q "^Nothing design" && OPT_NOTHING=true
   echo "$CHOICES" | grep -q "^Addy"           && OPT_ADDY=true
@@ -354,7 +368,8 @@ cmd_wizard() {
   local opts_v="aucun"
   [ "$OPT_VPS" = true ]       && { [ "$opts_v" = "aucun" ] && opts_v="VPS"      || opts_v="${opts_v} · VPS"; }
   [ "$OPT_TEAMS" = true ]     && { [ "$opts_v" = "aucun" ] && opts_v="Teams"    || opts_v="${opts_v} · Teams"; }
-  [ "$OPT_FIGMA_MCP" = true ] && { [ "$opts_v" = "aucun" ] && opts_v="FigmaMCP" || opts_v="${opts_v} · FigmaMCP"; }
+  [ "$OPT_FIGMA_MCP" = true ]  && { [ "$opts_v" = "aucun" ] && opts_v="FigmaMCP"  || opts_v="${opts_v} · FigmaMCP"; }
+  [ "$OPT_STITCH_MCP" = true ] && { [ "$opts_v" = "aucun" ] && opts_v="StitchMCP" || opts_v="${opts_v} · StitchMCP"; }
   [ "$OPT_MEMORY" = true ]    && { [ "$opts_v" = "aucun" ] && opts_v="Memory"   || opts_v="${opts_v} · Memory"; }
 
   local summary_tbl
@@ -402,6 +417,20 @@ _step_warn() {
       "  $(gum style --foreground "#FFB86C" "○")  $(gum style --foreground "#626880" "$(printf "%-20s" "$label")")  $(gum style --faint "$detail")"
   else
     printf "  ${WARN}  %-20s ${D}%s${NC}\n" "$label" "$detail"
+  fi
+}
+
+# Print a styled section header
+_section() {
+  if _gum_ok; then
+    echo
+    gum style \
+      --background "#313244" --foreground "#CDD6F4" \
+      --bold --padding "0 2" --margin "0 2" \
+      "  $*  "
+    echo
+  else
+    printf "\n  ${B}%s${NC}\n\n" "$*"
   fi
 }
 
@@ -560,6 +589,11 @@ cmd_install() {
     _configure_figma_mcp
   fi
 
+  # Optional: configure Stitch MCP server (Google design AI)
+  if [ "$OPT_STITCH_MCP" = true ]; then
+    _configure_stitch_mcp
+  fi
+
   # Swift/Apple developer skills (twostraws + dadederk + efremidze + ivan-magda)
   # Source: community-skills/swift/ — vendored from respective GitHub repos (MIT/Apache)
   _install_swift_skills
@@ -617,7 +651,8 @@ cmd_install() {
     tbl="$tbl"$'\n'"✓|Swift skills|SwiftUI · SwiftData · Concurrency · Testing · A11y…"
     tbl="$tbl"$'\n'"✓|Flutter skills|Flutter Tester · OWASP Security"
     tbl="$tbl"$'\n'"✓|context-audit|/context-audit — health score 0-100"
-    tbl="$tbl"$'\n'"$([ "$OPT_FIGMA_MCP" = true ] && echo "✓|Figma MCP|configuré" || echo "○|Figma MCP|--with-figma-mcp")"
+    tbl="$tbl"$'\n'"$([ "$OPT_FIGMA_MCP" = true ]  && echo "✓|Figma MCP|configuré"   || echo "○|Figma MCP|--with-figma-mcp")"
+    tbl="$tbl"$'\n'"$([ "$OPT_STITCH_MCP" = true ] && echo "✓|Stitch MCP|configuré"  || echo "○|Stitch MCP|--with-stitch-mcp")"
     tbl="$tbl"$'\n'"$([ "$OPT_VPS" = true ] && echo "✓|VPS agents|inclus" || echo "○|VPS agents|--with-vps")"
     tbl="$tbl"$'\n'"$([ "$OPT_TEAMS" = true ] && echo "✓|Agent Teams|activé" || echo "○|Agent Teams|--with-teams")"
     tbl="$tbl"$'\n'"$([ "$OPT_A11Y" = true ] && echo "✓|A11y skills|RAWeb + RAAM" || echo "○|A11y skills|--with-a11y-skills")"
@@ -637,6 +672,9 @@ cmd_install() {
     [ "$OPT_FIGMA_MCP" = true ] \
       && printf "  ${OK}  Figma MCP       configuré\n" \
       || printf "  ${WARN}  Figma MCP       ${D}--with-figma-mcp${NC}\n"
+    [ "$OPT_STITCH_MCP" = true ] \
+      && printf "  ${OK}  Stitch MCP      configuré\n" \
+      || printf "  ${WARN}  Stitch MCP      ${D}--with-stitch-mcp${NC}\n"
     [ "$OPT_VPS" = true ]   && printf "  ${OK}  VPS agents      inclus\n"     || printf "  ${WARN}  VPS agents      ${D}--with-vps${NC}\n"
     [ "$OPT_TEAMS" = true ] && printf "  ${OK}  Agent Teams     activé\n"     || printf "  ${WARN}  Agent Teams     ${D}--with-teams${NC}\n"
     [ "$OPT_A11Y" = true ]  && printf "  ${OK}  A11y skills     RAWeb + RAAM\n" || printf "  ${WARN}  A11y skills     ${D}--with-a11y-skills${NC}\n"
@@ -728,6 +766,36 @@ _install_figma_skills() {
     n=$((n + 1))
   done
   _step_ok "Figma skills" "${n} skills  figma-use · implement · code-connect · generate-library…"
+}
+
+_configure_stitch_mcp() {
+  if ! command -v claude >/dev/null 2>&1; then
+    _step_warn "Stitch MCP" "claude CLI absent — configurez manuellement"
+    return
+  fi
+  if claude mcp list 2>/dev/null | grep -q "stitch"; then
+    _step_ok "Stitch MCP" "déjà configuré"
+    return
+  fi
+  local stitch_key=""
+  if _gum_ok; then
+    stitch_key="$(gum input --placeholder "Clé API Stitch (Settings → API Keys)" --prompt "  Stitch API Key › " 2>/dev/null || true)"
+  else
+    printf "  Stitch API Key (Settings → API Keys) : "
+    read -r stitch_key
+  fi
+  if [ -z "$stitch_key" ]; then
+    _step_warn "Stitch MCP" "clé API non fournie — configurez manuellement : claude mcp add stitch --transport http https://stitch.googleapis.com/mcp --header \"X-Goog-Api-Key: VOTRE_CLE\" -s user"
+    return
+  fi
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] claude mcp add stitch --transport http https://stitch.googleapis.com/mcp --header X-Goog-Api-Key:*** -s user${NC}\n" >&2
+  else
+    claude mcp add stitch --transport http https://stitch.googleapis.com/mcp \
+      --header "X-Goog-Api-Key: ${stitch_key}" -s user 2>/dev/null \
+      && _step_ok "Stitch MCP" "configuré" \
+      || _step_warn "Stitch MCP" "échec — claude mcp add stitch --transport http https://stitch.googleapis.com/mcp --header \"X-Goog-Api-Key: VOTRE_CLE\" -s user"
+  fi
 }
 
 _configure_figma_mcp() {
@@ -1036,9 +1104,14 @@ cmd_check() {
   printf "  ${C}${B}CLI Tools & Skills${NC}\n\n"
 
   local registry="$SCRIPT_DIR/tools/cli-registry.json"
-
   local check_script="$SCRIPT_DIR/tools/check-tools.py"
+
   if [ -f "$registry" ] && command -v python3 >/dev/null 2>&1 && [ -f "$check_script" ]; then
+    # Mode --impact : rapport d'impact sur les agents
+    if [ "${OPT_IMPACT:-false}" = true ]; then
+      python3 "$check_script" --impact "$registry" ${NO_COLOR+--no-color}
+      return
+    fi
     python3 "$check_script" "$registry" ${NO_COLOR+--no-color}
   else
     # Minimal fallback without python3 or registry
@@ -1075,7 +1148,9 @@ cmd_check() {
 
 cmd_install_deps() {
   header
-  printf "  ${C}${B}Installation des CLIs recommandés${NC}\n\n"
+  local target_dir="${DEPS_DIR:-$PWD}"
+  printf "  ${C}${B}Smart detection — CLIs recommandés pour ce projet${NC}\n"
+  printf "  ${D}%s${NC}\n\n" "$target_dir"
 
   local registry="$SCRIPT_DIR/tools/cli-registry.json"
   local check_script="$SCRIPT_DIR/tools/check-tools.py"
@@ -1087,79 +1162,105 @@ cmd_install_deps() {
     printf "  ${ERR}  python3 requis pour --install-deps\n" >&2; exit 1
   fi
 
-  # Detect OS for install hints
-  local os_type
-  if [[ "$OSTYPE" == darwin* ]]; then
-    os_type="macos"
-  else
-    os_type="linux"
+  # ── Phase 1 : Analyse des fichiers projet ─────────────────────────────────────
+  python3 "$check_script" --analyze-deps "$target_dir" "$registry"
+
+  # ── Phase 2 : Installer les CLIs manquants ? ──────────────────────────────────
+  local missing_json
+  missing_json="$(python3 "$check_script" --analyze-deps "$target_dir" "$registry" --json 2>/dev/null)"
+
+  # Filter to missing only
+  local missing_count
+  missing_count="$(echo "$missing_json" | python3 -c "
+import sys, json
+data = json.load(sys.stdin)
+print(len([t for t in data if not t['available']]))
+" 2>/dev/null || echo "0")"
+
+  if [ "$missing_count" = "0" ]; then
+    printf "  ${G}${B}Tous les CLIs détectés sont déjà installés.${NC}\n\n"
+    return
   fi
 
-  # Read registry and install missing recommended/essential tools
+  # Ask confirmation (unless dry-run)
+  local do_install=false
+  if [ "$OPT_DRY" = true ]; then
+    do_install=false
+  elif _gum_ok; then
+    gum confirm "  Installer les ${missing_count} CLI(s) manquants ?" --default=yes \
+      && do_install=true || do_install=false
+  else
+    printf "  Installer les %s CLI(s) manquants ? [O/n] " "$missing_count"
+    local ans; read -r ans
+    [ "${ans:-O}" != "n" ] && [ "${ans:-O}" != "N" ] && do_install=true
+  fi
+
+  if [ "$do_install" = false ] && [ "$OPT_DRY" = false ]; then
+    printf "\n  ${D}Annulé. Installez manuellement les CLIs listés ci-dessus.${NC}\n\n"
+    return
+  fi
+
+  echo
+  printf "  ${D}────────────────────────────────────────────────${NC}\n\n"
+
+  # Detect OS
+  local os_type="linux"
+  [[ "$OSTYPE" == darwin* ]] && os_type="macos"
+
   local installed=0 skipped=0
+
   while IFS= read -r line; do
-    local t_id t_name t_cmd t_check t_prio t_install
-    t_id="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('id',''))")"
-    t_name="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('name',''))")"
-    t_cmd="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('command') or '')")"
-    t_check="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('check') or (d.get('command') + ' --version' if d.get('command') else ''))")"
-    t_prio="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('priority','optional'))")"
-    t_install_global="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('install',{}).get('global',''))")"
-    t_install_macos="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('install',{}).get('macos',''))")"
-    t_install_note="$(echo "$line" | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d.get('install',{}).get('note',''))")"
+    local t_id t_name t_check t_inst_global t_inst_macos t_inst_note
+    t_id="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('id',''))")"
+    t_name="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('name',d.get('id','')))")"
+    t_check="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('check',''))")"
+    t_inst_global="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('install',{}).get('global',''))")"
+    t_inst_macos="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('install',{}).get('macos',''))")"
+    t_inst_note="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('install',{}).get('note',''))")"
 
-    [ "$t_prio" = "essential" ] || [ "$t_prio" = "recommended" ] || continue
-    [ -n "$t_cmd" ] || continue
-    [ -n "$t_check" ] || continue
-
-    # Already installed?
-    if eval "$t_check" >/dev/null 2>&1; then
-      printf "  ${OK}  %-28s ${D}déjà installé${NC}\n" "$t_name"
-      continue
-    fi
+    # Skip already available
+    [ -n "$t_check" ] && eval "$t_check" >/dev/null 2>&1 && continue
 
     # Pick install command
     local install_cmd=""
-    [ "$os_type" = "macos" ] && install_cmd="$t_install_macos"
-    [ -z "$install_cmd" ] && install_cmd="$t_install_global"
+    [ "$os_type" = "macos" ] && install_cmd="$t_inst_macos"
+    [ -z "$install_cmd" ] && install_cmd="$t_inst_global"
 
     if [ -z "$install_cmd" ]; then
-      printf "  ${WARN}  %-28s ${D}install manuelle requise${NC}\n" "$t_name"
-      [ -n "$t_install_note" ] && printf "  ${D}     %s${NC}\n" "$t_install_note"
+      printf "  ${WARN}  %-28s ${D}install manuelle${NC}\n" "$t_name"
+      [ -n "$t_inst_note" ] && printf "  ${D}       %s${NC}\n" "$t_inst_note"
       skipped=$((skipped + 1))
       continue
     fi
 
-    printf "  ${ARR}  %-28s ${D}%s${NC}\n" "$t_name" "$install_cmd"
     if [ "$OPT_DRY" = true ]; then
-      printf "  ${D}     [dry-run] %s${NC}\n" "$install_cmd"
+      printf "  ${D}[dry-run]${NC}  %-24s  ${D}%s${NC}\n" "$t_name" "$install_cmd"
     else
-      if eval "$install_cmd"; then
+      printf "  ${ARR}  %-28s ${D}%s${NC}\n" "$t_name" "$install_cmd"
+      if eval "$install_cmd" >/dev/null 2>&1; then
         printf "  ${OK}  %-28s ${D}installé${NC}\n" "$t_name"
         installed=$((installed + 1))
       else
-        printf "  ${ERR}  %-28s ${D}échec — voir ci-dessus${NC}\n" "$t_name"
+        printf "  ${ERR}  %-28s ${D}échec — lancez manuellement : %s${NC}\n" "$t_name" "$install_cmd"
       fi
     fi
-  done < <(python3 - "$registry" <<'PY'
-import json, sys
-registry = json.load(open(sys.argv[1]))
-for t in registry.get("tools", []):
-    print(json.dumps(t))
-PY
-)
+  done < <(echo "$missing_json" | python3 -c "
+import sys, json
+data = json.load(sys.stdin)
+for t in data:
+    if not t['available']:
+        print(json.dumps(t))
+")
 
   echo
-  printf "  ${D}────────────────────────────────────────────────${NC}\n"
-  echo
-  if [ "$OPT_DRY" = false ]; then
-    printf "  ${G}${B}%s outil(s) installé(s)${NC}" "$installed"
-    [ $skipped -gt 0 ] && printf "  ${Y}%s nécessitent une install manuelle${NC}" "$skipped"
-    echo
-    echo
-    printf "  ${D}→ ./install.sh --check  pour vérifier${NC}\n"
-  else
+  printf "  ${D}────────────────────────────────────────────────${NC}\n\n"
+  if [ "$OPT_DRY" = true ]; then
     printf "  ${Y}${B}Dry-run — rien n'a été modifié.${NC}\n"
+  else
+    printf "  ${G}${B}%s outil(s) installé(s)${NC}" "$installed"
+    [ "$skipped" -gt 0 ] && printf "   ${Y}%s install(s) manuelle(s) requise(s)${NC}" "$skipped"
+    echo
+    printf "\n  ${D}→ ./install.sh --check  pour vérifier${NC}\n"
   fi
   echo
 }

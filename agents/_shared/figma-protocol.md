@@ -92,6 +92,70 @@ Installées dans `~/.claude/skills/figma-*/` par `./install.sh`.
 - IMPORTANT: do NOT use or create placeholders if a localhost source is provided
 ```
 
+## DESIGN.md — Standard Stitch (Google, mars 2026)
+
+**DESIGN.md** est un fichier Markdown racine qui encode le design system pour les agents IA. Format natif LLM, versionnable Git, framework-agnostic. ~2-5K tokens.
+
+### Structure canonique (6 sections)
+
+```markdown
+# DESIGN.md
+
+## Overview
+[2-3 phrases : direction visuelle, ton, audience]
+
+## Colors
+[Hex + noms sémantiques : brand-primary, status-error, surface, etc.]
+
+## Typography
+[Familles, poids, échelle px : heading-1, body, caption, etc.]
+
+## Spacing
+[Unité de base (4px) + scale nommée : xs/sm/md/lg/xl/2xl]
+
+## Components
+[Patterns visuels avec états : hover, disabled, focus, loading, etc.]
+
+## Do's and Don'ts
+[Contraintes explicites : ce qu'il faut faire et éviter]
+```
+
+### Génération et sources
+
+| Source | Méthode |
+|--------|---------|
+| Google Stitch | Export natif depuis l'UI |
+| Stitch MCP | `get_design_context` → synthèse agamotto |
+| Figma | agamotto (17) génère DESIGN.md en Phase 4.0 |
+| Manuel | Copier depuis [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (400+ templates : Linear, Notion, Stripe, Apple…) |
+
+### Utilisation dans ulk
+
+- **agamotto (17)** : génère `DESIGN.md` à la racine en Phase 4.0 (avant les docs/design-system/)
+- **brique (01)** : lit `DESIGN.md` en priorité en Phase 0 (avant les design rules Figma)
+- **Tous les agents frontend** : si `DESIGN.md` existe, le référencer pour la cohérence des tokens
+
+### Relation avec design-system-rules.json
+
+| DESIGN.md | .figma/design-system-rules.json |
+|-----------|--------------------------------|
+| Markdown sémantique pour LLMs | JSON structuré pour outillage |
+| Framework-agnostic | Tailwind/shadcn spécifique |
+| 2-5K tokens | Variable (peut être plus dense) |
+| Source : Stitch / agamotto | Source : skill figma-create-design-system-rules |
+| Complémentaires — les deux peuvent coexister | |
+
+### MCP Stitch (optionnel)
+
+```bash
+# Configurer via install.sh (demande la clé API)
+./install.sh --with-stitch-mcp
+
+# Ou manuellement (clé API générée dans Stitch → Settings)
+claude mcp add stitch --transport http https://stitch.googleapis.com/mcp \
+  --header "X-Goog-Api-Key: VOTRE_CLE_API" -s user
+```
+
 ## Prérequis
 
 - Compte Figma (gratuit = 6 appels/mois, Dev/Full = illimité)

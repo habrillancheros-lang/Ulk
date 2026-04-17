@@ -21,6 +21,11 @@ logs/
 *.swo
 *~
 
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
 # Temporary files
 *.tmp
 *.temp

@@ -248,7 +248,104 @@ Specifique Agamotto : ajouter une section **Ecarts code/design** (tokens CSS vs 
 
 ## Phase 4 : Generation des documents
 
-> **Annonce : "Phase Redaction — docs/design-system/"**
+> **Annonce : "Phase Redaction — DESIGN.md + docs/design-system/"**
+
+### 4.0 — `DESIGN.md` (racine projet — standard Stitch)
+
+Generer en premier le fichier `DESIGN.md` a la racine du projet. Format canonique Google Stitch (mars 2026) : Markdown natif LLM, ~2-5K tokens, versionnable Git.
+
+**Verifier d'abord si `DESIGN.md` existe deja :**
+- Si oui → comparer les tokens extraits aux valeurs existantes, mettre a jour les sections obsoletes uniquement.
+- Si non → creer de zero avec la structure ci-dessous.
+
+```markdown
+# DESIGN.md — [Nom du design system]
+
+> Genere par agamotto (ulk) le [date] depuis [source : Figma fileKey | .pen | Penpot | local]
+
+## Overview
+
+[2-3 phrases : direction visuelle, ton, audience, positionnement]
+[Exemple : "Interface B2B minimaliste. Priorite a la lisibilite et a la densite d'information. Palette froide avec un accent chaud pour les actions primaires."]
+
+## Colors
+
+### Palette semantique
+- **brand-primary** : `[hex]` — Action principale, liens actifs
+- **brand-secondary** : `[hex]` — Actions secondaires
+- **surface** : `[hex]` — Fonds de cartes et modales
+- **background** : `[hex]` — Fond de page
+- **foreground** : `[hex]` — Texte principal
+- **muted** : `[hex]` — Texte secondaire
+- **border** : `[hex]` — Bordures et separateurs
+- **success** : `[hex]` — Confirmation, validation
+- **warning** : `[hex]` — Avertissement
+- **error** : `[hex]` — Erreur, destructif
+- **info** : `[hex]` — Information contextuelle
+
+[Si dark mode detecte : ajouter variantes dark]
+
+## Typography
+
+- **Font principale** : [famille] ([poids : 400, 600, 700])
+- **Font code** : [famille ou "inherit"] ([poids : 400])
+- **heading-1** : [famille] [taille]px / [line-height] / weight [poids]
+- **heading-2** : ...
+- **heading-3** : ...
+- **body** : [famille] [taille]px / [line-height] / weight [poids]
+- **small** : ...
+- **caption** : ...
+- **code** : ...
+
+## Spacing
+
+Base unit : [4px ou 8px]
+
+- **xs** : [N]px
+- **sm** : [N]px
+- **md** : [N]px
+- **lg** : [N]px
+- **xl** : [N]px
+- **2xl** : [N]px
+- **border-radius-sm** : [N]px (inputs, boutons)
+- **border-radius-md** : [N]px (cards)
+- **border-radius-lg** : [N]px (modales)
+- **border-radius-full** : 9999px (pills)
+
+## Components
+
+### Button
+- **Primary** : fond `brand-primary`, texte blanc, radius `border-radius-sm`
+- **Secondary** : fond `surface`, texte `foreground`, bordure `border`
+- **Ghost** : fond transparent, texte `brand-primary`
+- **Danger** : fond `error`, texte blanc
+- States : hover (fond assombri 10%), focus (outline 2px `brand-primary`), disabled (opacity 0.4), loading (spinner gauche)
+- Tailles : sm ([N]px height), md ([N]px), lg ([N]px)
+
+### Input
+- Fond `background`, bordure `border`, texte `foreground`
+- Focus : bordure `brand-primary` 2px
+- Error : bordure `error`
+- Placeholder : `muted`
+
+### Card
+- Fond `surface`, bordure `border`, radius `border-radius-md`
+- Shadow : [valeur box-shadow si detectee]
+
+[Ajouter les autres composants detectes : Badge, Toast, Modal, etc.]
+
+## Do's and Don'ts
+
+### Faire
+- Utiliser `brand-primary` uniquement pour les CTAs principaux
+- Respecter l'echelle de spacing (multiples de [base unit])
+- [Autres regles detectees dans le design]
+
+### Eviter
+- Inventer de nouvelles couleurs hors palette
+- Mixer plusieurs familles typographiques non prevues
+- [Autres anti-patterns detectes]
+```
 
 Creer le dossier `docs/design-system/` et y generer les 5 documents suivants.
 

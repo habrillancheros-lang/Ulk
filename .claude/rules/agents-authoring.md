@@ -104,11 +104,15 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
 
 ## Modèle à choisir
 
+Référence complète : `agents/_shared/model-policy.md`
+
 | `model: opus` | `model: sonnet` |
 |---------------|----------------|
-| Orchestrateurs (bruce, blackemperor) | Tâches focalisées (2b3, godspeed) |
-| Analyse complexe multi-fichiers | Checkpoint, diagnostic rapide |
-| Génération de specs/plans | Lint, type-check, commit |
+| Orchestrateurs (bruce, blackemperor, lovecraft) | Tâches focalisées (2b3, godspeed) |
+| Analyse complexe multi-fichiers (strange, agamotto) | Checkpoint, diagnostic rapide |
+| Génération de specs/architectures (tony, happy) | Lint, type-check, commit |
+
+Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opus` / `sonnet`.
 
 ## Agents avec mémoire persistante (`.claude/agents/`)
 

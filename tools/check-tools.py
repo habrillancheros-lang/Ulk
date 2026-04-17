@@ -6,19 +6,25 @@ Reads tools/cli-registry.json and checks availability of each tool.
 Usage:
   python3 tools/check-tools.py [registry_path] [--no-color] [--missing-recommended]
   python3 tools/check-tools.py tools/cli-registry.json
+  python3 tools/check-tools.py --analyze-deps /path/to/project [--json]
+  python3 tools/check-tools.py --impact [--analyze-deps DIR]
 
 Flags:
-  --missing-recommended   Output only missing recommended/essential tools (for post-install hint)
-  --no-color / --plain    Disable ANSI colors
+  --missing-recommended     Output only missing recommended/essential tools (for post-install hint)
+  --analyze-deps DIR        Scan project dir and recommend relevant CLIs only
+  --impact                  Show which agents are blocked/degraded by each missing CLI
+  --json                    Output JSON (used with --analyze-deps by install.sh)
+  --no-color / --plain      Disable ANSI colors
 
 Called by install.sh --check (cmd_check) and install.sh post-install hint.
 Testable independently: python3 tools/check-tools.py
 """
 
+import glob
 import json
-import sys
-import subprocess
 import os
+import subprocess
+import sys
 
 
 def _run_check(check_cmd, timeout=3):
@@ -33,6 +39,361 @@ def _run_check(check_cmd, timeout=3):
         return False, "timeout"
 
 
+def _get_check(t):
+    """Return the check command for a tool, or None if not checkable."""
+    check = t.get("check")
+    if check:
+        return check
+    cmd = t.get("command")
+    if cmd:
+        return f"{cmd} --version"
+    return None
+
+
+# ── Project detection rules ────────────────────────────────────────────────────
+
+def _scan_project(project_dir):
+    """
+    Scan project_dir for evidence of CLI usage.
+    Returns dict: {cli_id: [reasons]} for all detected CLIs.
+    """
+    evidence = {}
+
+    def add(cli_id, reason):
+        evidence.setdefault(cli_id, []).append(reason)
+
+    d = project_dir
+
+    # ── VCS & CI ────────────────────────────────────────────────────────────────
+    if os.path.isdir(os.path.join(d, ".github")):
+        add("gh", ".github/ détecté")
+    if os.path.isfile(os.path.join(d, ".gitignore")) or os.path.isdir(os.path.join(d, ".git")):
+        add("gh", "dépôt git détecté")
+
+    # ── Deploy ──────────────────────────────────────────────────────────────────
+    if os.path.isfile(os.path.join(d, "vercel.json")) or \
+       os.path.isfile(os.path.join(d, "vercel.ts")):
+        add("vercel", "vercel.json/ts détecté")
+    if os.path.isfile(os.path.join(d, "fly.toml")):
+        add("fly", "fly.toml détecté")
+    if os.path.isfile(os.path.join(d, "wrangler.toml")) or \
+       glob.glob(os.path.join(d, "wrangler.*.toml")):
+        add("wrangler", "wrangler.toml détecté")
+
+    # ── Containers & Infra ──────────────────────────────────────────────────────
+    if os.path.isfile(os.path.join(d, "Dockerfile")) or \
+       os.path.isfile(os.path.join(d, "docker-compose.yml")) or \
+       os.path.isfile(os.path.join(d, "docker-compose.yaml")):
+        add("docker", "Dockerfile/docker-compose détecté")
+    if os.path.isdir(os.path.join(d, "kubernetes")) or \
+       os.path.isdir(os.path.join(d, "k8s")):
+        add("kubectl", "kubernetes/ détecté")
+
+    # ── Go ──────────────────────────────────────────────────────────────────────
+    if os.path.isfile(os.path.join(d, "go.mod")):
+        add("gh", "go.mod (projet Go)")
+        add("docker", "go.mod (Docker probable)")
+
+    # ── PHP / SPIP / WordPress ──────────────────────────────────────────────────
+    if os.path.isfile(os.path.join(d, "composer.json")):
+        add("composer", "composer.json détecté")
+    if os.path.isfile(os.path.join(d, "spip.php")) or \
+       os.path.isdir(os.path.join(d, "ecrire")):
+        add("spip", "SPIP détecté (spip.php / ecrire/)")
+        add("composer", "SPIP détecté")
+    if os.path.isfile(os.path.join(d, "wp-config.php")) or \
+       os.path.isdir(os.path.join(d, "wp-content")):
+        add("wp-cli", "WordPress détecté")
+
+    # ── Apple / Swift ──────────────────────────────────────────────────────────
+    xcodeproj = (
+        glob.glob(os.path.join(d, "*.xcodeproj")) +
+        glob.glob(os.path.join(d, "*.xcworkspace"))
+    )
+    if xcodeproj or os.path.isfile(os.path.join(d, "Package.swift")):
+        add("asc", "projet Xcode/Swift détecté")
+
+    # ── Flutter / Android ──────────────────────────────────────────────────────
+    if os.path.isfile(os.path.join(d, "pubspec.yaml")):
+        add("bundletool", "pubspec.yaml (Flutter) détecté")
+
+    # ── package.json deps ──────────────────────────────────────────────────────
+    pkg_path = os.path.join(d, "package.json")
+    if os.path.isfile(pkg_path):
+        try:
+            pkg = json.load(open(pkg_path))
+            all_deps = {}
+            all_deps.update(pkg.get("dependencies", {}))
+            all_deps.update(pkg.get("devDependencies", {}))
+            scripts_str = json.dumps(pkg.get("scripts", {}))
+
+            if "vercel" in all_deps or "vercel" in scripts_str:
+                add("vercel", "package.json: dep vercel")
+            if "@supabase/supabase-js" in all_deps or "supabase" in all_deps:
+                add("supabase", "package.json: @supabase/supabase-js")
+                add("pgcli", "package.json: Supabase (PostgreSQL)")
+            if "stripe" in all_deps:
+                add("stripe", "package.json: stripe")
+            if "resend" in all_deps:
+                add("resend", "package.json: resend")
+            if "drizzle-orm" in all_deps or "@prisma/client" in all_deps or "prisma" in all_deps:
+                add("pgcli", "package.json: ORM SQL (drizzle/prisma)")
+                add("neonctl", "package.json: ORM SQL (probable Neon/PG)")
+            if any(k.startswith("@shadcn") or k == "shadcn" for k in all_deps) or \
+               "shadcn" in scripts_str:
+                add("shadcn", "package.json: shadcn/ui")
+            if "@notionhq/client" in all_deps or "notion-client" in all_deps:
+                add("notion", "package.json: SDK Notion")
+            if "@linear/sdk" in all_deps:
+                add("linear", "package.json: SDK Linear")
+            if "wrangler" in all_deps:
+                add("wrangler", "package.json: wrangler")
+            if "pandoc" in all_deps or "pandoc-bin" in all_deps:
+                add("pandoc", "package.json: pandoc")
+        except Exception:
+            pass
+
+    # ── .env* files ─────────────────────────────────────────────────────────────
+    env_files = [".env", ".env.local", ".env.example", ".env.development"]
+    for ef in env_files:
+        env_path = os.path.join(d, ef)
+        if not os.path.isfile(env_path):
+            continue
+        try:
+            content = open(env_path).read().upper()
+            if "STRIPE" in content:
+                add("stripe", f"{ef}: STRIPE_*")
+            if "SUPABASE" in content:
+                add("supabase", f"{ef}: SUPABASE_*")
+                add("pgcli", f"{ef}: SUPABASE (PostgreSQL)")
+            if "NEON" in content or "NEON.TECH" in content:
+                add("neonctl", f"{ef}: NEON_* / neon.tech")
+                add("pgcli", f"{ef}: Neon (PostgreSQL)")
+            if "RESEND" in content:
+                add("resend", f"{ef}: RESEND_*")
+            if "NOTION" in content:
+                add("notion", f"{ef}: NOTION_*")
+            if "LINEAR" in content:
+                add("linear", f"{ef}: LINEAR_*")
+            if "CLOUDFLARE" in content or "CF_" in content:
+                add("wrangler", f"{ef}: CLOUDFLARE_*")
+            if "FLY_" in content:
+                add("fly", f"{ef}: FLY_*")
+            if "VERCEL" in content:
+                add("vercel", f"{ef}: VERCEL_*")
+            if "DATABASE_URL" in content or "POSTGRES" in content or "PG_" in content:
+                add("pgcli", f"{ef}: DATABASE_URL/POSTGRES")
+        except Exception:
+            pass
+
+    # ── Always useful for any project using ulk ─────────────────────────────────
+    add("gh", "recommandé (ulk + git)")
+    add("jq", "recommandé (ulk)")
+    add("gum", "recommandé (ulk UX)")
+    add("rtk", "recommandé (ulk token savings)")
+
+    return evidence
+
+
+def _impact_report(registry_path, no_color, project_dir=None):
+    """
+    Show which agents are blocked/degraded by each missing CLI.
+    If project_dir is given, restrict to CLIs relevant to that project.
+    """
+    G  = "" if no_color else "\033[0;32m"
+    Y  = "" if no_color else "\033[0;33m"
+    R  = "" if no_color else "\033[0;31m"
+    D  = "" if no_color else "\033[2m"
+    B  = "" if no_color else "\033[1m"
+    C  = "" if no_color else "\033[0;36m"
+    NC = "" if no_color else "\033[0m"
+
+    with open(registry_path) as f:
+        registry = json.load(f)
+
+    tools = registry.get("tools", [])
+
+    # If project_dir given, filter to relevant CLI ids
+    relevant_ids = None
+    if project_dir and os.path.isdir(project_dir):
+        evidence = _scan_project(project_dir)
+        relevant_ids = set(evidence.keys())
+
+    # Classify agents for impact level
+    HIGH_IMPACT = {
+        "bruce", "blackemperor", "install.sh", "all agents",
+        "godspeed", "2b3", "lovecraft",
+    }
+
+    blocked = []   # essential CLIs missing
+    degraded = []  # recommended/optional CLIs missing
+
+    for t in tools:
+        if relevant_ids and t["id"] not in relevant_ids:
+            continue
+
+        check = _get_check(t)
+        if not check:
+            continue
+
+        available, _ = _run_check(check)
+        if available:
+            continue
+
+        required_by = t.get("required_by", [])
+        if not required_by:
+            continue
+
+        prio = t.get("priority", "optional")
+        entry = {
+            "id": t["id"],
+            "name": t.get("name", t["id"]),
+            "priority": prio,
+            "install": t.get("install", {}),
+            "required_by": required_by,
+        }
+        if prio == "essential":
+            blocked.append(entry)
+        else:
+            degraded.append(entry)
+
+    if not blocked and not degraded:
+        scope = f"projet {os.path.basename(os.path.abspath(project_dir))}" if project_dir else "tous les CLIs"
+        print(f"\n  {G}{B}Aucun impact détecté{NC} — tous les CLIs requis sont installés ({scope}).\n")
+        return
+
+    scope_label = f" (projet : {os.path.basename(os.path.abspath(project_dir))})" if project_dir else ""
+    print(f"\n  {B}{C}Rapport d'impact — CLIs manquants{NC}{D}{scope_label}{NC}\n")
+
+    def _render_agents(required_by):
+        parts = []
+        for agent in required_by:
+            is_high = any(h in agent for h in HIGH_IMPACT)
+            color = R if is_high else Y
+            parts.append(f"{color}{agent}{NC}")
+        return "  ·  ".join(parts)
+
+    def _install_hint(install):
+        return (
+            install.get("global") or
+            install.get("macos") or
+            install.get("note") or
+            "—"
+        )[:60]
+
+    if blocked:
+        print(f"  {R}{B}Bloquants{NC}  {D}(essentiels — certains agents ne fonctionnent pas){NC}")
+        for e in blocked:
+            hint = _install_hint(e["install"])
+            agents_str = _render_agents(e["required_by"])
+            print(f"\n  {R}✗{NC}  {B}{e['name']}{NC}  {D}→ {hint}{NC}")
+            print(f"     Agents affectés ({len(e['required_by'])}) : {agents_str}")
+        print()
+
+    if degraded:
+        print(f"  {Y}{B}Dégradants{NC}  {D}(recommandés — agents fonctionnent mais avec moins de capacités){NC}")
+        for e in degraded:
+            hint = _install_hint(e["install"])
+            agents_str = _render_agents(e["required_by"])
+            print(f"\n  {Y}○{NC}  {B}{e['name']}{NC}  {D}→ {hint}{NC}")
+            print(f"     Agents affectés ({len(e['required_by'])}) : {agents_str}")
+        print()
+
+    total = len(blocked) + len(degraded)
+    print(f"  {D}─── {total} CLI(s) manquant(s) · {len(blocked)} bloquant(s) · {len(degraded)} dégradant(s){NC}")
+    print(f"  {D}→ ./install.sh --install-deps{' ' + project_dir if project_dir else ''}  pour installer{NC}\n")
+
+
+def _analyze_deps(project_dir, registry_path, no_color, output_json):
+    """
+    Scan project_dir and display relevant CLI recommendations.
+    If output_json: print JSON list for install.sh to parse.
+    """
+    G  = "" if no_color else "\033[0;32m"
+    Y  = "" if no_color else "\033[0;33m"
+    R  = "" if no_color else "\033[0;31m"
+    D  = "" if no_color else "\033[2m"
+    B  = "" if no_color else "\033[1m"
+    C  = "" if no_color else "\033[0;36m"
+    NC = "" if no_color else "\033[0m"
+
+    if not os.path.isdir(project_dir):
+        print(f"  {R}Erreur:{NC} répertoire introuvable : {project_dir}", file=sys.stderr)
+        sys.exit(1)
+
+    with open(registry_path) as f:
+        registry = json.load(f)
+
+    tools_by_id = {t["id"]: t for t in registry.get("tools", [])}
+
+    evidence = _scan_project(project_dir)
+
+    # Build result list: only CLIs present in registry
+    results = []
+    for cli_id, reasons in evidence.items():
+        t = tools_by_id.get(cli_id)
+        if not t:
+            continue
+        check = _get_check(t)
+        available = False
+        ver = ""
+        if check:
+            available, ver = _run_check(check)
+        results.append({
+            "id": cli_id,
+            "name": t.get("name", cli_id),
+            "available": available,
+            "ver": ver,
+            "reasons": reasons,
+            "check": check or "",
+            "install": t.get("install", {}),
+            "priority": t.get("priority", "optional"),
+        })
+
+    # Deduplicate (keep first occurrence, reasons already merged in evidence)
+    seen = set()
+    unique = []
+    for r in results:
+        if r["id"] not in seen:
+            seen.add(r["id"])
+            unique.append(r)
+    results = unique
+
+    if output_json:
+        print(json.dumps(results))
+        return
+
+    # ── Human-readable output ──────────────────────────────────────────────────
+    project_name = os.path.basename(os.path.abspath(project_dir))
+    print(f"\n  {B}{C}Analyse du projet : {project_name}{NC}")
+    print(f"  {D}{os.path.abspath(project_dir)}{NC}\n")
+
+    installed = [r for r in results if r["available"]]
+    missing   = [r for r in results if not r["available"]]
+
+    if installed:
+        print(f"  {B}{G}Installés{NC}  ({len(installed)})")
+        for r in installed:
+            reasons_short = r["reasons"][0]
+            print(f"  {G}✓{NC}  {r['name']:<28} {D}{r['ver']:<20}  {reasons_short}{NC}")
+        print()
+
+    if missing:
+        print(f"  {B}{Y}Manquants{NC}  ({len(missing)})")
+        for r in missing:
+            inst = r["install"]
+            hint = inst.get("global") or inst.get("macos") or inst.get("note") or "—"
+            hint_short = hint[:55] + ("…" if len(hint) > 55 else "")
+            reasons_short = r["reasons"][0]
+            print(f"  {Y}○{NC}  {r['name']:<28} {D}{hint_short:<56}  {reasons_short}{NC}")
+        print()
+        print(f"  {D}→ ./install.sh --install-deps {project_dir}  pour installer les manquants{NC}")
+    else:
+        print(f"  {G}{B}Tous les CLIs détectés sont installés.{NC}")
+
+    print()
+
+
 def main():
     args = sys.argv[1:]
 
@@ -42,20 +403,36 @@ def main():
     registry_path = default_registry
     no_color_flag = False
     mode_missing = False
+    mode_analyze = False
+    mode_impact = False
+    analyze_dir = None
+    output_json = False
 
-    for arg in args:
+    i = 0
+    while i < len(args):
+        arg = args[i]
         if arg in ("--no-color", "--plain"):
             no_color_flag = True
         elif arg == "--missing-recommended":
             mode_missing = True
+        elif arg == "--impact":
+            mode_impact = True
+        elif arg == "--analyze-deps":
+            mode_analyze = True
+            i += 1
+            if i < len(args):
+                analyze_dir = args[i]
+        elif arg == "--json":
+            output_json = True
         elif not arg.startswith("-"):
             registry_path = arg
+        i += 1
 
     no_color = (
         no_color_flag
         or os.environ.get("NO_COLOR")
         or os.environ.get("TERM") == "dumb"
-        or (not sys.stdout.isatty() and not mode_missing)
+        or (not sys.stdout.isatty() and not mode_missing and not output_json)
     )
 
     G  = "" if no_color else "\033[0;32m"
@@ -70,13 +447,25 @@ def main():
         print(f"  {R}Error:{NC} registry not found: {registry_path}", file=sys.stderr)
         sys.exit(1)
 
+    # ── Mode: --impact [--analyze-deps DIR] ──────────────────────────────────
+    if mode_impact:
+        _impact_report(registry_path, no_color, project_dir=analyze_dir)
+        return
+
+    # ── Mode: --analyze-deps DIR ──────────────────────────────────────────────
+    if mode_analyze:
+        if not analyze_dir:
+            print(f"  {R}Erreur:{NC} --analyze-deps requiert un répertoire", file=sys.stderr)
+            sys.exit(1)
+        _analyze_deps(analyze_dir, registry_path, no_color, output_json)
+        return
+
     with open(registry_path) as f:
         data = json.load(f)
 
     tools = data.get("tools", [])
 
     # ── Mode: --missing-recommended ───────────────────────────────────────────
-    # Compact output for post-install hint in install.sh
     if mode_missing:
         missing = []
         for t in tools:
@@ -108,7 +497,6 @@ def main():
     total_n = 0
     essential_missing = []
 
-    # Group by priority for cleaner output
     by_prio = {"essential": [], "recommended": [], "optional": [], "mcp-only": []}
     for t in tools:
         prio = t.get("priority", "optional")
@@ -132,7 +520,6 @@ def main():
             name = t.get("name", t.get("command") or t["id"])
             prio = t.get("priority", "optional")
 
-            # MCP-only and config entries without a check: just label them
             if not check:
                 print(f"  {D}—{NC}  {name:<28} {D}mcp-only{NC}")
                 continue
@@ -155,7 +542,7 @@ def main():
                 else:
                     install = t.get("install", {})
                     hint = install.get("global") or install.get("macos") or ""
-                    ver = f"non installé"
+                    ver = "non installé"
                     if hint:
                         ver = f"non installé  {D}→ {hint[:45]}{NC}"
                 mark = f"{R}✗{NC}" if prio == "essential" else f"{Y}○{NC}"
@@ -164,7 +551,6 @@ def main():
 
             print(f"  {mark}  {name:<28} {D}{ver}{NC}")
 
-    # ── Score ─────────────────────────────────────────────────────────────────
     print()
     color = G if ok_n == total_n else (R if essential_missing else Y)
     print(f"  {color}{B}{ok_n}/{total_n}{NC} outils disponibles")
@@ -175,17 +561,6 @@ def main():
 
     print()
     sys.exit(1 if essential_missing else 0)
-
-
-def _get_check(t):
-    """Return the check command for a tool, or None if not checkable."""
-    check = t.get("check")
-    if check:
-        return check
-    cmd = t.get("command")
-    if cmd:
-        return f"{cmd} --version"
-    return None
 
 
 if __name__ == "__main__":
