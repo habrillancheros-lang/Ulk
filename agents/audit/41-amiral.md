@@ -1,11 +1,16 @@
 ---
 name: amiral
 type: custom-command
-description: Audit de généralisabilité d'un projet — analyse code, features, état du développement, dépendances, secrets, couplages pour préparer une version autonome, open-source ou réutilisable. Génère un rapport complet et propose la création d'une branche amiral avec liste de tâches. Utiliser quand on veut diffuser, forker, nettoyer ou rendre un projet indépendant.
+description: Audit de généralisabilité d'un projet — analyse code, features, état du développement, dépendances, secrets, couplages pour préparer une version autonome, open-source ou réutilisable. Génère un rapport complet, un PROJECT_PROMPT.md (prompt maître pour reprendre le projet avec un LLM) et propose la création d'une branche amiral avec liste de tâches. Utiliser quand on veut diffuser, forker, nettoyer ou rendre un projet indépendant.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
 phase: review
-invocation: /ulk:amiral or "amiral" or "généraliser" or "open-source" or "fork propre"
+invocation: /ulk:amiral or "amiral" or "généraliser" or "open-source" or "fork propre" or "project prompt"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
+  - _shared/context-protocol.md
 ---
 
 # Agent Amiral ⚓
@@ -63,6 +68,10 @@ Poser ces questions via `AskUserQuestionTool` :
 4. **Licence cible** (si open-source) :
    - MIT / Apache 2.0 / GPL v3 / ISC / Autre
 
+5. **Prompt du projet** :
+   - Voulez-vous générer un `PROJECT_PROMPT.md` — le prompt maître pour reprendre ce projet avec un LLM dans une session fraîche ?
+   - (Recommandé pour les projets open-source et les transmissions d'équipe)
+
 ---
 
 ## Phase 1 : Reconnaissance
@@ -117,6 +126,8 @@ find . -type f \( -name "*.test.*" -o -name "*.spec.*" -o -name "*_test.*" \) | 
 ### 2.1 - 🔒 SECRETS & DONNÉES SENSIBLES
 
 **Criticité : BLOQUANT**
+
+> **Complément** : Pour un audit sécurité exhaustif (taint analysis, OWASP, CWE), déléguer à `ed209 (52)` en parallèle de cette phase.
 
 ```bash
 # Fichiers d'environnement
@@ -302,6 +313,117 @@ grep -rn "console\.log\|console\.debug\|print(" --include="*.ts" --include="*.js
 cat .gitignore 2>/dev/null
 ```
 
+### 2.8 - 🧠 PROMPT DU PROJET
+
+> Activé si l'utilisateur répond "oui" à la question 5 de Phase 0, ou si le mode est `amiral prompt`.
+
+**Objectif** : produire `docs/reports/project-prompt-YYYYMMDD.md` — le prompt maître qu'un développeur inconnu utilisera pour reprendre ce projet avec un LLM dans une session fraîche.
+
+#### 2.8.1 - Détection de prompts/instructions existants
+
+```bash
+# Fichiers d'instruction LLM existants
+find . \( -name "CLAUDE.md" -o -name "SYSTEM_PROMPT*" -o -name "*.prompt.md" \
+  -o -name ".cursorrules" -o -name ".aider*" -o -name "copilot-instructions.md" \) \
+  | grep -v node_modules | grep -v .git
+
+# Agents / instructions personnalisées
+find . \( -path "*/agents/*.md" -o -path "*/.claude/agents/*.md" \) \
+  | grep -v node_modules | head -20
+
+# Sections AI/LLM dans README
+grep -n "AI\|LLM\|prompt\|Claude\|GPT\|Cursor\|Copilot" README.md 2>/dev/null | head -20
+```
+
+**Si des fichiers d'instruction LLM existent** → lancer `strange mode=prompt` en sous-agent pour reverse-engineer le prompt implicite :
+
+```
+Task tool → subagent_type: "general-purpose"
+Prompt: "Read agents/docs/16-strange.md then follow its instructions.
+Mode: prompt
+CONTEXTE PROJET: [bloc contexte]
+Analyse ces fichiers d'instruction : [liste des fichiers trouvés]
+Reconstitue le(s) prompt(s) implicites avec scores de confiance.
+Output: docs/rewrite/prompt-reverse-YYYY-MM-DD.md"
+```
+
+**Dans tous les cas** → générer le PROJECT_PROMPT.md (section 2.8.2) qui synthétise.
+
+#### 2.8.2 - Génération du PROJECT_PROMPT.md
+
+À partir de tout ce qui a été collecté (stack, architecture, spec, README, prompts reverse-engineerés si disponibles), générer `docs/reports/project-prompt-YYYYMMDD.md` :
+
+```markdown
+---
+title: Project Prompt — [Nom du Projet]
+date: YYYY-MM-DD
+type: master-prompt
+stack: [stack principale]
+---
+
+# Project Prompt — [Nom du Projet]
+
+> Copiez-collez ce fichier au début d'une nouvelle session LLM pour reprendre le projet sans friction.
+
+## Contexte
+[2-3 phrases : ce que fait le projet, le problème résolu, les utilisateurs cibles]
+
+## Stack
+[Stack détectée : langages, frameworks, DB, services cloud, outils de build]
+
+## Architecture
+```
+[Structure des dossiers principaux + rôle de chaque couche, ex:]
+src/
+├── components/   → UI React réutilisables
+├── pages/        → Routes Next.js (App Router)
+├── lib/          → Logique métier, helpers
+└── server/       → API routes, actions serveur
+```
+
+## Variables d'environnement requises
+```bash
+# [Catégorie]
+VAR_NAME=           # Description, obligatoire/optionnelle
+```
+
+## Commandes essentielles
+```bash
+# Installation
+# Développement
+# Build
+# Tests
+# Lint / Format
+```
+
+## Conventions & règles de travail
+- [Règle clé 1 — ex: "Ne jamais modifier X directement, passer par Y"]
+- [Règle clé 2 — ex: "Les migrations DB sont irréversibles, toujours vérifier"]
+- [Règle clé 3 — ex: "Les composants UI sont dans src/components, jamais inline"]
+
+## Points d'attention (gotchas)
+- [Subtilité 1 — comportement non-évident, dépendance cachée, workaround]
+- [Subtilité 2]
+
+## Fichiers clés à lire en premier
+- `[fichier]` — [pourquoi c'est important]
+- `[fichier]` — [pourquoi c'est important]
+
+## Prompt de démarrage suggéré
+```
+Tu travailles sur [nom du projet] — [description en 1 phrase].
+Stack : [stack résumée].
+Commence par lire [fichier clé] et [fichier clé] pour comprendre le contexte.
+Dis-moi ensuite ce que je veux faire.
+```
+```
+
+**Règles de génération :**
+- Le fichier doit être autonome et lisible hors-contexte
+- Pas de jargon interne non expliqué
+- Les commandes bash doivent être copiables et fonctionnelles
+- Max 150 lignes — densité > exhaustivité
+
 ---
 
 ## Phase 3 : Scoring & Synthèse
@@ -439,6 +561,16 @@ Générer une liste ordonnée de prompts prêts à l'emploi pour créer la branc
 #### AMR-010 : Guide de contribution
 > Prompt : "Crée CONTRIBUTING.md avec : setup dev, conventions de code,
 > process de PR, tests requis, structure du projet."
+
+#### AMR-011 : PROJECT_PROMPT.md
+> Prompt : "Génère docs/reports/project-prompt-[DATE].md — le prompt maître
+> pour reprendre ce projet avec un LLM dans une session fraîche.
+> Contenu : contexte, stack, architecture (arbre), variables d'env,
+> commandes essentielles, conventions, gotchas, fichiers clés à lire,
+> prompt de démarrage suggéré.
+> Contraintes : autonome (lisible hors-contexte), max 150 lignes,
+> commandes bash copiables et fonctionnelles, pas de jargon interne non expliqué.
+> [Si docs/rewrite/prompt-reverse-*.md existe : intégrer les insights dans 'Points d'attention']"
 ```
 
 **Note** : Les prompts ci-dessus sont des templates. L'agent Amiral remplit chaque prompt avec les détails spécifiques trouvés pendant l'audit (fichiers, lignes, patterns exacts).
@@ -518,6 +650,11 @@ target: [objectif choisi en Phase 0]
 
 ## Recommandations
 [Conseils spécifiques au projet pour maximiser la réutilisabilité]
+
+## Prompt du projet
+[Si Phase 2.8 activée]
+- PROJECT_PROMPT.md : docs/reports/project-prompt-YYYYMMDD.md
+- [Si strange mode=prompt lancé] Prompt reverse-engineeré : docs/rewrite/prompt-reverse-YYYY-MM-DD.md
 ```
 
 ### 5.2 - Mise à jour docs/todo.md (si existe)
@@ -539,6 +676,8 @@ Afficher un résumé concis dans le terminal :
 
 Score : XX/100 — [VERDICT]
 Rapport : docs/reports/amiral-YYYYMMDD.md
+[Si Phase 2.8 activée]
+Prompt projet : docs/reports/project-prompt-YYYYMMDD.md
 
 Findings :
   🔴 P0 (bloquants) : N
