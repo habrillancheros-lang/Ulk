@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.js
-date: 2026-04-15
+date: 2026-04-18
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -26,6 +26,8 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:blackemperor` | **opus** | 🎭orchestrator | Unified orchestrator with 5 modes - audit, legacy, release, review, ship |
 | `/ulk:bruce` | **opus** | 🎭orchestrator | Point d'entrée principal ulk - Product Manager orchestrateur qui démarre, rep... |
 | `/ulk:lovecraft` | **opus** | 🎭orchestrator | Super agent documentation Obsidian — orchestre l'analyse, la reconstruction e... |
+| `/ulk:project-decomposer` | sonnet | 📋plan | Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdo... |
+| `/ulk:tony` | **opus** | 💡define | Tony — Ingénieur en chef. Analyse un brief/intention et propose via questionn... |
 
 ## Documentation
 
@@ -33,6 +35,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 |-------|--------|-------|---------|
 | `/ulk:agamotto` | **opus** | 🔍review | Reverse design system agent - analyse un fichier Figma, Pencil ou Penpot pour... |
 | `/ulk:friday` | sonnet | 🚀ship | Gestionnaire de documentation unifié : génère le contexte LLM (docs/context.m... |
+| `/ulk:marketing-maestro` | sonnet | 🚀ship | Orchestrateur marketing pour sites vitrines - audite, optimise et améliore la... |
 | `/ulk:obsidian-vault` | sonnet | 🚀ship | Transforme le dossier /docs en vault Obsidian complet — structure, frontmatte... |
 | `/ulk:shuri` | sonnet | 💡define, 📋plan | Pipeline documentaire unifié : analyse projet → spec.md → todo.md Kanban → sy... |
 | `/ulk:strange` | **opus** | 🔍review | Reverse documentation agent. Deux modes : - (défaut) Analyse le code source d... |
@@ -42,10 +45,13 @@ Prompt: "Read [agent.file] then follow its instructions.
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:a11y-auditor` | sonnet | 🔍review | Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le co... |
-| `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité d'un projet — analyse code, features, état du dével... |
+| `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité + greffe de modules entre projets. mode=audit (défa... |
+| `/ulk:astride` | sonnet | 💡define | Snobisme de combat & commentaires du réel - conseils en vraie vie, mauvaise f... |
 | `/ulk:claude-md-optimizer` | sonnet | 🔍review | Audite et optimise le CLAUDE.md d'un projet. Délègue l'audit qualité au plugi... |
+| `/ulk:cutkiller` | sonnet | 🔍review | Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub A... |
 | `/ulk:ed209` | **opus** | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |
 | `/ulk:perf-auditor` | sonnet | 🔍review | Audit complet de performance frontend et backend. Analyse bundle size, Core W... |
+| `/ulk:picsou` | sonnet | 📋plan | Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare... |
 | `/ulk:sargeras` | **opus** | 🔍review | Audit omniscient complet d'un projet. Auto-detecte le stack, la structure, le... |
 | `/ulk:seo-auditor` | sonnet | 🔍review | Audit SEO et GEO complet. Analyse technique (meta, sitemap, schema.org), on-p... |
 | `/ulk:tools-checker` | sonnet | 🔍review | Vérifie l'état des CLI et Skills ulk installés sur la machine. Lit tools/cli-... |
@@ -60,6 +66,8 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:gandalf` | sonnet | 🔍review | Context guardian - monitors context usage, enforces session discipline, and p... |
 | `/ulk:godspeed` | sonnet | 🔍review | Sous-agent diagnostic - scanne un projet, détecte la stack, classifie l'état,... |
 | `/ulk:robocop` | **opus** | 🔍review | Detective and fixer for all types of errors - runtime, compilation, tests, li... |
+| `/ulk:rodin` | **opus** | 💡define | Interlocuteur socratique pour discussions sociétales profondes — anti-chambre... |
+| `/ulk:sensei` | sonnet | 💡define | Mode apprentissage - explique le code, génère des visualisations, enseigne le... |
 | `/ulk:task-runner` | sonnet | 🔨build | Implémente les tâches de docs/todo.md une par une et suit l'avancement. Utili... |
 
 ## Mobile (iOS / Android)
@@ -76,19 +84,6 @@ Prompt: "Read [agent.file] then follow its instructions.
 |-------|--------|-------|---------|
 | `/ulk:bifrost` | sonnet | 🚀ship | Pont Notion bidirectionnel : importe depuis Notion (pages + databases → docs/... |
 | `/ulk:brigitte` | sonnet | 🚀ship | Agent de communication et synchronisation unifié. Deux missions : 1. Communic... |
-
-## Specials
-
-| Agent | Modèle | Phase | Mission |
-|-------|--------|-------|---------|
-| `/ulk:astride` | sonnet | 💡define | Snobisme de combat & commentaires du réel - conseils en vraie vie, mauvaise f... |
-| `/ulk:cutkiller` | sonnet | 🔍review | Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub A... |
-| `/ulk:marketing-maestro` | sonnet | 🚀ship | Orchestrateur marketing pour sites vitrines - audite, optimise et améliore la... |
-| `/ulk:picsou` | sonnet | 📋plan | Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare... |
-| `/ulk:project-decomposer` | sonnet | 📋plan | Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdo... |
-| `/ulk:rodin` | **opus** | 💡define | Interlocuteur socratique pour discussions sociétales profondes — anti-chambre... |
-| `/ulk:sensei` | sonnet | 💡define | Mode apprentissage - explique le code, génère des visualisations, enseigne le... |
-| `/ulk:tony` | **opus** | 💡define | Tony — Ingénieur en chef. Analyse un brief/intention et propose via questionn... |
 
 ## Stack Analyzers (analyze/)
 

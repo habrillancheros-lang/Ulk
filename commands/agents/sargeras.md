@@ -137,7 +137,7 @@ Rules       : $HAS_RULES
 ### 1.0 — Détection apfel
 
 ```bash
-APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
 ```
 
 **Résumé fichiers audit** : Si `APFEL=yes` et fichier < 200 lignes :

@@ -148,7 +148,7 @@ Avant toute analyse, vérifier l'état de `docs/todo.md` :
 ### 1.0 — Détection apfel
 
 ```bash
-APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
 ```
 
 **Gather context efficiently:**
@@ -163,13 +163,15 @@ APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
    - Read related imports/dependencies if needed
    - Use Grep to find similar patterns
 
-   **Résumé contexte** : Si `APFEL=yes` et fichier < 200 lignes :
+   **Classification du fichier** : Si `APFEL=yes` et fichier < 200 lignes :
    ```bash
-   echo "🍏 → résumé contexte ($file)"
-   apfel -q -f "$file" "summarize the purpose of this file and identify any obvious errors or issues. 5 lines max."
-   # Ajouter à APFEL_LOG : "résumé contexte erreur|$file|~300"
+   echo "🍏 → classification ($file)"
+   apfel -q -f "$file" "what type of file is this and what is its purpose? 3 lines max."
+   # Ajouter à APFEL_LOG : "classification fichier|$file|~200"
    ```
    Sinon : lire et analyser directement.
+
+   > **Règle** : apfel classe le fichier (pertinent pour le bug ?) — il ne raisonne pas sur les erreurs. Le diagnostic reste Claude.
 
 3. **Reproduce if needed:**
    - Run tests/commands that trigger the error

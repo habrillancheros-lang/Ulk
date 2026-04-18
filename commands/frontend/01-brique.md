@@ -171,12 +171,31 @@ DETECTED_STACK = {
 }
 ```
 
-#### 2. Check for Design System Rules
+#### 2. Check for Design Context (DESIGN.md prioritaire)
 
-Vérifier si des design system rules existent :
+Vérifier dans cet ordre de priorité :
+
+**Étape A — DESIGN.md (standard Stitch, priorité maximale)**
 
 ```bash
-# Chercher les design rules
+# Vérifier DESIGN.md à la racine
+ls DESIGN.md 2>/dev/null
+```
+
+**Si DESIGN.md trouvé** :
+- Le lire en entier (`Read DESIGN.md`)
+- Extraire : couleurs sémantiques, typographie, spacing scale, patterns composants, do's/don'ts
+- Utiliser ces valeurs comme source de vérité pour TOUS les tokens générés
+- Afficher : "✓ DESIGN.md trouvé — tokens chargés (standard Stitch)"
+
+**Si DESIGN.md absent** :
+- Continuer vers l'étape B
+- Note : agamotto (17) peut générer un DESIGN.md depuis Figma si besoin
+
+**Étape B — Design system rules Figma (précision Tailwind)**
+
+```bash
+# Chercher les design rules Figma
 - .figma/design-system-rules.json
 - .claude/figma-design-system.json
 - figma-design-rules.json (racine projet)
@@ -184,12 +203,10 @@ Vérifier si des design system rules existent :
 
 **Si rules trouvées** :
 - Les charger en mémoire
-- Les utiliser comme contexte pour mapper couleurs, spacing, composants
+- Combiner avec DESIGN.md si présent (DESIGN.md pour tokens sémantiques, rules pour mapping Tailwind exact)
 
-**Si pas de rules** :
-- Proposer de les générer : "Je n'ai pas trouvé de design system rules. Voulez-vous que je les génère depuis Figma ? Cela améliorera considérablement la fidélité de la conversion."
-- Si oui → guider l'utilisation du skill `/figma:create-design-system-rules`
-- Si non → continuer sans (résultat moins précis)
+**Si ni DESIGN.md ni rules** :
+- Proposer : "Aucun design system trouvé. Options : (1) générer DESIGN.md via agamotto, (2) générer les design rules via /figma-create-design-system-rules, (3) continuer sans (fidélité réduite)"
 
 #### 3. Announce Detection
 

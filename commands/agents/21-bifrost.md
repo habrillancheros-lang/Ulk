@@ -302,7 +302,6 @@ Progression globale : ████████████░░░░ 60%
 7. **État persisté** — Sauvegarder dans `.beetlejuice-state.json` / `.notion-import-meta.json`
 8. **Placement** — Toujours dans `docs/imports/`
 9. **Suffixe** — `_notion.md` pour imports, `recettage-mapping.md` pour exports
-10. **Langue** — Tout en français
 
 ---
 

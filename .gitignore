@@ -67,3 +67,7 @@ DerivedData/
 .remember/tmp/
 
 .vercel
+
+# Éditeur local
+.nova/
+.events.jsonl

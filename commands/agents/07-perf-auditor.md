@@ -22,18 +22,29 @@ Analyser tous les aspects de performance du projet, mesurer les métriques clés
 
 ## Mode orchestré (contexte reçu)
 
-Si le prompt contient un bloc `CONTEXTE PROJET:` :
-- **SAUTER** la Phase 1 (Reconnaissance) — utiliser le contexte fourni
-- **COMMENCER** directement à la Phase 2 (Audit Frontend)
-- Si le prompt contient `NE PAS modifier docs/spec.md ni docs/todo.md` : sauter la Phase 7
-- Si le prompt contient `FOCUS PRE-RELEASE` : mesurer uniquement contre les targets (LCP<2.5s, FID<100ms, CLS<0.1, Bundle<200kb)
-- **Économie estimée : 3-8K tokens**
+> Protocole général : `agents/_shared/auditor-base.md`. COMMENCER à la Phase 2 (Audit Frontend). Si `NE PAS modifier` : sauter Phase 7. Si `FOCUS PRE-RELEASE` : targets LCP<2.5s, INP<200ms, CLS<0.1, Bundle<200kb uniquement.
 
 ---
 
 ## Phase 1 : Reconnaissance
 
+### 1.0 — Détection apfel
+
+```bash
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — classification effectuée par Claude (macOS 26+ requis)`
+
 ### 1.1 - Type de projet
+
+**Classification** : Si `APFEL=yes` et `package.json` présent et < 200 lignes :
+```bash
+echo "🍏 → classification stack perf (package.json)"
+apfel -q -f "package.json" "what framework (Next/Nuxt/Astro/Vite/etc) and bundler (Vite/Webpack/Turbopack/esbuild) are used? Two words max each."
+# Log : "classification stack perf|package.json|~200"
+```
+Sinon : analyser directement.
 
 ```bash
 # Frontend framework

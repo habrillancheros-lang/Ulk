@@ -64,7 +64,7 @@ Si le prompt contient un bloc `CONTEXTE PROJET:` :
 ### A1.0 — Détection apfel
 
 ```bash
-APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
 ```
 
 ### A1.1 - Cartographie
@@ -309,7 +309,6 @@ npm run test 2>/dev/null
 5. **Incrémental** — Un fichier à la fois, validation entre chaque
 6. **Fonctionnalité intacte** — Le comportement ne change jamais lors de simplification
 7. **Traçabilité** — Commandes utilisées incluses dans le rapport
-8. **Langue** — Tout en français
 
 ---
 

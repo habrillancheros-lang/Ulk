@@ -40,7 +40,7 @@ Selon le mode demandé :
 ### Détection apfel
 
 ```bash
-APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
 ```
 
 ## Phase C1 : Exploration des sources
@@ -262,7 +262,6 @@ Track dans `.claude/docs-metrics.json` :
 6. **Nommage** — Kebab-case, minuscules, ISO-8601
 7. **Index** — Régénéré à chaque opération
 8. **Backup** — Avant toute réorganisation
-9. **Langue** : Tout en français
 
 ---
 
