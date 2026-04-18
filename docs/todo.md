@@ -39,29 +39,29 @@ spec: docs/spec.md
 - [x] #ULK-118 [P1] Refondre `agents/CLAUDE.md` — 756L → 92L ; workflows extraits vers `_shared/workflows.md` ; D-grade → structuré propre #agents #docs #effort-M <!--done:2026-04-18-->
 - [x] #ULK-119 [P1] Corriger header `generate-registry.cjs` — `.js` → `.cjs` dans le commentaire autogénéré #dx #agents #effort-XS <!--done:2026-04-18-->
 - [x] #ULK-120 [P1] Fixer catégorie registry pour agents routines — `routines` ajouté à la liste `known` dans `generate-registry.cjs` ; registry régénéré #agents #dx #effort-XS <!--done:2026-04-18-->
-- [ ] #ULK-121 [P2] Convertir 3 sections CLAUDE.md racine en @imports — Plugins (L108-125) → `@agents/_shared/plugins-protocol.md` ; Skills Figma (L127-143) → `@agents/_shared/figma-protocol.md` ; Cloud Routines (L145-164) → `@agents/_shared/routines-protocol.md` ; gain ~60 lignes (173 → ~115) #docs #dx #effort-S
-- [ ] #ULK-122 [P2] Extraire workflow patterns vers `_shared/workflows.md` — déplacer `agents/CLAUDE.md:L248-461` (213 lignes) vers `agents/_shared/workflows.md`, garder 10 lignes TL;DR dans agents/CLAUDE.md #agents #docs #effort-S
-- [ ] #ULK-123 [P2] Unifier `docs/audits/` et `docs/reports/` — choisir une convention (un seul dossier), migrer les fichiers, mettre à jour les références #docs #effort-S
+- [x] #ULK-121 [P2] Condenser 3 sections CLAUDE.md racine — Plugins/Figma/Routines condensées (tableaux → 1 ligne chacun) ; gain ~30 lignes ; @imports non retenus (_shared/ 536L trop lourd à charger) #docs #dx #effort-S <!--done:2026-04-18-->
+- [x] #ULK-122 [P2] Extraire workflow patterns vers `_shared/workflows.md` — fait dans P1 (ULK-118) ; agents/CLAUDE.md pointe vers workflows.md #agents #docs #effort-S <!--done:2026-04-18-->
+- [x] #ULK-123 [P2] Unifier `docs/audits/` et `docs/reports/` — sargeras-2026-04-10.md migré vers docs/reports/, dossier docs/audits/ supprimé #docs #effort-S <!--done:2026-04-18-->
 
 ### Epic : Qualité Agents (Frontmatter)
 
 - [x] #ULK-124 [P1] Ajouter `invocation:` aux 24 agents sans — deploy/ (6), test/ (2), vps/ (17) patchés via script batch #agents #dx #effort-M <!--done:2026-04-18-->
 - [x] #ULK-125 [P1] Ajouter `type: custom-command` aux 26 agents sans — deploy/, test/, vps/ patchés en batch #agents #dx #effort-S <!--done:2026-04-18-->
-- [ ] #ULK-126 [P2] Statuer sur `agents/specials/`, `blueprints/`, `bundles/` — dossier specials vide, blueprints/bundles orphelins du registry : supprimer ou intégrer dans registry + _shared/ #agents #effort-S
+- [x] #ULK-126 [P2] Statuer sur `agents/specials/`, `blueprints/`, `bundles/` — specials/ confirmé vide (quarantaine) ; blueprints/bundles = templates non-invocables pour blackemperor, documentés dans agents/CLAUDE.md #agents #effort-S <!--done:2026-04-18-->
 
 ### Epic : Install.sh & Sécurité
 
 - [ ] #ULK-127 [P1] Éliminer `eval` dans install.sh — remplacer `eval "$t_check"` (L1222) et `eval "$install_cmd"` (L1240) par exécution directe ou `sh -c` avec validation JSON stricte #security #install #effort-M
 - [ ] #ULK-128 [P1] Découper install.sh god file (1442L) — extraire en modules : `install/skills.sh`, `install/check.sh`, `install/uninstall.sh` ; maintenir le point d'entrée `install.sh` #install #effort-L
-- [ ] #ULK-129 [P2] Ajouter checksum SHA256 à `install-remote.sh` — vérification intégrité du tarball GitHub avant extraction (L57) #security #install #effort-S
+- [x] #ULK-129 [P2] Ajouter checksum SHA256 à `install-remote.sh` — vérification SHA256 de install.sh post-extraction si version pinée et sha256sum/shasum disponibles #security #install #effort-S <!--done:2026-04-18-->
 
 ### Backlog général — améliorations P2/P3
 
-- [ ] #ULK-130 [P2] Ajouter liste agents dans README.md — lien direct vers `agents/registry.md` + comptage 77 agents pour onboarding nouvelles arrivées #docs #dx #effort-XS
+- [x] #ULK-130 [P2] Ajouter liste agents dans README.md — section "Agents (77)" + lien vers registry.md #docs #dx #effort-XS <!--done:2026-04-18-->
 - [ ] #ULK-131 [P2] Adopter convention `extends:` sur les agents restants — actuellement 9/77 (12%) ; plan de rollout ou décision de supprimer la convention #agents #effort-L
-- [ ] #ULK-132 [P2] Étendre typecheck CI à status-board et ulk-sdk — `.github/workflows/test.yml` manque typecheck sur 2 packages #dx #effort-S
-- [ ] #ULK-133 [P2] Documenter prérequis explicites dans README — section "Prérequis" (bash/zsh, curl, git, Claude Code CLI, optionnels : node ≥ 20, gh, asc) + badge CI + section Troubleshooting #docs #oss #effort-S
-- [ ] #ULK-134 [P2] Clarifier apfel comme optionnel dans CLAUDE.md — L60 : ajouter "(optionnel, macOS 26+ uniquement, fallback Claude automatique)" ; ligne actuellement > 370 chars à compresser en 2-3 bullets + lien protocole #docs #dx #effort-XS
+- [x] #ULK-132 [P2] Étendre typecheck CI — non applicable : status-board et ulk-sdk sont en JS pur (pas de tsconfig) #dx #effort-S <!--done:2026-04-18-->
+- [x] #ULK-133 [P2] Documenter prérequis explicites dans README — section "Prérequis" ajoutée (Claude Code, git, Node.js 18+, macOS/Linux, curl) #docs #oss #effort-S <!--done:2026-04-18-->
+- [x] #ULK-134 [P2] Clarifier apfel comme optionnel dans CLAUDE.md — "(optionnel, macOS 26+ Apple Silicon)" + fallback mentionné #docs #dx #effort-XS <!--done:2026-04-18-->
 - [ ] #ULK-135 [P3] Archiver plans superpowers historiques — déplacer `docs/superpowers/plans/` (1784L) vers `docs/_archive-2026-04/superpowers/` pour désencombrer l'index documentaire #docs #effort-XS
 - [ ] #ULK-136 [P3] Retirer mention `ULK-020 done` de CLAUDE.md — fix one-shot déjà appliqué, ne doit pas rester (guideline officielle) #docs #effort-XS
 - [ ] #ULK-137 [P3] Revue semestrielle modèles agents opus → sonnet — 13 agents en opus peu utilisés (agamotto, bifrost, etc.) ; évaluer downgrade vers sonnet pour réduire coût #agents #effort-S

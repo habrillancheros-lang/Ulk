@@ -46,6 +46,12 @@ Full spec: `.claude/rules/agents-authoring.md`
 | `discovery-protocol.md` | Extended frontmatter spec |
 | `phase-grid.md` | 6-phase grid + agent mapping |
 
+## Workflow Templates (blueprints/ · bundles/)
+
+Not agents — non-invocable workflow blueprints used by blackemperor (18) as reference:
+- `blueprints/` — project archetypes (legacy-revival, mobile, saas)
+- `bundles/` — agent bundles by stack (backend, frontend, mobile)
+
 ## Tool Usage
 
 - **Read, Grep, Glob**: navigation and reading
