@@ -6,6 +6,10 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
 phase: review
 invocation: /ulk:a11y-auditor or "a11y-auditor"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
 ---
 
 # Agent A11y Auditor

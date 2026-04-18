@@ -6,6 +6,9 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
 phase: review
 invocation: /ulk:analyze:next or "analyze next"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
 ---
 
 # Agent Next.js Analyzer

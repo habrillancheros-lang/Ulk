@@ -9,6 +9,10 @@ tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__notion
 model: sonnet
 phase: ship
 invocation: /ulk:bifrost or "bifrost" or "notion import" or "notion export" or "recettage"
+extends:
+  - _shared/base-rules.md
+  - _shared/update-protocol.md
+  - _shared/cli-tools-protocol.md
 ---
 
 # Agent Bifrost — Pont Notion

@@ -11,6 +11,10 @@ cli: resend (emails send, templates list, contacts, broadcasts)
 model: sonnet
 phase: ship
 invocation: /ulk:brigitte or "brigitte" or "sync" or "sync notion" or "sync linear"
+extends:
+  - _shared/base-rules.md
+  - _shared/update-protocol.md
+  - _shared/cli-tools-protocol.md
 ---
 
 # Agent Brigitte

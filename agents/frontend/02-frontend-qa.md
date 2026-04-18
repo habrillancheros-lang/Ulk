@@ -11,6 +11,10 @@ tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__chrome-dev
 model: sonnet
 phase: verify, review
 invocation: /ulk:frontend:frontend-qa or /ulk:frontend-qa or "frontend-qa" or "audit frontend" or "audit landing" or "audit shadcn"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
 ---
 
 # Frontend QA Agent

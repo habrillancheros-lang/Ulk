@@ -10,6 +10,11 @@ tools: Read, Glob, Grep, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: opus
 phase: orchestrator
 invocation: /ulk:lovecraft or "lovecraft" or "doc hub" or "vault complet" or "documentation obsidian" or "lovecraft memory" or "lovecraft harmonize"
+extends:
+  - _shared/base-rules.md
+  - _shared/update-protocol.md
+  - _shared/context-protocol.md
+  - _shared/apfel-protocol.md
 ---
 
 # Agent Lovecraft — Hub Documentation Obsidian

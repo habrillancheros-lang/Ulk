@@ -6,6 +6,8 @@ tools: Task, View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 phase: build
 invocation: /ulk:frontend:pencil-generator or /ulk:pencil-generator or "pencil-generator" or "génère les pencil"
+extends:
+  - _shared/base-rules.md
 ---
 
 # Pencil Page Generator - Jean-Marie

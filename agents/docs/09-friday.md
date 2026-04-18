@@ -9,6 +9,10 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
 phase: ship
 invocation: /ulk:friday or "friday" or "context" or "organiser docs"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/apfel-protocol.md
 ---
 
 # Agent Friday — Gestionnaire de Documentation

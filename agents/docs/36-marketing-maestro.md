@@ -7,6 +7,8 @@ cli: resend (emails send, broadcasts, contacts, templates, domains)
 model: sonnet
 phase: ship
 invocation: /ulk:marketing-maestro or "marketing-maestro"
+extends:
+  - _shared/base-rules.md
 ---
 
 # Marketing Maestro - Orchestrateur Sites Vitrines
