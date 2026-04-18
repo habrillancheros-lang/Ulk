@@ -4,7 +4,7 @@ type: custom-command
 description: |
   Audit de généralisabilité + greffe de modules entre projets.
   mode=audit (défaut) : analyse secrets, couplages, deps, architecture → rapport + PROJECT_PROMPT.md + branche amiral propre.
-  mode=graft : transplante des modules sélectionnés d'un projet source (ex: admin+CMS de heya) vers un projet cible (ex: sonicband-2) → plan de greffe + prompts GRF-NNN.
+  mode=graft : transplante des modules sélectionnés d'un projet source (ex: admin+CMS de project-a) vers un projet cible (ex: project-b) → plan de greffe + prompts GRF-NNN.
   mode=base : repose un projet cible sur la base complète d'un projet source amiral nettoyé.
   Utiliser pour : open-source, fork propre, réutilisation de modules, refonte sur base propre.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
@@ -869,7 +869,7 @@ Pour reprendre le projet dans une session fraîche :
 ## Mode Graft (`mode=graft`)
 
 > Transplanter des modules sélectionnés d'un projet source vers un projet cible.
-> Exemple concret : "je veux l'admin et le CMS de heya dans sonicband-2."
+> Exemple concret : "je veux l'admin et le CMS de project-a dans project-b."
 
 ### Sous-modes opératoires
 
@@ -907,19 +907,19 @@ Comment souhaitez-vous procéder ?
 **Si sous-mode 1 (scan)** → aller en Phase G0-SCAN  
 **Si sous-mode 2 (match)** → demander le doc/prompt source, aller en Phase G0-MATCH  
 **Si sous-mode 3 (direct)** → questions classiques :
-- Projet source : chemin (ex: `../heya` ou branche `amiral/heya-clean`)
+- Projet source : chemin (ex: `../project-a` ou branche `amiral/project-a-clean`)
 - Modules à greffer : liste libre (ex: "admin, cms, auth") — ou "tout" pour base complète
 - Niveau d'adaptation : Minimal / Standard / Profond
 
 ```
 Exemples d'invocation naturelle :
-"greffe l'admin et le CMS de heya dans sonicband-2"
-→ sous-mode 3, source=../heya, modules=["admin","cms"]
+"greffe l'admin et le CMS de project-a dans project-b"
+→ sous-mode 3, source=../project-a, modules=["admin","cms"]
 
 "scanne ce projet pour préparer une greffe"
 → sous-mode 1, génère graft-scan-YYYYMMDD.md
 
-"j'ai le PROJECT_PROMPT de heya, montre-moi ce que je peux prendre"
+"j'ai le PROJECT_PROMPT de project-a, montre-moi ce que je peux prendre"
 → sous-mode 2, input=PROJECT_PROMPT.md
 ```
 

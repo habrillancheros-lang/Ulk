@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * generate-registry.js — ULK-044 Agent Registry Generator
+ * generate-registry.cjs — ULK-044 Agent Registry Generator
  *
  * Parses YAML frontmatter from all agents/*.md files (recursively),
  * builds agents/registry.json (machine-readable) and agents/registry.md (human-readable).
  *
- * Usage: node cheatheet/generate-registry.js
+ * Usage: node cheatheet/generate-registry.cjs
  * No external dependencies — pure Node.js.
  */
 
@@ -92,7 +92,7 @@ function collectAgentFiles(dir, relBase = '') {
 function detectCategory(relPath) {
   const folder = relPath.split('/')[0];
   const known = ['orchestrators', 'docs', 'audit', 'session', 'mobile', 'sync', 'specials',
-                 'analyze', 'deploy', 'test', 'frontend', 'vps'];
+                 'analyze', 'deploy', 'test', 'frontend', 'vps', 'routines'];
   return known.includes(folder) ? folder : 'core';
 }
 

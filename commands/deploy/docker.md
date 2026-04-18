@@ -3,6 +3,8 @@ name: deploy-docker
 description: Créé et déploie des containers Docker. Génère Dockerfile et docker-compose.yml optimisés selon le stack, build les images, et déploie sur Docker, Docker Swarm, ou comme base pour Kubernetes.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:deploy-docker
 phase: ship
 ---
 

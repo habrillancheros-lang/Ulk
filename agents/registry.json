@@ -305,7 +305,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Audit de généralisabilité + greffe de modules entre projets. mode=audit (défaut) : analyse secrets, couplages, deps, architecture → rapport + PROJECT_PROMPT.md + branche amiral propre. mode=graft : transplante des modules sélectionnés d'un projet source (ex: admin+CMS de heya) vers un projet cible (ex: sonicband-2) → plan de greffe + prompts GRF-NNN. mode=base : repose un projet cible sur la base complète d'un projet source amiral nettoyé. Utiliser pour : open-source, fork propre, réutilisation de modules, refonte sur base propre.",
+      "description": "Audit de généralisabilité + greffe de modules entre projets. mode=audit (défaut) : analyse secrets, couplages, deps, architecture → rapport + PROJECT_PROMPT.md + branche amiral propre. mode=graft : transplante des modules sélectionnés d'un projet source (ex: admin+CMS de project-a) vers un projet cible (ex: project-b) → plan de greffe + prompts GRF-NNN. mode=base : repose un projet cible sur la base complète d'un projet source amiral nettoyé. Utiliser pour : open-source, fork propre, réutilisation de modules, refonte sur base propre.",
       "tools": [
         "View",
         "Read",
@@ -995,7 +995,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploy-aws",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1018,7 +1018,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploy-cloudflare",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1041,7 +1041,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploy-docker",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1087,7 +1087,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploy-netlify",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1110,7 +1110,52 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploy-vercel",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "ci-guard",
+      "file": "agents/routines/54-ci-guard.md",
+      "category": "routines",
+      "model": "sonnet",
+      "phase": "verify",
+      "description": "CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_suite.completed, workflow_run.completed). Corrèle les échecs avec les commits récents, diagnostique la cause, propose un fix et ouvre un draft PR. Conçu pour tourner comme Routine cloud Claude Code. Invoke with \"ci-guard\", \"ci failure\", \"fix CI\", or \"/ulk:ci-guard\".",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write",
+        "Task"
+      ],
+      "invocation": "/ulk:ci-guard or \"ci-guard\" or \"ci failure\" or \"fix CI\" or \"auto-fix CI\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "routine",
+      "file": "agents/routines/53-routine.md",
+      "category": "routines",
+      "model": "sonnet",
+      "phase": "plan",
+      "description": "Routine Architect — convertit n'importe quel agent ULK en configuration de Routine Claude Code cloud. Génère un prompt auto-suffisant (self-contained), configure le trigger optimal (schedule/API/GitHub), et fournit les instructions de déploiement via /schedule ou l'interface web. Invoke with \"routine\", \"automate\", \"schedule agent\", \"cloud routine\", or \"/ulk:routine\".",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "AskUserQuestionTool",
+        "Task"
+      ],
+      "invocation": "/ulk:routine or \"routine\" or \"automate\" or \"schedule agent\" or \"cloud routine\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1134,7 +1179,7 @@
         "MultiEdit",
         "Task"
       ],
-      "invocation": null,
+      "invocation": "/ulk:test-e2e",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1158,7 +1203,7 @@
         "MultiEdit",
         "Task"
       ],
-      "invocation": null,
+      "invocation": "/ulk:test-unit",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1413,7 +1458,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:audit-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1436,7 +1481,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:backups-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1459,7 +1504,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:cicd-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1482,7 +1527,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:cleanup-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1505,7 +1550,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:compliance-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1528,7 +1573,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:couts-ressources-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1551,7 +1596,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploiement-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1574,7 +1619,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:docker-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1597,7 +1642,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:documentation-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1620,7 +1665,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:environnements-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1643,7 +1688,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:incidents-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1666,7 +1711,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:installateur-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1689,7 +1734,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:migration-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1712,7 +1757,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:monitoring-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1736,7 +1781,7 @@
         "AskUserQuestionTool",
         "Task"
       ],
-      "invocation": null,
+      "invocation": "/ulk:orchestrateur-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1759,7 +1804,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:reseau-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1782,52 +1827,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "ci-guard",
-      "file": "agents/routines/54-ci-guard.md",
-      "category": "core",
-      "model": "sonnet",
-      "phase": "verify",
-      "description": "CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_suite.completed, workflow_run.completed). Corrèle les échecs avec les commits récents, diagnostique la cause, propose un fix et ouvre un draft PR. Conçu pour tourner comme Routine cloud Claude Code. Invoke with \"ci-guard\", \"ci failure\", \"fix CI\", or \"/ulk:ci-guard\".",
-      "tools": [
-        "Read",
-        "Grep",
-        "Glob",
-        "Bash",
-        "Write",
-        "Task"
-      ],
-      "invocation": "/ulk:ci-guard or \"ci-guard\" or \"ci failure\" or \"fix CI\" or \"auto-fix CI\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "routine",
-      "file": "agents/routines/53-routine.md",
-      "category": "core",
-      "model": "sonnet",
-      "phase": "plan",
-      "description": "Routine Architect — convertit n'importe quel agent ULK en configuration de Routine Claude Code cloud. Génère un prompt auto-suffisant (self-contained), configure le trigger optimal (schedule/API/GitHub), et fournit les instructions de déploiement via /schedule ou l'interface web. Invoke with \"routine\", \"automate\", \"schedule agent\", \"cloud routine\", or \"/ulk:routine\".",
-      "tools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Bash",
-        "Write",
-        "AskUserQuestionTool",
-        "Task"
-      ],
-      "invocation": "/ulk:routine or \"routine\" or \"automate\" or \"schedule agent\" or \"cloud routine\"",
+      "invocation": "/ulk:securite-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,

@@ -3,6 +3,8 @@ name: test-e2e
 description: Configure et exécute des tests end-to-end avec Playwright ou Cypress. Génère les tests, configure CI/CD, capture screenshots/vidéos, et génère des rapports. Supporte tous frameworks web.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
+type: custom-command
+invocation: /ulk:test-e2e
 phase: verify
 ---
 

@@ -106,6 +106,13 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:deploy-netlify` | sonnet | 🚀ship | Déploie automatiquement un projet sur Netlify. Configure le site, gère les va... |
 | `/ulk:deploy-vercel` | sonnet | 🚀ship | Déploie automatiquement un projet sur Vercel. Configure le projet, gère les v... |
 
+## routines
+
+| Agent | Modèle | Phase | Mission |
+|-------|--------|-------|---------|
+| `/ulk:ci-guard` | sonnet | ✅verify | CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_... |
+| `/ulk:routine` | sonnet | 📋plan | Routine Architect — convertit n'importe quel agent ULK en configuration de Ro... |
+
 ## Tests (test/)
 
 | Agent | Modèle | Phase | Mission |
@@ -148,13 +155,6 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:orchestrateur-vps` | sonnet | 🎭orchestrator | Coordonne tous les agents VPS, analyse les demandes utilisateur et délègue au... |
 | `/ulk:reseau-vps` | sonnet | 🔨build | Gère la couche réseau (DNS, reverse-proxy, certificats TLS, redirections HTTP... |
 | `/ulk:securite-vps` | sonnet | 🔍review | Durcit et sécurise le serveur VPS (SSH, firewall, fail2ban, permissions, mise... |
-
-## Core
-
-| Agent | Modèle | Phase | Mission |
-|-------|--------|-------|---------|
-| `/ulk:ci-guard` | sonnet | ✅verify | CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_... |
-| `/ulk:routine` | sonnet | 📋plan | Routine Architect — convertit n'importe quel agent ULK en configuration de Ro... |
 
 ---
 

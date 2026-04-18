@@ -3,6 +3,8 @@ name: migration-vps
 description: Gère les transferts et changements d'infrastructure (migration serveurs, changements IP/DNS, refonte architecture)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:migration-vps
 phase: plan
 ---
 

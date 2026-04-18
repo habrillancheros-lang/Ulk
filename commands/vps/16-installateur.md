@@ -3,6 +3,8 @@ name: installateur-vps
 description: Installe et configure automatiquement des services sur demande (Ollama, PostgreSQL, MongoDB, Redis, Minio, etc.)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:installateur-vps
 phase: build
 ---
 

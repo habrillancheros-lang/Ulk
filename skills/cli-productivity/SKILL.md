@@ -11,7 +11,7 @@ Install: `brew install steipete/formulae/remindctl`
 
 ```bash
 remindctl list                                    # List all reminders
-remindctl add 'Ship v1.0' --list 'HEYA' --due tomorrow  # Add reminder
+remindctl add 'Ship v1.0' --list 'My Project' --due tomorrow  # Add reminder
 remindctl complete <id>                           # Complete reminder
 remindctl search 'deploy'                         # Search reminders
 ```
@@ -61,8 +61,8 @@ Install: `git clone https://github.com/angelespejo/apple-notes-cli.git ~/apple-n
 
 ### Notes
 ```bash
-apple-notes-cli add 'Sprint Review HEYA'        # Create note
-apple-notes-cli add 'HEYA' 'Sprint Review'      # Create note in folder
+apple-notes-cli add 'Sprint Review My Project'        # Create note
+apple-notes-cli add 'My Project' 'Sprint Review'      # Create note in folder
 apple-notes-cli open 'Sprint Review'             # Open note
 apple-notes-cli exists 'Sprint Review'           # Check if note exists
 apple-notes-cli rm 'Sprint Review'               # Delete note
@@ -70,8 +70,8 @@ apple-notes-cli rm 'Sprint Review'               # Delete note
 
 ### Folders
 ```bash
-apple-notes-cli add-folder 'HEYA'                # Create folder
-apple-notes-cli add-folder 'HEYA' 'Sprints'      # Create subfolder
+apple-notes-cli add-folder 'My Project'                # Create folder
+apple-notes-cli add-folder 'My Project' 'Sprints'      # Create subfolder
 apple-notes-cli rm-folder 'Sprints'               # Delete folder
 ```
 

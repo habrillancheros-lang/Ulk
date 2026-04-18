@@ -3,6 +3,8 @@ name: backups-vps
 description: Met en place et vérifie les sauvegardes (automatiques, rotation, tests de restauration, stockage distant)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:backups-vps
 phase: ship
 ---
 

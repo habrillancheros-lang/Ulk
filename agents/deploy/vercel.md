@@ -3,6 +3,8 @@ name: deploy-vercel
 description: Déploie automatiquement un projet sur Vercel. Configure le projet, gère les variables d'environnement, crée les previews, et déploie en production. Supporte Next.js, Nuxt, Astro, SvelteKit, et projets statiques.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:deploy-vercel
 phase: ship
 ---
 

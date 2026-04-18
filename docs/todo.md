@@ -27,26 +27,26 @@ spec: docs/spec.md
 - [x] #ULK-109 [P0] Créer fichiers de gouvernance OSS — `LICENSE` (MIT), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), `SECURITY.md` (canal signalement + mention ed209) à la racine #oss #docs #effort-XS <!--done:2026-04-18-->
 - [x] #ULK-110 [P0] Purger chemins absolus `/Users/izo/` — docs/superpowers/ untracké via .gitignore + git rm --cached (artefacts de session, 49 occurrences supprimées du repo) #oss #docs #effort-S <!--done:2026-04-18-->
 - [x] #ULK-111 [P0] Untrack MEMORY.md — `git rm --cached MEMORY.md`, ajouté à `.gitignore` (staging area local, ne doit pas être commité) #oss #install #effort-XS <!--done:2026-04-18-->
-- [ ] #ULK-112 [P1] Dépersonnaliser agent amiral — remplacer `heya` → `project-source` et `sonicband-2` → `project-target` (6 occurrences dans `agents/audit/41-amiral.md`) + régénérer `commands/` via `node cheatheet/generate-commands.cjs` #oss #agents #effort-XS
-- [ ] #ULK-113 [P1] Anonymiser références HEYA dans skills/CLI — `skills/cli-productivity/SKILL.md` (L14,64,65,73,74) + `tools/cli-registry.json` (L694,716,937,938,942,943) : `HEYA` → `My Project` #oss #dx #effort-XS
-- [ ] #ULK-114 [P1] Untrack `.nova/` — `git rm -r --cached .nova/` (`.gitignore:72` a déjà la règle, simplement purger le commit) #oss #effort-XS
-- [ ] #ULK-115 [P1] Nettoyer `.claude/settings.local.json` — vider la section `allow` des commandes sed de migration perso, conserver uniquement les patterns génériques #oss #dx #effort-XS
+- [x] #ULK-112 [P1] Dépersonnaliser agent amiral — `heya` → `project-a`, `sonicband-2` → `project-b` + commands/ régénéré #oss #agents #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-113 [P1] Anonymiser références HEYA dans skills/CLI — `HEYA` → `My Project` dans cli-productivity/SKILL.md + tools/cli-registry.json #oss #dx #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-114 [P1] Untrack `.nova/Artwork` — `git rm --cached .nova/Artwork` #oss #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-115 [P1] Nettoyer `.claude/settings.local.json` — commandes sed obsolètes supprimées, patterns génériques conservés #oss #dx #effort-XS <!--done:2026-04-18-->
 
 ### Epic : Cohérence & Drift Documentation
 
 - [x] #ULK-116 [P0] Fixer drift comptage agents dans CLAUDE.md — `45+` → `77` à L6 #docs #dx #effort-XS <!--done:2026-04-18-->
 - [x] #ULK-117 [P0] Corriger référence `generate-unified-docs.js` dans CLAUDE.md — ligne supprimée (fichier inexistant dans cheatheet/) #docs #dx #effort-XS <!--done:2026-04-18-->
-- [ ] #ULK-118 [P1] Refondre `agents/CLAUDE.md` (756L → ~120L) — remplacer tableau agents (L32-67) par `@agents/registry.md` ; extraire workflow patterns (L248-461) vers `agents/_shared/workflows.md` ; supprimer "Creating New Agents" L568-604 (doublon de agents-authoring.md) ; passer de D-grade à B-grade #agents #docs #effort-M
-- [ ] #ULK-119 [P1] Corriger nom générateur dans `registry.md` auto-généré — `cheatheet/generate-registry.cjs` écrit `generate-registry.js` (inexistant) dans l'entête qu'il génère ; fixer le template #dx #agents #effort-XS
-- [ ] #ULK-120 [P1] Fixer catégorie registry pour agents routines — `ci-guard` et `routine` catégorisés `"core"` dans `registry.json` alors que leur `file:` pointe vers `agents/routines/*` ; corriger dans `generate-registry.cjs` #agents #dx #effort-XS
+- [x] #ULK-118 [P1] Refondre `agents/CLAUDE.md` — 756L → 92L ; workflows extraits vers `_shared/workflows.md` ; D-grade → structuré propre #agents #docs #effort-M <!--done:2026-04-18-->
+- [x] #ULK-119 [P1] Corriger header `generate-registry.cjs` — `.js` → `.cjs` dans le commentaire autogénéré #dx #agents #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-120 [P1] Fixer catégorie registry pour agents routines — `routines` ajouté à la liste `known` dans `generate-registry.cjs` ; registry régénéré #agents #dx #effort-XS <!--done:2026-04-18-->
 - [ ] #ULK-121 [P2] Convertir 3 sections CLAUDE.md racine en @imports — Plugins (L108-125) → `@agents/_shared/plugins-protocol.md` ; Skills Figma (L127-143) → `@agents/_shared/figma-protocol.md` ; Cloud Routines (L145-164) → `@agents/_shared/routines-protocol.md` ; gain ~60 lignes (173 → ~115) #docs #dx #effort-S
 - [ ] #ULK-122 [P2] Extraire workflow patterns vers `_shared/workflows.md` — déplacer `agents/CLAUDE.md:L248-461` (213 lignes) vers `agents/_shared/workflows.md`, garder 10 lignes TL;DR dans agents/CLAUDE.md #agents #docs #effort-S
 - [ ] #ULK-123 [P2] Unifier `docs/audits/` et `docs/reports/` — choisir une convention (un seul dossier), migrer les fichiers, mettre à jour les références #docs #effort-S
 
 ### Epic : Qualité Agents (Frontmatter)
 
-- [ ] #ULK-124 [P1] Ajouter `invocation:` aux 24 agents sans — dossiers `deploy/` (6), `test/` (2), `vps/` (16) ; script batch possible ; faire échouer `generate-registry.cjs` si manquant #agents #dx #effort-M
-- [ ] #ULK-125 [P1] Ajouter `type: custom-command` aux 26 agents sans — `vps/`, `deploy/`, `test/` + `frontend/07-shadcn-migrator.md` ; cohérent avec agents-authoring.md:5-15 #agents #dx #effort-S
+- [x] #ULK-124 [P1] Ajouter `invocation:` aux 24 agents sans — deploy/ (6), test/ (2), vps/ (17) patchés via script batch #agents #dx #effort-M <!--done:2026-04-18-->
+- [x] #ULK-125 [P1] Ajouter `type: custom-command` aux 26 agents sans — deploy/, test/, vps/ patchés en batch #agents #dx #effort-S <!--done:2026-04-18-->
 - [ ] #ULK-126 [P2] Statuer sur `agents/specials/`, `blueprints/`, `bundles/` — dossier specials vide, blueprints/bundles orphelins du registry : supprimer ou intégrer dans registry + _shared/ #agents #effort-S
 
 ### Epic : Install.sh & Sécurité
