@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ulk** is an AI-assisted development toolkit — a lightweight monorepo of 45+ specialized AI agents for Claude Code.
+**ulk** is an AI-assisted development toolkit — a monorepo of 77 specialized AI agents for Claude Code.
 
 - **agents/** — Agent definitions (custom commands)
 - **packages/core** — Shared TypeScript library (parser, types, GitHub client)
@@ -16,7 +16,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Essential Commands
 
 ```bash
-node cheatheet/generate-unified-docs.js   # Generate ulk.md
 node cheatheet/generate-registry.cjs     # Regenerate agents/registry.json + registry.md
 node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (auto-run by install.sh)
 ./install.sh                              # Install agents (compile + run ulk install)

@@ -71,3 +71,9 @@ DerivedData/
 # Éditeur local
 .nova/
 .events.jsonl
+
+# Staging area mémoire vault (local only)
+MEMORY.md
+
+# Archives de session internes (plans, specs de refonte)
+docs/superpowers/
