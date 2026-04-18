@@ -58,7 +58,7 @@ spec: docs/spec.md
 ### Backlog général — améliorations P2/P3
 
 - [x] #ULK-130 [P2] Ajouter liste agents dans README.md — section "Agents (77)" + lien vers registry.md #docs #dx #effort-XS <!--done:2026-04-18-->
-- [ ] #ULK-131 [P2] Adopter convention `extends:` sur les agents restants — actuellement 9/77 (12%) ; plan de rollout ou décision de supprimer la convention #agents #effort-L
+- [x] #ULK-131 [P2] Adopter convention `extends:` sur les agents restants — 77/77 agents couverts, merge des 8 doublons #agents #effort-L <!--done:2026-04-18-->
 - [x] #ULK-132 [P2] Étendre typecheck CI — non applicable : status-board et ulk-sdk sont en JS pur (pas de tsconfig) #dx #effort-S <!--done:2026-04-18-->
 - [x] #ULK-133 [P2] Documenter prérequis explicites dans README — section "Prérequis" ajoutée (Claude Code, git, Node.js 18+, macOS/Linux, curl) #docs #oss #effort-S <!--done:2026-04-18-->
 - [x] #ULK-134 [P2] Clarifier apfel comme optionnel dans CLAUDE.md — "(optionnel, macOS 26+ Apple Silicon)" + fallback mentionné #docs #dx #effort-XS <!--done:2026-04-18-->
