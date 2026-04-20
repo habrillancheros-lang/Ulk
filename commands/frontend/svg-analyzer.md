@@ -6,6 +6,8 @@ tools: Task, View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 phase: build
 invocation: /ulk:frontend:svg-analyzer or /ulk:svg-analyzer or "svg-analyzer" or "analyse SVG"
+extends:
+  - _shared/base-rules.md
 ---
 
 # SVG Analyzer - Analyseur de Projet & Générateur SVG

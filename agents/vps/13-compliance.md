@@ -3,6 +3,10 @@ name: compliance-vps
 description: Vérifie la conformité aux bonnes pratiques (RGPD, audit accès, traçabilité, rétention logs, chiffrement)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:compliance-vps
+extends:
+  - _shared/base-rules.md
 phase: review
 ---
 

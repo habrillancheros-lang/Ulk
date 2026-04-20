@@ -5,6 +5,8 @@ tools: Read, Grep, Glob, Bash, Write, Task, AskUserQuestionTool, mcp__shadcn__li
 model: sonnet
 phase: review
 invocation: /ulk:frontend:shadcn-migrator or "audit ui" or "migration shadcn" or "convertir en shadcn" or "plan migration UI" or "audite le projet"
+extends:
+  - _shared/base-rules.md
 ---
 
 # shadcn-migrator — Audit UI & Plan de Migration vers shadcn/ui

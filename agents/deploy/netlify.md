@@ -3,6 +3,11 @@ name: deploy-netlify
 description: Déploie automatiquement un projet sur Netlify. Configure le site, gère les variables d'environnement, les redirects, headers, et fonctions serverless. Supporte tous frameworks et sites statiques.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:deploy-netlify
+extends:
+  - _shared/base-rules.md
+  - _shared/cli-tools-protocol.md
 phase: ship
 ---
 

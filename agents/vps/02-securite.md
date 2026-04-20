@@ -3,6 +3,12 @@ name: securite-vps
 description: Durcit et sécurise le serveur VPS (SSH, firewall, fail2ban, permissions, mises à jour)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:securite-vps
+extends:
+  - _shared/base-rules.md
+  - _shared/cli-tools-protocol.md
+  - _shared/auditor-base.md
 phase: review
 ---
 

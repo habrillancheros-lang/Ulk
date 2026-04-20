@@ -6,6 +6,8 @@ tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 phase: define
 invocation: /ulk:sensei or "sensei" or "apprends-moi"
+extends:
+  - _shared/base-rules.md
 ---
 
 # Sensei - Mode Apprentissage

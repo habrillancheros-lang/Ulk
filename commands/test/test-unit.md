@@ -3,6 +3,10 @@ name: test-unit
 description: Configure et génère des tests unitaires avec Jest, Vitest, ou framework natif. Crée les tests pour fonctions, composants, hooks, et utilitaires. Configure coverage reports et CI/CD.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
+type: custom-command
+invocation: /ulk:test-unit
+extends:
+  - _shared/base-rules.md
 phase: verify
 ---
 

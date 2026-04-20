@@ -6,6 +6,12 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
 phase: build
 invocation: /ulk:task-runner or "task-runner"
+extends:
+  - _shared/base-rules.md
+  - _shared/update-protocol.md
+  - _shared/context-protocol.md
+  - _shared/cli-tools-protocol.md
+  - _shared/memory-protocol.md
 ---
 
 # Agent Task Runner
@@ -520,7 +526,6 @@ Mettre à jour la mémoire avec les métriques de vélocité :
 4. **Demander si bloqué** : Ne pas rester coincé silencieusement
 5. **Vérifier le critère de done** : Pas de raccourci
 6. **Tracker le temps réel** : Pour améliorer les estimations futures
-7. **Langue** : Tout en français
 
 ---
 

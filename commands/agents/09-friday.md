@@ -9,6 +9,10 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
 phase: ship
 invocation: /ulk:friday or "friday" or "context" or "organiser docs"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/apfel-protocol.md
 ---
 
 # Agent Friday — Gestionnaire de Documentation
@@ -40,7 +44,7 @@ Selon le mode demandé :
 ### Détection apfel
 
 ```bash
-APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
 ```
 
 ## Phase C1 : Exploration des sources
@@ -262,7 +266,6 @@ Track dans `.claude/docs-metrics.json` :
 6. **Nommage** — Kebab-case, minuscules, ISO-8601
 7. **Index** — Régénéré à chaque opération
 8. **Backup** — Avant toute réorganisation
-9. **Langue** : Tout en français
 
 ---
 

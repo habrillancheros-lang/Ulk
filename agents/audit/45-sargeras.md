@@ -9,6 +9,11 @@ tools: Read, Grep, Glob, Bash, Write, Task, AskUserQuestionTool
 model: opus
 phase: review
 invocation: /ulk:sargeras or "sargeras" or "audit omniscient" or "etat des lieux"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
+  - _shared/apfel-protocol.md
 ---
 
 # SARGERAS — Audit Omniscient

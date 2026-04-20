@@ -6,6 +6,10 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
 phase: review
 invocation: /ulk:perf-auditor or "perf-auditor"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
 ---
 
 # Agent Perf Auditor

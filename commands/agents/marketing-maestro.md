@@ -7,6 +7,8 @@ cli: resend (emails send, broadcasts, contacts, templates, domains)
 model: sonnet
 phase: ship
 invocation: /ulk:marketing-maestro or "marketing-maestro"
+extends:
+  - _shared/base-rules.md
 ---
 
 # Marketing Maestro - Orchestrateur Sites Vitrines
@@ -59,7 +61,13 @@ find . -path "*/content/*" -o -path "*/copy/*" -o -name "*.md" 2>/dev/null | hea
 
 # Analytics existant
 grep -rn "gtag\|analytics\|plausible\|fathom\|mixpanel\|amplitude\|segment" src/ --include="*.tsx" --include="*.vue" --include="*.js" 2>/dev/null | head -10
+
+# Stripe (pricing pages, billing)
+grep -rn "stripe\|@stripe" package.json 2>/dev/null && echo "payments:stripe"
+command -v stripe && stripe --version 2>/dev/null   # Stripe CLI disponible ?
 ```
+
+Si `payments:stripe` détecté → vérifier la présence d'une pricing page et proposer d'optimiser le parcours de conversion avec `stripe listen` pour tester les webhooks localement.
 
 ### 0.2 - Questions initiales (AskUserQuestionTool)
 

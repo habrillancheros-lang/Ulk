@@ -90,10 +90,23 @@ Installés automatiquement par `./install.sh` : Figma, Swift, Flutter, context-a
 Config MCP Figma : `./install.sh --with-figma-mcp`  
 Optionnels : `--with-nothing-design` (dominikmartn) · `--with-a11y-skills` (RAWeb/RAAM) · `--with-obsidian-skills` (kepano).
 
+## Prérequis
+
+- **Claude Code** — [claude.ai/code](https://claude.ai/code) (Desktop, Web, ou CLI)
+- **git** — cloner et mettre à jour ulk
+- **Node.js 18+** — pour les générateurs (`cheatheet/`)
+- **macOS ou Linux** — install.sh est un script bash
+- **curl** — pour l'installation distante (déjà présent sur macOS/Linux)
+
+## Agents (77)
+
+Liste complète par catégorie : **[agents/registry.md](agents/registry.md)**
+
+Catégories : `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` · `frontend/` · `analyze/` · `deploy/` · `test/` · `vps/`
+
 ## Documentation
 
-- **[Guide](docs/guide.md)** — Démarrage, workflows, FAQ
-- **[Référence des agents](docs/reference.md)** — Les 71+ agents par catégorie
-- **[ADR](docs/adr.md)** — Décisions d'architecture et leurs raisons
-- **[Glossaire](docs/glossaire.md)** — Terminologie ulk
+- **[Guide](docs/guides/guide.md)** — Démarrage, workflows, FAQ
+- **[ADR](docs/00-meta/adr.md)** — Décisions d'architecture et leurs raisons
+- **[Glossaire](docs/00-meta/glossaire.md)** — Terminologie ulk
 - **[Spec projet](docs/spec.md)** — État et roadmap du projet

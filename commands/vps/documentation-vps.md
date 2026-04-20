@@ -3,6 +3,10 @@ name: documentation-vps
 description: Produit et maintient la documentation technique (runbooks, schémas d'architecture, inventaire services, changelog)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:documentation-vps
+extends:
+  - _shared/base-rules.md
 phase: ship
 ---
 

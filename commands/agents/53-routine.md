@@ -12,8 +12,8 @@ phase: plan
 invocation: /ulk:routine or "routine" or "automate" or "schedule agent" or "cloud routine"
 extends:
   - _shared/base-rules.md
-  - _shared/routines-protocol.md
   - _shared/cli-tools-protocol.md
+  - _shared/routines-protocol.md
 ---
 
 # Routine Architect (53)

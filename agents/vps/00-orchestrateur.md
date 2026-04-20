@@ -3,6 +3,12 @@ name: orchestrateur-vps
 description: Coordonne tous les agents VPS, analyse les demandes utilisateur et délègue aux agents spécialisés
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, Task
 model: sonnet
+type: custom-command
+invocation: /ulk:orchestrateur-vps
+extends:
+  - _shared/base-rules.md
+  - _shared/cli-tools-protocol.md
+  - _shared/agent-teams.md
 phase: orchestrator
 ---
 

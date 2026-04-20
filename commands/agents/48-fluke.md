@@ -11,6 +11,11 @@ tools: Task, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus
 phase: build
 invocation: /ulk:fluke or "fluke" or "Android" or "Flutter" or "Kotlin" or "Google Play"
+extends:
+  - _shared/base-rules.md
+  - _shared/context-protocol.md
+  - _shared/cli-tools-protocol.md
+  - _shared/memory-protocol.md
 ---
 
 # Fluke - Orchestrateur Android Natif

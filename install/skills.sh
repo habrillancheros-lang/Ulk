@@ -1,0 +1,185 @@
+# install/skills.sh — Community skills + optional features installation
+# Sourced by install.sh — requires: SCRIPT_DIR, SKILLS_DIR, OPT_DRY, run(), _step_ok(), _step_warn(), _gum_ok()
+
+_install_context_audit_skill() {
+  local src="$SCRIPT_DIR/community-skills/context-audit"
+  if [ ! -f "${src}/SKILL.md" ]; then
+    printf "  ${WARN}  %-14s ${D}community-skills/context-audit/SKILL.md not found${NC}\n" "context-audit"
+    return
+  fi
+  run rm -rf "$SKILLS_DIR/context-audit"
+  run cp -r "$src" "$SKILLS_DIR/context-audit"
+  _step_ok "context-audit" "/context-audit — token waste + health score"
+}
+
+_install_figma_skills() {
+  local n=0
+  local figma_src="$SCRIPT_DIR/community-skills/figma"
+  if [ ! -d "$figma_src" ]; then
+    printf "  ${WARN}  %-14s ${D}community-skills/figma/ not found${NC}\n" "Figma skills"
+    return
+  fi
+  for skill_dir in "$figma_src"/*/; do
+    [ -f "${skill_dir}SKILL.md" ] || continue
+    local name
+    name="$(basename "$skill_dir")"
+    run rm -rf "$SKILLS_DIR/$name"
+    run cp -r "$skill_dir" "$SKILLS_DIR/$name"
+    n=$((n + 1))
+  done
+  _step_ok "Figma skills" "${n} skills  figma-use · implement · code-connect · generate-library…"
+}
+
+_configure_stitch_mcp() {
+  if ! command -v claude >/dev/null 2>&1; then
+    _step_warn "Stitch MCP" "claude CLI absent — configurez manuellement"
+    return
+  fi
+  if claude mcp list 2>/dev/null | grep -q "stitch"; then
+    _step_ok "Stitch MCP" "déjà configuré"
+    return
+  fi
+  local stitch_key=""
+  if _gum_ok; then
+    stitch_key="$(gum input --placeholder "Clé API Stitch (Settings → API Keys)" --prompt "  Stitch API Key › " 2>/dev/null || true)"
+  else
+    printf "  Stitch API Key (Settings → API Keys) : "
+    read -r stitch_key
+  fi
+  if [ -z "$stitch_key" ]; then
+    _step_warn "Stitch MCP" "clé API non fournie — configurez manuellement : claude mcp add stitch --transport http https://stitch.googleapis.com/mcp --header \"X-Goog-Api-Key: VOTRE_CLE\" -s user"
+    return
+  fi
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] claude mcp add stitch --transport http https://stitch.googleapis.com/mcp --header X-Goog-Api-Key:*** -s user${NC}\n" >&2
+  else
+    claude mcp add stitch --transport http https://stitch.googleapis.com/mcp \
+      --header "X-Goog-Api-Key: ${stitch_key}" -s user 2>/dev/null \
+      && _step_ok "Stitch MCP" "configuré" \
+      || _step_warn "Stitch MCP" "échec — claude mcp add stitch --transport http https://stitch.googleapis.com/mcp --header \"X-Goog-Api-Key: VOTRE_CLE\" -s user"
+  fi
+}
+
+_configure_figma_mcp() {
+  if ! command -v claude >/dev/null 2>&1; then
+    _step_warn "Figma MCP" "claude CLI absent — configurez manuellement"
+    return
+  fi
+  if claude mcp list 2>/dev/null | grep -q "figma"; then
+    _step_ok "Figma MCP" "déjà configuré"
+    return
+  fi
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] claude mcp add --transport http figma https://mcp.figma.com/mcp${NC}\n" >&2
+  else
+    claude mcp add --transport http figma https://mcp.figma.com/mcp 2>/dev/null \
+      && _step_ok "Figma MCP" "configuré" \
+      || _step_warn "Figma MCP" "échec — claude mcp add --transport http figma https://mcp.figma.com/mcp"
+  fi
+}
+
+_install_swift_skills() {
+  local n=0
+  local swift_src="$SCRIPT_DIR/community-skills/swift"
+  if [ ! -d "$swift_src" ]; then _step_warn "Swift skills" "community-skills/swift/ not found"; return; fi
+  for skill_dir in "$swift_src"/*/; do
+    [ -f "${skill_dir}SKILL.md" ] || continue
+    local name; name="$(basename "$skill_dir")"
+    run rm -rf "$SKILLS_DIR/swift-$name"
+    run cp -r "$skill_dir" "$SKILLS_DIR/swift-$name"
+    n=$((n + 1))
+  done
+  _step_ok "Swift skills" "${n} skills  SwiftUI · SwiftData · Concurrency · Testing · A11y…"
+}
+
+_install_flutter_skills() {
+  local n=0
+  local flutter_src="$SCRIPT_DIR/community-skills/flutter"
+  if [ ! -d "$flutter_src" ]; then _step_warn "Flutter skills" "community-skills/flutter/ not found"; return; fi
+  for skill_dir in "$flutter_src"/*/; do
+    [ -f "${skill_dir}SKILL.md" ] || continue
+    local name; name="$(basename "$skill_dir")"
+    run rm -rf "$SKILLS_DIR/flutter-$name"
+    run cp -r "$skill_dir" "$SKILLS_DIR/flutter-$name"
+    n=$((n + 1))
+  done
+  _step_ok "Flutter skills" "${n} skills  Flutter Tester · OWASP Security"
+}
+
+_install_nothing_skills() {
+  local n=0
+  local nothing_src="$SCRIPT_DIR/community-skills/nothing"
+  if [ ! -d "$nothing_src" ]; then _step_warn "Nothing design" "community-skills/nothing/ not found"; return
+  fi
+  for skill_dir in "$nothing_src"/*/; do
+    [ -f "${skill_dir}SKILL.md" ] || continue
+    local name
+    name="$(basename "$skill_dir")"
+    run rm -rf "$SKILLS_DIR/nothing-$name"
+    run cp -r "$skill_dir" "$SKILLS_DIR/nothing-$name"
+    n=$((n + 1))
+  done
+  _step_ok "Nothing design" "${n} skills"
+}
+
+_enable_teams() {
+  local settings="$CLAUDE_DIR/settings.local.json"
+  local key="CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"
+  if [ -f "$settings" ] && grep -q "$key" "$settings" 2>/dev/null; then
+    _step_ok "Agent Teams" "déjà actif"
+    return
+  fi
+  if command -v python3 >/dev/null 2>&1; then
+    run python3 - "$settings" "$key" <<'PY'
+import json, sys, os
+path, key = sys.argv[1], sys.argv[2]
+data = json.load(open(path)) if os.path.exists(path) else {}
+data.setdefault("env", {})[key] = "1"
+json.dump(data, open(path, "w"), indent=2)
+PY
+    _step_ok "Agent Teams" "activé"
+  else
+    _step_warn "Agent Teams" "python3 requis"
+  fi
+}
+
+_enable_memory_loop() {
+  local src="$SCRIPT_DIR/.claude/hooks-examples/memory-loop.json"
+  local settings="$CLAUDE_DIR/settings.json"
+  if [ ! -f "$src" ]; then
+    _step_warn "Memory loop" "hooks-examples/memory-loop.json introuvable"
+    return
+  fi
+  if command -v python3 >/dev/null 2>&1; then
+    if [ "$OPT_DRY" = true ]; then
+      printf "  ${D}[dry-run] merge memory-loop hooks into settings.json${NC}\n" >&2
+    else
+      python3 - "$src" "$settings" <<'PY'
+import json, sys, os
+
+hooks_path, settings_path = sys.argv[1], sys.argv[2]
+hooks_data = json.load(open(hooks_path))
+settings = json.load(open(settings_path)) if os.path.exists(settings_path) else {}
+
+existing_hooks = settings.get("hooks", {})
+for event, handlers in hooks_data.items():
+    if event not in existing_hooks:
+        existing_hooks[event] = []
+    # Avoid duplicates by checking matcher + command
+    existing_matchers = {(h.get("matcher", ""), h.get("command", "")) for h in existing_hooks[event]}
+    for h in handlers:
+        key = (h.get("matcher", ""), h.get("command", ""))
+        if key not in existing_matchers:
+            existing_hooks[event].append(h)
+
+settings["hooks"] = existing_hooks
+json.dump(settings, open(settings_path, "w"), indent=2)
+PY
+      _step_ok "Memory loop" "hooks fusionnés dans settings.json"
+    fi
+  else
+    run mkdir -p "$CLAUDE_DIR/hooks"
+    run cp "$src" "$CLAUDE_DIR/hooks/memory-loop.json"
+    _step_warn "Memory loop" "python3 absent — merge manuel requis dans ~/.claude/hooks/"
+  fi
+}

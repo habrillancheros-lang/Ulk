@@ -6,6 +6,10 @@ tools: Bash, Read
 model: sonnet
 phase: review
 invocation: /ulk:tools-checker or "check tools" or "quels cli sont installés"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
 ---
 
 # Agent Tools Checker (43)

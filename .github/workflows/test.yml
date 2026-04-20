@@ -49,7 +49,7 @@ jobs:
 
       - name: Install bats-core
         run: |
-          git clone --depth 1 https://github.com/bats-core/bats-core.git /tmp/bats
+          git clone --depth 1 --branch v1.13.0 https://github.com/bats-core/bats-core.git /tmp/bats
           sudo /tmp/bats/install.sh /usr/local
 
       - name: Test install.sh (bats)

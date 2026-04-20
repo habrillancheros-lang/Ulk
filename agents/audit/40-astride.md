@@ -6,6 +6,10 @@ tools: Read, Glob, Grep, Bash, AskUserQuestionTool
 model: sonnet
 phase: define
 invocation: /ulk:astride or "astride"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
 ---
 
 # Astride - Snobisme de Combat

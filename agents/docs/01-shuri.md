@@ -9,6 +9,12 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
 phase: define, plan
 invocation: /ulk:shuri or "shuri" or "spec" or "todo" or "sync doc"
+extends:
+  - _shared/base-rules.md
+  - _shared/update-protocol.md
+  - _shared/stack-detection.md
+  - _shared/context-protocol.md
+  - _shared/apfel-protocol.md
 ---
 
 # Agent Shuri — Pipeline Documentaire

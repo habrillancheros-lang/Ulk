@@ -3,6 +3,11 @@ name: monitoring-vps
 description: Installe et configure la supervision (uptime, métriques, alertes, dashboards)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:monitoring-vps
+extends:
+  - _shared/base-rules.md
+  - _shared/cli-tools-protocol.md
 phase: verify
 ---
 

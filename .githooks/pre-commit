@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# ULK-139 — bloque les chemins absolus /Users/<username>/ avant commit
+set -euo pipefail
+
+PATTERN='/Users/[A-Za-z][A-Za-z0-9._-]*/'
+staged=$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null || true)
+[[ -z "$staged" ]] && exit 0
+
+violations=()
+while IFS= read -r file; do
+  # Ignorer les binaires et archives
+  [[ "$file" =~ \.(png|jpg|jpeg|gif|ico|woff|woff2|ttf|eot|zip|tar|gz)$ ]] && continue
+
+  matches=$(git show ":$file" 2>/dev/null | grep -n "$PATTERN" || true)
+  if [[ -n "$matches" ]]; then
+    violations+=("$file")
+    echo "$matches" | head -3 | while IFS= read -r line; do
+      echo "  $file: $line"
+    done
+  fi
+done <<< "$staged"
+
+if [[ ${#violations[@]} -gt 0 ]]; then
+  echo ""
+  echo "❌ Chemins /Users/ hardcodés détectés dans ${#violations[@]} fichier(s) :"
+  for f in "${violations[@]}"; do echo "   - $f"; done
+  echo ""
+  echo "Remplacez les chemins absolus par des variables ou chemins relatifs."
+  echo "Pour ignorer (cas exceptionnels) : git commit --no-verify"
+  exit 1
+fi
+exit 0

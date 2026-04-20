@@ -6,6 +6,9 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
 phase: review
 invocation: /ulk:analyze:next or "analyze next"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
 ---
 
 # Agent Next.js Analyzer
@@ -22,7 +25,23 @@ Analyser exhaustivement un projet Next.js pour inventorier les composants, optim
 
 ## Phase 1 : Détection de la stack
 
+### 1.0 — Détection apfel
+
+```bash
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — extraction effectuée par Claude (macOS 26+ requis)`
+
 ### 1.1 - Version et configuration
+
+**Extraction frontmatter** : Si `APFEL=yes` et `package.json` présent et < 200 lignes :
+```bash
+echo "🍏 → extraction config Next.js (package.json)"
+apfel -q -f "package.json" "extract: next version, react version, router type hint (app/pages), UI library if present. JSON format: {next, react, ui}."
+# Log : "extraction config Next.js|package.json|~300"
+```
+Sinon : analyser directement.
 
 ```bash
 # Versions

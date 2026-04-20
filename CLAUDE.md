@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ulk** is an AI-assisted development toolkit — a lightweight monorepo of 45+ specialized AI agents for Claude Code.
+**ulk** is an AI-assisted development toolkit — a monorepo of 77 specialized AI agents for Claude Code.
 
 - **agents/** — Agent definitions (custom commands)
 - **packages/core** — Shared TypeScript library (parser, types, GitHub client)
@@ -16,7 +16,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Essential Commands
 
 ```bash
-node cheatheet/generate-unified-docs.js   # Generate ulk.md
 node cheatheet/generate-registry.cjs     # Regenerate agents/registry.json + registry.md
 node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (auto-run by install.sh)
 ./install.sh                              # Install agents (compile + run ulk install)
@@ -57,7 +56,7 @@ Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skil
 **Priority rule**: CLI available → use it (0 tokens). No CLI + MCP configured → use MCP. Neither → inform user.
 
 Key CLIs: `gh` (GitHub), `vercel` (deploy), `neonctl` (DB), `gws` (Google), `resend` (email).
-LLM-local: `apfel` (macOS 26+) — delegue les micro-taches (extraction, classification, resume) a Apple Intelligence (gratuit, local, 0 tokens Claude). Install : `brew install Arthur-Ficial/tap/apfel`. Protocole : `agents/_shared/apfel-protocol.md`. 10 agents integres : godspeed, 2b3, vision, robocop, shuri, friday, strange, lovecraft, sargeras, ed209. Log cumulatif : `docs/apfel-report.md`.
+LLM-local: `apfel` **(optionnel, macOS 26+ Apple Silicon)** — delegue les micro-taches a Apple Intelligence (gratuit, local, 0 tokens Claude). Install : `brew install Arthur-Ficial/tap/apfel`. Protocole : `agents/_shared/apfel-protocol.md`. 10 agents l'utilisent si present ; fallback Claude automatique si absent. Log : `docs/apfel-report.md`.
 MCP-only: Figma, Notion, Linear (no viable CLI).
 
 Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/` · `swift-*/` · `flutter-*/`
@@ -68,7 +67,7 @@ Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orche
 
 Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit · **Routine (53)** cloud routine architect · **CI Guard (54)** CI/CD auto-fix · **Context Audit (55)** token waste + health score · **Killbill (56)** cost killer + killswitch Vercel/GitHub/Neon
 
-Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `specials/` · `routines/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/`
+Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/` · `specials/` (quarantaine, vide)
 
 Agent numbering: numéros globaux préservés, prochain: **57**. Registry: `agents/registry.json` (auto-généré via `node cheatheet/generate-registry.cjs`).
 
@@ -107,66 +106,33 @@ Spec: `agents/_shared/memory-protocol.md`
 
 ## Plugins Officiels Anthropic (intégrés)
 
-Principe : **ne pas réinventer** — les agents ulk délèguent aux plugins officiels quand ils couvrent le besoin.
+Principe : **ne pas réinventer** — déléguer aux plugins officiels quand ils couvrent le besoin.
 Référence complète : `agents/_shared/plugins-protocol.md`
 
-| Plugin | Skill / Commande | Utilisé par | Rôle |
-|--------|-----------------|-------------|------|
-| `feature-dev` | `/feature-dev` | task-runner (04) | Workflow 7 phases pour features M/L/XL |
-| `code-simplifier` | `/simplify` | vision (05), 2b3 (08) | Simplification code récemment modifié |
-| `commit-commands` | `/commit` | 2b3 (08), task-runner (04) | Commit adapté au style du repo |
-| `commit-commands` | `/commit-push-pr` | blackemperor (18) mode=ship | Commit + push + PR automatique |
-| `pr-review-toolkit` | `/pr-review-toolkit:review-pr` | 2b3 (08) Phase 4.5, blackemperor (18) mode=release | Review diff : bugs, types, tests, erreurs silencieuses |
-| `frontend-design` | `/frontend-design` | brique (frontend/01) | UI production-grade avec esthétique distinctive |
-| `claude-md-management` | `/claude-md-improver` | claude-md-optimizer (42) | Audit CLAUDE.md avec scoring A-F (100pts) |
-| `claude-md-management` | `/claude-md-management:revise-claude-md` | shuri (01) sync, 2b3 (08) | Mise à jour CLAUDE.md avec learnings |
-| `claude-code-setup` | `/claude-automation-recommender` | tony (50) from-scratch | Recommander MCP, Skills, Hooks, Plugins |
+Plugins clés : `/feature-dev` (task-runner) · `/simplify` (vision, 2b3) · `/commit` (2b3) · `/pr-review-toolkit:review-pr` (2b3, blackemperor) · `/frontend-design` (brique) · `/claude-md-improver` (claude-md-optimizer)
 
 Prérequis : plugins installés via le marketplace Claude Code (`~/.claude/plugins/`).
 
 ## Skills Figma (bundlées)
 
-Skills officielles Figma pour design → code. Installées dans `~/.claude/skills/figma-*/`.  
-Référence complète : `agents/_shared/figma-protocol.md` · Source : `community-skills/figma/`
+Skills officielles Figma → code. Installées dans `~/.claude/skills/figma-*/`.
+Référence complète : `agents/_shared/figma-protocol.md`
 
-| Skill | Invocation | Agent principal |
-|-------|-----------|----------------|
-| figma-implement-design | `/figma-implement-design [url]` | brique (frontend/01) |
-| figma-use | `/figma-use [demande]` | brique (frontend/01) |
-| figma-create-design-system-rules | `/figma-create-design-system-rules` | brique (frontend/01) |
-| figma-code-connect | `/figma-code-connect` | brique (frontend/01) |
-| figma-generate-library | `/figma-generate-library` | agamotto (17) |
-| figma-generate-design | `/figma-generate-design` | brique (frontend/01) |
-| figma-create-new-file | `/figma-create-new-file [type] [nom]` | brique (frontend/01) |
+Invocations : `/figma-implement-design [url]` · `/figma-use` · `/figma-code-connect` · `/figma-generate-design` · `/figma-create-new-file [type] [nom]`
 
-MCP Figma : `claude mcp add --transport http figma https://mcp.figma.com/mcp`  
-Ou via install.sh : `./install.sh --with-figma-mcp`
+MCP Figma : `./install.sh --with-figma-mcp` ou `claude mcp add --transport http figma https://mcp.figma.com/mcp`
 
-## Cloud Routines (Claude Code Routines)
+## Cloud Routines
 
-Sessions Claude Code cloud autonomes — tournent sans machine locale, sans approbation humaine.
-Docs : `https://code.claude.com/docs/en/routines` · Protocole partagé : `agents/_shared/routines-protocol.md`
+Sessions autonomes sans machine locale. Référence : `agents/_shared/routines-protocol.md`
 
-**Créer une routine** : `/schedule` en CLI · ou `https://claude.ai/code/routines` · ou `"routine"` → agent 53
+Créer : `/schedule` · `https://claude.ai/code/routines` · `"routine"` → agent 53
 
-| Agent → Routine | Trigger optimal | Fréquence/Event |
-|-----------------|----------------|-----------------|
-| `2b3` (08) checkpoint | Schedule | Daily 18h |
-| `godspeed` (00) diagnostic | Schedule | Weekly |
-| `robocop` (11) / `ci-guard` (54) | GitHub `check_suite.completed` (failed) | Réactif |
-| `strange` (16) reverse doc | GitHub `pull_request.closed` (merged) | Réactif |
-| `sargeras` (45) audit | Schedule | Weekly Monday |
-| `lovecraft` (47) memory loop | Schedule | Daily 8h |
-| `ed209` (52) security | Schedule | Monthly |
-
-**Agents Routines** (`agents/routines/`) :
-- `53-routine.md` — Routine Architect : convertit un agent ULK en prompt self-contained + config trigger
-- `54-ci-guard.md` — CI Guard : GitHub trigger `check_suite.completed` → corrèle + draft PR fix
+Triggers recommandés : 2b3 daily 18h · godspeed weekly · robocop/ci-guard `check_suite.completed` (failed) · sargeras weekly Monday · lovecraft daily 8h · ed209 monthly
 
 ## Important Notes
 
 - `package.json` at root is for workspaces (packages/*, site) — agents themselves are dependency-free Markdown
-- `ulk.png` optimized (1.8MB → 179KB via pngquant — ULK-020 done)
 - Agent Teams: experimental, activated via `.claude/settings.local.json`
 - GitHub Pages: https://izo.github.io/ulk/ — auto-deploy on `main` push
 - Mastery tips: `agents/_shared/claude-code-mastery.md`

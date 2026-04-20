@@ -54,13 +54,40 @@ echo
 
 # Download sources
 printf "  ${D}→${NC} Downloading from GitHub...\n"
-curl -sfL "https://github.com/$REPO/archive/$BRANCH.tar.gz" | tar xz -C "$TMP_DIR"
+TARBALL="$TMP_DIR/ulk.tar.gz"
+curl -sfL "https://github.com/$REPO/archive/$BRANCH.tar.gz" -o "$TARBALL"
+tar xz -C "$TMP_DIR" -f "$TARBALL"
 SOURCE_DIR="$TMP_DIR/$EXTRACT_DIR"
 
 if [ ! -d "$SOURCE_DIR/commands" ]; then
   printf "  ✗ Failed to extract repository (ref: %s)\n" "$BRANCH" >&2
   exit 1
 fi
+
+# Verify SHA256 checksum if available (published alongside each release)
+CHECKSUM_URL="https://github.com/$REPO/releases/download/v${VERSION}/install.sh.sha256"
+if [ -n "$VERSION" ] && command -v sha256sum >/dev/null 2>&1; then
+  EXPECTED=$(curl -sfL "$CHECKSUM_URL" 2>/dev/null | awk '{print $1}' || true)
+  if [ -n "$EXPECTED" ]; then
+    ACTUAL=$(sha256sum "$SOURCE_DIR/install.sh" | awk '{print $1}')
+    if [ "$ACTUAL" != "$EXPECTED" ]; then
+      printf "  ✗ SHA256 mismatch — aborting (expected: %s, got: %s)\n" "$EXPECTED" "$ACTUAL" >&2
+      exit 1
+    fi
+    printf "  ${G}✓${NC} SHA256 verified\n"
+  fi
+elif [ -n "$VERSION" ] && command -v shasum >/dev/null 2>&1; then
+  EXPECTED=$(curl -sfL "$CHECKSUM_URL" 2>/dev/null | awk '{print $1}' || true)
+  if [ -n "$EXPECTED" ]; then
+    ACTUAL=$(shasum -a 256 "$SOURCE_DIR/install.sh" | awk '{print $1}')
+    if [ "$ACTUAL" != "$EXPECTED" ]; then
+      printf "  ✗ SHA256 mismatch — aborting (expected: %s, got: %s)\n" "$EXPECTED" "$ACTUAL" >&2
+      exit 1
+    fi
+    printf "  ${G}✓${NC} SHA256 verified\n"
+  fi
+fi
+
 printf "  ${G}✓${NC} Sources downloaded\n\n"
 
 # Run install.sh from extracted sources

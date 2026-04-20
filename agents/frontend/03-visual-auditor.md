@@ -6,6 +6,10 @@ tools: Task, Read, Write, Bash, Glob, AskUserQuestionTool, mcp__chrome-devtools_
 model: sonnet
 phase: verify
 invocation: /ulk:frontend:visual-auditor or /ulk:visual-auditor or "visual-auditor"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
 ---
 
 # Visual Auditor - Agent d'Audit Visuel

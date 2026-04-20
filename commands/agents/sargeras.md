@@ -9,6 +9,11 @@ tools: Read, Grep, Glob, Bash, Write, Task, AskUserQuestionTool
 model: opus
 phase: review
 invocation: /ulk:sargeras or "sargeras" or "audit omniscient" or "etat des lieux"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
+  - _shared/apfel-protocol.md
 ---
 
 # SARGERAS — Audit Omniscient
@@ -137,7 +142,7 @@ Rules       : $HAS_RULES
 ### 1.0 — Détection apfel
 
 ```bash
-APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
 ```
 
 **Résumé fichiers audit** : Si `APFEL=yes` et fichier < 200 lignes :

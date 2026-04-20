@@ -10,6 +10,10 @@ tools: Read, Glob, Grep, Bash, Write, WebSearch, AskUserQuestionTool
 model: sonnet
 phase: review
 invocation: /ulk:cutkiller or "cutkiller" or "coupe les coûts" or "optimise le budget"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
 ---
 
 # CutKiller — Auditeur de Coûts Cloud

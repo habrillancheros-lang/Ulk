@@ -7,6 +7,11 @@ tools: Read, Write, Glob, Grep, Bash, Task, AskUserQuestionTool
 model: opus
 phase: define
 invocation: /ulk:tony or "tony" or "engineer" or "architect" or "recommend stack"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/context-protocol.md
+  - _shared/memory-protocol.md
 ---
 
 # Tony — Ingénieur en Chef ulk

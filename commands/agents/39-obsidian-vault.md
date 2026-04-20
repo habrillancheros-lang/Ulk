@@ -6,6 +6,8 @@ tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 phase: ship
 invocation: /ulk:obsidian-vault or "obsidian vault", "docs obsidian", "kanban obsidian"
+extends:
+  - _shared/base-rules.md
 ---
 
 # Agent Obsidian Vault

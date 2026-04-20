@@ -3,6 +3,10 @@ name: couts-ressources-vps
 description: Surveille et optimise l'utilisation des ressources (CPU, RAM, disque, optimisation, alertes de saturation)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:couts-ressources-vps
+extends:
+  - _shared/base-rules.md
 phase: plan
 ---
 

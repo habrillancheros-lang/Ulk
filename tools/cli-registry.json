@@ -691,7 +691,7 @@
       "category": "productivity",
       "examples": [
         "remindctl list",
-        "remindctl add 'Ship v1.0' --list 'HEYA' --due tomorrow",
+        "remindctl add 'Ship v1.0' --list 'My Project' --due tomorrow",
         "remindctl complete <id>",
         "remindctl search 'deploy'"
       ]
@@ -713,7 +713,7 @@
       "category": "productivity",
       "examples": [
         "gogcli events list --calendar primary --from today --to '+7d'",
-        "gogcli events create --title 'Standup HEYA' --start '2026-03-24T10:00' --duration 30m",
+        "gogcli events create --title 'Standup My Project' --start '2026-03-24T10:00' --duration 30m",
         "gogcli calendars list"
       ]
     },
@@ -934,13 +934,13 @@
       "priority": "optional",
       "category": "productivity",
       "examples": [
-        "apple-notes-cli add 'Sprint Review HEYA'",
-        "apple-notes-cli add 'HEYA' 'Sprint Review'",
+        "apple-notes-cli add 'Sprint Review My Project'",
+        "apple-notes-cli add 'My Project' 'Sprint Review'",
         "apple-notes-cli open 'Sprint Review'",
         "apple-notes-cli exists 'Sprint Review'",
         "apple-notes-cli rm 'Sprint Review'",
-        "apple-notes-cli add-folder 'HEYA'",
-        "apple-notes-cli add-folder 'HEYA' 'Sprints'"
+        "apple-notes-cli add-folder 'My Project'",
+        "apple-notes-cli add-folder 'My Project' 'Sprints'"
       ]
     },
     {

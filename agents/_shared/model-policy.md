@@ -59,16 +59,16 @@ Toutes les autres tâches : structurées, focalisées, répétables.
 | bruce | `orchestrators/25-bruce.md` | Point d'entrée principal, routage multi-agents |
 | steve | `mobile/27-steve.md` | Orchestrateur Apple, multi-plateforme, App Store |
 | sargeras | `audit/45-sargeras.md` | Audit omniscient, 10 axes, métriques quantitatives |
-| rodin | `specials/46-rodin.md` | Interlocuteur socratique, raisonnement profond |
+| rodin | `session/46-rodin.md` | Interlocuteur socratique, raisonnement profond |
 | lovecraft | `orchestrators/47-lovecraft.md` | Super-agent docs, orchestration vault + mémoire |
 | fluke | `mobile/48-fluke.md` | Orchestrateur Android, Flutter/Kotlin, Google Play |
 | happy | `mobile/49-happy.md` | Architecte API exhaustif, OpenAPI 3.1 |
-| tony | `specials/50-tony.md` | Ingénieur en chef, brief → stack + archi |
+| tony | `orchestrators/50-tony.md` | Ingénieur en chef, brief → stack + archi |
 | ed209 | `audit/52-ed209.md` | Audit sécurité, 10 axes, taint analysis, CWE/OWASP |
 
 ### Agents `model: sonnet` (tous les autres)
 
-Tous les agents non listés ci-dessus : session/, docs/ (sauf 16/17), audit/ (sauf 45/52), frontend/*, analyze/*, deploy/*, test/*, vps/*, sync/, routines/, specials/ (sauf 46/50).
+Tous les agents non listés ci-dessus : session/, docs/ (sauf 16/17), audit/ (sauf 45/52), frontend/*, analyze/*, deploy/*, test/*, vps/*, sync/, routines/.
 
 ---
 

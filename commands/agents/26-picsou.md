@@ -6,6 +6,11 @@ tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, WebSearch
 model: sonnet
 phase: plan
 invocation: /ulk:picsou or "picsou" or "estime les coûts"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/cli-tools-protocol.md
+  - _shared/auditor-base.md
 ---
 
 # Picsou - Estimateur de Coûts d'Hébergement
@@ -268,7 +273,20 @@ Déterminer le profil adapté en croisant :
 | **Backblaze B2** | 10 Go | - | 1 Go gratuit | ~0.005 EUR/Go |
 | **AWS S3** | 5 Go (12 mois) | - | ~0.09 EUR/Go | ~0.023 EUR/Go |
 
-### 4.2 - Construction des options
+### 4.2 - CLIs de déploiement disponibles
+
+Vérifier quels CLIs sont disponibles pour faciliter le déploiement recommandé :
+
+```bash
+command -v fly       && fly version 2>/dev/null | head -1    # Fly.io
+command -v supabase  && supabase --version 2>/dev/null       # Supabase
+command -v vercel    && vercel --version 2>/dev/null         # Vercel
+command -v stripe    && stripe --version 2>/dev/null         # Stripe (si service:stripe détecté)
+```
+
+Si `service:stripe` détecté en Phase 1.4 → inclure le coût Stripe dans le rapport (frais de transaction : 1.5% + 0.25€ EU, 2.9% + 0.30$ US). Stripe n'est pas un hébergeur mais un coût d'exploitation significatif.
+
+### 4.3 - Construction des options
 
 Construire 3-4 options adaptées au projet :
 
@@ -276,11 +294,13 @@ Construire 3-4 options adaptées au projet :
 - Compute : Vercel / Netlify / Cloudflare
 - DB : Supabase / Neon / Turso
 - Stockage : Cloudflare R2
+- CLIs : `vercel`, `supabase`
 
 **Option B : PaaS Managé**
-- Compute : Railway / Render / Fly.io
-- DB : Incluse ou Supabase
+- Compute : Railway / Render / **Fly.io** ← recommandé pour backends persistants
+- DB : Fly Postgres (inclus) ou Supabase
 - Stockage : Cloudflare R2
+- CLIs : `fly`, `supabase`
 
 **Option C : VPS + DB Managée**
 - Compute : Hetzner / Scaleway

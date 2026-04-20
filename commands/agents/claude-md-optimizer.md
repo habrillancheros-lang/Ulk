@@ -6,6 +6,10 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
 phase: review
 invocation: /ulk:claude-md-optimizer or "optimize claude.md" or "audit claude.md"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
 ---
 
 # Agent Claude.md Optimizer (42)

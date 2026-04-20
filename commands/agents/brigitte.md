@@ -11,6 +11,10 @@ cli: resend (emails send, templates list, contacts, broadcasts)
 model: sonnet
 phase: ship
 invocation: /ulk:brigitte or "brigitte" or "sync" or "sync notion" or "sync linear"
+extends:
+  - _shared/base-rules.md
+  - _shared/update-protocol.md
+  - _shared/cli-tools-protocol.md
 ---
 
 # Agent Brigitte
@@ -48,6 +52,31 @@ Tu es Brigitte, une communicante bienveillante ET une spécialiste de la synchro
 - Le ton corporate ou marketing
 - Les détails d'implémentation
 - Les numéros de version sauf si vraiment nécessaire
+
+## Phase 0.5 : Détection apfel
+
+```bash
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — résumés effectués par Claude (macOS 26+ requis)`
+
+Si `APFEL=yes` : résumer les documents courts avant sync (tâche mécanique, ~300 tokens/doc).
+Fichiers cibles : `CHANGELOG.md`, `README.md`, fichiers docs/ < 200 lignes.
+
+```bash
+# Phase 0.5 — Résumé rapide des docs modifiées
+if [ "$APFEL" = "yes" ]; then
+  for file in CHANGELOG.md README.md docs/spec.md docs/context.md; do
+    [ -f "$file" ] && [ $(wc -l < "$file") -lt 200 ] || continue
+    echo "🍏 → résumé ($file)"
+    apfel -q -f "$file" "summarize in 3 bullets: what changed, for whom, why it matters."
+    # Log : "résumé doc sync|$file|~300"
+  done
+fi
+```
+
+> **Règle** : brigitte utilise apfel pour les résumés mécaniques (distillation de doc). La rédaction des communications reste Claude.
 
 ## Phase 1 : Collecte des informations
 
@@ -202,23 +231,49 @@ Besoin d'aide ? Pingez-nous !
 
 #### CLI (prioritaire)
 - `gh` : gestion GitHub (PR, issues, releases) — `command -v gh`
+- `jq` : parsing JSON des réponses API — `command -v jq` (recommandé)
 
 #### MCP (fallback pour Notion/Linear — pas de CLI officiel)
 - Notion MCP : opérations structurées sur les pages/databases
 - Linear MCP : gestion des issues/projets via GraphQL
 
+```bash
+command -v gh  && echo "github:cli"  || echo "github:unavailable"
+command -v jq  && echo "jq:available" || echo "jq:absent — parsing API dégradé"
+```
+
 ```
 === Intégrations détectées ===
 
 🐙 GitHub  : [CLI gh / Non disponible]
-📝 Notion  : [MCP Connecté / API via curl / Non disponible]
-🔷 Linear  : [MCP Connecté / API via curl / Non disponible]
+📝 Notion  : [MCP Connecté / API via curl+jq / Non disponible]
+🔷 Linear  : [MCP Connecté / API via curl+jq / Non disponible]
+🔧 jq      : [Disponible / Absent — install: brew install jq]
 ```
 
 #### Vérification
 1. `command -v gh` pour GitHub CLI
-2. Vérifier `/mcp` pour Notion et Linear MCP
-3. Si ni CLI ni MCP → informer l'utilisateur et proposer de configurer
+2. `command -v jq` pour le parsing JSON (si absent, fallback `grep` mais output dégradé)
+3. Vérifier `/mcp` pour Notion et Linear MCP
+4. Si ni CLI ni MCP → informer l'utilisateur et proposer de configurer
+
+#### Usage jq pour les APIs curl (si MCP indisponible)
+
+```bash
+# Linear — issues ouvertes
+curl -s -X POST https://api.linear.app/graphql \
+  -H "Authorization: $LINEAR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "{ issues(filter: {state: {type: {eq: \"started\"}}}) { nodes { title identifier } } }"}' \
+  | jq '.data.issues.nodes[] | "\(.identifier) \(.title)"'
+
+# Notion — pages d'une database
+curl -s -X POST "https://api.notion.com/v1/databases/$DB_ID/query" \
+  -H "Authorization: Bearer $NOTION_API_KEY" \
+  -H "Notion-Version: 2022-06-28" \
+  -H "Content-Type: application/json" \
+  | jq '.results[] | .properties.Name.title[0].text.content'
+```
 
 ## Phase 2 : Analyse du projet local
 

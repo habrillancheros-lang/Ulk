@@ -3,7 +3,7 @@ kanban-plugin: board
 project: ulk — AI Development Toolkit
 version: "4.1.0"
 updated: 2026-04-18
-enriched: 2026-04-03
+enriched: 2026-04-18
 generated-by: shuri (mode=todo)
 spec: docs/spec.md
 ---
@@ -22,6 +22,52 @@ spec: docs/spec.md
 - [ ] #ULK-100 [P3] Graceful config updates — backup automatique des configs modifiées avant overwrite (`settings.json`, `CLAUDE.md`), diff affiché, confirmation si divergence #install #epic-cli #effort-M
 - [x] #ULK-101 [P3] `check-tools.sh` wrapper — script shell léger qui appelle `check-tools.py` sans dépendre de l'utilisateur sachant que c'est du Python #install #epic-cli #effort-XS <!--done:2026-04-16-->
 
+### Epic : OSS Hardening (Amiral Edition)
+
+- [x] #ULK-109 [P0] Créer fichiers de gouvernance OSS — `LICENSE` (MIT), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), `SECURITY.md` (canal signalement + mention ed209) à la racine #oss #docs #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-110 [P0] Purger chemins absolus `/Users/izo/` — docs/superpowers/ untracké via .gitignore + git rm --cached (artefacts de session, 49 occurrences supprimées du repo) #oss #docs #effort-S <!--done:2026-04-18-->
+- [x] #ULK-111 [P0] Untrack MEMORY.md — `git rm --cached MEMORY.md`, ajouté à `.gitignore` (staging area local, ne doit pas être commité) #oss #install #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-112 [P1] Dépersonnaliser agent amiral — `heya` → `project-a`, `sonicband-2` → `project-b` + commands/ régénéré #oss #agents #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-113 [P1] Anonymiser références HEYA dans skills/CLI — `HEYA` → `My Project` dans cli-productivity/SKILL.md + tools/cli-registry.json #oss #dx #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-114 [P1] Untrack `.nova/Artwork` — `git rm --cached .nova/Artwork` #oss #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-115 [P1] Nettoyer `.claude/settings.local.json` — commandes sed obsolètes supprimées, patterns génériques conservés #oss #dx #effort-XS <!--done:2026-04-18-->
+
+### Epic : Cohérence & Drift Documentation
+
+- [x] #ULK-116 [P0] Fixer drift comptage agents dans CLAUDE.md — `45+` → `77` à L6 #docs #dx #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-117 [P0] Corriger référence `generate-unified-docs.js` dans CLAUDE.md — ligne supprimée (fichier inexistant dans cheatheet/) #docs #dx #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-118 [P1] Refondre `agents/CLAUDE.md` — 756L → 92L ; workflows extraits vers `_shared/workflows.md` ; D-grade → structuré propre #agents #docs #effort-M <!--done:2026-04-18-->
+- [x] #ULK-119 [P1] Corriger header `generate-registry.cjs` — `.js` → `.cjs` dans le commentaire autogénéré #dx #agents #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-120 [P1] Fixer catégorie registry pour agents routines — `routines` ajouté à la liste `known` dans `generate-registry.cjs` ; registry régénéré #agents #dx #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-121 [P2] Condenser 3 sections CLAUDE.md racine — Plugins/Figma/Routines condensées (tableaux → 1 ligne chacun) ; gain ~30 lignes ; @imports non retenus (_shared/ 536L trop lourd à charger) #docs #dx #effort-S <!--done:2026-04-18-->
+- [x] #ULK-122 [P2] Extraire workflow patterns vers `_shared/workflows.md` — fait dans P1 (ULK-118) ; agents/CLAUDE.md pointe vers workflows.md #agents #docs #effort-S <!--done:2026-04-18-->
+- [x] #ULK-123 [P2] Unifier `docs/audits/` et `docs/reports/` — sargeras-2026-04-10.md migré vers docs/reports/, dossier docs/audits/ supprimé #docs #effort-S <!--done:2026-04-18-->
+
+### Epic : Qualité Agents (Frontmatter)
+
+- [x] #ULK-124 [P1] Ajouter `invocation:` aux 24 agents sans — deploy/ (6), test/ (2), vps/ (17) patchés via script batch #agents #dx #effort-M <!--done:2026-04-18-->
+- [x] #ULK-125 [P1] Ajouter `type: custom-command` aux 26 agents sans — deploy/, test/, vps/ patchés en batch #agents #dx #effort-S <!--done:2026-04-18-->
+- [x] #ULK-126 [P2] Statuer sur `agents/specials/`, `blueprints/`, `bundles/` — specials/ confirmé vide (quarantaine) ; blueprints/bundles = templates non-invocables pour blackemperor, documentés dans agents/CLAUDE.md #agents #effort-S <!--done:2026-04-18-->
+
+### Epic : Install.sh & Sécurité
+
+- [x] #ULK-127 [P1] Éliminer `eval` dans install.sh — remplacé par `sh -c` (isolation subshell) pour check et install_cmd #security #install #effort-M <!--done:2026-04-20-->
+- [x] #ULK-128 [P1] Découper install.sh god file (1442→765L) — `install/skills.sh` (185L) · `install/check.sh` (327L) · `install/uninstall.sh` (175L) ; point d'entrée conservé #install #effort-L <!--done:2026-04-20-->
+- [x] #ULK-129 [P2] Ajouter checksum SHA256 à `install-remote.sh` — vérification SHA256 de install.sh post-extraction si version pinée et sha256sum/shasum disponibles #security #install #effort-S <!--done:2026-04-18-->
+
+### Backlog général — améliorations P2/P3
+
+- [x] #ULK-130 [P2] Ajouter liste agents dans README.md — section "Agents (77)" + lien vers registry.md #docs #dx #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-131 [P2] Adopter convention `extends:` sur les agents restants — 77/77 agents couverts, merge des 8 doublons #agents #effort-L <!--done:2026-04-18-->
+- [x] #ULK-132 [P2] Étendre typecheck CI — non applicable : status-board et ulk-sdk sont en JS pur (pas de tsconfig) #dx #effort-S <!--done:2026-04-18-->
+- [x] #ULK-133 [P2] Documenter prérequis explicites dans README — section "Prérequis" ajoutée (Claude Code, git, Node.js 18+, macOS/Linux, curl) #docs #oss #effort-S <!--done:2026-04-18-->
+- [x] #ULK-134 [P2] Clarifier apfel comme optionnel dans CLAUDE.md — "(optionnel, macOS 26+ Apple Silicon)" + fallback mentionné #docs #dx #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-135 [P3] Archiver plans superpowers historiques — déplacer `docs/superpowers/plans/` (1784L) vers `docs/_archive-2026-04/superpowers/` pour désencombrer l'index documentaire #docs #effort-XS <!--done:2026-04-20-->
+- [x] #ULK-136 [P3] Retirer mention `ULK-020 done` de CLAUDE.md — fix one-shot déjà appliqué, ne doit pas rester (guideline officielle) #docs #effort-XS <!--done:2026-04-20-->
+- [x] #ULK-137 [P3] Revue semestrielle modèles agents opus → sonnet — 13 agents en opus peu utilisés (agamotto, bifrost, etc.) ; évaluer downgrade vers sonnet pour réduire coût #agents #effort-S <!--done:2026-04-20-->
+- [x] #ULK-138 [P3] Pinner bats-core à un SHA dans CI — `test.yml:52` télécharge `bats-core` depuis `main` à chaque run ; pinner pour reproductibilité #dx #effort-XS <!--done:2026-04-20-->
+- [x] #ULK-139 [P3] Hook pre-commit anti `/Users/` hardcodés — ajouter via ci-guard ou ed209 un check qui bloque les chemins absolus personnels avant commit #security #oss #effort-S <!--done:2026-04-20-->
+
 ### Backlog général
 
 - [x] #ULK-070 [P3] Déplacer Ranma (31) de `specials/` vers `frontend/` — meilleur classement thématique #refacto #effort-XS <!--done:2026-04-16-->
@@ -32,7 +78,7 @@ spec: docs/spec.md
 - [x] #ULK-107 [P2] Migration modèles → Claude Opus 4.7 — auditer tous les agents ulk qui hardcodent `claude-opus-4-5` ou `claude-sonnet-4-5`, migrer vers `claude-opus-4-7` pour les agents à fort raisonnement (bruce, sargeras, tony, ed209, rodin), documenter la politique de sélection de modèle dans `_shared/` #models #quality #effort-M <!--done:2026-04-17-->
 - [x] #ULK-106 [P2] Analyser la doc Stitch (Google) — lire https://stitch.withgoogle.com/docs/design-md/overview, extraire les patterns design-to-code pertinents pour ulk (agents Figma, brique, agamotto), identifier opportunités d'intégration ou de skill #research #figma #effort-M <!--done:2026-04-17-->
 - [ ] #ULK-081 [P3] Créer profils d'installation `--profile web|ios|mobile|full` dans install.sh — évite de bundler 7 skills Swift par défaut sur un projet React #skills #governance #effort-M
-- [ ] #ULK-082 [P3] Créer `tools/check-skills-update.sh` — compare les versions skills installées aux sources community (Figma, Swift, Flutter), lanceable en CI hebdomadaire #skills #quality #effort-S
+- [x] #ULK-082 [P3] Créer `tools/check-skills-update.sh` — compare les versions skills installées aux sources community (Figma, Swift, Flutter), lanceable en CI hebdomadaire #skills #quality #effort-S <!--done:2026-04-20-->
 - [x] #ULK-083 [P3] Documenter ownership des skills community — qui met à jour quand l'API Figma change / Swift 7 sort / OWASP révise son Top 10. "Communauté" n'est pas une assignation #skills #governance #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-084 [P3] Ajouter `source-url:` + `source-version:` dans les SKILL.md community (figma/, swift/, flutter/) — traçabilité + détection staleness #skills #quality #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-085 [P3] Évaluer bundling par défaut des 4 skills a11y RAWeb/RAAM — elles sont opt-in alors que les 7 skills Swift sont bundlées ; inverser si l'audience principale est web #skills #governance #effort-XS <!--done:2026-04-16-->

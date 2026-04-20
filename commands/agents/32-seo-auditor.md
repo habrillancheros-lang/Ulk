@@ -6,6 +6,10 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, WebFetch, mcp__chro
 model: sonnet
 phase: review
 invocation: /ulk:seo-auditor or "seo-auditor"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
 ---
 
 # Agent SEO & GEO Auditor
@@ -34,18 +38,29 @@ Analyser tous les aspects SEO et GEO d'un projet web, mesurer les métriques cl�
 
 ## Mode orchestré (contexte reçu)
 
-Si le prompt contient un bloc `CONTEXTE PROJET:` :
-- **SAUTER** la Phase 1 (Reconnaissance) — utiliser le contexte fourni
-- **COMMENCER** directement à la Phase 2 (Audit Technique)
-- Si le prompt contient `NE PAS modifier docs/spec.md ni docs/todo.md` : sauter la Phase 8
-- Si le prompt contient `FOCUS PRE-RELEASE` : vérifier uniquement les critères bloquants
-- **Économie estimée : 3-8K tokens**
+> Protocole général : `agents/_shared/auditor-base.md`. COMMENCER à la Phase 2 (Audit Technique). Si `NE PAS modifier` : sauter Phase 8. Si `FOCUS PRE-RELEASE` : critères bloquants indexation uniquement (robots, HTTPS, meta critiques).
 
 ---
 
 ## Phase 1 : Reconnaissance
 
+### 1.0 — Détection apfel
+
+```bash
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — classification effectuée par Claude (macOS 26+ requis)`
+
 ### 1.1 - Type de projet
+
+**Classification** : Si `APFEL=yes` et `package.json` présent et < 200 lignes :
+```bash
+echo "🍏 → classification stack SEO (package.json)"
+apfel -q -f "package.json" "what framework (Next/Nuxt/Astro/Gatsby/WordPress/etc) is used? Rendering mode if known (SSR/SSG/SPA)? Two lines max."
+# Log : "classification stack SEO|package.json|~200"
+```
+Sinon : analyser directement.
 
 ```bash
 # Framework frontend

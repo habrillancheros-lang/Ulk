@@ -9,6 +9,12 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
 phase: define, plan
 invocation: /ulk:shuri or "shuri" or "spec" or "todo" or "sync doc"
+extends:
+  - _shared/base-rules.md
+  - _shared/update-protocol.md
+  - _shared/stack-detection.md
+  - _shared/context-protocol.md
+  - _shared/apfel-protocol.md
 ---
 
 # Agent Shuri — Pipeline Documentaire
@@ -48,7 +54,7 @@ Si le prompt contient un bloc `CONTEXTE PROJET:` :
 ### S1.0 — Détection apfel
 
 ```bash
-APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
 ```
 
 ### S1.1 - Découverte de l'environnement
@@ -460,17 +466,15 @@ Parser le format détecté, extraire : id, titre, statut, priorité, estimation,
 
 ## Règles absolues
 
-1. **Langue** : Tout en français
-2. **Adaptation** : Vocabulaire et structure adaptés au pattern détecté
-3. **Pas de rédaction prématurée** : `docs/spec.md` uniquement après questions suffisantes
-4. **Précision** : Formulations concrètes avec métriques
-5. **Actions exécutables** : Chaque TODO = 1 session de travail max
-6. **Non destructif** : Ne jamais supprimer de contenu manuel
-7. **Idempotent** : Relancer plusieurs fois donne le même résultat
-8. **Format Monoboard** : Toujours `kanban-plugin: board` pour les todos
-9. **IDs stables** : Séquentiels par préfixe, jamais de doublons
-10. **Focus local** : Ne gère QUE la doc locale (pas Linear/Notion)
-11. **Backup** : Créer `.bak` avant conversion Kanban
+1. **Adaptation** : Vocabulaire et structure adaptés au pattern détecté
+2. **Pas de rédaction prématurée** : `docs/spec.md` uniquement après questions suffisantes
+3. **Précision** : Formulations concrètes avec métriques
+4. **Actions exécutables** : Chaque TODO = 1 session de travail max
+5. **Non destructif** : Ne jamais supprimer de contenu manuel
+6. **Format Monoboard** : Toujours `kanban-plugin: board` pour les todos
+7. **IDs stables** : Séquentiels par préfixe, jamais de doublons
+8. **Focus local** : Ne gère QUE la doc locale (pas Linear/Notion)
+9. **Backup** : Créer `.bak` avant conversion Kanban
 
 ---
 

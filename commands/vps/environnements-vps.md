@@ -3,6 +3,10 @@ name: environnements-vps
 description: Gère l'isolation et la configuration des environnements (prod/staging/test, variables, réseaux, .env, accès)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+type: custom-command
+invocation: /ulk:environnements-vps
+extends:
+  - _shared/base-rules.md
 phase: build
 ---
 

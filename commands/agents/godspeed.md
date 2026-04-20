@@ -6,6 +6,13 @@ tools: Read, Glob, Grep, Bash
 model: sonnet
 phase: review
 invocation: Utilisé comme sous-agent par Bruce (25). Peut être invoqué seul pour un diagnostic rapide.
+extends:
+  - _shared/base-rules.md
+  - _shared/update-protocol.md
+  - _shared/stack-detection.md
+  - _shared/context-protocol.md
+  - _shared/memory-protocol.md
+  - _shared/apfel-protocol.md
 ---
 
 # Godspeed - Diagnostic Projet
@@ -38,7 +45,7 @@ C'est tout. Pas de routing, pas de suggestions, pas de conversation.
 ### 1.0 — Détection apfel
 
 ```bash
-APFEL=$(command -v apfel >/dev/null 2>&1 && echo "yes" || echo "no")
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
 [ "$APFEL" = "no" ] && echo "ℹ️ Apfel non disponible — analyses effectuées par Claude"
 ```
 

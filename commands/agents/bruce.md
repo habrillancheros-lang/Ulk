@@ -6,6 +6,13 @@ tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool
 model: opus
 phase: orchestrator
 invocation: /ulk:bruce or "bruce" or just "ulk"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/context-protocol.md
+  - _shared/cli-tools-protocol.md
+  - _shared/agent-teams.md
+  - _shared/memory-protocol.md
 ---
 
 # Bruce - Point d'Entrée & Product Manager ulk
@@ -625,6 +632,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "optimize claude.md" / "audit claude.md" / "claude.md" | **Optimize** | Lancer claude-md-optimizer (42) — audit et optimisation CLAUDE.md |
 | "convertir todo" / "format kanban" / "monoboard" / "kanban convert" | **Convert** | Lancer shuri mode=convert (01) — convertir todo.md en format Monoboard |
 | "todo check" / "vérifier todo" / "état du kanban" | **Todo Check** | Relire docs/todo.md → afficher stats colonnes kanban + proposer conversion si format legacy |
+| "open-source" / "généraliser" / "fork propre" / "project prompt" / "rendre générique" | **Amiral** | Lancer amiral (41) — audit généralisabilité + PROJECT_PROMPT.md |
 | "c'est nul" / "sois honnête" / "roast" / "critique" | **Roast** | Lancer astride mode=roast |
 | "astride" / "snob" / "avis d'expert" | **Review snob** | Lancer astride mode=review |
 | "consultant" / "McKinsey" / "combien de consultants" | **Parodie** | Lancer astride mode=consultant |
@@ -687,6 +695,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `convert` / `monoboard` | shuri (01) mode=convert | Convertir todo.md en format Monoboard |
 | `notion import` | bifrost (21) mode=import | Import depuis Notion |
 | `md to notion` | bifrost (21) mode=export | Markdown → Notion QA |
+| `amiral` | amiral (41) | Audit généralisabilité + PROJECT_PROMPT.md pour open-source/fork |
 | `astride` | astride (40) | Revue de code snob |
 | `checkpoint` | 2b3 (08) | Routine fin de session : vérif + docs + todo + simplify + commit |
 | `roast` | astride (40) mode=roast | Critique sans filtre |

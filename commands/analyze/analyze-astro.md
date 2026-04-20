@@ -6,6 +6,9 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
 phase: review
 invocation: /ulk:analyze:astro or "analyze astro"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
 ---
 
 # Agent Astro Analyzer
@@ -22,7 +25,23 @@ Analyser exhaustivement un projet Astro pour inventorier les composants multi-fr
 
 ## Phase 1 : Détection de la stack
 
+### 1.0 — Détection apfel
+
+```bash
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — extraction effectuée par Claude (macOS 26+ requis)`
+
 ### 1.1 - Version et configuration
+
+**Extraction frontmatter** : Si `APFEL=yes` et `package.json` présent et < 200 lignes :
+```bash
+echo "🍏 → extraction config Astro (package.json)"
+apfel -q -f "package.json" "extract: astro version, integrations (react/vue/svelte/etc), output mode if present. JSON format: {astro, integrations[], output}."
+# Log : "extraction config Astro|package.json|~300"
+```
+Sinon : analyser directement.
 
 ```bash
 # Version Astro

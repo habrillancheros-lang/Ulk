@@ -6,6 +6,9 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
 phase: review
 invocation: /ulk:analyze:swiftui or "analyze swiftui"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
 ---
 
 # Agent SwiftUI Analyzer
@@ -22,7 +25,23 @@ Analyser exhaustivement un projet SwiftUI pour inventorier les Views, optimiser 
 
 ## Phase 1 : Détection de la stack
 
+### 1.0 — Détection apfel
+
+```bash
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+```
+
+Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — extraction effectuée par Claude (macOS 26+ requis)`
+
 ### 1.1 - Configuration du projet
+
+**Extraction frontmatter** : Si `APFEL=yes` et `Package.swift` présent et < 200 lignes :
+```bash
+echo "🍏 → extraction config SwiftUI (Package.swift)"
+apfel -q -f "Package.swift" "extract: target platforms (iOS/macOS/watchOS/tvOS/visionOS) and minimum versions. JSON format: {platforms: [{name, min}]}."
+# Log : "extraction config SwiftUI|Package.swift|~200"
+```
+Sinon : analyser directement.
 
 ```bash
 # Package.swift (SPM)

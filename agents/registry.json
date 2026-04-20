@@ -73,6 +73,52 @@
       "cost": null
     },
     {
+      "name": "project-decomposer",
+      "file": "agents/orchestrators/35-project-decomposer.md",
+      "category": "orchestrators",
+      "model": "sonnet",
+      "phase": "plan",
+      "description": "Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdown avec tous les prompts Claude Code pour implémenter le projet étape par étape. Chaque prompt est auto-suffisant et fonctionne même sans contexte préalable. Sous-agent de Bruce.",
+      "tools": [
+        "View",
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:project-decomposer or \"project-decomposer\" or \"decompose\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "tony",
+      "file": "agents/orchestrators/50-tony.md",
+      "category": "orchestrators",
+      "model": "opus",
+      "phase": "define",
+      "description": "Tony — Ingénieur en chef. Analyse un brief/intention et propose via questionnaire : stack recommandée, architecture, timing de développement et blueprint. Deux modes : from-scratch (nouveau projet à partir de briefs textuels) et audit (analyse stack existante et propose améliorations/migrations). Handoff automatique vers Shuri (01) pour la génération de spec. Appelé par Bruce (25) quand l'état est NEW ou LEGACY.",
+      "tools": [
+        "Read",
+        "Write",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:tony or \"tony\" or \"engineer\" or \"architect\" or \"recommend stack\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
       "name": "agamotto",
       "file": "agents/docs/17-agamotto.md",
       "category": "docs",
@@ -127,6 +173,30 @@
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:friday or \"friday\" or \"context\" or \"organiser docs\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "marketing-maestro",
+      "file": "agents/docs/36-marketing-maestro.md",
+      "category": "docs",
+      "model": "sonnet",
+      "phase": "ship",
+      "description": "Orchestrateur marketing pour sites vitrines - audite, optimise et améliore landing pages, sites corporate, conversion (CRO), copywriting, et présence digitale",
+      "tools": [
+        "Task",
+        "Read",
+        "Write",
+        "Bash",
+        "Glob",
+        "Grep",
+        "AskUserQuestionTool",
+        "WebFetch"
+      ],
+      "invocation": "/ulk:marketing-maestro or \"marketing-maestro\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -235,7 +305,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Audit de généralisabilité + greffe de modules entre projets. mode=audit (défaut) : analyse secrets, couplages, deps, architecture → rapport + PROJECT_PROMPT.md + branche amiral propre. mode=graft : transplante des modules sélectionnés d'un projet source (ex: admin+CMS de heya) vers un projet cible (ex: sonicband-2) → plan de greffe + prompts GRF-NNN. mode=base : repose un projet cible sur la base complète d'un projet source amiral nettoyé. Utiliser pour : open-source, fork propre, réutilisation de modules, refonte sur base propre.",
+      "description": "Audit de généralisabilité + greffe de modules entre projets. mode=audit (défaut) : analyse secrets, couplages, deps, architecture → rapport + PROJECT_PROMPT.md + branche amiral propre. mode=graft : transplante des modules sélectionnés d'un projet source (ex: admin+CMS de project-a) vers un projet cible (ex: project-b) → plan de greffe + prompts GRF-NNN. mode=base : repose un projet cible sur la base complète d'un projet source amiral nettoyé. Utiliser pour : open-source, fork propre, réutilisation de modules, refonte sur base propre.",
       "tools": [
         "View",
         "Read",
@@ -248,6 +318,27 @@
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:amiral or \"amiral\" or \"généraliser\" or \"open-source\" or \"fork propre\" or \"project prompt\" or \"graft\" or \"greffe\" or \"transplant\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "astride",
+      "file": "agents/audit/40-astride.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "define",
+      "description": "Snobisme de combat & commentaires du réel - conseils en vraie vie, mauvaise foi et critique de consultants. On vous l'offre, de toutes façons vous le méritez pas.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:astride or \"astride\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -279,6 +370,29 @@
       "cost": null
     },
     {
+      "name": "cutkiller",
+      "file": "agents/audit/51-cutkiller.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub Actions d'un projet, identifie les gaspillages, calcule les économies potentielles et génère un plan d'action priorisé. Modèle de tarification 2026 intégré. Invocation : /ulk:cutkiller ou \"cutkiller\" ou \"coupe les coûts\" ou \"optimise le budget\".",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "WebSearch",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:cutkiller or \"cutkiller\" or \"coupe les coûts\" or \"optimise le budget\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
       "name": "ed209",
       "file": "agents/audit/52-ed209.md",
       "category": "audit",
@@ -295,6 +409,30 @@
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:ed209 or \"ed209\" or \"audit securite\" or \"security audit\" or \"audit secu\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "killbill",
+      "file": "agents/audit/56-killbill.md",
+      "category": "audit",
+      "model": "opus",
+      "phase": "ship",
+      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\".",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "WebSearch",
+        "AskUserQuestionTool",
+        "Task"
+      ],
+      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -319,6 +457,30 @@
         "Task"
       ],
       "invocation": "/ulk:perf-auditor or \"perf-auditor\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "picsou",
+      "file": "agents/audit/26-picsou.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "plan",
+      "description": "Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare les providers (Vercel, Netlify, Railway, Fly.io, AWS, OVH, Scaleway, Hetzner), génère des estimations mensuelles/annuelles avec recommandations selon le budget et les besoins.",
+      "tools": [
+        "View",
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write",
+        "AskUserQuestionTool",
+        "WebSearch"
+      ],
+      "invocation": "/ulk:picsou or \"picsou\" or \"estime les coûts\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -533,6 +695,49 @@
       "cost": null
     },
     {
+      "name": "rodin",
+      "file": "agents/session/46-rodin.md",
+      "category": "session",
+      "model": "opus",
+      "phase": "define",
+      "description": "Interlocuteur socratique pour discussions sociétales profondes — anti-chambre d'écho. Sparring partner intellectuel exigeant : steelmanning, anti-complaisance, classification des affirmations. Pour débattre philosophie, politique, économie, sociologie.",
+      "tools": [
+        "Read",
+        "Write",
+        "Bash",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:rodin or \"rodin\" or \"débat\" or \"sparring\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "sensei",
+      "file": "agents/session/38-sensei.md",
+      "category": "session",
+      "model": "sonnet",
+      "phase": "define",
+      "description": "Mode apprentissage - explique le code, génère des visualisations, enseigne les concepts. Inspiré des conseils de Boris Cherny.",
+      "tools": [
+        "View",
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:sensei or \"sensei\" or \"apprends-moi\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
       "name": "task-runner",
       "file": "agents/session/04-task-runner.md",
       "category": "session",
@@ -679,211 +884,6 @@
       "cost": null
     },
     {
-      "name": "astride",
-      "file": "agents/specials/40-astride.md",
-      "category": "specials",
-      "model": "sonnet",
-      "phase": "define",
-      "description": "Snobisme de combat & commentaires du réel - conseils en vraie vie, mauvaise foi et critique de consultants. On vous l'offre, de toutes façons vous le méritez pas.",
-      "tools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Bash",
-        "AskUserQuestionTool"
-      ],
-      "invocation": "/ulk:astride or \"astride\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "cutkiller",
-      "file": "agents/specials/51-cutkiller.md",
-      "category": "specials",
-      "model": "sonnet",
-      "phase": "review",
-      "description": "Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub Actions d'un projet, identifie les gaspillages, calcule les économies potentielles et génère un plan d'action priorisé. Modèle de tarification 2026 intégré. Invocation : /ulk:cutkiller ou \"cutkiller\" ou \"coupe les coûts\" ou \"optimise le budget\".",
-      "tools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Bash",
-        "Write",
-        "WebSearch",
-        "AskUserQuestionTool"
-      ],
-      "invocation": "/ulk:cutkiller or \"cutkiller\" or \"coupe les coûts\" or \"optimise le budget\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "killbill",
-      "file": "agents/specials/56-killbill.md",
-      "category": "specials",
-      "model": "opus",
-      "phase": "ship",
-      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\".",
-      "tools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Bash",
-        "Write",
-        "WebSearch",
-        "AskUserQuestionTool",
-        "Task"
-      ],
-      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "marketing-maestro",
-      "file": "agents/specials/36-marketing-maestro.md",
-      "category": "specials",
-      "model": "sonnet",
-      "phase": "ship",
-      "description": "Orchestrateur marketing pour sites vitrines - audite, optimise et améliore landing pages, sites corporate, conversion (CRO), copywriting, et présence digitale",
-      "tools": [
-        "Task",
-        "Read",
-        "Write",
-        "Bash",
-        "Glob",
-        "Grep",
-        "AskUserQuestionTool",
-        "WebFetch"
-      ],
-      "invocation": "/ulk:marketing-maestro or \"marketing-maestro\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "picsou",
-      "file": "agents/specials/26-picsou.md",
-      "category": "specials",
-      "model": "sonnet",
-      "phase": "plan",
-      "description": "Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare les providers (Vercel, Netlify, Railway, Fly.io, AWS, OVH, Scaleway, Hetzner), génère des estimations mensuelles/annuelles avec recommandations selon le budget et les besoins.",
-      "tools": [
-        "View",
-        "Read",
-        "Grep",
-        "Glob",
-        "Bash",
-        "Write",
-        "AskUserQuestionTool",
-        "WebSearch"
-      ],
-      "invocation": "/ulk:picsou or \"picsou\" or \"estime les coûts\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "project-decomposer",
-      "file": "agents/specials/35-project-decomposer.md",
-      "category": "specials",
-      "model": "sonnet",
-      "phase": "plan",
-      "description": "Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdown avec tous les prompts Claude Code pour implémenter le projet étape par étape. Chaque prompt est auto-suffisant et fonctionne même sans contexte préalable. Sous-agent de Bruce.",
-      "tools": [
-        "View",
-        "Read",
-        "Grep",
-        "Glob",
-        "Bash",
-        "Write",
-        "AskUserQuestionTool"
-      ],
-      "invocation": "/ulk:project-decomposer or \"project-decomposer\" or \"decompose\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "rodin",
-      "file": "agents/specials/46-rodin.md",
-      "category": "specials",
-      "model": "opus",
-      "phase": "define",
-      "description": "Interlocuteur socratique pour discussions sociétales profondes — anti-chambre d'écho. Sparring partner intellectuel exigeant : steelmanning, anti-complaisance, classification des affirmations. Pour débattre philosophie, politique, économie, sociologie.",
-      "tools": [
-        "Read",
-        "Write",
-        "Bash",
-        "AskUserQuestionTool"
-      ],
-      "invocation": "/ulk:rodin or \"rodin\" or \"débat\" or \"sparring\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "sensei",
-      "file": "agents/specials/38-sensei.md",
-      "category": "specials",
-      "model": "sonnet",
-      "phase": "define",
-      "description": "Mode apprentissage - explique le code, génère des visualisations, enseigne les concepts. Inspiré des conseils de Boris Cherny.",
-      "tools": [
-        "View",
-        "Read",
-        "Grep",
-        "Glob",
-        "Bash",
-        "Write",
-        "AskUserQuestionTool"
-      ],
-      "invocation": "/ulk:sensei or \"sensei\" or \"apprends-moi\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "tony",
-      "file": "agents/specials/50-tony.md",
-      "category": "specials",
-      "model": "opus",
-      "phase": "define",
-      "description": "Tony — Ingénieur en chef. Analyse un brief/intention et propose via questionnaire : stack recommandée, architecture, timing de développement et blueprint. Deux modes : from-scratch (nouveau projet à partir de briefs textuels) et audit (analyse stack existante et propose améliorations/migrations). Handoff automatique vers Shuri (01) pour la génération de spec. Appelé par Bruce (25) quand l'état est NEW ou LEGACY.",
-      "tools": [
-        "Read",
-        "Write",
-        "Glob",
-        "Grep",
-        "Bash",
-        "Task",
-        "AskUserQuestionTool"
-      ],
-      "invocation": "/ulk:tony or \"tony\" or \"engineer\" or \"architect\" or \"recommend stack\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
       "name": "analyze-astro",
       "file": "agents/analyze/astro.md",
       "category": "analyze",
@@ -1019,7 +1019,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploy-aws",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1042,7 +1042,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploy-cloudflare",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1065,7 +1065,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploy-docker",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1111,7 +1111,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploy-netlify",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1134,7 +1134,52 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploy-vercel",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "ci-guard",
+      "file": "agents/routines/54-ci-guard.md",
+      "category": "routines",
+      "model": "sonnet",
+      "phase": "verify",
+      "description": "CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_suite.completed, workflow_run.completed). Corrèle les échecs avec les commits récents, diagnostique la cause, propose un fix et ouvre un draft PR. Conçu pour tourner comme Routine cloud Claude Code. Invoke with \"ci-guard\", \"ci failure\", \"fix CI\", or \"/ulk:ci-guard\".",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write",
+        "Task"
+      ],
+      "invocation": "/ulk:ci-guard or \"ci-guard\" or \"ci failure\" or \"fix CI\" or \"auto-fix CI\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "routine",
+      "file": "agents/routines/53-routine.md",
+      "category": "routines",
+      "model": "sonnet",
+      "phase": "plan",
+      "description": "Routine Architect — convertit n'importe quel agent ULK en configuration de Routine Claude Code cloud. Génère un prompt auto-suffisant (self-contained), configure le trigger optimal (schedule/API/GitHub), et fournit les instructions de déploiement via /schedule ou l'interface web. Invoke with \"routine\", \"automate\", \"schedule agent\", \"cloud routine\", or \"/ulk:routine\".",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "AskUserQuestionTool",
+        "Task"
+      ],
+      "invocation": "/ulk:routine or \"routine\" or \"automate\" or \"schedule agent\" or \"cloud routine\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1158,7 +1203,7 @@
         "MultiEdit",
         "Task"
       ],
-      "invocation": null,
+      "invocation": "/ulk:test-e2e",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1182,7 +1227,7 @@
         "MultiEdit",
         "Task"
       ],
-      "invocation": null,
+      "invocation": "/ulk:test-unit",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1437,7 +1482,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:audit-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1460,7 +1505,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:backups-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1483,7 +1528,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:cicd-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1506,7 +1551,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:cleanup-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1529,7 +1574,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:compliance-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1552,7 +1597,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:couts-ressources-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1575,7 +1620,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:deploiement-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1598,7 +1643,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:docker-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1621,7 +1666,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:documentation-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1644,7 +1689,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:environnements-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1667,7 +1712,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:incidents-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1690,7 +1735,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:installateur-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1713,7 +1758,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:migration-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1736,7 +1781,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:monitoring-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1760,7 +1805,7 @@
         "AskUserQuestionTool",
         "Task"
       ],
-      "invocation": null,
+      "invocation": "/ulk:orchestrateur-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1783,7 +1828,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
+      "invocation": "/ulk:reseau-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1806,52 +1851,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": null,
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "ci-guard",
-      "file": "agents/routines/54-ci-guard.md",
-      "category": "core",
-      "model": "sonnet",
-      "phase": "verify",
-      "description": "CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_suite.completed, workflow_run.completed). Corrèle les échecs avec les commits récents, diagnostique la cause, propose un fix et ouvre un draft PR. Conçu pour tourner comme Routine cloud Claude Code. Invoke with \"ci-guard\", \"ci failure\", \"fix CI\", or \"/ulk:ci-guard\".",
-      "tools": [
-        "Read",
-        "Grep",
-        "Glob",
-        "Bash",
-        "Write",
-        "Task"
-      ],
-      "invocation": "/ulk:ci-guard or \"ci-guard\" or \"ci failure\" or \"fix CI\" or \"auto-fix CI\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
-      "name": "routine",
-      "file": "agents/routines/53-routine.md",
-      "category": "core",
-      "model": "sonnet",
-      "phase": "plan",
-      "description": "Routine Architect — convertit n'importe quel agent ULK en configuration de Routine Claude Code cloud. Génère un prompt auto-suffisant (self-contained), configure le trigger optimal (schedule/API/GitHub), et fournit les instructions de déploiement via /schedule ou l'interface web. Invoke with \"routine\", \"automate\", \"schedule agent\", \"cloud routine\", or \"/ulk:routine\".",
-      "tools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Bash",
-        "Write",
-        "AskUserQuestionTool",
-        "Task"
-      ],
-      "invocation": "/ulk:routine or \"routine\" or \"automate\" or \"schedule agent\" or \"cloud routine\"",
+      "invocation": "/ulk:securite-vps",
       "triggers": null,
       "inputs": null,
       "outputs": null,

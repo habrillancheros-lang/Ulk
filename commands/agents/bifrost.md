@@ -9,6 +9,10 @@ tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__notion
 model: sonnet
 phase: ship
 invocation: /ulk:bifrost or "bifrost" or "notion import" or "notion export" or "recettage"
+extends:
+  - _shared/base-rules.md
+  - _shared/update-protocol.md
+  - _shared/cli-tools-protocol.md
 ---
 
 # Agent Bifrost — Pont Notion
@@ -302,7 +306,6 @@ Progression globale : ████████████░░░░ 60%
 7. **État persisté** — Sauvegarder dans `.beetlejuice-state.json` / `.notion-import-meta.json`
 8. **Placement** — Toujours dans `docs/imports/`
 9. **Suffixe** — `_notion.md` pour imports, `recettage-mapping.md` pour exports
-10. **Langue** — Tout en français
 
 ---
 
