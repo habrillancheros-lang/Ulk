@@ -1,8 +1,8 @@
 {
-  "generated": "2026-04-15",
+  "generated": "2026-04-20",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 77,
+  "count": 78,
   "agents": [
     {
       "name": "blackemperor",
@@ -235,7 +235,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Audit de généralisabilité d'un projet — analyse code, features, état du développement, dépendances, secrets, couplages pour préparer une version autonome, open-source ou réutilisable. Génère un rapport complet et propose la création d'une branche amiral avec liste de tâches. Utiliser quand on veut diffuser, forker, nettoyer ou rendre un projet indépendant.",
+      "description": "Audit de généralisabilité + greffe de modules entre projets. mode=audit (défaut) : analyse secrets, couplages, deps, architecture → rapport + PROJECT_PROMPT.md + branche amiral propre. mode=graft : transplante des modules sélectionnés d'un projet source (ex: admin+CMS de heya) vers un projet cible (ex: sonicband-2) → plan de greffe + prompts GRF-NNN. mode=base : repose un projet cible sur la base complète d'un projet source amiral nettoyé. Utiliser pour : open-source, fork propre, réutilisation de modules, refonte sur base propre.",
       "tools": [
         "View",
         "Read",
@@ -247,7 +247,7 @@
         "Task",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:amiral or \"amiral\" or \"généraliser\" or \"open-source\" or \"fork propre\"",
+      "invocation": "/ulk:amiral or \"amiral\" or \"généraliser\" or \"open-source\" or \"fork propre\" or \"project prompt\" or \"graft\" or \"greffe\" or \"transplant\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -716,6 +716,30 @@
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:cutkiller or \"cutkiller\" or \"coupe les coûts\" or \"optimise le budget\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "killbill",
+      "file": "agents/specials/56-killbill.md",
+      "category": "specials",
+      "model": "opus",
+      "phase": "ship",
+      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\".",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "WebSearch",
+        "AskUserQuestionTool",
+        "Task"
+      ],
+      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

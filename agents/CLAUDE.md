@@ -64,6 +64,7 @@ model: opus | sonnet
 | **ed209** | `audit/52-ed209.md` | opus | Audit de securite applicative exhaustif: 10 axes securite (secrets, injection, auth, authz, deps, config, RGPD, upload, rate limiting, logging), taint analysis, CWE/OWASP → docs/audits/ed209-YYYY-MM-DD.md |
 | **rodin** | `46-rodin.md` | opus | Interlocuteur socratique anti-chambre d'écho: steelmanning, classification des affirmations, débats sociétaux profonds |
 | **tony** | `50-tony.md` | opus | Ingénieur en chef: du brief au blueprint. 2 modes (from-scratch, audit). Questionnaire → stack + architecture + timing chiffré → handoff auto Shuri. Mémoire locale des préférences techniques |
+| **killbill** | `specials/56-killbill.md` | opus | Cost Killer avec killswitch réel Vercel/GitHub/Neon. Audite (délègue à cutkiller 51), chiffre, propose un plan, puis exécute le kill via CLI après double confirmation (`KILL CONFIRM`). Modes: audit, plan, dry-run, kill, restore. Log d'actions horodaté + rapport post-kill |
 
 ### Frontend Agents (frontend/)
 
