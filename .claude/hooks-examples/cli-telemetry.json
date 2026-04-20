@@ -1,0 +1,21 @@
+{
+  "_comment": "CLI Telemetry hook for ulk — tracks which CLIs are invoked via Claude Code Bash calls. Logs to ~/.claude/cli-usage.jsonl. Report: ./tools/cli-report.sh",
+  "_install": "Run ./install.sh --with-cli-telemetry to install the hook script and merge this definition into ~/.claude/settings.json.",
+  "_requires": "python3 (for JSON parsing in the hook script)",
+
+  "hooks": {
+    "PostToolUse": [
+      {
+        "_comment": "After each Bash call, check if a known CLI was invoked and log it.",
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/log-cli-usage.sh",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

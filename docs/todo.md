@@ -18,7 +18,7 @@ spec: docs/spec.md
 - [x] #ULK-105 [P2] `install.sh --status` — health check instantané : table gum agents/skills/version + CLIs recommandés manquants, sans réinstaller #install #epic-cli #ux #effort-M <!--done:2026-04-16-->
 - [x] #ULK-097 [P2] Smart detection — `--install-deps` analyse `package.json`, `Dockerfile`, `go.mod` etc. pour recommander uniquement les CLIs réellement utilisés par le projet #install #epic-cli #effort-M <!--done:2026-04-17-->
 - [x] #ULK-098 [P2] Impact reporting — `check-tools.py --impact` affiche quels agents sont débloqués/dégradés par chaque CLI manquant (lecture de `tools:` frontmatter) #install #epic-cli #effort-M <!--done:2026-04-17-->
-- [ ] #ULK-099 [P3] Usage telemetry locale — tracker quels CLIs sont effectivement invoqués via les hooks, rapport via `rtk gain`-style analytics #install #epic-cli #effort-L
+- [x] #ULK-099 [P3] Usage telemetry locale — tracker quels CLIs sont effectivement invoqués via les hooks, rapport via `rtk gain`-style analytics #install #epic-cli #effort-L <!--done:2026-04-20-->
 - [x] #ULK-100 [P3] Graceful config updates — backup automatique des configs modifiées avant overwrite (`settings.json`, `CLAUDE.md`), diff affiché, confirmation si divergence #install #epic-cli #effort-M <!--done:2026-04-20-->
 - [x] #ULK-101 [P3] `check-tools.sh` wrapper — script shell léger qui appelle `check-tools.py` sans dépendre de l'utilisateur sachant que c'est du Python #install #epic-cli #effort-XS <!--done:2026-04-16-->
 
@@ -84,8 +84,8 @@ spec: docs/spec.md
 - [x] #ULK-085 [P3] Évaluer bundling par défaut des 4 skills a11y RAWeb/RAAM — elles sont opt-in alors que les 7 skills Swift sont bundlées ; inverser si l'audience principale est web #skills #governance #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-109 [P2] Research OpenWolf patterns — 3 idées à piocher sans copier (AGPL) : (1) token ledger par session dans `apfel-report.md`, (2) hook PreToolUse dedup file-reads opt-in, (3) `estimated_tokens` par fichier dans output godspeed. Livrable : `docs/analysis/openwolf-patterns.md` + go/no-go par pattern. Ref [#86](https://github.com/izo/Ulk/issues/86) #research #effort-S <!--done:2026-04-20-->
 - [x] #ULK-110 [P2] Intégrer caveman-compress (MIT) — bundle opt-in `--with-caveman-skill` + hook context-audit (55) qui propose compression CLAUDE.md quand bloat détecté (-46% attendu). Skip caveman-commit/review (doublons plugins officiels). Ref [#88](https://github.com/izo/Ulk/issues/88) #skills #context-audit #effort-M <!--done:2026-04-20-->
-- [ ] #ULK-140 [P3] Token ledger par session dans `docs/apfel-report.md` — 2b3 Phase 5.7 : ajouter bloc agrégé tokens apfel + estimés read/edit/grep par session ; lisible par gandalf/context-audit #apfel #dx #effort-S
-- [ ] #ULK-141 [P3] `estimated_tokens` par fichier dans rapport godspeed — approximation chars/4 ; flagger CLAUDE.md >4000 tokens ; prioriser fichiers coûteux pour exploration #dx #quality #effort-S
+- [x] #ULK-140 [P3] Token ledger par session dans `docs/apfel-report.md` — 2b3 Phase 5.7 : ajouter bloc agrégé tokens apfel + estimés read/edit/grep par session ; lisible par gandalf/context-audit #apfel #dx #effort-S <!--done:2026-04-20-->
+- [x] #ULK-141 [P3] `estimated_tokens` par fichier dans rapport godspeed — approximation chars/4 ; flagger CLAUDE.md >4000 tokens ; prioriser fichiers coûteux pour exploration #dx #quality #effort-S <!--done:2026-04-20-->
 - [x] #ULK-111 [P3] Ingestion exports Claude Design dans brique/agamotto — Phase 0 brique accepte handoff bundle + HTML standalone en plus de Figma URL ; mode agamotto `--export claude-design` ; protocole `_shared/claude-design-protocol.md` ; skills opt-in `--with-claude-design-skills`. Tester sur export réel avant specs. Ref [#89](https://github.com/izo/Ulk/issues/89) #frontend #design #effort-M <!--done:2026-04-20-->
 
 ## Todo
@@ -103,9 +103,6 @@ spec: docs/spec.md
 ## In Progress
 
 ## Blocked
-
-
-- [ ] #ULK-042 [P3] Nested Agent Teams — bloqué sur limitation Claude Code (teammates cannot spawn teammates) #experimental #effort-L
 
 ## Done
 

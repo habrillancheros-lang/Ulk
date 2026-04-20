@@ -71,6 +71,7 @@ OPT_FIGMA_MCP=false
 OPT_STITCH_MCP=false
 OPT_CLAUDE_DESIGN=false
 OPT_CAVEMAN=false
+OPT_CLI_TELEMETRY=false
 OPT_DRY=false
 OPT_NO_INTERACTIVE=false
 OPT_WIZARD_DONE=false
@@ -90,6 +91,7 @@ while [ $# -gt 0 ]; do
     --with-stitch-mcp)          OPT_STITCH_MCP=true ;;
     --with-claude-design-skills) OPT_CLAUDE_DESIGN=true ;;
     --with-caveman-skill)        OPT_CAVEMAN=true ;;
+    --with-cli-telemetry)        OPT_CLI_TELEMETRY=true ;;
     --profile)
       shift
       case "${1:-full}" in
@@ -190,6 +192,7 @@ cmd_help() {
   printf "    ${C}--with-nothing-design${NC}    Install Nothing design system skill\n"
   printf "    ${C}--with-obsidian-skills${NC}   Install kepano Obsidian skills\n"
   printf "    ${C}--with-memory-loop${NC}       Install memory loop hooks\n"
+  printf "    ${C}--with-cli-telemetry${NC}     Track CLI usage via PostToolUse hook → ./tools/cli-report.sh\n"
   printf "    ${C}--with-claude-design-skills${NC} Enable Claude Design export support (beta)\n"
   printf "    ${C}--profile${NC} web|ios|mobile|full  Skill profile (default: full)\n"
   printf "        web=figma only · ios=figma+swift · mobile=figma+swift+flutter · full=all\n"
@@ -668,6 +671,11 @@ cmd_install() {
     _enable_memory_loop
   fi
 
+  # CLI telemetry hook
+  if [ "$OPT_CLI_TELEMETRY" = true ]; then
+    _enable_cli_telemetry
+  fi
+
   # Write version + source
   run sh -c "printf '%s' '$VERSION' > '$ULK_DIR/.version'"
   run sh -c "printf 'https://github.com/%s' '$REPO' > '$ULK_DIR/.source'"
@@ -691,6 +699,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_NOTHING" = true ] && echo "✓|Nothing design|inclus" || echo "○|Nothing design|--with-nothing-design")"
     tbl="$tbl"$'\n'"$([ "$OPT_OBSIDIAN" = true ] && echo "✓|Obsidian skills|obsidian-markdown + defuddle" || echo "○|Obsidian skills|--with-obsidian-skills")"
     tbl="$tbl"$'\n'"$([ "$OPT_MEMORY" = true ] && echo "✓|Memory loop|hooks installés" || echo "○|Memory loop|--with-memory-loop")"
+    tbl="$tbl"$'\n'"$([ "$OPT_CLI_TELEMETRY" = true ] && echo "✓|CLI telemetry|hook installé → ./tools/cli-report.sh" || echo "○|CLI telemetry|--with-cli-telemetry")"
     echo "$tbl" | gum table -p -s "|" \
       --border rounded \
       --border.foreground 8 \
@@ -717,6 +726,7 @@ cmd_install() {
     [ "$OPT_NOTHING" = true ] && printf "  ${OK}  Nothing design  inclus\n"   || printf "  ${WARN}  Nothing design  ${D}--with-nothing-design${NC}\n"
     [ "$OPT_OBSIDIAN" = true ] && printf "  ${OK}  Obsidian skills inclus\n"  || printf "  ${WARN}  Obsidian skills ${D}--with-obsidian-skills${NC}\n"
     [ "$OPT_MEMORY" = true ] && printf "  ${OK}  Memory loop     installé\n"  || printf "  ${WARN}  Memory loop     ${D}--with-memory-loop${NC}\n"
+    [ "$OPT_CLI_TELEMETRY" = true ] && printf "  ${OK}  CLI telemetry   hook installé → ./tools/cli-report.sh\n" || printf "  ${WARN}  CLI telemetry   ${D}--with-cli-telemetry${NC}\n"
   fi
 
   if [ "$OPT_DRY" = true ]; then

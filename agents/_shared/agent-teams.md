@@ -470,8 +470,12 @@ tmux kill-session -t <session-name>
    s'arrêter.
 4. **Une équipe par session** : nettoyer l'équipe actuelle avant d'en créer une
    nouvelle.
-5. **Pas d'imbrication** : les teammates ne peuvent pas spawner d'autres
-   teammates. Seul le lead gère l'équipe.
+5. **Pas d'imbrication (permanent, par design)** : les teammates ne peuvent
+   pas spawner d'autres teammates. Seul le lead gère l'équipe. Confirmé dans
+   la documentation officielle et l'issue GitHub #32731 — ce n'est pas un bug,
+   c'est une contrainte d'architecture. **Workaround ulk** : utiliser une
+   hiérarchie de subagents (Task tool) plutôt que des teams imbriquées —
+   ex. Bruce (lead) → Blackemperor (subagent) → [subagents de Blackemperor].
 6. **Lead fixe** : impossible de changer le lead ou de promouvoir un teammate.
 7. **Permissions héritées au spawn** : tous les teammates héritent des permissions
    du lead. Modifiable individuellement après le spawn.

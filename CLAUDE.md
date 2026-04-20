@@ -39,6 +39,7 @@ node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (au
 ./install.sh --with-obsidian-skills       # + skills Obsidian (kepano)
 ./install.sh --with-nothing-design        # + skill Nothing design system (dominikmartn)
 ./install.sh --with-memory-loop           # + hooks memory loop
+./install.sh --with-cli-telemetry         # + hook CLI usage tracking → ./tools/cli-report.sh
 ./install.sh --dry-run                    # Simuler sans modifier
 ```
 
