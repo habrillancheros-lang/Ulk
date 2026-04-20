@@ -192,7 +192,23 @@ ls DESIGN.md 2>/dev/null
 - Continuer vers l'étape B
 - Note : agamotto (17) peut générer un DESIGN.md depuis Figma si besoin
 
-**Étape B — Design system rules Figma (précision Tailwind)**
+**Étape B — Export Claude Design (si fourni en input)**
+
+Si l'input de l'utilisateur est un fichier `.claude-design.json` ou un fichier `.html` avec attribut `data-claude-design` :
+- Traiter comme un export Claude Design → lire `_shared/claude-design-protocol.md`
+- Extraire tokens + composants + screens depuis l'export
+- Continuer comme le mode `html` avec les données extraites
+
+```bash
+# Détection automatique :
+# Input *.claude-design.json → bundle JSON
+# Input *.html contenant data-claude-design → HTML standalone
+```
+
+> Nécessite `./install.sh --with-claude-design-skills` (opt-in, format en beta).
+> Si non installé, afficher : "Export Claude Design détecté — activez avec --with-claude-design-skills"
+
+**Étape C — Design system rules Figma (précision Tailwind)**
 
 ```bash
 # Chercher les design rules Figma
@@ -205,7 +221,7 @@ ls DESIGN.md 2>/dev/null
 - Les charger en mémoire
 - Combiner avec DESIGN.md si présent (DESIGN.md pour tokens sémantiques, rules pour mapping Tailwind exact)
 
-**Si ni DESIGN.md ni rules** :
+**Si ni DESIGN.md ni export Claude Design ni rules** :
 - Proposer : "Aucun design system trouvé. Options : (1) générer DESIGN.md via agamotto, (2) générer les design rules via /figma-create-design-system-rules, (3) continuer sans (fidélité réduite)"
 
 #### 3. Announce Detection

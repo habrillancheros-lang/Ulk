@@ -19,7 +19,7 @@ spec: docs/spec.md
 - [x] #ULK-097 [P2] Smart detection — `--install-deps` analyse `package.json`, `Dockerfile`, `go.mod` etc. pour recommander uniquement les CLIs réellement utilisés par le projet #install #epic-cli #effort-M <!--done:2026-04-17-->
 - [x] #ULK-098 [P2] Impact reporting — `check-tools.py --impact` affiche quels agents sont débloqués/dégradés par chaque CLI manquant (lecture de `tools:` frontmatter) #install #epic-cli #effort-M <!--done:2026-04-17-->
 - [ ] #ULK-099 [P3] Usage telemetry locale — tracker quels CLIs sont effectivement invoqués via les hooks, rapport via `rtk gain`-style analytics #install #epic-cli #effort-L
-- [ ] #ULK-100 [P3] Graceful config updates — backup automatique des configs modifiées avant overwrite (`settings.json`, `CLAUDE.md`), diff affiché, confirmation si divergence #install #epic-cli #effort-M
+- [x] #ULK-100 [P3] Graceful config updates — backup automatique des configs modifiées avant overwrite (`settings.json`, `CLAUDE.md`), diff affiché, confirmation si divergence #install #epic-cli #effort-M <!--done:2026-04-20-->
 - [x] #ULK-101 [P3] `check-tools.sh` wrapper — script shell léger qui appelle `check-tools.py` sans dépendre de l'utilisateur sachant que c'est du Python #install #epic-cli #effort-XS <!--done:2026-04-16-->
 
 ### Epic : OSS Hardening (Amiral Edition)
@@ -77,15 +77,17 @@ spec: docs/spec.md
 - [x] #ULK-108 [P2] Refonte outils design + DESIGN.md — dépend de #ULK-106 ✅ ; format Stitch canonique validé (6 sections : Overview/Colors/Typography/Spacing/Components/DosDonts) ; agamotto → output DESIGN.md en plus de docs/design-system/ ; brique → lire DESIGN.md en Phase 0 avant Figma ; option `--with-stitch-mcp` dans install.sh ; référencer awesome-design-md (400+ templates) dans _shared/figma-protocol.md ; hook session-start détecte DESIGN.md absent et propose génération #design #figma #governance #effort-L <!--done:2026-04-17-->
 - [x] #ULK-107 [P2] Migration modèles → Claude Opus 4.7 — auditer tous les agents ulk qui hardcodent `claude-opus-4-5` ou `claude-sonnet-4-5`, migrer vers `claude-opus-4-7` pour les agents à fort raisonnement (bruce, sargeras, tony, ed209, rodin), documenter la politique de sélection de modèle dans `_shared/` #models #quality #effort-M <!--done:2026-04-17-->
 - [x] #ULK-106 [P2] Analyser la doc Stitch (Google) — lire https://stitch.withgoogle.com/docs/design-md/overview, extraire les patterns design-to-code pertinents pour ulk (agents Figma, brique, agamotto), identifier opportunités d'intégration ou de skill #research #figma #effort-M <!--done:2026-04-17-->
-- [ ] #ULK-081 [P3] Créer profils d'installation `--profile web|ios|mobile|full` dans install.sh — évite de bundler 7 skills Swift par défaut sur un projet React #skills #governance #effort-M
+- [x] #ULK-081 [P3] Créer profils d'installation `--profile web|ios|mobile|full` dans install.sh — évite de bundler 7 skills Swift par défaut sur un projet React #skills #governance #effort-M <!--done:2026-04-20-->
 - [x] #ULK-082 [P3] Créer `tools/check-skills-update.sh` — compare les versions skills installées aux sources community (Figma, Swift, Flutter), lanceable en CI hebdomadaire #skills #quality #effort-S <!--done:2026-04-20-->
 - [x] #ULK-083 [P3] Documenter ownership des skills community — qui met à jour quand l'API Figma change / Swift 7 sort / OWASP révise son Top 10. "Communauté" n'est pas une assignation #skills #governance #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-084 [P3] Ajouter `source-url:` + `source-version:` dans les SKILL.md community (figma/, swift/, flutter/) — traçabilité + détection staleness #skills #quality #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-085 [P3] Évaluer bundling par défaut des 4 skills a11y RAWeb/RAAM — elles sont opt-in alors que les 7 skills Swift sont bundlées ; inverser si l'audience principale est web #skills #governance #effort-XS <!--done:2026-04-16-->
-- [ ] #ULK-109 [P2] Research OpenWolf patterns — 3 idées à piocher sans copier (AGPL) : (1) token ledger par session dans `apfel-report.md`, (2) hook PreToolUse dedup file-reads opt-in, (3) `estimated_tokens` par fichier dans output godspeed. Livrable : `docs/analysis/openwolf-patterns.md` + go/no-go par pattern. Ref [#86](https://github.com/izo/Ulk/issues/86) #research #effort-S
-- [ ] #ULK-110 [P2] Intégrer caveman-compress (MIT) — bundle opt-in `--with-caveman-skill` + hook context-audit (55) qui propose compression CLAUDE.md quand bloat détecté (-46% attendu). Skip caveman-commit/review (doublons plugins officiels). Ref [#88](https://github.com/izo/Ulk/issues/88) #skills #context-audit #effort-M
-- [ ] #ULK-111 [P3] Ingestion exports Claude Design dans brique/agamotto — Phase 0 brique accepte handoff bundle + HTML standalone en plus de Figma URL ; mode agamotto `--export claude-design` ; protocole `_shared/claude-design-protocol.md` ; skills opt-in `--with-claude-design-skills`. Tester sur export réel avant specs. Ref [#89](https://github.com/izo/Ulk/issues/89) #frontend #design #effort-M
-- [ ] #ULK-140 [P1] Résoudre conflit peerDep TS site/ — `@astrojs/check@0.9.8` exige `typescript@^5` mais `site/package.json` a `typescript@^6` (renovate 783d7e4) → `npm install` échoue avec ERESOLVE dans le job CI `test`. 3 options : (a) upgrade `@astrojs/check` vers version compatible TS 6, (b) pin `typescript@^5` dans site/, (c) `--legacy-peer-deps` dans `.github/workflows/test.yml` (quick fix, masque le conflit). Bloque tout PR touchant packages/core. #ci #deps #site #effort-S
+- [x] #ULK-109 [P2] Research OpenWolf patterns — 3 idées à piocher sans copier (AGPL) : (1) token ledger par session dans `apfel-report.md`, (2) hook PreToolUse dedup file-reads opt-in, (3) `estimated_tokens` par fichier dans output godspeed. Livrable : `docs/analysis/openwolf-patterns.md` + go/no-go par pattern. Ref [#86](https://github.com/izo/Ulk/issues/86) #research #effort-S <!--done:2026-04-20-->
+- [x] #ULK-110 [P2] Intégrer caveman-compress (MIT) — bundle opt-in `--with-caveman-skill` + hook context-audit (55) qui propose compression CLAUDE.md quand bloat détecté (-46% attendu). Skip caveman-commit/review (doublons plugins officiels). Ref [#88](https://github.com/izo/Ulk/issues/88) #skills #context-audit #effort-M <!--done:2026-04-20-->
+- [ ] #ULK-140 [P3] Token ledger par session dans `docs/apfel-report.md` — 2b3 Phase 5.7 : ajouter bloc agrégé tokens apfel + estimés read/edit/grep par session ; lisible par gandalf/context-audit #apfel #dx #effort-S
+- [ ] #ULK-141 [P3] `estimated_tokens` par fichier dans rapport godspeed — approximation chars/4 ; flagger CLAUDE.md >4000 tokens ; prioriser fichiers coûteux pour exploration #dx #quality #effort-S
+- [x] #ULK-111 [P3] Ingestion exports Claude Design dans brique/agamotto — Phase 0 brique accepte handoff bundle + HTML standalone en plus de Figma URL ; mode agamotto `--export claude-design` ; protocole `_shared/claude-design-protocol.md` ; skills opt-in `--with-claude-design-skills`. Tester sur export réel avant specs. Ref [#89](https://github.com/izo/Ulk/issues/89) #frontend #design #effort-M <!--done:2026-04-20-->
+- [ ] #ULK-142 [P1] Résoudre conflit peerDep TS site/ — `@astrojs/check@0.9.8` exige `typescript@^5` mais `site/package.json` a `typescript@^6` (renovate 783d7e4) → `npm install` échoue avec ERESOLVE dans le job CI `test`. 3 options : (a) upgrade `@astrojs/check` vers version compatible TS 6, (b) pin `typescript@^5` dans site/, (c) `--legacy-peer-deps` dans `.github/workflows/test.yml` (quick fix, masque le conflit). Bloque tout PR touchant packages/core. #ci #deps #site #effort-S
 
 ## Todo
 
@@ -103,7 +105,7 @@ spec: docs/spec.md
 
 ## Blocked
 
-- [ ] #ULK-041c [P3] Ship UlkApp TestFlight — bloqué : pas de credentials ASC (asc auth login) ni de certificat Developer ID/Mac App Store Distribution installé (seul un Apple Development est présent). À lever : `asc auth login` + créer certificat distribution + profile appstore + `asc publish testflight` #native #effort-S
+
 - [ ] #ULK-042 [P3] Nested Agent Teams — bloqué sur limitation Claude Code (teammates cannot spawn teammates) #experimental #effort-L
 
 ## Done

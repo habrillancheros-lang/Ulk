@@ -106,6 +106,17 @@ _install_flutter_skills() {
   _step_ok "Flutter skills" "${n} skills  Flutter Tester · OWASP Security"
 }
 
+_install_caveman_skill() {
+  local src="$SCRIPT_DIR/community-skills/caveman/caveman-compress"
+  if [ ! -f "${src}/SKILL.md" ]; then
+    _step_warn "caveman-compress" "community-skills/caveman/caveman-compress/SKILL.md not found"
+    return
+  fi
+  run rm -rf "$SKILLS_DIR/caveman-compress"
+  run cp -r "$src" "$SKILLS_DIR/caveman-compress"
+  _step_ok "caveman-compress" "/caveman-compress — compression CLAUDE.md (-46% tokens attendus)"
+}
+
 _install_nothing_skills() {
   local n=0
   local nothing_src="$SCRIPT_DIR/community-skills/nothing"
@@ -122,6 +133,14 @@ _install_nothing_skills() {
   _step_ok "Nothing design" "${n} skills"
 }
 
+_backup_config() {
+  local file="$1"
+  [ -f "$file" ] || return 0
+  local bak="${file}.bak.$(date +%Y%m%d-%H%M%S)"
+  cp "$file" "$bak"
+  printf "  ${D}backup → %s${NC}\n" "$bak" >&2
+}
+
 _enable_teams() {
   local settings="$CLAUDE_DIR/settings.local.json"
   local key="CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"
@@ -130,6 +149,7 @@ _enable_teams() {
     return
   fi
   if command -v python3 >/dev/null 2>&1; then
+    [ "$OPT_DRY" = false ] && _backup_config "$settings"
     run python3 - "$settings" "$key" <<'PY'
 import json, sys, os
 path, key = sys.argv[1], sys.argv[2]
@@ -154,6 +174,7 @@ _enable_memory_loop() {
     if [ "$OPT_DRY" = true ]; then
       printf "  ${D}[dry-run] merge memory-loop hooks into settings.json${NC}\n" >&2
     else
+      _backup_config "$settings"
       python3 - "$src" "$settings" <<'PY'
 import json, sys, os
 
