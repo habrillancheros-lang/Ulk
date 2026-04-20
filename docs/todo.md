@@ -104,7 +104,7 @@ spec: docs/spec.md
 
 ## Blocked
 
-- [ ] #ULK-041c [P3] Ship UlkApp TestFlight — bloqué : pas de credentials ASC (asc auth login) ni de certificat Developer ID/Mac App Store Distribution installé (seul un Apple Development est présent). À lever : `asc auth login` + créer certificat distribution + profile appstore + `asc publish testflight` #native #effort-S
+
 - [ ] #ULK-042 [P3] Nested Agent Teams — bloqué sur limitation Claude Code (teammates cannot spawn teammates) #experimental #effort-L
 
 ## Done
