@@ -62,10 +62,10 @@ spec: docs/spec.md
 - [x] #ULK-132 [P2] Étendre typecheck CI — non applicable : status-board et ulk-sdk sont en JS pur (pas de tsconfig) #dx #effort-S <!--done:2026-04-18-->
 - [x] #ULK-133 [P2] Documenter prérequis explicites dans README — section "Prérequis" ajoutée (Claude Code, git, Node.js 18+, macOS/Linux, curl) #docs #oss #effort-S <!--done:2026-04-18-->
 - [x] #ULK-134 [P2] Clarifier apfel comme optionnel dans CLAUDE.md — "(optionnel, macOS 26+ Apple Silicon)" + fallback mentionné #docs #dx #effort-XS <!--done:2026-04-18-->
-- [ ] #ULK-135 [P3] Archiver plans superpowers historiques — déplacer `docs/superpowers/plans/` (1784L) vers `docs/_archive-2026-04/superpowers/` pour désencombrer l'index documentaire #docs #effort-XS
-- [ ] #ULK-136 [P3] Retirer mention `ULK-020 done` de CLAUDE.md — fix one-shot déjà appliqué, ne doit pas rester (guideline officielle) #docs #effort-XS
+- [x] #ULK-135 [P3] Archiver plans superpowers historiques — déplacer `docs/superpowers/plans/` (1784L) vers `docs/_archive-2026-04/superpowers/` pour désencombrer l'index documentaire #docs #effort-XS <!--done:2026-04-20-->
+- [x] #ULK-136 [P3] Retirer mention `ULK-020 done` de CLAUDE.md — fix one-shot déjà appliqué, ne doit pas rester (guideline officielle) #docs #effort-XS <!--done:2026-04-20-->
 - [ ] #ULK-137 [P3] Revue semestrielle modèles agents opus → sonnet — 13 agents en opus peu utilisés (agamotto, bifrost, etc.) ; évaluer downgrade vers sonnet pour réduire coût #agents #effort-S
-- [ ] #ULK-138 [P3] Pinner bats-core à un SHA dans CI — `test.yml:52` télécharge `bats-core` depuis `main` à chaque run ; pinner pour reproductibilité #dx #effort-XS
+- [x] #ULK-138 [P3] Pinner bats-core à un SHA dans CI — `test.yml:52` télécharge `bats-core` depuis `main` à chaque run ; pinner pour reproductibilité #dx #effort-XS <!--done:2026-04-20-->
 - [ ] #ULK-139 [P3] Hook pre-commit anti `/Users/` hardcodés — ajouter via ci-guard ou ed209 un check qui bloque les chemins absolus personnels avant commit #security #oss #effort-S
 
 ### Backlog général
