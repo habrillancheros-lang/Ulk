@@ -87,7 +87,7 @@ spec: docs/spec.md
 - [x] #ULK-140 [P3] Token ledger par session dans `docs/apfel-report.md` — 2b3 Phase 5.7 : ajouter bloc agrégé tokens apfel + estimés read/edit/grep par session ; lisible par gandalf/context-audit #apfel #dx #effort-S <!--done:2026-04-20-->
 - [x] #ULK-141 [P3] `estimated_tokens` par fichier dans rapport godspeed — approximation chars/4 ; flagger CLAUDE.md >4000 tokens ; prioriser fichiers coûteux pour exploration #dx #quality #effort-S <!--done:2026-04-20-->
 - [x] #ULK-111 [P3] Ingestion exports Claude Design dans brique/agamotto — Phase 0 brique accepte handoff bundle + HTML standalone en plus de Figma URL ; mode agamotto `--export claude-design` ; protocole `_shared/claude-design-protocol.md` ; skills opt-in `--with-claude-design-skills`. Tester sur export réel avant specs. Ref [#89](https://github.com/izo/Ulk/issues/89) #frontend #design #effort-M <!--done:2026-04-20-->
-- [ ] #ULK-142 [P1] Résoudre conflit peerDep TS site/ — `@astrojs/check@0.9.8` exige `typescript@^5` mais `site/package.json` a `typescript@^6` (renovate 783d7e4) → `npm install` échoue avec ERESOLVE dans le job CI `test`. 3 options : (a) upgrade `@astrojs/check` vers version compatible TS 6, (b) pin `typescript@^5` dans site/, (c) `--legacy-peer-deps` dans `.github/workflows/test.yml` (quick fix, masque le conflit). Bloque tout PR touchant packages/core. #ci #deps #site #effort-S
+- [x] #ULK-142 [P1] Résoudre conflit peerDep TS site/ — `@astrojs/check@0.9.8` + `tsconfck` exigent `typescript@^5`, site/ avait `^6`. Warnings `invalid` npm ls (install passe, CI non bloqué). Fix : pin `typescript@^5.9.3` dans `site/package.json`. #ci #deps #site #effort-S <!--done:2026-04-20-->
 
 ## Todo
 
