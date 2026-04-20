@@ -51,8 +51,8 @@ spec: docs/spec.md
 
 ### Epic : Install.sh & Sécurité
 
-- [ ] #ULK-127 [P1] Éliminer `eval` dans install.sh — remplacer `eval "$t_check"` (L1222) et `eval "$install_cmd"` (L1240) par exécution directe ou `sh -c` avec validation JSON stricte #security #install #effort-M
-- [ ] #ULK-128 [P1] Découper install.sh god file (1442L) — extraire en modules : `install/skills.sh`, `install/check.sh`, `install/uninstall.sh` ; maintenir le point d'entrée `install.sh` #install #effort-L
+- [x] #ULK-127 [P1] Éliminer `eval` dans install.sh — remplacé par `sh -c` (isolation subshell) pour check et install_cmd #security #install #effort-M <!--done:2026-04-20-->
+- [x] #ULK-128 [P1] Découper install.sh god file (1442→765L) — `install/skills.sh` (185L) · `install/check.sh` (327L) · `install/uninstall.sh` (175L) ; point d'entrée conservé #install #effort-L <!--done:2026-04-20-->
 - [x] #ULK-129 [P2] Ajouter checksum SHA256 à `install-remote.sh` — vérification SHA256 de install.sh post-extraction si version pinée et sha256sum/shasum disponibles #security #install #effort-S <!--done:2026-04-18-->
 
 ### Backlog général — améliorations P2/P3
