@@ -10,6 +10,12 @@
 #   --with-a11y-skills  Install Luxembourg accessibility skills (RAWeb/RAAM)
 #   --with-nothing-design Install Nothing design system skill
 #   --with-memory-loop  Install memory loop hooks
+#   --with-claude-design-skills Enable Claude Design export support (beta)
+#   --profile <name>    Skill profile: web|ios|mobile|full (default: full)
+#                         web    = figma only (no swift, no flutter)
+#                         ios    = figma + swift (no flutter)
+#                         mobile = figma + swift + flutter
+#                         full   = everything (default)
 #   --dry-run           Simulate without making changes
 #   --uninstall         Remove ulk installation
 #   --check             Diagnose CLI tools and skills
@@ -62,9 +68,11 @@ OPT_NOTHING=false
 OPT_OBSIDIAN=false
 OPT_FIGMA_MCP=false
 OPT_STITCH_MCP=false
+OPT_CLAUDE_DESIGN=false
 OPT_DRY=false
 OPT_NO_INTERACTIVE=false
 OPT_WIZARD_DONE=false
+OPT_PROFILE="full"
 MODE=install
 
 while [ $# -gt 0 ]; do
@@ -76,8 +84,16 @@ while [ $# -gt 0 ]; do
     --with-memory-loop)     OPT_MEMORY=true ;;
     --with-nothing-design)  OPT_NOTHING=true ;;
     --with-obsidian-skills) OPT_OBSIDIAN=true ;;
-    --with-figma-mcp)       OPT_FIGMA_MCP=true ;;
-    --with-stitch-mcp)      OPT_STITCH_MCP=true ;;
+    --with-figma-mcp)           OPT_FIGMA_MCP=true ;;
+    --with-stitch-mcp)          OPT_STITCH_MCP=true ;;
+    --with-claude-design-skills) OPT_CLAUDE_DESIGN=true ;;
+    --profile)
+      shift
+      case "${1:-full}" in
+        web|ios|mobile|full) OPT_PROFILE="${1:-full}" ;;
+        *) echo "Unknown profile: ${1:-}. Valid: web|ios|mobile|full" >&2; exit 1 ;;
+      esac
+      ;;
     --dry-run)          OPT_DRY=true ;;
     --uninstall)        MODE=uninstall ;;
     --check)            MODE=check ;;
@@ -171,6 +187,9 @@ cmd_help() {
   printf "    ${C}--with-nothing-design${NC}    Install Nothing design system skill\n"
   printf "    ${C}--with-obsidian-skills${NC}   Install kepano Obsidian skills\n"
   printf "    ${C}--with-memory-loop${NC}       Install memory loop hooks\n"
+  printf "    ${C}--with-claude-design-skills${NC} Enable Claude Design export support (beta)\n"
+  printf "    ${C}--profile${NC} web|ios|mobile|full  Skill profile (default: full)\n"
+  printf "        web=figma only · ios=figma+swift · mobile=figma+swift+flutter · full=all\n"
   printf "    ${C}--no-interactive${NC}         Force non-interactive mode (skip wizard)\n"
   printf "    ${C}--dry-run${NC}               Simulate without making changes\n"
   echo
@@ -594,13 +613,17 @@ cmd_install() {
     _configure_stitch_mcp
   fi
 
-  # Swift/Apple developer skills (twostraws + dadederk + efremidze + ivan-magda)
+  # Swift/Apple developer skills — skip on --profile web
   # Source: community-skills/swift/ — vendored from respective GitHub repos (MIT/Apache)
-  _install_swift_skills
+  if [ "$OPT_PROFILE" != "web" ]; then
+    _install_swift_skills
+  fi
 
-  # Flutter/Dart developer skills (Harishwarrior)
+  # Flutter/Dart developer skills — only on --profile mobile|full
   # Source: community-skills/flutter/ — vendored from github.com/Harishwarrior/flutter-claude-skills (MIT)
-  _install_flutter_skills
+  if [ "$OPT_PROFILE" = "mobile" ] || [ "$OPT_PROFILE" = "full" ]; then
+    _install_flutter_skills
+  fi
 
   # Kepano/Obsidian skills (obsidian-markdown + defuddle)
   # Source: community-skills/kepano/ — MIT licence, crédits Steph Ango (kepano)
@@ -666,8 +689,12 @@ cmd_install() {
   else
     printf "  ${D}Options:${NC}\n"
     printf "  ${OK}  Figma skills    7 skills — figma-use · implement · code-connect…\n"
-    printf "  ${OK}  Swift skills    SwiftUI · SwiftData · Testing · A11y…\n"
-    printf "  ${OK}  Flutter skills  Testing · OWASP Security\n"
+    [ "$OPT_PROFILE" != "web" ] && \
+      printf "  ${OK}  Swift skills    SwiftUI · SwiftData · Testing · A11y…\n" || \
+      printf "  ${WARN}  Swift skills    ${D}skipped (profile: web)${NC}\n"
+    { [ "$OPT_PROFILE" = "mobile" ] || [ "$OPT_PROFILE" = "full" ]; } && \
+      printf "  ${OK}  Flutter skills  Testing · OWASP Security\n" || \
+      printf "  ${WARN}  Flutter skills  ${D}skipped (profile: %s)${NC}\n" "$OPT_PROFILE"
     printf "  ${OK}  context-audit   /context-audit — health score 0-100\n"
     [ "$OPT_FIGMA_MCP" = true ] \
       && printf "  ${OK}  Figma MCP       configuré\n" \

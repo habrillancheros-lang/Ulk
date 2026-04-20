@@ -122,6 +122,14 @@ _install_nothing_skills() {
   _step_ok "Nothing design" "${n} skills"
 }
 
+_backup_config() {
+  local file="$1"
+  [ -f "$file" ] || return 0
+  local bak="${file}.bak.$(date +%Y%m%d-%H%M%S)"
+  cp "$file" "$bak"
+  printf "  ${D}backup → %s${NC}\n" "$bak" >&2
+}
+
 _enable_teams() {
   local settings="$CLAUDE_DIR/settings.local.json"
   local key="CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"
@@ -130,6 +138,7 @@ _enable_teams() {
     return
   fi
   if command -v python3 >/dev/null 2>&1; then
+    [ "$OPT_DRY" = false ] && _backup_config "$settings"
     run python3 - "$settings" "$key" <<'PY'
 import json, sys, os
 path, key = sys.argv[1], sys.argv[2]
@@ -154,6 +163,7 @@ _enable_memory_loop() {
     if [ "$OPT_DRY" = true ]; then
       printf "  ${D}[dry-run] merge memory-loop hooks into settings.json${NC}\n" >&2
     else
+      _backup_config "$settings"
       python3 - "$src" "$settings" <<'PY'
 import json, sys, os
 
