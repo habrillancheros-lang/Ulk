@@ -106,6 +106,17 @@ _install_flutter_skills() {
   _step_ok "Flutter skills" "${n} skills  Flutter Tester · OWASP Security"
 }
 
+_install_caveman_skill() {
+  local src="$SCRIPT_DIR/community-skills/caveman/caveman-compress"
+  if [ ! -f "${src}/SKILL.md" ]; then
+    _step_warn "caveman-compress" "community-skills/caveman/caveman-compress/SKILL.md not found"
+    return
+  fi
+  run rm -rf "$SKILLS_DIR/caveman-compress"
+  run cp -r "$src" "$SKILLS_DIR/caveman-compress"
+  _step_ok "caveman-compress" "/caveman-compress — compression CLAUDE.md (-46% tokens attendus)"
+}
+
 _install_nothing_skills() {
   local n=0
   local nothing_src="$SCRIPT_DIR/community-skills/nothing"

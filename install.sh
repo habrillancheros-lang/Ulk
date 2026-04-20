@@ -11,6 +11,7 @@
 #   --with-nothing-design Install Nothing design system skill
 #   --with-memory-loop  Install memory loop hooks
 #   --with-claude-design-skills Enable Claude Design export support (beta)
+#   --with-caveman-skill    Install caveman-compress (token compression, MIT)
 #   --profile <name>    Skill profile: web|ios|mobile|full (default: full)
 #                         web    = figma only (no swift, no flutter)
 #                         ios    = figma + swift (no flutter)
@@ -69,6 +70,7 @@ OPT_OBSIDIAN=false
 OPT_FIGMA_MCP=false
 OPT_STITCH_MCP=false
 OPT_CLAUDE_DESIGN=false
+OPT_CAVEMAN=false
 OPT_DRY=false
 OPT_NO_INTERACTIVE=false
 OPT_WIZARD_DONE=false
@@ -87,6 +89,7 @@ while [ $# -gt 0 ]; do
     --with-figma-mcp)           OPT_FIGMA_MCP=true ;;
     --with-stitch-mcp)          OPT_STITCH_MCP=true ;;
     --with-claude-design-skills) OPT_CLAUDE_DESIGN=true ;;
+    --with-caveman-skill)        OPT_CAVEMAN=true ;;
     --profile)
       shift
       case "${1:-full}" in
@@ -647,6 +650,12 @@ cmd_install() {
   # Source: community-skills/nothing/ — vendored from github.com/dominikmartn/nothing-design-skill (MIT)
   if [ "$OPT_NOTHING" = true ]; then
     _install_nothing_skills
+  fi
+
+  # Caveman compress skill (JuliusBrussee)
+  # Source: community-skills/caveman/ — MIT licence, crédits Julius Brussee
+  if [ "$OPT_CAVEMAN" = true ]; then
+    _install_caveman_skill
   fi
 
   # Agent Teams
