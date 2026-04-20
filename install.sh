@@ -1218,8 +1218,8 @@ print(len([t for t in data if not t['available']]))
     t_inst_macos="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('install',{}).get('macos',''))")"
     t_inst_note="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('install',{}).get('note',''))")"
 
-    # Skip already available
-    [ -n "$t_check" ] && eval "$t_check" >/dev/null 2>&1 && continue
+    # Skip already available (sh -c : subshell isolation, fail-closed on commandes vides)
+    [ -n "$t_check" ] && sh -c "$t_check" >/dev/null 2>&1 && continue
 
     # Pick install command
     local install_cmd=""
@@ -1237,7 +1237,7 @@ print(len([t for t in data if not t['available']]))
       printf "  ${D}[dry-run]${NC}  %-24s  ${D}%s${NC}\n" "$t_name" "$install_cmd"
     else
       printf "  ${ARR}  %-28s ${D}%s${NC}\n" "$t_name" "$install_cmd"
-      if eval "$install_cmd" >/dev/null 2>&1; then
+      if sh -c "$install_cmd" >/dev/null 2>&1; then
         printf "  ${OK}  %-28s ${D}installé${NC}\n" "$t_name"
         installed=$((installed + 1))
       else
