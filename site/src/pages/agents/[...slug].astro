@@ -5,6 +5,7 @@
  * with a header showing frontmatter (name, model, phase, invocation).
  */
 import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 
 import DocLayout from '~/layouts/DocLayout.astro';
@@ -19,7 +20,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   }));
 };
 
-const { entry } = Astro.props;
+const { entry } = Astro.props as { entry: CollectionEntry<'agents'> };
 const { Content } = await render(entry);
 
 const name = entry.data.name ?? entry.id;

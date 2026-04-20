@@ -32,6 +32,7 @@ Ou depuis le dépôt cloné :
 ./install.sh --with-obsidian-skills   # + skills Obsidian (kepano)
 ./install.sh --with-nothing-design    # + skill Nothing design system (dominikmartn)
 ./install.sh --with-memory-loop       # + hooks memory loop
+./install.sh --with-cli-telemetry     # + suivi usage CLI → ./tools/cli-report.sh
 ./install.sh --check                  # Diagnostic CLI + Skills
 ./install.sh --verify                 # Vérifier l'installation
 
@@ -98,7 +99,7 @@ Optionnels : `--with-nothing-design` (dominikmartn) · `--with-a11y-skills` (RAW
 - **macOS ou Linux** — install.sh est un script bash
 - **curl** — pour l'installation distante (déjà présent sur macOS/Linux)
 
-## Agents (77)
+## Agents (78)
 
 Liste complète par catégorie : **[agents/registry.md](agents/registry.md)**
 
