@@ -6,6 +6,11 @@ tools: Task, Read, Write, Bash, AskUserQuestionTool
 model: opus
 phase: orchestrator
 invocation: /ulk:blackemperor or "audit-complet" or "legacy-revival" or "pre-release" or "review" or "ship"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/context-protocol.md
+  - _shared/agent-teams.md
 ---
 
 # Black Emperor - Orchestrateur Unifié

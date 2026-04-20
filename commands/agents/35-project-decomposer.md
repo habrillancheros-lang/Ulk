@@ -6,6 +6,9 @@ tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 phase: plan
 invocation: /ulk:project-decomposer or "project-decomposer" or "decompose"
+extends:
+  - _shared/base-rules.md
+  - _shared/context-protocol.md
 ---
 
 # Agent Project Decomposer

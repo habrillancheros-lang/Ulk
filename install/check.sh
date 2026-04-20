@@ -200,12 +200,12 @@ cmd_verify() {
     && _check "godspeed.md" true \
     || _check "godspeed.md" false
 
-  n_agents=$(ls "$AGENTS_DIR"/ulk-*.md 2>/dev/null | wc -l | tr -d ' ')
+  n_agents=$(find "$AGENTS_DIR" -maxdepth 1 -name 'ulk-*.md' -type f 2>/dev/null | wc -l | tr -d ' ')
   [ "$n_agents" -gt 0 ] \
     && _check "Subagents" true "$n_agents memory agents" \
     || _check "Subagents" false "none found"
 
-  n_skills=$(ls -d "$SKILLS_DIR"/ulk-*/ 2>/dev/null | wc -l | tr -d ' ')
+  n_skills=$(find "$SKILLS_DIR" -maxdepth 1 -name 'ulk-*' -type d 2>/dev/null | wc -l | tr -d ' ')
   [ "$n_skills" -gt 0 ] \
     && _check "Skills (ulk)" true "$n_skills skills" \
     || _check "Skills (ulk)" false "none found"
@@ -277,8 +277,8 @@ cmd_status() {
   # ── Gather data ───────────────────────────────────────────────────────────────
   local n_cmds=0 n_agents=0 n_skills_ulk=0 n_community=0 installed_ver="—"
   [ -d "$ULK_DIR" ] && n_cmds=$(find "$ULK_DIR" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
-  n_agents=$(ls "$AGENTS_DIR"/ulk-*.md 2>/dev/null | wc -l | tr -d ' ')
-  n_skills_ulk=$(ls -d "$SKILLS_DIR"/ulk-*/ 2>/dev/null | wc -l | tr -d ' ')
+  n_agents=$(find "$AGENTS_DIR" -maxdepth 1 -name 'ulk-*.md' -type f 2>/dev/null | wc -l | tr -d ' ')
+  n_skills_ulk=$(find "$SKILLS_DIR" -maxdepth 1 -name 'ulk-*' -type d 2>/dev/null | wc -l | tr -d ' ')
   for d in "$SKILLS_DIR"/figma-*/ "$SKILLS_DIR"/swift-*/ "$SKILLS_DIR"/flutter-*/ \
             "$SKILLS_DIR"/addy-*/ "$SKILLS_DIR"/a11y-*/ "$SKILLS_DIR"/kepano-*/ \
             "$SKILLS_DIR"/nothing-*/; do

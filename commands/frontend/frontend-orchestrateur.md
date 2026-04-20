@@ -9,6 +9,10 @@ tools: Read, Task, AskUserQuestionTool
 model: sonnet
 phase: orchestrator
 invocation: /ulk:frontend:orchestrateur or /ulk:frontend:bundle or "frontend orchestrateur" or "audit frontend complet" or "bundle frontend"
+extends:
+  - _shared/base-rules.md
+  - _shared/context-protocol.md
+  - _shared/agent-teams.md
 ---
 
 # Frontend Orchestrateur

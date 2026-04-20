@@ -6,6 +6,10 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, WebFetch, mcp__chro
 model: sonnet
 phase: review
 invocation: /ulk:seo-auditor or "seo-auditor"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
 ---
 
 # Agent SEO & GEO Auditor

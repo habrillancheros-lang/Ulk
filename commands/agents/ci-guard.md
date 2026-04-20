@@ -12,8 +12,8 @@ phase: verify
 invocation: /ulk:ci-guard or "ci-guard" or "ci failure" or "fix CI" or "auto-fix CI"
 extends:
   - _shared/base-rules.md
-  - _shared/routines-protocol.md
   - _shared/cli-tools-protocol.md
+  - _shared/routines-protocol.md
 ---
 
 # CI Guard (54)

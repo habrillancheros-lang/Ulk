@@ -5,6 +5,8 @@ tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 type: custom-command
 invocation: /ulk:incidents-vps
+extends:
+  - _shared/base-rules.md
 phase: review
 ---
 

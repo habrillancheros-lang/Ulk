@@ -5,6 +5,10 @@ tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, Task
 model: sonnet
 type: custom-command
 invocation: /ulk:orchestrateur-vps
+extends:
+  - _shared/base-rules.md
+  - _shared/cli-tools-protocol.md
+  - _shared/agent-teams.md
 phase: orchestrator
 ---
 

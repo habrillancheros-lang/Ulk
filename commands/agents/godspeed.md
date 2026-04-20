@@ -6,6 +6,13 @@ tools: Read, Glob, Grep, Bash
 model: sonnet
 phase: review
 invocation: Utilisé comme sous-agent par Bruce (25). Peut être invoqué seul pour un diagnostic rapide.
+extends:
+  - _shared/base-rules.md
+  - _shared/update-protocol.md
+  - _shared/stack-detection.md
+  - _shared/context-protocol.md
+  - _shared/memory-protocol.md
+  - _shared/apfel-protocol.md
 ---
 
 # Godspeed - Diagnostic Projet

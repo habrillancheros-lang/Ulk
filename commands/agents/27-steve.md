@@ -11,6 +11,11 @@ tools: Task, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus
 phase: build
 invocation: /ulk:steve or "steve" or "Apple" or "SwiftUI" or "iOS" or "App Store"
+extends:
+  - _shared/base-rules.md
+  - _shared/context-protocol.md
+  - _shared/cli-tools-protocol.md
+  - _shared/memory-protocol.md
 ---
 
 # Steve - Orchestrateur Apple Natif

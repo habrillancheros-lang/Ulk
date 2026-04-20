@@ -6,6 +6,11 @@ tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, WebSearch
 model: sonnet
 phase: plan
 invocation: /ulk:picsou or "picsou" or "estime les coûts"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/cli-tools-protocol.md
+  - _shared/auditor-base.md
 ---
 
 # Picsou - Estimateur de Coûts d'Hébergement

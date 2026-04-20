@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.js
-date: 2026-04-18
+date: 2026-04-20
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**77 agents** — machine-readable: `agents/registry.json`
+**78 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -50,6 +50,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:claude-md-optimizer` | sonnet | 🔍review | Audite et optimise le CLAUDE.md d'un projet. Délègue l'audit qualité au plugi... |
 | `/ulk:cutkiller` | sonnet | 🔍review | Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub A... |
 | `/ulk:ed209` | **opus** | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |
+| `/ulk:killbill` | **opus** | 🚀ship | Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le g... |
 | `/ulk:perf-auditor` | sonnet | 🔍review | Audit complet de performance frontend et backend. Analyse bundle size, Core W... |
 | `/ulk:picsou` | sonnet | 📋plan | Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare... |
 | `/ulk:sargeras` | **opus** | 🔍review | Audit omniscient complet d'un projet. Auto-detecte le stack, la structure, le... |

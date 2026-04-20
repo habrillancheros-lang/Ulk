@@ -5,6 +5,8 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
 type: custom-command
 invocation: /ulk:test-unit
+extends:
+  - _shared/base-rules.md
 phase: verify
 ---
 

@@ -6,6 +6,9 @@ tools: Read, Bash, AskUserQuestionTool
 model: sonnet
 phase: review
 invocation: /ulk:gandalf or "gandalf"
+extends:
+  - _shared/base-rules.md
+  - _shared/memory-protocol.md
 ---
 
 # Gandalf - Context Guardian

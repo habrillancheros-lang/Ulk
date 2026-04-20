@@ -9,6 +9,12 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
 phase: review, build
 invocation: /ulk:vision or "vision" or "audit code" or "simplifier" or "code review global"
+extends:
+  - _shared/base-rules.md
+  - _shared/stack-detection.md
+  - _shared/auditor-base.md
+  - _shared/apfel-protocol.md
+  - _shared/simplify-principles.md
 ---
 
 # Agent Vision — Audit & Simplification

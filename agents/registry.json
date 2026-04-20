@@ -1,8 +1,8 @@
 {
-  "generated": "2026-04-18",
+  "generated": "2026-04-20",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 77,
+  "count": 78,
   "agents": [
     {
       "name": "blackemperor",
@@ -409,6 +409,30 @@
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:ed209 or \"ed209\" or \"audit securite\" or \"security audit\" or \"audit secu\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "killbill",
+      "file": "agents/audit/56-killbill.md",
+      "category": "audit",
+      "model": "opus",
+      "phase": "ship",
+      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\".",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "WebSearch",
+        "AskUserQuestionTool",
+        "Task"
+      ],
+      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

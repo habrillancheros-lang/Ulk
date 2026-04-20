@@ -6,6 +6,10 @@ tools: View, Read, Grep, Glob, Bash, Write, Edit, MultiEdit, AskUserQuestionTool
 model: opus
 phase: review
 invocation: /ulk:robocop or "robocop"
+extends:
+  - _shared/base-rules.md
+  - _shared/cli-tools-protocol.md
+  - _shared/apfel-protocol.md
 ---
 
 # Robocop - Error Hunter & Fixer

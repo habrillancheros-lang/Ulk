@@ -6,6 +6,8 @@ tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
 phase: plan
 invocation: /ulk:ranma or "ranma" or "migration"
+extends:
+  - _shared/base-rules.md
 ---
 
 # Agent Ranma - Planificateur de Migration

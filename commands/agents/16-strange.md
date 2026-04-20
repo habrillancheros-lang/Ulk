@@ -13,6 +13,7 @@ invocation: /ulk:strange or "strange" or "strange mode=prompt" or "reverse promp
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
+  - _shared/apfel-protocol.md
   - _shared/context-protocol.md
   - _shared/reverse-doc-base.md
 ---

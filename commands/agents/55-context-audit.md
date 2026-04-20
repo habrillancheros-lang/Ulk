@@ -14,6 +14,7 @@ phase: review
 invocation: /ulk:context-audit or "context audit" or "audit contexte" or "audit setup claude"
 extends:
   - _shared/base-rules.md
+  - _shared/stack-detection.md
 ---
 
 # Agent Context Audit (55)
