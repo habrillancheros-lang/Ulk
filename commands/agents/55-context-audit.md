@@ -96,8 +96,20 @@ Pour chaque fichier, compter les lignes et appliquer les **5 filtres** :
 **Seuils** :
 - >200 lignes → refactorer : déplacer la doc de référence dans des fichiers séparés + pointeurs `@import`
 - >400 lignes → critique
+- >4000 tokens estimés (chars/4) → proposer caveman-compress (voir ci-dessous)
 
 **Déductions** : −10 pts (>200 lignes), −15 pts (>400 lignes), −5 pts par paire contradictoire, −3 pts par règle-pansement.
+
+**Compression disponible** : Si `CLAUDE.md` dépasse 4000 tokens estimés ET que la skill `caveman-compress` est installée :
+
+```
+⚠️  CLAUDE.md > 4000 tokens estimés (~X chars)
+Compression disponible : /caveman-compress CLAUDE.md
+Économie attendue : ~46% → gain ~Y tokens/session
+Installer : ./install.sh --with-caveman-skill
+```
+
+Si la skill n'est pas installée, afficher le hint d'installation uniquement.
 
 ---
 

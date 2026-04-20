@@ -361,7 +361,7 @@ Que voulez-vous faire ?
 ## Invocation des sous-agents
 
 Bruce orchestre tous les agents ulk via le `Task tool` avec un **pattern générique unique**.
-Le répertoire complet est dans `agents/registry.json` (71 agents, auto-généré).
+Le répertoire complet est dans `agents/registry.json` (78 agents, auto-généré).
 
 ```
 Task tool → subagent_type: "general-purpose"
@@ -816,7 +816,7 @@ Si scope creep : signaler les nouvelles features ajoutées, proposer de les pass
 Si l'utilisateur demande "help" :
 
 ```
-Bruce - ulk AI Toolkit (71 agents)
+Bruce - ulk AI Toolkit (78 agents)
 
 Répertoire complet : agents/registry.md
 Commandes rapides : voir section "Commandes Rapides" de ce fichier

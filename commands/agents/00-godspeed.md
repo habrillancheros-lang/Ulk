@@ -86,6 +86,11 @@ test -f .notion-import-meta.json && echo "notion-import:yes" || echo "notion-imp
 # CLAUDE.md health
 test -f CLAUDE.md && wc -l < CLAUDE.md | xargs -I {} echo "claude_lines:{}" || echo "claude_lines:0"
 test -d .claude/rules && find .claude/rules -name "*.md" | wc -l | xargs -I {} echo "claude_rules:{}" || echo "claude_rules:0"
+
+# Tokens estimés fichiers clés (chars / 4)
+for f in CLAUDE.md docs/spec.md docs/todo.md; do
+  [ -f "$f" ] && bytes=$(wc -c < "$f") && echo "tokens_est_$(echo "$f" | tr '/' '_'):$((bytes / 4))" || true
+done
 ```
 
 ### 1.2 - Analyse du contenu
@@ -215,7 +220,7 @@ documentation:
   spec: [yes/no] [date si existe]
   todo: [yes/no] [format: kanban|legacy] [X/Y tâches, Z P0 restantes]
   todo_colonnes: backlog:X todo:X in_progress:X blocked:X done:X  (si format kanban, sinon omis)
-  claude_md: [yes/no] [X lignes] [⚠️ >200 lignes si applicable]
+  claude_md: [yes/no] [X lignes] [~Y tokens estimés] [⚠️ >200 lignes | ⚠️ >4000 tokens si applicable]
   claude_rules: [nombre de fichiers .claude/rules/*.md]
   docs_dir: [yes/no] [X fichiers]
   audits: [nombre de rapports]
@@ -242,6 +247,11 @@ vault:                                       (omis si vault absent ET MEMORY.md 
   derniere_distribution: [date | jamais]
   alerts: [liste si présentes]
   top_recent: [3-5 entrées récentes]
+
+tokens_cles:                                 (approximation chars/4)
+  CLAUDE.md  : ~X tokens [⚠️ >4000 si applicable — lancer /context-audit]
+  spec.md    : ~X tokens
+  todo.md    : ~X tokens
 
 resume_projet: [2-3 phrases décrivant le projet, extraites de spec.md ou du code]
 
