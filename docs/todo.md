@@ -64,9 +64,9 @@ spec: docs/spec.md
 - [x] #ULK-134 [P2] Clarifier apfel comme optionnel dans CLAUDE.md — "(optionnel, macOS 26+ Apple Silicon)" + fallback mentionné #docs #dx #effort-XS <!--done:2026-04-18-->
 - [x] #ULK-135 [P3] Archiver plans superpowers historiques — déplacer `docs/superpowers/plans/` (1784L) vers `docs/_archive-2026-04/superpowers/` pour désencombrer l'index documentaire #docs #effort-XS <!--done:2026-04-20-->
 - [x] #ULK-136 [P3] Retirer mention `ULK-020 done` de CLAUDE.md — fix one-shot déjà appliqué, ne doit pas rester (guideline officielle) #docs #effort-XS <!--done:2026-04-20-->
-- [ ] #ULK-137 [P3] Revue semestrielle modèles agents opus → sonnet — 13 agents en opus peu utilisés (agamotto, bifrost, etc.) ; évaluer downgrade vers sonnet pour réduire coût #agents #effort-S
+- [x] #ULK-137 [P3] Revue semestrielle modèles agents opus → sonnet — 13 agents en opus peu utilisés (agamotto, bifrost, etc.) ; évaluer downgrade vers sonnet pour réduire coût #agents #effort-S <!--done:2026-04-20-->
 - [x] #ULK-138 [P3] Pinner bats-core à un SHA dans CI — `test.yml:52` télécharge `bats-core` depuis `main` à chaque run ; pinner pour reproductibilité #dx #effort-XS <!--done:2026-04-20-->
-- [ ] #ULK-139 [P3] Hook pre-commit anti `/Users/` hardcodés — ajouter via ci-guard ou ed209 un check qui bloque les chemins absolus personnels avant commit #security #oss #effort-S
+- [x] #ULK-139 [P3] Hook pre-commit anti `/Users/` hardcodés — ajouter via ci-guard ou ed209 un check qui bloque les chemins absolus personnels avant commit #security #oss #effort-S <!--done:2026-04-20-->
 
 ### Backlog général
 
@@ -78,7 +78,7 @@ spec: docs/spec.md
 - [x] #ULK-107 [P2] Migration modèles → Claude Opus 4.7 — auditer tous les agents ulk qui hardcodent `claude-opus-4-5` ou `claude-sonnet-4-5`, migrer vers `claude-opus-4-7` pour les agents à fort raisonnement (bruce, sargeras, tony, ed209, rodin), documenter la politique de sélection de modèle dans `_shared/` #models #quality #effort-M <!--done:2026-04-17-->
 - [x] #ULK-106 [P2] Analyser la doc Stitch (Google) — lire https://stitch.withgoogle.com/docs/design-md/overview, extraire les patterns design-to-code pertinents pour ulk (agents Figma, brique, agamotto), identifier opportunités d'intégration ou de skill #research #figma #effort-M <!--done:2026-04-17-->
 - [ ] #ULK-081 [P3] Créer profils d'installation `--profile web|ios|mobile|full` dans install.sh — évite de bundler 7 skills Swift par défaut sur un projet React #skills #governance #effort-M
-- [ ] #ULK-082 [P3] Créer `tools/check-skills-update.sh` — compare les versions skills installées aux sources community (Figma, Swift, Flutter), lanceable en CI hebdomadaire #skills #quality #effort-S
+- [x] #ULK-082 [P3] Créer `tools/check-skills-update.sh` — compare les versions skills installées aux sources community (Figma, Swift, Flutter), lanceable en CI hebdomadaire #skills #quality #effort-S <!--done:2026-04-20-->
 - [x] #ULK-083 [P3] Documenter ownership des skills community — qui met à jour quand l'API Figma change / Swift 7 sort / OWASP révise son Top 10. "Communauté" n'est pas une assignation #skills #governance #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-084 [P3] Ajouter `source-url:` + `source-version:` dans les SKILL.md community (figma/, swift/, flutter/) — traçabilité + détection staleness #skills #quality #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-085 [P3] Évaluer bundling par défaut des 4 skills a11y RAWeb/RAAM — elles sont opt-in alors que les 7 skills Swift sont bundlées ; inverser si l'audience principale est web #skills #governance #effort-XS <!--done:2026-04-16-->
