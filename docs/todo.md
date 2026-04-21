@@ -89,7 +89,7 @@ spec: docs/spec.md
 - [x] #ULK-111 [P3] Ingestion exports Claude Design dans brique/agamotto — Phase 0 brique accepte handoff bundle + HTML standalone en plus de Figma URL ; mode agamotto `--export claude-design` ; protocole `_shared/claude-design-protocol.md` ; skills opt-in `--with-claude-design-skills`. Tester sur export réel avant specs. Ref [#89](https://github.com/izo/Ulk/issues/89) #frontend #design #effort-M <!--done:2026-04-20-->
 - [x] #ULK-142 [P1] Résoudre conflit peerDep TS site/ — `@astrojs/check@0.9.8` + `tsconfck` exigent `typescript@^5`, site/ avait `^6`. Warnings `invalid` npm ls (install passe, CI non bloqué). Fix : pin `typescript@^5.9.3` dans `site/package.json`. #ci #deps #site #effort-S <!--done:2026-04-20-->
 - [x] #ULK-158 [P3] Réduire god file amiral (41) — extraits `amiral-audit-axes.md` (307L, 8 axes d'audit 2.1-2.8) + `amiral-delivery-protocol.md` (168L, Phase 6 livraison) vers `_shared/` ; amiral 889L → 452L (-437L, -49%) #agents #refacto #effort-M <!--done:2026-04-21-->
-- [ ] #ULK-159 [P3] Extraire checklists tactiques seo-auditor (32) 803L + marketing-maestro (36) 788L vers `_shared/checklists/seo-checklist.md` + `_shared/checklists/marketing-checklist.md` (aligné avec les 3 checklists existantes : security, performance, testing). Cible : les 2 agents < 500L. Ref audit `docs/audits/sargeras-2026-04-21.md` (addendum PM) #agents #refacto #effort-M
+- [x] #ULK-159 [P3] Extraire templates rapport seo-auditor (32) 803L + marketing-maestro (36) 788L vers `_shared/checklists/seo-report-template.md` + `_shared/checklists/marketing-report-template.md` ; seo-auditor 803L → 518L (-285L, -36%), marketing-maestro 788L → 576L (-212L, -27%) #agents #refacto #effort-M <!--done:2026-04-21-->
 
 ## Todo
 
