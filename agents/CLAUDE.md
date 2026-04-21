@@ -52,6 +52,13 @@ Not agents — non-invocable workflow blueprints used by blackemperor (18) as re
 - `blueprints/` — project archetypes (legacy-revival, mobile, saas)
 - `bundles/` — agent bundles by stack (backend, frontend, mobile)
 
+Both are deliberately excluded from `agents/registry.json` via `SKIP_DIRS` in `cheatheet/generate-registry.cjs`. This is intentional — they are not invocable agents.
+
+## Quarantine (specials/)
+
+`agents/specials/` is the quarantine zone for agents without a clear category. Currently empty.
+Policy (ULK-072): an agent must not stay in `specials/` for more than 2 versions — either move it to an existing category or create a new one.
+
 ## Tool Usage
 
 - **Read, Grep, Glob**: navigation and reading
