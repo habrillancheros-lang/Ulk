@@ -130,7 +130,7 @@ spec: docs/spec.md
 - [x] #ULK-152 [P2] Sargeras F#3 — migrer vps-agents/mcp/orchestration.md vers `docs/guides/vps/` (docs de référence, non des agents invocables) #vps #docs #effort-XS <!--done:2026-04-21-->
 - [x] #ULK-153 [P2] Sargeras F#4 — documenter `specials/` (quarantaine vide) + `blueprints/bundles/` (SKIP_DIRS délibéré) dans `agents/CLAUDE.md` #agents #docs #effort-XS <!--done:2026-04-21-->
 - [x] #ULK-154 [P3] Réduire god file agamotto (17) — extraire Phase 4 templates vers `_shared/design-system-template.md` (701L) ; agamotto 1027L → 322L (-705L, -69%) #agents #refacto #effort-M <!--done:2026-04-21-->
-- [ ] #ULK-155 [P3] Réduire god file amiral (41) — extraire `amiral-security-checks.md` (~180L) + scoring + prompts templates (~250L) vers `_shared/` → gain estimé ~350L (-26%) #agents #refacto #effort-M
+- [x] #ULK-155 [P3] Réduire god file amiral (41) — extraire Mode Graft (G0-G5) vers `_shared/amiral-graft-protocol.md` (459L) ; amiral 1337L → 890L (-447L, -33%) #agents #refacto #effort-M <!--done:2026-04-21-->
 - [ ] #ULK-156 [P3] Réduire god file steve (27) — extraire `swift-tools-checklist.md` (~60L) + `swiftui-patterns-6.md` (~120L) vers `_shared/` ; réutilisable par fluke → gain estimé ~230L (-21%) #agents #mobile #refacto #effort-M
 
 - [x] #ULK-065 [P2] Décomposer Lovecraft (47) — `_shared/vault-harmonize.md` + `_shared/vault-memory.md` créés ; agent réduit de 1 357 → ~270 lignes (-80%) #refacto #effort-M <!--done:2026-04-15-->
