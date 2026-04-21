@@ -9,7 +9,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **agents/** — Agent definitions (custom commands)
 - **packages/core** — Shared TypeScript library (parser, types, GitHub client)
 - **packages/status-board** — Project tracking dashboard
-- **site/** — Documentation (GitHub Pages)
+- **clients/app-apple** — SwiftUI macOS app (XcodeGen, reads `registry.json` via `RegistryLoader.swift`, MVVM, 22/22 tests)
+- **schemas/** — JSON Schemas shared between JS/TS packages and Swift `UlkKit` (todo, spec, project, dashboard, recettage)
+- **site/** — Documentation (GitHub Pages, Astro)
 - **cheatheet/** — Doc generator (Node.js, no dependencies)
 - **install.sh** — Installateur (install / uninstall / check / verify)
 

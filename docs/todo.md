@@ -124,6 +124,9 @@ spec: docs/spec.md
 - [x] #ULK-146 [P2] `check-tools.sh --install` — nouveau mode d'installation interactive des CLIs manquants (essentiels + recommandés) ; `--install-all` inclut les optionnels #install #epic-cli #effort-S <!--done:2026-04-21-->
 - [x] #ULK-147 [P3] GH-006 Cache bats-core — `actions/cache@v4` sur `/tmp/bats` avec clé `bats-v1.13.0` ; git clone ignoré si cache hit ; économise ~12s/run #ci #effort-XS <!--done:2026-04-21-->
 - [x] #ULK-148 [P3] VCL-001 Documenter vercel.json vestigial — `_note` ajoutée : "VESTIGIAL — site deployed to GitHub Pages. Do not link this repo to a Vercel project." #ci #effort-XS <!--done:2026-04-21-->
+- [x] #ULK-149 [P1] Sargeras F#1 — corriger nom `generate-registry.js` → `.cjs` dans `cheatheet/generate-registry.cjs` (header + commentaire de régénération) ; registry.md régénéré #docs #dx #effort-XS <!--done:2026-04-21-->
+- [x] #ULK-150 [P2] Sargeras F#2 — documenter `clients/app-apple/` (SwiftUI macOS app) et `schemas/` (JSON Schemas JS↔Swift) dans CLAUDE.md section Project Overview #docs #effort-XS <!--done:2026-04-21-->
+- [x] #ULK-151 [P2] Sargeras F#5 — unifier convention `docs/audits/` (audits auto) vs `docs/reports/` (reviews ponctuelles) ; sargeras-*.md orphelins migrés vers `docs/audits/` ; convention documentée dans `agents/CLAUDE.md` #docs #governance #effort-XS <!--done:2026-04-21-->
 
 - [x] #ULK-065 [P2] Décomposer Lovecraft (47) — `_shared/vault-harmonize.md` + `_shared/vault-memory.md` créés ; agent réduit de 1 357 → ~270 lignes (-80%) #refacto #effort-M <!--done:2026-04-15-->
 - [x] #ULK-069 [P2] Extraire spec `.pen` de pencil-generator (06) — `_shared/pencil-spec.md` créé (~220 lignes), agent réduit de 940 → 430 lignes (-54%) #refacto #effort-S <!--done:2026-04-15-->

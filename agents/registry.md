@@ -1,12 +1,12 @@
 ---
-generated-by: cheatheet/generate-registry.js
-date: 2026-04-20
+generated-by: cheatheet/generate-registry.cjs
+date: 2026-04-21
 spec: agents/_shared/discovery-protocol.md
 ---
 
 # ULK Agent Registry
 
-> Auto-generated — do not edit manually. Run `node cheatheet/generate-registry.js` to update.
+> Auto-generated — do not edit manually. Run `node cheatheet/generate-registry.cjs` to update.
 
 ## Invocation générique
 

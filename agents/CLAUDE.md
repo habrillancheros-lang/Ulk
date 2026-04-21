@@ -77,12 +77,20 @@ Never hardcode model versions — use aliases `opus` / `sonnet` only.
 | `docs/todo.md` | shuri mode=todo |
 | `CLAUDE.md`, `README.md` | shuri mode=sync |
 | `docs/context.md` | friday mode=context |
-| `docs/reports/sargeras-*.md` | sargeras (45) |
-| `docs/reports/ed209-*.md` | ed209 (52) |
+| `docs/audits/sargeras-*.md` | sargeras (45) |
+| `docs/audits/ed209-*.md` | ed209 (52) |
+| `docs/audits/cutkiller-*.md` | cutkiller (51) |
+| `docs/audits/audit-{a11y,perf,seo,visual,shadcn,marketing,frontend,landing,backoffice}-*.md` | agents d'audit automatisés |
+| `docs/reports/{astride,amiral,pre-release,claude-md-audit,audit-summary}-*.md` | reviews ponctuelles + blackemperor |
 | `docs/api/` | happy (49) |
 | `docs/apple-starter-kit/` | steve (27) |
 | `docs/android-starter-kit/` | fluke (48) |
 | `docs/rewrite/` | strange (16) |
+
+### Convention `docs/audits/` vs `docs/reports/`
+
+- **`docs/audits/`** — rapports d'audit automatisés et récurrents (datés, comparables entre eux). Générés par les agents de la catégorie `audit/` (sargeras, ed209, cutkiller) et par les auditeurs spécialisés (a11y, perf, seo, visual, shadcn, backoffice, frontend-qa, marketing).
+- **`docs/reports/`** — rapports ponctuels, reviews custom, synthèses manuelles (astride, amiral, pre-release, claude-md-audit, blackemperor audit-summary).
 
 ## Configuration
 
