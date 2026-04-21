@@ -118,6 +118,11 @@ spec: docs/spec.md
 
 ### Done général
 
+- [x] #ULK-143 [P1] iCloud Drive duplicates `.gitignore` — pattern `* 2.md/json/txt/sh` pour ignorer les doublons créés par iCloud en cas de conflit de sync #quality #effort-XS <!--done:2026-04-21-->
+- [x] #ULK-144 [P1] Fix gum `--border.foreground` vs `--border-foreground` — `gum table` garde le dot, `gum style` utilise le tiret ; corrigé dans `install.sh` (×3) et `install/check.sh` (×1) #install #bugfix #effort-XS <!--done:2026-04-21-->
+- [x] #ULK-145 [P1] Fix Python bug memory-loop — `hooks_data = json.load(…)` itérait sur tout le JSON (incl. `_comment`, `_install`) au lieu de `.get("hooks", {})` → `AttributeError: 'str'.get` #install #bugfix #effort-XS <!--done:2026-04-21-->
+- [x] #ULK-146 [P2] `check-tools.sh --install` — nouveau mode d'installation interactive des CLIs manquants (essentiels + recommandés) ; `--install-all` inclut les optionnels #install #epic-cli #effort-S <!--done:2026-04-21-->
+
 - [x] #ULK-065 [P2] Décomposer Lovecraft (47) — `_shared/vault-harmonize.md` + `_shared/vault-memory.md` créés ; agent réduit de 1 357 → ~270 lignes (-80%) #refacto #effort-M <!--done:2026-04-15-->
 - [x] #ULK-069 [P2] Extraire spec `.pen` de pencil-generator (06) — `_shared/pencil-spec.md` créé (~220 lignes), agent réduit de 940 → 430 lignes (-54%) #refacto #effort-S <!--done:2026-04-15-->
 - [x] #ULK-068 [P2] Externaliser roadmap iOS de Steve (27) — `_shared/ios-roadmap.md` créé (P0-P3), Steve orchestre, Phase 4.2 réduite de ~42 lignes à 6 #refacto #effort-S <!--done:2026-04-15-->

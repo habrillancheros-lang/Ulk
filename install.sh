@@ -753,7 +753,7 @@ cmd_install() {
 
     gum style \
       --border double \
-      --border.foreground "#FF5F87" \
+      --border-foreground "#FF5F87" \
       --padding "1 5" \
       --margin "1 2" \
       --align center \

@@ -243,7 +243,7 @@ _enable_memory_loop() {
 import json, sys, os
 
 hooks_path, settings_path = sys.argv[1], sys.argv[2]
-hooks_data = json.load(open(hooks_path))
+hooks_data = json.load(open(hooks_path)).get("hooks", {})
 settings = json.load(open(settings_path)) if os.path.exists(settings_path) else {}
 
 existing_hooks = settings.get("hooks", {})

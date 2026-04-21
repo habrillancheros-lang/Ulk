@@ -50,6 +50,32 @@ def _get_check(t):
     return None
 
 
+def _colors(no_color):
+    if no_color:
+        return {"G":"","Y":"","R":"","D":"","B":"","C":"","NC":""}
+    return {"G":"\033[0;32m","Y":"\033[0;33m","R":"\033[0;31m",
+            "D":"\033[2m","B":"\033[1m","C":"\033[0;36m","NC":"\033[0m"}
+
+
+def _find_missing_tools(registry_path, priorities):
+    """Return list of (tool_dict, install_cmd|None) for missing tools in given priorities."""
+    with open(registry_path) as f:
+        tools = json.load(f).get("tools", [])
+    missing = []
+    for t in tools:
+        if t.get("priority", "optional") not in priorities:
+            continue
+        check = _get_check(t)
+        if not check:
+            continue
+        available, _ = _run_check(check)
+        if not available:
+            install = t.get("install", {})
+            cmd = install.get("macos") or install.get("global")
+            missing.append((t, cmd))
+    return missing
+
+
 # ── Project detection rules ────────────────────────────────────────────────────
 
 def _scan_project(project_dir):
@@ -200,13 +226,8 @@ def _impact_report(registry_path, no_color, project_dir=None):
     Show which agents are blocked/degraded by each missing CLI.
     If project_dir is given, restrict to CLIs relevant to that project.
     """
-    G  = "" if no_color else "\033[0;32m"
-    Y  = "" if no_color else "\033[0;33m"
-    R  = "" if no_color else "\033[0;31m"
-    D  = "" if no_color else "\033[2m"
-    B  = "" if no_color else "\033[1m"
-    C  = "" if no_color else "\033[0;36m"
-    NC = "" if no_color else "\033[0m"
+    c = _colors(no_color)
+    G, Y, R, D, B, C, NC = c["G"], c["Y"], c["R"], c["D"], c["B"], c["C"], c["NC"]
 
     with open(registry_path) as f:
         registry = json.load(f)
@@ -309,13 +330,8 @@ def _analyze_deps(project_dir, registry_path, no_color, output_json):
     Scan project_dir and display relevant CLI recommendations.
     If output_json: print JSON list for install.sh to parse.
     """
-    G  = "" if no_color else "\033[0;32m"
-    Y  = "" if no_color else "\033[0;33m"
-    R  = "" if no_color else "\033[0;31m"
-    D  = "" if no_color else "\033[2m"
-    B  = "" if no_color else "\033[1m"
-    C  = "" if no_color else "\033[0;36m"
-    NC = "" if no_color else "\033[0m"
+    c = _colors(no_color)
+    G, Y, R, D, B, C, NC = c["G"], c["Y"], c["R"], c["D"], c["B"], c["C"], c["NC"]
 
     if not os.path.isdir(project_dir):
         print(f"  {R}Erreur:{NC} répertoire introuvable : {project_dir}", file=sys.stderr)
@@ -394,6 +410,71 @@ def _analyze_deps(project_dir, registry_path, no_color, output_json):
     print()
 
 
+def _install_missing(registry_path, no_color, priorities=("essential", "recommended")):
+    """
+    Find missing tools and install them via their macos/global install command.
+    Skips tools without an installable command (note-only or MCP-only).
+    """
+    c = _colors(no_color)
+    G, Y, R, D, B, NC = c["G"], c["Y"], c["R"], c["D"], c["B"], c["NC"]
+
+    missing = _find_missing_tools(registry_path, priorities)
+
+    if not missing:
+        print(f"\n  {G}{B}Tous les outils sont déjà installés.{NC}\n")
+        return
+
+    installable = [(t, cmd) for t, cmd in missing if cmd]
+    manual      = [(t, cmd) for t, cmd in missing if not cmd]
+
+    print(f"\n  {B}Outils manquants :{NC}  ({len(missing)} trouvés)\n")
+    for t, cmd in installable:
+        mark = f"{Y}○{NC}"
+        print(f"  {mark}  {t.get('name', t['id']):<28}  {D}{cmd}{NC}")
+    for t, _ in manual:
+        install = t.get("install", {})
+        note = install.get("note", "installation manuelle requise")
+        print(f"  {D}—{NC}  {t.get('name', t['id']):<28}  {D}{note}{NC}")
+
+    if not installable:
+        print(f"\n  {D}Aucun outil installable automatiquement.{NC}\n")
+        return
+
+    print(f"\n  {D}→ {len(installable)} outil(s) seront installés via brew/npm.{NC}")
+    try:
+        confirm = input(f"\n  Continuer ? [o/N] ").strip().lower()
+    except (EOFError, KeyboardInterrupt):
+        print(f"\n  {Y}Annulé.{NC}\n")
+        return
+    if confirm not in ("o", "oui", "y", "yes"):
+        print(f"\n  {Y}Annulé.{NC}\n")
+        return
+
+    print()
+    failed = []
+    for t, cmd in installable:
+        name = t.get("name", t["id"])
+        print(f"  {D}→ {cmd}{NC}")
+        try:
+            ret = subprocess.run(cmd, shell=True, timeout=300)
+        except subprocess.TimeoutExpired:
+            print(f"  {R}✗{NC}  {name} — timeout (5 min)\n")
+            failed.append(name)
+            continue
+        if ret.returncode == 0:
+            print(f"  {G}✓{NC}  {name} installé\n")
+        else:
+            print(f"  {R}✗{NC}  {name} — échec (code {ret.returncode})\n")
+            failed.append(name)
+
+    if failed:
+        print(f"  {R}Échec :{NC} {', '.join(failed)}")
+        print(f"  {D}Lancez les commandes manuellement ci-dessus.{NC}\n")
+        sys.exit(1)
+    else:
+        print(f"  {G}{B}Installation terminée.{NC}\n")
+
+
 def main():
     args = sys.argv[1:]
 
@@ -405,6 +486,8 @@ def main():
     mode_missing = False
     mode_analyze = False
     mode_impact = False
+    mode_install = False
+    install_all = False
     analyze_dir = None
     output_json = False
 
@@ -417,6 +500,11 @@ def main():
             mode_missing = True
         elif arg == "--impact":
             mode_impact = True
+        elif arg == "--install":
+            mode_install = True
+        elif arg == "--install-all":
+            mode_install = True
+            install_all = True
         elif arg == "--analyze-deps":
             mode_analyze = True
             i += 1
@@ -435,13 +523,8 @@ def main():
         or (not sys.stdout.isatty() and not mode_missing and not output_json)
     )
 
-    G  = "" if no_color else "\033[0;32m"
-    Y  = "" if no_color else "\033[0;33m"
-    R  = "" if no_color else "\033[0;31m"
-    D  = "" if no_color else "\033[2m"
-    B  = "" if no_color else "\033[1m"
-    C  = "" if no_color else "\033[0;36m"
-    NC = "" if no_color else "\033[0m"
+    c = _colors(no_color)
+    G, Y, R, D, B, C, NC = c["G"], c["Y"], c["R"], c["D"], c["B"], c["C"], c["NC"]
 
     if not os.path.exists(registry_path):
         print(f"  {R}Error:{NC} registry not found: {registry_path}", file=sys.stderr)
@@ -450,6 +533,12 @@ def main():
     # ── Mode: --impact [--analyze-deps DIR] ──────────────────────────────────
     if mode_impact:
         _impact_report(registry_path, no_color, project_dir=analyze_dir)
+        return
+
+    # ── Mode: --install / --install-all ──────────────────────────────────────
+    if mode_install:
+        priorities = ("essential", "recommended", "optional") if install_all else ("essential", "recommended")
+        _install_missing(registry_path, no_color, priorities=priorities)
         return
 
     # ── Mode: --analyze-deps DIR ──────────────────────────────────────────────
@@ -467,29 +556,19 @@ def main():
 
     # ── Mode: --missing-recommended ───────────────────────────────────────────
     if mode_missing:
-        missing = []
-        for t in tools:
-            prio = t.get("priority", "optional")
-            if prio not in ("essential", "recommended"):
-                continue
-            check = _get_check(t)
-            if not check:
-                continue
-            available, _ = _run_check(check)
-            if not available:
-                missing.append(t)
+        missing = _find_missing_tools(registry_path, ("essential", "recommended"))
 
         if not missing:
             return
 
         print(f"\n  {Y}○  CLIs recommandés manquants :{NC}")
-        for t in missing:
+        for t, _ in missing:
             name = t.get("name", t["id"])
             install = t.get("install", {})
             hint = install.get("global") or install.get("macos") or install.get("note") or ""
             hint_short = hint[:60] + ("…" if len(hint) > 60 else "")
             print(f"     {D}{name:<28}{NC}  {D}{hint_short}{NC}")
-        print(f"\n  {D}→ ./install.sh --install-deps  pour les installer{NC}")
+        print(f"\n  {D}→ ./tools/check-tools.sh --install  pour les installer{NC}")
         return
 
     # ── Mode: full diagnostic ─────────────────────────────────────────────────

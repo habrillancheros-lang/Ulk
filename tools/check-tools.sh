@@ -4,6 +4,8 @@
 #
 # Usage : ./tools/check-tools.sh [args...]
 #   ./tools/check-tools.sh                    # diagnostic complet
+#   ./tools/check-tools.sh --install          # installer les outils essentiels/recommandés manquants
+#   ./tools/check-tools.sh --install-all      # installer aussi les optionnels
 #   ./tools/check-tools.sh --missing-recommended
 #   ./tools/check-tools.sh --no-color
 

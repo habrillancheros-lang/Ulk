@@ -240,7 +240,7 @@ cmd_verify() {
     if [ $fail -eq 0 ]; then
       gum style \
         --border double \
-        --border.foreground "#A9DC76" \
+        --border-foreground "#A9DC76" \
         --padding "1 5" \
         --margin "1 2" \
         --align center \
@@ -249,7 +249,7 @@ cmd_verify() {
     else
       gum style \
         --border double \
-        --border.foreground "#FF5F87" \
+        --border-foreground "#FF5F87" \
         --padding "1 5" \
         --margin "1 2" \
         --align center \
