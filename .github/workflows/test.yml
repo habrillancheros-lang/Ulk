@@ -66,9 +66,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Cache bats-core
+        uses: actions/cache@v4
+        with:
+          path: /tmp/bats
+          key: bats-v1.13.0
+
       - name: Install bats-core
         run: |
-          git clone --depth 1 --branch v1.13.0 https://github.com/bats-core/bats-core.git /tmp/bats
+          if [ ! -f /tmp/bats/install.sh ]; then
+            git clone --depth 1 --branch v1.13.0 https://github.com/bats-core/bats-core.git /tmp/bats
+          fi
           sudo /tmp/bats/install.sh /usr/local
 
       - name: Test install.sh (bats)

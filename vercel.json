@@ -1,4 +1,5 @@
 {
+  "_note": "VESTIGIAL — site deployed to GitHub Pages (izo.github.io/ulk/). Do not link this repo to a Vercel project.",
   "buildCommand": "cd site && npm install && npm run build",
   "outputDirectory": "site/dist",
   "installCommand": "echo 'monorepo root — install handled by buildCommand'"
