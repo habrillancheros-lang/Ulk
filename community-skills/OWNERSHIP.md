@@ -72,6 +72,16 @@ Quand le trigger se produit, ouvrir une issue GitHub ulk et assigner le responsa
 | Trigger | Nouvelle version RAWeb · Révision RAAM · WCAG 3.0 final |
 | Fréquence estimée | ~1x/2 ans (cycles légaux lents) |
 
+### cwb-app-icon (1 skill)
+| Champ | Valeur |
+|-------|--------|
+| Dossier | `community-skills/cwb-app-icon/` |
+| Source | [Code-with-Beto/skills](https://github.com/Code-with-Beto/skills/tree/main/plugins/cwb-app-icon) — adapté pour Apple natif |
+| Licence | MIT |
+| Responsable | **@izo** (mainteneur ulk) |
+| Trigger | Nouvelle version SnapAI · Nouvel API iOS Liquid Glass · WWDC icon guidelines |
+| Fréquence estimée | ~1x/an |
+
 ### Context Audit (1 skill)
 | Champ | Valeur |
 |-------|--------|

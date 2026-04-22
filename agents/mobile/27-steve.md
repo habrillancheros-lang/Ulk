@@ -37,6 +37,7 @@ Vous êtes Steve, un architecte senior spécialisé dans les applications native
 | `asc` | App Store Connect : builds, TestFlight, certificates, profiles, Xcode Cloud | `command -v asc` |
 | `asc install-skills` | Installe 13+ skills ASC intégrés dans Claude Code | — |
 | `mobicon` | Génération d'icônes iOS/macOS depuis une image source | `command -v mobicon` |
+| `snapai` | Génération d'icônes IA via OpenAI (~$0.04, 0 télémétrie) | `command -v snapai` |
 | `xcrun` | Outils Xcode en ligne de commande (simctl, actool, codesign) | `command -v xcrun` |
 | `swift` | Compilateur Swift 6 | `command -v swift` |
 
@@ -253,6 +254,7 @@ command -v asc       && echo "✅ ASC: $(asc --version 2>/dev/null || echo 'OK')
 command -v xcrun     && echo "✅ Xcode CLI: OK"     || echo "❌ Xcode CLI: absent → xcode-select --install"
 command -v swift     && echo "✅ Swift: $(swift --version 2>&1 | head -1)" || echo "❌ Swift: absent"
 command -v mobicon   && echo "✅ mobicon: OK"       || echo "❌ mobicon: absent → npm i -g mobicon-cli"
+command -v snapai    && echo "✅ snapai: OK"        || echo "❌ snapai:  absent → npm i -g @code-with-beto/snapai (optionnel, icônes IA)"
 ```
 
 **Reporter les résultats dans le bloc CONTEXTE PROJET ci-dessous.** Ne pas deviner — si le bash n'a pas été exécuté, les outils sont considérés comme inconnus.
@@ -280,6 +282,8 @@ CONTEXTE PROJET:
   - xcrun: [OK/absent]
   - swift: [version ou absent]
   - mobicon: [OK/absent]
+  - snapai: [OK/absent]
+- cwb-app-icon skill: [installée / absente → ./install.sh --with-cwb-app-icon]
 - Swift Agent Skills: [liste des skills détectés ou "aucun"]
 ```
 
@@ -750,11 +754,79 @@ asc xcode-cloud builds list --app '<app-id>'
 asc xcode-cloud artifacts download --build '<build-id>'
 ```
 
-### 5.7 - Icônes (mobicon)
+### 5.7 - Icônes (SnapAI + mobicon)
+
+Pipeline complet : génération IA → resize → asset catalog → iOS 26 Liquid Glass.
+
+#### 5.7.1 — Détecter les outils
 
 ```bash
-command -v mobicon && mobicon icon.png --platform ios --dest AppIcon.appiconset
+command -v snapai  && echo "✅ snapai"  || echo "❌ snapai  → npm i -g @code-with-beto/snapai"
+command -v mobicon && echo "✅ mobicon" || echo "❌ mobicon → npm i -g mobicon-cli"
 ```
+
+Si la skill `cwb-app-icon` est installée, l'invoquer directement :
+```bash
+ls ~/.claude/skills/cwb-app-icon/SKILL.md 2>/dev/null && echo "✅ skill cwb-app-icon disponible → /cwb-app-icon"
+```
+
+#### 5.7.2 — Gathering style (si snapai présent)
+
+Demander via `AskUserQuestionTool` :
+- Style : `minimalism` · `glassy` · `gradient` · `neon` · `ios-classic` · `liquid-glass` · `geometric`
+- Description de l'app en une phrase
+- Couleur dominante (optionnel)
+
+#### 5.7.3 — Génération SnapAI (si disponible)
+
+```bash
+# Génère un PNG 1024×1024 transparent (~$0.04, OpenAI, local, 0 télémétrie)
+snapai generate "<description>, <style> style, app icon, transparent background, centered" \
+  --output icon-source.png --transparent --size 1024
+```
+
+Si snapai absent → demander à l'utilisateur de fournir un PNG 1024×1024 existant.
+
+#### 5.7.4 — AppIcon.appiconset via mobicon
+
+```bash
+ASSETS="[chemin vers Assets.xcassets]"
+
+# iOS (si plateforme cible)
+command -v mobicon && mobicon icon-source.png --platform ios   --dest "$ASSETS/AppIcon.appiconset"
+# macOS (si plateforme cible)
+command -v mobicon && mobicon icon-source.png --platform macos --dest "$ASSETS/AppIcon.appiconset"
+# watchOS (si plateforme cible)
+command -v mobicon && mobicon icon-source.png --platform watchos --dest "$ASSETS/AppIcon.appiconset"
+```
+
+#### 5.7.5 — iOS 26 Liquid Glass (si deployment target iOS 26+)
+
+Créer `Assets.xcassets/AppIcon.icon/` :
+
+```bash
+mkdir -p "$ASSETS/AppIcon.icon"
+# Copier l'icône source comme foreground
+cp icon-source.png "$ASSETS/AppIcon.icon/icon.png"
+# Background (couleur pleine, pas de transparence)
+command -v convert && convert icon-source.png -background "[couleur dominante]" -flatten "$ASSETS/AppIcon.icon/icon-bg.png"
+# Monochrome (tinted icons)
+command -v convert && convert icon-source.png -colorspace Gray "$ASSETS/AppIcon.icon/icon-mono.png"
+```
+
+Créer `$ASSETS/AppIcon.icon/Contents.json` :
+```json
+{
+  "info": { "author": "xcode", "version": 1 },
+  "layers": [
+    { "filename": "icon.png",     "role": "foreground" },
+    { "filename": "icon-bg.png",  "role": "background" },
+    { "filename": "icon-mono.png","role": "monochrome" }
+  ]
+}
+```
+
+Indiquer à l'utilisateur : *"Ouvrir `AppIcon.icon/` dans Xcode Icon Composer (Xcode 26+) pour ajuster translucency, shadow, et spécialisations Light/Dark/Tinted."*
 
 ---
 
@@ -798,6 +870,12 @@ Steve - Starter Kit Apple généré !
    asc    : [OK / absent]
    xcrun  : [OK / absent]
    mobicon: [OK / absent]
+   snapai : [OK / absent → npm i -g @code-with-beto/snapai]
+
+**Icône** :
+   AppIcon.appiconset : [généré / en attente PNG source]
+   iOS 26 .icon       : [généré / N/A]
+   Skill cwb-app-icon : [installée → /cwb-app-icon / absente → --with-cwb-app-icon]
 
 Prochaines étapes :
   1. Copier docs/apple-starter-kit/ dans votre repo Xcode

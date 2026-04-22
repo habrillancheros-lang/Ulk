@@ -91,6 +91,7 @@ while [ $# -gt 0 ]; do
     --with-stitch-mcp)          OPT_STITCH_MCP=true ;;
     --with-claude-design-skills) OPT_CLAUDE_DESIGN=true ;;
     --with-caveman-skill)        OPT_CAVEMAN=true ;;
+    --with-cwb-app-icon)         OPT_CWB_APP_ICON=true ;;
     --with-cli-telemetry)        OPT_CLI_TELEMETRY=true ;;
     --profile)
       shift
@@ -193,6 +194,7 @@ cmd_help() {
   printf "    ${C}--with-obsidian-skills${NC}   Install kepano Obsidian skills\n"
   printf "    ${C}--with-memory-loop${NC}       Install memory loop hooks\n"
   printf "    ${C}--with-cli-telemetry${NC}     Track CLI usage via PostToolUse hook → ./tools/cli-report.sh\n"
+  printf "    ${C}--with-cwb-app-icon${NC}      Install cwb-app-icon skill (SnapAI → native AppIcon, requires OpenAI key)\n"
   printf "    ${C}--with-claude-design-skills${NC} Enable Claude Design export support (beta)\n"
   printf "    ${C}--profile${NC} web|ios|mobile|full  Skill profile (default: full)\n"
   printf "        web=figma only · ios=figma+swift · mobile=figma+swift+flutter · full=all\n"
@@ -661,6 +663,19 @@ cmd_install() {
     _install_caveman_skill
   fi
 
+  # cwb-app-icon skill (Code with Beto) — native Apple adaptation
+  # Source: community-skills/cwb-app-icon/ — MIT licence, crédits Beto (codewithbeto.dev)
+  if [ "$OPT_CWB_APP_ICON" = true ]; then
+    local cwb_src="$SCRIPT_DIR/community-skills/cwb-app-icon"
+    if [ -d "$cwb_src" ] && [ -f "$cwb_src/SKILL.md" ]; then
+      run rm -rf "$SKILLS_DIR/cwb-app-icon"
+      run cp -r "$cwb_src" "$SKILLS_DIR/cwb-app-icon"
+      _step_ok "cwb-app-icon skill" "SnapAI → native AppIcon (iOS/macOS/watchOS)"
+    else
+      _step_warn "cwb-app-icon skill" "community-skills/cwb-app-icon/ introuvable"
+    fi
+  fi
+
   # Agent Teams
   if [ "$OPT_TEAMS" = true ]; then
     _enable_teams
@@ -700,6 +715,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_OBSIDIAN" = true ] && echo "✓|Obsidian skills|obsidian-markdown + defuddle" || echo "○|Obsidian skills|--with-obsidian-skills")"
     tbl="$tbl"$'\n'"$([ "$OPT_MEMORY" = true ] && echo "✓|Memory loop|hooks installés" || echo "○|Memory loop|--with-memory-loop")"
     tbl="$tbl"$'\n'"$([ "$OPT_CLI_TELEMETRY" = true ] && echo "✓|CLI telemetry|hook installé → ./tools/cli-report.sh" || echo "○|CLI telemetry|--with-cli-telemetry")"
+    tbl="$tbl"$'\n'"$([ "$OPT_CWB_APP_ICON" = true ] && echo "✓|cwb-app-icon|SnapAI → native AppIcon (iOS/macOS)" || echo "○|cwb-app-icon|--with-cwb-app-icon")"
     echo "$tbl" | gum table -p -s "|" \
       --border rounded \
       --border.foreground 8 \
@@ -727,6 +743,7 @@ cmd_install() {
     [ "$OPT_OBSIDIAN" = true ] && printf "  ${OK}  Obsidian skills inclus\n"  || printf "  ${WARN}  Obsidian skills ${D}--with-obsidian-skills${NC}\n"
     [ "$OPT_MEMORY" = true ] && printf "  ${OK}  Memory loop     installé\n"  || printf "  ${WARN}  Memory loop     ${D}--with-memory-loop${NC}\n"
     [ "$OPT_CLI_TELEMETRY" = true ] && printf "  ${OK}  CLI telemetry   hook installé → ./tools/cli-report.sh\n" || printf "  ${WARN}  CLI telemetry   ${D}--with-cli-telemetry${NC}\n"
+    [ "$OPT_CWB_APP_ICON" = true ] && printf "  ${OK}  cwb-app-icon    SnapAI → native AppIcon (iOS/macOS)\n" || printf "  ${WARN}  cwb-app-icon    ${D}--with-cwb-app-icon${NC}\n"
   fi
 
   if [ "$OPT_DRY" = true ]; then
