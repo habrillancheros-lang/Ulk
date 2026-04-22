@@ -268,3 +268,44 @@ PY
     _step_warn "Memory loop" "python3 absent — merge manuel requis dans ~/.claude/hooks/"
   fi
 }
+
+_enable_xavier_hook() {
+  local src="$SCRIPT_DIR/.claude/hooks-examples/xavier-session-check.json"
+  local settings="$CLAUDE_DIR/settings.json"
+  if [ ! -f "$src" ]; then
+    _step_warn "Xavier hook" "hooks-examples/xavier-session-check.json introuvable"
+    return
+  fi
+  if command -v python3 >/dev/null 2>&1; then
+    if [ "$OPT_DRY" = true ]; then
+      printf "  ${D}[dry-run] merge xavier-session-check hook into settings.json${NC}\n" >&2
+    else
+      _backup_config "$settings"
+      python3 - "$src" "$settings" <<'PY'
+import json, sys, os
+
+hooks_path, settings_path = sys.argv[1], sys.argv[2]
+hooks_data = json.load(open(hooks_path)).get("hooks", {})
+settings = json.load(open(settings_path)) if os.path.exists(settings_path) else {}
+
+existing_hooks = settings.get("hooks", {})
+for event, handlers in hooks_data.items():
+    if event not in existing_hooks:
+        existing_hooks[event] = []
+    existing_matchers = {(h.get("matcher", ""), json.dumps(h.get("hooks", []), sort_keys=True)) for h in existing_hooks[event]}
+    for h in handlers:
+        key = (h.get("matcher", ""), json.dumps(h.get("hooks", []), sort_keys=True))
+        if key not in existing_matchers:
+            existing_hooks[event].append(h)
+
+settings["hooks"] = existing_hooks
+json.dump(settings, open(settings_path, "w"), indent=2)
+PY
+      _step_ok "Xavier hook" "SessionStart context check fusionné dans settings.json"
+    fi
+  else
+    run mkdir -p "$CLAUDE_DIR/hooks"
+    run cp "$src" "$CLAUDE_DIR/hooks/xavier-session-check.json"
+    _step_warn "Xavier hook" "python3 absent — merge manuel requis dans ~/.claude/hooks/"
+  fi
+}
