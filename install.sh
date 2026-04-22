@@ -10,6 +10,7 @@
 #   --with-a11y-skills  Install Luxembourg accessibility skills (RAWeb/RAAM)
 #   --with-nothing-design Install Nothing design system skill
 #   --with-memory-loop  Install memory loop hooks
+#   --with-xavier-hook  Install Xavier context check hook (SessionStart, 0 tokens)
 #   --with-claude-design-skills Enable Claude Design export support (beta)
 #   --with-caveman-skill    Install caveman-compress (token compression, MIT)
 #   --profile <name>    Skill profile: web|ios|mobile|full (default: full)
@@ -65,6 +66,7 @@ OPT_TEAMS=false
 OPT_ADDY=false
 OPT_A11Y=false
 OPT_MEMORY=false
+OPT_XAVIER=false
 OPT_NOTHING=false
 OPT_OBSIDIAN=false
 OPT_FIGMA_MCP=false
@@ -85,6 +87,7 @@ while [ $# -gt 0 ]; do
     --with-addy-skills)     OPT_ADDY=true ;;
     --with-a11y-skills)     OPT_A11Y=true ;;
     --with-memory-loop)     OPT_MEMORY=true ;;
+    --with-xavier-hook)     OPT_XAVIER=true ;;
     --with-nothing-design)  OPT_NOTHING=true ;;
     --with-obsidian-skills) OPT_OBSIDIAN=true ;;
     --with-figma-mcp)           OPT_FIGMA_MCP=true ;;
@@ -193,6 +196,7 @@ cmd_help() {
   printf "    ${C}--with-nothing-design${NC}    Install Nothing design system skill\n"
   printf "    ${C}--with-obsidian-skills${NC}   Install kepano Obsidian skills\n"
   printf "    ${C}--with-memory-loop${NC}       Install memory loop hooks\n"
+  printf "    ${C}--with-xavier-hook${NC}       Install Xavier context check hook (SessionStart, 0 Claude tokens)\n"
   printf "    ${C}--with-cli-telemetry${NC}     Track CLI usage via PostToolUse hook → ./tools/cli-report.sh\n"
   printf "    ${C}--with-cwb-app-icon${NC}      Install cwb-app-icon skill (SnapAI → native AppIcon, requires OpenAI key)\n"
   printf "    ${C}--with-claude-design-skills${NC} Enable Claude Design export support (beta)\n"
@@ -686,6 +690,11 @@ cmd_install() {
     _enable_memory_loop
   fi
 
+  # Xavier context check hook
+  if [ "$OPT_XAVIER" = true ]; then
+    _enable_xavier_hook
+  fi
+
   # CLI telemetry hook
   if [ "$OPT_CLI_TELEMETRY" = true ]; then
     _enable_cli_telemetry
@@ -714,6 +723,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_NOTHING" = true ] && echo "✓|Nothing design|inclus" || echo "○|Nothing design|--with-nothing-design")"
     tbl="$tbl"$'\n'"$([ "$OPT_OBSIDIAN" = true ] && echo "✓|Obsidian skills|obsidian-markdown + defuddle" || echo "○|Obsidian skills|--with-obsidian-skills")"
     tbl="$tbl"$'\n'"$([ "$OPT_MEMORY" = true ] && echo "✓|Memory loop|hooks installés" || echo "○|Memory loop|--with-memory-loop")"
+    tbl="$tbl"$'\n'"$([ "$OPT_XAVIER" = true ] && echo "✓|Xavier hook|SessionStart context check" || echo "○|Xavier hook|--with-xavier-hook")"
     tbl="$tbl"$'\n'"$([ "$OPT_CLI_TELEMETRY" = true ] && echo "✓|CLI telemetry|hook installé → ./tools/cli-report.sh" || echo "○|CLI telemetry|--with-cli-telemetry")"
     tbl="$tbl"$'\n'"$([ "$OPT_CWB_APP_ICON" = true ] && echo "✓|cwb-app-icon|SnapAI → native AppIcon (iOS/macOS)" || echo "○|cwb-app-icon|--with-cwb-app-icon")"
     echo "$tbl" | gum table -p -s "|" \
@@ -742,6 +752,7 @@ cmd_install() {
     [ "$OPT_NOTHING" = true ] && printf "  ${OK}  Nothing design  inclus\n"   || printf "  ${WARN}  Nothing design  ${D}--with-nothing-design${NC}\n"
     [ "$OPT_OBSIDIAN" = true ] && printf "  ${OK}  Obsidian skills inclus\n"  || printf "  ${WARN}  Obsidian skills ${D}--with-obsidian-skills${NC}\n"
     [ "$OPT_MEMORY" = true ] && printf "  ${OK}  Memory loop     installé\n"  || printf "  ${WARN}  Memory loop     ${D}--with-memory-loop${NC}\n"
+    [ "$OPT_XAVIER" = true ] && printf "  ${OK}  Xavier hook     SessionStart context check\n" || printf "  ${WARN}  Xavier hook     ${D}--with-xavier-hook${NC}\n"
     [ "$OPT_CLI_TELEMETRY" = true ] && printf "  ${OK}  CLI telemetry   hook installé → ./tools/cli-report.sh\n" || printf "  ${WARN}  CLI telemetry   ${D}--with-cli-telemetry${NC}\n"
     [ "$OPT_CWB_APP_ICON" = true ] && printf "  ${OK}  cwb-app-icon    SnapAI → native AppIcon (iOS/macOS)\n" || printf "  ${WARN}  cwb-app-icon    ${D}--with-cwb-app-icon${NC}\n"
   fi

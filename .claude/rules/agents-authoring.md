@@ -81,7 +81,7 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
 
 ## Conventions
 
-- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **57**.
+- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **58**.
   Trous individuels (historiques, ne pas réutiliser) : 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37.
   > Note : 12 n'est PAS un trou — `agents/test/` existe (agents de test).
 - **Sous-dossiers collections** (préfixes de groupe, namespace distinct des fichiers racine) :
@@ -116,7 +116,7 @@ Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opu
 
 ## Agents avec mémoire persistante (`.claude/agents/`)
 
-8 agents utilisent `memory: local` — état inter-sessions dans `~/.claude/agent-memory-local/<agent>/` :
+9 agents utilisent `memory: local` — état inter-sessions dans `~/.claude/agent-memory-local/<agent>/` :
 
 | Agent | Clé mémoire | Persiste |
 |-------|-------------|---------|
@@ -128,6 +128,7 @@ Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opu
 | **steve** | `steve_project_state` | Décisions API, plateformes cibles, signing, phases |
 | **fluke** | `fluke_project_state` | Stack web, source API, flutter vs kotlin, form factors Android, phases |
 | **tony** | `tony_user_preferences` + `tony_project_history` | Stacks préférées, tech évitées, niveau d'expérience, historique projets conseillés |
+| **xavier** | `xavier_known_projects` + `xavier_recurring_mismatches` | Index global projets connus, fingerprint comptes (GH/Vercel/email/hostname), mismatches récurrents |
 
 ## Protocoles partagés (`agents/_shared/`)
 

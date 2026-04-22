@@ -1,8 +1,8 @@
 {
-  "generated": "2026-04-21",
+  "generated": "2026-04-22",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 78,
+  "count": 79,
   "agents": [
     {
       "name": "blackemperor",
@@ -756,6 +756,27 @@
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:task-runner or \"task-runner\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "xavier",
+      "file": "agents/session/57-xavier.md",
+      "category": "session",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Professeur Xavier — vérificateur de contexte de travail. S'assure qu'on est sur le bon projet, avec les bons comptes (GitHub, Vercel, Notion, email, machine). Lit/écrit une carte `.claude/xavier.md` par projet + garde un index global dans sa mémoire locale. Invoquer : en début de session, après changement de machine, ou si Claude \"s'emmêle les pédales\" entre plusieurs projets. Mode `check` par défaut ; `init` pour créer la carte ; `update` pour rafraîchir.",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:xavier or \"xavier\" or \"professeur xavier\" or \"context check\" or \"check contexte\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

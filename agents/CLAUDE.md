@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this directory.
 
 ## Overview
 
-78 specialized AI agent definitions for the ulk toolkit. Each agent is a Markdown file with YAML frontmatter defining a focused, autonomous sub-agent for Claude Code.
+79 specialized AI agent definitions for the ulk toolkit. Each agent is a Markdown file with YAML frontmatter defining a focused, autonomous sub-agent for Claude Code.
 
 ## Agent Definition Structure
 
