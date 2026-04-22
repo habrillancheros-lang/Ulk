@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Pre-commit hook: shellcheck on staged .sh files
+# Install: cp .hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# (./install.sh installs this automatically)
+
+set -euo pipefail
+
+STAGED_SH=$(git diff --cached --name-only --diff-filter=ACMR | grep '\.sh$' || true)
+
+[ -z "$STAGED_SH" ] && exit 0
+
+if ! command -v shellcheck >/dev/null 2>&1; then
+  echo "⚠️  shellcheck non installé — vérification ignorée."
+  echo "   Installe-le : brew install shellcheck"
+  exit 0
+fi
+
+echo "🔍 shellcheck — vérification des scripts stagés..."
+FAILED=0
+while IFS= read -r file; do
+  if ! shellcheck --severity=warning "$file"; then
+    FAILED=1
+  fi
+done <<< "$STAGED_SH"
+
+if [ "$FAILED" -ne 0 ]; then
+  echo ""
+  echo "❌ shellcheck a détecté des erreurs. Corrige-les avant de commiter."
+  echo "   Pour ignorer une règle ponctuellement : # shellcheck disable=SC2034"
+  exit 1
+fi
+
+echo "✅ shellcheck OK"

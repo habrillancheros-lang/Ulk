@@ -71,9 +71,9 @@ OPT_NOTHING=false
 OPT_OBSIDIAN=false
 OPT_FIGMA_MCP=false
 OPT_STITCH_MCP=false
-OPT_CLAUDE_DESIGN=false
 OPT_CAVEMAN=false
 OPT_CLI_TELEMETRY=false
+OPT_CWB_APP_ICON=false
 OPT_DRY=false
 OPT_NO_INTERACTIVE=false
 OPT_WIZARD_DONE=false
@@ -92,7 +92,6 @@ while [ $# -gt 0 ]; do
     --with-obsidian-skills) OPT_OBSIDIAN=true ;;
     --with-figma-mcp)           OPT_FIGMA_MCP=true ;;
     --with-stitch-mcp)          OPT_STITCH_MCP=true ;;
-    --with-claude-design-skills) OPT_CLAUDE_DESIGN=true ;;
     --with-caveman-skill)        OPT_CAVEMAN=true ;;
     --with-cwb-app-icon)         OPT_CWB_APP_ICON=true ;;
     --with-cli-telemetry)        OPT_CLI_TELEMETRY=true ;;
@@ -124,6 +123,8 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+# Export vars used in sourced install/*.sh files (shellcheck can't follow sources)
+export DEPS_DIR OPT_IMPACT
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
@@ -539,7 +540,8 @@ cmd_install() {
   if [ -d "$SCRIPT_DIR/.claude/agents" ]; then
     for f in "$SCRIPT_DIR/.claude/agents"/*.md; do
       [ -f "$f" ] || continue
-      local dest="$AGENTS_DIR/ulk-$(basename "$f")"
+      local dest
+      dest="$AGENTS_DIR/ulk-$(basename "$f")"
       { [ -e "$dest" ] || [ -L "$dest" ]; } && run rm -f "$dest"
       run cp "$f" "$dest"
       n_agents=$((n_agents + 1))
@@ -803,6 +805,13 @@ cmd_install() {
     printf "  ${C}/ulk:bruce${NC}  —  commencez ici\n"
   fi
   echo
+
+  # ── Git hooks ─────────────────────────────────────────────────────────────────
+  if [ -d "$SCRIPT_DIR/.git" ] && [ -f "$SCRIPT_DIR/.hooks/pre-commit" ]; then
+    cp "$SCRIPT_DIR/.hooks/pre-commit" "$SCRIPT_DIR/.git/hooks/pre-commit"
+    chmod +x "$SCRIPT_DIR/.git/hooks/pre-commit"
+    _step_ok "Git hooks" "pre-commit shellcheck installé"
+  fi
 
   # ── Post-install CLI hint ─────────────────────────────────────────────────────
   local registry="$SCRIPT_DIR/tools/cli-registry.json"

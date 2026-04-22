@@ -18,6 +18,16 @@ extends:
 
 # CI Guard (54)
 
+## Outils
+
+### CLI (prioritaire)
+- `gh` : gestion GitHub (run list/view, pr create, issue create, secret set)
+
+### Vérification
+Avant d'utiliser un outil externe, toujours :
+1. `command -v <tool>` pour vérifier la présence
+2. Si absent, informer l'utilisateur et proposer l'alternative manuelle
+
 > **Références** : `_shared/routines-protocol.md` · `_shared/base-rules.md`  
 > **Trigger GitHub** : `check_suite.completed` (conclusion: failure) · `workflow_run.completed` (conclusion: failure)
 

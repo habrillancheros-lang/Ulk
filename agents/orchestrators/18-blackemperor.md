@@ -93,20 +93,22 @@ Audit exhaustif d'un repository.
 ### Workflow
 
 1. **Phase 1 (SEQ)**: `spec-writer` → docs/spec.md
-2. **Phase 2 (PARALLEL)**: `code-auditor` + `perf-auditor` + `a11y-auditor`
+2. **Phase 2 (PARALLEL)**: `code-auditor` + `perf-auditor` + `a11y-auditor` + `ed209` (sécurité)
 3. **Phase 3 (SEQ)**: Consolidation → `todo-generator`
 4. **Phase 3.5 (SEQ)**: `claude-md-optimizer` → audit CLAUDE.md (score, optimisations)
 5. **Phase 4**: Rapport `docs/reports/audit-summary-YYYYMMDD.md`
 
+> **Note ED-209** : tourne en sous-agent isolé (Task tool), son rapport remonte dans `docs/audits/ed209-YYYYMMDD.md`. Seul le résumé (score + blockers) est intégré au rapport consolidé Phase 4 — le contexte principal n'absorbe pas les 50-100K tokens de l'audit complet.
+
 ### Output
 
-| Métrique | Score |
-|----------|-------|
-| Code | X/10 |
-| Performance | X/10 |
-| Accessibilité | X/10 |
-| Sécurité | X/10 |
-| CLAUDE.md | X/10 |
+| Métrique | Score | Source |
+|----------|-------|--------|
+| Code | X/10 | code-auditor (05) |
+| Performance | X/10 | perf-auditor (07) |
+| Accessibilité | X/10 | a11y-auditor (06) |
+| Sécurité | X/10 | **ed209 (52)** — 10 axes OWASP |
+| CLAUDE.md | X/10 | claude-md-optimizer (42) |
 
 ---
 
@@ -147,7 +149,7 @@ Checklist complète avant release avec verdict GO/NO-GO.
 
 1. **Phase 1 (SEQ)**: Détection contexte (si docs/spec.md existe, skip spec-writer)
 2. **Phase 2 (PARALLEL)**:
-   - `code-auditor` + `perf-auditor` + `a11y-auditor` (audits full codebase)
+   - `code-auditor` + `perf-auditor` + `a11y-auditor` + `ed209` (audits full codebase)
    - `/pr-review-toolkit:review-pr all parallel` (review diff/PR — bugs, types, tests, erreurs silencieuses)
 3. **Phase 3 (SEQ)**: `robocop` si blockers → tests
 4. **Phase 4 (SEQ)**: Vérification docs (CHANGELOG, version)
@@ -155,14 +157,15 @@ Checklist complète avant release avec verdict GO/NO-GO.
 6. **Phase 6**: Verdict GO/NO-GO
 
 > **Distinction** : les audits (Phase 2a) analysent le codebase entier ; `/pr-review-toolkit:review-pr` (Phase 2b) analyse le diff des changements récents. Les deux sont complémentaires.
+> **Note ED-209** : tourne en sous-agent isolé (Task tool) → rapport dans `docs/audits/ed209-YYYYMMDD.md`. Seuls les blockers CRITIQUE remontent dans le verdict GO/NO-GO.
 
 ### Critères GO/NO-GO
 
 | Verdict | Conditions |
 |---------|------------|
-| ✅ GO | Build pass, tests critiques pass, 0 blocker sécurité |
-| ⚠️ WARNINGS | Tests > 95%, perf légèrement hors target |
-| ❌ NO-GO | Build fail, tests critiques fail, blockers sécurité |
+| ✅ GO | Build pass, tests critiques pass, 0 blocker sécurité (ED-209 CRITIQUE = 0) |
+| ⚠️ WARNINGS | Tests > 95%, perf légèrement hors target, findings sécurité HAUTE uniquement |
+| ❌ NO-GO | Build fail, tests critiques fail, ≥1 blocker sécurité ED-209 CRITIQUE |
 
 ---
 
@@ -478,6 +481,7 @@ Agents indépendants lancés en parallèle :
 | code-auditor (05) | audit, legacy, release |
 | a11y-auditor (06) | audit, release |
 | perf-auditor (07) | audit, legacy, release |
+| ed209 (52) | audit, release |
 | robocop (11) | legacy, release, ship |
 | documentalist (13) | ship |
 | `/simplify` (natif) | legacy, ship |
