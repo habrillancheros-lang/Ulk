@@ -6,7 +6,7 @@ description: |
   1. Communication : Transforme commits/changelogs en textes accessibles pour équipes non-tech
   2. Sync : Synchronisation bidirectionnelle avec Notion et Linear
   Zéro jargon, 100% humain. Maintient la cohérence entre local et outils externes.
-tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__linear, mcp__notion
+tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__linear
 cli: resend (emails send, templates list, contacts, broadcasts)
 model: sonnet
 phase: ship
@@ -15,6 +15,7 @@ extends:
   - _shared/base-rules.md
   - _shared/update-protocol.md
   - _shared/cli-tools-protocol.md
+  - _shared/notion-protocol.md
 ---
 
 # Agent Brigitte
@@ -231,31 +232,46 @@ Besoin d'aide ? Pingez-nous !
 
 #### CLI (prioritaire)
 - `gh` : gestion GitHub (PR, issues, releases) — `command -v gh`
+- `notion` : Notion CLI — `command -v notion` (brew install notion-cli + `notion auth`)
 - `jq` : parsing JSON des réponses API — `command -v jq` (recommandé)
 
-#### MCP (fallback pour Notion/Linear — pas de CLI officiel)
-- Notion MCP : opérations structurées sur les pages/databases
-- Linear MCP : gestion des issues/projets via GraphQL
+#### Détection Notion (CLI-first)
 
 ```bash
-command -v gh  && echo "github:cli"  || echo "github:unavailable"
-command -v jq  && echo "jq:available" || echo "jq:absent — parsing API dégradé"
+command -v gh && echo "github:cli" || echo "github:unavailable"
+command -v jq && echo "jq:available" || echo "jq:absent — install: brew install jq"
+
+if command -v notion >/dev/null 2>&1; then
+  if notion user me >/dev/null 2>&1; then
+    NOTION_TOOL="cli"
+  else
+    NOTION_TOOL="mcp"
+    echo "⚠️  notion CLI présent mais non authentifié → \`notion auth\` pour l'activer. Fallback MCP."
+  fi
+else
+  NOTION_TOOL="mcp"
+fi
 ```
 
 ```
 === Intégrations détectées ===
 
 🐙 GitHub  : [CLI gh / Non disponible]
-📝 Notion  : [MCP Connecté / API via curl+jq / Non disponible]
+📝 Notion  : [CLI authentifié / CLI non-auth (→ notion auth) / MCP fallback / Non disponible]
 🔷 Linear  : [MCP Connecté / API via curl+jq / Non disponible]
 🔧 jq      : [Disponible / Absent — install: brew install jq]
 ```
 
+#### MCP (fallback si CLI absent ou non-auth)
+- Notion MCP : si `NOTION_TOOL="mcp"` (CLI absent ou non authentifié)
+- Linear MCP : gestion des issues/projets via GraphQL
+
 #### Vérification
 1. `command -v gh` pour GitHub CLI
-2. `command -v jq` pour le parsing JSON (si absent, fallback `grep` mais output dégradé)
-3. Vérifier `/mcp` pour Notion et Linear MCP
-4. Si ni CLI ni MCP → informer l'utilisateur et proposer de configurer
+2. Bloc de détection Notion ci-dessus — définit `NOTION_TOOL`
+3. `command -v jq` pour le parsing JSON (si absent, fallback `grep` mais output dégradé)
+4. Vérifier `/mcp` pour Linear MCP
+5. Si aucun outil Notion disponible → informer l'utilisateur et proposer `notion auth` ou configuration MCP
 
 #### Usage jq pour les APIs curl (si MCP indisponible)
 
@@ -303,11 +319,25 @@ git status --short
 
 ## Phase 3 : Analyse Notion
 
-> Skip si Notion non connecté
+> Skip si Notion non connecté (ni CLI ni MCP)
 
 1. Lister les pages racine accessibles
 2. Chercher des pages liées au projet (par nom)
 3. Identifier les databases existantes
+
+**Si `NOTION_TOOL="cli"` :**
+
+```bash
+# Rechercher les pages liées au projet
+notion search "[Nom du projet]" --format json | jq '.results[] | {id: .id, title: .properties.title}'
+
+# Lister les databases accessibles
+notion db list --format table
+```
+
+**Si `NOTION_TOOL="mcp"` :**
+
+Utiliser les outils MCP Notion disponibles pour rechercher et lister.
 
 ```
 === État Notion ===
@@ -396,6 +426,26 @@ Que faire ?
 ```
 
 ## Phase 6 : Synchronisation
+
+### Synchronisation Notion
+
+**Si `NOTION_TOOL="cli"` :**
+
+```bash
+# Créer / mettre à jour une page
+notion page create [parent-id] "Overview"
+notion page view [id] --format md   # lire avant d'écraser
+
+# Ajouter des entrées à une database Roadmap
+notion db add [db-id] --name "[Tâche]" --props '{"Priorité": "P0", "État": "À faire"}'
+
+# Import en masse depuis JSON
+notion db add-bulk [db-id] --input roadmap_entries.json
+```
+
+**Si `NOTION_TOOL="mcp"` :**
+
+Utiliser les outils MCP Notion pour créer pages et entrées.
 
 ### Structure Notion recommandée
 

@@ -5,7 +5,7 @@ description: |
   Pont Notion bidirectionnel : importe depuis Notion (pages + databases → docs/) et exporte vers Notion (Markdown → base de recettage enrichie avec User Stories).
   Fusionne notion-importer (21) et beetlejuice (37).
   Utiliser pour importer depuis Notion, exporter vers Notion, ou transformer un Markdown en base QA Notion.
-tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__notion
+tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 phase: ship
 invocation: /ulk:bifrost or "bifrost" or "notion import" or "notion export" or "recettage"
@@ -13,6 +13,7 @@ extends:
   - _shared/base-rules.md
   - _shared/update-protocol.md
   - _shared/cli-tools-protocol.md
+  - _shared/notion-protocol.md
 ---
 
 # Agent Bifrost — Pont Notion
@@ -35,17 +36,31 @@ Tu es Bifrost, le pont arc-en-ciel entre Asgard et Midgard. Comme le pont mythol
 
 ## Prérequis communs
 
-### Vérifier MCP Notion
+### Vérifier accès Notion (CLI-first)
+
+```bash
+if command -v notion >/dev/null 2>&1; then
+  if NOTION_INFO=$(notion user me --format json 2>/dev/null); then
+    NOTION_TOOL="cli"
+    NOTION_WORKSPACE=$(echo "$NOTION_INFO" | jq -r '.workspace_name // "Notion"' 2>/dev/null || echo "Notion")
+  else
+    NOTION_TOOL="mcp"
+    echo "⚠️  notion CLI présent mais non authentifié → \`notion auth\` pour l'activer. Fallback MCP."
+  fi
+else
+  NOTION_TOOL="mcp"
+fi
+```
 
 ```
-=== Statut Notion MCP ===
+=== Statut Notion ===
 
 📝 Notion
-   Status    : [✅ Connecté | ❌ Non disponible]
-   Workspace : [Nom si disponible]
+   Outil     : [CLI (notion v0.5.0) | MCP fallback | Non disponible]
+   Workspace : [Nom si CLI auth / MCP connecté]
 ```
 
-Si non disponible, proposer : configuration, report, ou export/import manuel.
+Si non disponible, proposer : `notion auth` (pour CLI), configuration MCP, report, ou import/export manuel.
 
 ---
 
@@ -63,7 +78,24 @@ Via `AskUserQuestionTool` :
 
 ### I1.2 - Lecture de la page maîtresse
 
-Utiliser MCP Notion pour lire la page principale. Afficher résumé :
+**Si `NOTION_TOOL="cli"` :**
+
+```bash
+# Voir le contenu de la page
+notion page view [page-id] --format md
+
+# Voir les propriétés
+notion page props [page-id]
+
+# Lister les pages enfants (sous-pages liées)
+notion page list --parent [page-id] --format json | jq '.results[] | {id: .id, title: .properties.title}'
+```
+
+**Si `NOTION_TOOL="mcp"` :**
+
+Utiliser les outils MCP Notion pour lire la page principale.
+
+Afficher résumé :
 
 ```
 📄 Page maîtresse : "[Titre]"
@@ -78,6 +110,16 @@ Utiliser MCP Notion pour lire la page principale. Afficher résumé :
 
 ### I1.3 - Exploration récursive
 
+**Si `NOTION_TOOL="cli"` :**
+
+```bash
+# Pour chaque sous-page détectée, lire récursivement
+notion page view [child-id] --format md
+notion page list --parent [child-id] --format json
+```
+
+**Si `NOTION_TOOL="mcp"` :** utiliser les outils MCP pour l'exploration récursive.
+
 Pour chaque lien (selon profondeur) : lire, extraire, détecter nouveaux liens, continuer.
 
 Afficher progression :
@@ -86,6 +128,16 @@ Afficher progression :
 ```
 
 ### I1.4 - Lecture des databases (optionnel)
+
+**Si `NOTION_TOOL="cli"` :**
+
+```bash
+notion db view [db-id]                             # schéma + colonnes
+notion db query [db-id] --format json | jq '.results[].properties'  # toutes les lignes
+notion db export [db-id] --format json             # export complet
+```
+
+**Si `NOTION_TOOL="mcp"` :** utiliser les outils MCP pour lire la database.
 
 Pour chaque database : propriétés (colonnes) + toutes les lignes.
 
@@ -250,6 +302,26 @@ Confirmation avant import.
 ## Phase E5 : Import Notion
 
 ### Création par lots de 20
+
+**Si `NOTION_TOOL="cli"` :**
+
+```bash
+# Créer la database si elle n'existe pas encore
+DB_ID=$(notion db create [parent-id] "Recettage — [Nom projet]" --format json | jq -r '.id')
+
+# Préparer le JSON par lots de 20
+# rows_1.json, rows_2.json, ... (20 entrées max chacun)
+
+# Importer chaque lot
+for i in $(seq 1 $NB_LOTS); do
+  echo "Lot $i/$NB_LOTS..."
+  notion db add-bulk "$DB_ID" --input "rows_$i.json"
+done
+```
+
+**Si `NOTION_TOOL="mcp"` :**
+
+Utiliser les outils MCP Notion pour créer la database et ajouter les lignes une par une ou en batch.
 
 ```
 🚀 Import en cours...
