@@ -30,7 +30,7 @@ Orchestrateur multi-mode qui lance des workflows complets selon le besoin.
 
 ### MCP (fallback si CLI absent)
 - Figma MCP : extraction design tokens (pas de CLI complet disponible)
-- Notion MCP : opérations structurées (pas de CLI officiel)
+- Notion CLI : `notion` (`brew install notion-cli` + `notion auth`) — fallback MCP si absent — voir `_shared/notion-protocol.md`
 - Linear MCP : opérations GraphQL (pas de CLI officiel)
 
 ### Vérification

@@ -869,8 +869,7 @@
         "Glob",
         "Bash",
         "Write",
-        "AskUserQuestionTool",
-        "mcp__notion"
+        "AskUserQuestionTool"
       ],
       "invocation": "/ulk:bifrost or \"bifrost\" or \"notion import\" or \"notion export\" or \"recettage\"",
       "triggers": null,
@@ -894,8 +893,7 @@
         "Bash",
         "Write",
         "AskUserQuestionTool",
-        "mcp__linear",
-        "mcp__notion"
+        "mcp__linear"
       ],
       "invocation": "/ulk:brigitte or \"brigitte\" or \"sync\" or \"sync notion\" or \"sync linear\"",
       "triggers": null,

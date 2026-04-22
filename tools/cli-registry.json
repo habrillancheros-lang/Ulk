@@ -183,22 +183,30 @@
     },
     {
       "id": "notion",
-      "name": "Notion API Key",
-      "command": null,
-      "check": "test -n \"$NOTION_API_KEY\"",
-      "check_type": "config",
+      "name": "Notion CLI",
+      "command": "notion",
+      "check": "notion --version",
+      "check_type": "command",
       "install": {
-        "note": "Export NOTION_API_KEY dans .zshrc/.bashrc. Pas de CLI officiel."
+        "macos": "brew install notion-cli",
+        "note": "Puis `notion auth` pour l'authentification OAuth. CLI tiers (notion-cli v0.5.0+)."
       },
       "replaces_mcp": "notion-mcp",
       "required_by": [
         "brigitte",
         "bifrost"
       ],
-      "priority": "optional",
+      "priority": "recommended",
       "category": "project-management",
       "fallback": "mcp",
-      "fallback_reason": "Pas de CLI officiel. Le MCP Notion reste plus pratique pour les opérations structurées."
+      "fallback_reason": "CLI non authentifié ou absent → fallback MCP automatique. Voir agents/_shared/notion-protocol.md.",
+      "examples": [
+        "notion search \"roadmap\" --format json",
+        "notion page view [id] --format md",
+        "notion db query [id] --format json | jq '.results[].properties'",
+        "notion db add [db-id] --name \"Tâche #001\"",
+        "notion db add-bulk [db-id] --input rows.json"
+      ]
     },
     {
       "id": "jq",

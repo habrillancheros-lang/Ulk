@@ -57,7 +57,7 @@ Pour chaque MCP server :
    - GitHub MCP → `gh` CLI
    - Neon MCP → `neonctl` CLI  
    - Vercel MCP → `vercel` CLI
-   - Notion MCP → pas de CLI viable (garder)
+   - Notion MCP → CLI `notion` disponible (brew install notion-cli) — recommander migration CLI si MCP chargé
    - Linear MCP → pas de CLI viable (garder)
 3. Croiser avec la liste des tools appelés dans `/context` — si le server est chargé mais aucun outil appelé → **IDLE**
 4. Repérer les doublons (deux servers avec capacités similaires)

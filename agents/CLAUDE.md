@@ -67,7 +67,8 @@ Policy (ULK-072): an agent must not stay in `specials/` for more than 2 versions
 - **Task**: launching sub-agents
 - **AskUserQuestionTool**: interactive input
 - **mcp__linear__***: Linear API (brigitte)
-- **mcp__notion__***: Notion API (brigitte, bifrost)
+- **notion CLI** (prioritaire): `brew install notion-cli` + `notion auth` — brigitte, bifrost — voir `_shared/notion-protocol.md`
+- **mcp__notion__***: Notion API (fallback si CLI absent ou non-auth)
 
 ## Model Distribution
 
@@ -101,7 +102,7 @@ Never hardcode model versions — use aliases `opus` / `sonnet` only.
 
 ## Configuration
 
-MCP servers: configure in global Claude settings for Linear/Notion sync.
+MCP servers: configure in global Claude settings for Linear sync. Notion: CLI-first (`notion-cli`), MCP en fallback.
 Agent Teams: requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`.
 
 ## Notes

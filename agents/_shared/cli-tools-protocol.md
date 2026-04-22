@@ -18,8 +18,12 @@ Avant d'utiliser un outil, vérifier sa disponibilité :
 
 ## Outils MCP maintenus (pas de CLI viable)
 - **Figma** : MCP requis (pas de CLI pour lire les nodes/tokens)
-- **Notion** : MCP préféré (API REST possible mais verbose)
 - **Linear** : MCP préféré (API GraphQL possible mais verbose)
+
+## Notion — CLI-first
+
+- **CLI** : `notion` (`brew install notion-cli` + `notion auth`) — prioritaire
+- **Fallback MCP** : si CLI absent ou non authentifié — voir `_shared/notion-protocol.md`
 
 ## LLM local (macOS uniquement)
 - **apfel** : CLI Apple Intelligence — deleguer les micro-taches (extraction, classification, resume) a Apple Intelligence au lieu de consommer des tokens Claude. Gratuit, local, ~1-3s. Voir `_shared/apfel-protocol.md`. Install : `brew install Arthur-Ficial/tap/apfel`

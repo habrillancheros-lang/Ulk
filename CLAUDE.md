@@ -64,7 +64,7 @@ Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skil
 
 Key CLIs: `gh` (GitHub), `vercel` (deploy), `neonctl` (DB), `gws` (Google), `resend` (email).
 LLM-local: `apfel` **(optionnel, macOS 26+ Apple Silicon)** — delegue les micro-taches a Apple Intelligence (gratuit, local, 0 tokens Claude). Install : `brew install Arthur-Ficial/tap/apfel`. Protocole : `agents/_shared/apfel-protocol.md`. 10 agents l'utilisent si present ; fallback Claude automatique si absent. Log : `docs/apfel-report.md`.
-MCP-only: Figma, Notion, Linear (no viable CLI).
+MCP-only: Figma, Linear (no viable CLI). Notion: CLI-first (`notion` via `brew install notion-cli` + `notion auth`) — fallback MCP. Protocole: `agents/_shared/notion-protocol.md`.
 
 Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/` · `swift-*/` · `flutter-*/`
 
