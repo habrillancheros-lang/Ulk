@@ -5,7 +5,7 @@ agent: happy (mobile/49) + steve (mobile/27)
 phase: build
 duration: ~4 h
 complexity: avancée
-updated: 2026-04-14
+updated: 2026-04-22
 ---
 
 # Créer une app iOS native depuis une API avec Happy et Steve
