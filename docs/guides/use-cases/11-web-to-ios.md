@@ -28,6 +28,7 @@ Vous avez un produit web et vous voulez offrir une première-classe expérience 
 - macOS deployment target: 13.0+ (optionnel)
 - watchOS deployment target: 10.0+ (optionnel)
 - Developer certificate + App Store Connect access
+- Optionnel (icône IA) : `npm i -g @code-with-beto/snapai mobicon-cli` + clé OpenAI + skill installée via `./install.sh --with-cwb-app-icon`
 
 ### Ecosystem Prerequisites
 - Happy génère `docs/api/` (source de vérité)
@@ -296,6 +297,7 @@ enum APIError: Error {
 - **Variante A : GraphQL au lieu de REST** — Happy peut concevoir une API GraphQL, Steve l'implémente avec Apollo iOS
 - **Variante B : Offline-first sync** — Happy conçoit sync strategy (optimistic updates, conflict resolution), Steve l'implémente avec SwiftData
 - **Variante C : Multiple platforms** — Steve crée starter kits parallèles pour iOS + macOS + watchOS + tvOS depuis la même `docs/api/`
+- **Variante D : Icône générée par IA** — après le starter kit, invoquer `/cwb-app-icon` (skill opt-in) pour générer `AppIcon.appiconset` via SnapAI (DALL-E, ~$0.04) + redimensionnement mobicon multi-platform + dossier `.icon/` iOS 26 Liquid Glass
 
 ## Agents enchaînés
 
@@ -336,4 +338,5 @@ Après déploiement iOS, Fluke (48) réutilise la même `docs/api/` pour Android
 - `agents/mobile/49-happy.md` — Documentation Happy (API design)
 - `agents/mobile/27-steve.md` — Documentation Steve (iOS implementation)
 - `agents/_shared/mobile-protocol.md` — Protocole mobile complet
+- `community-skills/cwb-app-icon/SKILL.md` — Skill icône IA (SnapAI → AppIcon natif, opt-in)
 - App Store Connect : https://appstoreconnect.apple.com — Developer dashboard
