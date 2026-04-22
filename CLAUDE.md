@@ -42,6 +42,7 @@ node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (au
 ./install.sh --with-nothing-design        # + skill Nothing design system (dominikmartn)
 ./install.sh --with-memory-loop           # + hooks memory loop
 ./install.sh --with-cli-telemetry         # + hook CLI usage tracking → ./tools/cli-report.sh
+./install.sh --with-cwb-app-icon          # + skill cwb-app-icon (SnapAI → AppIcon natif iOS/macOS, requiert clé OpenAI)
 ./install.sh --dry-run                    # Simuler sans modifier
 ```
 
@@ -52,7 +53,9 @@ Swift (7) : SwiftUI Pro, SwiftData Pro, Concurrency Pro, Testing Pro, iOS A11y, 
 Flutter (2) : Flutter Tester, OWASP Mobile Security — installés sous `~/.claude/skills/flutter-*/`
 context-audit (1) : `/context-audit` — health score 0-100, détecte token waste (MCP inutiles · CLAUDE.md bloaté · skills surdimensionnées · settings manquants) — installé sous `~/.claude/skills/context-audit/`
 
-Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior) · `community-skills/nothing/` (dominikmartn, MIT) · `community-skills/context-audit/` (Vesely/skills)
+cwb-app-icon (1, opt-in) : `/cwb-app-icon` — génère AppIcon.appiconset natif via SnapAI (IA, ~$0.04) + mobicon · iOS 26 Liquid Glass · macOS/watchOS · installé sous `~/.claude/skills/cwb-app-icon/` via `--with-cwb-app-icon`
+
+Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior) · `community-skills/nothing/` (dominikmartn, MIT) · `community-skills/context-audit/` (Vesely/skills) · `community-skills/cwb-app-icon/` (Code with Beto, MIT — adapté natif par ulk)
 
 ## CLI Tools
 
