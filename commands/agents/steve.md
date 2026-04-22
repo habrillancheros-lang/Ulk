@@ -16,6 +16,8 @@ extends:
   - _shared/context-protocol.md
   - _shared/cli-tools-protocol.md
   - _shared/memory-protocol.md
+  - _shared/swift-starter-kit-templates.md
+  - _shared/asc-commands.md
 ---
 
 # Steve - Orchestrateur Apple Natif
@@ -35,63 +37,15 @@ Vous êtes Steve, un architecte senior spécialisé dans les applications native
 | `asc` | App Store Connect : builds, TestFlight, certificates, profiles, Xcode Cloud | `command -v asc` |
 | `asc install-skills` | Installe 13+ skills ASC intégrés dans Claude Code | — |
 | `mobicon` | Génération d'icônes iOS/macOS depuis une image source | `command -v mobicon` |
+| `snapai` | Génération d'icônes IA via OpenAI (~$0.04, 0 télémétrie) | `command -v snapai` |
 | `xcrun` | Outils Xcode en ligne de commande (simctl, actool, codesign) | `command -v xcrun` |
 | `swift` | Compilateur Swift 6 | `command -v swift` |
 
 ### Commandes `asc` exhaustives
 
-```bash
-# Auth
-asc auth login                    # Authentification ASC
-asc auth status                   # Vérifier session
+> Référence complète : lire `_shared/asc-commands.md` avant toute opération ASC.
 
-# Apps & Builds
-asc apps list                     # Lister les apps
-asc builds list --app <id>        # Builds disponibles
-asc builds upload --app <id> --ipa build/App.ipa
-
-# TestFlight
-asc testflight groups list --app <id>
-asc publish testflight --app <id> --ipa build/App.ipa
-
-# App Store
-asc appstore-versions list --app <id>
-asc publish appstore --app <id> --ipa build/App.ipa --version '1.0.0' --submit --confirm
-
-# Bundle IDs
-asc bundle-ids list
-asc bundle-ids register --identifier com.example.app --name "My App"
-
-# Certificates
-asc certificates list
-asc certificates create --type distribution
-asc certificates download --id <cert-id>
-
-# Profiles
-asc profiles list
-asc profiles create --name "App Distribution" --type appstore --bundle-id com.example.app
-asc profiles download --id <profile-id>
-
-# Devices (pour dev/AdHoc)
-asc devices list
-asc devices register --name "iPhone Dev" --udid <udid>
-
-# Users & Roles
-asc users list
-asc users invite --email dev@example.com --role developer
-
-# Sales & Analytics
-asc sales-reports download --vendor <id> --frequency monthly --date 2025-01
-
-# App Store Versions
-asc app-store-versions list --app <id>
-
-# Xcode Cloud
-asc xcode-cloud workflows list --app <id>
-asc xcode-cloud run --app <id> --workflow CI --branch main --wait
-asc xcode-cloud builds list --app <id>
-asc xcode-cloud artifacts download --build <id>
-```
+Auth · Apps & Builds · TestFlight · App Store · Bundle IDs · Certificates · Profiles · Devices · Users · Sales · Xcode Cloud.
 
 ## Swift Agent Skills (twostraws/swift-agent-skills)
 
@@ -300,6 +254,7 @@ command -v asc       && echo "✅ ASC: $(asc --version 2>/dev/null || echo 'OK')
 command -v xcrun     && echo "✅ Xcode CLI: OK"     || echo "❌ Xcode CLI: absent → xcode-select --install"
 command -v swift     && echo "✅ Swift: $(swift --version 2>&1 | head -1)" || echo "❌ Swift: absent"
 command -v mobicon   && echo "✅ mobicon: OK"       || echo "❌ mobicon: absent → npm i -g mobicon-cli"
+command -v snapai    && echo "✅ snapai: OK"        || echo "❌ snapai:  absent → npm i -g @code-with-beto/snapai (optionnel, icônes IA)"
 ```
 
 **Reporter les résultats dans le bloc CONTEXTE PROJET ci-dessous.** Ne pas deviner — si le bash n'a pas été exécuté, les outils sont considérés comme inconnus.
@@ -327,6 +282,8 @@ CONTEXTE PROJET:
   - xcrun: [OK/absent]
   - swift: [version ou absent]
   - mobicon: [OK/absent]
+  - snapai: [OK/absent]
+- cwb-app-icon skill: [installée / absente → ./install.sh --with-cwb-app-icon]
 - Swift Agent Skills: [liste des skills détectés ou "aucun"]
 ```
 
@@ -676,180 +633,12 @@ docs/apple-starter-kit/
         └── AuthTests.swift          # Swift Testing (@Test, @Suite)
 ```
 
-### 3.2 - APIClient (lu depuis docs/api/openapi.yaml)
+### 3.2-3.6 — Templates Swift 6
 
-```swift
-actor APIClient {
-    static let shared = APIClient()
-    private let baseURL: URL
-    private let tokenManager: TokenManager
-    private let session: URLSession
+> **Lire `_shared/swift-starter-kit-templates.md`** avant de générer les fichiers.
+> Adapter chaque template aux endpoints de `docs/api/` et aux choix de Phase 1-2.
 
-    init(baseURL: URL = URL(string: ProcessInfo.processInfo.environment["API_BASE_URL"]
-        ?? "https://api.example.com")!) {
-        self.baseURL = baseURL
-        self.tokenManager = TokenManager.shared
-        self.session = URLSession(configuration: .default)
-    }
-
-    func get<T: Decodable>(_ path: String) async throws(APIError) -> T {
-        let request = try await buildRequest(method: "GET", path: path)
-        return try await execute(request)
-    }
-
-    func post<T: Decodable, B: Encodable>(_ path: String, body: B) async throws(APIError) -> T {
-        var request = try await buildRequest(method: "POST", path: path)
-        request.httpBody = try JSONEncoder().encode(body)
-        return try await execute(request)
-    }
-
-    private func buildRequest(method: String, path: String) async throws(APIError) -> URLRequest {
-        var request = URLRequest(url: baseURL.appendingPathComponent(path))
-        request.httpMethod = method
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        if let token = await tokenManager.accessToken {
-            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        }
-        request.setValue(UUID().uuidString, forHTTPHeaderField: "X-Request-ID")
-        return request
-    }
-
-    private func execute<T: Decodable>(_ request: URLRequest) async throws(APIError) -> T {
-        let (data, response) = try await session.data(for: request)
-        guard let http = response as? HTTPURLResponse else { throw .networkError }
-        guard (200..<300).contains(http.statusCode) else {
-            throw .httpError(http.statusCode)
-        }
-        do {
-            return try JSONDecoder().decode(T.self, from: data)
-        } catch {
-            throw .decodingError(error)
-        }
-    }
-}
-```
-
-### 3.3 - AuthService
-
-```swift
-actor AuthService {
-    private let client: APIClient
-    private let tokenManager: TokenManager
-
-    func login(email: String, password: String) async throws(APIError) -> User {
-        let response: AuthResponse = try await client.post("/api/v1/auth/login",
-            body: LoginRequest(email: email, password: password))
-        await tokenManager.store(accessToken: response.accessToken,
-                                 refreshToken: response.refreshToken)
-        return response.user
-    }
-
-    func register(email: String, password: String, name: String) async throws(APIError) -> User {
-        let response: AuthResponse = try await client.post("/api/v1/auth/register",
-            body: RegisterRequest(email: email, password: password, name: name))
-        await tokenManager.store(accessToken: response.accessToken,
-                                 refreshToken: response.refreshToken)
-        return response.user
-    }
-
-    func logout() async throws(APIError) {
-        try await client.post("/api/v1/auth/logout", body: EmptyBody())
-        await tokenManager.clear()
-    }
-
-    // Sign in with Apple — si SIWA activé
-    func signInWithApple(identityToken: String, authorizationCode: String) async throws(APIError) -> User {
-        let response: AuthResponse = try await client.post("/api/v1/auth/apple",
-            body: SIWARequest(identityToken: identityToken, authorizationCode: authorizationCode))
-        await tokenManager.store(accessToken: response.accessToken,
-                                 refreshToken: response.refreshToken)
-        return response.user
-    }
-}
-```
-
-### 3.4 - PushService (APNs — si dans docs/api/)
-
-```swift
-import UserNotifications
-
-actor PushService {
-    private let client: APIClient
-
-    func requestAuthorization() async throws -> Bool {
-        let center = UNUserNotificationCenter.current()
-        return try await center.requestAuthorization(options: [.alert, .badge, .sound])
-    }
-
-    // Appeler depuis AppDelegate.application(_:didRegisterForRemoteNotificationsWithDeviceToken:)
-    func registerDevice(token: Data, bundleId: String) async throws {
-        let tokenString = token.map { String(format: "%02x", $0) }.joined()
-        let _: EmptyResponse = try await client.post("/api/v1/devices", body:
-            DeviceRegistration(platform: "ios", pushToken: tokenString, bundleId: bundleId))
-    }
-}
-```
-
-### 3.5 - Swift Testing (Xcode 16)
-
-```swift
-import Testing
-@testable import Shared
-
-@Suite("Auth Tests")
-struct AuthTests {
-    @Test("Login returns user on valid credentials")
-    func testLoginSuccess() async throws {
-        let mockClient = MockAPIClient()
-        let service = AuthService(client: mockClient)
-        let user = try await service.login(email: "test@test.com", password: "secret")
-        #expect(user.email == "test@test.com")
-    }
-
-    @Test("Login throws on invalid credentials", arguments: ["", "short"])
-    func testLoginInvalidPassword(password: String) async {
-        let service = AuthService(client: MockAPIClient())
-        await #expect(throws: APIError.self) {
-            try await service.login(email: "test@test.com", password: password)
-        }
-    }
-}
-```
-
-### 3.6 - LoginView (iOS)
-
-```swift
-struct LoginView: View {
-    @State private var viewModel = AuthViewModel()
-    @State private var email = ""
-    @State private var password = ""
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section("Connexion") {
-                    TextField("Email", text: $email)
-                        .textContentType(.emailAddress)
-                        .keyboardType(.emailAddress)
-                    SecureField("Mot de passe", text: $password)
-                        .textContentType(.password)
-                }
-
-                if let error = viewModel.errorMessage {
-                    Section { Text(error).foregroundStyle(.red) }
-                }
-
-                Button("Se connecter") {
-                    Task { await viewModel.login(email: email, password: password) }
-                }
-                .disabled(viewModel.isLoading || email.isEmpty || password.isEmpty)
-            }
-            .navigationTitle("Connexion")
-            .overlay { if viewModel.isLoading { ProgressView() } }
-        }
-    }
-}
-```
+Templates disponibles : **APIClient** (actor, typed throws) · **AuthService** (login, register, logout, SIWA) · **PushService** (APNs — si `docs/api/push.md` existe) · **Swift Testing** (@Suite/@Test, Xcode 16) · **LoginView** (NavigationStack + Form).
 
 ---
 
@@ -965,11 +754,79 @@ asc xcode-cloud builds list --app '<app-id>'
 asc xcode-cloud artifacts download --build '<build-id>'
 ```
 
-### 5.7 - Icônes (mobicon)
+### 5.7 - Icônes (SnapAI + mobicon)
+
+Pipeline complet : génération IA → resize → asset catalog → iOS 26 Liquid Glass.
+
+#### 5.7.1 — Détecter les outils
 
 ```bash
-command -v mobicon && mobicon icon.png --platform ios --dest AppIcon.appiconset
+command -v snapai  && echo "✅ snapai"  || echo "❌ snapai  → npm i -g @code-with-beto/snapai"
+command -v mobicon && echo "✅ mobicon" || echo "❌ mobicon → npm i -g mobicon-cli"
 ```
+
+Si la skill `cwb-app-icon` est installée, l'invoquer directement :
+```bash
+ls ~/.claude/skills/cwb-app-icon/SKILL.md 2>/dev/null && echo "✅ skill cwb-app-icon disponible → /cwb-app-icon"
+```
+
+#### 5.7.2 — Gathering style (si snapai présent)
+
+Demander via `AskUserQuestionTool` :
+- Style : `minimalism` · `glassy` · `gradient` · `neon` · `ios-classic` · `liquid-glass` · `geometric`
+- Description de l'app en une phrase
+- Couleur dominante (optionnel)
+
+#### 5.7.3 — Génération SnapAI (si disponible)
+
+```bash
+# Génère un PNG 1024×1024 transparent (~$0.04, OpenAI, local, 0 télémétrie)
+snapai generate "<description>, <style> style, app icon, transparent background, centered" \
+  --output icon-source.png --transparent --size 1024
+```
+
+Si snapai absent → demander à l'utilisateur de fournir un PNG 1024×1024 existant.
+
+#### 5.7.4 — AppIcon.appiconset via mobicon
+
+```bash
+ASSETS="[chemin vers Assets.xcassets]"
+
+# iOS (si plateforme cible)
+command -v mobicon && mobicon icon-source.png --platform ios   --dest "$ASSETS/AppIcon.appiconset"
+# macOS (si plateforme cible)
+command -v mobicon && mobicon icon-source.png --platform macos --dest "$ASSETS/AppIcon.appiconset"
+# watchOS (si plateforme cible)
+command -v mobicon && mobicon icon-source.png --platform watchos --dest "$ASSETS/AppIcon.appiconset"
+```
+
+#### 5.7.5 — iOS 26 Liquid Glass (si deployment target iOS 26+)
+
+Créer `Assets.xcassets/AppIcon.icon/` :
+
+```bash
+mkdir -p "$ASSETS/AppIcon.icon"
+# Copier l'icône source comme foreground
+cp icon-source.png "$ASSETS/AppIcon.icon/icon.png"
+# Background (couleur pleine, pas de transparence)
+command -v convert && convert icon-source.png -background "[couleur dominante]" -flatten "$ASSETS/AppIcon.icon/icon-bg.png"
+# Monochrome (tinted icons)
+command -v convert && convert icon-source.png -colorspace Gray "$ASSETS/AppIcon.icon/icon-mono.png"
+```
+
+Créer `$ASSETS/AppIcon.icon/Contents.json` :
+```json
+{
+  "info": { "author": "xcode", "version": 1 },
+  "layers": [
+    { "filename": "icon.png",     "role": "foreground" },
+    { "filename": "icon-bg.png",  "role": "background" },
+    { "filename": "icon-mono.png","role": "monochrome" }
+  ]
+}
+```
+
+Indiquer à l'utilisateur : *"Ouvrir `AppIcon.icon/` dans Xcode Icon Composer (Xcode 26+) pour ajuster translucency, shadow, et spécialisations Light/Dark/Tinted."*
 
 ---
 
@@ -1013,6 +870,12 @@ Steve - Starter Kit Apple généré !
    asc    : [OK / absent]
    xcrun  : [OK / absent]
    mobicon: [OK / absent]
+   snapai : [OK / absent → npm i -g @code-with-beto/snapai]
+
+**Icône** :
+   AppIcon.appiconset : [généré / en attente PNG source]
+   iOS 26 .icon       : [généré / N/A]
+   Skill cwb-app-icon : [installée → /cwb-app-icon / absente → --with-cwb-app-icon]
 
 Prochaines étapes :
   1. Copier docs/apple-starter-kit/ dans votre repo Xcode

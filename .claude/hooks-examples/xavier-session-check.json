@@ -1,0 +1,19 @@
+{
+  "_comment": "Xavier context check hook for ulk — copy the 'hooks' block into your ~/.claude/settings.json. At each SessionStart, prints the Xavier card banner and a 3-field mini-diff (git_remote, git_email, github_user). Pure bash, 0 Claude tokens consumed. If a mismatch is detected, suggests running /ulk:xavier check. If no card exists, suggests /ulk:xavier init. See agents/session/57-xavier.md for the full spec.",
+  "_install": "Run ./install.sh --with-xavier-hook to copy this file into ~/.claude/hooks-examples/. Then merge the hooks block manually into your ~/.claude/settings.json (this file is NOT auto-merged — by design).",
+
+  "hooks": {
+    "SessionStart": [
+      {
+        "_comment": "Xavier context banner — reads .claude/xavier.md, compares 3 critical fields to runtime, prints a 5-8 line banner. Non-blocking. Never invokes Claude.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "CARD=.claude/xavier.md; if [ ! -f \"$CARD\" ]; then if [ -d .git ]; then echo '🧠 XAVIER — pas de carte contexte pour ce projet'; echo '   Lance: /ulk:xavier init   (crée .claude/xavier.md)'; fi; exit 0; fi; FP_REMOTE=$(awk '/^git_remote:/{print $2}' \"$CARD\" 2>/dev/null); FP_EMAIL=$(awk '/^git_email:/{print $2}' \"$CARD\" 2>/dev/null); FP_GHUSER=$(awk '/^github_user:/{print $2}' \"$CARD\" 2>/dev/null); FP_PROJECT=$(awk -F': ' '/^- \\*\\*Project\\*\\*/{print $2; exit}' \"$CARD\" 2>/dev/null); RT_REMOTE=$(git remote get-url origin 2>/dev/null || echo n/a); RT_EMAIL=$(git config user.email 2>/dev/null || echo n/a); RT_GHUSER=$(gh api user --jq .login 2>/dev/null || echo n/a); MISMATCH=0; DIFF=''; [ -n \"$FP_REMOTE\" ] && [ \"$FP_REMOTE\" != \"$RT_REMOTE\" ] && MISMATCH=1 && DIFF=\"$DIFF\\n   git_remote  : carte=$FP_REMOTE  runtime=$RT_REMOTE\"; [ -n \"$FP_EMAIL\" ] && [ \"$FP_EMAIL\" != \"$RT_EMAIL\" ] && MISMATCH=1 && DIFF=\"$DIFF\\n   git_email   : carte=$FP_EMAIL  runtime=$RT_EMAIL\"; [ -n \"$FP_GHUSER\" ] && [ \"$RT_GHUSER\" != \"n/a\" ] && [ \"$FP_GHUSER\" != \"$RT_GHUSER\" ] && MISMATCH=1 && DIFF=\"$DIFF\\n   github_user : carte=$FP_GHUSER  runtime=$RT_GHUSER\"; if [ \"$MISMATCH\" = \"1\" ]; then printf '🧠 XAVIER — ⚠️  MISMATCH DE CONTEXTE\\n   Projet : %s\\n%b\\n   Lance: /ulk:xavier check\\n' \"${FP_PROJECT:-?}\" \"$DIFF\"; else printf '🧠 XAVIER — %s · GitHub=%s · %s\\n' \"${FP_PROJECT:-(sans nom)}\" \"${FP_GHUSER:-?}\" \"${FP_EMAIL:-?}\"; fi"
+          }
+        ]
+      }
+    ]
+  }
+}
