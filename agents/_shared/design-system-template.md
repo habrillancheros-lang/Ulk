@@ -5,98 +5,278 @@
 
 ---
 
-## 4.0 — `DESIGN.md` (racine projet — standard Stitch)
+## 4.0 — `DESIGN.md` (racine projet — format google-labs-code/design.md)
 
-Format canonique Google Stitch (mars 2026) : Markdown natif LLM, ~2-5K tokens, versionnable Git.
+Format canonique : **[design.md](https://github.com/google-labs-code/design.md)** (Google Labs Code). YAML front-matter lisible machine (tokens exacts) + corps Markdown pour le rationale. ~3-6K tokens, versionnable Git, compatible agents tiers.
+
+**Structure :**
+- `---` YAML front-matter : `name`, `colors`, `typography`, `rounded`, `spacing`, `components` (avec refs `{colors.x}`, `{typography.x}`, `{rounded.x}`, `{spacing.x}`)
+- `---` puis sections Markdown dans cet ordre canonique : **Brand & Style** · **Colors** · **Typography** · **Layout & Spacing** · **Elevation & Depth** · **Shapes** · **Components** · **Do's and Don'ts**
+
+**Conventions tokens :**
+- Couleurs : hex RGB `"#RRGGBB"` (ou `rgba(…)` pour opacites) — noms semantiques (ex : `primary`, `on-primary`, `surface`, `surface-container`, `outline`, `error`). S'inspirer du vocabulaire Material 3 quand detecte.
+- Dimensions : `px`, `rem`, `em` (ex : `16px`, `1rem`).
+- Typography : objet avec `fontFamily`, `fontSize`, `fontWeight` (string), `lineHeight`, `letterSpacing`.
+- Components : map nom → proprietes parmi `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. Refs inter-tokens : `"{colors.primary}"`, `"{typography.label-sm}"`.
 
 ```markdown
-# DESIGN.md — [Nom du design system]
+---
+name: [Nom du design system]
+colors:
+  primary: "#2563EB"
+  on-primary: "#FFFFFF"
+  primary-container: "#DBEAFE"
+  on-primary-container: "#1E3A8A"
+  secondary: "#64748B"
+  on-secondary: "#FFFFFF"
+  surface: "#FFFFFF"
+  surface-container: "#F8FAFC"
+  surface-container-high: "#F1F5F9"
+  on-surface: "#0F172A"
+  on-surface-variant: "#475569"
+  outline: "#CBD5E1"
+  outline-variant: "#E2E8F0"
+  background: "#FFFFFF"
+  on-background: "#0F172A"
+  success: "#16A34A"
+  on-success: "#FFFFFF"
+  warning: "#D97706"
+  on-warning: "#FFFFFF"
+  error: "#DC2626"
+  on-error: "#FFFFFF"
+  # Si dark mode detecte : ajouter un second fichier DESIGN.dark.md
+  # ou prefixer : dark-primary, dark-surface, etc.
+typography:
+  display-lg:
+    fontFamily: Inter
+    fontSize: 48px
+    fontWeight: "700"
+    lineHeight: 56px
+    letterSpacing: -0.02em
+  headline-lg:
+    fontFamily: Inter
+    fontSize: 32px
+    fontWeight: "600"
+    lineHeight: 40px
+    letterSpacing: -0.01em
+  headline-md:
+    fontFamily: Inter
+    fontSize: 24px
+    fontWeight: "600"
+    lineHeight: 32px
+  body-lg:
+    fontFamily: Inter
+    fontSize: 18px
+    fontWeight: "400"
+    lineHeight: 28px
+  body-md:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: "400"
+    lineHeight: 24px
+  body-sm:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: "400"
+    lineHeight: 20px
+  label-sm:
+    fontFamily: Inter
+    fontSize: 12px
+    fontWeight: "600"
+    lineHeight: 16px
+    letterSpacing: 0.05em
+  code:
+    fontFamily: "JetBrains Mono"
+    fontSize: 14px
+    fontWeight: "400"
+    lineHeight: 20px
+rounded:
+  sm: 0.25rem
+  DEFAULT: 0.5rem
+  md: 0.75rem
+  lg: 1rem
+  xl: 1.5rem
+  full: 9999px
+spacing:
+  unit: 8px
+  container-padding: 24px
+  card-gap: 16px
+  section-margin: 40px
+  xs: 4px
+  sm: 8px
+  md: 16px
+  lg: 24px
+  xl: 32px
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.md}"
+    height: 40px
+    padding: 0 16px
+  button-secondary:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.md}"
+    height: 40px
+    padding: 0 16px
+  button-ghost:
+    backgroundColor: transparent
+    textColor: "{colors.primary}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.md}"
+    height: 40px
+    padding: 0 12px
+  button-danger:
+    backgroundColor: "{colors.error}"
+    textColor: "{colors.on-error}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.md}"
+    height: 40px
+    padding: 0 16px
+  input-field:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    height: 40px
+    padding: 0 12px
+  card:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.on-surface}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.lg}"
+  badge:
+    backgroundColor: "{colors.primary-container}"
+    textColor: "{colors.on-primary-container}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.full}"
+    padding: 2px 8px
+---
 
-> Genere par agamotto (ulk) le [date] depuis [source : Figma fileKey | .pen | Penpot | local]
+## Brand & Style
 
-## Overview
-
-[2-3 phrases : direction visuelle, ton, audience, positionnement]
-[Exemple : "Interface B2B minimaliste. Priorite a la lisibilite et a la densite d'information. Palette froide avec un accent chaud pour les actions primaires."]
+[2-4 phrases : direction visuelle, ton, audience, positionnement. Decrire la personnalite (minimaliste, editorial, brutaliste, playful…), la reponse emotionnelle visee, le vocabulaire visuel dominant. Exemple : "Interface B2B minimaliste. Priorite a la lisibilite et a la densite d'information. Palette froide avec un accent chaud pour les actions primaires. Ton direct, sans fioritures."]
 
 ## Colors
 
-### Palette semantique
-- **brand-primary** : `[hex]` — Action principale, liens actifs
-- **brand-secondary** : `[hex]` — Actions secondaires
-- **surface** : `[hex]` — Fonds de cartes et modales
-- **background** : `[hex]` — Fond de page
-- **foreground** : `[hex]` — Texte principal
-- **muted** : `[hex]` — Texte secondaire
-- **border** : `[hex]` — Bordures et separateurs
-- **success** : `[hex]` — Confirmation, validation
-- **warning** : `[hex]` — Avertissement
-- **error** : `[hex]` — Erreur, destructif
-- **info** : `[hex]` — Information contextuelle
+[Strategie couleur : role des familles, comment les surfaces empilent la hierarchie, quand les accents sont autorises. Reprendre les tokens du front-matter en expliquant leur intention.]
 
-[Si dark mode detecte : ajouter variantes dark]
+- **Primary** (`{colors.primary}`) : CTAs principaux, liens actifs, etats selectionnes.
+- **Surface** (`{colors.surface}` / `surface-container` / `surface-container-high`) : hierarchie visuelle par elevation.
+- **On-*** : couleur du contenu pose sur la surface correspondante (garantit le contraste WCAG AA).
+- **Semantiques** : `success`, `warning`, `error` pour les etats systeme.
+- [Dark mode] : [strategie si applicable — inversion, palette dedicated, ou absent]
 
 ## Typography
 
-- **Font principale** : [famille] ([poids : 400, 600, 700])
-- **Font code** : [famille ou "inherit"] ([poids : 400])
-- **heading-1** : [famille] [taille]px / [line-height] / weight [poids]
-- **heading-2** : ...
-- **heading-3** : ...
-- **body** : [famille] [taille]px / [line-height] / weight [poids]
-- **small** : ...
-- **caption** : ...
-- **code** : ...
+[Philosophie typographique : choix de la famille (neutre / expressive / systeme), role de la hierarchie, regles de lecture (line-height, letter-spacing), cas d'usage par style.]
 
-## Spacing
+- **Display** (`{typography.display-lg}`) : landing heroes, reserves aux moments forts.
+- **Headline** (`{typography.headline-lg}` / `md`) : titres de section, cards.
+- **Body** (`{typography.body-lg}` / `md` / `sm`) : contenu courant, UI dense.
+- **Label** (`{typography.label-sm}`) : boutons, tags, captures courtes en MAJUSCULES si letter-spacing positif.
+- **Code** (`{typography.code}`) : blocs de code, valeurs techniques.
 
-Base unit : [4px ou 8px]
+## Layout & Spacing
 
-- **xs** : [N]px
-- **sm** : [N]px
-- **md** : [N]px
-- **lg** : [N]px
-- **xl** : [N]px
-- **2xl** : [N]px
-- **border-radius-sm** : [N]px (inputs, boutons)
-- **border-radius-md** : [N]px (cards)
-- **border-radius-lg** : [N]px (modales)
-- **border-radius-full** : 9999px (pills)
+[Philosophie de la grille : base 4/8px, conteneurs max, respiration generale. Comment les composants se groupent.]
+
+- **Base grid** : multiples de `{spacing.unit}` (8px).
+- **Container padding** : `{spacing.container-padding}` sur les pages/sections.
+- **Card gap** : `{spacing.card-gap}` entre elements connexes.
+- **Section margin** : `{spacing.section-margin}` entre blocs narratifs.
+- **Breakpoints** (si detectes) : mobile < 640px · tablet 640-1024px · desktop > 1024px.
+
+## Elevation & Depth
+
+[Strategie d'elevation : par ombre / par contraste de surface / par flou. Les niveaux doivent etre lisibles.]
+
+- **Niveau 0** (surface plate) : `{colors.background}`.
+- **Niveau 1** (cards) : `{colors.surface-container}` + shadow `0 1px 2px rgba(0,0,0,0.05)`.
+- **Niveau 2** (dropdowns) : `{colors.surface-container-high}` + shadow `0 4px 8px rgba(0,0,0,0.08)`.
+- **Niveau 3** (modales) : `{colors.surface-container-high}` + shadow `0 16px 32px rgba(0,0,0,0.12)` + backdrop.
+
+## Shapes
+
+[Langage de formes : angulaire / adouci / organique. Justifier le choix par la personnalite de la marque.]
+
+- **Cards** : `{rounded.lg}` (16px) — tactile sans etre enfantin.
+- **Inputs & boutons** : `{rounded.md}` (12px).
+- **Pills & badges** : `{rounded.full}`.
+- **Icones** : stroke 2px, rounded caps pour coherer avec les borders.
 
 ## Components
 
-### Button
-- **Primary** : fond `brand-primary`, texte blanc, radius `border-radius-sm`
-- **Secondary** : fond `surface`, texte `foreground`, bordure `border`
-- **Ghost** : fond transparent, texte `brand-primary`
-- **Danger** : fond `error`, texte blanc
-- States : hover (fond assombri 10%), focus (outline 2px `brand-primary`), disabled (opacity 0.4), loading (spinner gauche)
-- Tailles : sm ([N]px height), md ([N]px), lg ([N]px)
+[Pour chaque composant du front-matter, expliquer l'usage et les etats non exprimes en YAML (hover, focus, disabled, loading).]
 
-### Input
-- Fond `background`, bordure `border`, texte `foreground`
-- Focus : bordure `brand-primary` 2px
-- Error : bordure `error`
-- Placeholder : `muted`
+### Button (`button-primary` / `button-secondary` / `button-ghost` / `button-danger`)
 
-### Card
-- Fond `surface`, bordure `border`, radius `border-radius-md`
-- Shadow : [valeur box-shadow si detectee]
+- Hover : fond assombri de 8% (ou token `primary-hover` si defini).
+- Focus : outline 2px `{colors.primary}`, offset 2px.
+- Disabled : opacity 0.4, cursor not-allowed.
+- Loading : spinner a gauche du label, label conserve pour eviter le shift.
+- Tailles : `sm` (32px) / `md` (40px, defaut) / `lg` (48px).
 
-[Ajouter les autres composants detectes : Badge, Toast, Modal, etc.]
+### Input (`input-field`)
+
+- Focus : bordure 2px `{colors.primary}`.
+- Error : bordure `{colors.error}` + helper text `{colors.error}`.
+- Placeholder : `{colors.on-surface-variant}`.
+- Tailles : `md` (40px, defaut) / `lg` (48px).
+
+### Card (`card`)
+
+- Header optionnel : padding interne + `{typography.headline-md}`.
+- Footer : padding top 16px, border-top `{colors.outline-variant}`.
+
+### Badge (`badge`)
+
+- Variantes semantiques : `success`, `warning`, `error`, `info` (utiliser les paires `{colors.x}` / `{colors.on-x}` correspondantes).
+
+[Ajouter les autres composants detectes : Toast, Modal, Tabs, Dialog, Select, Tooltip, etc. — chacun map au YAML front-matter par un nom en kebab-case.]
 
 ## Do's and Don'ts
 
-### Faire
-- Utiliser `brand-primary` uniquement pour les CTAs principaux
-- Respecter l'echelle de spacing (multiples de [base unit])
-- [Autres regles detectees dans le design]
+### Do
+- Toujours utiliser les tokens `{colors.x}` plutot que des valeurs hex libres.
+- Respecter l'echelle `{spacing.*}` (multiples de 8px).
+- Utiliser `on-*` pour les couleurs posees sur les surfaces correspondantes.
+- Reserver `{colors.primary}` aux CTAs principaux (1 par vue).
 
-### Eviter
-- Inventer de nouvelles couleurs hors palette
-- Mixer plusieurs familles typographiques non prevues
-- [Autres anti-patterns detectes]
+### Don't
+- Inventer des couleurs hors palette (les outils de lint comme `design.md lint` echoueraient).
+- Melanger plusieurs familles typographiques non declarees.
+- Utiliser `{colors.error}` a des fins decoratives.
+- Casser la hierarchie d'elevation (pas de modale a plat, pas de card en niveau 3).
 ```
+
+### Extensions optionnelles (hors spec stricte)
+
+Quand le design system le justifie, on peut ajouter des cles au front-matter — elles ne cassent pas le linter tant qu'elles n'introduisent pas de ref brisee :
+- `shadows:` map token → valeur CSS `box-shadow`
+- `motion:` durations/easings pour les transitions
+- `breakpoints:` si multi-resolution explicite
+- `z-index:` echelle explicite pour les overlays
+
+Tous restent referencables via `{shadows.md}`, `{motion.fast}`, etc.
+
+### Validation
+
+Apres generation, proposer a l'utilisateur :
+```bash
+# Lint structurel + WCAG (si le CLI design.md est installe)
+npx @google-labs-code/design.md lint DESIGN.md
+
+# Export vers Tailwind
+npx @google-labs-code/design.md export --format tailwind DESIGN.md > tailwind.tokens.js
+
+# Export vers W3C DTCG
+npx @google-labs-code/design.md export --format w3c DESIGN.md > tokens.json
+```
+Si le CLI n'est pas dispo, agamotto genere au moins `variables.css` et `tailwind.tokens.js` en best-effort (voir 4.2).
 
 ---
 

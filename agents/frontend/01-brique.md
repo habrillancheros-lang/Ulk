@@ -175,7 +175,7 @@ DETECTED_STACK = {
 
 Vérifier dans cet ordre de priorité :
 
-**Étape A — DESIGN.md (standard Stitch, priorité maximale)**
+**Étape A — DESIGN.md (format [google-labs-code/design.md](https://github.com/google-labs-code/design.md), priorité maximale)**
 
 ```bash
 # Vérifier DESIGN.md à la racine
@@ -184,13 +184,18 @@ ls DESIGN.md 2>/dev/null
 
 **Si DESIGN.md trouvé** :
 - Le lire en entier (`Read DESIGN.md`)
-- Extraire : couleurs sémantiques, typographie, spacing scale, patterns composants, do's/don'ts
-- Utiliser ces valeurs comme source de vérité pour TOUS les tokens générés
-- Afficher : "✓ DESIGN.md trouvé — tokens chargés (standard Stitch)"
+- **Parser le YAML front-matter** (entre les deux `---`) : `name`, `colors`, `typography`, `rounded`, `spacing`, `components`. Ces valeurs sont la source de vérité machine.
+- **Résoudre les refs** : les valeurs comme `"{colors.primary}"`, `"{typography.label-sm}"`, `"{rounded.md}"`, `"{spacing.lg}"` pointent vers d'autres tokens. Résoudre avant génération de code.
+- **Lire le corps Markdown** (sections canoniques : Brand & Style · Colors · Typography · Layout & Spacing · Elevation & Depth · Shapes · Components · Do's and Don'ts) pour comprendre le rationale et les états non exprimés en YAML (hover, focus, disabled, loading).
+- **Mapper vers la stack cible** :
+  - React/Next + Tailwind : tokens `colors` → `tailwind.config.ts` → `theme.extend.colors`, tokens `rounded` → `borderRadius`, `spacing` → `spacing`, `typography` → `fontSize` + utilities.
+  - Vue/Nuxt : idem, via `tailwind.config.ts` ou `@nuxtjs/tailwindcss`.
+  - Export automatique disponible : `npx @google-labs-code/design.md export --format tailwind DESIGN.md` si le CLI est installé.
+- Afficher : "✓ DESIGN.md trouvé (format design.md) — N tokens chargés, M composants définis"
 
 **Si DESIGN.md absent** :
 - Continuer vers l'étape B
-- Note : agamotto (17) peut générer un DESIGN.md depuis Figma si besoin
+- Note : agamotto (17) peut générer un DESIGN.md depuis Figma si besoin (format design.md standard)
 
 **Étape B — Export Claude Design (si fourni en input)**
 

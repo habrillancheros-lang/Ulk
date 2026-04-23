@@ -92,57 +92,107 @@ Installées dans `~/.claude/skills/figma-*/` par `./install.sh`.
 - IMPORTANT: do NOT use or create placeholders if a localhost source is provided
 ```
 
-## DESIGN.md — Standard Stitch (Google, mars 2026)
+## DESIGN.md — Format [google-labs-code/design.md](https://github.com/google-labs-code/design.md)
 
-**DESIGN.md** est un fichier Markdown racine qui encode le design system pour les agents IA. Format natif LLM, versionnable Git, framework-agnostic. ~2-5K tokens.
+**DESIGN.md** est un fichier racine qui encode le design system pour les agents IA. Format **design.md** (Google Labs Code) : YAML front-matter lisible machine + corps Markdown pour le rationale. Versionnable Git, framework-agnostic, CLI de lint/export officiel. ~3-6K tokens.
 
-### Structure canonique (6 sections)
+### Structure canonique
 
 ```markdown
-# DESIGN.md
+---
+name: [Nom du design system]
+colors:
+  primary: "#2563EB"
+  on-primary: "#FFFFFF"
+  surface: "#FFFFFF"
+  # … tokens sémantiques (vocabulaire Material 3 quand pertinent)
+typography:
+  body-md:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: "400"
+    lineHeight: 24px
+  # … display, headline, body, label, code
+rounded:
+  md: 0.75rem
+  full: 9999px
+spacing:
+  unit: 8px
+  md: 16px
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.md}"
+    height: 40px
+---
 
-## Overview
-[2-3 phrases : direction visuelle, ton, audience]
+## Brand & Style
+[Direction visuelle, ton, audience]
 
 ## Colors
-[Hex + noms sémantiques : brand-primary, status-error, surface, etc.]
+[Strategie + rôle des familles, paires on-*/surface]
 
 ## Typography
-[Familles, poids, échelle px : heading-1, body, caption, etc.]
+[Philosophie + hiérarchie]
 
-## Spacing
-[Unité de base (4px) + scale nommée : xs/sm/md/lg/xl/2xl]
+## Layout & Spacing
+[Base grid, conteneurs, breakpoints]
+
+## Elevation & Depth
+[Niveaux d'élévation]
+
+## Shapes
+[Langage de formes]
 
 ## Components
-[Patterns visuels avec états : hover, disabled, focus, loading, etc.]
+[États non exprimés en YAML : hover, focus, disabled, loading]
 
 ## Do's and Don'ts
-[Contraintes explicites : ce qu'il faut faire et éviter]
+[Contraintes explicites]
 ```
+
+**Refs inter-tokens** : `"{colors.primary}"`, `"{typography.label-sm}"`, `"{rounded.md}"`, `"{spacing.lg}"` — résolues par les consommateurs (brique) et par le CLI officiel.
 
 ### Génération et sources
 
 | Source | Méthode |
 |--------|---------|
-| Google Stitch | Export natif depuis l'UI |
+| Figma / Pencil / Penpot | agamotto (17) génère DESIGN.md en Phase 4.0 |
+| Google Stitch | Export natif (peut nécessiter une conversion vers le format design.md) |
 | Stitch MCP | `get_design_context` → synthèse agamotto |
-| Figma | agamotto (17) génère DESIGN.md en Phase 4.0 |
-| Manuel | Copier depuis [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (400+ templates : Linear, Notion, Stripe, Apple…) |
+| Manuel | Templates officiels : [google-labs-code/design.md/examples](https://github.com/google-labs-code/design.md/tree/main/examples) ou [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) |
 
 ### Utilisation dans ulk
 
 - **agamotto (17)** : génère `DESIGN.md` à la racine en Phase 4.0 (avant les docs/design-system/)
-- **brique (01)** : lit `DESIGN.md` en priorité en Phase 0 (avant les design rules Figma)
+- **brique (01)** : lit `DESIGN.md` en priorité en Phase 0 — parse le YAML front-matter pour les tokens, lit le Markdown pour les états non-YAML
 - **Tous les agents frontend** : si `DESIGN.md` existe, le référencer pour la cohérence des tokens
+
+### CLI officiel (optionnel)
+
+```bash
+# Lint structurel + WCAG
+npx @google-labs-code/design.md lint DESIGN.md
+
+# Export vers Tailwind
+npx @google-labs-code/design.md export --format tailwind DESIGN.md > tailwind.tokens.js
+
+# Export vers W3C DTCG
+npx @google-labs-code/design.md export --format w3c DESIGN.md > tokens.json
+
+# Diff entre versions
+npx @google-labs-code/design.md diff DESIGN.md DESIGN.old.md
+```
 
 ### Relation avec design-system-rules.json
 
-| DESIGN.md | .figma/design-system-rules.json |
-|-----------|--------------------------------|
-| Markdown sémantique pour LLMs | JSON structuré pour outillage |
-| Framework-agnostic | Tailwind/shadcn spécifique |
-| 2-5K tokens | Variable (peut être plus dense) |
-| Source : Stitch / agamotto | Source : skill figma-create-design-system-rules |
+| DESIGN.md (format design.md) | .figma/design-system-rules.json |
+|------------------------------|--------------------------------|
+| YAML tokens + Markdown rationale | JSON structuré pour outillage |
+| Framework-agnostic (export Tailwind/W3C via CLI) | Tailwind/shadcn spécifique |
+| 3-6K tokens | Variable (peut être plus dense) |
+| Source : agamotto / design.md CLI | Source : skill figma-create-design-system-rules |
 | Complémentaires — les deux peuvent coexister | |
 
 ### MCP Stitch (optionnel)

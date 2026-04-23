@@ -91,8 +91,22 @@ agamotto --export claude-design
 
 Phase 0 : Chercher fichiers *.claude-design.json dans le répertoire
 Phase 1 : Extraire tokens + composants + screens
-Phase 2 : Générer docs/design-system/ comme pour les exports Figma
+Phase 2 : Générer :
+  - DESIGN.md (racine) au format google-labs-code/design.md
+    (YAML front-matter avec colors/typography/rounded/spacing/components
+     + corps Markdown avec les 8 sections canoniques)
+  - docs/design-system/*.md (brief, tokens, composants, patterns, guidelines)
 ```
+
+**Mapping bundle Claude Design → YAML front-matter design.md :**
+
+| Source (bundle) | Cible (front-matter) |
+|-----------------|---------------------|
+| `tokens.colors.{name}` | `colors.{name}: "#hex"` |
+| `tokens.typography.{style}` | `typography.{style}: { fontFamily, fontSize, fontWeight, lineHeight, letterSpacing }` |
+| `tokens.spacing.{name}` | `spacing.{name}: {N}px` |
+| `tokens.radii.{name}` | `rounded.{name}: {N}rem` |
+| `components[].name + props` | `components.{kebab-name}: { backgroundColor: "{colors.x}", ... }` |
 
 ## Installation (opt-in)
 

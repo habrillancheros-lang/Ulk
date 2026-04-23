@@ -112,7 +112,36 @@ git pull
 
   <Divider />
 
-  <section class="u-container">
+  <section class="u-container u-stack-lg">
+    <Card title="DESIGN.md FORMAT">
+      <p>
+        ulk adopts the{' '}
+        <a href="https://github.com/google-labs-code/design.md">
+          google-labs-code/design.md
+        </a>{' '}
+        format for <code>DESIGN.md</code> files at the project root. YAML
+        front-matter holds machine-readable tokens (colors, typography,
+        rounded, spacing, components with <code>{'{colors.x}'}</code> refs);
+        the Markdown body follows 8 canonical sections (Brand &amp; Style,
+        Colors, Typography, Layout &amp; Spacing, Elevation &amp; Depth,
+        Shapes, Components, Do&apos;s &amp; Don&apos;ts).
+      </p>
+      <p class="u-muted">
+        <strong>agamotto (17)</strong> generates it from Figma / Pencil /
+        Penpot. <strong>brique (01)</strong> parses the YAML front-matter and
+        maps tokens to Tailwind / shadcn. No install needed — the format is
+        plain text. The official CLI is opt-in via <code>npx</code>:
+      </p>
+      <CodeBlock language="bash">{`# Lint + WCAG contrast check
+npx @google-labs-code/design.md lint DESIGN.md
+
+# Export to Tailwind tokens
+npx @google-labs-code/design.md export --format tailwind DESIGN.md
+
+# Export to W3C DTCG
+npx @google-labs-code/design.md export --format w3c DESIGN.md`}</CodeBlock>
+    </Card>
+
     <Card title="NEXT">
       <p>
         Learn how agents are organized in <a href="/agents">/agents</a>, or
