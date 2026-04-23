@@ -12,7 +12,9 @@
         "linux": "curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash - && sudo apt-get install -y nodejs",
         "note": "Requis pour la compilation des agents ulk (generate-commands.cjs)."
       },
-      "required_by": ["install.sh"],
+      "required_by": [
+        "install.sh"
+      ],
       "priority": "essential",
       "category": "runtime"
     },
@@ -26,7 +28,9 @@
         "linux": "apt install python3",
         "note": "Requis pour install.sh --check (check-tools.py)."
       },
-      "required_by": ["install.sh --check"],
+      "required_by": [
+        "install.sh --check"
+      ],
       "priority": "essential",
       "category": "runtime"
     },
@@ -38,7 +42,9 @@
       "install": {
         "note": "Voir https://claude.ai/code — point d'entrée principal de ulk."
       },
-      "required_by": ["all agents"],
+      "required_by": [
+        "all agents"
+      ],
       "priority": "essential",
       "category": "ai-agent"
     },
@@ -381,7 +387,10 @@
         "linux": "go install github.com/charmbracelet/gum@latest",
         "note": "Interface interactive (spinners, tables, confirmations, styles). Requis pour l'expérience complète de install.sh."
       },
-      "required_by": ["install.sh", "tools-checker (43)"],
+      "required_by": [
+        "install.sh",
+        "tools-checker (43)"
+      ],
       "priority": "recommended",
       "category": "dev-tools",
       "examples": [
@@ -400,7 +409,9 @@
         "linux": "go install github.com/charmbracelet/freeze@latest",
         "note": "Screenshots de terminal en PNG/SVG. Idéal pour documenter l'installateur ulk."
       },
-      "required_by": ["agents/_shared/"],
+      "required_by": [
+        "agents/_shared/"
+      ],
       "priority": "optional",
       "category": "dev-tools",
       "examples": [
@@ -1013,6 +1024,25 @@
       ]
     },
     {
+      "id": "shellcheck",
+      "name": "ShellCheck",
+      "command": "shellcheck",
+      "check": "shellcheck --version",
+      "install": {
+        "macos": "brew install shellcheck",
+        "linux": "apt-get install shellcheck",
+        "note": "Requis par le hook pre-commit ulk (.hooks/pre-commit). Active la vérification automatique des scripts Bash stagés."
+      },
+      "replaces_mcp": null,
+      "required_by": [],
+      "priority": "optional",
+      "category": "dev-tools",
+      "examples": [
+        "shellcheck --severity=warning install.sh",
+        "shellcheck install/skills.sh install/check.sh"
+      ]
+    },
+    {
       "id": "obsidian-mcp",
       "name": "Obsidian MCP (via Local REST API plugin)",
       "command": null,
@@ -1031,7 +1061,9 @@
       ],
       "priority": "recommended",
       "category": "docs",
-      "obsidian_plugins_required": ["obsidian-local-rest-api"],
+      "obsidian_plugins_required": [
+        "obsidian-local-rest-api"
+      ],
       "examples": [
         "npx mcp-obsidian list-notes",
         "npx mcp-obsidian create-note --path 'docs/spec.md' --content '...'",

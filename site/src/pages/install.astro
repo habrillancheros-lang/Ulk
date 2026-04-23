@@ -60,8 +60,15 @@ cd ulk`}</CodeBlock>
 ./install.sh --with-obsidian-skills # + Obsidian skills (kepano)
 ./install.sh --with-nothing-design  # + Nothing design system (dominikmartn)
 ./install.sh --with-memory-loop     # + Obsidian memory loop hooks
+./install.sh --with-xavier-hook     # + SessionStart context check (project/account guard)
+./install.sh --with-cli-telemetry   # + CLI usage tracking → ./tools/cli-report.sh
 ./install.sh --with-cwb-app-icon    # + AI app icon generator (SnapAI → native AppIcon iOS/macOS, requires OpenAI key)
 ./install.sh --dry-run              # simulate without writing`}</CodeBlock>
+      <p class="u-muted" style="margin-top: var(--space-2);">
+        A <strong>shellcheck</strong> pre-commit hook is installed automatically — it lints staged
+        <code>.sh</code> files before every commit. Install shellcheck to activate it:
+        <code>brew install shellcheck</code>.
+      </p>
       <p class="u-muted" style="margin-top: var(--space-2);">
         <strong>macOS 26+ bonus:</strong> install
         <a href="https://github.com/Arthur-Ficial/apfel">Apfel</a> to offload
