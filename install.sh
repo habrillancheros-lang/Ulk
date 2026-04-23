@@ -183,6 +183,13 @@ cmd_help() {
   printf "    Flutter skills (2) Flutter Tester · OWASP Mobile Security\n"
   printf "    context-audit (1) /context-audit — health score 0-100 · MCP · CLAUDE.md · settings\n"
   echo
+  printf "  ${B}Design system format:${NC}\n"
+  printf "    DESIGN.md uses the ${C}google-labs-code/design.md${NC} format\n"
+  printf "    (YAML tokens + Markdown rationale, 8 canonical sections)\n"
+  printf "    Agamotto (17) produces it · Brique (01) consumes it\n"
+  printf "    Optional CLI: ${D}npx @google-labs-code/design.md lint DESIGN.md${NC}\n"
+  printf "    Ref: ${D}https://github.com/google-labs-code/design.md${NC}\n"
+  echo
   printf "  ${B}Interactive wizard:${NC}\n"
   printf "    ${D}./install.sh${NC}  (no args, requires gum)  — scan env + select modules + confirm\n"
   printf "    Install gum: ${D}brew install gum${NC}  or  ${D}go install github.com/charmbracelet/gum@latest${NC}\n"
