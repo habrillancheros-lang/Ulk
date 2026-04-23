@@ -32,23 +32,7 @@ Analyser tous les aspects de performance du projet, mesurer les métriques clés
 
 ## Phase 1 : Reconnaissance
 
-### 1.0 — Détection apfel
-
-```bash
-APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
-```
-
-Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — classification effectuée par Claude (macOS 26+ requis)`
-
 ### 1.1 - Type de projet
-
-**Classification** : Si `APFEL=yes` et `package.json` présent et < 200 lignes :
-```bash
-echo "🍏 → classification stack perf (package.json)"
-apfel -q -f "package.json" "what framework (Next/Nuxt/Astro/Vite/etc) and bundler (Vite/Webpack/Turbopack/esbuild) are used? Two words max each."
-# Log : "classification stack perf|package.json|~200"
-```
-Sinon : analyser directement.
 
 ```bash
 # Frontend framework

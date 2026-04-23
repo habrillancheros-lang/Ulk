@@ -45,23 +45,7 @@ Analyser tous les aspects SEO et GEO d'un projet web, mesurer les métriques cl�
 
 ## Phase 1 : Reconnaissance
 
-### 1.0 — Détection apfel
-
-```bash
-APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
-```
-
-Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — classification effectuée par Claude (macOS 26+ requis)`
-
 ### 1.1 - Type de projet
-
-**Classification** : Si `APFEL=yes` et `package.json` présent et < 200 lignes :
-```bash
-echo "🍏 → classification stack SEO (package.json)"
-apfel -q -f "package.json" "what framework (Next/Nuxt/Astro/Gatsby/WordPress/etc) is used? Rendering mode if known (SSR/SSG/SPA)? Two lines max."
-# Log : "classification stack SEO|package.json|~200"
-```
-Sinon : analyser directement.
 
 ```bash
 # Framework frontend

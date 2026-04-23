@@ -13,7 +13,6 @@ invocation: /ulk:strange or "strange" or "strange mode=prompt" or "reverse promp
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
-  - _shared/apfel-protocol.md
   - _shared/context-protocol.md
   - _shared/reverse-doc-base.md
   - _shared/strange-rewrite-templates.md
@@ -61,12 +60,6 @@ Produire un ensemble complet de documents dans `docs/rewrite/` en analysant le c
 
 ## Phase 1 : Reconnaissance du code
 
-### 1.0 — Détection apfel
-
-```bash
-APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
-```
-
 ### 1.1 — Scan structurel
 
 ```bash
@@ -103,14 +96,6 @@ Identifier et lire :
 Pour chaque module/composant important :
 
 1. **Lire le code source** — comprendre la logique métier
-
-   **Résumé fichiers source** : Si `APFEL=yes` et fichier < 200 lignes :
-   ```bash
-   echo "🍏 → résumé source ($file)"
-   apfel -q -f "$file" "summarize in 3 bullets: purpose, inputs, outputs, key functions"
-   # Ajouter à APFEL_LOG : "résumé source|$file|~400"
-   ```
-   Sinon : lire et analyser directement.
 
 2. **Lire les tests** — comprendre les cas d'usage et edge cases
 3. **Lire les types/interfaces** — comprendre les contrats
@@ -176,13 +161,6 @@ ls docs/ 2>/dev/null
 ls README* CHANGELOG* CONTRIBUTING* ARCHITECTURE* 2>/dev/null
 ```
 
-**Résumé docs existantes** : Si `APFEL=yes` et fichier .md < 200 lignes :
-```bash
-echo "🍏 → résumé doc ($doc)"
-apfel -q -f "$doc" "title, status (complete/draft/stub), 1-line summary"
-# Ajouter à APFEL_LOG : "résumé doc|$doc|~150"
-```
-
 Lire chaque fichier de doc et noter :
 
 | Document | Statut | Delta avec le code |
@@ -244,8 +222,6 @@ Option 3 = `friday mode=organize` migre vers `/docs`. Option 4 = écraser — **
 
 Documents Strange : `01-cahier-des-charges` · `02-doc-technique` · `03-doc-utilisateur` · `04-user-stories` · `05-glossaire` · `06-architecture` (datés `YYYY-MM-DD`).
 Couverture : features avec code / avec tests / documentées (avant → après).
-
-Si `APFEL=yes` et invocations > 0, appender à `docs/apfel-report.md` : section `## YYYY-MM-DD` si absente → `### strange (16) — HH:MM` + tableau tâche/fichier/tokens + JSON stats `by_agent["strange"] += N`.
 
 ---
 
