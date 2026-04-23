@@ -2,6 +2,8 @@
 
 > LLM local gratuit pour micro-tâches mécaniques. Optionnel — fallback Claude si absent.
 > macOS 26+ Apple Silicon uniquement. Commande : `brew install Arthur-Ficial/tap/apfel`.
+>
+> **Voir aussi** : `_shared/local-llm-protocol.md` — protocole unifié apfel + ollama gemma3:1b.
 
 ## Prérequis
 

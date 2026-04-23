@@ -1111,14 +1111,12 @@
       "check": "apfel --version",
       "install": {
         "macos": "brew install Arthur-Ficial/tap/apfel",
-        "note": "macOS 26+ Apple Silicon uniquement. Delegue les micro-taches a Apple Intelligence (gratuit, local)."
+        "note": "macOS 26+ Apple Silicon uniquement. Délègue les micro-tâches courtes (<4K tokens) à Apple Intelligence. Prioritaire sur ollama pour les fichiers courts."
       },
       "replaces_mcp": null,
       "required_by": [
         "2b3",
-        "godspeed",
-        "lovecraft",
-        "friday"
+        "godspeed"
       ],
       "priority": "optional",
       "category": "llm-local",
@@ -1127,6 +1125,29 @@
         "apfel -q -f file.ts \"list TODO and FIXME with line numbers\"",
         "apfel -q \"commit message for: $(git diff --stat)\"",
         "apfel -f doc.md \"summarize in 3 bullets\""
+      ]
+    },
+    {
+      "id": "ollama-gemma3",
+      "name": "Ollama + gemma3:1b",
+      "command": "ollama",
+      "check": "ollama list 2>/dev/null | grep -q gemma3:1b && echo ok",
+      "install": {
+        "macos": "brew install ollama && ollama pull gemma3:1b",
+        "linux": "curl -fsSL https://ollama.com/install.sh | sh && ollama pull gemma3:1b",
+        "note": "LLM local multiplateforme (macOS/Linux/Windows). Contexte 128K — idéal pour commit messages et diffs longs. Prioritaire sur apfel pour les contextes > 4K tokens."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "2b3",
+        "godspeed"
+      ],
+      "priority": "optional",
+      "category": "llm-local",
+      "examples": [
+        "git diff HEAD | ollama run gemma3:1b \"conventional commit message:\"",
+        "head -200 file.ts | ollama run gemma3:1b \"list TODO, FIXME with line numbers\"",
+        "ollama run gemma3:1b \"classify this project: $(ls -la | head -20)\""
       ]
     }
   ]

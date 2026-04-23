@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # install/check.sh — Check, verify, install-deps, status commands
 # Sourced by install.sh — requires: SCRIPT_DIR, CLAUDE_DIR, ULK_DIR, AGENTS_DIR, SKILLS_DIR, OPT_DRY, header(), _gum_ok(), _step_ok()
 
@@ -113,6 +114,7 @@ print(len([t for t in data if not t['available']]))
 
   while IFS= read -r line; do
     local t_id t_name t_check t_inst_global t_inst_macos t_inst_note
+    # shellcheck disable=SC2034
     t_id="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('id',''))")"
     t_name="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('name',d.get('id','')))")"
     t_check="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('check',''))")"
@@ -234,6 +236,20 @@ cmd_verify() {
   command -v claude >/dev/null 2>&1 \
     && _check "Claude CLI" true "$(claude --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)" \
     || _check "Claude CLI" false "required for ulk"
+
+  # LLM local — optionnel, n'affecte pas pass/fail
+  echo
+  printf "  ${D}LLM local (optionnel — 0 tokens Claude) :${NC}\n"
+  if apfel -q "ok" >/dev/null 2>&1; then
+    printf "  ${OK}  %-24s ${D}Apple Intelligence — micro-tâches courtes${NC}\n" "apfel"
+  else
+    printf "  ${D}○   %-24s ${D}brew install Arthur-Ficial/tap/apfel${NC}\n" "apfel"
+  fi
+  if ollama list 2>/dev/null | grep -q "gemma3:1b"; then
+    printf "  ${OK}  %-24s ${D}Gemma 3 1B — commit messages, diffs longs (128K ctx)${NC}\n" "ollama gemma3:1b"
+  else
+    printf "  ${D}○   %-24s ${D}brew install ollama && ollama pull gemma3:1b${NC}\n" "ollama gemma3:1b"
+  fi
 
   echo
   if _gum_ok; then
