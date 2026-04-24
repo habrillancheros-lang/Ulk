@@ -1,3 +1,12 @@
+---
+title: "Orchestration des Agents VPS"
+type: guide
+category: vps
+date: 2026-04-16
+tags: [vps, orchestration, guide]
+status: active
+---
+
 # Orchestration des Agents VPS
 
 ## Schéma d'architecture

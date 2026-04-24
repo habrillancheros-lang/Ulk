@@ -1,3 +1,13 @@
+---
+title: "Rapport Astride — Skills & Apfel : Audit Complet"
+type: report
+category: skills
+date: 2026-04-15
+tags: [astride, skills, apfel, audit]
+agent: "astride (40)"
+status: active
+---
+
 # Rapport Astride — Skills & Apfel : Audit Complet
 
 > Rapport produit par Astride (agent 40) · 15 avril 2026  

@@ -1,3 +1,12 @@
+---
+title: "Agents pour gestion d'un VPS multi-projets"
+type: guide
+category: vps
+date: 2026-04-16
+tags: [vps, agents, guide]
+status: active
+---
+
 # Agents pour gestion d'un VPS multi-projets
 
 ## Vue d'ensemble

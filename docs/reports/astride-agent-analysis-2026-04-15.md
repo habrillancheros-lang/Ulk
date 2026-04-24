@@ -1,3 +1,13 @@
+---
+title: "Rapport Astride — Analyse des Agents ulk v4.1.0"
+type: report
+category: agents
+date: 2026-04-15
+tags: [astride, agents, analysis]
+agent: "astride (40)"
+status: active
+---
+
 # Rapport Astride — Analyse des Agents ulk v4.1.0
 
 > Rapport produit par Astride (agent 40) · 15 avril 2026  

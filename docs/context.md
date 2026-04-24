@@ -142,8 +142,8 @@ Knowledge Vault Loop : MEMORY.md (staging) -> lovecraft capture -> docs/_memory/
 
 ## Fichiers d'etat
 
-- `docs/spec.md` — Specification projet (source de verite)
-- `docs/todo.md` — Kanban Monoboard (backlog priorise)
+- [[spec|spec.md]] — Specification projet (source de verite)
+- [[todo|todo.md]] — Kanban Monoboard (backlog priorise)
 - `CLAUDE.md` — Instructions projet pour Claude Code
 - `agents/registry.json` — Registre auto-genere (72 agents)
 - `tools/cli-registry.json` — Registre 33+ outils CLI

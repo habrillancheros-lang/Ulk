@@ -674,3 +674,14 @@ Ou via mots-clés naturels : `"bruce"`, `"go"`, `"audit"`, `"spec"`, etc.
 
 *Spec générée le 2026-04-03 par Shuri (01) en mode orchestré.*
 *Prochaine étape recommandée : `shuri mode=todo` pour générer docs/todo.md.*
+
+---
+
+## Voir aussi
+
+- [[02-doc-technique|Documentation technique]]
+- [[01-cahier-des-charges|Cahier des charges]]
+- [[06-architecture|Architecture]]
+- [[04-user-stories|User Stories]]
+- [[todo|Kanban Monoboard]]
+- [[context|Context LLM]]

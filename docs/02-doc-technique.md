@@ -414,8 +414,8 @@ Installables via `./install.sh --with-memory-loop`. Copies dans `~/.claude/hooks
 
 ## 11. References
 
-- [Cahier des charges](/docs/01-cahier-des-charges)
-- [Architecture](/docs/06-architecture)
-- [User Stories](/docs/04-user-stories)
-- [Specification complete](/docs/spec)
-- [ADR](/docs/adr)
+- [[01-cahier-des-charges|Cahier des charges]]
+- [[06-architecture|Architecture]]
+- [[04-user-stories|User Stories]]
+- [[spec|Specification complete]]
+- [[00-meta/adr|ADR]]

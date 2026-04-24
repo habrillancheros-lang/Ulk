@@ -1,3 +1,13 @@
+---
+title: "Analyse : OpenWolf patterns — Applicabilité à ulk"
+type: analysis
+category: research
+date: 2026-04-20
+ref: ULK-109
+tags: [openwolf, patterns, analysis]
+status: active
+---
+
 # Analyse : OpenWolf patterns — Applicabilité à ulk
 
 > Ref: ULK-109 · Issue #86 · Date: 2026-04-20

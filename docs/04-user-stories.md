@@ -327,7 +327,7 @@ author: strange
 
 ## 8. References
 
-- [Guide utilisateur](/docs/guide)
-- [Specification](/docs/spec)
-- [Documentation technique](/docs/02-doc-technique)
-- [Architecture](/docs/06-architecture)
+- [[guides/guide|Guide utilisateur]]
+- [[spec|Specification]]
+- [[02-doc-technique|Documentation technique]]
+- [[06-architecture|Architecture]]

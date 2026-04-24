@@ -2,7 +2,7 @@
 title: "ulk — Documentation Hub"
 type: moc
 category: meta
-date: 2026-04-16
+date: 2026-04-24
 tags: [moc, navigation, home]
 status: active
 ---
@@ -10,7 +10,7 @@ status: active
 # ulk — Documentation Hub
 
 > **Toolkit d'agents IA pour Claude Code** — 45+ agents spécialisés.
-> Version 4.1.0 · Mis à jour : 2026-04-16 · Généré par lovecraft (47)
+> Version 4.1.0 · Mis à jour : 2026-04-24 · Généré par lovecraft (47)
 
 ---
 
@@ -56,17 +56,34 @@ status: active
 
 | Document | Lien |
 |----------|------|
+| CutKiller audit 2026-04-21 | [[audits/cutkiller-2026-04-21]] |
+| CutKiller audit 2026-04-20 | [[audits/cutkiller-2026-04-20]] |
+| Sargeras audit 2026-04-21 | [[audits/sargeras-2026-04-21]] |
+| Sargeras audit 2026-04-18 | [[audits/sargeras-2026-04-18]] |
 | Sargeras audit 2026-04-10 | [[audits/sargeras-2026-04-10]] |
 | Boilerplate audit 2026-04-10 | [[analysis/boilerplate-audit-2026-04-10]] |
+| OpenWolf patterns 2026-04-20 | [[analysis/openwolf-patterns]] |
+
+## Rapports
+
+| Document | Lien |
+|----------|------|
+| Rapport Amiral 2026-04-18 | [[reports/amiral-2026-04-18]] |
+| CLAUDE.md audit 2026-04-18 | [[reports/claude-md-audit-2026-04-18]] |
+| Astride — Analyse agents 2026-04-15 | [[reports/astride-agent-analysis-2026-04-15]] |
+| Astride — install.sh 2026-04-15 | [[reports/astride-install-2026-04-15]] |
+| Astride — Skills & Apfel 2026-04-15 | [[reports/astride-skills-apfel-2026-04-15]] |
+| Pre-release 2026-04-13 | [[reports/pre-release-2026-04-13]] |
 
 ---
 
-## Plans en cours
+## Plans archivés
 
 | Plan | Spec | Statut |
 |------|------|--------|
-| Doc refonte | [[superpowers/specs/2026-04-09-doc-refonte-design]] | [[superpowers/plans/2026-04-09-doc-refonte]] |
-| Site refonte | [[superpowers/specs/2026-04-09-site-refonte-design]] | [[superpowers/plans/2026-04-09-site-refonte]] |
+| Doc refonte | [[superpowers/specs/2026-04-09-doc-refonte-design]] | [[_archive-2026-04/superpowers/2026-04-09-doc-refonte]] |
+| Site refonte | [[superpowers/specs/2026-04-09-site-refonte-design]] | [[_archive-2026-04/superpowers/2026-04-09-site-refonte]] |
+| Apfel integration | [[superpowers/specs/2026-04-14-apfel-integration-design]] | [[_archive-2026-04/superpowers/2026-04-14-apfel-integration]] |
 
 ---
 

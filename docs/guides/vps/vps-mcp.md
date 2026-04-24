@@ -1,3 +1,12 @@
+---
+title: "MCP pour gérer un VPS avec Claude Code"
+type: guide
+category: vps
+date: 2026-04-16
+tags: [vps, mcp, guide]
+status: active
+---
+
 # MCP pour gérer un VPS avec Claude Code
 
 ## Vue d'ensemble

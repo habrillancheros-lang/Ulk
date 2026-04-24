@@ -1,3 +1,13 @@
+---
+title: "Rapport Astride — Audit install.sh & processus environnants"
+type: report
+category: install
+date: 2026-04-15
+tags: [astride, install, audit]
+agent: "astride (40)"
+status: active
+---
+
 # Rapport Astride — Audit install.sh & processus environnants
 > 2026-04-15 · Mode : consultant sarcastique & lucide
 

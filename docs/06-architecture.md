@@ -338,7 +338,7 @@ Happy est le **prerequis obligatoire** : il audite le projet web, concoit l'API 
 
 ## 10. References
 
-- [Documentation technique](/docs/02-doc-technique)
-- [Cahier des charges](/docs/01-cahier-des-charges)
-- [ADR](/docs/adr)
-- [Specification](/docs/spec)
+- [[02-doc-technique|Documentation technique]]
+- [[01-cahier-des-charges|Cahier des charges]]
+- [[00-meta/adr|ADR]]
+- [[spec|Specification]]

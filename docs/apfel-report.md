@@ -1,3 +1,12 @@
+---
+title: "Apfel Usage Report"
+type: report
+category: tooling
+date: 2026-04-16
+tags: [apfel, llm-local, reporting]
+status: active
+---
+
 # Apfel Usage Report
 
 > Log cumulatif des invocations Apple Intelligence via `apfel` CLI.
