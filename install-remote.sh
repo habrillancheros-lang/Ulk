@@ -91,4 +91,4 @@ fi
 printf "  ${G}✓${NC} Sources downloaded\n\n"
 
 # Run install.sh from extracted sources
-exec bash "$SOURCE_DIR/install.sh" "${FORWARD_ARGS[@]}"
+exec bash "$SOURCE_DIR/install.sh" ${FORWARD_ARGS[@]+"${FORWARD_ARGS[@]}"}
