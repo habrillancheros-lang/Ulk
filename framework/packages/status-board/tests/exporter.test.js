@@ -12,7 +12,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const { collectProjectData } = await import(resolve(__dirname, '../src/collector.js'));
 const { exportDashboardJSON } = await import(resolve(__dirname, '../src/exporter.js'));
 
-const PROJECT_ROOT = resolve(__dirname, '../../..');
+const PROJECT_ROOT = resolve(__dirname, '../../../..');
 
 describe('exportDashboardJSON', () => {
   const data = collectProjectData(PROJECT_ROOT);

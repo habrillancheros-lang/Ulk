@@ -12,11 +12,11 @@ const srcPath = resolve(__dirname, '../src/collector.js');
 
 const { collectProjectData, computeMetrics, findProjectRoot } = await import(srcPath);
 
-// Project root = ulk monorepo root
-const PROJECT_ROOT = resolve(__dirname, '../../..');
+// Project root = ulk monorepo root (4 levels up from tests/)
+const PROJECT_ROOT = resolve(__dirname, '../../../..');
 
 describe('findProjectRoot', () => {
-  it('finds root from packages/status-board/', () => {
+  it('finds root from framework/packages/status-board/', () => {
     const root = findProjectRoot(resolve(__dirname, '..'));
     assert.equal(root, PROJECT_ROOT);
   });

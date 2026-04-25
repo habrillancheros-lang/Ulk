@@ -18,6 +18,7 @@ import { spawnSync } from 'node:child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+const REPO_ROOT = path.resolve(__dirname, '../..');
 const CHEATHEET = path.join(ROOT, 'cheatheet');
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -183,7 +184,7 @@ describe('generate-commands.cjs', () => {
 describe('cohérence agents/ ↔ commands/ ↔ tools/', () => {
 
   test('package.json a un champ version valide (semver)', () => {
-    const pkgPath = path.join(ROOT, 'package.json');
+    const pkgPath = path.join(REPO_ROOT, 'package.json');
     assert.ok(fs.existsSync(pkgPath), 'package.json doit exister');
     const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
     assert.match(pkg.version, /^\d+\.\d+\.\d+/, 'version doit respecter semver X.Y.Z');
