@@ -64,3 +64,15 @@ Vue d'ensemble des supports à produire pour présenter le framework ulk (79 age
 - La **vidéo** est la version démo vivante.
 - Les **slides** sont la version condensée pour talk en public ou pitch en interne.
 - Tous trois pointent vers le repo GitHub : `https://izo.github.io/ulk/`.
+
+## 7. Veille — état du repo
+
+Dernière vérification : 2026-04-25 (HEAD `47c441f`).
+
+À surveiller pour mise à jour des supports :
+
+- **Epic ULK-160 → ULK-180** : refonte CLI en Go + Homebrew tap. Quand la phase 4 est livrée, remplacer `git clone + ./install.sh` par `brew install izo/tap/ulk` dans le billet #1, le script vidéo (scène 2), et les slides.
+- **ULK-184/185/186** : extension Killbill pour suivre les coûts API Claude. Quand livré, mettre à jour le billet #6 (inconvénient #5) et le billet #4 (description Killbill).
+- **Tests golden files** (Epic ULK-181 → ULK-183, livré) : déjà reflété dans le billet #3 (`framework/tests/`) et le billet #6 (inconvénient #6).
+- **Nouvelles options install.sh** : `--with-caveman-skill`, `--install-deps` (déjà reflétés dans le billet #1).
+- **Compteur d'agents** : 79 actuellement. Si ça change, mettre à jour les 8 fichiers de présentation.

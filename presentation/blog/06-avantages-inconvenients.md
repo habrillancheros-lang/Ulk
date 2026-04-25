@@ -118,13 +118,21 @@ ulk **ne fonctionne qu'avec Claude Code** (CLI Anthropic). Si Anthropic change l
 
 ulk économise du contexte (sub-agents, CLI > MCP, LLM locaux pour les micro-tâches), mais reste un usage intensif de Claude Opus/Sonnet. Sur un gros audit Sargeras, plusieurs centaines de milliers de tokens peuvent passer.
 
-**Mitigation** : Killbill (56) audite les coûts cloud, mais **pas les coûts API Claude** directement. Pour ça, suivre les usages côté console Anthropic.
+**Mitigation** : Killbill (56) audite les coûts cloud (Vercel, GitHub, Neon), mais **pas les coûts API Claude** directement aujourd'hui. Une extension est planifiée (tickets ULK-184/185/186, P1 backlog) :
 
-### 6. Pas de tests sur les agents eux-mêmes
+- ULK-184 — hook `PreToolUse` qui intercepte les appels `Task` et logge l'estimation de tokens dans `~/.claude/agent-memory-local/killbill/api-usage.jsonl`.
+- ULK-185 — skill `/killbill api-budget` : rapport mensuel total tokens + top 5 agents les plus coûteux.
+- ULK-186 — alerte coût pré-audit dans Bruce (« ≈ Xk tokens, ≈ $Y avant `sargeras` »).
 
-Les agents sont des prompts en markdown. Il n'y a pas de framework de test automatisé qui vérifie qu'une mise à jour d'un agent ne casse pas son comportement attendu (régression de prompt). Une modif sur `25-bruce.md` peut changer la sortie sans qu'aucun test n'échoue.
+En attendant : suivre les usages côté console Anthropic.
 
-**Mitigation** : les protocoles `_shared/` minimisent la duplication ; le générateur `cheatheet` valide la structure des frontmatters.
+### 6. Tests structurels, pas comportementaux
+
+Depuis avril 2026 (Epic ULK-181→183), un système de **golden file tests** valide la structure de 80 agents : présence du frontmatter requis, sections H2 critiques, patterns d'invocation. Code : `framework/tests/agents-golden.test.mjs` + fixtures dans `framework/tests/agents/<agent>.golden.md`. Source du commit : `feat(tests): couverture golden files étendue à 81 agents (ULK-183 complet)`.
+
+**Limite** : ces tests sont **structurels et déterministes** (gratuits, rapides, sans appel API). Ils ne testent pas le **comportement à l'exécution** d'un agent — donc une modif sémantique d'un prompt qui change la qualité de la sortie LLM peut passer sans alerte. Pour valider le comportement, il faut toujours exécuter manuellement.
+
+**Mitigation** : les protocoles `_shared/` minimisent la duplication ; les golden files détectent les régressions structurelles ; un test de comportement reste à inventer.
 
 ### 7. Communauté limitée
 

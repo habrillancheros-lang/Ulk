@@ -71,7 +71,9 @@ cd ulk
 ./install.sh
 ```
 
-Variantes : `--with-vps`, `--with-teams`, `--with-figma-mcp`, `--with-memory-loop`, `--dry-run` (cf. `CLAUDE.md` section "Options install.sh").
+Variantes : `--with-vps`, `--with-teams`, `--with-figma-mcp`, `--with-memory-loop`, `--with-caveman-skill` (token compression, MIT — Julius Brussee), `--install-deps` (installe les CLIs recommandés manquants), `--dry-run` (cf. `CLAUDE.md` section "Options install.sh").
+
+**À venir** : refonte du CLI en Go avec distribution Homebrew (`brew install izo/tap/ulk`). Epic ULK-160 → ULK-180 dans `docs/todo.md`. `install.sh` restera disponible en wrapper transitoire.
 
 ## Pour qui
 

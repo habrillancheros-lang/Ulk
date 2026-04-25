@@ -124,6 +124,18 @@ Générateur de doc Node.js, zéro dépendance externe :
 - `generate-registry.cjs` — produit `agents/registry.json` + `agents/registry.md` à partir des frontmatters.
 - `generate-commands.cjs` — produit `commands/` à partir de `agents/` (auto-exécuté par `install.sh`).
 
+## `framework/tests/`
+
+Tests de régression. Ajouté en avril 2026 (Epic ULK-181→183).
+
+- `agents-golden.test.mjs` — runner Node natif (`node --test`).
+- `agents/<agent>.golden.md` — 80 fixtures golden, une par agent. Chaque golden valide : frontmatter requis, sections H2 critiques, patterns d'invocation.
+- `generate-golden-files.cjs` — auto-génération calibrée (sections H2, `min_table_rows` à 50 %).
+- `cheatheet.test.mjs` — tests du générateur de doc.
+- `install.bats` — tests bats pour `install.sh`.
+
+**Portée** : structurel, déterministe, gratuit. **Limite** : ne teste pas le comportement à l'exécution d'un agent.
+
 ## `framework/community-skills/`
 
 Skills tierces bundlées par défaut, copiées dans `~/.claude/skills/` à l'install :
@@ -177,6 +189,22 @@ Règles spécifiques par dossier (path-specific) :
 - `packages.md` — build & test commands.
 - `native-features.md` — `/batch`, auto memory, `/schedule`.
 - `session-practices.md` — les 4 règles d'hygiène.
+
+## Évolution à venir : refonte CLI en Go
+
+Une refonte majeure est planifiée (Epic ULK-160 → ULK-180, 21 tickets dans `docs/todo.md`) : `install.sh` bash → CLI Go natif distribué via Homebrew.
+
+Phases prévues :
+
+1. **Phase 1 — fondations** : spike `goreleaser` (ULK-160), init module `framework/cli/` avec cobra + Makefile (ULK-161).
+2. **Phase 2 — feature parity** : `internal/installer/state.go` (state.json), `internal/config/hooks.go` (merge JSON, remplace heredoc Python), `internal/installer/modules.go` (14 modules au lieu de 109 `OPT_*` bash), `internal/installer/installer.go` (parity avec `cmd_install()` bash), `internal/installer/rollback.go` (backup + restore auto), commandes `ulk install/update/uninstall/status/verify/check`.
+3. **Phase 3 — TUI** : sélecteur de modules en `bubbletea`, barre de progression `lipgloss`, dashboard status.
+4. **Phase 4 — release & distribution** : `.goreleaser.yml` (darwin arm64/amd64 + linux amd64/arm64), Homebrew tap `izo/homebrew-tap`, `brew install izo/tap/ulk`.
+5. **Phase 5 — app macOS Wails** (P3) : scaffold `.app`, vues Dashboard + Modules, signing Developer ID + notarisation.
+
+`install.sh` deviendra un wrapper mince (`exec ulk install "$@"`) puis sera supprimé en v5.1.
+
+**Conséquence pour les billets/vidéo** : la commande `./install.sh` reste valide aujourd'hui ; à terme, `brew install izo/tap/ulk` deviendra l'entrée canonique. À mettre à jour quand la phase 4 sera livrée.
 
 ## Comment lire le repo en 5 minutes
 
