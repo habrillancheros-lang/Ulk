@@ -581,6 +581,59 @@ Ou via mots-clés naturels : `"bruce"`, `"go"`, `"audit"`, `"spec"`, etc.
 | Bridge JS↔Swift finalisé (schemas + implémentation) | P3 | XXL |
 | Nested Agent Teams (si Claude Code supporte) | P3 | L |
 
+### Phase 4 — Maturité & Stabilité (v4.2)
+
+> Réponse aux inconvénients structurels identifiés dans l'analyse produit (2026-04-25).
+> Priorité : corriger les manques mesurables avant d'étendre les fonctionnalités.
+
+#### A — Tests de régression de prompts (point 6)
+
+Les agents sont des prompts markdown : une modification silencieuse peut casser un comportement sans qu'aucun test n'échoue. Solution : golden files structurels + CI Haiku.
+
+| Tâche | Priorité | Effort |
+|-------|----------|--------|
+| Framework `framework/tests/agents/` + 5 golden files pivots | P1 | M |
+| CI job `test-agents` sur PR modifiant `framework/agents/**` | P1 | S |
+| Extension à 10 agents (vision, sargeras, robocop, ed209, killbill) | P2 | S |
+
+#### B — Budget tokens API Claude (point 5)
+
+Killbill couvre les coûts cloud, pas les coûts API Anthropic. Hook PreToolUse + log JSONL + skill de rapport.
+
+| Tâche | Priorité | Effort |
+|-------|----------|--------|
+| Hook PreToolUse → `api-usage.jsonl` (estimation tokens par appel Task) | P1 | M |
+| Skill `/killbill api-budget` (rapport mensuel top-5 agents coûteux) | P1 | S |
+| Alerte coût estimé dans Bruce Phase 5 avant `audit all` / `sargeras` | P2 | XS |
+
+#### C — UX Starter Pack (points 1, 2, 3)
+
+Trop de surface exposée dès le premier lancement. Mode first-run restreint + commandes verbes métier.
+
+| Tâche | Priorité | Effort |
+|-------|----------|--------|
+| Mode First Run Bruce — 5 agents exposés, `bruce unlock` pour le reste | P1 | M |
+| Commandes verbes métier (`audit code`, `audit security`, `budget`) | P1 | S |
+
+#### D — Portabilité & Communauté (points 4, 7)
+
+Réduire le risque lock-in et baisser la barrière à la contribution.
+
+| Tâche | Priorité | Effort |
+|-------|----------|--------|
+| Guide portabilité `docs/guides/portability.md` (Cursor/Aider/Codex) | P2 | M |
+| Template "agent en 5 min" dans CONTRIBUTING.md + good-first-issue | P2 | S |
+
+#### E — Compatibilité & Conformité (points 8, 9, 10)
+
+Réduire les frictions sur projets non-greenfield et améliorer la portabilité Linux/Windows.
+
+| Tâche | Priorité | Effort |
+|-------|----------|--------|
+| Flag `--audit-only` — écriture dans `.ulk-reports/` uniquement | P2 | M |
+| CI matrix Linux/Windows dans `test.yml` | P2 | S |
+| Schémas JSON rapports structurés (sargeras, ed209) + validation ajv | P2 | M |
+
 ---
 
 ## 12. TODO priorisée

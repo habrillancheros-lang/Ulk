@@ -53,6 +53,36 @@ spec: docs/spec.md
 - [ ] #ULK-179 [P3] App macOS — actions Install/Update/Uninstall (appelle `internal/*` Go, pas le CLI) #cli-go #macos #effort-L
 - [ ] #ULK-180 [P3] Homebrew Cask `izo/tap/ulk-app` — formule Cask ; `brew install --cask izo/tap/ulk-app` ; signing Developer ID + notarisation #cli-go #macos #infra #effort-M
 
+### Epic : Maturité & Stabilité (v4.2)
+
+> Réponse aux 10 inconvénients structurels (analyse 2026-04-25). Spec : `docs/spec.md` § Phase 4.
+
+#### Phase A — Tests de régression de prompts
+
+- [ ] #ULK-183 [P2] Étendre golden files à 10 agents — ajouter vision (05), sargeras (45), robocop (11), ed209 (52), killbill (56) ; cible : agents les plus fréquemment modifiés #quality #testing #effort-S
+
+#### Phase B — Budget tokens API Claude
+
+- [ ] #ULK-184 [P1] Hook PreToolUse token estimator — intercepte appels `Task` ; estime tokens (prompt_len + avg_agent_output médiane) ; log `~/.claude/agent-memory-local/killbill/api-usage.jsonl` (1 ligne JSON par appel : agent, tokens_est, timestamp) #killbill #cost #effort-M
+- [ ] #ULK-185 [P1] Skill `/killbill api-budget` — rapport mensuel : total tokens estimés, top 5 agents les plus coûteux, coût $USD estimé (lecture `api-usage.jsonl`) ; lancé via `/killbill api-budget` ou `killbill budget` dans Bruce #killbill #cost #effort-S
+- [ ] #ULK-186 [P2] Alerte coût pré-audit dans Bruce — Phase 5.1 : avant `audit all` ou `sargeras`, afficher "≈ Xk tokens (~$Y)" calculé sur médiane historique `api-usage.jsonl` ; skip si fichier absent #ux #cost #effort-XS
+
+#### Phase C — UX Starter Pack
+
+- [ ] #ULK-187 [P1] Mode First Run Bruce — si `~/.claude/agent-memory-local/bruce/MEMORY.md` absent : mode restreint exposant uniquement godspeed, shuri, task-runner, 2b3, robocop + message d'accueil simplifié ; commande `bruce unlock` déverrouille le catalogue complet (79 agents) ; `first_run: false` persisté après premier checkpoint #bruce #ux #effort-M
+- [ ] #ULK-188 [P1] Commandes verbes métier dans Bruce — enrichir la table d'intentions : `audit code` → vision (05), `audit security` → ed209 (52), `budget` → killbill api-budget, `doc` → shuri (01) ; les noms pop culture restent des identifiants internes, jamais des commandes primaires #bruce #ux #effort-S
+
+#### Phase D — Portabilité & Communauté
+
+- [ ] #ULK-189 [P2] Guide portabilité Cursor/Aider/Codex — `docs/guides/portability.md` : matrice 5 agents pivots × 3 outils ; snippets d'adaptation par outil ; section "quick start" Cursor (MDX), Aider (yaml config), Codex (system prompt) #docs #oss #effort-M
+- [ ] #ULK-190 [P2] Template contribution "agent en 5 min" — section dédiée dans CONTRIBUTING.md : frontmatter minimal commenté + checklist 8 points + agent exemple fonctionnel ; `.github/ISSUE_TEMPLATE/new-agent.md` en good-first-issue #oss #community #effort-S
+
+#### Phase E — Compatibilité & Conformité
+
+- [ ] #ULK-191 [P2] Flag `--audit-only` dans install.sh — mode non-invasif : écriture uniquement dans `.ulk-reports/` (jamais `docs/`, jamais `CLAUDE.md`) ; liste blanche agents audit (sargeras, ed209, killbill, vision, perf-auditor, a11y-auditor, seo-auditor) ; compatible projets avec conventions doc existantes #install #ux #effort-M
+- [ ] #ULK-192 [P2] CI matrix multiplateforme — `test.yml` : ajout jobs `ubuntu-latest` + `windows-latest` (bash subset) ; badge "Tested on Linux/macOS/Windows" dans README #ci #oss #effort-S
+- [ ] #ULK-193 [P2] Schémas JSON rapports structurés — `framework/schemas/report-sargeras.json` + `framework/schemas/report-ed209.json` ; validation `ajv` post-run ; agents génèrent JSON + markdown en parallèle ; repositionne ulk comme "guide auditable à structure reproductible" #quality #schemas #effort-M
+
 
 ## Todo
 
@@ -64,6 +94,11 @@ spec: docs/spec.md
 
 
 ## Done
+
+### Epic : Maturité & Stabilité (v4.2) — Phase A
+
+- [x] #ULK-181 [P1] Framework golden files — `framework/tests/agents/` : 10 fichiers `<agent>.golden.md` pour agents pivots (bruce, shuri, godspeed, 2b3, task-runner + vision, sargeras, robocop, ed209, killbill) ; runner node:test ; valide structure (sections H2, patterns requis/interdits, volume tableaux) ; 71/71 tests vert en ~83ms #quality #testing #effort-M <!--done:2026-04-25-->
+- [x] #ULK-182 [P1] CI job `test-agents` — `.github/workflows/test-agents.yml` ; déclenché sur push/PR modifiant `framework/agents/**` ; timeout 5min ; bloque merge si régression structurelle détectée #ci #quality #effort-S <!--done:2026-04-25-->
 
 ### Epic : Installateur CLI Intelligent (Astride Edition)
 
