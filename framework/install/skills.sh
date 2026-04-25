@@ -48,7 +48,7 @@ _configure_stitch_mcp() {
     read -r stitch_key
   fi
   if [ -z "$stitch_key" ]; then
-    _step_warn "Stitch MCP" "clé API non fournie — configurez manuellement : claude mcp add stitch --transport http https://stitch.googleapis.com/mcp --header \"X-Goog-Api-Key: VOTRE_CLE\" -s user"
+    _step_warn "Stitch MCP" "ignoré (optionnel) — relancez avec --with-stitch-mcp pour configurer"
     return
   fi
   if [ "$OPT_DRY" = true ]; then

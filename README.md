@@ -33,6 +33,8 @@ Ou depuis le dépôt cloné :
 ./install.sh --with-nothing-design    # + skill Nothing design system (dominikmartn)
 ./install.sh --with-memory-loop       # + hooks memory loop
 ./install.sh --with-cli-telemetry     # + suivi usage CLI → ./tools/cli-report.sh
+./install.sh --with-caveman-skill     # + /caveman-compress — compression CLAUDE.md (-46% tokens)
+./install.sh --install-deps           # Installer les CLIs manquants (sélecteur interactif)
 ./install.sh --check                  # Diagnostic CLI + Skills
 ./install.sh --verify                 # Vérifier l'installation
 

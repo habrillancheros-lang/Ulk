@@ -2,46 +2,18 @@
 kanban-plugin: board
 project: ulk — AI Development Toolkit
 version: "4.1.0"
-updated: 2026-04-18
-enriched: 2026-04-18
+updated: 2026-04-25
+enriched: 2026-04-25
 generated-by: shuri (mode=todo)
 spec: docs/spec.md
 ---
 
 ## Backlog
 
-### Epic : Installateur CLI Intelligent (Astride Edition)
+### Recherche Apple
 
-- [x] #ULK-102 [P1] ASCII banner au démarrage — logo ulk box-drawing + version + tagline, gum si disponible, fallback ANSI pur, respect `NO_COLOR` #install #epic-cli #ux #effort-XS <!--done:2026-04-16-->
-- [x] #ULK-103 [P1] gum spin en dehors du wizard — compilation agents avec spinner même en mode non-interactif si gum disponible #install #epic-cli #ux #effort-XS <!--done:2026-04-16-->
-- [x] #ULK-104 [P1] Résumé final gum box — `gum style --border rounded` : agents/skills/modules actifs + hints CLIs ; fallback box-drawing Unicode ASCII #install #epic-cli #ux #effort-S <!--done:2026-04-16-->
-- [x] #ULK-105 [P2] `install.sh --status` — health check instantané : table gum agents/skills/version + CLIs recommandés manquants, sans réinstaller #install #epic-cli #ux #effort-M <!--done:2026-04-16-->
-- [x] #ULK-097 [P2] Smart detection — `--install-deps` analyse `package.json`, `Dockerfile`, `go.mod` etc. pour recommander uniquement les CLIs réellement utilisés par le projet #install #epic-cli #effort-M <!--done:2026-04-17-->
-- [x] #ULK-098 [P2] Impact reporting — `check-tools.py --impact` affiche quels agents sont débloqués/dégradés par chaque CLI manquant (lecture de `tools:` frontmatter) #install #epic-cli #effort-M <!--done:2026-04-17-->
-- [x] #ULK-099 [P3] Usage telemetry locale — tracker quels CLIs sont effectivement invoqués via les hooks, rapport via `rtk gain`-style analytics #install #epic-cli #effort-L <!--done:2026-04-20-->
-- [x] #ULK-100 [P3] Graceful config updates — backup automatique des configs modifiées avant overwrite (`settings.json`, `CLAUDE.md`), diff affiché, confirmation si divergence #install #epic-cli #effort-M <!--done:2026-04-20-->
-- [x] #ULK-101 [P3] `check-tools.sh` wrapper — script shell léger qui appelle `check-tools.py` sans dépendre de l'utilisateur sachant que c'est du Python #install #epic-cli #effort-XS <!--done:2026-04-16-->
-
-### Epic : OSS Hardening (Amiral Edition)
-
-- [x] #ULK-109 [P0] Créer fichiers de gouvernance OSS — `LICENSE` (MIT), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), `SECURITY.md` (canal signalement + mention ed209) à la racine #oss #docs #effort-XS <!--done:2026-04-18-->
-- [x] #ULK-110 [P0] Purger chemins absolus `/Users/izo/` — docs/superpowers/ untracké via .gitignore + git rm --cached (artefacts de session, 49 occurrences supprimées du repo) #oss #docs #effort-S <!--done:2026-04-18-->
-- [x] #ULK-111 [P0] Untrack MEMORY.md — `git rm --cached MEMORY.md`, ajouté à `.gitignore` (staging area local, ne doit pas être commité) #oss #install #effort-XS <!--done:2026-04-18-->
-- [x] #ULK-112 [P1] Dépersonnaliser agent amiral — `heya` → `project-a`, `sonicband-2` → `project-b` + commands/ régénéré #oss #agents #effort-XS <!--done:2026-04-18-->
-- [x] #ULK-113 [P1] Anonymiser références HEYA dans skills/CLI — `HEYA` → `My Project` dans cli-productivity/SKILL.md + tools/cli-registry.json #oss #dx #effort-XS <!--done:2026-04-18-->
-- [x] #ULK-114 [P1] Untrack `.nova/Artwork` — `git rm --cached .nova/Artwork` #oss #effort-XS <!--done:2026-04-18-->
-- [x] #ULK-115 [P1] Nettoyer `.claude/settings.local.json` — commandes sed obsolètes supprimées, patterns génériques conservés #oss #dx #effort-XS <!--done:2026-04-18-->
-
-### Epic : Cohérence & Drift Documentation
-
-- [x] #ULK-116 [P0] Fixer drift comptage agents dans CLAUDE.md — `45+` → `77` à L6 #docs #dx #effort-XS <!--done:2026-04-18-->
-- [x] #ULK-117 [P0] Corriger référence `generate-unified-docs.js` dans CLAUDE.md — ligne supprimée (fichier inexistant dans cheatheet/) #docs #dx #effort-XS <!--done:2026-04-18-->
-- [x] #ULK-118 [P1] Refondre `agents/CLAUDE.md` — 756L → 92L ; workflows extraits vers `_shared/workflows.md` ; D-grade → structuré propre #agents #docs #effort-M <!--done:2026-04-18-->
-- [x] #ULK-119 [P1] Corriger header `generate-registry.cjs` — `.js` → `.cjs` dans le commentaire autogénéré #dx #agents #effort-XS <!--done:2026-04-18-->
-- [x] #ULK-120 [P1] Fixer catégorie registry pour agents routines — `routines` ajouté à la liste `known` dans `generate-registry.cjs` ; registry régénéré #agents #dx #effort-XS <!--done:2026-04-18-->
-- [x] #ULK-121 [P2] Condenser 3 sections CLAUDE.md racine — Plugins/Figma/Routines condensées (tableaux → 1 ligne chacun) ; gain ~30 lignes ; @imports non retenus (_shared/ 536L trop lourd à charger) #docs #dx #effort-S <!--done:2026-04-18-->
-- [x] #ULK-122 [P2] Extraire workflow patterns vers `_shared/workflows.md` — fait dans P1 (ULK-118) ; agents/CLAUDE.md pointe vers workflows.md #agents #docs #effort-S <!--done:2026-04-18-->
-- [x] #ULK-123 [P2] Unifier `docs/audits/` et `docs/reports/` — sargeras-2026-04-10.md migré vers docs/reports/, dossier docs/audits/ supprimé #docs #effort-S <!--done:2026-04-18-->
+- [ ] #APPLE-001 [P2] Vérifier l'opportunité d'utiliser Apple Vision framework — https://developer.apple.com/documentation/vision #research #apple #effort-S
+- [ ] #APPLE-002 [P2] Vérifier l'opportunité d'utiliser Apple FoundationModels framework — https://developer.apple.com/documentation/FoundationModels #research #apple #effort-S
 
 ### Epic : Refonte CLI Go (v5.x)
 
@@ -81,6 +53,57 @@ spec: docs/spec.md
 - [ ] #ULK-179 [P3] App macOS — actions Install/Update/Uninstall (appelle `internal/*` Go, pas le CLI) #cli-go #macos #effort-L
 - [ ] #ULK-180 [P3] Homebrew Cask `izo/tap/ulk-app` — formule Cask ; `brew install --cask izo/tap/ulk-app` ; signing Developer ID + notarisation #cli-go #macos #infra #effort-M
 
+
+## Todo
+
+
+## In Progress
+
+
+## Blocked
+
+
+## Done
+
+### Epic : Installateur CLI Intelligent (Astride Edition)
+
+- [x] #ULK-091 [P1] Registry v2.3 — fix Linear/Notion `check_type: "config"`, fix Gemini CLI package `@google/gemini-cli`, ajout tier `essential` (node, python3, claude) #install #epic-cli #effort-S <!--done:2026-04-15-->
+- [x] #ULK-092 [P1] Rewrite `check-tools.py` — output groupé par priorité, flag `--missing-recommended`, exit code 1 si essentiels manquants, affichage contextuel (non configuré vs non installé) #install #epic-cli #effort-M <!--done:2026-04-15-->
+- [x] #ULK-093 [P1] `install.sh --install-deps` — installation automatique des CLIs essentiels/recommandés via brew/npm, détection OS, support `--dry-run`, hint post-install #install #epic-cli #effort-M <!--done:2026-04-15-->
+- [x] #ULK-094 [P2] +15 CLIs au registry — rtk, wrangler, wp-cli, wp-env, composer, jq, httpie, stripe, mkcert, supabase, fly + catégories (cms, dev-tools, payments, security) #install #epic-cli #effort-S <!--done:2026-04-15-->
+- [x] #ULK-095 [P2] Intégration agents — stack-detection.md (jq, supabase, stripe, fly), picsou (CLIs deploy), brigitte (jq), securite (mkcert), marketing-maestro (stripe) #install #epic-cli #effort-M <!--done:2026-04-15-->
+- [x] #ULK-096 [P2] Nouvel agent `deploy/fly.md` — déploiement Fly.io, detection Dockerfile/fly.toml, secrets, postgres, scaling multi-région #install #epic-cli #effort-S <!--done:2026-04-15-->
+- [x] #ULK-097 [P2] Smart detection — `--install-deps` analyse `package.json`, `Dockerfile`, `go.mod` etc. pour recommander uniquement les CLIs réellement utilisés par le projet #install #epic-cli #effort-M <!--done:2026-04-17-->
+- [x] #ULK-098 [P2] Impact reporting — `check-tools.py --impact` affiche quels agents sont débloqués/dégradés par chaque CLI manquant (lecture de `tools:` frontmatter) #install #epic-cli #effort-M <!--done:2026-04-17-->
+- [x] #ULK-099 [P3] Usage telemetry locale — tracker quels CLIs sont effectivement invoqués via les hooks, rapport via `rtk gain`-style analytics #install #epic-cli #effort-L <!--done:2026-04-20-->
+- [x] #ULK-100 [P3] Graceful config updates — backup automatique des configs modifiées avant overwrite (`settings.json`, `CLAUDE.md`), diff affiché, confirmation si divergence #install #epic-cli #effort-M <!--done:2026-04-20-->
+- [x] #ULK-101 [P3] `check-tools.sh` wrapper — script shell léger qui appelle `check-tools.py` sans dépendre de l'utilisateur sachant que c'est du Python #install #epic-cli #effort-XS <!--done:2026-04-16-->
+- [x] #ULK-102 [P1] ASCII banner au démarrage — logo ulk box-drawing + version + tagline, gum si disponible, fallback ANSI pur, respect `NO_COLOR` #install #epic-cli #ux #effort-XS <!--done:2026-04-16-->
+- [x] #ULK-103 [P1] gum spin en dehors du wizard — compilation agents avec spinner même en mode non-interactif si gum disponible #install #epic-cli #ux #effort-XS <!--done:2026-04-16-->
+- [x] #ULK-104 [P1] Résumé final gum box — `gum style --border rounded` : agents/skills/modules actifs + hints CLIs ; fallback box-drawing Unicode ASCII #install #epic-cli #ux #effort-S <!--done:2026-04-16-->
+- [x] #ULK-105 [P2] `install.sh --status` — health check instantané : table gum agents/skills/version + CLIs recommandés manquants, sans réinstaller #install #epic-cli #ux #effort-M <!--done:2026-04-16-->
+
+### Epic : OSS Hardening (Amiral Edition)
+
+- [x] #ULK-109 [P0] Créer fichiers de gouvernance OSS — `LICENSE` (MIT), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), `SECURITY.md` (canal signalement + mention ed209) à la racine #oss #docs #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-110 [P0] Purger chemins absolus `/Users/izo/` — docs/superpowers/ untracké via .gitignore + git rm --cached (artefacts de session, 49 occurrences supprimées du repo) #oss #docs #effort-S <!--done:2026-04-18-->
+- [x] #ULK-111 [P0] Untrack MEMORY.md — `git rm --cached MEMORY.md`, ajouté à `.gitignore` (staging area local, ne doit pas être commité) #oss #install #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-112 [P1] Dépersonnaliser agent amiral — `heya` → `project-a`, `sonicband-2` → `project-b` + commands/ régénéré #oss #agents #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-113 [P1] Anonymiser références HEYA dans skills/CLI — `HEYA` → `My Project` dans cli-productivity/SKILL.md + tools/cli-registry.json #oss #dx #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-114 [P1] Untrack `.nova/Artwork` — `git rm --cached .nova/Artwork` #oss #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-115 [P1] Nettoyer `.claude/settings.local.json` — commandes sed obsolètes supprimées, patterns génériques conservés #oss #dx #effort-XS <!--done:2026-04-18-->
+
+### Epic : Cohérence & Drift Documentation
+
+- [x] #ULK-116 [P0] Fixer drift comptage agents dans CLAUDE.md — `45+` → `77` à L6 #docs #dx #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-117 [P0] Corriger référence `generate-unified-docs.js` dans CLAUDE.md — ligne supprimée (fichier inexistant dans cheatheet/) #docs #dx #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-118 [P1] Refondre `agents/CLAUDE.md` — 756L → 92L ; workflows extraits vers `_shared/workflows.md` ; D-grade → structuré propre #agents #docs #effort-M <!--done:2026-04-18-->
+- [x] #ULK-119 [P1] Corriger header `generate-registry.cjs` — `.js` → `.cjs` dans le commentaire autogénéré #dx #agents #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-120 [P1] Fixer catégorie registry pour agents routines — `routines` ajouté à la liste `known` dans `generate-registry.cjs` ; registry régénéré #agents #dx #effort-XS <!--done:2026-04-18-->
+- [x] #ULK-121 [P2] Condenser 3 sections CLAUDE.md racine — Plugins/Figma/Routines condensées (tableaux → 1 ligne chacun) ; gain ~30 lignes ; @imports non retenus (_shared/ 536L trop lourd à charger) #docs #dx #effort-S <!--done:2026-04-18-->
+- [x] #ULK-122 [P2] Extraire workflow patterns vers `_shared/workflows.md` — fait dans P1 (ULK-118) ; agents/CLAUDE.md pointe vers workflows.md #agents #docs #effort-S <!--done:2026-04-18-->
+- [x] #ULK-123 [P2] Unifier `docs/audits/` et `docs/reports/` — sargeras-2026-04-10.md migré vers docs/reports/, dossier docs/audits/ supprimé #docs #effort-S <!--done:2026-04-18-->
+
 ### Epic : Qualité Agents (Frontmatter)
 
 - [x] #ULK-124 [P1] Ajouter `invocation:` aux 24 agents sans — deploy/ (6), test/ (2), vps/ (17) patchés via script batch #agents #dx #effort-M <!--done:2026-04-18-->
@@ -92,6 +115,35 @@ spec: docs/spec.md
 - [x] #ULK-127 [P1] Éliminer `eval` dans install.sh — remplacé par `sh -c` (isolation subshell) pour check et install_cmd #security #install #effort-M <!--done:2026-04-20-->
 - [x] #ULK-128 [P1] Découper install.sh god file (1442→765L) — `install/skills.sh` (185L) · `install/check.sh` (327L) · `install/uninstall.sh` (175L) ; point d'entrée conservé #install #effort-L <!--done:2026-04-20-->
 - [x] #ULK-129 [P2] Ajouter checksum SHA256 à `install-remote.sh` — vérification SHA256 de install.sh post-extraction si version pinée et sha256sum/shasum disponibles #security #install #effort-S <!--done:2026-04-18-->
+
+### Epic : Sargeras Findings (audit 10 axes)
+
+- [x] #ULK-149 [P1] Sargeras F#1 — corriger nom `generate-registry.js` → `.cjs` dans `cheatheet/generate-registry.cjs` (header + commentaire de régénération) ; registry.md régénéré #docs #dx #effort-XS <!--done:2026-04-21-->
+- [x] #ULK-150 [P2] Sargeras F#2 — documenter `clients/app-apple/` (SwiftUI macOS app) et `schemas/` (JSON Schemas JS↔Swift) dans CLAUDE.md section Project Overview #docs #effort-XS <!--done:2026-04-21-->
+- [x] #ULK-151 [P2] Sargeras F#5 — unifier convention `docs/audits/` (audits auto) vs `docs/reports/` (reviews ponctuelles) ; sargeras-*.md orphelins migrés vers `docs/audits/` ; convention documentée dans `agents/CLAUDE.md` #docs #governance #effort-XS <!--done:2026-04-21-->
+- [x] #ULK-152 [P2] Sargeras F#3 — migrer vps-agents/mcp/orchestration.md vers `docs/guides/vps/` (docs de référence, non des agents invocables) #vps #docs #effort-XS <!--done:2026-04-21-->
+- [x] #ULK-153 [P2] Sargeras F#4 — documenter `specials/` (quarantaine vide) + `blueprints/bundles/` (SKIP_DIRS délibéré) dans `agents/CLAUDE.md` #agents #docs #effort-XS <!--done:2026-04-21-->
+
+### Epic : Réduction god files agents
+
+- [x] #ULK-154 [P3] Réduire god file agamotto (17) — extraire Phase 4 templates vers `_shared/design-system-template.md` (701L) ; agamotto 1027L → 322L (-705L, -69%) #agents #refacto #effort-M <!--done:2026-04-21-->
+- [x] #ULK-155 [P3] Réduire god file amiral (41) — extraire Mode Graft (G0-G5) vers `_shared/amiral-graft-protocol.md` (459L) ; amiral 1337L → 890L (-447L, -33%) #agents #refacto #effort-M <!--done:2026-04-21-->
+- [x] #ULK-156 [P3] Réduire god file steve (27) — extrait `swift-starter-kit-templates.md` (~170L templates Swift 6) + `asc-commands.md` (~53L CLI ASC) vers `_shared/` ; steve 1099L → 884L (-215L, -20%) #agents #mobile #refacto #effort-M <!--done:2026-04-21-->
+- [x] #ULK-157 [P3] Réduire god file strange (16) — extraits `strange-rewrite-templates.md` (460L, 7 templates docs/rewrite/) + `strange-prompt-mode.md` (283L, mode reverse-prompt P1-P5) vers `_shared/` ; strange 999L → 285L (-714L, -71%) #agents #refacto #effort-M <!--done:2026-04-21-->
+- [x] #ULK-158 [P3] Réduire god file amiral (41) — extraits `amiral-audit-axes.md` (307L, 8 axes d'audit 2.1-2.8) + `amiral-delivery-protocol.md` (168L, Phase 6 livraison) vers `_shared/` ; amiral 889L → 452L (-437L, -49%) #agents #refacto #effort-M <!--done:2026-04-21-->
+- [x] #ULK-159 [P3] Extraire templates rapport seo-auditor (32) 803L + marketing-maestro (36) 788L vers `_shared/checklists/seo-report-template.md` + `_shared/checklists/marketing-report-template.md` ; seo-auditor 803L → 518L (-285L, -36%), marketing-maestro 788L → 576L (-212L, -27%) #agents #refacto #effort-M <!--done:2026-04-21-->
+
+### Epic : Apfel local-LLM integration
+
+- [x] #ULK-074 [P1] Résoudre le paradoxe apfel/CONTEXTE PROJET — documenter dans `_shared/apfel-protocol.md` + créer le pattern "Phase 0.5" : invocations apfel sur fichiers modifiés (`git diff --name-only`) même quand Phase 1 est sautée #apfel #quality #effort-S <!--done:2026-04-15-->
+- [x] #ULK-075 [P1] Valider le flow apfel end-to-end — tester une vraie session 2b3 ou godspeed avec apfel disponible, vérifier que `docs/apfel-report.md` est bien appendé #apfel #quality #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-076 [P1] Renforcer détection apfel — remplacer `command -v apfel` par un test de validation réelle (`apfel -q "ok"`) dans les 10 agents intégrés #apfel #quality #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-077 [P2] Intégrer apfel dans les 3 auditors manquants (a11y-auditor, perf-auditor, seo-auditor) — classification Phase 1 : type de composant, métriques config, métadonnées SEO. Pattern identique aux auditors existants #apfel #effort-S <!--done:2026-04-15-->
+- [x] #ULK-078 [P2] Intégrer apfel dans les 5 agents analyze/ (next, astro, nuxt, spip, swiftui) — extraction frontmatter / classification stack au démarrage #apfel #effort-S <!--done:2026-04-15-->
+- [x] #ULK-079 [P2] Intégrer apfel dans brigitte (24) — résumé docs avant sync Notion/Linear (tâche mécanique, ~300 tokens/doc) #apfel #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-080 [P2] Corriger robocop (11) — limiter apfel à la classification (ce fichier est-il pertinent ?), retirer `"identify any obvious errors"` qui nécessite du raisonnement Claude #apfel #quality #effort-XS <!--done:2026-04-15-->
+- [x] #ULK-140 [P3] Token ledger par session dans `docs/apfel-report.md` — 2b3 Phase 5.7 : ajouter bloc agrégé tokens apfel + estimés read/edit/grep par session ; lisible par gandalf/context-audit #apfel #dx #effort-S <!--done:2026-04-20-->
+- [x] #ULK-141 [P3] `estimated_tokens` par fichier dans rapport godspeed — approximation chars/4 ; flagger CLAUDE.md >4000 tokens ; prioriser fichiers coûteux pour exploration #dx #quality #effort-S <!--done:2026-04-20-->
 
 ### Backlog général — améliorations P2/P3
 
@@ -112,70 +164,28 @@ spec: docs/spec.md
 - [x] #ULK-071 [P3] Déplacer Agamotto (17) de `specials/` vers `docs/` — agent de reverse doc design system #refacto #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-072 [P3] Définir politique d'acceptation `specials/` — auditer à chaque ajout d'agent, créer la catégorie manquante si agent y reste >2 versions #governance #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-073 [P3] Archiver artefacts VPS — supprimer ou déplacer `COHERENCE_REPORT.md`, `CORRECTIONS_APPLIQUEES.md`, `TEMPLATE_CORRECTIONS.md` de `agents/vps/` #cleanup #effort-XS <!--done:2026-04-16-->
-- [x] #ULK-108 [P2] Refonte outils design + DESIGN.md — dépend de #ULK-106 ✅ ; format Stitch canonique validé (6 sections : Overview/Colors/Typography/Spacing/Components/DosDonts) ; agamotto → output DESIGN.md en plus de docs/design-system/ ; brique → lire DESIGN.md en Phase 0 avant Figma ; option `--with-stitch-mcp` dans install.sh ; référencer awesome-design-md (400+ templates) dans _shared/figma-protocol.md ; hook session-start détecte DESIGN.md absent et propose génération #design #figma #governance #effort-L <!--done:2026-04-17-->
-- [x] #ULK-107 [P2] Migration modèles → Claude Opus 4.7 — auditer tous les agents ulk qui hardcodent `claude-opus-4-5` ou `claude-sonnet-4-5`, migrer vers `claude-opus-4-7` pour les agents à fort raisonnement (bruce, sargeras, tony, ed209, rodin), documenter la politique de sélection de modèle dans `_shared/` #models #quality #effort-M <!--done:2026-04-17-->
-- [x] #ULK-106 [P2] Analyser la doc Stitch (Google) — lire https://stitch.withgoogle.com/docs/design-md/overview, extraire les patterns design-to-code pertinents pour ulk (agents Figma, brique, agamotto), identifier opportunités d'intégration ou de skill #research #figma #effort-M <!--done:2026-04-17-->
 - [x] #ULK-081 [P3] Créer profils d'installation `--profile web|ios|mobile|full` dans install.sh — évite de bundler 7 skills Swift par défaut sur un projet React #skills #governance #effort-M <!--done:2026-04-20-->
 - [x] #ULK-082 [P3] Créer `tools/check-skills-update.sh` — compare les versions skills installées aux sources community (Figma, Swift, Flutter), lanceable en CI hebdomadaire #skills #quality #effort-S <!--done:2026-04-20-->
 - [x] #ULK-083 [P3] Documenter ownership des skills community — qui met à jour quand l'API Figma change / Swift 7 sort / OWASP révise son Top 10. "Communauté" n'est pas une assignation #skills #governance #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-084 [P3] Ajouter `source-url:` + `source-version:` dans les SKILL.md community (figma/, swift/, flutter/) — traçabilité + détection staleness #skills #quality #effort-XS <!--done:2026-04-16-->
 - [x] #ULK-085 [P3] Évaluer bundling par défaut des 4 skills a11y RAWeb/RAAM — elles sont opt-in alors que les 7 skills Swift sont bundlées ; inverser si l'audience principale est web #skills #governance #effort-XS <!--done:2026-04-16-->
+- [x] #ULK-106 [P2] Analyser la doc Stitch (Google) — lire https://stitch.withgoogle.com/docs/design-md/overview, extraire les patterns design-to-code pertinents pour ulk (agents Figma, brique, agamotto), identifier opportunités d'intégration ou de skill #research #figma #effort-M <!--done:2026-04-17-->
+- [x] #ULK-107 [P2] Migration modèles → Claude Opus 4.7 — auditer tous les agents ulk qui hardcodent `claude-opus-4-5` ou `claude-sonnet-4-5`, migrer vers `claude-opus-4-7` pour les agents à fort raisonnement (bruce, sargeras, tony, ed209, rodin), documenter la politique de sélection de modèle dans `_shared/` #models #quality #effort-M <!--done:2026-04-17-->
+- [x] #ULK-108 [P2] Refonte outils design + DESIGN.md — dépend de #ULK-106 ✅ ; format Stitch canonique validé (6 sections : Overview/Colors/Typography/Spacing/Components/DosDonts) ; agamotto → output DESIGN.md en plus de docs/design-system/ ; brique → lire DESIGN.md en Phase 0 avant Figma ; option `--with-stitch-mcp` dans install.sh ; référencer awesome-design-md (400+ templates) dans _shared/figma-protocol.md ; hook session-start détecte DESIGN.md absent et propose génération #design #figma #governance #effort-L <!--done:2026-04-17-->
 - [x] #ULK-109 [P2] Research OpenWolf patterns — 3 idées à piocher sans copier (AGPL) : (1) token ledger par session dans `apfel-report.md`, (2) hook PreToolUse dedup file-reads opt-in, (3) `estimated_tokens` par fichier dans output godspeed. Livrable : `docs/analysis/openwolf-patterns.md` + go/no-go par pattern. Ref [#86](https://github.com/izo/Ulk/issues/86) #research #effort-S <!--done:2026-04-20-->
 - [x] #ULK-110 [P2] Intégrer caveman-compress (MIT) — bundle opt-in `--with-caveman-skill` + hook context-audit (55) qui propose compression CLAUDE.md quand bloat détecté (-46% attendu). Skip caveman-commit/review (doublons plugins officiels). Ref [#88](https://github.com/izo/Ulk/issues/88) #skills #context-audit #effort-M <!--done:2026-04-20-->
-- [x] #ULK-140 [P3] Token ledger par session dans `docs/apfel-report.md` — 2b3 Phase 5.7 : ajouter bloc agrégé tokens apfel + estimés read/edit/grep par session ; lisible par gandalf/context-audit #apfel #dx #effort-S <!--done:2026-04-20-->
-- [x] #ULK-141 [P3] `estimated_tokens` par fichier dans rapport godspeed — approximation chars/4 ; flagger CLAUDE.md >4000 tokens ; prioriser fichiers coûteux pour exploration #dx #quality #effort-S <!--done:2026-04-20-->
 - [x] #ULK-111 [P3] Ingestion exports Claude Design dans brique/agamotto — Phase 0 brique accepte handoff bundle + HTML standalone en plus de Figma URL ; mode agamotto `--export claude-design` ; protocole `_shared/claude-design-protocol.md` ; skills opt-in `--with-claude-design-skills`. Tester sur export réel avant specs. Ref [#89](https://github.com/izo/Ulk/issues/89) #frontend #design #effort-M <!--done:2026-04-20-->
 - [x] #ULK-142 [P1] Résoudre conflit peerDep TS site/ — `@astrojs/check@0.9.8` + `tsconfck` exigent `typescript@^5`, site/ avait `^6`. Warnings `invalid` npm ls (install passe, CI non bloqué). Fix : pin `typescript@^5.9.3` dans `site/package.json`. #ci #deps #site #effort-S <!--done:2026-04-20-->
-- [x] #ULK-158 [P3] Réduire god file amiral (41) — extraits `amiral-audit-axes.md` (307L, 8 axes d'audit 2.1-2.8) + `amiral-delivery-protocol.md` (168L, Phase 6 livraison) vers `_shared/` ; amiral 889L → 452L (-437L, -49%) #agents #refacto #effort-M <!--done:2026-04-21-->
-- [x] #ULK-159 [P3] Extraire templates rapport seo-auditor (32) 803L + marketing-maestro (36) 788L vers `_shared/checklists/seo-report-template.md` + `_shared/checklists/marketing-report-template.md` ; seo-auditor 803L → 518L (-285L, -36%), marketing-maestro 788L → 576L (-212L, -27%) #agents #refacto #effort-M <!--done:2026-04-21-->
-
-## Todo
-
-- [x] #ULK-074 [P1] Résoudre le paradoxe apfel/CONTEXTE PROJET — documenter dans `_shared/apfel-protocol.md` + créer le pattern "Phase 0.5" : invocations apfel sur fichiers modifiés (`git diff --name-only`) même quand Phase 1 est sautée #apfel #quality #effort-S <!--done:2026-04-15-->
-- [x] #ULK-075 [P1] Valider le flow apfel end-to-end — tester une vraie session 2b3 ou godspeed avec apfel disponible, vérifier que `docs/apfel-report.md` est bien appendé #apfel #quality #effort-XS <!--done:2026-04-15-->
-- [x] #ULK-076 [P1] Renforcer détection apfel — remplacer `command -v apfel` par un test de validation réelle (`apfel -q "ok"`) dans les 10 agents intégrés #apfel #quality #effort-XS <!--done:2026-04-15-->
-- [x] #ULK-077 [P2] Intégrer apfel dans les 3 auditors manquants (a11y-auditor, perf-auditor, seo-auditor) — classification Phase 1 : type de composant, métriques config, métadonnées SEO. Pattern identique aux auditors existants #apfel #effort-S <!--done:2026-04-15-->
-- [x] #ULK-078 [P2] Intégrer apfel dans les 5 agents analyze/ (next, astro, nuxt, spip, swiftui) — extraction frontmatter / classification stack au démarrage #apfel #effort-S <!--done:2026-04-15-->
-- [x] #ULK-079 [P2] Intégrer apfel dans brigitte (24) — résumé docs avant sync Notion/Linear (tâche mécanique, ~300 tokens/doc) #apfel #effort-XS <!--done:2026-04-15-->
-- [x] #ULK-080 [P2] Corriger robocop (11) — limiter apfel à la classification (ce fichier est-il pertinent ?), retirer `"identify any obvious errors"` qui nécessite du raisonnement Claude #apfel #quality #effort-XS <!--done:2026-04-15-->
-- [x] #ULK-066 [P2] Extraire `reverse-doc-base.md` — factoriser 60-70% de duplication entre Strange (16) et Agamotto (17) dans `_shared/reverse-doc-base.md`. Gain : ~400 lignes #refacto #effort-M <!--done:2026-04-15-->
-
-
-## Todo
-
-## In Progress
-
-## Blocked
-
-## Done
-
-### Epic : Installateur CLI Intelligent (Astride Edition)
-
-- [x] #ULK-091 [P1] Registry v2.3 — fix Linear/Notion `check_type: "config"`, fix Gemini CLI package `@google/gemini-cli`, ajout tier `essential` (node, python3, claude) #install #epic-cli #effort-S <!--done:2026-04-15-->
-- [x] #ULK-092 [P1] Rewrite `check-tools.py` — output groupé par priorité, flag `--missing-recommended`, exit code 1 si essentiels manquants, affichage contextuel (non configuré vs non installé) #install #epic-cli #effort-M <!--done:2026-04-15-->
-- [x] #ULK-093 [P1] `install.sh --install-deps` — installation automatique des CLIs essentiels/recommandés via brew/npm, détection OS, support `--dry-run`, hint post-install #install #epic-cli #effort-M <!--done:2026-04-15-->
-- [x] #ULK-094 [P2] +15 CLIs au registry — rtk, wrangler, wp-cli, wp-env, composer, jq, httpie, stripe, mkcert, supabase, fly + catégories (cms, dev-tools, payments, security) #install #epic-cli #effort-S <!--done:2026-04-15-->
-- [x] #ULK-095 [P2] Intégration agents — stack-detection.md (jq, supabase, stripe, fly), picsou (CLIs deploy), brigitte (jq), securite (mkcert), marketing-maestro (stripe) #install #epic-cli #effort-M <!--done:2026-04-15-->
-- [x] #ULK-096 [P2] Nouvel agent `deploy/fly.md` — déploiement Fly.io, detection Dockerfile/fly.toml, secrets, postgres, scaling multi-région #install #epic-cli #effort-S <!--done:2026-04-15-->
-
-### Done général
-
 - [x] #ULK-143 [P1] iCloud Drive duplicates `.gitignore` — pattern `* 2.md/json/txt/sh` pour ignorer les doublons créés par iCloud en cas de conflit de sync #quality #effort-XS <!--done:2026-04-21-->
 - [x] #ULK-144 [P1] Fix gum `--border.foreground` vs `--border-foreground` — `gum table` garde le dot, `gum style` utilise le tiret ; corrigé dans `install.sh` (×3) et `install/check.sh` (×1) #install #bugfix #effort-XS <!--done:2026-04-21-->
 - [x] #ULK-145 [P1] Fix Python bug memory-loop — `hooks_data = json.load(…)` itérait sur tout le JSON (incl. `_comment`, `_install`) au lieu de `.get("hooks", {})` → `AttributeError: 'str'.get` #install #bugfix #effort-XS <!--done:2026-04-21-->
 - [x] #ULK-146 [P2] `check-tools.sh --install` — nouveau mode d'installation interactive des CLIs manquants (essentiels + recommandés) ; `--install-all` inclut les optionnels #install #epic-cli #effort-S <!--done:2026-04-21-->
 - [x] #ULK-147 [P3] GH-006 Cache bats-core — `actions/cache@v4` sur `/tmp/bats` avec clé `bats-v1.13.0` ; git clone ignoré si cache hit ; économise ~12s/run #ci #effort-XS <!--done:2026-04-21-->
 - [x] #ULK-148 [P3] VCL-001 Documenter vercel.json vestigial — `_note` ajoutée : "VESTIGIAL — site deployed to GitHub Pages. Do not link this repo to a Vercel project." #ci #effort-XS <!--done:2026-04-21-->
-- [x] #ULK-149 [P1] Sargeras F#1 — corriger nom `generate-registry.js` → `.cjs` dans `cheatheet/generate-registry.cjs` (header + commentaire de régénération) ; registry.md régénéré #docs #dx #effort-XS <!--done:2026-04-21-->
-- [x] #ULK-150 [P2] Sargeras F#2 — documenter `clients/app-apple/` (SwiftUI macOS app) et `schemas/` (JSON Schemas JS↔Swift) dans CLAUDE.md section Project Overview #docs #effort-XS <!--done:2026-04-21-->
-- [x] #ULK-151 [P2] Sargeras F#5 — unifier convention `docs/audits/` (audits auto) vs `docs/reports/` (reviews ponctuelles) ; sargeras-*.md orphelins migrés vers `docs/audits/` ; convention documentée dans `agents/CLAUDE.md` #docs #governance #effort-XS <!--done:2026-04-21-->
-- [x] #ULK-152 [P2] Sargeras F#3 — migrer vps-agents/mcp/orchestration.md vers `docs/guides/vps/` (docs de référence, non des agents invocables) #vps #docs #effort-XS <!--done:2026-04-21-->
-- [x] #ULK-153 [P2] Sargeras F#4 — documenter `specials/` (quarantaine vide) + `blueprints/bundles/` (SKIP_DIRS délibéré) dans `agents/CLAUDE.md` #agents #docs #effort-XS <!--done:2026-04-21-->
-- [x] #ULK-154 [P3] Réduire god file agamotto (17) — extraire Phase 4 templates vers `_shared/design-system-template.md` (701L) ; agamotto 1027L → 322L (-705L, -69%) #agents #refacto #effort-M <!--done:2026-04-21-->
-- [x] #ULK-155 [P3] Réduire god file amiral (41) — extraire Mode Graft (G0-G5) vers `_shared/amiral-graft-protocol.md` (459L) ; amiral 1337L → 890L (-447L, -33%) #agents #refacto #effort-M <!--done:2026-04-21-->
-- [x] #ULK-156 [P3] Réduire god file steve (27) — extrait `swift-starter-kit-templates.md` (~170L templates Swift 6) + `asc-commands.md` (~53L CLI ASC) vers `_shared/` ; steve 1099L → 884L (-215L, -20%) #agents #mobile #refacto #effort-M <!--done:2026-04-21-->
-- [x] #ULK-157 [P3] Réduire god file strange (16) — extraits `strange-rewrite-templates.md` (460L, 7 templates docs/rewrite/) + `strange-prompt-mode.md` (283L, mode reverse-prompt P1-P5) vers `_shared/` ; strange 999L → 285L (-714L, -71%) #agents #refacto #effort-M <!--done:2026-04-21-->
 
+### Done historique
+
+- [x] #ULK-066 [P2] Extraire `reverse-doc-base.md` — factoriser 60-70% de duplication entre Strange (16) et Agamotto (17) dans `_shared/reverse-doc-base.md`. Gain : ~400 lignes #refacto #effort-M <!--done:2026-04-15-->
 - [x] #ULK-065 [P2] Décomposer Lovecraft (47) — `_shared/vault-harmonize.md` + `_shared/vault-memory.md` créés ; agent réduit de 1 357 → ~270 lignes (-80%) #refacto #effort-M <!--done:2026-04-15-->
 - [x] #ULK-069 [P2] Extraire spec `.pen` de pencil-generator (06) — `_shared/pencil-spec.md` créé (~220 lignes), agent réduit de 940 → 430 lignes (-54%) #refacto #effort-S <!--done:2026-04-15-->
 - [x] #ULK-068 [P2] Externaliser roadmap iOS de Steve (27) — `_shared/ios-roadmap.md` créé (P0-P3), Steve orchestre, Phase 4.2 réduite de ~42 lignes à 6 #refacto #effort-S <!--done:2026-04-15-->

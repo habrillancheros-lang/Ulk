@@ -144,7 +144,7 @@ header() {
       "$(gum style --bold --foreground "#FFFDF5" "AI Development Toolkit")" \
       "" \
       "$(gum style --foreground "#AF5FFF" "v${VERSION}  ·  github.com/${REPO}")" \
-      "$(gum style --foreground "#626880" "45+ agents  ·  skills  ·  orchestration")")"
+      "$(gum style --foreground "#626880" "79 agents  ·  skills  ·  orchestration")")"
     gum join --horizontal --align center "$_logo" "   " "$_info"
   else
     printf "  ${C}${B}██╗   ██╗██╗     ██╗  ██╗${NC}\n"
@@ -184,6 +184,14 @@ cmd_help() {
   printf "    Flutter skills (2) Flutter Tester · OWASP Mobile Security\n"
   printf "    context-audit (1) /context-audit — health score 0-100 · MCP · CLAUDE.md · settings\n"
   echo
+  printf "  ${B}What's new in v4.1.0:${NC}\n"
+  printf "    + 7 new agents : Tony (50) engineer · ED-209 (52) security · Routine (53) cron\n"
+  printf "                     CI Guard (54) · Context Audit (55) · Killbill (56) · Xavier (57)\n"
+  printf "    + LLM local    : apfel + ollama gemma3:1b — micro-tasks, 0 Claude tokens\n"
+  printf "    + Notion CLI   : brew install notion-cli — CLI-first, replaces MCP\n"
+  printf "    + Vault loop   : lovecraft memory capture/distribute — cross-session memory\n"
+  printf "    + Cloud routines: /schedule agents — autonomous scheduled runs (agent 53)\n"
+  echo
   printf "  ${B}Design system format:${NC}\n"
   printf "    DESIGN.md uses the ${C}google-labs-code/design.md${NC} format\n"
   printf "    (YAML tokens + Markdown rationale, 8 canonical sections)\n"
@@ -199,7 +207,7 @@ cmd_help() {
   printf "    ${C}--with-vps${NC}              Include VPS agents\n"
   printf "    ${C}--with-teams${NC}            Enable Agent Teams (experimental)\n"
   printf "    ${C}--with-figma-mcp${NC}        Configure Figma MCP server (claude mcp add)\n"
-  printf "    ${C}--with-stitch-mcp${NC}       Configure Stitch MCP server (cle API requise)\n"
+  printf "    ${C}--with-stitch-mcp${NC}       Configure Stitch MCP server (optionnel — clé API demandée à l'install)\n"
   printf "    ${C}--with-addy-skills${NC}       Install addyosmani community skills\n"
   printf "    ${C}--with-a11y-skills${NC}       Install accessibility skills (RAWeb/RAAM)\n"
   printf "    ${C}--with-nothing-design${NC}    Install Nothing design system skill\n"
@@ -208,6 +216,7 @@ cmd_help() {
   printf "    ${C}--with-xavier-hook${NC}       Install Xavier context check hook (SessionStart, 0 Claude tokens)\n"
   printf "    ${C}--with-cli-telemetry${NC}     Track CLI usage via PostToolUse hook → ./tools/cli-report.sh\n"
   printf "    ${C}--with-cwb-app-icon${NC}      Install cwb-app-icon skill (SnapAI → native AppIcon, requires OpenAI key)\n"
+  printf "    ${C}--with-caveman-skill${NC}     Install caveman-compress skill (token compression, MIT)\n"
   printf "    ${C}--with-claude-design-skills${NC} Enable Claude Design export support (beta)\n"
   printf "    ${C}--profile${NC} web|ios|mobile|full  Skill profile (default: full)\n"
   printf "        web=figma only · ios=figma+swift · mobile=figma+swift+flutter · full=all\n"
@@ -302,7 +311,7 @@ cmd_wizard() {
     "$(gum style --bold --foreground "#FFFDF5" "AI Development Toolkit")" \
     "" \
     "$(gum style --foreground "#AF5FFF" "v${VERSION}  ·  github.com/${REPO}")" \
-    "$(gum style --foreground "#626880" "45+ agents  ·  skills  ·  orchestration")" \
+    "$(gum style --foreground "#626880" "79 agents  ·  skills  ·  orchestration")" \
     "" \
     "$(gum style --italic --foreground "#626880" "Charmant, non ?")")"
   gum join --horizontal --align center "$_wolf" "   " "$_logo" "$_info"
@@ -414,7 +423,7 @@ cmd_wizard() {
 
   local summary_tbl
   summary_tbl="Composant|Contenu"
-  summary_tbl="$summary_tbl"$'\n'"Agents|45+ commandes · 8 subagents"
+  summary_tbl="$summary_tbl"$'\n'"Agents|79 commandes · 8 subagents"
   summary_tbl="$summary_tbl"$'\n'"Skills|${skills_v}"
   summary_tbl="$summary_tbl"$'\n'"Modules optionnels|${opts_v}"
 
@@ -736,6 +745,17 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_XAVIER" = true ] && echo "✓|Xavier hook|SessionStart context check" || echo "○|Xavier hook|--with-xavier-hook")"
     tbl="$tbl"$'\n'"$([ "$OPT_CLI_TELEMETRY" = true ] && echo "✓|CLI telemetry|hook installé → ./tools/cli-report.sh" || echo "○|CLI telemetry|--with-cli-telemetry")"
     tbl="$tbl"$'\n'"$([ "$OPT_CWB_APP_ICON" = true ] && echo "✓|cwb-app-icon|SnapAI → native AppIcon (iOS/macOS)" || echo "○|cwb-app-icon|--with-cwb-app-icon")"
+    local _apfel_v="" _ollama_v=""
+    _apfel_v="$(command -v apfel >/dev/null 2>&1 && apfel --version 2>/dev/null || true)"
+    _ollama_v="$(command -v ollama >/dev/null 2>&1 && ollama --version 2>/dev/null | awk '{print $NF}' || true)"
+    if [ -n "$_apfel_v" ] || [ -n "$_ollama_v" ]; then
+      local _llm_detail=""
+      [ -n "$_apfel_v" ] && _llm_detail="apfel"
+      [ -n "$_ollama_v" ] && { [ -n "$_llm_detail" ] && _llm_detail="${_llm_detail} · ollama gemma3:1b" || _llm_detail="ollama gemma3:1b"; }
+      tbl="$tbl"$'\n'"✓|LLM local|${_llm_detail} — micro-tasks, 0 Claude tokens"
+    else
+      tbl="$tbl"$'\n'"○|LLM local|brew install Arthur-Ficial/tap/apfel  ·  brew install ollama"
+    fi
     echo "$tbl" | gum table -p -s "|" \
       --border rounded \
       --border.foreground 8 \
@@ -765,6 +785,11 @@ cmd_install() {
     [ "$OPT_XAVIER" = true ] && printf "  ${OK}  Xavier hook     SessionStart context check\n" || printf "  ${WARN}  Xavier hook     ${D}--with-xavier-hook${NC}\n"
     [ "$OPT_CLI_TELEMETRY" = true ] && printf "  ${OK}  CLI telemetry   hook installé → ./tools/cli-report.sh\n" || printf "  ${WARN}  CLI telemetry   ${D}--with-cli-telemetry${NC}\n"
     [ "$OPT_CWB_APP_ICON" = true ] && printf "  ${OK}  cwb-app-icon    SnapAI → native AppIcon (iOS/macOS)\n" || printf "  ${WARN}  cwb-app-icon    ${D}--with-cwb-app-icon${NC}\n"
+    if command -v apfel >/dev/null 2>&1 || command -v ollama >/dev/null 2>&1; then
+      printf "  ${OK}  LLM local       micro-tasks, 0 Claude tokens\n"
+    else
+      printf "  ${WARN}  LLM local       ${D}brew install Arthur-Ficial/tap/apfel  ·  brew install ollama${NC}\n"
+    fi
   fi
 
   if [ "$OPT_DRY" = true ]; then

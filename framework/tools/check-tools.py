@@ -484,6 +484,7 @@ def main():
     registry_path = default_registry
     no_color_flag = False
     mode_missing = False
+    mode_missing_json = False
     mode_analyze = False
     mode_impact = False
     mode_install = False
@@ -498,6 +499,8 @@ def main():
             no_color_flag = True
         elif arg == "--missing-recommended":
             mode_missing = True
+        elif arg == "--missing-json":
+            mode_missing_json = True
         elif arg == "--impact":
             mode_impact = True
         elif arg == "--install":
@@ -529,6 +532,21 @@ def main():
     if not os.path.exists(registry_path):
         print(f"  {R}Error:{NC} registry not found: {registry_path}", file=sys.stderr)
         sys.exit(1)
+
+    # ── Mode: --missing-json (machine-readable, used by install.sh TUI) ─────────
+    if mode_missing_json:
+        missing = _find_missing_tools(registry_path, ("essential", "recommended"))
+        result = []
+        for t, cmd in missing:
+            result.append({
+                "id": t["id"],
+                "name": t.get("name", t["id"]),
+                "priority": t.get("priority", "optional"),
+                "install_cmd": cmd or "",
+                "note": t.get("install", {}).get("note", ""),
+            })
+        print(json.dumps(result))
+        return
 
     # ── Mode: --impact [--analyze-deps DIR] ──────────────────────────────────
     if mode_impact:
@@ -568,7 +586,7 @@ def main():
             hint = install.get("global") or install.get("macos") or install.get("note") or ""
             hint_short = hint[:60] + ("…" if len(hint) > 60 else "")
             print(f"     {D}{name:<28}{NC}  {D}{hint_short}{NC}")
-        print(f"\n  {D}→ ./tools/check-tools.sh --install  pour les installer{NC}")
+        print(f"\n  {D}→ ./install.sh --install-deps  pour les installer{NC}")
         return
 
     # ── Mode: full diagnostic ─────────────────────────────────────────────────

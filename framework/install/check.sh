@@ -51,9 +51,6 @@ cmd_check() {
 
 cmd_install_deps() {
   header
-  local target_dir="${DEPS_DIR:-$PWD}"
-  printf "  ${C}${B}Smart detection — CLIs recommandés pour ce projet${NC}\n"
-  printf "  ${D}%s${NC}\n\n" "$target_dir"
 
   local registry="$SCRIPT_DIR/framework/tools/cli-registry.json"
   local check_script="$SCRIPT_DIR/framework/tools/check-tools.py"
@@ -62,111 +59,218 @@ cmd_install_deps() {
     printf "  ${ERR}  registry introuvable : %s\n" "$registry" >&2; exit 1
   fi
   if ! command -v python3 >/dev/null 2>&1; then
-    printf "  ${ERR}  python3 requis pour --install-deps\n" >&2; exit 1
+    printf "  ${ERR}  python3 requis\n" >&2; exit 1
   fi
 
-  # ── Phase 1 : Analyse des fichiers projet ─────────────────────────────────────
-  python3 "$check_script" --analyze-deps "$target_dir" "$registry"
+  # ── Scan ──────────────────────────────────────────────────────────────────────
+  local tmp_json
+  tmp_json="$(mktemp)"
 
-  # ── Phase 2 : Installer les CLIs manquants ? ──────────────────────────────────
-  local missing_json
-  missing_json="$(python3 "$check_script" --analyze-deps "$target_dir" "$registry" --json 2>/dev/null)"
+  if _gum_ok; then
+    gum spin --spinner pulse \
+      --title "$(gum style --foreground "#AF5FFF" "✦") Scan des CLIs recommandés…" -- \
+      sh -c "python3 '$check_script' '$registry' --missing-json > '$tmp_json' 2>/dev/null" || true
+  else
+    printf "  ${ARR} Scan des CLIs…\n"
+    python3 "$check_script" "$registry" --missing-json > "$tmp_json" 2>/dev/null || true
+  fi
 
-  # Filter to missing only
-  local missing_count
-  missing_count="$(echo "$missing_json" | python3 -c "
-import sys, json
-data = json.load(sys.stdin)
-print(len([t for t in data if not t['available']]))
-" 2>/dev/null || echo "0")"
+  local count installable_count
+  count="$(python3 -c "import json; print(len(json.load(open('$tmp_json'))))" 2>/dev/null || echo 0)"
+  installable_count="$(python3 -c "import json; print(len([x for x in json.load(open('$tmp_json')) if x.get('install_cmd')]))" 2>/dev/null || echo 0)"
 
-  if [ "$missing_count" = "0" ]; then
-    printf "  ${G}${B}Tous les CLIs détectés sont déjà installés.${NC}\n\n"
+  # ── Tout installé ─────────────────────────────────────────────────────────────
+  if [ "$count" = "0" ]; then
+    rm -f "$tmp_json"
+    if _gum_ok; then
+      echo
+      gum style \
+        --border double --border-foreground "#A9DC76" \
+        --padding "1 5" --margin "1 2" --align center \
+        "$(gum style --bold --foreground "#A9DC76" "✓  Tous les CLIs recommandés sont installés")"
+    else
+      printf "\n  ${G}${B}✓  Tous les CLIs recommandés sont installés.${NC}\n\n"
+    fi
     return
   fi
 
-  # Ask confirmation (unless dry-run)
-  local do_install=false
-  if [ "$OPT_DRY" = true ]; then
-    do_install=false
+  # ── Construire choices + map (display_line → install_cmd) ─────────────────────
+  # 3 fichiers temporaires :
+  #   tmp_choices : lignes affichées par gum choose (une par outil)
+  #   tmp_selected: sous-ensemble pré-sélectionné (outils installables)
+  #   tmp_map     : display_line TAB install_cmd  (lookup O(1) dans la boucle)
+  local tmp_choices tmp_selected tmp_map
+  tmp_choices="$(mktemp)"
+  tmp_selected="$(mktemp)"
+  tmp_map="$(mktemp)"
+
+  python3 - "$tmp_json" "$tmp_choices" "$tmp_selected" "$tmp_map" <<'PYEOF'
+import json, sys
+
+with open(sys.argv[1]) as f:
+    tools = json.load(f)
+
+with open(sys.argv[2], "w") as cf, \
+     open(sys.argv[3], "w") as sf, \
+     open(sys.argv[4], "w") as mf:
+    for t in tools:
+        name = t["name"]
+        cmd  = t.get("install_cmd", "")
+        note = t.get("note", "")
+        prio = t.get("priority", "optional")
+        disp = cmd or note or "(installation manuelle)"
+        if len(disp) > 48:
+            disp = disp[:47] + "…"
+        prio_tag = "essential" if prio == "essential" else ""
+        line = f"{name:<22}  {disp}"
+        cf.write(line + "\n")
+        mf.write(line + "\t" + cmd + "\n")
+        if cmd:
+            sf.write(line + "\n")
+PYEOF
+
+  # ── Sélecteur gum choose ──────────────────────────────────────────────────────
+  local selected_lines=""
+
+  if [ "$installable_count" = "0" ]; then
+    printf "  ${WARN}  Aucun outil installable automatiquement :\n\n"
+    while IFS= read -r line; do
+      printf "  ${D}—  %s${NC}\n" "$line"
+    done < "$tmp_choices"
+    rm -f "$tmp_json" "$tmp_choices" "$tmp_selected" "$tmp_map"
+    echo
+    return
+
+  elif [ "$OPT_DRY" = true ] || [ "${OPT_NO_INTERACTIVE:-false}" = true ]; then
+    # Mode non-interactif / dry-run : sélectionner tous les outils installables
+    printf "\n  ${B}CLIs manquants :${NC}\n\n"
+    while IFS= read -r line; do printf "  ${WARN}  %s\n" "$line"; done < "$tmp_choices"
+    echo
+    selected_lines="$(cat "$tmp_selected")"
+
   elif _gum_ok; then
-    gum confirm "  Installer les ${missing_count} CLI(s) manquants ?" --default=yes \
-      && do_install=true || do_install=false
+    # Sélecteur interactif gum
+    local selected_csv
+    selected_csv="$(tr '\n' ',' < "$tmp_selected" | sed 's/,$//')"
+    gum style --foreground "#626880" --margin "0 2" \
+      "  $(gum style --foreground "#AF5FFF" "${count}") CLI(s) manquant(s)  ·  $(gum style --foreground "#AF5FFF" "${installable_count}") installable(s) automatiquement"
+    echo
+    selected_lines="$(gum choose --no-limit \
+      --header "  ↑↓ naviguer   espace (dés)sélectionner   entrée confirmer" \
+      --cursor.foreground 212 \
+      --selected.foreground 212 \
+      --selected="$selected_csv" \
+      --height 15 \
+      < "$tmp_choices")" || true
+
   else
-    printf "  Installer les %s CLI(s) manquants ? [O/n] " "$missing_count"
+    # Fallback sans gum : afficher la liste + confirm globale
+    printf "\n  ${B}CLIs manquants :${NC}\n\n"
+    while IFS= read -r line; do printf "  ${WARN}  %s\n" "$line"; done < "$tmp_choices"
+    echo
+    printf "  Installer les %s CLI(s) installables ? [O/n] " "$installable_count"
     local ans; read -r ans
-    [ "${ans:-O}" != "n" ] && [ "${ans:-O}" != "N" ] && do_install=true
+    if [ "${ans:-O}" = "n" ] || [ "${ans:-O}" = "N" ]; then
+      printf "\n  ${D}Annulé.${NC}\n\n"
+      rm -f "$tmp_json" "$tmp_choices" "$tmp_selected" "$tmp_map"
+      return
+    fi
+    selected_lines="$(cat "$tmp_selected")"
   fi
 
-  if [ "$do_install" = false ] && [ "$OPT_DRY" = false ]; then
-    printf "\n  ${D}Annulé. Installez manuellement les CLIs listés ci-dessus.${NC}\n\n"
+  if [ -z "$selected_lines" ]; then
+    rm -f "$tmp_json" "$tmp_choices" "$tmp_selected" "$tmp_map"
+    printf "\n  ${D}Annulé.${NC}\n\n"
     return
   fi
 
   echo
   printf "  ${D}────────────────────────────────────────────────${NC}\n\n"
 
-  # Detect OS
-  local os_type="linux"
-  [[ "$OSTYPE" == darwin* ]] && os_type="macos"
+  # ── Boucle d'installation ─────────────────────────────────────────────────────
+  local n_ok=0 n_fail=0 n_skip=0
 
-  local installed=0 skipped=0
+  while IFS= read -r sel_line; do
+    [ -z "$sel_line" ] && continue
 
-  while IFS= read -r line; do
-    local t_id t_name t_check t_inst_global t_inst_macos t_inst_note
-    # shellcheck disable=SC2034
-    t_id="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('id',''))")"
-    t_name="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('name',d.get('id','')))")"
-    t_check="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('check',''))")"
-    t_inst_global="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('install',{}).get('global',''))")"
-    t_inst_macos="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('install',{}).get('macos',''))")"
-    t_inst_note="$(echo "$line" | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print(d.get('install',{}).get('note',''))")"
-
-    # Skip already available (sh -c : subshell isolation, fail-closed on commandes vides)
-    [ -n "$t_check" ] && sh -c "$t_check" >/dev/null 2>&1 && continue
-
-    # Pick install command
-    local install_cmd=""
-    [ "$os_type" = "macos" ] && install_cmd="$t_inst_macos"
-    [ -z "$install_cmd" ] && install_cmd="$t_inst_global"
+    # Lookup O(1) via map (display_line TAB install_cmd)
+    local install_cmd
+    install_cmd="$(grep -F "$sel_line" "$tmp_map" | cut -f2 | head -1)"
 
     if [ -z "$install_cmd" ]; then
-      printf "  ${WARN}  %-28s ${D}install manuelle${NC}\n" "$t_name"
-      [ -n "$t_inst_note" ] && printf "  ${D}       %s${NC}\n" "$t_inst_note"
-      skipped=$((skipped + 1))
+      # Outil sans commande d'install automatique
+      if _gum_ok; then
+        gum style \
+          "  $(gum style --foreground "#FFB86C" "○")  $(gum style --foreground "#626880" "$sel_line")  $(gum style --faint "installation manuelle requise")"
+      else
+        printf "  ${WARN}  %s  ${D}installation manuelle${NC}\n" "$sel_line"
+      fi
+      n_skip=$((n_skip + 1))
       continue
     fi
 
+    # Nom seul (avant les espaces) pour l'affichage
+    local t_name
+    t_name="$(echo "$sel_line" | sed 's/  .*//' | xargs)"
+
     if [ "$OPT_DRY" = true ]; then
-      printf "  ${D}[dry-run]${NC}  %-24s  ${D}%s${NC}\n" "$t_name" "$install_cmd"
+      printf "  ${D}[dry-run]  %-24s  %s${NC}\n" "$t_name" "$install_cmd"
+      n_ok=$((n_ok + 1))
+    elif _gum_ok; then
+      local ret=0
+      gum spin --spinner pulse \
+        --title "  $(gum style --bold --foreground "#FFFDF5" "$t_name")  $(gum style --faint "$install_cmd")" -- \
+        sh -c "${install_cmd} >/dev/null 2>&1" || ret=$?
+      if [ "$ret" -eq 0 ]; then
+        gum style \
+          "  $(gum style --foreground "#A9DC76" "✓")  $(gum style --bold --foreground "#FFFDF5" "$t_name")  $(gum style --foreground "#626880" "installé")"
+        n_ok=$((n_ok + 1))
+      else
+        gum style \
+          "  $(gum style --foreground "#FF5F87" "✗")  $(gum style --foreground "#626880" "$t_name")  $(gum style --faint "échec — lancez : ${install_cmd}")"
+        n_fail=$((n_fail + 1))
+      fi
     else
       printf "  ${ARR}  %-28s ${D}%s${NC}\n" "$t_name" "$install_cmd"
-      if sh -c "$install_cmd" >/dev/null 2>&1; then
+      if sh -c "${install_cmd}" >/dev/null 2>&1; then
         printf "  ${OK}  %-28s ${D}installé${NC}\n" "$t_name"
-        installed=$((installed + 1))
+        n_ok=$((n_ok + 1))
       else
-        printf "  ${ERR}  %-28s ${D}échec — lancez manuellement : %s${NC}\n" "$t_name" "$install_cmd"
+        printf "  ${ERR}  %-28s ${D}échec${NC}\n" "$t_name"
+        n_fail=$((n_fail + 1))
       fi
     fi
-  done < <(echo "$missing_json" | python3 -c "
-import sys, json
-data = json.load(sys.stdin)
-for t in data:
-    if not t['available']:
-        print(json.dumps(t))
-")
+  done <<< "$selected_lines"
 
+  rm -f "$tmp_json" "$tmp_choices" "$tmp_selected" "$tmp_map"
+
+  # ── Résumé final ──────────────────────────────────────────────────────────────
   echo
   printf "  ${D}────────────────────────────────────────────────${NC}\n\n"
+
   if [ "$OPT_DRY" = true ]; then
     printf "  ${Y}${B}Dry-run — rien n'a été modifié.${NC}\n"
+  elif _gum_ok; then
+    local _border="#A9DC76"
+    [ "$n_fail" -gt 0 ] && _border="#FFB86C"
+    local _l1="" _l2="" _l3=""
+    [ "$n_ok"   -gt 0 ] && _l1="$(gum style --bold --foreground "#A9DC76" "${n_ok} outil(s) installé(s)")"
+    [ "$n_fail" -gt 0 ] && _l2="$(gum style --foreground "#FF5F87" "${n_fail} échec(s) — lancez les commandes manuellement")"
+    [ "$n_skip" -gt 0 ] && _l3="$(gum style --foreground "#626880" "${n_skip} installation(s) manuelle(s) requise(s)")"
+    gum style \
+      --border double \
+      --border-foreground "$_border" \
+      --padding "1 4" --margin "1 2" --align center \
+      ${_l1:+"$_l1"} ${_l2:+"$_l2"} ${_l3:+"$_l3"}
   else
-    printf "  ${G}${B}%s outil(s) installé(s)${NC}" "$installed"
-    [ "$skipped" -gt 0 ] && printf "   ${Y}%s install(s) manuelle(s) requise(s)${NC}" "$skipped"
+    printf "  ${G}${B}%s outil(s) installé(s)${NC}" "$n_ok"
+    [ "$n_fail" -gt 0 ] && printf "   ${R}%s échec(s)${NC}" "$n_fail"
+    [ "$n_skip" -gt 0 ] && printf "   ${Y}%s manuelle(s)${NC}" "$n_skip"
     echo
-    printf "\n  ${D}→ ./install.sh --check  pour vérifier${NC}\n"
   fi
+
   echo
+  printf "  ${D}→ ./install.sh --check  pour vérifier${NC}\n\n"
 }
 
 # ── Verify ─────────────────────────────────────────────────────────────────────
