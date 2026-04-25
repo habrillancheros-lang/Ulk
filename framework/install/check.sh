@@ -6,8 +6,8 @@ cmd_check() {
   header
   printf "  ${C}${B}CLI Tools & Skills${NC}\n\n"
 
-  local registry="$SCRIPT_DIR/tools/cli-registry.json"
-  local check_script="$SCRIPT_DIR/tools/check-tools.py"
+  local registry="$SCRIPT_DIR/framework/tools/cli-registry.json"
+  local check_script="$SCRIPT_DIR/framework/tools/check-tools.py"
 
   if [ -f "$registry" ] && command -v python3 >/dev/null 2>&1 && [ -f "$check_script" ]; then
     # Mode --impact : rapport d'impact sur les agents
@@ -55,8 +55,8 @@ cmd_install_deps() {
   printf "  ${C}${B}Smart detection — CLIs recommandés pour ce projet${NC}\n"
   printf "  ${D}%s${NC}\n\n" "$target_dir"
 
-  local registry="$SCRIPT_DIR/tools/cli-registry.json"
-  local check_script="$SCRIPT_DIR/tools/check-tools.py"
+  local registry="$SCRIPT_DIR/framework/tools/cli-registry.json"
+  local check_script="$SCRIPT_DIR/framework/tools/check-tools.py"
 
   if [ ! -f "$registry" ]; then
     printf "  ${ERR}  registry introuvable : %s\n" "$registry" >&2; exit 1
@@ -332,8 +332,8 @@ cmd_status() {
   echo
 
   # ── CLIs recommandés manquants ────────────────────────────────────────────────
-  local registry="$SCRIPT_DIR/tools/cli-registry.json"
-  local check_script="$SCRIPT_DIR/tools/check-tools.py"
+  local registry="$SCRIPT_DIR/framework/tools/cli-registry.json"
+  local check_script="$SCRIPT_DIR/framework/tools/check-tools.py"
   if [ -f "$registry" ] && command -v python3 >/dev/null 2>&1 && [ -f "$check_script" ]; then
     printf "  ${C}${B}CLIs${NC}\n\n"
     python3 "$check_script" "$registry" --missing-recommended ${NO_COLOR+--no-color} || true

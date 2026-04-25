@@ -1,10 +1,10 @@
 ---
 paths:
-  - "agents/04-task-runner.md"
-  - "agents/08-2b3.md"
-  - "agents/05-vision.md"
-  - "agents/18-blackemperor.md"
-  - "agents/25-bruce.md"
+  - "framework/agents/04-task-runner.md"
+  - "framework/agents/08-2b3.md"
+  - "framework/agents/05-vision.md"
+  - "framework/agents/18-blackemperor.md"
+  - "framework/agents/25-bruce.md"
   - "agents/34-gandalf.md"
 ---
 

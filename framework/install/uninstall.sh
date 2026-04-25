@@ -1,5 +1,6 @@
 # install/uninstall.sh — Uninstall command
 # Sourced by install.sh — requires: CLAUDE_DIR, ULK_DIR, COMMANDS_DIR, AGENTS_DIR, SKILLS_DIR, OPT_DRY, run(), header()
+# shellcheck shell=bash
 
 cmd_uninstall() {
   header

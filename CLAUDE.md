@@ -6,24 +6,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **ulk** is an AI-assisted development toolkit — a monorepo of 79 specialized AI agents for Claude Code.
 
-- **agents/** — Agent definitions (custom commands)
-- **packages/core** — Shared TypeScript library (parser, types, GitHub client)
-- **packages/status-board** — Project tracking dashboard
-- **clients/app-apple** — SwiftUI macOS app (XcodeGen, reads `registry.json` via `RegistryLoader.swift`, MVVM, 22/22 tests)
-- **schemas/** — JSON Schemas shared between JS/TS packages and Swift `UlkKit` (todo, spec, project, dashboard, recettage)
+- **framework/agents/** — Agent definitions (custom commands)
+- **framework/packages/core** — Shared TypeScript library (parser, types, GitHub client)
+- **framework/packages/status-board** — Project tracking dashboard
+- **framework/schemas/** — JSON Schemas shared between JS/TS packages (todo, spec, project, dashboard, recettage)
 - **site/** — Documentation (GitHub Pages, Astro)
-- **cheatheet/** — Doc generator (Node.js, no dependencies)
+- **framework/cheatheet/** — Doc generator (Node.js, no dependencies)
 - **install.sh** — Installateur (install / uninstall / check / verify)
 
 ## Essential Commands
 
 ```bash
-node cheatheet/generate-registry.cjs     # Regenerate agents/registry.json + registry.md
-node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (auto-run by install.sh)
+node framework/cheatheet/generate-registry.cjs     # Regenerate framework/agents/registry.json + registry.md
+node framework/cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (auto-run by install.sh)
 ./install.sh                              # Install agents (compile + run ulk install)
 ./install.sh --with-vps --with-teams     # With VPS + Agent Teams
 ./uninstall.sh                            # Remove installation
-./tools/check-tools.sh                   # CLI + Skills diagnostic
+./framework/tools/check-tools.sh                   # CLI + Skills diagnostic
 ./install.sh --check                      # idem
 ./install.sh --verify                     # Vérifier l'installation
 ./install.sh --uninstall                  # Désinstaller
@@ -42,7 +41,7 @@ node cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (au
 ./install.sh --with-nothing-design        # + skill Nothing design system (dominikmartn)
 ./install.sh --with-memory-loop           # + hooks memory loop
 ./install.sh --with-xavier-hook           # + hook SessionStart Xavier (carte contexte + mini-diff, 0 tokens Claude)
-./install.sh --with-cli-telemetry         # + hook CLI usage tracking → ./tools/cli-report.sh
+./install.sh --with-cli-telemetry         # + hook CLI usage tracking → ./framework/tools/cli-report.sh
 ./install.sh --with-cwb-app-icon          # + skill cwb-app-icon (SnapAI → AppIcon natif iOS/macOS, requiert clé OpenAI)
 ./install.sh --dry-run                    # Simuler sans modifier
 ```
@@ -56,17 +55,17 @@ context-audit (1) : `/context-audit` — health score 0-100, détecte token wast
 
 cwb-app-icon (1, opt-in) : `/cwb-app-icon` — génère AppIcon.appiconset natif via SnapAI (IA, ~$0.04) + mobicon · iOS 26 Liquid Glass · macOS/watchOS · installé sous `~/.claude/skills/cwb-app-icon/` via `--with-cwb-app-icon`
 
-Sources : `community-skills/figma/` (Figma Inc., Figma Terms) · `community-skills/swift/` (twostraws + communauté) · `community-skills/flutter/` (Harishwarrior) · `community-skills/nothing/` (dominikmartn, MIT) · `community-skills/context-audit/` (Vesely/skills) · `community-skills/cwb-app-icon/` (Code with Beto, MIT — adapté natif par ulk)
+Sources : `framework/community-skills/figma/` (Figma Inc., Figma Terms) · `framework/community-skills/swift/` (twostraws + communauté) · `framework/community-skills/flutter/` (Harishwarrior) · `framework/community-skills/nothing/` (dominikmartn, MIT) · `framework/community-skills/context-audit/` (Vesely/skills) · `framework/community-skills/cwb-app-icon/` (Code with Beto, MIT — adapté natif par ulk)
 
 ## CLI Tools
 
 **Priority rule**: CLI available → use it (0 tokens). No CLI + MCP configured → use MCP. Neither → inform user.
 
 Key CLIs: `gh` (GitHub), `vercel` (deploy), `neonctl` (DB), `gws` (Google), `resend` (email).
-LLM-local: `apfel` **(optionnel, macOS 26+ Apple Silicon)** + `ollama gemma3:1b` **(optionnel, multiplateforme)** — délèguent les micro-tâches (classification, TODO/secrets, commit message) à un LLM local gratuit. apfel = fichiers courts (<4K tokens), ollama = diffs longs (128K ctx). Install : `brew install Arthur-Ficial/tap/apfel` · `brew install ollama && ollama pull gemma3:1b`. Protocole unifié : `agents/_shared/local-llm-protocol.md`. Utilisé par godspeed (00) et 2b3 (08) uniquement ; fallback Claude si aucun.
-MCP-only: Figma, Linear (no viable CLI). Notion: CLI-first (`notion` via `brew install notion-cli` + `notion auth`) — fallback MCP. Protocole: `agents/_shared/notion-protocol.md`.
+LLM-local: `apfel` **(optionnel, macOS 26+ Apple Silicon)** + `ollama gemma3:1b` **(optionnel, multiplateforme)** — délèguent les micro-tâches (classification, TODO/secrets, commit message) à un LLM local gratuit. apfel = fichiers courts (<4K tokens), ollama = diffs longs (128K ctx). Install : `brew install Arthur-Ficial/tap/apfel` · `brew install ollama && ollama pull gemma3:1b`. Protocole unifié : `framework/agents/_shared/local-llm-protocol.md`. Utilisé par godspeed (00) et 2b3 (08) uniquement ; fallback Claude si aucun.
+MCP-only: Figma, Linear (no viable CLI). Notion: CLI-first (`notion` via `brew install notion-cli` + `notion auth`) — fallback MCP. Protocole: `framework/agents/_shared/notion-protocol.md`.
 
-Full registry: `tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/` · `swift-*/` · `flutter-*/`
+Full registry: `framework/tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/` · `swift-*/` · `flutter-*/`
 
 ## Agent System
 
@@ -76,9 +75,9 @@ Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) do
 
 Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/` · `specials/` (quarantaine, vide)
 
-Agent numbering: numéros globaux préservés, prochain: **58**. Registry: `agents/registry.json` (auto-généré via `node cheatheet/generate-registry.cjs`).
+Agent numbering: numéros globaux préservés, prochain: **58**. Registry: `framework/agents/registry.json` (auto-généré via `node framework/cheatheet/generate-registry.cjs`).
 
-Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `agents/_shared/phase-grid.md`.
+Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `framework/agents/_shared/phase-grid.md`.
 
 ## Memory
 
@@ -100,14 +99,14 @@ Auto-integration: 2b3 (Phase 5.7) captures, godspeed (Phase 1.5) surfaces, ganda
 
 Opt-in hooks: `./install.sh --with-memory-loop` copies `.claude/hooks-examples/memory-loop.json` (manual merge into `~/.claude/settings.json` required).
 
-Spec: `agents/_shared/memory-protocol.md`
+Spec: `framework/agents/_shared/memory-protocol.md`
 
 ## Path-Specific Rules (`.claude/rules/`)
 
-- `agents-authoring.md` — agent creation conventions (`agents/**`)
-- `frontend-agents.md` — frontend agent rules (`agents/frontend/**`)
-- `cheatheet.md` — doc generator rules (`cheatheet/**`)
-- `packages.md` — build & test commands (`packages/**`)
+- `agents-authoring.md` — agent creation conventions (`framework/agents/**`)
+- `frontend-agents.md` — frontend agent rules (`framework/agents/frontend/**`)
+- `cheatheet.md` — doc generator rules (`framework/cheatheet/**`)
+- `packages.md` — build & test commands (`framework/packages/**`)
 - `native-features.md` — /batch, auto memory, /schedule (key agents)
 - `session-practices.md` — **4 règles d'hygiène de contexte** (`/rewind`, `/clear`, sub-agents, `/compact` proactif), Gandalf usage
 
@@ -125,7 +124,7 @@ Audit : agent `gandalf` (34, vérifie les 4 règles) · skill `/context-audit` (
 ## Plugins Officiels Anthropic (intégrés)
 
 Principe : **ne pas réinventer** — déléguer aux plugins officiels quand ils couvrent le besoin.
-Référence complète : `agents/_shared/plugins-protocol.md`
+Référence complète : `framework/agents/_shared/plugins-protocol.md`
 
 Plugins clés : `/feature-dev` (task-runner) · `/simplify` (vision, 2b3) · `/commit` (2b3) · `/pr-review-toolkit:review-pr` (2b3, blackemperor) · `/frontend-design` (brique) · `/claude-md-improver` (claude-md-optimizer)
 
@@ -134,7 +133,7 @@ Prérequis : plugins installés via le marketplace Claude Code (`~/.claude/plugi
 ## Skills Figma (bundlées)
 
 Skills officielles Figma → code. Installées dans `~/.claude/skills/figma-*/`.
-Référence complète : `agents/_shared/figma-protocol.md`
+Référence complète : `framework/agents/_shared/figma-protocol.md`
 
 Invocations : `/figma-implement-design [url]` · `/figma-use` · `/figma-code-connect` · `/figma-generate-design` · `/figma-create-new-file [type] [nom]`
 
@@ -142,7 +141,7 @@ MCP Figma : `./install.sh --with-figma-mcp` ou `claude mcp add --transport http 
 
 ## Cloud Routines
 
-Sessions autonomes sans machine locale. Référence : `agents/_shared/routines-protocol.md`
+Sessions autonomes sans machine locale. Référence : `framework/agents/_shared/routines-protocol.md`
 
 Créer : `/schedule` · `https://claude.ai/code/routines` · `"routine"` → agent 53
 
@@ -153,5 +152,5 @@ Triggers recommandés : 2b3 daily 18h · godspeed weekly · robocop/ci-guard `ch
 - `package.json` at root is for workspaces (packages/*, site) — agents themselves are dependency-free Markdown
 - Agent Teams: experimental, activated via `.claude/settings.local.json`
 - GitHub Pages: https://izo.github.io/ulk/ — auto-deploy on `main` push
-- Mastery tips: `agents/_shared/claude-code-mastery.md`
+- Mastery tips: `framework/agents/_shared/claude-code-mastery.md`
 - Upgrade existing install: `git pull && ./install.sh`

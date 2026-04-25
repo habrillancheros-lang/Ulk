@@ -1,8 +1,9 @@
 # install/skills.sh — Community skills + optional features installation
 # Sourced by install.sh — requires: SCRIPT_DIR, SKILLS_DIR, OPT_DRY, run(), _step_ok(), _step_warn(), _gum_ok()
+# shellcheck shell=bash
 
 _install_context_audit_skill() {
-  local src="$SCRIPT_DIR/community-skills/context-audit"
+  local src="$SCRIPT_DIR/framework/community-skills/context-audit"
   if [ ! -f "${src}/SKILL.md" ]; then
     printf "  ${WARN}  %-14s ${D}community-skills/context-audit/SKILL.md not found${NC}\n" "context-audit"
     return
@@ -14,7 +15,7 @@ _install_context_audit_skill() {
 
 _install_figma_skills() {
   local n=0
-  local figma_src="$SCRIPT_DIR/community-skills/figma"
+  local figma_src="$SCRIPT_DIR/framework/community-skills/figma"
   if [ ! -d "$figma_src" ]; then
     printf "  ${WARN}  %-14s ${D}community-skills/figma/ not found${NC}\n" "Figma skills"
     return
@@ -80,7 +81,7 @@ _configure_figma_mcp() {
 
 _install_swift_skills() {
   local n=0
-  local swift_src="$SCRIPT_DIR/community-skills/swift"
+  local swift_src="$SCRIPT_DIR/framework/community-skills/swift"
   if [ ! -d "$swift_src" ]; then _step_warn "Swift skills" "community-skills/swift/ not found"; return; fi
   for skill_dir in "$swift_src"/*/; do
     [ -f "${skill_dir}SKILL.md" ] || continue
@@ -94,7 +95,7 @@ _install_swift_skills() {
 
 _install_flutter_skills() {
   local n=0
-  local flutter_src="$SCRIPT_DIR/community-skills/flutter"
+  local flutter_src="$SCRIPT_DIR/framework/community-skills/flutter"
   if [ ! -d "$flutter_src" ]; then _step_warn "Flutter skills" "community-skills/flutter/ not found"; return; fi
   for skill_dir in "$flutter_src"/*/; do
     [ -f "${skill_dir}SKILL.md" ] || continue
@@ -107,7 +108,7 @@ _install_flutter_skills() {
 }
 
 _install_caveman_skill() {
-  local src="$SCRIPT_DIR/community-skills/caveman/caveman-compress"
+  local src="$SCRIPT_DIR/framework/community-skills/caveman/caveman-compress"
   if [ ! -f "${src}/SKILL.md" ]; then
     _step_warn "caveman-compress" "community-skills/caveman/caveman-compress/SKILL.md not found"
     return
@@ -119,7 +120,7 @@ _install_caveman_skill() {
 
 _install_nothing_skills() {
   local n=0
-  local nothing_src="$SCRIPT_DIR/community-skills/nothing"
+  local nothing_src="$SCRIPT_DIR/framework/community-skills/nothing"
   if [ ! -d "$nothing_src" ]; then _step_warn "Nothing design" "community-skills/nothing/ not found"; return
   fi
   for skill_dir in "$nothing_src"/*/; do
@@ -136,7 +137,8 @@ _install_nothing_skills() {
 _backup_config() {
   local file="$1"
   [ -f "$file" ] || return 0
-  local bak="${file}.bak.$(date +%Y%m%d-%H%M%S)"
+  local bak
+  bak="${file}.bak.$(date +%Y%m%d-%H%M%S)"
   cp "$file" "$bak"
   printf "  ${D}backup → %s${NC}\n" "$bak" >&2
 }
@@ -164,7 +166,7 @@ PY
 }
 
 _enable_cli_telemetry() {
-  local hook_src="$SCRIPT_DIR/tools/hooks/log-cli-usage.sh"
+  local hook_src="$SCRIPT_DIR/framework/tools/hooks/log-cli-usage.sh"
   local hook_dst="$CLAUDE_DIR/hooks/log-cli-usage.sh"
   local hooks_json="$SCRIPT_DIR/.claude/hooks-examples/cli-telemetry.json"
   local settings="$CLAUDE_DIR/settings.json"

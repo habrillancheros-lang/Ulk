@@ -1,7 +1,7 @@
 ---
 paths:
-  - "agents/**/*.md"
-  - "commands/**/*.md"
+  - "framework/agents/**/*.md"
+  - "framework/commands/**/*.md"
   - ".claude/agents/*.md"
 ---
 

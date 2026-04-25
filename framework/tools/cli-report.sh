@@ -9,20 +9,6 @@ LOG="$HOME/.claude/cli-usage.jsonl"
 SINCE=""
 FILTER_CLI=""
 
-# Tokens économisés estimés par appel CLI (vs chargement MCP équivalent)
-# Basé sur coût tool-call MCP ≈ 1500 tokens/appel (schema déjà chargé)
-declare -A SAVINGS
-SAVINGS[gh]=1500
-SAVINGS[vercel]=1500
-SAVINGS[neonctl]=1500
-SAVINGS[apfel]=400
-SAVINGS[rtk]=200
-SAVINGS[stripe]=1500
-SAVINGS[fly]=1500
-SAVINGS[wrangler]=1500
-SAVINGS[supabase]=1500
-SAVINGS[gws]=800
-SAVINGS[default]=800
 
 while [[ $# -gt 0 ]]; do
   case "$1" in

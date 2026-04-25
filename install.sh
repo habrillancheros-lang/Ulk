@@ -496,17 +496,17 @@ cmd_install() {
     printf "  ${ARR} Installing to ${D}%s/${NC}\n\n" "$ULK_DIR"
   fi
 
-  local src="$SCRIPT_DIR/commands"
+  local src="$SCRIPT_DIR/framework/commands"
 
   # Regenerate commands/ from agents/ source of truth
-  if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/cheatheet/generate-commands.cjs" ]; then
+  if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/framework/cheatheet/generate-commands.cjs" ]; then
     if [ "$OPT_DRY" = true ]; then
       printf "  ${D}[dry-run] node cheatheet/generate-commands.cjs${NC}\n" >&2
     elif _gum_ok; then
       gum spin --spinner pulse --title "$(gum style --foreground "#FF5F87" "✦") Compilation des agents…" -- \
-        node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" || warn "Agent compilation failed (non-fatal)"
+        node "$SCRIPT_DIR/framework/cheatheet/generate-commands.cjs" || warn "Agent compilation failed (non-fatal)"
     else
-      node "$SCRIPT_DIR/cheatheet/generate-commands.cjs" > /dev/null || warn "Agent compilation failed (non-fatal)"
+      node "$SCRIPT_DIR/framework/cheatheet/generate-commands.cjs" > /dev/null || warn "Agent compilation failed (non-fatal)"
     fi
   fi
 
@@ -558,8 +558,8 @@ cmd_install() {
 
   # Skills
   local n_skills=0
-  if [ -d "$SCRIPT_DIR/skills" ]; then
-    for skill_dir in "$SCRIPT_DIR/skills"/*/; do
+  if [ -d "$SCRIPT_DIR/framework/skills" ]; then
+    for skill_dir in "$SCRIPT_DIR/framework/skills"/*/; do
       [ -f "${skill_dir}SKILL.md" ] || continue
       local name
       name="$(basename "$skill_dir")"
@@ -573,7 +573,7 @@ cmd_install() {
   # Addyosmani community skills
   if [ "$OPT_ADDY" = true ]; then
     local n_addy=0
-    local addy_src="$SCRIPT_DIR/community-skills/addy"
+    local addy_src="$SCRIPT_DIR/framework/community-skills/addy"
     if [ -d "$addy_src" ]; then
       for skill_dir in "$addy_src"/*/; do
         [ -f "${skill_dir}SKILL.md" ] || continue
@@ -591,7 +591,7 @@ cmd_install() {
   # Source: geoffreycrofte/luxembourg-accessibility-skillset
   if [ "$OPT_A11Y" = true ]; then
     local n_a11y=0
-    local a11y_src="$SCRIPT_DIR/community-skills/a11y"
+    local a11y_src="$SCRIPT_DIR/framework/community-skills/a11y"
     if [ -d "$a11y_src" ]; then
       # Install skill folders (prefixed a11y-)
       for skill_dir in "$a11y_src"/*/; do
@@ -650,7 +650,7 @@ cmd_install() {
   # Source: community-skills/kepano/ — MIT licence, crédits Steph Ango (kepano)
   if [ "$OPT_OBSIDIAN" = true ]; then
     local n_obsidian=0
-    local kepano_src="$SCRIPT_DIR/community-skills/kepano"
+    local kepano_src="$SCRIPT_DIR/framework/community-skills/kepano"
     if [ -d "$kepano_src" ]; then
       for skill_dir in "$kepano_src"/*/; do
         [ -f "${skill_dir}SKILL.md" ] || continue
@@ -679,7 +679,7 @@ cmd_install() {
   # cwb-app-icon skill (Code with Beto) — native Apple adaptation
   # Source: community-skills/cwb-app-icon/ — MIT licence, crédits Beto (codewithbeto.dev)
   if [ "$OPT_CWB_APP_ICON" = true ]; then
-    local cwb_src="$SCRIPT_DIR/community-skills/cwb-app-icon"
+    local cwb_src="$SCRIPT_DIR/framework/community-skills/cwb-app-icon"
     if [ -d "$cwb_src" ] && [ -f "$cwb_src/SKILL.md" ]; then
       run rm -rf "$SKILLS_DIR/cwb-app-icon"
       run cp -r "$cwb_src" "$SKILLS_DIR/cwb-app-icon"
@@ -821,8 +821,8 @@ cmd_install() {
   fi
 
   # ── Post-install CLI hint ─────────────────────────────────────────────────────
-  local registry="$SCRIPT_DIR/tools/cli-registry.json"
-  local check_script="$SCRIPT_DIR/tools/check-tools.py"
+  local registry="$SCRIPT_DIR/framework/tools/cli-registry.json"
+  local check_script="$SCRIPT_DIR/framework/tools/check-tools.py"
   if [ -f "$registry" ] && command -v python3 >/dev/null 2>&1 && [ -f "$check_script" ]; then
     python3 "$check_script" "$registry" --missing-recommended ${NO_COLOR+--no-color} || true
     echo
@@ -832,9 +832,9 @@ cmd_install() {
 
 # ── Modules ───────────────────────────────────────────────────────────────────
 
-source "${SCRIPT_DIR}/install/skills.sh"
-source "${SCRIPT_DIR}/install/uninstall.sh"
-source "${SCRIPT_DIR}/install/check.sh"
+source "${SCRIPT_DIR}/framework/install/skills.sh"
+source "${SCRIPT_DIR}/framework/install/uninstall.sh"
+source "${SCRIPT_DIR}/framework/install/check.sh"
 
 # ── Dispatch ───────────────────────────────────────────────────────────────────
 

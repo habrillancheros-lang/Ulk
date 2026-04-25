@@ -1,6 +1,6 @@
 ---
 paths:
-  - "agents/frontend/**"
+  - "framework/agents/frontend/**"
 ---
 
 # Frontend Agent Rules

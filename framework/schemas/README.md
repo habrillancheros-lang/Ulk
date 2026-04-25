@@ -1,6 +1,6 @@
 # Ulk JSON Schemas
 
-JSON Schema definitions for cross-platform data exchange between JavaScript and Swift packages.
+JSON Schema definitions for data exchange between JavaScript packages.
 
 ## Purpose
 
@@ -9,7 +9,6 @@ These schemas serve as the **contract** between:
 - `@ulk/status-board` (Node.js)
 - `@ulk/vscode` (TypeScript)
 - `@ulk/nova` (JavaScript)
-- `UlkKit` (Swift - iOS/macOS)
 
 ## Schemas
 
@@ -31,37 +30,6 @@ The `@ulk/core` package exports TypeScript types that match these schemas:
 
 ```typescript
 import type { Todo, Project, Dashboard } from '@ulk/core';
-```
-
-### Swift
-
-Generate Swift types from schemas using tools like:
-- [quicktype](https://quicktype.io/)
-- [SwiftJSONSchema](https://github.com/mattpolzin/SwiftJSONSchema)
-
-```bash
-# Generate Swift types
-quicktype -s schema -o Models.swift schemas/*.json
-```
-
-Example Swift model (manually maintained in UlkKit):
-
-```swift
-struct Todo: Codable {
-    let id: String
-    let title: String
-    let priority: Priority
-    let status: Status
-    let tags: [String]?
-
-    enum Priority: String, Codable {
-        case critical, high, medium, low
-    }
-
-    enum Status: String, Codable {
-        case pending, inProgress = "in_progress", done, blocked
-    }
-}
 ```
 
 ## Validation

@@ -4,17 +4,17 @@ on:
   push:
     branches: [main]
     paths:
-      - 'packages/**'
-      - 'cheatheet/**'
-      - 'tools/**'
-      - 'tests/**'
+      - 'framework/packages/**'
+      - 'framework/cheatheet/**'
+      - 'framework/tools/**'
+      - 'framework/tests/**'
       - '.github/workflows/**'
   pull_request:
     paths:
-      - 'packages/**'
-      - 'cheatheet/**'
-      - 'tools/**'
-      - 'tests/**'
+      - 'framework/packages/**'
+      - 'framework/cheatheet/**'
+      - 'framework/tools/**'
+      - 'framework/tests/**'
       - '.github/workflows/**'
 
 concurrency:
@@ -35,30 +35,30 @@ jobs:
           cache: 'npm'
 
       - name: Build @ulk/core
-        working-directory: packages/core
+        working-directory: framework/packages/core
         run: npm install && npm run build
 
       - name: Test @ulk/core
-        working-directory: packages/core
+        working-directory: framework/packages/core
         run: npm test
 
       - name: Test @ulk/sdk
-        working-directory: packages/ulk-sdk
-        run: node --test tests/*.test.js
+        working-directory: framework/packages/ulk-sdk
+        run: node --test framework/tests/*.test.js
 
       - name: Test status-board
-        working-directory: packages/status-board
-        run: node --test tests/*.test.js
+        working-directory: framework/packages/status-board
+        run: node --test framework/tests/*.test.js
 
       - name: Typecheck @ulk/core
-        working-directory: packages/core
+        working-directory: framework/packages/core
         run: npx tsc --noEmit
 
       - name: Test cheatheet generators (node:test)
-        run: node --test tests/cheatheet.test.mjs
+        run: node --test framework/tests/cheatheet.test.mjs
 
       - name: Test tools/check-tools.py
-        run: python3 tools/check-tools.py tools/cli-registry.json --no-color
+        run: python3 framework/tools/check-tools.py framework/tools/cli-registry.json --no-color
 
   test-shell:
     runs-on: ubuntu-latest
@@ -80,4 +80,4 @@ jobs:
           sudo /tmp/bats/install.sh /usr/local
 
       - name: Test install.sh (bats)
-        run: bats tests/install.bats
+        run: bats framework/tests/install.bats
