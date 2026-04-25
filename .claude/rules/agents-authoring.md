@@ -40,7 +40,8 @@ Le champ `extends:` dans le frontmatter documente de quels fichiers `_shared/` l
 ---
 name: my-agent
 extends:
-  - _shared/base-rules.md           # Règles communes, formats, scoring
+  - _shared/base-rules.md           # Règles communes, formats, scoring (inclut hygiène contexte)
+  - _shared/context-hygiene-protocol.md  # 4 règles obligatoires (orchestrateurs/session)
   - _shared/update-protocol.md      # Mises à jour incrémentales spec/todo
   - _shared/stack-detection.md      # Détection de stack (si applicable)
   - _shared/context-protocol.md     # Passage de contexte inter-agents (orchestrateurs)
@@ -53,7 +54,8 @@ extends:
 
 | `_shared/` file | Agents concernés |
 |----------------|-----------------|
-| `base-rules.md` | Tous les agents |
+| `base-rules.md` | Tous les agents (référence implicitement `context-hygiene-protocol.md`) |
+| `context-hygiene-protocol.md` | Orchestrateurs, agents session, audit (déclarer explicitement) |
 | `update-protocol.md` | Agents qui modifient spec.md/todo.md |
 | `stack-detection.md` | Agents qui analysent des projets |
 | `context-protocol.md` | Orchestrateurs et sous-agents recevant un contexte |
@@ -132,7 +134,8 @@ Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opu
 
 ## Protocoles partagés (`agents/_shared/`)
 
-- `base-rules.md` — conventions de base, formats, scoring
+- `base-rules.md` — conventions de base, formats, scoring (référence l'hygiène de contexte)
+- `context-hygiene-protocol.md` — **4 règles obligatoires** : `/rewind`, `/clear`, sub-agents, `/compact` proactif
 - `update-protocol.md` — mises à jour incrémentales (jamais de réécriture complète)
 - `context-protocol.md` — passage de contexte inter-agents (économise 3-10K tokens)
 - `agent-teams.md` — coordination parallèle

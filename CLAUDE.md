@@ -109,7 +109,18 @@ Spec: `agents/_shared/memory-protocol.md`
 - `cheatheet.md` — doc generator rules (`cheatheet/**`)
 - `packages.md` — build & test commands (`packages/**`)
 - `native-features.md` — /batch, auto memory, /schedule (key agents)
-- `session-practices.md` — session hygiene, Gandalf usage
+- `session-practices.md` — **4 règles d'hygiène de contexte** (`/rewind`, `/clear`, sub-agents, `/compact` proactif), Gandalf usage
+
+## Hygiène de contexte (4 règles obligatoires)
+
+Référence canonique : `agents/_shared/context-hygiene-protocol.md` — héritée par tous les agents via `base-rules.md`.
+
+1. **`/rewind`** au lieu de corriger — quand Claude dérive, recule au dernier checkpoint propre et reformule
+2. **`/clear`** quand on change de tâche — nouvelle tâche = nouvelle session (après commit + todo + état externe)
+3. **Sub-agents** pour explorations lourdes — contexte propre, retourne juste la synthèse
+4. **`/compact` proactif à 50-60%** — avec instruction explicite (préserve X, oublie Y), avant le compact auto à 80%
+
+Audit : agent `gandalf` (34, vérifie les 4 règles) · skill `/context-audit` (score 0-100)
 
 ## Plugins Officiels Anthropic (intégrés)
 

@@ -35,6 +35,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 | File | Purpose |
 |------|---------|
 | `base-rules.md` | Common rules, formats, scoring |
+| `context-hygiene-protocol.md` | **4 mandatory rules**: `/rewind`, `/clear`, sub-agents, proactive `/compact` |
 | `model-policy.md` | opus vs sonnet criteria + current assignment |
 | `update-protocol.md` | Incremental doc updates (never full rewrite) |
 | `context-protocol.md` | Inter-agent context passing (saves 3-10K tokens/agent) |

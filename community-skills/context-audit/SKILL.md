@@ -94,6 +94,29 @@ Also check:
 - `hooks` entries: any hook on a frequent event (PreToolUse, PostToolUse) without a `timeout`? Flag it — a hung hook blocks the entire session.
 - `permissions.deny`: missing entries for build artifacts (`Bash(rm -rf *)`, large glob patterns)? Flag it.
 
+### 2E bis — Hygiène de contexte (4 règles ulk)
+
+> Référence : `agents/_shared/context-hygiene-protocol.md`
+
+Vérifier dans la session courante (via `/context` output et historique) :
+
+| Règle | Détection | Si violée |
+|-------|-----------|-----------|
+| **1. `/rewind` au lieu de corriger** | Plusieurs allers-retours "non, plutôt..." dans l'historique récent | Flag : "Tentatives correctives accumulées — `/rewind` aurait été préférable" |
+| **2. `/clear` au changement de tâche** | Sujets distincts mélangés dans la session (debug + feature, frontend + backend) | Flag : "Multi-tasking détecté — `/clear` recommandé entre les tâches" |
+| **3. Sub-agents pour explorations lourdes** | Lecture massive de fichiers / grep multi-fichiers dans le contexte principal | Flag : "Exploration lourde sans délégation — sub-agent recommandé" |
+| **4. `/compact` proactif à 50-60%** | Contexte > 50% sans `/compact` lancé | Flag : "Contexte X% sans compact proactif — `/compact` avec instruction de préservation" |
+
+Déductions additionnelles :
+
+| Issue | Deduction |
+|-------|-----------|
+| Multi-tasking détecté (Règle 2) | −5 |
+| Tentatives correctives empilées (Règle 1) | −3 |
+| Exploration lourde non déléguée (Règle 3) | −5 |
+| Contexte > 50% sans /compact (Règle 4) | −10 |
+| Contexte > 80% (zone critique) | −15 |
+
 ### 2E — Housekeeping
 
 ```bash
