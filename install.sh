@@ -128,7 +128,7 @@ export DEPS_DIR OPT_IMPACT
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
-# Print the ulk header
+# shellcheck disable=SC2059  # ANSI color vars in printf format strings — never contain %
 header() {
   echo
   if _gum_ok; then
@@ -172,6 +172,7 @@ run() {
 
 # ── Help ───────────────────────────────────────────────────────────────────────
 
+# shellcheck disable=SC2059  # ANSI color vars in printf format strings — never contain %
 cmd_help() {
   header
   printf "  ${B}Usage:${NC} ./install.sh [OPTIONS]\n\n"
