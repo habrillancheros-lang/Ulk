@@ -143,9 +143,6 @@ spec: docs/spec.md
 
 ## Todo
 
-- [ ] #ULK-160 [P0] Spike goreleaser — valider chaîne build → GitHub Release → homebrew-tap sur un Hello World Go avant de porter la logique ; 1 journée max #cli-go #infra #effort-S
-- [ ] #ULK-161 [P0] Init module Go — `framework/cli/`, `go.mod`, cobra root, Makefile (`make build`, `make test`, `make release-dry`) #cli-go #effort-XS
-
 ## In Progress
 
 ## Blocked

@@ -9,8 +9,8 @@ status: active
 
 # ulk — Documentation Hub
 
-> **Toolkit d'agents IA pour Claude Code** — 45+ agents spécialisés.
-> Version 4.1.0 · Mis à jour : 2026-04-24 · Généré par lovecraft (47)
+> **Toolkit d'agents IA pour Claude Code** — 79 agents spécialisés.
+> Version 4.1.0 · Mis à jour : 2026-04-25 · Généré par lovecraft (47)
 
 ---
 
@@ -21,7 +21,8 @@ status: active
 | Document | Rôle | Lien |
 |----------|------|------|
 | Cahier des charges | Contexte, objectifs, périmètre, contraintes | [[01-cahier-des-charges]] |
-| Spécification | Spécification maître v4.0.0 | [[spec]] |
+| Spécification | Spécification maître v4.1.0 | [[spec]] |
+| Spec CLI Go | Refonte installateur — Phase 1 CLI + Phase 2 app macOS | [[spec-cli-go]] |
 | Doc technique | Architecture, stack, agents, packages, hooks | [[02-doc-technique]] |
 | Architecture | Diagrammes Mermaid, flux, orchestration | [[06-architecture]] |
 | ADR | Architecture Decision Records | [[adr]] |
@@ -63,6 +64,7 @@ status: active
 | Sargeras audit 2026-04-10 | [[audits/sargeras-2026-04-10]] |
 | Boilerplate audit 2026-04-10 | [[analysis/boilerplate-audit-2026-04-10]] |
 | OpenWolf patterns 2026-04-20 | [[analysis/openwolf-patterns]] |
+| Engineering audit CLI Go 2026-04-25 | [[engineering-audit]] |
 
 ## Rapports
 
@@ -77,15 +79,6 @@ status: active
 
 ---
 
-## Plans archivés
-
-| Plan | Spec | Statut |
-|------|------|--------|
-| Doc refonte | [[superpowers/specs/2026-04-09-doc-refonte-design]] | [[_archive-2026-04/superpowers/2026-04-09-doc-refonte]] |
-| Site refonte | [[superpowers/specs/2026-04-09-site-refonte-design]] | [[_archive-2026-04/superpowers/2026-04-09-site-refonte]] |
-| Apfel integration | [[superpowers/specs/2026-04-14-apfel-integration-design]] | [[_archive-2026-04/superpowers/2026-04-14-apfel-integration]] |
-
----
 
 ## Commandes rapides
 
@@ -101,9 +94,8 @@ shuri          # Pipeline spec → todo → sync
 sargeras       # Audit 10 axes complet
 
 # Régénérer la doc
-node cheatheet/generate-unified-docs.js    # ulk.md
-node cheatheet/generate-registry.cjs      # registry.json + registry.md
-node cheatheet/generate-commands.cjs      # commands/
+node framework/cheatheet/generate-registry.cjs      # registry.json + registry.md
+node framework/cheatheet/generate-commands.cjs      # commands/
 
 # Mettre à jour ce vault
 lovecraft sync     # MAJ vault depuis derniers changements
