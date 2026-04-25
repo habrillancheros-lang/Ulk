@@ -43,6 +43,44 @@ spec: docs/spec.md
 - [x] #ULK-122 [P2] Extraire workflow patterns vers `_shared/workflows.md` — fait dans P1 (ULK-118) ; agents/CLAUDE.md pointe vers workflows.md #agents #docs #effort-S <!--done:2026-04-18-->
 - [x] #ULK-123 [P2] Unifier `docs/audits/` et `docs/reports/` — sargeras-2026-04-10.md migré vers docs/reports/, dossier docs/audits/ supprimé #docs #effort-S <!--done:2026-04-18-->
 
+### Epic : Refonte CLI Go (v5.x)
+
+> Spec : `docs/spec-cli-go.md` · Audit : `docs/engineering-audit.md`
+> Stack : Go + cobra + bubbletea · Distribution : Homebrew (`brew install izo/tap/ulk`)
+
+#### Phase 0 — Spike & Setup
+- [ ] #ULK-160 [P0] Spike goreleaser — valider chaîne build → GitHub Release → homebrew-tap sur un Hello World Go avant de porter la logique ; 1 journée max #cli-go #infra #effort-S
+- [ ] #ULK-161 [P0] Init module Go — `framework/cli/`, `go.mod`, cobra root, Makefile (`make build`, `make test`, `make release-dry`) #cli-go #effort-XS
+
+#### Phase 1 — Core (feature parity)
+- [ ] #ULK-162 [P1] `internal/installer/state.go` — r/w `~/.ulk/state.json` (schema complet : version, modules, checksums, backup) ; tests unitaires #cli-go #effort-S
+- [ ] #ULK-163 [P1] `internal/config/hooks.go` — merge JSON hooks/settings (remplace heredoc Python dans `skills.sh`) ; tests avec fixtures des 3 cas déjà patchés #cli-go #effort-M
+- [ ] #ULK-164 [P1] `internal/installer/modules.go` — définition des 14 modules (remplace 109 `OPT_*` bash) avec métadonnées (label, description, dépendances) #cli-go #effort-S
+- [ ] #ULK-165 [P1] `internal/installer/installer.go` — logique de copie agents/skills/commands + subagents `.claude/agents/` ; parity complète avec `cmd_install()` bash #cli-go #effort-L
+- [ ] #ULK-166 [P1] `internal/installer/rollback.go` — backup `~/.ulk/backups/<version>/` pré-install + restore automatique si erreur en cours de copie #cli-go #effort-M
+
+#### Phase 2 — Commandes CLI
+- [ ] #ULK-167 [P1] `ulk install` — feature parity complète (tous les `--with-*`, `--profile`, `--dry-run`, `--no-tui`) + écriture `state.json` en dernier #cli-go #effort-L
+- [ ] #ULK-168 [P1] `ulk update` — `internal/registry/diff.go` checksums SHA256 ; `--check` (dry) + update sélectif ; affiche diff avant confirmation #cli-go #effort-M
+- [ ] #ULK-169 [P1] `ulk uninstall` — `--module=<nom>` (désinstallation sélective) + `--all` ; MAJ `state.json` #cli-go #effort-S
+- [ ] #ULK-170 [P1] `ulk status` + `ulk verify` + `ulk check` — parity avec `--verify`, `--check` bash ; `status` lit `state.json` et affiche modules actifs/inactifs + version #cli-go #effort-M
+
+#### Phase 3 — TUI bubbletea
+- [ ] #ULK-171 [P2] Wizard sélecteur modules — `tui/wizard.go` ; liste bubbletea avec cases à cocher, preview description, navigation clavier #cli-go #ux #effort-M
+- [ ] #ULK-172 [P2] Barre de progression + dashboard status — `tui/progress.go` + `tui/status.go` ; lipgloss pour le rendu table modules installés #cli-go #ux #effort-M
+
+#### Phase 4 — Distribution & Migration
+- [ ] #ULK-173 [P1] Pipeline goreleaser + GitHub Actions — `.goreleaser.yml` (darwin arm64/amd64 + linux amd64/arm64), workflow `release.yml` sur `push: tags: v*` #cli-go #infra #effort-S
+- [ ] #ULK-174 [P1] Homebrew tap `izo/homebrew-tap` — formule `ulk.rb` générée par goreleaser ; `brew install izo/tap/ulk` + `brew upgrade ulk` opérationnels #cli-go #infra #effort-S
+- [ ] #ULK-175 [P2] Tests unitaires Go — couverture ≥90% `config/hooks`, ≥80% `installer/state` + `registry/diff` + `installer/rollback` #cli-go #quality #effort-M
+- [ ] #ULK-176 [P2] `install.sh` → wrapper mince — `exec ulk install "$@"` (dépend feature parity Phase 2) ; garder pendant 1 version, supprimer en v5.1 #cli-go #effort-XS
+
+#### Phase 5 — App macOS (Wails, v5.x+)
+- [ ] #ULK-177 [P3] Spike Wails v2 — scaffold `.app` macOS en Go ; valider build + signature + DMG ; 2 jours max #cli-go #macos #effort-S
+- [ ] #ULK-178 [P3] App macOS — vues Dashboard + Modules (lit `~/.ulk/state.json` via `fsnotify`) #cli-go #macos #effort-L
+- [ ] #ULK-179 [P3] App macOS — actions Install/Update/Uninstall (appelle `internal/*` Go, pas le CLI) #cli-go #macos #effort-L
+- [ ] #ULK-180 [P3] Homebrew Cask `izo/tap/ulk-app` — formule Cask ; `brew install --cask izo/tap/ulk-app` ; signing Developer ID + notarisation #cli-go #macos #infra #effort-M
+
 ### Epic : Qualité Agents (Frontmatter)
 
 - [x] #ULK-124 [P1] Ajouter `invocation:` aux 24 agents sans — deploy/ (6), test/ (2), vps/ (17) patchés via script batch #agents #dx #effort-M <!--done:2026-04-18-->
@@ -102,6 +140,11 @@ spec: docs/spec.md
 - [x] #ULK-080 [P2] Corriger robocop (11) — limiter apfel à la classification (ce fichier est-il pertinent ?), retirer `"identify any obvious errors"` qui nécessite du raisonnement Claude #apfel #quality #effort-XS <!--done:2026-04-15-->
 - [x] #ULK-066 [P2] Extraire `reverse-doc-base.md` — factoriser 60-70% de duplication entre Strange (16) et Agamotto (17) dans `_shared/reverse-doc-base.md`. Gain : ~400 lignes #refacto #effort-M <!--done:2026-04-15-->
 
+
+## Todo
+
+- [ ] #ULK-160 [P0] Spike goreleaser — valider chaîne build → GitHub Release → homebrew-tap sur un Hello World Go avant de porter la logique ; 1 journée max #cli-go #infra #effort-S
+- [ ] #ULK-161 [P0] Init module Go — `framework/cli/`, `go.mod`, cobra root, Makefile (`make build`, `make test`, `make release-dry`) #cli-go #effort-XS
 
 ## In Progress
 
