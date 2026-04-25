@@ -21,7 +21,7 @@ ulk est un **monorepo** organisé autour d'un répertoire d'agents markdown, de 
 ```
 ulk/
 ├─ framework/
-│  ├─ agents/                # 79 agents (un fichier .md par agent)
+│  ├─ agents/                # 80 agents (un fichier .md par agent)
 │  ├─ packages/
 │  │  ├─ core/               # lib TS partagée (parser, types, GitHub client)
 │  │  └─ status-board/       # dashboard de suivi de projet
@@ -40,7 +40,7 @@ Source : `CLAUDE.md` section "Project Overview".
 
 ## `framework/agents/` — le cœur
 
-C'est ici que vivent les 79 agents. Chaque agent est un fichier markdown autonome, sans dépendance.
+C'est ici que vivent les 80 agents. Chaque agent est un fichier markdown autonome, sans dépendance.
 
 ### Organisation par catégorie
 

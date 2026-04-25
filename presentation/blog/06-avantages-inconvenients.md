@@ -89,7 +89,7 @@ Skills bundlées par défaut : Figma (7), Swift (7), Flutter (2), context-audit,
 
 ### 1. Courbe d'apprentissage
 
-79 agents, 12 catégories, 7 phases, une vingtaine de protocoles partagés (`_shared/`), des dizaines de slash-commands. Même si « 10 agents suffisent pour démarrer », la lecture initiale du repo est dense.
+80 agents, 12 catégories, 7 phases, une vingtaine de protocoles partagés (`_shared/`), des dizaines de slash-commands. Même si « 10 agents suffisent pour démarrer », la lecture initiale du repo est dense.
 
 **Mitigation** : `CLAUDE.md` racine donne un raccourci, et l'agent `Bruce (25)` est le seul nom à mémoriser pour démarrer.
 
@@ -104,7 +104,7 @@ Les noms d'agents reposent sur de la pop culture (Sargeras = Warcraft, 2b3 = boy
 
 ### 3. Surface d'attaque cognitive
 
-Quand on a 79 agents, il y a une tentation à toujours en chercher un. *« Lequel utiliser pour ça ? »* peut devenir une procrastination. Bruce (25) est censé arbitrer, mais on peut quand même tomber dans le travers.
+Quand on a 80 agents, il y a une tentation à toujours en chercher un. *« Lequel utiliser pour ça ? »* peut devenir une procrastination. Bruce (25) est censé arbitrer, mais on peut quand même tomber dans le travers.
 
 **Mitigation** : se limiter au top 10 (cf. billet #4) tant qu'on ne maîtrise pas.
 

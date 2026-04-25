@@ -62,6 +62,16 @@ Quand le trigger se produit, ouvrir une issue GitHub ulk et assigner le responsa
 | Trigger | Mises à jour du Nothing Design System · Nouvelles guidelines brand |
 | Fréquence estimée | Rarement |
 
+### Hue — Design Language Generator (1 skill)
+| Champ | Valeur |
+|-------|--------|
+| Dossier | `community-skills/hue/` |
+| Source | [dominikmartn/hue](https://github.com/dominikmartn/hue) |
+| Licence | MIT |
+| Responsable | **@izo** (mainteneur ulk) |
+| Trigger | Nouvelle version Hue · Nouvelles phases ou input types |
+| Fréquence estimée | Selon releases dominikmartn |
+
 ### A11y — RAWeb/RAAM (4 skills)
 | Champ | Valeur |
 |-------|--------|

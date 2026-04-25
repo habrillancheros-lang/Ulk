@@ -9,6 +9,7 @@
 #   --with-addy-skills  Install addyosmani community skills
 #   --with-a11y-skills  Install Luxembourg accessibility skills (RAWeb/RAAM)
 #   --with-nothing-design Install Nothing design system skill
+#   --with-hue-skill    Install Hue design language generator (dominikmartn)
 #   --with-memory-loop  Install memory loop hooks
 #   --with-xavier-hook  Install Xavier context check hook (SessionStart, 0 tokens)
 #   --with-claude-design-skills Enable Claude Design export support (beta)
@@ -68,6 +69,7 @@ OPT_A11Y=false
 OPT_MEMORY=false
 OPT_XAVIER=false
 OPT_NOTHING=false
+OPT_HUE=false
 OPT_OBSIDIAN=false
 OPT_FIGMA_MCP=false
 OPT_STITCH_MCP=false
@@ -89,6 +91,7 @@ while [ $# -gt 0 ]; do
     --with-memory-loop)     OPT_MEMORY=true ;;
     --with-xavier-hook)     OPT_XAVIER=true ;;
     --with-nothing-design)  OPT_NOTHING=true ;;
+    --with-hue-skill)       OPT_HUE=true ;;
     --with-obsidian-skills) OPT_OBSIDIAN=true ;;
     --with-figma-mcp)           OPT_FIGMA_MCP=true ;;
     --with-stitch-mcp)          OPT_STITCH_MCP=true ;;
@@ -387,6 +390,7 @@ cmd_wizard() {
     "Stitch MCP        Design system AI Google (clé API requise)" \
     "Memory loop       Hooks mémoire cross-session (Obsidian-compatible)" \
     "Nothing design    Système de design minimaliste · dominikmartn" \
+    "Hue               Générateur de design language · dominikmartn" \
     "Addy skills       Web performance · Core Web Vitals · addyosmani" \
     "A11y skills       Accessibilité RAWeb/RAAM (Luxembourg)" \
     "Obsidian skills   Markdown + defuddle · kepano")" || {
@@ -400,6 +404,7 @@ cmd_wizard() {
   echo "$CHOICES" | grep -q "^Stitch"         && OPT_STITCH_MCP=true
   echo "$CHOICES" | grep -q "^Memory"         && OPT_MEMORY=true
   echo "$CHOICES" | grep -q "^Nothing design" && OPT_NOTHING=true
+  echo "$CHOICES" | grep -q "^Hue"           && OPT_HUE=true
   echo "$CHOICES" | grep -q "^Addy"           && OPT_ADDY=true
   echo "$CHOICES" | grep -q "^A11y"           && OPT_A11Y=true
   echo "$CHOICES" | grep -q "^Obsidian"       && OPT_OBSIDIAN=true
@@ -413,6 +418,7 @@ cmd_wizard() {
   [ "$OPT_A11Y" = true ]     && skills_v="${skills_v} · A11y"
   [ "$OPT_OBSIDIAN" = true ] && skills_v="${skills_v} · Obsidian"
   [ "$OPT_NOTHING" = true ]  && skills_v="${skills_v} · Nothing"
+  [ "$OPT_HUE" = true ]     && skills_v="${skills_v} · Hue"
 
   local opts_v="aucun"
   [ "$OPT_VPS" = true ]       && { [ "$opts_v" = "aucun" ] && opts_v="VPS"      || opts_v="${opts_v} · VPS"; }
@@ -680,6 +686,12 @@ cmd_install() {
     _install_nothing_skills
   fi
 
+  # Hue design language generator (dominikmartn)
+  # Source: community-skills/hue/ — vendored from github.com/dominikmartn/hue (MIT)
+  if [ "$OPT_HUE" = true ]; then
+    _install_hue_skill
+  fi
+
   # Caveman compress skill (JuliusBrussee)
   # Source: community-skills/caveman/ — MIT licence, crédits Julius Brussee
   if [ "$OPT_CAVEMAN" = true ]; then
@@ -740,6 +752,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_TEAMS" = true ] && echo "✓|Agent Teams|activé" || echo "○|Agent Teams|--with-teams")"
     tbl="$tbl"$'\n'"$([ "$OPT_A11Y" = true ] && echo "✓|A11y skills|RAWeb + RAAM" || echo "○|A11y skills|--with-a11y-skills")"
     tbl="$tbl"$'\n'"$([ "$OPT_NOTHING" = true ] && echo "✓|Nothing design|inclus" || echo "○|Nothing design|--with-nothing-design")"
+    tbl="$tbl"$'\n'"$([ "$OPT_HUE" = true ] && echo "✓|Hue|design language generator" || echo "○|Hue|--with-hue-skill")"
     tbl="$tbl"$'\n'"$([ "$OPT_OBSIDIAN" = true ] && echo "✓|Obsidian skills|obsidian-markdown + defuddle" || echo "○|Obsidian skills|--with-obsidian-skills")"
     tbl="$tbl"$'\n'"$([ "$OPT_MEMORY" = true ] && echo "✓|Memory loop|hooks installés" || echo "○|Memory loop|--with-memory-loop")"
     tbl="$tbl"$'\n'"$([ "$OPT_XAVIER" = true ] && echo "✓|Xavier hook|SessionStart context check" || echo "○|Xavier hook|--with-xavier-hook")"
@@ -780,6 +793,7 @@ cmd_install() {
     [ "$OPT_TEAMS" = true ] && printf "  ${OK}  Agent Teams     activé\n"     || printf "  ${WARN}  Agent Teams     ${D}--with-teams${NC}\n"
     [ "$OPT_A11Y" = true ]  && printf "  ${OK}  A11y skills     RAWeb + RAAM\n" || printf "  ${WARN}  A11y skills     ${D}--with-a11y-skills${NC}\n"
     [ "$OPT_NOTHING" = true ] && printf "  ${OK}  Nothing design  inclus\n"   || printf "  ${WARN}  Nothing design  ${D}--with-nothing-design${NC}\n"
+    [ "$OPT_HUE" = true ]    && printf "  ${OK}  Hue             inclus\n"   || printf "  ${WARN}  Hue             ${D}--with-hue-skill${NC}\n"
     [ "$OPT_OBSIDIAN" = true ] && printf "  ${OK}  Obsidian skills inclus\n"  || printf "  ${WARN}  Obsidian skills ${D}--with-obsidian-skills${NC}\n"
     [ "$OPT_MEMORY" = true ] && printf "  ${OK}  Memory loop     installé\n"  || printf "  ${WARN}  Memory loop     ${D}--with-memory-loop${NC}\n"
     [ "$OPT_XAVIER" = true ] && printf "  ${OK}  Xavier hook     SessionStart context check\n" || printf "  ${WARN}  Xavier hook     ${D}--with-xavier-hook${NC}\n"

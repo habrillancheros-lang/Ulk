@@ -118,6 +118,18 @@ _install_caveman_skill() {
   _step_ok "caveman-compress" "/caveman-compress — compression CLAUDE.md (-46% tokens attendus)"
 }
 
+_install_hue_skill() {
+  local hue_src="$SCRIPT_DIR/framework/community-skills/hue"
+  if [ ! -f "${hue_src}/SKILL.md" ]; then
+    _step_warn "Hue" "community-skills/hue/SKILL.md not found"
+    return
+  fi
+  run rm -rf "$SKILLS_DIR/hue"
+  run mkdir -p "$SKILLS_DIR/hue"
+  run cp "$hue_src/SKILL.md" "$SKILLS_DIR/hue/SKILL.md"
+  _step_ok "Hue" "design language generator (/hue — dominikmartn)"
+}
+
 _install_nothing_skills() {
   local n=0
   local nothing_src="$SCRIPT_DIR/framework/community-skills/nothing"

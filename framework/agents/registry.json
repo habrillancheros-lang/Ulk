@@ -2,7 +2,7 @@
   "generated": "2026-04-25",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 79,
+  "count": 80,
   "agents": [
     {
       "name": "blackemperor",
@@ -1432,6 +1432,29 @@
         "mcp__shadcn-registry__add"
       ],
       "invocation": "/ulk:frontend:shadcn-migrator or \"audit ui\" or \"migration shadcn\" or \"convertir en shadcn\" or \"plan migration UI\" or \"audite le projet\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "stark",
+      "file": "agents/frontend/58-stark.md",
+      "category": "frontend",
+      "model": "opus",
+      "phase": "define",
+      "description": "Stark — Designer en chef. Transforme un brief de marque, une URL, des screenshots ou une codebase en système de design complet via Hue. Deux modes : from-scratch (nouveau design system à partir d'une marque/URL/screenshots/idée) et audit (extraction + amélioration du langage visuel implicite d'une codebase existante). Génère design-model.yaml, SKILL.md, tokens, composants, previews HTML. Handoff vers Brique (01) pour l'implémentation. Invoquer avec \"stark\", \"design system\", \"design language\", \"hue\", ou \"/ulk:stark\".",
+      "tools": [
+        "Read",
+        "Write",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:stark or \"stark\" or \"design system\" or \"design language\" or \"hue\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this directory.
 
 ## Overview
 
-79 specialized AI agent definitions for the ulk toolkit. Each agent is a Markdown file with YAML frontmatter defining a focused, autonomous sub-agent for Claude Code.
+80 specialized AI agent definitions for the ulk toolkit. Each agent is a Markdown file with YAML frontmatter defining a focused, autonomous sub-agent for Claude Code.
 
 ## Agent Definition Structure
 
@@ -26,7 +26,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 
 > Auto-generated — do not edit manually.
 
-- **Machine-readable**: `registry.json` — 79 agents, full frontmatter
+- **Machine-readable**: `registry.json` — 80 agents, full frontmatter
 - **Human-readable**: `registry.md` — table by category
 - **Regenerate**: `node framework/cheatheet/generate-registry.cjs`
 

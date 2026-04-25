@@ -3,10 +3,10 @@ marp: true
 theme: default
 paginate: true
 size: 16:9
-header: 'ulk · 79 agents pour Claude Code'
+header: 'ulk · 80 agents pour Claude Code'
 footer: 'math.drouet · 2026-04-25'
 title: ulk — framework Claude Code
-description: Présentation du framework ulk, 79 agents IA spécialisés
+description: Présentation du framework ulk, 80 agents IA spécialisés
 auteur: math.drouet
 date: 2026-04-25
 export: pptx-pdf
@@ -24,7 +24,7 @@ Compatible Slidev également (frontmatter à adapter).
 
 # ulk
 
-## 79 agents IA spécialisés pour Claude Code
+## 80 agents IA spécialisés pour Claude Code
 
 math.drouet · 2026-04-25
 
@@ -59,7 +59,7 @@ Sur un projet réel, on répète :
 
 ## La proposition d'ulk
 
-**Un agent par tâche.** 79 agents.
+**Un agent par tâche.** 80 agents.
 
 Chaque agent est :
 
@@ -68,7 +68,7 @@ Chaque agent est :
 - une catégorie (orchestrators, audit, docs, …)
 - une phase (define, plan, build, verify, review, ship)
 
-Source : `framework/agents/registry.json` — `count: 79`
+Source : `framework/agents/registry.json` — `count: 80`
 
 ---
 
@@ -112,7 +112,7 @@ Source : `.claude/rules/session-practices.md`
 
 ```
 framework/
-├─ agents/         79 fichiers .md
+├─ agents/         80 fichiers .md
 ├─ packages/       core (TS), status-board
 ├─ schemas/        JSON Schemas partagés
 ├─ cheatheet/      générateur doc (zéro dép)
@@ -128,7 +128,7 @@ CLAUDE.md          instructions du repo
 
 orchestrators · docs · audit · session · mobile · sync · routines · analyze · deploy · test · frontend · vps
 
-**12 catégories. 79 agents. 7 phases.**
+**12 catégories. 80 agents. 7 phases.**
 
 Phases : define · plan · build · verify · review · ship · orchestrator
 

@@ -99,4 +99,4 @@ ulk étend cela avec un **Knowledge Vault Loop** Obsidian-compatible (agent Love
 
 ## TL;DR
 
-Claude Code = CLI + outils + sub-agents + slash-commands + skills + plugins + MCP. ulk ajoute 79 agents markdown pré-faits, des protocoles partagés, et des règles d'hygiène pour ne pas saturer le contexte.
+Claude Code = CLI + outils + sub-agents + slash-commands + skills + plugins + MCP. ulk ajoute 80 agents markdown pré-faits, des protocoles partagés, et des règles d'hygiène pour ne pas saturer le contexte.

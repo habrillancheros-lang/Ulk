@@ -13,11 +13,11 @@ sources:
 
 # Plan éditorial — ulk
 
-Vue d'ensemble des supports à produire pour présenter le framework ulk (79 agents Claude Code) sous trois formats : billets de blog, script vidéo de démo, slides exportables.
+Vue d'ensemble des supports à produire pour présenter le framework ulk (80 agents Claude Code) sous trois formats : billets de blog, script vidéo de démo, slides exportables.
 
 ## 1. Objectifs
 
-- Faire comprendre **ce qu'est ulk** : un monorepo de 79 agents IA spécialisés pour Claude Code.
+- Faire comprendre **ce qu'est ulk** : un monorepo de 80 agents IA spécialisés pour Claude Code.
 - Faire comprendre **comment fonctionne Claude Code** (CLI, sub-agents, plugins, skills, MCP).
 - Montrer **3 use cases concrets** : from scratch → prod, audit projet existant, workflow quotidien.
 - Détailler les **10 agents majeurs** : Bruce, Godspeed, Tony, 2b3, Sargeras, Shuri, Robocop, Lovecraft, Xavier, Killbill.
@@ -47,7 +47,7 @@ Vue d'ensemble des supports à produire pour présenter le framework ulk (79 age
 ## 4. Sources de vérité utilisées
 
 - `CLAUDE.md` (racine) — vue d'ensemble du framework, conventions, agents clés.
-- `framework/agents/registry.json` — registre auto-généré des 79 agents (nom, fichier, catégorie, modèle, phase, description, tools, invocation).
+- `framework/agents/registry.json` — registre auto-généré des 80 agents (nom, fichier, catégorie, modèle, phase, description, tools, invocation).
 - `.claude/rules/session-practices.md` — les 4 règles d'hygiène de contexte.
 - `framework/agents/_shared/*.md` — protocoles partagés (memory, plugins, figma, routines, phase-grid).
 
@@ -75,4 +75,4 @@ Dernière vérification : 2026-04-25 (HEAD `47c441f`).
 - **ULK-184/185/186** : extension Killbill pour suivre les coûts API Claude. Quand livré, mettre à jour le billet #6 (inconvénient #5) et le billet #4 (description Killbill).
 - **Tests golden files** (Epic ULK-181 → ULK-183, livré) : déjà reflété dans le billet #3 (`framework/tests/`) et le billet #6 (inconvénient #6).
 - **Nouvelles options install.sh** : `--with-caveman-skill`, `--install-deps` (déjà reflétés dans le billet #1).
-- **Compteur d'agents** : 79 actuellement. Si ça change, mettre à jour les 8 fichiers de présentation.
+- **Compteur d'agents** : 80 actuellement. Si ça change, mettre à jour les 8 fichiers de présentation.

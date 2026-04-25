@@ -61,11 +61,11 @@ Tous : dev avancés, débutants Claude, tech leads. Le rythme accélère sur les
 
 **Voix off** :
 
-> « Claude Code, c'est puissant. Mais sur un projet réel, on répète les mêmes prompts : diagnostique le repo, écris-moi une spec, audite la sécu, fais un commit propre. ulk industrialise ça. 79 agents, un par tâche, tous en markdown, zéro dépendance. Démonstration sur un projet from scratch, en 20 minutes. »
+> « Claude Code, c'est puissant. Mais sur un projet réel, on répète les mêmes prompts : diagnostique le repo, écris-moi une spec, audite la sécu, fais un commit propre. ulk industrialise ça. 80 agents, un par tâche, tous en markdown, zéro dépendance. Démonstration sur un projet from scratch, en 20 minutes. »
 
-**Capture d'écran** : `framework/agents/registry.json` ouvert, scrollable. Surligner `count: 79`.
+**Capture d'écran** : `framework/agents/registry.json` ouvert, scrollable. Surligner `count: 80`.
 
-**Texte à l'écran** : `ulk · 79 agents · démo from-scratch en 20 min`.
+**Texte à l'écran** : `ulk · 80 agents · démo from-scratch en 20 min`.
 
 ---
 
@@ -85,7 +85,7 @@ cd ~/projets/ulk
 
 **Capture** : la sortie de `./install.sh` jusqu'à `✓ ulk installé`.
 
-**Insert texte** : `~/.claude/agents/ — 79 fichiers .md`.
+**Insert texte** : `~/.claude/agents/ — 80 fichiers .md`.
 
 ---
 
@@ -379,7 +379,7 @@ Robocop    → erreurs (non utilisé ici)
 
 - Sous-titres FR (auto + relecture).
 - Chapitres YouTube (cf. tableau plus haut).
-- Thumbnail : titre `79 agents pour Claude Code` + capture du diagnostic Bruce.
+- Thumbnail : titre `80 agents pour Claude Code` + capture du diagnostic Bruce.
 
 ### Distribution
 

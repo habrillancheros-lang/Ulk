@@ -1,5 +1,5 @@
 ---
-titre: "ulk : 79 agents IA spécialisés pour Claude Code"
+titre: "ulk : 80 agents IA spécialisés pour Claude Code"
 slug: intro-ulk
 type: blog
 ordre: 1
@@ -12,11 +12,11 @@ sources:
   - /Users/izo/Dev/Docs/Ulk/framework/agents/registry.json
 ---
 
-# ulk : 79 agents IA spécialisés pour Claude Code
+# ulk : 80 agents IA spécialisés pour Claude Code
 
 ## Résumé
 
-ulk est un monorepo qui ajoute à Claude Code 79 agents pré-configurés. Chaque agent a un rôle (orchestrateur, audit, doc, déploiement, sécurité, etc.) et un protocole d'invocation. Source : `framework/agents/registry.json` (compteur `count: 79`).
+ulk est un monorepo qui ajoute à Claude Code 80 agents pré-configurés. Chaque agent a un rôle (orchestrateur, audit, doc, déploiement, sécurité, etc.) et un protocole d'invocation. Source : `framework/agents/registry.json` (compteur `count: 80`).
 
 ## Le problème
 

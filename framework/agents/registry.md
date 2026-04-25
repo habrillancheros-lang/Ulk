@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**79 agents** — machine-readable: `agents/registry.json`
+**80 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -133,6 +133,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:frontend:pencil-generator` | sonnet | 🔨build | Analyse un projet Next.js et génère des fichiers .pen (Pencil) pour chaque pa... |
 | `/ulk:ranma` | sonnet | 📋plan | Planificateur de migration technologique - analyse un projet source et génère... |
 | `/ulk:frontend:shadcn-migrator` | sonnet | 🔍review | Audit et plan de migration shadcn/ui. Analyse le code source (composants, pag... |
+| `/ulk:stark` | **opus** | 💡define | Stark — Designer en chef. Transforme un brief de marque, une URL, des screens... |
 | `/ulk:frontend:svg-analyzer` | sonnet | 🔨build | Analyse exhaustive d'un projet React/Next.js - identifie pages, layouts et co... |
 | `/ulk:frontend:visual-auditor` | sonnet | ✅verify | Audit visuel complet utilisant Chrome DevTools MCP - screenshots comparatifs,... |
 

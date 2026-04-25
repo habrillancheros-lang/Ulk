@@ -66,6 +66,7 @@ const byKey: Record<string, string> = {
   'analyze-swiftui': 'coding-apps-websites-android',
 
   // Design / frontend
+  stark: 'design-color-palette-2', // design system engineer-in-chief
   brique: 'design-color-brush-paint',
   'pencil-generator': 'design-pencil',
   'svg-analyzer': 'design-color-palette-sample',

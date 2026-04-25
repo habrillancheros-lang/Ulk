@@ -25,7 +25,7 @@ note_references: |
 
 # Les 10 agents majeurs d'ulk
 
-ulk compte 79 agents. Pour démarrer, **10 suffisent**. Cet article les détaille un par un : rôle, invocation, ce qu'ils produisent, quand les utiliser, **et la référence culturelle derrière le nom**.
+ulk compte 80 agents. Pour démarrer, **10 suffisent**. Cet article les détaille un par un : rôle, invocation, ce qu'ils produisent, quand les utiliser, **et la référence culturelle derrière le nom**.
 
 ## Tableau récapitulatif
 
