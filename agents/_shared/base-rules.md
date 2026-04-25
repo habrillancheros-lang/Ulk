@@ -3,6 +3,7 @@
 > Ce fichier est la source de vérité pour les règles partagées.
 > Les agents doivent lire ce fichier au démarrage via `Read agents/_shared/base-rules.md`.
 > Pour les pratiques avancées Claude Code, voir aussi `agents/_shared/claude-code-mastery.md`.
+> Pour l'hygiène de contexte (4 règles obligatoires), voir `agents/_shared/context-hygiene-protocol.md`.
 
 ---
 
@@ -22,6 +23,23 @@ Tout en français (rapports, messages, commentaires dans les documents généré
 6. **Reproductible** : Documenter les commandes et conditions utilisées
 7. **Idempotent** : Relancer l'agent produit le même résultat (pas de doublons)
 8. **Incrémental** : Mettre à jour les sections existantes plutôt que réécrire
+
+---
+
+## Hygiène de contexte (obligatoire)
+
+> Détails complets : `agents/_shared/context-hygiene-protocol.md`
+
+Tous les agents et skills doivent appliquer ces 4 règles :
+
+| Règle | Trigger | Action |
+|-------|---------|--------|
+| **1. `/rewind`** | Claude part dans la mauvaise direction | Reculer + reformuler (ne pas accumuler de tentatives correctives) |
+| **2. `/clear`** | Changement de tâche | Nouvelle session après checklist persist (commit, todo, état externe) |
+| **3. Sub-agents** | Exploration lourde / contenu volumineux | Déléguer dès le départ — contexte principal reste propre |
+| **4. `/compact` proactif** | Contexte > 50% | Compacter avec instruction explicite (sans attendre les 80% auto) |
+
+**Règle d'or** : Le contexte est une ressource finie. Ne jamais le polluer pour économiser un message.
 
 ---
 

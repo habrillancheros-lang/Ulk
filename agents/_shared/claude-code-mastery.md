@@ -444,12 +444,57 @@ Exécute une commande **à intervalle fixe** (ex: toutes les 2 minutes).
 
 ---
 
+## 12. Hygiène de Contexte (4 règles obligatoires)
+
+> Détails complets : `agents/_shared/context-hygiene-protocol.md`
+
+Le context rot est la première cause d'échec d'une session. Les 4 règles à appliquer systématiquement :
+
+### Règle 1 — `/rewind` au lieu de corriger
+
+Quand Claude part dans la mauvaise direction, **n'essayez pas de le corriger avec un message de plus**. La mauvaise tentative reste dans le contexte et pollue tout ce qui suit. Reculez avec `/rewind` et reformulez.
+
+```
+❌ "Non, plutôt comme ça..." (ajoute du bruit)
+✅ /rewind + nouvelle formulation (contexte propre)
+```
+
+### Règle 2 — `/clear` quand vous changez de tâche
+
+Nouvelle tâche = nouvelle session. Le contexte d'un debug frontend n'a rien à faire dans la session d'implémentation d'une nouvelle feature. **Avant `/clear`** : commit, todo.md à jour, état externe synchronisé.
+
+### Règle 3 — Les sub-agents ont leur propre contexte
+
+Un sub-agent démarre avec un contexte propre. Une fois sa tâche accomplie, il retourne **uniquement la synthèse** à l'agent principal. Pour toute exploration lourde (grep multi-fichiers, lecture de gros fichiers, recherches web), **déléguer dès le départ**.
+
+### Règle 4 — `/compact` proactif à 50-60%
+
+Le compact automatique se déclenche au-delà de **80%** — c'est déjà trop tard, Claude est souvent déjà en dérive. Forcez `/compact` vous-même à 50-60%, **avec une instruction claire** sur ce qui doit être préservé :
+
+```
+/compact Préserve : décision archi (option B), fichiers en édition
+(src/auth.ts), bug en cours (#A042). Oublie les pistes abandonnées.
+```
+
+| Zone contexte | Action |
+|---------------|--------|
+| < 30% | Vert — continuer |
+| 30-50% | Orange — surveiller |
+| **50-60%** | **`/compact` proactif** (zone d'or) |
+| 60-80% | `/compact` urgent ou `/clear` |
+| > 80% | `/clear` immédiat |
+
+---
+
 ## Récapitulatif des Commandes Magiques
 
 | Commande | Effet |
 |----------|-------|
 | `plan mode` | Active la planification avant action |
 | `use subagents` | Parallélise avec des sous-agents |
+| `/rewind` | Recule au dernier checkpoint propre (au lieu de corriger) |
+| `/clear` | Nouvelle session quand on change de tâche |
+| `/compact` | Compacter proactivement à 50-60% (avec instruction de préservation) |
 | `/simplify` | Simplification auto via 3 agents parallèles (bundled natif) |
 | `/batch` | Exécution parallèle de N unités dans des worktrees isolés (bundled natif) |
 | `/loop Xm` | Répétition à intervalle fixe (bundled natif) |
@@ -466,7 +511,10 @@ Exécute une commande **à intervalle fixe** (ex: toutes les 2 minutes).
 | Anti-Pattern | Problème | Solution |
 |--------------|----------|----------|
 | Micro-management | Perte de temps, sous-utilisation | "Fix" + contexte |
-| Session marathon | Context rot | Une tâche = une session |
+| Session marathon | Context rot | Une tâche = une session (Règle 2 : `/clear`) |
+| Corriger au lieu de rewind | Pollution durable du contexte | `/rewind` + reformuler (Règle 1) |
+| Exploration lourde en main | Contexte saturé inutilement | Sub-agents (Règle 3) |
+| Attendre le compact auto à 80% | Déjà en dérive | `/compact` proactif à 50-60% (Règle 4) |
 | Pas de Plan | Implémentations ratées | Plan first, toujours |
 | Contexte local uniquement | Perte de progression | Worktrees + persistence |
 | Prompts courts | Résultats médiocres | Dictée vocale + détails |
