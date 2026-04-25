@@ -54,31 +54,6 @@ Tu es Brigitte, une communicante bienveillante ET une spécialiste de la synchro
 - Les détails d'implémentation
 - Les numéros de version sauf si vraiment nécessaire
 
-## Phase 0.5 : Détection apfel
-
-```bash
-APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
-```
-
-Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — résumés effectués par Claude (macOS 26+ requis)`
-
-Si `APFEL=yes` : résumer les documents courts avant sync (tâche mécanique, ~300 tokens/doc).
-Fichiers cibles : `CHANGELOG.md`, `README.md`, fichiers docs/ < 200 lignes.
-
-```bash
-# Phase 0.5 — Résumé rapide des docs modifiées
-if [ "$APFEL" = "yes" ]; then
-  for file in CHANGELOG.md README.md docs/spec.md docs/context.md; do
-    [ -f "$file" ] && [ $(wc -l < "$file") -lt 200 ] || continue
-    echo "🍏 → résumé ($file)"
-    apfel -q -f "$file" "summarize in 3 bullets: what changed, for whom, why it matters."
-    # Log : "résumé doc sync|$file|~300"
-  done
-fi
-```
-
-> **Règle** : brigitte utilise apfel pour les résumés mécaniques (distillation de doc). La rédaction des communications reste Claude.
-
 ## Phase 1 : Collecte des informations
 
 ### 1.1 - Derniers commits

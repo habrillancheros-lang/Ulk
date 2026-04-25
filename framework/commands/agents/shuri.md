@@ -14,7 +14,6 @@ extends:
   - _shared/update-protocol.md
   - _shared/stack-detection.md
   - _shared/context-protocol.md
-  - _shared/apfel-protocol.md
 ---
 
 # Agent Shuri — Pipeline Documentaire
@@ -51,12 +50,6 @@ Si le prompt contient un bloc `CONTEXTE PROJET:` :
 
 ## Phase S1 : Exploration
 
-### S1.0 — Détection apfel
-
-```bash
-APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
-```
-
 ### S1.1 - Découverte de l'environnement
 
 Commence par `View` sur la racine du projet.
@@ -90,21 +83,6 @@ Commence par `View` sur la racine du projet.
 - `src/`, `lib/`, `pkg/`, `internal/`, `Sources/`
 
 ### S1.2 - Identification de la stack et du pattern
-
-**Classification stack** : Si `APFEL=yes` et fichier < 200 lignes :
-```bash
-echo "🍏 → classification stack (package.json)"
-apfel -q -f "package.json" "what framework and language? main scripts? key dependencies? 3 lines."
-# Ajouter à APFEL_LOG : "classification stack|package.json|~500"
-```
-Sinon : lire et analyser directement.
-
-**Extraction frontmatter YAML** (fichiers .md) : Si `APFEL=yes` :
-```bash
-echo "🍏 → frontmatter YAML ($file)"
-apfel -q -f "$file" "extract YAML frontmatter as JSON"
-# Ajouter à APFEL_LOG : "frontmatter|$file|~200"
-```
 
 Une fois les fichiers lus, produis cette synthèse :
 
@@ -392,22 +370,8 @@ Préserver le contenu custom avec marqueurs `<!-- AUTO-GENERATED -->`.
 🤖 CLAUDE.md     : [actions effectuées]
 📖 README.md     : [actions effectuées]
 
-🍏 Apfel — N invocations (~N tokens économisés)
-  • classification stack (package.json)
-  • frontmatter (N fichiers)
-  → Log : docs/apfel-report.md
-
 === Prochaines actions ===
 - [ ] Utiliser brigitte (24) pour pousser vers Linear/Notion
-```
-
-### Log apfel (si invocations > 0)
-
-Si `APFEL=yes` et au moins une invocation, appender à `docs/apfel-report.md` :
-```bash
-# Section ## YYYY-MM-DD si absente
-# ### shuri (01) — HH:MM + tableau tâche/fichier/tokens
-# Mettre à jour JSON stats : by_agent["shuri"] += invocations
 ```
 
 ---

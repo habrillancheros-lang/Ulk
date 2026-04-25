@@ -112,7 +112,7 @@ Spec: `framework/agents/_shared/memory-protocol.md`
 
 ## Hygiène de contexte (4 règles obligatoires)
 
-Référence canonique : `agents/_shared/context-hygiene-protocol.md` — héritée par tous les agents via `base-rules.md`.
+Référence canonique : `framework/agents/_shared/context-hygiene-protocol.md` — héritée par tous les agents via `base-rules.md`.
 
 1. **`/rewind`** au lieu de corriger — quand Claude dérive, recule au dernier checkpoint propre et reformule
 2. **`/clear`** quand on change de tâche — nouvelle tâche = nouvelle session (après commit + todo + état externe)

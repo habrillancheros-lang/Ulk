@@ -25,23 +25,7 @@ Analyser exhaustivement un projet Nuxt pour inventorier les composants, détecte
 
 ## Phase 1 : Détection de la stack
 
-### 1.0 — Détection apfel
-
-```bash
-APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
-```
-
-Si `APFEL=no` : afficher une seule fois `ℹ️ Apfel non disponible — extraction effectuée par Claude (macOS 26+ requis)`
-
 ### 1.1 - Version et configuration
-
-**Extraction frontmatter** : Si `APFEL=yes` et `package.json` présent et < 200 lignes :
-```bash
-echo "🍏 → extraction config Nuxt (package.json)"
-apfel -q -f "package.json" "extract: nuxt version, @nuxt/ui version if present, vue version. JSON format: {nuxt, nuxtui, vue}."
-# Log : "extraction config Nuxt|package.json|~300"
-```
-Sinon : analyser directement.
 
 ```bash
 # Versions

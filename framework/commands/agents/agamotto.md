@@ -254,7 +254,7 @@ Specifique Agamotto : ajouter une section **Ecarts code/design** (tokens CSS vs 
 
 Generer dans l'ordre (templates complets dans `_shared/design-system-template.md`) :
 
-1. **`DESIGN.md`** (racine) — Format Stitch ~2-5K tokens. Si deja existant → mettre a jour uniquement les sections obsoletes. Si absent → creer de zero.
+1. **`DESIGN.md`** (racine) — Format **[design.md](https://github.com/google-labs-code/design.md)** (Google Labs Code) : YAML front-matter (tokens `colors` / `typography` / `rounded` / `spacing` / `components` avec refs `{colors.x}`) + corps Markdown (sections canoniques : Brand & Style · Colors · Typography · Layout & Spacing · Elevation & Depth · Shapes · Components · Do's and Don'ts). ~3-6K tokens. Si deja existant → mettre a jour uniquement les sections obsoletes et preserver les tokens personnalises. Si absent → creer de zero. Proposer `npx @google-labs-code/design.md lint DESIGN.md` pour valider.
 2. **`docs/design-system/01-design-brief-YYYY-MM-DD.md`** — Identite, audience, perimetre, maturite
 3. **`docs/design-system/02-tokens-YYYY-MM-DD.md`** — Catalogue exhaustif : couleurs, typo, spacing, shadows, breakpoints, z-index, animation
 4. **`docs/design-system/03-composants-YYYY-MM-DD.md`** — Inventaire Atoms/Molecules/Organisms avec variants, etats, tailles, props, tokens, a11y

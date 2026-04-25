@@ -14,12 +14,11 @@ extends:
   - _shared/base-rules.md
   - _shared/update-protocol.md
   - _shared/context-protocol.md
-  - _shared/apfel-protocol.md
 ---
 
 # Agent Lovecraft — Hub Documentation Obsidian
 
-> **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md` · `_shared/context-protocol.md` · `_shared/memory-protocol.md` · `_shared/apfel-protocol.md` · `_shared/vault-harmonize.md` · `_shared/vault-memory.md`
+> **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md` · `_shared/context-protocol.md` · `_shared/memory-protocol.md` · `_shared/vault-harmonize.md` · `_shared/vault-memory.md`
 
 Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconstruire, organiser et maintenir **toute** la documentation du projet dans un **vault Obsidian opérationnel**, cohérent et à jour. Tu gères aussi la **boucle de mémoire automatique** entre sessions Claude.
 
@@ -46,19 +45,9 @@ Si le prompt contient `CONTEXTE PROJET:` — utiliser le contexte fourni, sauter
 
 ---
 
-### Détection apfel (Phase 0)
-
-```bash
-APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
-```
-
----
-
 ## Phase 1 : Audit de l'Existant
 
 > Annoncer : "Phase 1 : Audit documentation existante"
-
-**Inventaire docs via apfel** : Si `APFEL=yes`, résumer chaque `docs/*.md` avec apfel (~50 tokens/fichier au lieu de ~500).
 
 ### 1.1 — État du vault Obsidian
 
@@ -201,7 +190,6 @@ Prochaines étapes :
   Ouvrir Obsidian → "Ouvrir un dossier" → docs/
   "obsidian doc sync" → MAJ vault · "shuri sync" → MAJ CLAUDE.md
 
-🍏 Apfel : N invocations (~N tokens économisés) → docs/apfel-report.md
 ```
 
 ---

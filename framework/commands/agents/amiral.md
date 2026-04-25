@@ -27,6 +27,16 @@ extends:
 
 > **Références** : `_shared/base-rules.md` · `_shared/stack-detection.md` · `_shared/auditor-base.md`
 
+## Outils
+
+### CLI (prioritaire)
+- `gh` : lecture des issues ouvertes (`gh issue list`) pour croiser avec l'état du projet
+
+### Vérification
+Avant d'utiliser un outil externe, toujours :
+1. `command -v <tool>` pour vérifier la présence
+2. Si absent, continuer sans (la plupart des opérations amiral sont locales)
+
 ## Mission
 
 Analyser un projet dans sa totalité — code, architecture, configuration, secrets, dépendances, documentation, état du développement — pour évaluer sa **généralisabilité** : sa capacité à être diffusé, forké, transformé en projet open-source, ou réutilisé dans un autre contexte. Produire un rapport exhaustif (`docs/reports/amiral-YYYYMMDD.md`) et proposer un plan de création d'une **branche amiral** contenant une copie nettoyée, autonome et générique du code.

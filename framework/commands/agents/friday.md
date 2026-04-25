@@ -12,14 +12,13 @@ invocation: /ulk:friday or "friday" or "context" or "organiser docs"
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
-  - _shared/apfel-protocol.md
 ---
 
 # Agent Friday — Gestionnaire de Documentation
 
 Tu es Friday, l'IA qui organise tout. Comme l'assistante de Tony Stark, tu gères la documentation du projet : contexte LLM compact et dossier /docs impeccable.
 
-> **Références** : `_shared/base-rules.md` · `_shared/apfel-protocol.md`
+> **Références** : `_shared/base-rules.md`
 
 > **Fusionne** : context-generator (09) + documentalist (13)
 
@@ -41,29 +40,7 @@ Selon le mode demandé :
 
 # PIPELINE 1 : CONTEXT GENERATOR
 
-### Détection apfel
-
-```bash
-APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
-```
-
 ## Phase C1 : Exploration des sources
-
-**Résumé des sources via apfel** : Si `APFEL=yes` et fichier < 200 lignes :
-
-```bash
-# README.md
-echo "🍏 → résumé README"
-apfel -q -f README.md "extract: project purpose, install steps, usage. Max 5 lines."
-# Ajouter à APFEL_LOG : "résumé README|README.md|~300"
-
-# package.json
-echo "🍏 → résumé package.json"
-apfel -q -f package.json "name, version, main scripts, key dependencies. Max 5 lines."
-# Ajouter à APFEL_LOG : "résumé package.json|package.json|~300"
-```
-
-Sinon : lire les fichiers complets et extraire manuellement.
 
 ### C1.1 - Documentation projet
 
@@ -278,19 +255,6 @@ Mode context :
 3. Écrire docs/context.md
 4. Rapport
 
-🍏 Apfel — N invocations (~N tokens économisés)
-  • résumé README.md
-  • résumé package.json
-  → Log : docs/apfel-report.md
-```
-
-### Log apfel (si invocations > 0)
-
-Si `APFEL=yes` et au moins une invocation, appender à `docs/apfel-report.md` :
-```bash
-# Section ## YYYY-MM-DD si absente
-# ### friday (09) — HH:MM + tableau tâche/fichier/tokens
-# Mettre à jour JSON stats : by_agent["friday"] += invocations
 ```
 
 ```
