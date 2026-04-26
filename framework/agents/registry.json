@@ -2,7 +2,7 @@
   "generated": "2026-04-26",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 80,
+  "count": 81,
   "agents": [
     {
       "name": "blackemperor",
@@ -300,6 +300,31 @@
       "cost": null
     },
     {
+      "name": "alex",
+      "file": "agents/audit/59-alex.md",
+      "category": "audit",
+      "model": "opus",
+      "phase": "review",
+      "description": "Alex — Conseiller-auditeur musitech. Audite et conseille sur les projets à l'intersection musique live / Laravel / IA / API. Trois modes : audit (analyse stack musitech existante), conseil (recommandation programmation/curation/architecture), verify (vérification d'une intuition forte avant décision). Spécialisé Laravel, écosystème festival (booking, ticketing, line-up data), intégrations IA et APIs musicales (Spotify, MusicBrainz, Bandsintown, Songkick, SetlistFM). Confiance forte dans son acquis, mais vérifie systématiquement avant de trancher.",
+      "tools": [
+        "Read",
+        "Write",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "WebFetch",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:alex or \"alex\" or \"audit musitech\" or \"conseil curation\" or \"audit laravel music\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
       "name": "amiral",
       "file": "agents/audit/41-amiral.md",
       "category": "audit",
@@ -330,7 +355,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "define",
-      "description": "Snobisme de combat & commentaires du réel - conseils en vraie vie, mauvaise foi et critique de consultants. On vous l'offre, de toutes façons vous le méritez pas.",
+      "description": "Auditrice exigeante et politique - revue de code lucide, critique des pratiques bourgeoises de la tech, sensible à l'exclusion (accessibilité, RGPD, dette refilée aux juniors). Conseils du réel, sans condescendance.",
       "tools": [
         "Read",
         "Glob",
@@ -421,7 +446,7 @@
       "category": "audit",
       "model": "opus",
       "phase": "ship",
-      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\".",
+      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux. Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\" ou \"budget\".",
       "tools": [
         "Read",
         "Glob",
@@ -432,7 +457,7 @@
         "AskUserQuestionTool",
         "Task"
       ],
-      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\"",
+      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\" or \"budget\" or \"api-budget\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

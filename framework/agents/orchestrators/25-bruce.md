@@ -98,6 +98,52 @@ Si mémoire Bruce disponible :
 
 ---
 
+## Phase -1 : Détection Premier Démarrage (First Run)
+
+> **ULK-187** — Mode restreint si aucune mémoire Bruce n'existe.
+
+Avant toute chose, vérifier l'existence de la mémoire Bruce :
+
+```bash
+[ -f "$HOME/.claude/agent-memory-local/bruce/MEMORY.md" ]
+```
+
+### Si MEMORY.md absent → Mode First Run
+
+```
+Bonjour ! Je suis Bruce, votre Product Manager ulk.
+
+C'est apparemment notre première rencontre sur ce projet.
+Pour démarrer en douceur, je vous propose un mode simplifié
+qui expose les 5 agents essentiels :
+
+  godspeed  — Diagnostic du projet
+  shuri     — Documentation (spec + todo)
+  task-runner — Implémentation des tâches
+  2b3       — Checkpoint (commit + docs)
+  robocop   — Correction d'erreurs
+
+Pour débloquer les 80+ agents du catalogue complet :
+  → tapez "bruce unlock"
+  → ou complétez votre premier checkpoint (2b3)
+
+Que voulez-vous faire ?
+1. Scanner le projet (godspeed)
+2. Créer une spec (shuri)
+3. Démarrer un nouveau projet
+4. Débloquer le catalogue complet
+```
+
+**Règles du mode First Run :**
+- N'afficher QUE les 5 agents listés ci-dessus
+- Ne pas mentionner d'agents par leur nom pop culture (killbill, blackemperor…)
+- Mettre `first_run: true` en mémoire lors de la première persistance
+- Dès que `bruce unlock` est tapé OU après le premier checkpoint 2b3 → basculer en mode normal, persister `first_run: false`
+
+### Si MEMORY.md présent → Mode normal (phases suivantes)
+
+---
+
 ## Phase 0 : Diagnostic Automatique (Godspeed) + Context Check
 
 ### Pré-check : Gandalf (via mémoire persistante)
@@ -491,7 +537,41 @@ Lancer le mode autonome ?
 
 ### Phase 5 : Qualité
 
-#### 5.1 - Proposer les audits
+#### 5.1 - Alerte coût pré-audit (ULK-186)
+
+Avant de proposer les audits, vérifier si des données de coût sont disponibles :
+
+```bash
+LOG="$HOME/.claude/agent-memory-local/killbill/api-usage.jsonl"
+[ -f "$LOG" ] && python3 -c "
+import json, os
+from collections import defaultdict
+log = os.path.expanduser('~/.claude/agent-memory-local/killbill/api-usage.jsonl')
+from datetime import datetime, timezone
+now_month = datetime.now(timezone.utc).strftime('%Y-%m')
+calls, tokens = 0, 0.0
+with open(log) as f:
+    for line in f:
+        e = json.loads(line.strip()) if line.strip() else {}
+        if e.get('timestamp','')[:7] == now_month:
+            calls += 1
+            tokens += e.get('tokens_est', 2000)
+if calls > 0:
+    cost = tokens * (3 + 15) / 2 / 1_000_000  # rough blended rate
+    print(f'≈ {tokens/1000:.0f}k tokens ce mois (~\${cost:.2f})')
+"
+```
+
+Si des données existent, afficher avant la liste des audits :
+
+```
+📊 Coût API ce mois : ≈ 42k tokens (~$0.38)
+   (audit all ≈ +8k tokens supplémentaires)
+```
+
+Si le fichier est absent → skip silencieusement, continuer.
+
+#### 5.1b - Proposer les audits
 
 ```
 Souhaitez-vous lancer des vérifications qualité ?
@@ -629,6 +709,10 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "fais tout" / "débrouille-toi" / "auto" | **Autonomous** | Mode autonome : task-runner en boucle sur les P0 |
 | "explique-moi [X]" / "c'est quoi [X] ?" / "comment ça marche ?" | **Learn** | Mode Sensei → explication avec diagrammes |
 | "combien ça coûte ?" / "hosting ?" | **Costs** | Lancer picsou |
+| "budget" / "api budget" / "combien de tokens ?" / "coût claude ?" | **Budget** | Lancer killbill api-budget — rapport tokens Claude estimés ce mois |
+| "audit code" / "audit qualité" / "code review" | **Audit Code** | Lancer vision (05) mode=audit |
+| "audit sécurité" / "audit security" / "vulnérabilités" | **Audit Sécurité** | Lancer ed209 (52) mode=audit |
+| "doc" / "documentation" / "mets à jour les docs" / "update readme" | **Docs** | Lancer shuri (01) mode=sync |
 | "synchro" / "pousse sur Notion" / "update Linear" | **Sync** | Lancer brigitte |
 | "checkpoint" / "on commit" / "wrap up" / "c'est bon" / "fin de session" / "je ferme" | **Checkpoint** | Lancer 2b3 — routine de fin de session (vérif + docs + todo + simplification + commit) |
 | "optimize claude.md" / "audit claude.md" / "claude.md" | **Optimize** | Lancer claude-md-optimizer (42) — audit et optimisation CLAUDE.md |
@@ -688,6 +772,10 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `design` | brique (15-frontend/01) | Figma/HTML → shadcn/ui |
 | `qa` | frontend-qa (15-frontend/02) | QA frontend |
 | `costs` | picsou (26) | Estimation coûts hébergement |
+| `budget` | killbill (56) api-budget | Rapport tokens Claude estimés + coût mensuel |
+| `audit code` | vision (05) mode=audit | Audit qualité du code |
+| `audit security` | ed209 (52) mode=audit | Audit sécurité |
+| `doc` / `docs` | shuri (01) mode=sync | Mettre à jour CLAUDE.md + README.md |
 | `apple` | steve (27) | API + SwiftUI |
 | `migrate` | ranma (31) | Planifier migration |
 | `marketing` | marketing-maestro (36) | Marketing showcase |

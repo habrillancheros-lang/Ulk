@@ -9,15 +9,90 @@ Thank you for your interest in contributing to ulk!
 - **Community skills** — Contribute skills for frameworks or design systems
 - **Bug reports** — Open an issue if an agent misbehaves
 
-## Adding a new agent
+---
 
-1. Pick the next available number (`prochain: 56` — see `agents/CLAUDE.md`)
-2. Place it in the appropriate folder (`agents/<category>/NN-name.md`)
-3. Follow the frontmatter spec in `.claude/rules/agents-authoring.md`
-4. Add `invocation:` and `type: custom-command` — required fields
-5. Choose `model: opus` or `model: sonnet` per `agents/_shared/model-policy.md`
-6. Regenerate the registry: `node cheatheet/generate-registry.cjs`
-7. Open a PR with a short description of what the agent does and when to use it
+## Créer un agent en 5 minutes
+
+### 1 — Choisir un numéro
+
+Le prochain numéro disponible est **59**. Consultez `framework/agents/CLAUDE.md` pour la liste des trous à ne pas réutiliser (02-03, 13-14, 19-20, 22-23, 28-30, 33, 37).
+
+### 2 — Choisir la catégorie
+
+```
+framework/agents/
+  audit/        # Audits (sargeras, vision, ed209…)
+  docs/         # Documentation (shuri, friday…)
+  orchestrators/ # Orchestrateurs (bruce, blackemperor…)
+  session/      # Session (godspeed, 2b3, robocop…)
+  sync/         # Synchronisation (brigitte, bifrost…)
+  frontend/     # Frontend (brique, stark…)
+  mobile/       # Mobile (steve, fluke…)
+  deploy/       # Déploiement
+  test/         # Tests
+  analyze/      # Analyse de stack
+  routines/     # Routines planifiées
+```
+
+### 3 — Frontmatter minimal
+
+```yaml
+---
+name: mon-agent
+type: custom-command
+description: |
+  Ce que fait l'agent en 2-3 phrases.
+  Mots-clés qui déclenchent l'invocation.
+tools: Read, Glob, Grep, Bash, Write
+model: sonnet
+phase: review
+invocation: /ulk:mon-agent or "mon-agent" or "déclencheur naturel"
+extends:
+  - _shared/base-rules.md
+---
+```
+
+**Règle `model`** : `sonnet` par défaut. `opus` uniquement pour les orchestrateurs ou l'analyse multi-fichiers complexe.
+
+### 4 — Corps de l'agent
+
+```markdown
+# Mon-agent — Description courte
+
+> Référence : `_shared/base-rules.md`
+
+Tu es [nom], [rôle en une phrase].
+
+## Phase 1 — Exploration
+
+[Instructions claires pour la phase 1]
+
+## Phase 2 — Génération
+
+[Instructions pour la phase 2]
+
+## Output
+
+Fichier généré : `docs/[categorie]/[nom]-YYYY-MM-DD.md`
+```
+
+### 5 — Regénérer le registre
+
+```bash
+node framework/cheatheet/generate-registry.cjs
+```
+
+### Checklist avant PR
+
+- [ ] Frontmatter complet (name, type, description, tools, model, phase, invocation)
+- [ ] `extends: _shared/base-rules.md` présent
+- [ ] Numéro unique (pas dans les trous, pas déjà utilisé)
+- [ ] Catégorie correcte (éviter `specials/` sauf inclassable)
+- [ ] Corps avec au moins 2 phases distinctes
+- [ ] Output documenté (quel fichier, quel format)
+- [ ] `generate-registry.cjs` relancé et `registry.md` committé
+
+---
 
 ## Commit style
 
@@ -31,9 +106,14 @@ chore: regenerate registry after agent move
 ## Running tests
 
 ```bash
-npm test          # All packages
-./install.sh --check  # CLI + Skills diagnostic
+npm test                     # All packages
+go test ./framework/cli/...  # CLI Go tests
+./install.sh --check         # CLI + Skills diagnostic
 ```
+
+## Portabilité (Cursor, Aider, Codex)
+
+Voir `docs/guides/portability.md` pour adapter les agents à d'autres outils.
 
 ## Code of Conduct
 

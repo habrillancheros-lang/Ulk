@@ -48,25 +48,20 @@ spec: docs/spec.md
 
 #### Phase B — Budget tokens API Claude
 
-- [ ] #ULK-184 [P1] Hook PreToolUse token estimator — intercepte appels `Task` ; estime tokens (prompt_len + avg_agent_output médiane) ; log `~/.claude/agent-memory-local/killbill/api-usage.jsonl` (1 ligne JSON par appel : agent, tokens_est, timestamp) #killbill #cost #effort-M
-- [ ] #ULK-185 [P1] Skill `/killbill api-budget` — rapport mensuel : total tokens estimés, top 5 agents les plus coûteux, coût $USD estimé (lecture `api-usage.jsonl`) ; lancé via `/killbill api-budget` ou `killbill budget` dans Bruce #killbill #cost #effort-S
-- [ ] #ULK-186 [P2] Alerte coût pré-audit dans Bruce — Phase 5.1 : avant `audit all` ou `sargeras`, afficher "≈ Xk tokens (~$Y)" calculé sur médiane historique `api-usage.jsonl` ; skip si fichier absent #ux #cost #effort-XS
+- [x] #ULK-184 [P1] Hook PreToolUse token estimator — `.claude/hooks-examples/estimate-tokens.sh` + `token-estimator.json` ; PreToolUse matcher=Task ; log JSONL (agent, tokens_est, tokens_input_est, tokens_output_est, timestamp) <!--done:2026-04-26-->
+- [x] #ULK-185 [P1] Mode `api-budget` killbill (56) — section + script Python inline ; top 5 agents, historique mensuel, coût $USD (Sonnet $3/$15 per 1M) ; invocation `killbill api-budget` ou `budget` <!--done:2026-04-26-->
+- [x] #ULK-186 [P2] Alerte coût pré-audit Bruce — Phase 5.1 : bash + python3 one-liner lit api-usage.jsonl, affiche "≈ Xk tokens (~$Y)" avant la liste des audits ; skip si fichier absent <!--done:2026-04-26-->
 
 #### Phase C — UX Starter Pack
 
-- [ ] #ULK-187 [P1] Mode First Run Bruce — si `~/.claude/agent-memory-local/bruce/MEMORY.md` absent : mode restreint exposant uniquement godspeed, shuri, task-runner, 2b3, robocop + message d'accueil simplifié ; commande `bruce unlock` déverrouille le catalogue complet (80 agents) ; `first_run: false` persisté après premier checkpoint #bruce #ux #effort-M
-- [ ] #ULK-188 [P1] Commandes verbes métier dans Bruce — enrichir la table d'intentions : `audit code` → vision (05), `audit security` → ed209 (52), `budget` → killbill api-budget, `doc` → shuri (01) ; les noms pop culture restent des identifiants internes, jamais des commandes primaires #bruce #ux #effort-S
+- [x] #ULK-187 [P1] Mode First Run Bruce — Phase -1 : détection MEMORY.md absent → mode restreint 5 agents (godspeed/shuri/task-runner/2b3/robocop) + message accueil ; `bruce unlock` → mode normal ; `first_run: false` persisté après checkpoint 2b3 <!--done:2026-04-26-->
+- [x] #ULK-188 [P1] Commandes verbes métier Bruce — table d'intentions : `budget`→killbill api-budget, `audit code`→vision (05), `audit security`→ed209 (52), `doc`→shuri mode=sync ; Commandes Rapides : 4 nouvelles entrées <!--done:2026-04-26-->
 
 #### Phase D — Portabilité & Communauté
 
-- [ ] #ULK-189 [P2] Guide portabilité Cursor/Aider/Codex — `docs/guides/portability.md` : matrice 5 agents pivots × 3 outils ; snippets d'adaptation par outil ; section "quick start" Cursor (MDX), Aider (yaml config), Codex (system prompt) #docs #oss #effort-M
-- [ ] #ULK-190 [P2] Template contribution "agent en 5 min" — section dédiée dans CONTRIBUTING.md : frontmatter minimal commenté + checklist 8 points + agent exemple fonctionnel ; `.github/ISSUE_TEMPLATE/new-agent.md` en good-first-issue #oss #community #effort-S
 
 #### Phase E — Compatibilité & Conformité
 
-- [ ] #ULK-191 [P2] Flag `--audit-only` dans install.sh — mode non-invasif : écriture uniquement dans `.ulk-reports/` (jamais `docs/`, jamais `CLAUDE.md`) ; liste blanche agents audit (sargeras, ed209, killbill, vision, perf-auditor, a11y-auditor, seo-auditor) ; compatible projets avec conventions doc existantes #install #ux #effort-M
-- [ ] #ULK-192 [P2] CI matrix multiplateforme — `test.yml` : ajout jobs `ubuntu-latest` + `windows-latest` (bash subset) ; badge "Tested on Linux/macOS/Windows" dans README #ci #oss #effort-S
-- [ ] #ULK-193 [P2] Schémas JSON rapports structurés — `framework/schemas/report-sargeras.json` + `framework/schemas/report-ed209.json` ; validation `ajv` post-run ; agents génèrent JSON + markdown en parallèle ; repositionne ulk comme "guide auditable à structure reproductible" #quality #schemas #effort-M
 
 #### Phase F — Skills community
 
@@ -76,8 +71,11 @@ spec: docs/spec.md
 
 ## In Progress
 
-- [ ] #ULK-171 [P2] Wizard sélecteur modules — `tui/wizard.go` ; liste bubbletea avec cases à cocher, preview description, navigation clavier #cli-go #ux #effort-M
-- [ ] #ULK-172 [P2] Barre de progression + dashboard status — `tui/progress.go` + `tui/status.go` ; lipgloss pour le rendu table modules installés #cli-go #ux #effort-M
+- [ ] #ULK-189 [P2] Guide portabilité Cursor/Aider/Codex #docs #oss #effort-M
+- [ ] #ULK-190 [P2] Template contribution "agent en 5 min" #oss #community #effort-S
+- [ ] #ULK-191 [P2] Flag `--audit-only` dans install.sh #install #ux #effort-M
+- [ ] #ULK-192 [P2] CI matrix multiplateforme #ci #oss #effort-S
+- [ ] #ULK-193 [P2] Schémas JSON rapports structurés #quality #schemas #effort-M
 
 ## Blocked
 
@@ -101,6 +99,8 @@ spec: docs/spec.md
 - [x] #ULK-169 [P1] `cmd/uninstall.go` — --module (RemoveGlobs par module) + --all, idempotent, state.json mis à jour, 4 tests #cli-go #effort-S
 - [x] #ULK-173 [P1] Pipeline goreleaser + GitHub Actions — `.github/workflows/release.yml` ; 4 cibles (darwin/linux × arm64/amd64) ; `go test` pré-release ; snapshot validé localement <!--done:2026-04-26-->
 - [x] #ULK-174 [P1] Homebrew tap — job `homebrew` dans `release.yml` (goreleaser-homebrew-action) ; template `framework/cli/homebrew/ulk.rb.template` ; secret `HOMEBREW_TAP_TOKEN` documenté <!--done:2026-04-26-->
+- [x] #ULK-171 [P2] Wizard sélecteur modules — `tui/wizard.go` ; bubbletea (Elm Architecture) ; ↑/↓ navigation, space toggle, 'a' toggle-all, enter confirm, q cancel ; 10 tests unitaires sur le modèle <!--done:2026-04-26-->
+- [x] #ULK-172 [P2] Barre de progression + dashboard — `tui/progress.go` (progressModel + ProgressPrinter fallback non-interactif) + `tui/status.go` (RenderModuleTable lipgloss) ; intégration wizard→install + RenderModuleTable→status ; 13 tests <!--done:2026-04-26-->
 - [x] #ULK-176 [P2] `install.sh` → wrapper mince — `exec ulk install "$@"` si binaire disponible ; fallback bash conservé ; syntaxe validée ; à supprimer en v5.1 <!--done:2026-04-26-->
 - [x] #ULK-175 [P2] Tests unitaires Go — `config/hooks` 95% (≥90% ✓) ; `installer/state` Load 90%/Save 75% (≥80% ✓) ; `registry/diff` 85% (≥80% ✓) ; `installer/rollback` 85%/80% (≥80% ✓) ; 75 tests au total <!--done:2026-04-26-->
 - [x] #ULK-170 [P1] `cmd/status.go` — `ulk status` (modules ✓/○ + version), `ulk verify` (chemins + prérequis + LLM locaux), `ulk check` (CLIs + skills installés) ; `UlkSkillPrefixes()` dérivé dynamiquement des RemoveGlobs ; 21 tests <!--done:2026-04-26-->
