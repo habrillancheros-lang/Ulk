@@ -1,56 +1,107 @@
 ---
 /**
  * Home page — /
- * Nothing design system: Doto hero, Space Grotesk body, Space Mono labels.
+ * ulk-zed-orange design system: Geist Sans body, Geist Mono labels.
+ * Sections: hero · pipeline · quick start · use cases
  */
 import { getCollection } from 'astro:content';
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import AsciiLogo from '~/components/ulk/AsciiLogo.astro';
 import Card from '~/components/srcl/Card.astro';
 import Button from '~/components/srcl/Button.astro';
-import Badge from '~/components/srcl/Badge.astro';
 import Divider from '~/components/srcl/Divider.astro';
 
 const allAgents = await getCollection('agents');
 const agentCount = allAgents.length;
 
-const byPhase = allAgents.reduce<Record<string, number>>((acc, a) => {
-  const phase = a.data.phase ?? 'unclassified';
-  acc[phase] = (acc[phase] ?? 0) + 1;
-  return acc;
-}, {});
-
 const tagline = `${agentCount} agents. One orchestrator. From first spark to production.`;
 
-const features = [
+const pipeline = [
   {
-    title: 'ORCHESTRATED',
-    body: 'Bruce auto-detects project state and routes to the right agent. One entrypoint, full lifecycle.',
+    phase: 'DEFINE',
+    icon: 'carbon:idea',
+    desc: 'Understand the problem',
+    agents: [
+      { label: 'Tony',      note: 'stack & archi' },
+      { label: 'Stark',     note: 'design system' },
+      { label: 'Rodin',     note: 'Socratic analysis' },
+    ],
   },
   {
-    title: 'DEEP AUDITS',
-    body: 'Parallel audits for code, perf, a11y, SEO, visual. Honest scores, prioritized fixes.',
+    phase: 'PLAN',
+    icon: 'carbon:task',
+    desc: 'Structure the work',
+    agents: [
+      { label: 'Shuri',      note: 'spec pipeline' },
+      { label: 'Decomposer', note: 'brief → tasks' },
+      { label: 'Routine',    note: 'cloud routines' },
+    ],
   },
   {
-    title: 'PERSISTENT MEMORY',
-    body: '8 agents with local memory. Context survives /clear. Obsidian vault loop for cross-session knowledge.',
+    phase: 'BUILD',
+    icon: 'carbon:code',
+    desc: 'Write the code',
+    agents: [
+      { label: 'Task Runner', note: 'execute todo.md' },
+      { label: 'Brique',      note: 'Figma → shadcn' },
+      { label: 'Steve',       note: 'SwiftUI / iOS' },
+    ],
   },
   {
-    title: 'FIGMA → CODE',
-    body: '7 official Figma skills bundled: implement designs, generate libraries, connect components to code. One skill, production-ready output.',
+    phase: 'VERIFY',
+    icon: 'carbon:checkmark-outline',
+    desc: 'Validate correctness',
+    agents: [
+      { label: 'Visual',   note: 'screenshot diff' },
+      { label: 'CI Guard', note: 'CI auto-fix' },
+    ],
   },
   {
-    title: 'MOBILE NATIVE',
-    body: 'Happy designs the API, Steve builds SwiftUI, Fluke builds Kotlin/Flutter. Web-to-mobile in three commands.',
+    phase: 'REVIEW',
+    icon: 'carbon:chart-evaluation',
+    desc: 'Audit & improve',
+    agents: [
+      { label: 'Sargeas',  note: '10-axis audit' },
+      { label: 'Robocop',  note: 'error detective' },
+      { label: 'ED-209',   note: 'security scan' },
+    ],
   },
   {
-    title: 'APPLE INTELLIGENCE',
-    body: 'On macOS 26+, 10 agents offload micro-tasks to Apple Intelligence via Apfel. Free, local, instant — zero Claude tokens. Usage tracked in docs/apfel-report.md.',
+    phase: 'SHIP',
+    icon: 'carbon:send-alt',
+    desc: 'Release with confidence',
+    agents: [
+      { label: '2b3',     note: 'session commit' },
+      { label: 'Killbill', note: 'cost killer' },
+      { label: 'Bifrost',  note: 'CI/CD deploy' },
+    ],
+  },
+];
+
+const useCases = [
+  {
+    icon: 'carbon:rocket',
+    label: 'START A PROJECT',
+    cmd: '/ulk:bruce',
+    desc: 'Auto-detects your stack, proposes an architecture, writes the spec, bootstraps the repo.',
   },
   {
-    title: 'ZERO LOCK-IN',
-    body: 'Plain Markdown agents, no runtime deps, MIT licensed. Your shell, your rules.',
+    icon: 'carbon:debug',
+    label: 'AUDIT A CODEBASE',
+    cmd: '/ulk:sargeas audit',
+    desc: '10-axis parallel audit — code quality, perf, a11y, SEO, security, visual. Honest scores.',
+  },
+  {
+    icon: 'carbon:pen',
+    label: 'DESIGN A SYSTEM',
+    cmd: '/ulk:stark',
+    desc: 'Brief or URL → complete design system: tokens, SKILL.md, 4 HTML previews, handoff to code.',
+  },
+  {
+    icon: 'carbon:send-alt',
+    label: 'SHIP SAFELY',
+    cmd: '/ulk:2b3',
+    desc: 'End-of-session checkpoint: verifies, simplifies, reviews, commits. Zero missed step.',
   },
 ];
 ---
@@ -59,153 +110,581 @@ const features = [
   title="ulk — AI-assisted development toolkit"
   description={tagline}
 >
-  {/* ── Hero ──────────────────────────────────────── */}
-  <section class="u-container-wide nd-hero">
-    <h1 class="sr-only">ulk — AI-assisted development toolkit</h1>
-    <AsciiLogo class="nd-hero__wordmark" />
+  {/* ── Hero ─────────────────────────────────────────── */}
+  <div class="u-container-wide hz-hero-wrap">
+  <section class="hz-hero">
+    {/* crosshatch grid — masked to fade upward */}
+    <svg aria-hidden="true" class="hz-hero-grid">
+      <defs>
+        <pattern id="hz-grid-pat" width="10" height="10" patternUnits="userSpaceOnUse" x="-1" y="-1">
+          <path d="M.5 10V.5H10" fill="none" stroke-dasharray="0"></path>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" stroke-width="0" fill="url(#hz-grid-pat)"></rect>
+    </svg>
 
-    <p class="nd-hero__tagline">{tagline}</p>
-
-    <div class="u-cluster nd-hero__cta">
-      <Button theme="primary" href="/install">GET STARTED</Button>
-      <Button theme="secondary" href="/agents">BROWSE {agentCount} AGENTS</Button>
-      <Button theme="ghost" href="https://github.com/izo/ulk">GITHUB ↗</Button>
-    </div>
-
-    <div class="u-cluster nd-hero__meta">
-      <Badge tone="brand">V4.1.0</Badge>
-      <Badge tone="success">MIT</Badge>
-      <Badge tone="muted">{agentCount} AGENTS</Badge>
-      {
-        Object.entries(byPhase)
-          .filter(([phase]) => phase !== 'unclassified')
-          .map(([phase, n]) => (
-            <Badge tone="muted">
-              {phase.toUpperCase()}: {n}
-            </Badge>
-          ))
-      }
+    <div class="hz-hero-inner">
+      <div class="hz-hero-text">
+        <h1 class="hz-hero-title">From first spark<br/>to production.</h1>
+        <p class="hz-hero-lede">
+          {agentCount} specialized agents for Claude Code.<br/>
+          Every phase covered — no lock-in, no runtime deps.
+        </p>
+      </div>
+      <div class="hz-hero-actions">
+        <div class="hz-hero-btns">
+          <Button theme="primary" href="/install">Install →</Button>
+          <Button theme="secondary" href="https://github.com/izo/ulk">GitHub</Button>
+        </div>
+        <p class="hz-hero-platform">Claude Code CLI · macOS · Linux · Windows</p>
+      </div>
     </div>
   </section>
+  </div>
 
   <Divider />
 
-  {/* ── Features ──────────────────────────────────── */}
-  <section class="u-container-wide nd-section">
-    <h2 class="u-label nd-section__heading">WHY ULK</h2>
-    <div class="nd-grid">
-      {
-        features.map((f) => (
-          <Card title={f.title}>
-            <p>{f.body}</p>
-          </Card>
-        ))
-      }
-    </div>
-  </section>
-
-  <Divider />
-
-  {/* ── Quick install ─────────────────────────────── */}
-  <section class="u-container-wide nd-section">
-    <h2 class="u-label nd-section__heading">QUICK START</h2>
-    <Card title="INSTALL">
-      <pre class="u-pre"><code>{`git clone https://github.com/izo/ulk
-cd ulk && ./install.sh`}</code></pre>
-      <p class="u-muted nd-section__note">
-        Runs in your terminal. No data leaves your machine. Full install doc in
-        <a href="/install">/install</a>.
+  {/* ── The Pipeline ─────────────────────────────────── */}
+  <section class="u-container-wide hz-section">
+    <header class="hz-section__head">
+      <h2 class="u-label">THE PIPELINE</h2>
+      <p class="hz-section__sub">
+        Each agent covers one phase. Bruce auto-routes between them.
       </p>
-    </Card>
+    </header>
+
+    <div class="hz-pipeline">
+      {pipeline.map((step, i) => (
+        <div class="hz-phase">
+          <div class="hz-phase__top">
+            <span class="hz-phase__icon" aria-hidden="true">
+              <iconify-icon icon={step.icon} width="16" height="16"></iconify-icon>
+            </span>
+            <span class="hz-phase__index">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <span class="hz-phase__label">{step.phase}</span>
+          <p class="hz-phase__desc">{step.desc}</p>
+          <ul class="hz-phase__agents">
+            {step.agents.map((a) => (
+              <li class="hz-agent">
+                <a class="hz-agent__name" href="/agents">{a.label}</a>
+                <span class="hz-agent__note">{a.note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="hz-orchestrator">
+      <span class="hz-orch__label">ORCHESTRATED BY</span>
+      <a href="/agents" class="hz-orch__name">Bruce</a>
+      <span class="hz-orch__sep">·</span>
+      <a href="/agents" class="hz-orch__name">Blackemperor</a>
+      <span class="hz-orch__sep">·</span>
+      <a href="/agents" class="hz-orch__name">Godspeed</a>
+      <span class="hz-orch__aside">— auto-detect, route, remember</span>
+    </div>
+  </section>
+
+  <Divider />
+
+  {/* ── Quick Start ──────────────────────────────────── */}
+  <section class="u-container-wide hz-section">
+    <header class="hz-section__head">
+      <h2 class="u-label">QUICK START</h2>
+      <p class="hz-section__sub">Install once. Invoke anywhere in Claude Code.</p>
+    </header>
+
+    <div class="hz-qs-grid">
+      {/* Install block */}
+      <Card title="INSTALL">
+        <pre class="u-pre"><code>{`git clone https://github.com/izo/ulk
+cd ulk && ./install.sh`}</code></pre>
+        <p class="u-muted hz-note">
+          Runs in your terminal. No data leaves your machine.
+          Full options in <a href="/install">/install</a>.
+        </p>
+      </Card>
+
+      {/* Commands block */}
+      <Card title="INVOKE">
+        <pre class="u-pre"><code>{`/ulk:bruce          # auto-detect & orchestrate
+/ulk:godspeed       # diagnose project state
+/ulk:sargeas audit  # 10-axis code audit
+/ulk:2b3            # end-of-session checkpoint`}</code></pre>
+        <p class="u-muted hz-note">
+          All agents are plain Markdown — no runtime deps, MIT licensed.
+        </p>
+      </Card>
+    </div>
+  </section>
+
+  <Divider />
+
+  {/* ── Use Cases ────────────────────────────────────── */}
+  <section class="u-container-wide hz-section">
+    <header class="hz-section__head">
+      <h2 class="u-label">USE CASES</h2>
+      <p class="hz-section__sub">Common workflows, each a single slash command away.</p>
+    </header>
+
+    <div class="hz-cases">
+      {useCases.map((uc) => (
+        <div class="hz-case">
+          <div class="hz-case__icon" aria-hidden="true">
+            <iconify-icon icon={uc.icon} width="18" height="18"></iconify-icon>
+          </div>
+          <div class="hz-case__head">
+            <span class="hz-case__label">{uc.label}</span>
+            <code class="hz-case__cmd">{uc.cmd}</code>
+          </div>
+          <p class="hz-case__desc">{uc.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="hz-links">
+      <Button theme="secondary" href="/use-cases">All use cases →</Button>
+      <Button theme="ghost" href="/agents">Agent registry</Button>
+      <Button theme="ghost" href="/docs">Docs</Button>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+  /* ── Zed-style hero ───────────────────────────── */
+  .hz-hero-wrap {
+    padding-block: var(--uz-space-xl);
   }
 
-  .nd-hero {
-    padding-block: var(--space-4xl);
+  .hz-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    padding: var(--uz-space-5xl) var(--uz-space-lg);
     display: flex;
     flex-direction: column;
-    gap: var(--space-xl);
+    align-items: center;
+    justify-content: center;
+    gap: var(--uz-space-2xl);
+    background: linear-gradient(to top, rgba(255, 107, 31, 0.07) 0%, transparent 60%);
+    border: 1px solid var(--uz-border);
+    border-radius: var(--uz-radius-lg);
   }
 
-  .nd-hero__wordmark {
-    /* The one moment of surprise — let it breathe */
+  :global([data-theme='dark']) .hz-hero {
+    background: linear-gradient(to top, rgba(255, 107, 31, 0.04) 0%, transparent 60%);
   }
 
-  .nd-hero__tagline {
-    font-family: var(--font-ui);
-    font-size: var(--text-subheading);
-    line-height: 1.4;
-    color: var(--nd-text-secondary);
-    max-width: 560px;
+  .hz-hero-grid {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    stroke: var(--uz-accent);
+    fill: var(--uz-accent);
+    opacity: 0.08;
+    -webkit-mask-image: linear-gradient(to top, rgba(255,255,255,0.9), transparent 70%);
+    mask-image: linear-gradient(to top, rgba(255,255,255,0.9), transparent 70%);
+  }
+
+  .hz-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--uz-space-xl);
+    text-align: center;
+  }
+
+  .hz-hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uz-space-sm);
+  }
+
+  .hz-hero-title {
+    font: 600 var(--uz-display-xl) / var(--uz-lh-display-xl) var(--uz-font-sans);
+    letter-spacing: var(--uz-tracking-display-xl);
+    color: var(--uz-accent);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .hz-hero-lede {
+    font: 400 var(--uz-subheading) / var(--uz-lh-subheading) var(--uz-font-sans);
+    color: var(--uz-text-2);
+    max-width: 46ch;
+    margin: 0 auto;
+    text-wrap: balance;
+  }
+
+  .hz-hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--uz-space-md);
+    width: 100%;
+  }
+
+  .hz-hero-btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--uz-space-sm);
+    flex-wrap: wrap;
+  }
+
+  .hz-hero-platform {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-text-4);
+    text-transform: uppercase;
+    letter-spacing: var(--uz-tracking-mono-caps);
     margin: 0;
   }
 
-  .nd-hero__cta {
-    gap: var(--space-sm);
+  /* ── Section layout ───────────────────────────── */
+  .hz-section {
+    padding-block: var(--uz-space-2xl);
   }
 
-  .nd-hero__meta {
-    gap: var(--space-xs);
+  .hz-section__head {
+    margin-bottom: var(--uz-space-xl);
   }
 
-  .nd-section {
-    padding-block: var(--space-2xl);
+  .hz-section__sub {
+    margin-top: var(--uz-space-xs);
+    color: var(--uz-text-3);
+    font-size: var(--uz-body-sm);
   }
 
-  .nd-section__heading {
-    margin-bottom: var(--space-lg);
+  /* ── Section label accent ─────────────────────── */
+  .hz-section__head .u-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--uz-space-sm);
   }
 
-  .nd-section__note {
-    margin-top: var(--space-md);
-    font-size: var(--text-body-sm);
+  .hz-section__head .u-label::before {
+    content: '';
+    display: block;
+    width: 2px;
+    height: 12px;
+    background: var(--uz-accent);
+    border-radius: 1px;
+    flex-shrink: 0;
   }
 
-  .nd-grid {
+  /* ── Pipeline ─────────────────────────────────── */
+  .hz-pipeline {
     display: grid;
-    gap: var(--space-md);
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    border: 1px solid var(--uz-border);
+    border-top: 2px solid var(--uz-accent);
+    border-radius: var(--uz-radius-md);
+    overflow: hidden;
+  }
+
+  .hz-phase {
+    padding: var(--uz-space-lg);
+    border-right: 1px solid var(--uz-border);
+  }
+
+  .hz-phase:last-child {
+    border-right: none;
+  }
+
+  .hz-phase__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--uz-space-sm);
+  }
+
+  .hz-phase__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--uz-accent-soft);
+    border: 1px solid var(--uz-accent-border);
+    border-radius: var(--uz-radius-sm);
+    color: var(--uz-accent);
+  }
+
+  .hz-phase__index {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-accent);
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  .hz-phase__label {
+    display: block;
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    font-weight: 600;
+    color: var(--uz-text-1);
+    letter-spacing: var(--uz-tracking-mono-caps);
+    text-transform: uppercase;
+    margin-bottom: var(--uz-space-xs);
+  }
+
+  .hz-phase__desc {
+    font-size: var(--uz-caption);
+    color: var(--uz-text-4);
+    margin-bottom: var(--uz-space-md);
+    line-height: 1.4;
+  }
+
+  .hz-phase__agents {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--uz-space-sm);
+  }
+
+  .hz-agent {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .hz-agent__name {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    font-weight: 500;
+    color: var(--uz-text-1);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+
+  .hz-agent__name:hover {
+    color: var(--uz-accent);
+  }
+
+  .hz-agent__note {
+    font-size: var(--uz-caption);
+    color: var(--uz-text-4);
+  }
+
+  /* Orchestrator strip */
+  .hz-orchestrator {
+    display: flex;
+    align-items: center;
+    gap: var(--uz-space-sm);
+    margin-top: var(--uz-space-lg);
+    padding: var(--uz-space-md) var(--uz-space-lg);
+    border: 1px solid var(--uz-border);
+    border-radius: var(--uz-radius-md);
+    background: var(--uz-surface-1);
+  }
+
+  .hz-orch__label {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-text-4);
+    letter-spacing: var(--uz-tracking-mono-caps);
+    text-transform: uppercase;
+    margin-right: var(--uz-space-xs);
+  }
+
+  .hz-orch__name {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    font-weight: 500;
+    color: var(--uz-accent);
+    text-decoration: none;
+  }
+
+  .hz-orch__name:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hz-orch__sep {
+    color: var(--uz-text-4);
+  }
+
+  .hz-orch__aside {
+    font-size: var(--uz-caption);
+    color: var(--uz-text-4);
+    margin-left: auto;
+  }
+
+  /* ── Quick start grid ─────────────────────────── */
+  .hz-qs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--uz-space-md);
+  }
+
+  .hz-note {
+    margin-top: var(--uz-space-md);
+    font-size: var(--uz-body-sm);
+  }
+
+  /* ── Use cases ────────────────────────────────── */
+  .hz-cases {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--uz-space-md);
+    margin-bottom: var(--uz-space-xl);
+  }
+
+  .hz-case {
+    padding: var(--uz-space-lg);
+    border: 1px solid var(--uz-border);
+    border-radius: var(--uz-radius-md);
+    background: var(--uz-surface-1);
+    transition: border-color var(--uz-motion-fast);
+  }
+
+  .hz-case:hover {
+    border-color: var(--uz-accent-border);
+  }
+
+  .hz-case__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--uz-accent-soft);
+    border: 1px solid var(--uz-accent-border);
+    border-radius: var(--uz-radius-sm);
+    color: var(--uz-accent);
+    margin-bottom: var(--uz-space-md);
+  }
+
+  .hz-case__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--uz-space-sm);
+    margin-bottom: var(--uz-space-sm);
+  }
+
+  .hz-case__label {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    font-weight: 600;
+    color: var(--uz-text-1);
+    letter-spacing: var(--uz-tracking-mono-caps);
+    text-transform: uppercase;
+  }
+
+  .hz-case__cmd {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-accent);
+    background: var(--uz-accent-soft);
+    border: 1px solid var(--uz-accent-border);
+    padding: 2px 8px;
+    border-radius: var(--uz-radius-sm);
+    white-space: nowrap;
+  }
+
+  .hz-case__desc {
+    font-size: var(--uz-body-sm);
+    color: var(--uz-text-2);
+    line-height: 1.5;
+  }
+
+  .hz-links {
+    display: flex;
+    gap: var(--uz-space-sm);
+    align-items: center;
+  }
+
+  /* ── Mobile ───────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hz-pipeline {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hz-phase:nth-child(3) {
+      border-right: none;
+    }
+
+    .hz-phase:nth-child(4) {
+      border-top: 1px solid var(--uz-border);
+    }
+
+    .hz-phase:nth-child(5) {
+      border-top: 1px solid var(--uz-border);
+    }
+
+    .hz-phase:nth-child(6) {
+      border-top: 1px solid var(--uz-border);
+      border-right: none;
+    }
   }
 
   @media (max-width: 640px) {
-    .nd-hero {
-      padding-block: var(--space-2xl) var(--space-xl);
-      gap: var(--space-lg);
+    .hz-hero {
+      padding: var(--uz-space-3xl) var(--uz-space-md);
     }
 
-    .nd-hero__tagline {
-      font-size: var(--text-body);
+    .hz-hero-title {
+      font-size: 36px;
+      line-height: 40px;
     }
 
-    .nd-hero__cta {
-      flex-direction: column;
-      align-items: stretch;
-      gap: var(--space-sm);
+    .hz-hero-lede {
+      font-size: var(--uz-body);
     }
 
-    .nd-hero__meta {
+    .hz-section {
+      padding-block: var(--uz-space-xl);
+    }
+
+    .hz-pipeline {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hz-phase:nth-child(odd) {
+      border-right: 1px solid var(--uz-border);
+    }
+
+    .hz-phase:nth-child(even) {
+      border-right: none;
+    }
+
+    .hz-phase:nth-child(n+3) {
+      border-top: 1px solid var(--uz-border);
+    }
+
+    .hz-qs-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hz-cases {
+      grid-template-columns: 1fr;
+    }
+
+    .hz-orchestrator {
       flex-wrap: wrap;
     }
 
-    .nd-section {
-      padding-block: var(--space-xl);
+    .hz-orch__aside {
+      display: none;
     }
 
-    .nd-grid {
-      grid-template-columns: 1fr;
+    .hz-links {
+      flex-wrap: wrap;
     }
   }
 </style>

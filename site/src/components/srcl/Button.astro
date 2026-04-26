@@ -1,7 +1,6 @@
 ---
 /**
- * Button — Nothing design system pill button.
- * Space Mono ALL CAPS. Primary = filled white/black. Secondary = outline.
+ * Button — ulk-zed-orange. Sharp 4px radius, Geist Sans, orange primary.
  */
 interface Props {
   theme?: 'primary' | 'secondary' | 'ghost';
@@ -26,7 +25,7 @@ const isLink = typeof href === 'string' && !isDisabled;
 {
   isLink ? (
     <a
-      class:list={['nd-button', `nd-button--${theme}`, className]}
+      class:list={['uz-btn', `uz-btn--${theme}`, className]}
       href={href}
       {...rest}
     >
@@ -34,7 +33,7 @@ const isLink = typeof href === 'string' && !isDisabled;
     </a>
   ) : (
     <button
-      class:list={['nd-button', `nd-button--${theme}`, className]}
+      class:list={['uz-btn', `uz-btn--${theme}`, className]}
       type={type}
       disabled={isDisabled}
       {...rest}
@@ -45,69 +44,74 @@ const isLink = typeof href === 'string' && !isDisabled;
 }
 
 <style>
-  .nd-button {
+  .uz-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 24px;
-    min-height: 44px;
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    gap: 6px;
+    height: 32px;
+    padding: 0 14px;
+    font-family: var(--uz-font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
     text-decoration: none;
-    cursor: pointer;
     white-space: nowrap;
-    border-radius: 999px;
+    cursor: pointer;
+    border-radius: var(--uz-radius-sm);
     border: 1px solid transparent;
     transition:
-      background var(--motion-fast),
-      color var(--motion-fast),
-      border-color var(--motion-fast);
+      background-color var(--uz-motion-fast),
+      border-color var(--uz-motion-fast),
+      color var(--uz-motion-fast);
   }
 
-  /* Primary — filled, inverted */
-  .nd-button--primary {
-    background: var(--nd-text-display);
-    color: var(--nd-bg);
-    border-color: var(--nd-text-display);
+  .uz-btn:focus-visible {
+    outline: var(--uz-focus-ring);
+    outline-offset: var(--uz-focus-offset);
   }
 
-  .nd-button--primary:hover {
-    background: var(--nd-text-primary);
-    border-color: var(--nd-text-primary);
+  .uz-btn[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Primary — orange filled */
+  .uz-btn--primary {
+    background: var(--uz-accent);
+    color: #FFFFFF;
+    border-color: var(--uz-accent);
+  }
+
+  .uz-btn--primary:hover {
+    background: var(--uz-accent-hover);
+    border-color: var(--uz-accent-hover);
     text-decoration: none;
   }
 
   /* Secondary — outline */
-  .nd-button--secondary {
+  .uz-btn--secondary {
     background: transparent;
-    color: var(--nd-text-primary);
-    border-color: var(--nd-border-visible);
+    color: var(--uz-text-1);
+    border-color: var(--uz-border-strong);
   }
 
-  .nd-button--secondary:hover {
-    border-color: var(--nd-text-primary);
-    color: var(--nd-text-display);
+  .uz-btn--secondary:hover {
+    background: var(--uz-surface-2);
     text-decoration: none;
   }
 
   /* Ghost — text only */
-  .nd-button--ghost {
+  .uz-btn--ghost {
     background: transparent;
-    color: var(--nd-text-secondary);
+    color: var(--uz-text-3);
     border-color: transparent;
-    padding-inline: var(--space-sm);
+    padding-inline: var(--uz-space-sm);
   }
 
-  .nd-button--ghost:hover {
-    color: var(--nd-text-primary);
+  .uz-btn--ghost:hover {
+    color: var(--uz-text-1);
     text-decoration: none;
-  }
-
-  .nd-button[disabled] {
-    opacity: 0.4;
-    cursor: not-allowed;
   }
 </style>

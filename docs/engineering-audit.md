@@ -197,7 +197,7 @@ brews:
       owner: izo
       name: homebrew-tap
     name: ulk
-    description: "AI-assisted development toolkit — 79 agents for Claude Code"
+    description: "AI-assisted development toolkit — 80 agents for Claude Code"
     homepage: "https://izo.github.io/ulk/"
     test: |
       system "#{bin}/ulk verify"

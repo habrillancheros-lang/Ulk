@@ -1,11 +1,7 @@
 ---
 /**
  * ThemeToggle — switches between light (default) and dark themes.
- * Persists choice in localStorage under 'ulk-theme'.
- * Works with the anti-flash script in BaseLayout so the correct theme
- * is applied before first paint.
- *
- * Light is the default (no attribute). Dark = [data-theme='dark'].
+ * Reads from 'uz-theme' key (falls back to legacy 'ulk-theme').
  */
 interface Props {
   class?: string;
@@ -16,18 +12,24 @@ const { class: className } = Astro.props;
 
 <button
   type="button"
-  class:list={['nd-toggle', className]}
-  aria-label="DARK LIGHT toggle theme"
+  class:list={['uz-toggle', className]}
+  aria-label="Toggle light/dark theme"
   data-theme-toggle
 >
-  <span class="nd-toggle__label">
-    <span class="nd-toggle__dark">DARK</span>
-    <span class="nd-toggle__light">LIGHT</span>
-  </span>
+  <!-- Sun icon — shown in dark mode (click to go light) -->
+  <svg class="uz-toggle__sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+  </svg>
+  <!-- Moon icon — shown in light mode (click to go dark) -->
+  <svg class="uz-toggle__moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
 </button>
 
 <script>
-  const STORAGE_KEY = 'ulk-theme';
+  const STORAGE_KEY = 'uz-theme';
+  const LEGACY_KEY  = 'ulk-theme';
 
   function currentTheme(): 'dark' | 'light' {
     return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
@@ -35,14 +37,10 @@ const { class: className } = Astro.props;
 
   function applyTheme(theme: 'dark' | 'light') {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.dataset.theme = 'dark';
-    } else {
-      delete root.dataset.theme;
-    }
+    root.dataset.theme = theme;
     root.style.colorScheme = theme;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#000000' : '#F5F5F5';
+    if (meta) meta.content = theme === 'dark' ? '#0A0A0A' : '#FAFAFA';
   }
 
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
@@ -50,6 +48,7 @@ const { class: className } = Astro.props;
       const next = currentTheme() === 'dark' ? 'light' : 'dark';
       try {
         localStorage.setItem(STORAGE_KEY, next);
+        localStorage.removeItem(LEGACY_KEY);
       } catch {
         /* localStorage can throw in private mode */
       }
@@ -59,39 +58,40 @@ const { class: className } = Astro.props;
 </script>
 
 <style>
-  .nd-toggle {
+  .uz-toggle {
     display: inline-flex;
     align-items: center;
-    padding: var(--space-xs) var(--space-sm);
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
     background: transparent;
-    border: 1px solid var(--nd-border-visible);
-    color: var(--nd-text-secondary);
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    border: 1px solid var(--uz-border-strong);
+    border-radius: var(--uz-radius-sm);
+    color: var(--uz-text-3);
     cursor: pointer;
-    border-radius: 4px;
-    transition: border-color var(--motion-fast), color var(--motion-fast);
-    line-height: 1;
+    transition:
+      background-color var(--uz-motion-fast),
+      border-color var(--uz-motion-fast),
+      color var(--uz-motion-fast);
   }
 
-  .nd-toggle:hover {
-    border-color: var(--nd-text-primary);
-    color: var(--nd-text-primary);
+  .uz-toggle:hover {
+    background: var(--uz-surface-2);
+    color: var(--uz-text-1);
+    border-color: var(--uz-border-strong);
   }
 
-  .nd-toggle:focus-visible {
-    outline: var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
+  .uz-toggle:focus-visible {
+    outline: var(--uz-focus-ring);
+    outline-offset: var(--uz-focus-offset);
   }
 
-  /* In light mode (default): show "DARK" (switch to dark) */
-  :root:not([data-theme='dark']) .nd-toggle__dark  { display: inline; }
-  :root:not([data-theme='dark']) .nd-toggle__light { display: none;   }
+  /* Light mode → show moon (switch to dark) */
+  :root:not([data-theme='dark']) .uz-toggle__sun  { display: none; }
+  :root:not([data-theme='dark']) .uz-toggle__moon { display: block; }
 
-  /* In dark mode: show "LIGHT" (switch to light) */
-  :root[data-theme='dark'] .nd-toggle__dark  { display: none;   }
-  :root[data-theme='dark'] .nd-toggle__light { display: inline; }
+  /* Dark mode → show sun (switch to light) */
+  :root[data-theme='dark'] .uz-toggle__sun  { display: block; }
+  :root[data-theme='dark'] .uz-toggle__moon { display: none; }
 </style>

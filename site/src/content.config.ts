@@ -18,7 +18,7 @@ import { z } from 'astro/zod';
 const agents = defineCollection({
   loader: glob({
     pattern: '**/[0-9][0-9]-*.md',
-    base: '../agents',
+    base: '../framework/agents',
   }),
   schema: z
     .object({

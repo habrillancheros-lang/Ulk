@@ -42,13 +42,13 @@ const navRight = [
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F5F5F5" />
+    <meta name="theme-color" content="#FAFAFA" />
 
-    {/* Google Fonts — Doto (display) + Space Grotesk (UI) + Space Mono (labels/data) */}
+    {/* Google Fonts — Geist Sans + Geist Mono */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..1,100..900&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -56,16 +56,14 @@ const navRight = [
     <script is:inline>
       (function () {
         try {
-          var stored = localStorage.getItem('ulk-theme');
+          var stored = localStorage.getItem('uz-theme') || localStorage.getItem('ulk-theme');
           var prefersDark =
             window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           var theme = stored || (prefersDark ? 'dark' : 'light');
-          if (theme === 'dark') {
-            document.documentElement.dataset.theme = 'dark';
-          }
+          document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.content = theme === 'dark' ? '#000000' : '#F5F5F5';
+          if (meta) meta.content = theme === 'dark' ? '#0A0A0A' : '#FAFAFA';
         } catch (_) {
           /* localStorage blocked — fall through to light default */
         }
@@ -74,6 +72,9 @@ const navRight = [
 
     <title>{title}</title>
 
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).toString()} />
 
@@ -82,6 +83,7 @@ const navRight = [
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.site?.toString()} />
     <meta name="twitter:card" content="summary" />
+    <script defer src="https://cdn.jsdelivr.net/npm/iconify-icon@2/dist/iconify-icon.min.js"></script>
   </head>
   <body>
     <a class="nd-skip" href="#main">Skip to content</a>
@@ -99,6 +101,18 @@ const navRight = [
         <span class="nd-footer__spacer"></span>
         <a href="/credits">CREDITS</a>
         <a href="https://github.com/izo/ulk">GITHUB</a>
+      </div>
+      <div class="u-container-wide nd-footer__bruce">
+        <img
+          class="nd-footer__bruce-img"
+          src="/ulk.png"
+          alt="Bruce — Swedish Vallhund, mascot of ulk"
+          width="64"
+          height="64"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="nd-footer__bruce-lbl">Bruce — Swedish Vallhund · guardian of the code</span>
       </div>
     </footer>
 
@@ -144,6 +158,35 @@ const navRight = [
         align-items: center;
         gap: var(--space-md);
         padding-block-start: var(--space-md);
+      }
+
+      .nd-footer__bruce {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        padding-block-start: var(--space-xl);
+        opacity: 0.7;
+        transition: opacity var(--uz-motion-fast, 150ms);
+      }
+
+      .nd-footer__bruce:hover {
+        opacity: 1;
+      }
+
+      .nd-footer__bruce-img {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .nd-footer__bruce-lbl {
+        font-family: var(--uz-font-mono, monospace);
+        font-size: 10px;
+        color: var(--uz-text-4, var(--nd-text-secondary));
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
       }
 
       .nd-footer__copy {

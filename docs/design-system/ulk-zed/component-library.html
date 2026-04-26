@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ulk-zed-orange · Component Library</title>
+<link rel="preconnect" href="https://vercel.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --uz-bg: #FAFAFA;
+  --uz-surface-1: #FFFFFF;
+  --uz-surface-2: #F4F4F4;
+  --uz-border: #E8E8E8;
+  --uz-border-strong: #D4D4D4;
+  --uz-text-1: #0A0A0A;
+  --uz-text-2: #1F1F1F;
+  --uz-text-3: #525252;
+  --uz-text-4: #A3A3A3;
+  --uz-accent: #FF6B1F;
+  --uz-accent-hover: #E85D14;
+  --uz-accent-soft: rgba(255, 107, 31, 0.08);
+  --uz-accent-border: rgba(255, 107, 31, 0.32);
+  --uz-success: #15803D;
+  --uz-warning: #B45309;
+  --uz-error: #B91C1C;
+
+  --uz-font-sans: 'Geist Sans', 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --uz-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --uz-display-xl: 56px;
+  --uz-display-lg: 40px;
+  --uz-display-md: 28px;
+  --uz-heading: 20px;
+  --uz-subheading: 16px;
+  --uz-body: 15px;
+  --uz-body-sm: 13px;
+  --uz-caption: 12px;
+  --uz-label: 11px;
+
+  --uz-radius-sm: 4px;
+  --uz-radius-md: 6px;
+  --uz-radius-lg: 8px;
+  --uz-radius-pill: 9999px;
+
+  --uz-motion-fast: 120ms cubic-bezier(0.2, 0, 0.2, 1);
+  --uz-motion-base: 200ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --uz-bg: #0A0A0A;
+  --uz-surface-1: #141414;
+  --uz-surface-2: #1A1A1A;
+  --uz-border: #262626;
+  --uz-border-strong: #404040;
+  --uz-text-1: #FAFAFA;
+  --uz-text-2: #E5E5E5;
+  --uz-text-3: #A3A3A3;
+  --uz-text-4: #525252;
+  --uz-accent: #FF7A35;
+  --uz-accent-hover: #FF8F4F;
+  --uz-accent-soft: rgba(255, 122, 53, 0.12);
+  --uz-accent-border: rgba(255, 122, 53, 0.32);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --uz-bg: #0A0A0A;
+    --uz-surface-1: #141414;
+    --uz-surface-2: #1A1A1A;
+    --uz-border: #262626;
+    --uz-border-strong: #404040;
+    --uz-text-1: #FAFAFA;
+    --uz-text-2: #E5E5E5;
+    --uz-text-3: #A3A3A3;
+    --uz-text-4: #525252;
+    --uz-accent: #FF7A35;
+    --uz-accent-hover: #FF8F4F;
+    --uz-accent-soft: rgba(255, 122, 53, 0.12);
+    --uz-accent-border: rgba(255, 122, 53, 0.32);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--uz-font-sans);
+  font-size: var(--uz-body);
+  line-height: 24px;
+  color: var(--uz-text-2);
+  background: var(--uz-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.label {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+  font-weight: 500;
+}
+
+.mono { font-family: var(--uz-font-mono); }
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--uz-border);
+  background: var(--uz-surface-1);
+  height: 52px;
+}
+
+.topbar-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.topbar-title .logo {
+  font-family: var(--uz-font-mono);
+  font-weight: 600;
+  color: var(--uz-text-1);
+  font-size: 14px;
+}
+.topbar-title .sep { color: var(--uz-text-4); }
+.topbar-title .name {
+  font-family: var(--uz-font-mono);
+  color: var(--uz-text-3);
+  font-size: var(--uz-body-sm);
+}
+
+.theme-toggle {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--uz-border);
+  color: var(--uz-text-3);
+  border-radius: var(--uz-radius-sm);
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--uz-surface-2); color: var(--uz-text-1); }
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  max-width: 1280px;
+  margin: 0 auto;
+  gap: 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: 52px;
+  align-self: start;
+  height: calc(100vh - 52px);
+  padding: 32px 24px;
+  border-right: 1px solid var(--uz-border);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.sidebar-section { display: flex; flex-direction: column; gap: 8px; }
+.sidebar-section .label { margin-bottom: 4px; }
+.sidebar-section a {
+  font-size: var(--uz-body-sm);
+  color: var(--uz-text-3);
+  text-decoration: none;
+  padding: 4px 0;
+  transition: color var(--uz-motion-fast);
+}
+.sidebar-section a:hover { color: var(--uz-text-1); }
+.sidebar-section a.active { color: var(--uz-accent); }
+
+.content {
+  padding: 48px 64px;
+  max-width: 880px;
+}
+
+.section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--uz-border);
+}
+.section:first-child { padding-top: 0; }
+.section:last-child { border-bottom: none; }
+
+.section-eyebrow {
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: var(--uz-display-md);
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--uz-text-1);
+  margin-bottom: 12px;
+}
+.section-desc {
+  font-size: var(--uz-body);
+  line-height: 24px;
+  color: var(--uz-text-2);
+  max-width: 60ch;
+  margin-bottom: 32px;
+}
+
+.examples {
+  background: var(--uz-surface-1);
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-md);
+  padding: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.examples + .examples { margin-top: 8px; }
+
+.examples-stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.spec {
+  margin-top: 24px;
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-md);
+  background: var(--uz-surface-2);
+  overflow: hidden;
+}
+.spec-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border-bottom: 1px solid var(--uz-border);
+  padding: 10px 16px;
+  align-items: center;
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-row .k {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+}
+.spec-row .v {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-body-sm);
+  color: var(--uz-text-2);
+}
+
+/* === Components === */
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--uz-font-sans);
+  font-size: var(--uz-body-sm);
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: var(--uz-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--uz-motion-fast), border-color var(--uz-motion-fast);
+  line-height: 18px;
+  background: transparent;
+  color: var(--uz-text-2);
+}
+.btn-primary { background: var(--uz-accent); color: #fff; }
+.btn-primary:hover { background: var(--uz-accent-hover); }
+
+.btn-secondary { border-color: var(--uz-border-strong); color: var(--uz-text-2); }
+.btn-secondary:hover { background: var(--uz-surface-2); }
+
+.btn-tertiary { color: var(--uz-text-2); padding-left: 0; padding-right: 0; }
+.btn-tertiary:hover { color: var(--uz-accent); }
+
+.btn-destructive { color: var(--uz-error); border-color: var(--uz-border-strong); }
+.btn-destructive:hover { background: rgba(185, 28, 28, 0.06); }
+
+.btn-sm { padding: 4px 8px; font-size: var(--uz-caption); line-height: 16px; }
+.btn-lg { padding: 10px 16px; font-size: var(--uz-body); line-height: 20px; }
+
+/* Inputs */
+.input,
+.textarea,
+.select {
+  font-family: var(--uz-font-sans);
+  font-size: var(--uz-body-sm);
+  padding: 7px 10px;
+  background: var(--uz-surface-1);
+  border: 1px solid var(--uz-border-strong);
+  border-radius: var(--uz-radius-sm);
+  color: var(--uz-text-1);
+  outline: none;
+  width: 280px;
+  line-height: 18px;
+  transition: border-color var(--uz-motion-fast);
+}
+.input:focus, .textarea:focus, .select:focus {
+  border-color: var(--uz-accent);
+  box-shadow: 0 0 0 3px var(--uz-accent-soft);
+}
+
+.input-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 280px;
+  background: var(--uz-surface-1);
+  border: 1px solid var(--uz-border-strong);
+  border-radius: var(--uz-radius-sm);
+  padding: 0 10px;
+}
+.input-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--uz-font-sans);
+  padding: 7px 0;
+  font-size: var(--uz-body-sm);
+  color: var(--uz-text-1);
+}
+.input-search svg { color: var(--uz-text-3); }
+
+.textarea { width: 100%; min-height: 90px; resize: vertical; font-family: var(--uz-font-sans); }
+.select { padding-right: 28px; appearance: none; background-image: none; }
+
+/* Cards */
+.card {
+  background: var(--uz-surface-1);
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-md);
+  padding: 20px;
+  width: 280px;
+}
+.card-title {
+  font-size: var(--uz-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--uz-text-1);
+  margin-bottom: 6px;
+}
+.card-desc { color: var(--uz-text-3); font-size: var(--uz-body-sm); line-height: 20px; }
+
+.list-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--uz-surface-1);
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-md);
+  padding: 12px 16px;
+  width: 100%;
+}
+.list-avatar {
+  width: 36px; height: 36px;
+  border-radius: var(--uz-radius-pill);
+  background: var(--uz-surface-2);
+  border: 1px solid var(--uz-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--uz-font-mono);
+  font-weight: 600;
+  font-size: var(--uz-body-sm);
+  color: var(--uz-text-2);
+}
+.list-body { flex: 1; }
+.list-title { color: var(--uz-text-1); font-weight: 500; font-size: var(--uz-body-sm); }
+.list-meta {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-4);
+}
+
+.feat-card {
+  background: var(--uz-surface-1);
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-md);
+  padding: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.feat-card-head { padding: 16px 20px; border-bottom: 1px solid var(--uz-border); }
+.feat-card-head .feat-title {
+  font-size: var(--uz-heading);
+  font-weight: 600;
+  color: var(--uz-text-1);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.feat-card-head .feat-desc { color: var(--uz-text-3); font-size: var(--uz-body-sm); }
+.feat-card-snippet {
+  padding: 14px 20px;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-body-sm);
+  background: var(--uz-surface-2);
+  color: var(--uz-text-2);
+  display: flex;
+  gap: 8px;
+}
+.feat-card-snippet .ln { color: var(--uz-text-4); }
+
+.stat-card {
+  background: var(--uz-surface-1);
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-md);
+  padding: 16px 20px;
+  width: 180px;
+}
+.stat-card .stat-num {
+  font-size: var(--uz-display-md);
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--uz-text-1);
+  margin-top: 6px;
+}
+
+/* Tabs */
+.tabs-underline {
+  display: flex;
+  border-bottom: 1px solid var(--uz-border);
+  width: 100%;
+}
+.tabs-underline a {
+  padding: 10px 16px;
+  font-size: var(--uz-body-sm);
+  color: var(--uz-text-3);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--uz-motion-fast);
+  margin-bottom: -1px;
+  font-weight: 500;
+}
+.tabs-underline a:hover { color: var(--uz-text-1); }
+.tabs-underline a.active { color: var(--uz-accent); border-bottom-color: var(--uz-accent); }
+
+.tabs-pill {
+  display: inline-flex;
+  background: var(--uz-surface-2);
+  border-radius: var(--uz-radius-sm);
+  padding: 3px;
+  gap: 2px;
+}
+.tabs-pill a {
+  padding: 5px 12px;
+  font-size: var(--uz-body-sm);
+  color: var(--uz-text-3);
+  text-decoration: none;
+  border-radius: 3px;
+  font-weight: 500;
+}
+.tabs-pill a.active { background: var(--uz-surface-1); color: var(--uz-text-1); border: 1px solid var(--uz-border); }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--uz-radius-sm);
+  background: var(--uz-surface-2);
+  color: var(--uz-text-2);
+  border: 1px solid var(--uz-border);
+  font-weight: 500;
+}
+.badge-success { color: var(--uz-success); border-color: rgba(21, 128, 61, 0.24); background: rgba(21, 128, 61, 0.06); }
+.badge-warning { color: var(--uz-warning); border-color: rgba(180, 83, 9, 0.24); background: rgba(180, 83, 9, 0.06); }
+.badge-error { color: var(--uz-error); border-color: rgba(185, 28, 28, 0.24); background: rgba(185, 28, 28, 0.06); }
+.badge-count {
+  font-family: var(--uz-font-sans);
+  text-transform: none;
+  letter-spacing: 0;
+  background: var(--uz-accent);
+  color: #fff;
+  border-color: transparent;
+  padding: 2px 7px;
+  font-size: var(--uz-caption);
+}
+.badge-tag {
+  font-family: var(--uz-font-sans);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--uz-caption);
+  font-weight: 400;
+  padding: 3px 4px 3px 8px;
+}
+.badge-tag .x {
+  color: var(--uz-text-3);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+}
+
+/* Top nav */
+.demo-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-md);
+  background: var(--uz-surface-1);
+  width: 100%;
+}
+.demo-nav .left { display: flex; align-items: center; gap: 24px; }
+.demo-nav .left .logo { font-family: var(--uz-font-mono); font-weight: 600; color: var(--uz-text-1); }
+.demo-nav .left .links { display: flex; gap: 18px; }
+.demo-nav .left .links a {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+  text-decoration: none;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.breadcrumbs a { color: var(--uz-text-3); text-decoration: none; }
+.breadcrumbs a:hover { color: var(--uz-text-1); }
+.breadcrumbs .sep { color: var(--uz-text-4); }
+.breadcrumbs .current { color: var(--uz-text-1); }
+
+/* Pagination */
+.pagination { display: inline-flex; gap: 4px; align-items: center; }
+.pagination a {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-body-sm);
+  color: var(--uz-text-3);
+  border: 1px solid transparent;
+  border-radius: var(--uz-radius-sm);
+  text-decoration: none;
+}
+.pagination a:hover { background: var(--uz-surface-2); color: var(--uz-text-1); }
+.pagination a.active { background: var(--uz-accent); color: #fff; }
+.pagination .ellipsis { color: var(--uz-text-4); padding: 0 4px; }
+
+/* Alert / notice */
+.alert {
+  border: 1px solid var(--uz-border);
+  background: var(--uz-surface-1);
+  border-radius: var(--uz-radius-md);
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+.alert-icon {
+  width: 16px; height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--uz-text-3);
+}
+.alert-info { border-color: var(--uz-border); }
+.alert-success .alert-icon { color: var(--uz-success); }
+.alert-warning .alert-icon { color: var(--uz-warning); }
+.alert-error .alert-icon { color: var(--uz-error); }
+.alert-title {
+  font-weight: 500;
+  color: var(--uz-text-1);
+  font-size: var(--uz-body-sm);
+  line-height: 18px;
+  margin-bottom: 2px;
+}
+.alert-body { color: var(--uz-text-3); font-size: var(--uz-body-sm); line-height: 20px; }
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--uz-text-1);
+  color: var(--uz-bg);
+  border-radius: var(--uz-radius-md);
+  padding: 10px 14px;
+  font-size: var(--uz-body-sm);
+}
+.toast .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--uz-accent);
+}
+
+/* Theme demo strip */
+.theme-strip {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-md);
+  overflow: hidden;
+  width: 100%;
+}
+.theme-half {
+  padding: 24px 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.theme-half.light {
+  background: #FAFAFA;
+  color: #1F1F1F;
+  border-right: 1px solid var(--uz-border);
+}
+.theme-half.dark {
+  background: #0A0A0A;
+  color: #E5E5E5;
+}
+.theme-half .label-color {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.6;
+}
+.theme-half .h {
+  font-size: var(--uz-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.theme-half.light .h { color: #FF6B1F; }
+.theme-half.dark .h { color: #FF7A35; }
+.theme-half .b {
+  font-size: var(--uz-body-sm);
+  opacity: 0.85;
+}
+
+.icon { width: 14px; height: 14px; flex-shrink: 0; }
+.icon-sm { width: 12px; height: 12px; flex-shrink: 0; }
+
+/* Footer meta */
+.footer-meta {
+  padding: 16px 24px;
+  border-top: 1px solid var(--uz-border);
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-4);
+  display: flex;
+  justify-content: space-between;
+  background: var(--uz-bg);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-title">
+    <span class="logo">ulk</span>
+    <span class="sep">·</span>
+    <span class="name">ulk-zed-orange · component library</span>
+  </div>
+  <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">
+    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+  </button>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <span class="label">Index</span>
+      <a href="#themes" class="active">Themes</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#inputs">Inputs</a>
+      <a href="#cards">Cards</a>
+      <a href="#tabs">Tabs</a>
+      <a href="#badges">Badges</a>
+      <a href="#navigation">Navigation</a>
+      <a href="#feedback">Feedback</a>
+    </div>
+    <div class="sidebar-section">
+      <span class="label">Tokens</span>
+      <a href="#">Color</a>
+      <a href="#">Typography</a>
+      <a href="#">Spacing</a>
+      <a href="#">Radii</a>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <section class="section" id="themes">
+      <span class="label section-eyebrow">01 · Themes</span>
+      <h2 class="section-title">Light &amp; dark</h2>
+      <p class="section-desc">
+        Light is default. Dark is automatic via <span class="mono">prefers-color-scheme</span>
+        and overridable via the toggle. The accent shifts from <span class="mono">#FF6B1F</span>
+        to <span class="mono">#FF7A35</span> for legibility on dark surfaces.
+      </p>
+      <div class="theme-strip">
+        <div class="theme-half light">
+          <span class="label-color">Light · default</span>
+          <div class="h">80 agents.</div>
+          <div class="b">Bruce orchestrates. Godspeed diagnoses. Stark designs.</div>
+        </div>
+        <div class="theme-half dark">
+          <span class="label-color">Dark · auto</span>
+          <div class="h">80 agents.</div>
+          <div class="b">Bruce orchestrates. Godspeed diagnoses. Stark designs.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="buttons">
+      <span class="label section-eyebrow">02 · Buttons</span>
+      <h2 class="section-title">Buttons</h2>
+      <p class="section-desc">
+        Five variants. Sharp 4px radius. Tight padding. The primary is the only
+        saturated surface — it carries every important action across the product.
+      </p>
+      <div class="examples">
+        <button class="btn btn-primary">Install</button>
+        <button class="btn btn-secondary">Browse agents</button>
+        <button class="btn btn-tertiary">Read docs <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+        <button class="btn btn-destructive">Uninstall</button>
+      </div>
+      <div class="examples">
+        <button class="btn btn-primary btn-sm">Run</button>
+        <button class="btn btn-primary">Run agent</button>
+        <button class="btn btn-primary btn-lg">Install ulk</button>
+        <button class="btn btn-secondary">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          New agent
+        </button>
+      </div>
+      <div class="spec">
+        <div class="spec-row"><span class="k">Padding</span><span class="v">7px 12px</span></div>
+        <div class="spec-row"><span class="k">Radius</span><span class="v">4px</span></div>
+        <div class="spec-row"><span class="k">Font-size</span><span class="v">13px</span></div>
+        <div class="spec-row"><span class="k">Weight</span><span class="v">500</span></div>
+        <div class="spec-row"><span class="k">Line-height</span><span class="v">18px</span></div>
+        <div class="spec-row"><span class="k">Hover-bg</span><span class="v">--uz-accent-hover</span></div>
+        <div class="spec-row"><span class="k">Motion</span><span class="v">120ms cubic-bezier(.2,0,.2,1)</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="inputs">
+      <span class="label section-eyebrow">03 · Inputs</span>
+      <h2 class="section-title">Inputs</h2>
+      <p class="section-desc">
+        Single 4px radius across text, search, textarea and select. Focus ring is a
+        3px <span class="mono">--uz-accent-soft</span> halo over a thin orange border —
+        no glow, no shadow.
+      </p>
+      <div class="examples examples-stack">
+        <input class="input" placeholder="Agent name (e.g. Bruce)" />
+        <div class="input-search">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input placeholder="Filter 80 agents..." />
+        </div>
+        <textarea class="textarea" placeholder="Agent prompt — describe the task in plain English."></textarea>
+        <select class="select">
+          <option>Phase: Define</option>
+          <option>Phase: Plan</option>
+          <option>Phase: Build</option>
+          <option>Phase: Verify</option>
+          <option>Phase: Ship</option>
+        </select>
+      </div>
+      <div class="spec">
+        <div class="spec-row"><span class="k">Padding</span><span class="v">7px 10px</span></div>
+        <div class="spec-row"><span class="k">Radius</span><span class="v">4px</span></div>
+        <div class="spec-row"><span class="k">Border</span><span class="v">1px --uz-border-strong</span></div>
+        <div class="spec-row"><span class="k">Focus-ring</span><span class="v">0 0 0 3px --uz-accent-soft</span></div>
+        <div class="spec-row"><span class="k">Font-size</span><span class="v">13px</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="cards">
+      <span class="label section-eyebrow">04 · Cards</span>
+      <h2 class="section-title">Cards</h2>
+      <p class="section-desc">
+        No shadows. Depth comes from a 1px border on a contrasting surface.
+        Variants cover plain content, dense list rows, feature explainers with
+        inline code, and KPIs.
+      </p>
+      <div class="examples">
+        <div class="card">
+          <div class="card-title">Bruce — Orchestrator</div>
+          <div class="card-desc">Auto-detects project state and routes work to the relevant agents. Primary entry point for any ulk session.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Godspeed — Diagnostic</div>
+          <div class="card-desc">Scans the project, classifies the stack, and produces a tight diagnostic report in under a minute.</div>
+        </div>
+      </div>
+      <div class="examples examples-stack">
+        <div class="list-card">
+          <div class="list-avatar">25</div>
+          <div class="list-body">
+            <div class="list-title">Bruce — Product manager &amp; orchestrator</div>
+            <div class="list-meta">Phase · Orchestrator · Last run 2m ago</div>
+          </div>
+          <span class="badge badge-success">Active</span>
+        </div>
+        <div class="list-card">
+          <div class="list-avatar">58</div>
+          <div class="list-body">
+            <div class="list-title">Stark — Designer-in-chief</div>
+            <div class="list-meta">Phase · Plan · Brief → design system via Hue</div>
+          </div>
+          <span class="badge">Idle</span>
+        </div>
+      </div>
+      <div class="examples examples-stack">
+        <div class="feat-card">
+          <div class="feat-card-head">
+            <div class="feat-title">Install with VPS skills</div>
+            <div class="feat-desc">Adds VPS-specific agents — security, monitoring, backups, deploy.</div>
+          </div>
+          <div class="feat-card-snippet">
+            <span class="ln">$</span>
+            <span>./install.sh --with-vps --with-teams</span>
+          </div>
+        </div>
+      </div>
+      <div class="examples">
+        <div class="stat-card">
+          <span class="label">Active agents</span>
+          <div class="stat-num">12</div>
+        </div>
+        <div class="stat-card">
+          <span class="label">Skills loaded</span>
+          <div class="stat-num">28</div>
+        </div>
+        <div class="stat-card">
+          <span class="label">Today's runs</span>
+          <div class="stat-num">147</div>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="spec-row"><span class="k">Padding</span><span class="v">20px</span></div>
+        <div class="spec-row"><span class="k">Radius</span><span class="v">6px</span></div>
+        <div class="spec-row"><span class="k">Border</span><span class="v">1px --uz-border</span></div>
+        <div class="spec-row"><span class="k">Background</span><span class="v">--uz-surface-1</span></div>
+        <div class="spec-row"><span class="k">Title size</span><span class="v">20px / 26px / 600</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="tabs">
+      <span class="label section-eyebrow">05 · Tabs</span>
+      <h2 class="section-title">Tabs</h2>
+      <p class="section-desc">
+        Two flavors — underlined for primary navigation, pill for compact toggles.
+        Active state is the only place the accent appears.
+      </p>
+      <div class="examples examples-stack">
+        <div class="tabs-underline">
+          <a href="#" class="active">Registry</a>
+          <a href="#">Logs</a>
+          <a href="#">Activity</a>
+          <a href="#">Settings</a>
+        </div>
+      </div>
+      <div class="examples">
+        <div class="tabs-pill">
+          <a href="#" class="active">Light</a>
+          <a href="#">Dark</a>
+          <a href="#">System</a>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="spec-row"><span class="k">Underline</span><span class="v">2px solid --uz-accent</span></div>
+        <div class="spec-row"><span class="k">Tab padding</span><span class="v">10px 16px</span></div>
+        <div class="spec-row"><span class="k">Pill bg</span><span class="v">--uz-surface-2</span></div>
+        <div class="spec-row"><span class="k">Pill radius</span><span class="v">4px</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="badges">
+      <span class="label section-eyebrow">06 · Badges</span>
+      <h2 class="section-title">Badges</h2>
+      <p class="section-desc">
+        Mono uppercase tracked. Use sparingly — they are status, not decoration.
+        Counts are the only place the accent reappears as a fill.
+      </p>
+      <div class="examples">
+        <span class="badge">Idle</span>
+        <span class="badge badge-success">Active</span>
+        <span class="badge badge-warning">Stale</span>
+        <span class="badge badge-error">Failed</span>
+        <span class="badge badge-count">12</span>
+        <span class="badge badge-tag">orchestrator <span class="x">×</span></span>
+        <span class="badge badge-tag">phase:build <span class="x">×</span></span>
+      </div>
+      <div class="spec">
+        <div class="spec-row"><span class="k">Padding</span><span class="v">3px 8px</span></div>
+        <div class="spec-row"><span class="k">Font</span><span class="v">Geist Mono · 11px</span></div>
+        <div class="spec-row"><span class="k">Tracking</span><span class="v">0.08em</span></div>
+        <div class="spec-row"><span class="k">Transform</span><span class="v">uppercase</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="navigation">
+      <span class="label section-eyebrow">07 · Navigation</span>
+      <h2 class="section-title">Navigation</h2>
+      <p class="section-desc">
+        Top nav, breadcrumbs, pagination — all in mono caps tracked. The orange
+        only marks the current page in pagination, never in the breadcrumbs.
+      </p>
+      <div class="examples examples-stack">
+        <div class="demo-nav">
+          <div class="left">
+            <span class="logo">ulk</span>
+            <div class="links">
+              <a href="#">Agents</a>
+              <a href="#">Docs</a>
+              <a href="#">Install</a>
+              <a href="#">GitHub</a>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm">Install</button>
+        </div>
+      </div>
+      <div class="examples">
+        <div class="breadcrumbs">
+          <a href="#">Workspace</a>
+          <span class="sep">/</span>
+          <a href="#">Registry</a>
+          <span class="sep">/</span>
+          <span class="current">Bruce 25</span>
+        </div>
+      </div>
+      <div class="examples">
+        <div class="pagination">
+          <a href="#">‹</a>
+          <a href="#" class="active">1</a>
+          <a href="#">2</a>
+          <a href="#">3</a>
+          <a href="#">4</a>
+          <a href="#">5</a>
+          <span class="ellipsis">…</span>
+          <a href="#">7</a>
+          <a href="#">›</a>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="spec-row"><span class="k">Nav font</span><span class="v">Geist Mono · 11px / 0.08em</span></div>
+        <div class="spec-row"><span class="k">Pagination cell</span><span class="v">28px × 28px</span></div>
+        <div class="spec-row"><span class="k">Current bg</span><span class="v">--uz-accent</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="feedback">
+      <span class="label section-eyebrow">08 · Feedback</span>
+      <h2 class="section-title">Feedback</h2>
+      <p class="section-desc">
+        Alerts, toasts, inline notices. Color is reserved for semantic state —
+        success / warning / error — and never overlaps with the brand orange.
+      </p>
+      <div class="examples examples-stack">
+        <div class="alert alert-info">
+          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <div>
+            <div class="alert-title">79 agents installed</div>
+            <div class="alert-body">Run <span class="mono">/ulk:bruce</span> to start. Stark is opt-in via <span class="mono">--with-hue-skill</span>.</div>
+          </div>
+        </div>
+        <div class="alert alert-success">
+          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <div>
+            <div class="alert-title">Build passed</div>
+            <div class="alert-body">All 81 golden-file regression tests passed in 4.2s.</div>
+          </div>
+        </div>
+        <div class="alert alert-warning">
+          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div>
+            <div class="alert-title">Context above 60%</div>
+            <div class="alert-body">Run <span class="mono">/compact</span> proactively — preserve current spec, drop exploration.</div>
+          </div>
+        </div>
+        <div class="alert alert-error">
+          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+          <div>
+            <div class="alert-title">CI failed on main</div>
+            <div class="alert-body">Robocop flagged 2 type errors in <span class="mono">framework/packages/core</span>. Run <span class="mono">/ulk:robocop</span>.</div>
+          </div>
+        </div>
+        <div>
+          <div class="toast">
+            <span class="dot"></span>
+            <span>Stark generated <strong>design-model.yaml</strong> · 28 tokens</span>
+          </div>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="spec-row"><span class="k">Padding</span><span class="v">14px 16px</span></div>
+        <div class="spec-row"><span class="k">Radius</span><span class="v">6px</span></div>
+        <div class="spec-row"><span class="k">Title weight</span><span class="v">500</span></div>
+        <div class="spec-row"><span class="k">Body color</span><span class="v">--uz-text-3</span></div>
+        <div class="spec-row"><span class="k">Toast bg</span><span class="v">--uz-text-1 (inverse)</span></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer-meta">
+  <span>component-library.html · ulk-zed-orange</span>
+  <span>8 sections · 25+ variants</span>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  });
+</script>
+</body>
+</html>

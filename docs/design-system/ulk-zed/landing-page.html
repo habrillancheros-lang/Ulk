@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ulk · 80 agents for Claude Code</title>
+<link rel="preconnect" href="https://vercel.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --uz-bg: #FAFAFA;
+  --uz-surface-1: #FFFFFF;
+  --uz-surface-2: #F4F4F4;
+  --uz-border: #E8E8E8;
+  --uz-border-strong: #D4D4D4;
+  --uz-text-1: #0A0A0A;
+  --uz-text-2: #1F1F1F;
+  --uz-text-3: #525252;
+  --uz-text-4: #A3A3A3;
+  --uz-accent: #FF6B1F;
+  --uz-accent-hover: #E85D14;
+  --uz-accent-soft: rgba(255, 107, 31, 0.08);
+  --uz-accent-border: rgba(255, 107, 31, 0.32);
+  --uz-success: #15803D;
+  --uz-warning: #B45309;
+  --uz-error: #B91C1C;
+
+  --uz-font-sans: 'Geist Sans', 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --uz-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --uz-display-xl: 56px;
+  --uz-display-lg: 40px;
+  --uz-display-md: 28px;
+  --uz-heading: 20px;
+  --uz-subheading: 16px;
+  --uz-body: 15px;
+  --uz-body-sm: 13px;
+  --uz-caption: 12px;
+  --uz-label: 11px;
+
+  --uz-radius-sm: 4px;
+  --uz-radius-md: 6px;
+  --uz-radius-lg: 8px;
+  --uz-radius-pill: 9999px;
+
+  --uz-motion-fast: 120ms cubic-bezier(0.2, 0, 0.2, 1);
+  --uz-motion-base: 200ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --uz-bg: #0A0A0A;
+  --uz-surface-1: #141414;
+  --uz-surface-2: #1A1A1A;
+  --uz-border: #262626;
+  --uz-border-strong: #404040;
+  --uz-text-1: #FAFAFA;
+  --uz-text-2: #E5E5E5;
+  --uz-text-3: #A3A3A3;
+  --uz-text-4: #525252;
+  --uz-accent: #FF7A35;
+  --uz-accent-hover: #FF8F4F;
+  --uz-accent-soft: rgba(255, 122, 53, 0.12);
+  --uz-accent-border: rgba(255, 122, 53, 0.32);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --uz-bg: #0A0A0A;
+    --uz-surface-1: #141414;
+    --uz-surface-2: #1A1A1A;
+    --uz-border: #262626;
+    --uz-border-strong: #404040;
+    --uz-text-1: #FAFAFA;
+    --uz-text-2: #E5E5E5;
+    --uz-text-3: #A3A3A3;
+    --uz-text-4: #525252;
+    --uz-accent: #FF7A35;
+    --uz-accent-hover: #FF8F4F;
+    --uz-accent-soft: rgba(255, 122, 53, 0.12);
+    --uz-accent-border: rgba(255, 122, 53, 0.32);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--uz-font-sans);
+  font-size: var(--uz-body);
+  line-height: 24px;
+  color: var(--uz-text-2);
+  background: var(--uz-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent 119px,
+    rgba(0, 0, 0, 0.035) 119px,
+    rgba(0, 0, 0, 0.035) 120px
+  );
+}
+
+[data-theme="dark"] body {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent 119px,
+    rgba(255, 255, 255, 0.025) 119px,
+    rgba(255, 255, 255, 0.025) 120px
+  );
+}
+
+.label {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+  font-weight: 500;
+}
+.mono { font-family: var(--uz-font-mono); }
+
+/* Top nav */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  border-bottom: 1px solid var(--uz-border);
+  background: rgba(250, 250, 250, 0.92);
+  backdrop-filter: none;
+  height: 52px;
+}
+[data-theme="dark"] .topnav { background: rgba(10, 10, 10, 0.92); }
+
+.topnav .left, .topnav .right { display: flex; align-items: center; gap: 12px; }
+.topnav .logo { font-family: var(--uz-font-mono); font-weight: 600; color: var(--uz-text-1); }
+
+.topnav .center {
+  display: flex;
+  gap: 24px;
+}
+.topnav .center a {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+  text-decoration: none;
+}
+.topnav .center a:hover { color: var(--uz-text-1); }
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--uz-surface-2);
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-sm);
+  width: 200px;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-body-sm);
+}
+.search input { background: transparent; border: none; outline: none; flex: 1; font-family: var(--uz-font-mono); font-size: var(--uz-body-sm); color: var(--uz-text-2); }
+.search kbd {
+  font-family: var(--uz-font-mono);
+  font-size: 10px;
+  background: var(--uz-surface-1);
+  border: 1px solid var(--uz-border);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--uz-text-3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--uz-font-sans);
+  font-size: var(--uz-body-sm);
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: var(--uz-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--uz-motion-fast);
+  line-height: 18px;
+  background: transparent;
+  color: var(--uz-text-2);
+}
+.btn-primary { background: var(--uz-accent); color: #fff; }
+.btn-primary:hover { background: var(--uz-accent-hover); }
+.btn-outline { border-color: var(--uz-border-strong); color: var(--uz-text-2); }
+.btn-outline:hover { background: var(--uz-surface-2); }
+.btn-lg { padding: 10px 16px; font-size: var(--uz-body); line-height: 20px; }
+
+.theme-toggle {
+  width: 30px; height: 30px;
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  background: transparent;
+  border: 1px solid var(--uz-border);
+  color: var(--uz-text-3);
+  border-radius: var(--uz-radius-sm);
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--uz-surface-2); color: var(--uz-text-1); }
+
+/* Container */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section {
+  padding: 96px 0;
+}
+.section-tight { padding: 48px 0; }
+
+.section-eyebrow {
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-eyebrow .dash { width: 24px; height: 1px; background: var(--uz-text-4); }
+
+/* Hero */
+.hero { padding-top: 96px; padding-bottom: 64px; }
+.hero h1 {
+  font-size: var(--uz-display-xl);
+  line-height: 60px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--uz-accent);
+  margin: 16px 0 24px;
+}
+.hero p {
+  font-size: var(--uz-subheading);
+  line-height: 26px;
+  color: var(--uz-text-2);
+  max-width: 56ch;
+}
+.hero .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+.hero .meta {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-4);
+}
+
+/* Pillars */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-md);
+  background: var(--uz-surface-1);
+}
+.pillar {
+  padding: 24px;
+  border-right: 1px solid var(--uz-border);
+}
+.pillar:last-child { border-right: none; }
+.pillar .label { margin-bottom: 12px; display: block; }
+.pillar h3 {
+  font-size: var(--uz-heading);
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--uz-text-1);
+  margin-bottom: 8px;
+}
+.pillar p {
+  font-size: var(--uz-body-sm);
+  line-height: 20px;
+  color: var(--uz-text-3);
+}
+
+/* Code block */
+.code {
+  background: var(--uz-surface-2);
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-md);
+  overflow: hidden;
+  margin-top: 24px;
+}
+.code-header {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--uz-border);
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+  display: flex;
+  justify-content: space-between;
+}
+.code-body {
+  padding: 20px 24px;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-body-sm);
+  line-height: 22px;
+  color: var(--uz-text-2);
+}
+.code-line { display: grid; grid-template-columns: 28px 1fr; gap: 16px; }
+.code-line .ln { color: var(--uz-text-4); text-align: right; user-select: none; }
+.code-line .src .kw { color: var(--uz-accent); }
+.code-line .src .cm { color: var(--uz-text-4); }
+.code-line .src .str { color: var(--uz-accent); }
+.code-line .src .ok { color: var(--uz-success); }
+
+/* Section heading */
+.section h2 {
+  font-size: var(--uz-display-md);
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--uz-text-1);
+  margin-bottom: 16px;
+}
+.section p.lead {
+  font-size: var(--uz-body);
+  line-height: 24px;
+  color: var(--uz-text-2);
+  max-width: 60ch;
+}
+
+/* Agent list */
+.agent-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--uz-border);
+}
+.agent-row {
+  display: grid;
+  grid-template-columns: 36px 110px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--uz-border);
+  align-items: baseline;
+  padding-right: 16px;
+}
+.agent-grid > .agent-row:nth-child(odd) { border-right: 1px solid var(--uz-border); padding-left: 0; }
+.agent-grid > .agent-row:nth-child(even) { padding-left: 24px; }
+.agent-num { font-family: var(--uz-font-mono); color: var(--uz-text-4); font-size: var(--uz-body-sm); }
+.agent-name { color: var(--uz-text-1); font-weight: 500; font-size: var(--uz-body-sm); }
+.agent-role { color: var(--uz-text-3); font-size: var(--uz-body-sm); }
+
+.see-all {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--uz-accent);
+  text-decoration: none;
+  font-size: var(--uz-body-sm);
+  font-weight: 500;
+}
+.see-all:hover { color: var(--uz-accent-hover); }
+
+/* Workflow steps */
+.steps {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.step {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--uz-border);
+  align-items: baseline;
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+  padding-top: 4px;
+}
+.step-title {
+  font-size: var(--uz-heading);
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--uz-text-1);
+  margin-bottom: 6px;
+}
+.step-body {
+  font-size: var(--uz-body-sm);
+  line-height: 20px;
+  color: var(--uz-text-3);
+  max-width: 56ch;
+}
+
+/* Quote */
+.quote {
+  font-size: var(--uz-display-lg);
+  line-height: 50px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--uz-text-2);
+  max-width: 24ch;
+}
+.quote-attr {
+  margin-top: 24px;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-4);
+}
+
+/* CTA strip */
+.cta-strip {
+  background: var(--uz-surface-2);
+  border-top: 1px solid var(--uz-border);
+  border-bottom: 1px solid var(--uz-border);
+  padding: 64px 32px;
+  text-align: center;
+}
+.cta-strip h3 {
+  font-size: var(--uz-display-md);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--uz-text-1);
+  margin-bottom: 24px;
+}
+.cta-strip .actions { display: inline-flex; gap: 8px; margin-bottom: 16px; }
+.cta-strip .meta {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-4);
+}
+
+/* Footer */
+.footer {
+  padding: 64px 32px 32px;
+  border-top: 1px solid var(--uz-border);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.footer-col .label { display: block; margin-bottom: 12px; }
+.footer-col a {
+  display: block;
+  color: var(--uz-text-3);
+  text-decoration: none;
+  font-size: var(--uz-body-sm);
+  line-height: 22px;
+}
+.footer-col a:hover { color: var(--uz-text-1); }
+.footer-bottom {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--uz-border);
+  text-align: center;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-4);
+}
+
+.icon-sm { width: 12px; height: 12px; flex-shrink: 0; }
+
+.footer-meta {
+  padding: 12px 24px;
+  border-top: 1px solid var(--uz-border);
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-4);
+  display: flex;
+  justify-content: space-between;
+  background: var(--uz-bg);
+}
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="left">
+    <span class="logo">ulk</span>
+  </div>
+  <div class="center">
+    <a href="#">Agents</a>
+    <a href="#">Docs</a>
+    <a href="#">Install</a>
+    <a href="#">GitHub</a>
+  </div>
+  <div class="right">
+    <div class="search">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input placeholder="Search..." />
+      <kbd>/</kbd>
+    </div>
+    <button class="btn btn-primary">
+      Install
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </button>
+    <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="container hero">
+  <span class="label">v4.1.0 · open-source · MIT</span>
+  <h1>80 agents for Claude Code.</h1>
+  <p>
+    A monorepo of specialized AI agents that orchestrates every phase of development —
+    from diagnostic to deploy. Bruce orchestrates. Godspeed diagnoses. Stark designs.
+    Eighty workflows, one CLI, no ceremony.
+  </p>
+  <div class="actions">
+    <button class="btn btn-primary btn-lg">
+      Install
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </button>
+    <button class="btn btn-outline btn-lg">Browse 80 agents</button>
+  </div>
+  <span class="meta">Available for macOS, Linux, Windows · 12s install</span>
+</section>
+
+<!-- Pillars -->
+<section class="container section-tight">
+  <div class="pillars">
+    <div class="pillar">
+      <span class="label">01 · Orchestrated</span>
+      <h3>Bruce routes the work.</h3>
+      <p>One entry point, eighty workers. Bruce reads your project state and dispatches the right agent for the phase you're in.</p>
+    </div>
+    <div class="pillar">
+      <span class="label">02 · Specialized</span>
+      <h3>Each agent owns a phase.</h3>
+      <p>Godspeed for diagnostic, Tony for architecture, Stark for design, ED-209 for security. No generalists, no overlap.</p>
+    </div>
+    <div class="pillar">
+      <span class="label">03 · Persistent</span>
+      <h3>Memory across sessions.</h3>
+      <p>Nine agents persist via local memory. The Knowledge Vault loop captures insights and re-injects them at session start.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Code section -->
+<section class="container section">
+  <span class="section-eyebrow"><span class="dash"></span><span class="label">Install</span></span>
+  <h2>One command. Seventy-nine agents.</h2>
+  <p class="lead">
+    Clone the repo, run <span class="mono">./install.sh</span>, and a dozen seconds later
+    your <span class="mono">~/.claude</span> is populated with every agent in the registry.
+    Add VPS, accessibility, or Figma skills with a single flag.
+  </p>
+  <div class="code">
+    <div class="code-header">
+      <span>Terminal · zsh</span>
+      <span>~/dev/ulk</span>
+    </div>
+    <div class="code-body">
+      <div class="code-line"><span class="ln">1</span><span class="src"><span class="cm"># Clone, install, and open Claude</span></span></div>
+      <div class="code-line"><span class="ln">2</span><span class="src"><span class="kw">$</span> git clone github.com/izo/ulk &amp;&amp; cd ulk</span></div>
+      <div class="code-line"><span class="ln">3</span><span class="src"><span class="kw">$</span> ./install.sh <span class="str">--with-vps</span> <span class="str">--with-a11y-skills</span></span></div>
+      <div class="code-line"><span class="ln">4</span><span class="src">&nbsp;</span></div>
+      <div class="code-line"><span class="ln">5</span><span class="src"><span class="cm">  Resolving 80 agents...</span></span></div>
+      <div class="code-line"><span class="ln">6</span><span class="src"><span class="cm">  Linking 12 community skills...</span></span></div>
+      <div class="code-line"><span class="ln">7</span><span class="src"><span class="cm">  Generating ~/.claude/agents/registry.json...</span></span></div>
+      <div class="code-line"><span class="ln">8</span><span class="src"><span class="ok">  → 79 agents installed in 12.4s</span></span></div>
+      <div class="code-line"><span class="ln">9</span><span class="src">&nbsp;</span></div>
+      <div class="code-line"><span class="ln">10</span><span class="src"><span class="kw">$</span> claude /ulk:bruce</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Registry teaser -->
+<section class="container section">
+  <span class="section-eyebrow"><span class="dash"></span><span class="label">Explore</span></span>
+  <h2>From brief to design system. Or seventy-nine other workflows.</h2>
+  <p class="lead">
+    Eighty agents cover every phase — diagnostic, planning, building, verifying,
+    reviewing, shipping. Pick what you need. Skip the rest. Each agent is a single
+    Markdown file under <span class="mono">framework/agents/</span>.
+  </p>
+  <div class="agent-grid">
+    <div class="agent-row"><div class="agent-num">00</div><div class="agent-name">Godspeed</div><div class="agent-role">diagnostic</div></div>
+    <div class="agent-row"><div class="agent-num">01</div><div class="agent-name">Shuri</div><div class="agent-role">docs pipeline</div></div>
+    <div class="agent-row"><div class="agent-num">04</div><div class="agent-name">Task Runner</div><div class="agent-role">kanban executor</div></div>
+    <div class="agent-row"><div class="agent-num">08</div><div class="agent-name">2b3</div><div class="agent-role">end-of-session checkpoint</div></div>
+    <div class="agent-row"><div class="agent-num">11</div><div class="agent-name">Robocop</div><div class="agent-role">error detective &amp; fixer</div></div>
+    <div class="agent-row"><div class="agent-num">16</div><div class="agent-name">Strange</div><div class="agent-role">reverse documentation</div></div>
+    <div class="agent-row"><div class="agent-num">25</div><div class="agent-name">Bruce</div><div class="agent-role">primary orchestrator</div></div>
+    <div class="agent-row"><div class="agent-num">45</div><div class="agent-name">Sargeras</div><div class="agent-role">10-axis project audit</div></div>
+    <div class="agent-row"><div class="agent-num">50</div><div class="agent-name">Tony</div><div class="agent-role">engineer-in-chief</div></div>
+    <div class="agent-row"><div class="agent-num">52</div><div class="agent-name">ED-209</div><div class="agent-role">security audit</div></div>
+    <div class="agent-row"><div class="agent-num">56</div><div class="agent-name">Killbill</div><div class="agent-role">cost killer + killswitch</div></div>
+    <div class="agent-row"><div class="agent-num">58</div><div class="agent-name">Stark</div><div class="agent-role">designer-in-chief</div></div>
+  </div>
+  <a href="#" class="see-all">
+    See all 80 agents
+    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+  </a>
+</section>
+
+<!-- Workflow narrative -->
+<section class="container section">
+  <span class="section-eyebrow"><span class="dash"></span><span class="label">Workflow</span></span>
+  <h2>Five steps. From brief to ship.</h2>
+  <p class="lead">
+    Every ulk session follows the same arc. Bruce orchestrates the routing,
+    each specialist owns its phase, and 2b3 closes the session with a clean
+    checkpoint.
+  </p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div>
+        <div class="step-title">Brief.</div>
+        <div class="step-body">Drop a brief, a Notion page, a paste — Tony breaks it into stack, architecture and timing. Ten minutes of conversation, one engineering proposal.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div>
+        <div class="step-title">Spec.</div>
+        <div class="step-body">Shuri turns the proposal into <span class="mono">spec.md</span> + a Kanban <span class="mono">todo.md</span>. Decisions are versioned, tasks are sized, the project is ready to be built.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div>
+        <div class="step-title">Build.</div>
+        <div class="step-body">Task Runner picks tasks one by one. Robocop fixes errors. CI Guard reacts to failed CI runs. Stark designs. The work moves left-to-right on the board.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div>
+        <div class="step-title">Ship.</div>
+        <div class="step-body">Routine schedules autonomous sessions. Vercel, Fly, Cloudflare or Docker — each deploy agent owns its own pipeline.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div>
+        <div class="step-title">Audit.</div>
+        <div class="step-body">Sargeras runs the ten-axis project audit. ED-209 the security one. Killbill kills cloud costs. The next session starts with a cleaner project than it ended.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<section class="container section">
+  <p class="quote">"It's the first time my Claude Code sessions feel like a team, not a chat."</p>
+  <div class="quote-attr">— ulk user, anonymous</div>
+</section>
+
+<!-- CTA strip -->
+<section class="cta-strip">
+  <h3>Try ulk today.</h3>
+  <div class="actions">
+    <button class="btn btn-primary btn-lg">
+      Install
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </button>
+    <button class="btn btn-outline btn-lg">Read the docs</button>
+  </div>
+  <div class="meta">git clone github.com/izo/ulk · 12s install</div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <span class="label">Product</span>
+      <a href="#">Agents</a>
+      <a href="#">Skills</a>
+      <a href="#">Plugins</a>
+      <a href="#">Routines</a>
+      <a href="#">Knowledge Vault</a>
+    </div>
+    <div class="footer-col">
+      <span class="label">Resources</span>
+      <a href="#">Docs</a>
+      <a href="#">Install guide</a>
+      <a href="#">CLI registry</a>
+      <a href="#">Phase grid</a>
+      <a href="#">Cheatsheet</a>
+    </div>
+    <div class="footer-col">
+      <span class="label">Community</span>
+      <a href="#">GitHub</a>
+      <a href="#">Discussions</a>
+      <a href="#">Issues</a>
+      <a href="#">Contribute</a>
+      <a href="#">Roadmap</a>
+    </div>
+    <div class="footer-col">
+      <span class="label">Legal</span>
+      <a href="#">License</a>
+      <a href="#">Code of conduct</a>
+      <a href="#">Trademark</a>
+      <a href="#">Privacy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 · MIT License · Built with Claude Code</div>
+</footer>
+
+<div class="footer-meta">
+  <span>landing-page.html · ulk-zed-orange</span>
+  <span>Editorial · 760px column</span>
+</div>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  });
+</script>
+</body>
+</html>

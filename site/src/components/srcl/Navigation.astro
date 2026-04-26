@@ -35,48 +35,55 @@ function isActive(href: string): boolean {
 ---
 
 <nav class:list={['nd-nav', className]} aria-label="Primary">
-  <a class="nd-nav__logo" href={logoHref} aria-label={`${logo} — home`}>
-    {logo}
-  </a>
+  <div class="nd-nav__inner">
+    <a class="nd-nav__logo" href={logoHref} aria-label="ulk — home">
+      <pre class="nd-nav__logo-art" aria-hidden="true">{`██╗   ██╗██╗     ██╗  ██╗
+██║   ██║██║     ██║ ██╔╝
+██║   ██║██║     █████╔╝
+██║   ██║██║     ██╔═██╗
+╚██████╔╝███████╗██║  ██╗
+ ╚═════╝ ╚══════╝╚═╝  ╚═╝`}</pre>
+    </a>
 
-  {left.length > 0 && (
-    <ul class="nd-nav__group nd-nav__group--left" role="list">
-      {left.map((item, i) => (
-        <li class="nd-nav__item">
-          {i > 0 && <span class="nd-nav__sep" aria-hidden="true">|</span>}
-          <a
-            href={item.href}
-            class:list={['nd-nav__link', isActive(item.href) && 'is-active']}
-          >
-            {item.label.toUpperCase()}
-          </a>
-        </li>
-      ))}
-    </ul>
-  )}
+    {left.length > 0 && (
+      <ul class="nd-nav__group nd-nav__group--left" role="list">
+        {left.map((item, i) => (
+          <li class="nd-nav__item">
+            {i > 0 && <span class="nd-nav__sep" aria-hidden="true">|</span>}
+            <a
+              href={item.href}
+              class:list={['nd-nav__link', isActive(item.href) && 'is-active']}
+            >
+              {item.label.toUpperCase()}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
 
-  <div class="nd-nav__spacer"></div>
+    <div class="nd-nav__spacer"></div>
 
-  {right.length > 0 && (
-    <ul class="nd-nav__group nd-nav__group--right" role="list">
-      {right.map((item) => (
-        <li class="nd-nav__item">
-          <a
-            href={item.href}
-            class:list={['nd-nav__link nd-nav__link--secondary', isActive(item.href) && 'is-active']}
-          >
-            {item.label.toUpperCase()}
-          </a>
-        </li>
-      ))}
-    </ul>
-  )}
+    {right.length > 0 && (
+      <ul class="nd-nav__group nd-nav__group--right" role="list">
+        {right.map((item) => (
+          <li class="nd-nav__item">
+            <a
+              href={item.href}
+              class:list={['nd-nav__link nd-nav__link--secondary', isActive(item.href) && 'is-active']}
+            >
+              {item.label.toUpperCase()}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
 
-  <ThemeToggle class="nd-nav__toggle" />
+    <ThemeToggle class="nd-nav__toggle" />
 
-  <button class="nd-nav__burger" aria-label="Toggle menu" aria-expanded="false">
-    <span class="nd-nav__burger-icon"></span>
-  </button>
+    <button class="nd-nav__burger" aria-label="Toggle menu" aria-expanded="false">
+      <span class="nd-nav__burger-icon"></span>
+    </button>
+  </div>
 
   <div class="nd-nav__drawer" aria-hidden="true">
     <ul class="nd-nav__drawer-list">
@@ -122,33 +129,45 @@ function isActive(href: string): boolean {
 
 <style>
   .nd-nav {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-    padding: 0 var(--space-lg);
-    height: 52px;
-    border-bottom: 1px solid var(--nd-border-visible);
-    background: var(--nd-bg);
     position: sticky;
     top: 0;
     z-index: 10;
+    border-bottom: 1px solid var(--uz-border);
+    background: var(--uz-bg);
+  }
+
+  .nd-nav__inner {
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-inline: var(--uz-space-lg);
+    height: 68px;
+    display: flex;
+    align-items: center;
+    gap: var(--uz-space-lg);
   }
 
   .nd-nav__logo {
-    font-family: var(--font-mono);
-    font-size: var(--text-body-sm);
-    font-weight: 700;
-    color: var(--nd-text-display);
     text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
     flex-shrink: 0;
     transition: opacity var(--motion-fast);
+    line-height: 1;
   }
 
   .nd-nav__logo:hover {
     opacity: 0.7;
     text-decoration: none;
+  }
+
+  .nd-nav__logo-art {
+    margin: 0;
+    padding: 0;
+    font-family: var(--uz-font-mono, monospace);
+    font-size: 7px;
+    line-height: 1.15;
+    white-space: pre;
+    color: var(--uz-accent);
+    letter-spacing: 0;
+    overflow: visible;
   }
 
   .nd-nav__group {
@@ -257,16 +276,20 @@ function isActive(href: string): boolean {
   }
 
   @media (max-width: 640px) {
-    .nd-nav {
+    .nd-nav__inner {
       flex-wrap: wrap;
       height: auto;
-      min-height: 52px;
-      padding: 0 var(--space-md);
+      min-height: 60px;
+      padding-inline: var(--uz-space-md);
       gap: 0;
     }
 
     .nd-nav__logo {
-      padding-block: 14px;
+      padding-block: 10px;
+    }
+
+    .nd-nav__logo-art {
+      font-size: 6px;
     }
 
     .nd-nav__group--left,
@@ -280,7 +303,7 @@ function isActive(href: string): boolean {
     }
 
     .nd-nav__toggle {
-      margin-left: var(--space-sm);
+      margin-left: var(--uz-space-sm);
     }
 
     /* Drawer */

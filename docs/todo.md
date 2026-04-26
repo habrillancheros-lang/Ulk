@@ -2,7 +2,7 @@
 kanban-plugin: board
 project: ulk — AI Development Toolkit
 version: "4.1.0"
-updated: 2026-04-25
+updated: 2026-04-26
 enriched: 2026-04-25
 generated-by: shuri (mode=todo)
 spec: docs/spec.md
@@ -21,8 +21,6 @@ spec: docs/spec.md
 > Stack : Go + cobra + bubbletea · Distribution : Homebrew (`brew install izo/tap/ulk`)
 
 #### Phase 0 — Spike & Setup
-- [ ] #ULK-160 [P0] Spike goreleaser — valider chaîne build → GitHub Release → homebrew-tap sur un Hello World Go avant de porter la logique ; 1 journée max #cli-go #infra #effort-S
-- [ ] #ULK-161 [P0] Init module Go — `framework/cli/`, `go.mod`, cobra root, Makefile (`make build`, `make test`, `make release-dry`) #cli-go #effort-XS
 
 #### Phase 1 — Core (feature parity)
 - [ ] #ULK-162 [P1] `internal/installer/state.go` — r/w `~/.ulk/state.json` (schema complet : version, modules, checksums, backup) ; tests unitaires #cli-go #effort-S
@@ -69,7 +67,7 @@ spec: docs/spec.md
 
 #### Phase C — UX Starter Pack
 
-- [ ] #ULK-187 [P1] Mode First Run Bruce — si `~/.claude/agent-memory-local/bruce/MEMORY.md` absent : mode restreint exposant uniquement godspeed, shuri, task-runner, 2b3, robocop + message d'accueil simplifié ; commande `bruce unlock` déverrouille le catalogue complet (79 agents) ; `first_run: false` persisté après premier checkpoint #bruce #ux #effort-M
+- [ ] #ULK-187 [P1] Mode First Run Bruce — si `~/.claude/agent-memory-local/bruce/MEMORY.md` absent : mode restreint exposant uniquement godspeed, shuri, task-runner, 2b3, robocop + message d'accueil simplifié ; commande `bruce unlock` déverrouille le catalogue complet (80 agents) ; `first_run: false` persisté après premier checkpoint #bruce #ux #effort-M
 - [ ] #ULK-188 [P1] Commandes verbes métier dans Bruce — enrichir la table d'intentions : `audit code` → vision (05), `audit security` → ed209 (52), `budget` → killbill api-budget, `doc` → shuri (01) ; les noms pop culture restent des identifiants internes, jamais des commandes primaires #bruce #ux #effort-S
 
 #### Phase D — Portabilité & Communauté
@@ -91,6 +89,8 @@ spec: docs/spec.md
 
 ## Todo
 
+- [ ] #ULK-160 [P0] Spike goreleaser — valider chaîne build → GitHub Release → homebrew-tap sur un Hello World Go avant de porter la logique ; 1 journée max #cli-go #infra #effort-S
+- [ ] #ULK-161 [P0] Init module Go — `framework/cli/`, `go.mod`, cobra root, Makefile (`make build`, `make test`, `make release-dry`) #cli-go #effort-XS
 
 ## In Progress
 
@@ -243,7 +243,7 @@ spec: docs/spec.md
 - [x] #ULK-059 [P2] Corriger CLAUDE.md "dependency-free" → clarifier que package.json sert aux workspaces, agents sont dependency-free #docs #effort-XS <!--done:2026-04-14-->
 - [x] #ULK-060 [P2] Refactorer `_should_wizard()` — extraction `_has_explicit_opts()` avec concaténation au lieu de 10 conditions individuelles #quality #effort-XS <!--done:2026-04-14-->
 - [x] #ULK-061 [P3] Optimiser `gum spin` env check — capture des résultats dans un fichier temporaire pendant le spin, plus de double exécution #perf #effort-S <!--done:2026-04-14-->
-- [x] #ULK-056 [P2] Site refonte Astro + Sacred Computer — `site/` migré de HTML statique vers Astro 6.1.5 ; design system Sacred Computer (IBM Plex Mono, 1ch grid, box-drawing, lime brand) ; 86 pages générées (/agents, /docs, /install, /credits + pages dynamiques) ; theme switcher dark↔light (Zed-inspired : crème #f7f3e9 + violet #7c3aed, anti-flash script, localStorage) ; icônes Streamline Pixel via `astro-icon` + `@iconify-json/streamline-pixel` (CC BY 4.0, 662 icônes, mapping 79 agents) <!--done:2026-04-11-->
+- [x] #ULK-056 [P2] Site refonte Astro + Sacred Computer — `site/` migré de HTML statique vers Astro 6.1.5 ; design system Sacred Computer (IBM Plex Mono, 1ch grid, box-drawing, lime brand) ; 86 pages générées (/agents, /docs, /install, /credits + pages dynamiques) ; theme switcher dark↔light (Zed-inspired : crème #f7f3e9 + violet #7c3aed, anti-flash script, localStorage) ; icônes Streamline Pixel via `astro-icon` + `@iconify-json/streamline-pixel` (CC BY 4.0, 662 icônes, mapping 80 agents) <!--done:2026-04-11-->
 - [x] #ULK-041b [P3] UlkApp macOS — xcodegen régénéré, scheme UlkApp avec test action, fix PRODUCT_NAME (test host), `xcodebuild build/test/archive` verts (22/22 tests), archive Release OK; TestFlight déplacé en #ULK-041c (bloqué sur credentials asc) <!--done:2026-04-11-->
 - [x] #ULK-046 [P3] Monoboard event-driven — `monoboard-watcher.cjs` (emit/status/tail/replay), `.events.jsonl` append-only, hooks PostToolUse/SessionStart/Stop <!--done:2026-04-10-->
 - [x] #ULK-047 [P2] Intégrer kepano/obsidian-skills — flag `--with-obsidian-skills`, skills obsidian-markdown + defuddle, guide docs/guides/, crédits site/ <!--done:2026-04-10-->

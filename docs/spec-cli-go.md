@@ -82,7 +82,7 @@ brew install izo/tap/ulk
 ulk install
 ```
 TUI bubbletea : sélecteur de modules avec cases à cocher, confirmation, barre de progression.
-Résultat : 79 agents + skills installés dans `~/.claude/`, `~/.ulk/state.json` créé.
+Résultat : 80 agents + skills installés dans `~/.claude/`, `~/.ulk/state.json` créé.
 
 **UC-02 — Mise à jour**
 ```
@@ -449,7 +449,7 @@ Pipeline goreleaser → GitHub Actions (`on: push: tags: ["v*"]`) :
 Formule Homebrew :
 ```ruby
 class Ulk < Formula
-  desc "AI-assisted development toolkit — 79 agents for Claude Code"
+  desc "AI-assisted development toolkit — 80 agents for Claude Code"
   homepage "https://izo.github.io/ulk/"
   version "4.2.0"
 
@@ -639,9 +639,9 @@ unique).
 **Parité Go** : ne plus avoir de message qui mentionne `check-tools.sh` ou `check-tools.py` —
 l'utilisateur ne doit jamais avoir à connaître l'implémentation interne.
 
-### 9.7 — Banner `79 agents` (compteur dynamique)
+### 9.7 — Banner `80 agents` (compteur dynamique)
 
-Banner et wizard summary affichent `"79 agents"` (était `"45+ agents"`).
+Banner et wizard summary affichent `"80 agents"` (était `"45+ agents"`).
 
 **Parité Go** : le compteur doit être **dynamique** — calculé à partir de `agents/registry.json`
 au moment du build via `//go:generate` ou injecté à la compilation via `-ldflags`. Le bash

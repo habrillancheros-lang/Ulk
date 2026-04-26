@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ulk-zed-orange · Preview</title>
+<link rel="preconnect" href="https://vercel.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --uz-bg: #FAFAFA;
+  --uz-surface-1: #FFFFFF;
+  --uz-surface-2: #F4F4F4;
+  --uz-border: #E8E8E8;
+  --uz-border-strong: #D4D4D4;
+  --uz-text-1: #0A0A0A;
+  --uz-text-2: #1F1F1F;
+  --uz-text-3: #525252;
+  --uz-text-4: #A3A3A3;
+  --uz-accent: #FF6B1F;
+  --uz-accent-hover: #E85D14;
+  --uz-accent-soft: rgba(255, 107, 31, 0.08);
+  --uz-accent-border: rgba(255, 107, 31, 0.32);
+  --uz-success: #15803D;
+  --uz-warning: #B45309;
+  --uz-error: #B91C1C;
+
+  --uz-font-sans: 'Geist Sans', 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --uz-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --uz-display-xl: 56px;
+  --uz-display-lg: 40px;
+  --uz-display-md: 28px;
+  --uz-heading: 20px;
+  --uz-subheading: 16px;
+  --uz-body: 15px;
+  --uz-body-sm: 13px;
+  --uz-caption: 12px;
+  --uz-label: 11px;
+
+  --uz-space-2xs: 2px;
+  --uz-space-xs: 4px;
+  --uz-space-sm: 8px;
+  --uz-space-md: 12px;
+  --uz-space-lg: 16px;
+  --uz-space-xl: 24px;
+  --uz-space-2xl: 32px;
+  --uz-space-3xl: 48px;
+  --uz-space-4xl: 64px;
+  --uz-space-5xl: 96px;
+
+  --uz-radius-sm: 4px;
+  --uz-radius-md: 6px;
+  --uz-radius-lg: 8px;
+  --uz-radius-pill: 9999px;
+
+  --uz-motion-fast: 120ms cubic-bezier(0.2, 0, 0.2, 1);
+  --uz-motion-base: 200ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --uz-bg: #0A0A0A;
+  --uz-surface-1: #141414;
+  --uz-surface-2: #1A1A1A;
+  --uz-border: #262626;
+  --uz-border-strong: #404040;
+  --uz-text-1: #FAFAFA;
+  --uz-text-2: #E5E5E5;
+  --uz-text-3: #A3A3A3;
+  --uz-text-4: #525252;
+  --uz-accent: #FF7A35;
+  --uz-accent-hover: #FF8F4F;
+  --uz-accent-soft: rgba(255, 122, 53, 0.12);
+  --uz-accent-border: rgba(255, 122, 53, 0.32);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --uz-bg: #0A0A0A;
+    --uz-surface-1: #141414;
+    --uz-surface-2: #1A1A1A;
+    --uz-border: #262626;
+    --uz-border-strong: #404040;
+    --uz-text-1: #FAFAFA;
+    --uz-text-2: #E5E5E5;
+    --uz-text-3: #A3A3A3;
+    --uz-text-4: #525252;
+    --uz-accent: #FF7A35;
+    --uz-accent-hover: #FF8F4F;
+    --uz-accent-soft: rgba(255, 122, 53, 0.12);
+    --uz-accent-border: rgba(255, 122, 53, 0.32);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--uz-font-sans);
+  font-size: var(--uz-body);
+  line-height: 24px;
+  color: var(--uz-text-2);
+  background: var(--uz-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent 79px,
+    rgba(0, 0, 0, 0.04) 79px,
+    rgba(0, 0, 0, 0.04) 80px
+  );
+}
+
+[data-theme="dark"] body {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent 79px,
+    rgba(255, 255, 255, 0.03) 79px,
+    rgba(255, 255, 255, 0.03) 80px
+  );
+}
+
+.label {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  line-height: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+  font-weight: 500;
+}
+
+.mono { font-family: var(--uz-font-mono); }
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--uz-border);
+  background: var(--uz-surface-1);
+  height: 52px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.logo {
+  font-family: var(--uz-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--uz-text-1);
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav a {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+  text-decoration: none;
+  transition: color var(--uz-motion-fast);
+}
+
+.nav a:hover { color: var(--uz-text-1); }
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--uz-surface-2);
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-sm);
+  width: 220px;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-body-sm);
+  color: var(--uz-text-3);
+}
+
+.search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  flex: 1;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-body-sm);
+  color: var(--uz-text-2);
+}
+
+.search kbd {
+  font-family: var(--uz-font-mono);
+  font-size: 10px;
+  background: var(--uz-surface-1);
+  border: 1px solid var(--uz-border);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--uz-text-3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--uz-font-sans);
+  font-size: var(--uz-body-sm);
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: var(--uz-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--uz-motion-fast), border-color var(--uz-motion-fast);
+  line-height: 18px;
+}
+
+.btn-primary {
+  background: var(--uz-accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--uz-accent-hover); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--uz-text-2);
+  border-color: var(--uz-border-strong);
+}
+.btn-outline:hover { background: var(--uz-surface-2); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--uz-text-3);
+}
+.btn-ghost:hover { color: var(--uz-text-1); }
+
+.theme-toggle {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--uz-border);
+  color: var(--uz-text-3);
+  border-radius: var(--uz-radius-sm);
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--uz-surface-2); color: var(--uz-text-1); }
+
+/* Bento grid */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: minmax(120px, auto);
+  gap: 4px;
+  padding: 4px;
+}
+
+.cell {
+  background: var(--uz-surface-1);
+  border: 1px solid var(--uz-border);
+  border-radius: var(--uz-radius-md);
+  padding: var(--uz-space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--uz-space-md);
+  position: relative;
+}
+
+.cell-surface-2 { background: var(--uz-surface-2); }
+
+.cell-hero {
+  grid-column: span 8;
+  grid-row: span 2;
+  padding: var(--uz-space-3xl);
+  justify-content: space-between;
+  min-height: 380px;
+}
+
+.cell-code {
+  grid-column: span 4;
+  grid-row: span 2;
+  padding: 0;
+  overflow: hidden;
+  min-height: 380px;
+}
+
+.cell-registry { grid-column: span 6; }
+.cell-stats { grid-column: span 3; }
+.cell-usecase { grid-column: span 3; }
+.cell-activity { grid-column: span 12; }
+
+/* Hero cell */
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-eyebrow .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--uz-accent);
+}
+
+.hero-h1 {
+  font-size: var(--uz-display-xl);
+  line-height: 60px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--uz-accent);
+  font-family: var(--uz-font-sans);
+  max-width: 11ch;
+}
+
+.hero-sub {
+  font-size: var(--uz-subheading);
+  line-height: 24px;
+  color: var(--uz-text-2);
+  font-weight: 400;
+  max-width: 56ch;
+  margin-top: var(--uz-space-md);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: var(--uz-space-lg);
+}
+
+.hero-meta {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+}
+
+/* Code cell */
+.code-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--uz-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.code-body {
+  padding: 18px;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-body-sm);
+  line-height: 22px;
+  color: var(--uz-text-2);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--uz-surface-2);
+}
+
+.code-line {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+}
+
+.code-line .ln {
+  color: var(--uz-text-4);
+  text-align: right;
+  user-select: none;
+  font-family: var(--uz-font-mono);
+}
+
+.code-line .src .kw { color: var(--uz-accent); }
+.code-line .src .cm { color: var(--uz-text-4); }
+.code-line .src .str { color: var(--uz-text-2); }
+
+.code-footer {
+  border-top: 1px solid var(--uz-border);
+  padding: 12px 18px;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-body-sm);
+  color: var(--uz-text-3);
+  background: var(--uz-surface-1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Registry cell */
+.reg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--uz-space-sm);
+}
+
+.reg-title {
+  font-size: var(--uz-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--uz-text-1);
+}
+
+.reg-link {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+  text-decoration: none;
+}
+.reg-link:hover { color: var(--uz-text-1); }
+
+.reg-table { border-top: 1px solid var(--uz-border); }
+.reg-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 1.5fr 90px 12px;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--uz-border);
+  align-items: center;
+}
+.reg-row:last-child { border-bottom: none; }
+
+.reg-num {
+  font-family: var(--uz-font-mono);
+  color: var(--uz-text-4);
+  font-size: var(--uz-body-sm);
+}
+.reg-name { color: var(--uz-text-1); font-weight: 500; font-size: var(--uz-body-sm); }
+.reg-role { color: var(--uz-text-3); font-size: var(--uz-body-sm); }
+.reg-phase {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-3);
+}
+.reg-status {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+.reg-status.active { background: var(--uz-accent); }
+
+/* Stats cell */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uz-space-lg);
+  height: 100%;
+}
+.stat-block { display: flex; flex-direction: column; gap: 2px; }
+.stat-num {
+  font-size: var(--uz-display-md);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--uz-text-1);
+  font-family: var(--uz-font-sans);
+  line-height: 32px;
+}
+
+/* Use case cell */
+.usecase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uz-space-sm);
+  justify-content: space-between;
+  height: 100%;
+}
+.usecase-text {
+  font-size: var(--uz-body);
+  line-height: 22px;
+  color: var(--uz-text-2);
+}
+.usecase-attr {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-caption);
+  color: var(--uz-text-4);
+}
+
+/* Activity cell */
+.activity {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin-top: var(--uz-space-sm);
+}
+
+.activity-item {
+  padding: 0 18px;
+  border-left: 1px solid var(--uz-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.activity-item:first-child { padding-left: 0; border-left: none; }
+
+.activity-hash {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-body-sm);
+  color: var(--uz-text-3);
+}
+.activity-msg {
+  color: var(--uz-text-2);
+  font-size: var(--uz-body-sm);
+  line-height: 18px;
+}
+.activity-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-4);
+  margin-top: 4px;
+}
+
+/* Footer */
+.footer-meta {
+  padding: 16px 24px;
+  border-top: 1px solid var(--uz-border);
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uz-text-4);
+  display: flex;
+  justify-content: space-between;
+  background: var(--uz-bg);
+}
+
+.icon { width: 14px; height: 14px; flex-shrink: 0; }
+.icon-sm { width: 12px; height: 12px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="logo">ulk</span>
+    <nav class="nav">
+      <a href="#">Agents</a>
+      <a href="#">Docs</a>
+      <a href="#">Install</a>
+      <a href="#">GitHub</a>
+    </nav>
+  </div>
+  <div class="topbar-right">
+    <div class="search">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input placeholder="Search agents, docs, commands..." />
+      <kbd>/</kbd>
+    </div>
+    <button class="btn btn-primary">
+      Install
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </button>
+    <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="bento">
+
+  <!-- HERO -->
+  <section class="cell cell-hero">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        <span class="label">v4.1.0 — open-source toolkit</span>
+      </div>
+      <h1 class="hero-h1" style="margin-top: 24px;">80 agents for Claude Code.</h1>
+      <p class="hero-sub">
+        A monorepo of specialized AI agents that orchestrate every phase of development —
+        from diagnostic to deploy. Bruce orchestrates, Godspeed diagnoses, Stark designs,
+        ED-209 audits. One CLI, eighty workflows, zero ceremony.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary">
+          Install
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+        <button class="btn btn-outline">Browse 80 agents</button>
+      </div>
+    </div>
+    <div class="hero-meta">v4.1.0 · macOS · Linux · Windows</div>
+  </section>
+
+  <!-- CODE -->
+  <section class="cell cell-code cell-surface-2">
+    <div class="code-header">
+      <span class="label">install</span>
+      <span class="label" style="color: var(--uz-text-4);">~/dev</span>
+    </div>
+    <div class="code-body">
+      <div class="code-line"><span class="ln">1</span><span class="src"><span class="cm"># Clone & install — 79 agents, 12 skills, 5 plugins</span></span></div>
+      <div class="code-line"><span class="ln">2</span><span class="src"><span class="kw">$</span> git clone github.com/izo/ulk</span></div>
+      <div class="code-line"><span class="ln">3</span><span class="src"><span class="kw">$</span> cd ulk &amp;&amp; ./install.sh <span class="str">--with-vps</span></span></div>
+      <div class="code-line"><span class="ln">4</span><span class="src">&nbsp;</span></div>
+      <div class="code-line"><span class="ln">5</span><span class="src"><span class="cm"># Optional: Figma + accessibility skills</span></span></div>
+      <div class="code-line"><span class="ln">6</span><span class="src"><span class="kw">$</span> ./install.sh <span class="str">--with-figma-mcp</span></span></div>
+      <div class="code-line"><span class="ln">7</span><span class="src">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">--with-a11y-skills</span></span></div>
+      <div class="code-line"><span class="ln">8</span><span class="src">&nbsp;</span></div>
+      <div class="code-line"><span class="ln">9</span><span class="src"><span class="kw">$</span> claude /ulk:bruce</span></div>
+    </div>
+    <div class="code-footer">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="var(--uz-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      <span>79 agents installed in 12.4s</span>
+    </div>
+  </section>
+
+  <!-- REGISTRY -->
+  <section class="cell cell-registry">
+    <div class="reg-header">
+      <h2 class="reg-title">Agent registry · 80 total</h2>
+      <a href="#" class="reg-link">All →</a>
+    </div>
+    <div class="reg-table">
+      <div class="reg-row">
+        <div class="reg-num">00</div>
+        <div class="reg-name">Godspeed</div>
+        <div class="reg-role">Diagnostic — scans stack &amp; classifies</div>
+        <div class="reg-phase">Define</div>
+        <div class="reg-status"></div>
+      </div>
+      <div class="reg-row">
+        <div class="reg-num">01</div>
+        <div class="reg-name">Shuri</div>
+        <div class="reg-role">Docs pipeline — spec + todo Kanban</div>
+        <div class="reg-phase">Define</div>
+        <div class="reg-status"></div>
+      </div>
+      <div class="reg-row">
+        <div class="reg-num">04</div>
+        <div class="reg-name">Task Runner</div>
+        <div class="reg-role">Iterates docs/todo.md tasks</div>
+        <div class="reg-phase">Build</div>
+        <div class="reg-status"></div>
+      </div>
+      <div class="reg-row">
+        <div class="reg-num">25</div>
+        <div class="reg-name">Bruce</div>
+        <div class="reg-role">Orchestrator — primary entry point</div>
+        <div class="reg-phase">Orch.</div>
+        <div class="reg-status active"></div>
+      </div>
+      <div class="reg-row">
+        <div class="reg-num">50</div>
+        <div class="reg-name">Tony</div>
+        <div class="reg-role">Engineer-in-chief — stack + archi</div>
+        <div class="reg-phase">Plan</div>
+        <div class="reg-status"></div>
+      </div>
+      <div class="reg-row">
+        <div class="reg-num">58</div>
+        <div class="reg-name">Stark</div>
+        <div class="reg-role">Designer-in-chief — brief → DS</div>
+        <div class="reg-phase">Plan</div>
+        <div class="reg-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="cell cell-stats">
+    <div class="stats">
+      <div class="stat-block">
+        <span class="label">Agents</span>
+        <span class="stat-num">80</span>
+      </div>
+      <div class="stat-block">
+        <span class="label">Skills bundled</span>
+        <span class="stat-num">12</span>
+      </div>
+      <div class="stat-block">
+        <span class="label">Plugins</span>
+        <span class="stat-num">05</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASE -->
+  <section class="cell cell-usecase">
+    <div class="usecase">
+      <span class="label">Use case</span>
+      <p class="usecase-text">
+        From brief to design system in one session via Stark + Hue. From spec to ship via
+        Bruce, Tony, Task Runner, 2b3.
+      </p>
+      <span class="usecase-attr">— ulk:frontend:stark</span>
+    </div>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section class="cell cell-activity cell-surface-2">
+    <span class="label">Recent activity · main</span>
+    <div class="activity">
+      <div class="activity-item">
+        <span class="activity-hash">2957a53</span>
+        <span class="activity-msg">feat(agents): Stark (58) designer-en-chef + Hue skill</span>
+        <div class="activity-meta">
+          <span>stark · 58</span>
+          <span>2 m ago</span>
+        </div>
+      </div>
+      <div class="activity-item">
+        <span class="activity-hash">800b3f2</span>
+        <span class="activity-msg">Update presentations: CLI, install options, tests</span>
+        <div class="activity-meta">
+          <span>shuri · 01</span>
+          <span>1 h ago</span>
+        </div>
+      </div>
+      <div class="activity-item">
+        <span class="activity-hash">47c441f</span>
+        <span class="activity-msg">docs(presentation): plan éditorial + 6 billets blog + slides</span>
+        <div class="activity-meta">
+          <span>shuri · 01</span>
+          <span>3 h ago</span>
+        </div>
+      </div>
+      <div class="activity-item">
+        <span class="activity-hash">450579e</span>
+        <span class="activity-msg">feat(tests): golden files étendus à 81 agents (ULK-183)</span>
+        <div class="activity-meta">
+          <span>task-runner · 04</span>
+          <span>yesterday</span>
+        </div>
+      </div>
+      <div class="activity-item">
+        <span class="activity-hash">33bf2c6</span>
+        <span class="activity-msg">feat(tests): regression for 10 pivot agents (ULK-181→183)</span>
+        <div class="activity-meta">
+          <span>task-runner · 04</span>
+          <span>2 days ago</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer-meta">
+  <span>preview.html · ulk-zed-orange</span>
+  <span>1440 × 900 · bento dense</span>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  });
+</script>
+
+</body>
+</html>
