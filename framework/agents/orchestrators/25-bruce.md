@@ -549,6 +549,8 @@ Voulez-vous que je lance robocop pour corriger les issues critiques ?
 
 > **Ordre important** : toujours sync local AVANT brigitte. Les docs locales doivent être à jour avant de pousser vers les outils externes.
 
+> **Règle workflow `shuri full`** : si l'utilisateur a lancé `shuri mode=full` (et non un mode standalone), Shuri enchaîne automatiquement 2b3 (checkpoint) en fin de pipeline et suggère `/clear`. Bruce ne doit donc **pas** relancer 2b3 après un `shuri full` — Shuri s'en charge. En revanche, après les modes `spec`/`todo`/`sync` standalone, c'est Bruce qui décide d'appeler 2b3 selon le contexte.
+
 **Étape 1** — Lancer **shuri (01) mode=sync** pour mettre à jour CLAUDE.md, README.md
 
 **Étape 2** — Proposer la synchronisation externe :
