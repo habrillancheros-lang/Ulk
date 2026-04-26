@@ -72,3 +72,39 @@ func TestAllFlagsUnique(t *testing.T) {
 		seen[m.Flag] = true
 	}
 }
+
+func TestUlkSkillPrefixes(t *testing.T) {
+	prefixes := UlkSkillPrefixes()
+	if len(prefixes) == 0 {
+		t.Fatal("expected at least one skill prefix")
+	}
+	// All prefixes must be non-empty strings ending without a wildcard
+	for _, p := range prefixes {
+		if p == "" {
+			t.Error("empty prefix returned")
+		}
+		if p[len(p)-1] == '*' {
+			t.Errorf("prefix %q should not end with *", p)
+		}
+	}
+	// Known prefixes that must be present
+	must := map[string]bool{"figma-": false, "swift-": false, "flutter-": false}
+	for _, p := range prefixes {
+		if _, ok := must[p]; ok {
+			must[p] = true
+		}
+	}
+	for p, found := range must {
+		if !found {
+			t.Errorf("expected prefix %q in UlkSkillPrefixes", p)
+		}
+	}
+	// No duplicates
+	seen := make(map[string]bool, len(prefixes))
+	for _, p := range prefixes {
+		if seen[p] {
+			t.Errorf("duplicate prefix %q", p)
+		}
+		seen[p] = true
+	}
+}

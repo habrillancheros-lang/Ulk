@@ -1,0 +1,287 @@
+package cmd
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"time"
+
+	"github.com/izo/ulk/internal/installer"
+	"github.com/spf13/cobra"
+)
+
+// installFlags holds all parsed flags for `ulk install`.
+type installFlags struct {
+	// module toggles
+	withVPS         bool
+	withTeams       bool
+	withFigmaMCP    bool
+	withAddy        bool
+	withA11y        bool
+	withObsidian    bool
+	withNothing     bool
+	withMemoryLoop  bool
+	withXavier      bool
+	withTelemetry   bool
+	withCWBAppIcon  bool
+	// behaviour
+	dryRun  bool
+	noTUI   bool
+	profile string
+	source  string // override source dir
+}
+
+var installCmd = &cobra.Command{
+	Use:   "install",
+	Short: "Install ulk agents and skills into ~/.claude",
+	Long: `Install copies agents, skills and commands from the ulk source directory
+into ~/.claude. Run without flags to reinstall with the same modules as before.
+Use --with-* flags to enable optional modules.`,
+	RunE: runInstall,
+}
+
+func init() {
+	f := installCmd.Flags()
+	f.Bool("with-vps", false, "Include VPS agents")
+	f.Bool("with-teams", false, "Enable Agent Teams (experimental)")
+	f.Bool("with-figma-mcp", false, "Configure Figma MCP server")
+	f.Bool("with-addy-skills", false, "Install addyosmani community skills")
+	f.Bool("with-a11y-skills", false, "Install accessibility skills (RAWeb/RAAM)")
+	f.Bool("with-obsidian-skills", false, "Install Obsidian skills (kepano)")
+	f.Bool("with-nothing-design", false, "Install Nothing design system skill")
+	f.Bool("with-memory-loop", false, "Install memory loop hooks")
+	f.Bool("with-xavier-hook", false, "Install Xavier context check hook")
+	f.Bool("with-cli-telemetry", false, "Install CLI usage tracking hook")
+	f.Bool("with-cwb-app-icon", false, "Install cwb-app-icon skill (requires OpenAI key)")
+	f.Bool("dry-run", false, "Simulate without writing anything")
+	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
+	f.String("profile", "full", "Skill profile: web|ios|mobile|full")
+	f.String("source", "", "Override source directory (default: auto-detect)")
+	rootCmd.AddCommand(installCmd)
+}
+
+func runInstall(cmd *cobra.Command, _ []string) error {
+	flags, err := parseInstallFlags(cmd)
+	if err != nil {
+		return err
+	}
+
+	sourceDir, err := resolveSourceDir(flags.source)
+	if err != nil {
+		return fmt.Errorf("cannot locate ulk source: %w\nSet ULK_SOURCE or use --source", err)
+	}
+
+	claudeDir, err := resolveClaudeDir()
+	if err != nil {
+		return err
+	}
+
+	// Load existing state or create new one
+	state, isFirstRun := loadOrNewState(flags, claudeDir)
+
+	// Merge --with-* flags into modules (additive: flags only enable, never disable)
+	applyFlags(flags, state)
+	applyProfile(flags.profile, state)
+
+	if flags.dryRun {
+		fmt.Println("[dry-run] ulk install — nothing will be written")
+		printModules(state)
+		return nil
+	}
+
+	if isFirstRun {
+		fmt.Printf("First installation — source: %s\n", sourceDir)
+	} else {
+		fmt.Printf("Reinstalling ulk %s\n", state.Version)
+	}
+
+	// Backup current installation before touching anything
+	rb, err := installer.NewRollback()
+	if err != nil {
+		return fmt.Errorf("rollback init: %w", err)
+	}
+	backup, err := rb.Backup(claudeDir, state.Version)
+	if err != nil {
+		return fmt.Errorf("backup failed: %w", err)
+	}
+	state.Backup = backup
+
+	// Run installer
+	opts := installer.Options{
+		SourceDir: sourceDir,
+		ClaudeDir: claudeDir,
+		Modules:   state.Modules,
+		DryRun:    false,
+		Progress:  printProgress,
+	}
+	result, installErr := installer.New(opts).Run()
+
+	if installErr != nil {
+		fmt.Fprintf(os.Stderr, "\n✗ Installation failed: %v\n", installErr)
+		fmt.Fprintln(os.Stderr, "  Restoring previous state…")
+		if restoreErr := rb.Restore(backup, claudeDir); restoreErr != nil {
+			fmt.Fprintf(os.Stderr, "  ✗ Restore failed: %v\n", restoreErr)
+		} else {
+			fmt.Fprintln(os.Stderr, "  ✓ Previous state restored")
+		}
+		return installErr
+	}
+
+	// Success: update state and persist (last operation)
+	state.UpdatedAt = time.Now().UTC()
+	if isFirstRun {
+		state.InstalledAt = state.UpdatedAt
+	}
+	if err := installer.Save(state); err != nil {
+		return fmt.Errorf("save state: %w", err)
+	}
+
+	// Clean up backup now that state is persisted
+	rb.Cleanup(backup)
+
+	fmt.Printf("\n✓ ulk installed — %d agents · %d skills · %d subagents\n",
+		result.Commands, result.Skills, result.Agents)
+	return nil
+}
+
+// parseInstallFlags reads cobra flags into installFlags.
+func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
+	f := cmd.Flags()
+	var flags installFlags
+	var err error
+	boolFlag := func(name string, dest *bool) {
+		if err != nil {
+			return
+		}
+		*dest, err = f.GetBool(name)
+	}
+	boolFlag("with-vps", &flags.withVPS)
+	boolFlag("with-teams", &flags.withTeams)
+	boolFlag("with-figma-mcp", &flags.withFigmaMCP)
+	boolFlag("with-addy-skills", &flags.withAddy)
+	boolFlag("with-a11y-skills", &flags.withA11y)
+	boolFlag("with-obsidian-skills", &flags.withObsidian)
+	boolFlag("with-nothing-design", &flags.withNothing)
+	boolFlag("with-memory-loop", &flags.withMemoryLoop)
+	boolFlag("with-xavier-hook", &flags.withXavier)
+	boolFlag("with-cli-telemetry", &flags.withTelemetry)
+	boolFlag("with-cwb-app-icon", &flags.withCWBAppIcon)
+	boolFlag("dry-run", &flags.dryRun)
+	boolFlag("no-tui", &flags.noTUI)
+	if err != nil {
+		return flags, err
+	}
+	flags.profile, _ = f.GetString("profile")
+	flags.source, _ = f.GetString("source")
+	return flags, nil
+}
+
+// applyFlags enables modules from --with-* flags (additive only).
+func applyFlags(flags installFlags, state *installer.State) {
+	set := func(key string, v bool) {
+		if v {
+			state.Modules[key] = true
+		}
+	}
+	set("vps", flags.withVPS)
+	set("agent-teams", flags.withTeams)
+	set("figma-mcp", flags.withFigmaMCP)
+	set("addy-skills", flags.withAddy)
+	set("a11y-skills", flags.withA11y)
+	set("obsidian-skills", flags.withObsidian)
+	set("nothing-design", flags.withNothing)
+	set("memory-loop", flags.withMemoryLoop)
+	set("xavier-hook", flags.withXavier)
+	set("cli-telemetry", flags.withTelemetry)
+	set("cwb-app-icon", flags.withCWBAppIcon)
+}
+
+// applyProfile adjusts module defaults based on --profile.
+func applyProfile(profile string, state *installer.State) {
+	switch profile {
+	case "web":
+		state.Modules["swift-skills"] = false
+		state.Modules["flutter-skills"] = false
+	case "ios":
+		state.Modules["swift-skills"] = true
+		state.Modules["flutter-skills"] = false
+	case "mobile":
+		state.Modules["swift-skills"] = true
+		state.Modules["flutter-skills"] = true
+	case "full":
+		state.Modules["figma-skills"] = true
+		state.Modules["swift-skills"] = true
+		state.Modules["flutter-skills"] = true
+	}
+}
+
+func loadOrNewState(flags installFlags, claudeDir string) (*installer.State, bool) {
+	if state, err := installer.Load(); err == nil {
+		return state, false
+	}
+	return installer.NewState(version, claudeDir), true
+}
+
+func resolveClaudeDir() (string, error) {
+	if v := os.Getenv("CLAUDE_DIR"); v != "" {
+		return v, nil
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(home, ".claude"), nil
+}
+
+// resolveSourceDir finds the ulk repo root containing framework/.
+// Priority: explicit flag > ULK_SOURCE env > binary-adjacent > cwd.
+func resolveSourceDir(explicit string) (string, error) {
+	if explicit != "" {
+		return validateSourceDir(explicit)
+	}
+	if v := os.Getenv("ULK_SOURCE"); v != "" {
+		return validateSourceDir(v)
+	}
+	// Walk up from executable location
+	if exe, err := os.Executable(); err == nil {
+		for dir := filepath.Dir(exe); dir != filepath.Dir(dir); dir = filepath.Dir(dir) {
+			if isSourceDir(dir) {
+				return dir, nil
+			}
+		}
+	}
+	// Fallback: cwd (dev usage)
+	cwd, err := os.Getwd()
+	if err != nil {
+		return "", err
+	}
+	return validateSourceDir(cwd)
+}
+
+func validateSourceDir(dir string) (string, error) {
+	if !isSourceDir(dir) {
+		return "", fmt.Errorf("%q does not contain framework/commands", dir)
+	}
+	return dir, nil
+}
+
+func isSourceDir(dir string) bool {
+	_, err := os.Stat(filepath.Join(dir, "framework", "commands"))
+	return err == nil
+}
+
+func printProgress(step, detail string) {
+	fmt.Printf("  %-20s %s\n", step, detail)
+}
+
+func printModules(state *installer.State) {
+	fmt.Println("\nModules:")
+	for _, m := range installer.All {
+		status := "○"
+		if state.Modules[m.Key] {
+			status = "✓"
+		}
+		fmt.Printf("  %s  %-20s %s\n", status, m.Key, m.Description)
+	}
+}
+

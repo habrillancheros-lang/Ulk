@@ -120,6 +120,31 @@ var All = []Module{
 	},
 }
 
+// UlkSkillPrefixes returns the directory prefixes under ~/.claude/skills/ that
+// are managed by ulk (used by `ulk check` to list installed skills).
+func UlkSkillPrefixes() []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, m := range All {
+		for _, g := range m.RemoveGlobs {
+			// Only grab skills/* globs
+			if len(g) < 7 || g[:7] != "skills/" {
+				continue
+			}
+			prefix := g[7:]
+			// Strip trailing glob wildcard
+			if idx := len(prefix) - 1; idx >= 0 && prefix[idx] == '*' {
+				prefix = prefix[:idx]
+			}
+			if prefix != "" && !seen[prefix] {
+				seen[prefix] = true
+				out = append(out, prefix)
+			}
+		}
+	}
+	return out
+}
+
 // ByKey returns the module with the given key, or false if not found.
 func ByKey(key string) (Module, bool) {
 	for _, m := range All {

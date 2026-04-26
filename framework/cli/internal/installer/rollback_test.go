@@ -31,6 +31,23 @@ func newTestRollback(t *testing.T) *Rollback {
 	return &Rollback{BackupRoot: filepath.Join(t.TempDir(), "backups")}
 }
 
+func TestNewRollback(t *testing.T) {
+	tmpHome, cleanup := withTempHome(t)
+	defer cleanup()
+
+	rb, err := NewRollback()
+	if err != nil {
+		t.Fatalf("NewRollback: %v", err)
+	}
+	if rb.BackupRoot == "" {
+		t.Error("BackupRoot should not be empty")
+	}
+	expected := filepath.Join(tmpHome, ".ulk", "backups")
+	if rb.BackupRoot != expected {
+		t.Errorf("BackupRoot: got %q, want %q", rb.BackupRoot, expected)
+	}
+}
+
 func TestBackupCreatesSnapshot(t *testing.T) {
 	claude := buildFakeClaude(t)
 	rb := newTestRollback(t)

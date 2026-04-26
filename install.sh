@@ -29,6 +29,13 @@
 
 set -euo pipefail
 
+# ── Go binary delegation (v5.x) ────────────────────────────────────────────────
+# If the ulk Go binary is installed, delegate all operations to it.
+# This wrapper will be removed in v5.1 once the Go binary is the sole entry point.
+if command -v ulk >/dev/null 2>&1; then
+  exec ulk install "$@"
+fi
+
 # ── Version ────────────────────────────────────────────────────────────────────
 
 REPO="izo/ulk"

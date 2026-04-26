@@ -100,6 +100,32 @@ func TestLoadNotFound(t *testing.T) {
 	}
 }
 
+func TestLoadInvalidJSON(t *testing.T) {
+	tmpHome, cleanup := withTempHome(t)
+	defer cleanup()
+
+	// Write a malformed state file
+	dir := filepath.Join(tmpHome, ".ulk")
+	os.MkdirAll(dir, 0755)
+	os.WriteFile(filepath.Join(dir, "state.json"), []byte("not json{{{"), 0644)
+
+	_, err := Load()
+	if err == nil {
+		t.Error("Load with invalid JSON should return an error")
+	}
+}
+
+func TestSaveFailsWhenUlkDirIsFile(t *testing.T) {
+	tmpHome, cleanup := withTempHome(t)
+	defer cleanup()
+	// Block .ulk directory creation by placing a regular file there
+	os.WriteFile(filepath.Join(tmpHome, ".ulk"), []byte("x"), 0644)
+	s := NewState("5.0.0", "/tmp/.claude")
+	if err := Save(s); err == nil {
+		t.Error("Save should fail when .ulk path is a file")
+	}
+}
+
 func TestStateWithBackup(t *testing.T) {
 	_, cleanup := withTempHome(t)
 	defer cleanup()

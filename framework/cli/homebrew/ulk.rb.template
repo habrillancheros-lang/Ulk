@@ -1,0 +1,36 @@
+# Formula template — updated automatically by goreleaser-homebrew-action on each release
+# Do NOT edit manually; edit .goreleaser.yml instead.
+class Ulk < Formula
+  desc "AI-assisted development toolkit — 80 specialized agents for Claude Code"
+  homepage "https://izo.github.io/ulk/"
+  version "GORELEASER_FILLS_THIS"
+  license "MIT"
+
+  on_macos do
+    if Hardware::CPU.arm?
+      url "GORELEASER_FILLS_THIS_darwin_arm64"
+      sha256 "GORELEASER_FILLS_THIS"
+    else
+      url "GORELEASER_FILLS_THIS_darwin_amd64"
+      sha256 "GORELEASER_FILLS_THIS"
+    end
+  end
+
+  on_linux do
+    if Hardware::CPU.arm?
+      url "GORELEASER_FILLS_THIS_linux_arm64"
+      sha256 "GORELEASER_FILLS_THIS"
+    else
+      url "GORELEASER_FILLS_THIS_linux_amd64"
+      sha256 "GORELEASER_FILLS_THIS"
+    end
+  end
+
+  def install
+    bin.install "ulk"
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/ulk --version")
+  end
+end

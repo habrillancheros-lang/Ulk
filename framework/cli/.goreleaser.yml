@@ -25,8 +25,8 @@ archives:
 checksum:
   name_template: "checksums.txt"
 
-# Homebrew tap publishing (ULK-174) — nécessite goreleaser-pro ou GitHub Action séparée
-# Formule à générer manuellement ou via nfpm pour la v1 OSS
+# Homebrew tap : mis à jour automatiquement par goreleaser-homebrew-action dans release.yml.
+# Prérequis : secret HOMEBREW_TAP_TOKEN (PAT write access → izo/homebrew-tap).
 
 release:
   github:

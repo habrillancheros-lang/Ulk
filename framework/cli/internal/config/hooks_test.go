@@ -173,6 +173,83 @@ func TestMergeAllThreePreservesEach(t *testing.T) {
 	}
 }
 
+// --- error paths ---
+
+func TestMergeHooksMissingSrcFile(t *testing.T) {
+	err := MergeHooks("/does/not/exist/hooks.json", filepath.Join(t.TempDir(), "settings.json"))
+	if err == nil {
+		t.Error("expected error for missing src file")
+	}
+}
+
+func TestMergeHooksInvalidSrcJSON(t *testing.T) {
+	tmp := t.TempDir()
+	src := filepath.Join(tmp, "bad.json")
+	os.WriteFile(src, []byte("not json{{{"), 0644)
+	err := MergeHooks(src, filepath.Join(tmp, "settings.json"))
+	if err == nil {
+		t.Error("expected error for invalid src JSON")
+	}
+}
+
+func TestLoadSettingsInvalidJSON(t *testing.T) {
+	tmp := t.TempDir()
+	settings := filepath.Join(tmp, "settings.json")
+	os.WriteFile(settings, []byte("not json{{{"), 0644)
+	_, err := loadSettings(settings)
+	if err == nil {
+		t.Error("expected error for invalid settings JSON")
+	}
+}
+
+func TestExtractHooksMalformedField(t *testing.T) {
+	// settings has a "hooks" field but with invalid JSON value
+	m := map[string]json.RawMessage{
+		"hooks": json.RawMessage(`[[[invalid`),
+	}
+	hooks := extractHooks(m)
+	if hooks == nil {
+		t.Error("extractHooks should return empty map, not nil")
+	}
+	if len(hooks) != 0 {
+		t.Errorf("extractHooks with malformed field should return empty map, got %d entries", len(hooks))
+	}
+}
+
+func TestMergeHooksInvalidSettingsJSON(t *testing.T) {
+	tmp := t.TempDir()
+	src := filepath.Join(fixturesDir, "cli-telemetry.json")
+	// settings.json exists but has invalid JSON — loadSettings must return error
+	settings := filepath.Join(tmp, "settings.json")
+	os.WriteFile(settings, []byte("not json{{{"), 0644)
+	err := MergeHooks(src, settings)
+	if err == nil {
+		t.Error("expected error when settings.json has invalid JSON")
+	}
+}
+
+func TestLoadSettingsPathIsDirectory(t *testing.T) {
+	tmp := t.TempDir()
+	// Create a directory where settings.json is expected — ReadFile will fail with a non-IsNotExist error
+	dir := filepath.Join(tmp, "settings.json")
+	os.MkdirAll(dir, 0755)
+	_, err := loadSettings(dir)
+	if err == nil {
+		t.Error("expected error when settings path is a directory")
+	}
+}
+
+func TestSaveSettingsParentIsFile(t *testing.T) {
+	tmp := t.TempDir()
+	// Create a regular file where saveSettings expects a directory
+	blocker := filepath.Join(tmp, "not-a-dir")
+	os.WriteFile(blocker, []byte("x"), 0644)
+	err := saveSettings(filepath.Join(blocker, "settings.json"), map[string]json.RawMessage{})
+	if err == nil {
+		t.Error("expected error when parent path is a file, not a directory")
+	}
+}
+
 func TestMergePreservesExistingFields(t *testing.T) {
 	tmp := t.TempDir()
 	settings := filepath.Join(tmp, "settings.json")
