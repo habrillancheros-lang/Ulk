@@ -686,7 +686,7 @@ Réduire les frictions sur projets non-greenfield et améliorer la portabilité 
 
 | Ressource | URL |
 |-----------|-----|
-| Site officiel ulk | https://izo.github.io/ulk/ |
+| Site officiel ulk | https://ulk.regrets.app |
 | Repository GitHub | https://github.com/izo/ulk |
 | Claude Code docs | https://code.claude.com/docs |
 | Agent Teams docs | https://code.claude.com/docs/en/agent-teams |

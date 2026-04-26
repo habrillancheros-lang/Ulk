@@ -55,7 +55,7 @@ Agent phases (frontmatter `phase:`): define · plan · build · verify · review
 
 ## Memory
 
-9 agents with persistent memory via `.claude/agents/` + `memory: local`. Stored in `~/.claude/agent-memory-local/<agent>/`.
+11 agents with persistent memory via `.claude/agents/` + `memory: local`. Stored in `~/.claude/agent-memory-local/<agent>/`.
 
 Orchestrators pass `CONTEXTE PROJET:` blocks to sub-agents (saves 3-10K tokens/agent).
 
@@ -125,6 +125,6 @@ Triggers recommandés : 2b3 daily 18h · godspeed weekly · robocop/ci-guard `ch
 
 - `package.json` at root is for workspaces (packages/*, site) — agents themselves are dependency-free Markdown
 - Agent Teams: experimental, activated via `.claude/settings.local.json`
-- GitHub Pages: https://izo.github.io/ulk/ — auto-deploy on `main` push
+- Site: https://ulk.regrets.app — auto-deploy on `main` push
 - Mastery tips: `framework/agents/_shared/claude-code-mastery.md`
 - Upgrade existing install: `git pull && ./install.sh`

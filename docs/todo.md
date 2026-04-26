@@ -53,15 +53,6 @@ spec: docs/spec.md
 - [x] #ULK-187 [P1] Mode First Run Bruce — Phase -1 : détection MEMORY.md absent → mode restreint 5 agents (godspeed/shuri/task-runner/2b3/robocop) + message accueil ; `bruce unlock` → mode normal ; `first_run: false` persisté après checkpoint 2b3 <!--done:2026-04-26-->
 - [x] #ULK-188 [P1] Commandes verbes métier Bruce — table d'intentions : `budget`→killbill api-budget, `audit code`→vision (05), `audit security`→ed209 (52), `doc`→shuri mode=sync ; Commandes Rapides : 4 nouvelles entrées <!--done:2026-04-26-->
 
-#### Phase D — Portabilité & Communauté
-
-
-#### Phase E — Compatibilité & Conformité
-
-
-#### Phase F — Skills community
-
-
 
 ## Todo
 
