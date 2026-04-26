@@ -65,6 +65,8 @@ cd ulk`}</CodeBlock>
 ./install.sh --with-cli-telemetry   # + CLI usage tracking → ./tools/cli-report.sh
 ./install.sh --with-cwb-app-icon    # + AI app icon generator (SnapAI → native AppIcon iOS/macOS, requires OpenAI key)
 ./install.sh --with-logo-generator-skill # + logo generator (op7418, Gemini API, requires GEMINI_API_KEY)
+./install.sh --with-stitch-mcp      # + configure Stitch MCP server
+./install.sh --with-caveman-skill   # + caveman-compress (token compression, MIT)
 ./install.sh --dry-run              # simulate without writing`}</CodeBlock>
       <p class="u-muted" style="margin-top: var(--space-2);">
         A <strong>shellcheck</strong> pre-commit hook is installed automatically — it lints staged
@@ -85,7 +87,7 @@ cd ulk`}</CodeBlock>
         Confirm the agents are wired up and the CLI helpers can be found.
       </p>
       <CodeBlock language="bash">{`./install.sh --verify
-./tools/check-tools.sh`}</CodeBlock>
+./framework/tools/check-tools.sh`}</CodeBlock>
     </Card>
 
     <Card title="4. INVOKE BRUCE">

@@ -1,7 +1,9 @@
 ---
 /**
  * /docs — documentation landing.
- * Lists every markdown file from the `docs/` collection, grouped by top-level folder.
+ * Allowlist: guides/**, design-system/**, + 4 top-level project docs.
+ * Internal files (todo, spec, audits, reports, _memory, context…) are excluded.
+ * The full collection is still loaded so /docs/[...slug] pages remain accessible.
  */
 import { getCollection } from 'astro:content';
 
@@ -10,6 +12,17 @@ import Divider from '~/components/srcl/Divider.astro';
 import Badge from '~/components/srcl/Badge.astro';
 
 const docs = await getCollection('docs');
+
+const ALLOWED_PREFIXES = ['guides/', 'design-system/'];
+const ALLOWED_ROOT_FILES = new Set([
+  '01-cahier-des-charges.md',
+  '02-doc-technique.md',
+  '04-user-stories.md',
+  '06-architecture.md',
+]);
+
+const isPublic = (id: string) =>
+  ALLOWED_PREFIXES.some((p) => id.startsWith(p)) || ALLOWED_ROOT_FILES.has(id);
 
 const titleFor = (id: string, data: Record<string, unknown>) => {
   if (data.title) return data.title as string;
@@ -23,10 +36,17 @@ const sectionFor = (id: string) => {
   return parts[0];
 };
 
+const sectionLabels: Record<string, string> = {
+  root: 'PROJET',
+  guides: 'GUIDES',
+  'design-system': 'DESIGN SYSTEM',
+};
+
 const items = docs
+  .filter((d) => isPublic(d.id))
   .map((d) => ({
     id: d.id,
-    slug: d.id, // preserve full path incl. subfolders
+    slug: d.id,
     title: titleFor(d.id, d.data),
     description: (d.data.description as string | undefined) ?? '',
     section: sectionFor(d.id),
@@ -45,20 +65,20 @@ const sectionOrder = Object.keys(sections).sort((a, b) => {
 });
 
 const sectionLabel = (s: string) =>
-  s === 'root' ? 'ROOT' : s.toUpperCase().replace(/[-_]/g, ' ');
+  sectionLabels[s] ?? s.toUpperCase().replace(/[-_]/g, ' ');
 ---
 
 <BaseLayout
   title="docs — ulk"
-  description="Browse the full ulk documentation tree."
+  description="Documentation ulk — guides d'utilisation, architecture, design system."
 >
   <section class="u-container-wide">
     <header class="u-stack">
       <p class="u-label">DOCUMENTATION</p>
       <h1 class="u-h1">Docs ({items.length})</h1>
       <p class="u-muted">
-        The full <code>docs/</code> tree of the ulk monorepo. Sourced directly from
-        the Content Collection — no duplication.
+        Documentation du toolkit ulk — guides d'utilisation, architecture,
+        design system. Sourced depuis le monorepo.
       </p>
     </header>
   </section>

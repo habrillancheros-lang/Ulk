@@ -1,7 +1,8 @@
 ---
 /**
- * /use-cases — landing page dédiée aux 35 fiches use cases.
+ * /use-cases — landing page dédiée aux fiches use cases.
  * Source : docs/guides/use-cases/*.md — content collection `docs`.
+ * Card grid + modal (même pattern que /agents).
  */
 import { getCollection } from 'astro:content';
 
@@ -11,7 +12,6 @@ import Badge from '~/components/srcl/Badge.astro';
 
 const all = await getCollection('docs');
 
-// Filtre : uniquement les fiches numérotées dans guides/use-cases/
 const items = all
   .filter((d) => /^guides\/use-cases\/\d{2}-/.test(d.id))
   .map((d) => {
@@ -25,11 +25,11 @@ const items = all
     const phase = (d.data.phase as string | undefined) ?? '';
     const duration = (d.data.duration as string | undefined) ?? '';
     const complexity = (d.data.complexity as string | undefined) ?? '';
-    return { id, slug, num, title, description, agent, phase, duration, complexity };
+    const updated = (d.data.updated as string | undefined) ?? '';
+    return { id, slug, num, title, description, agent, phase, duration, complexity, updated };
   })
   .sort((a, b) => a.num.localeCompare(b.num));
 
-// Regroupement par tranche de 5 pour matcher l'index README (Orchestration, Frontend, Mobile, Docs, Audit, Session, Deploy, Specials, Cloud Routines)
 const sections: Array<{ name: string; range: [number, number] }> = [
   { name: 'Orchestration', range: [1, 3] },
   { name: 'Frontend', range: [4, 10] },
@@ -42,18 +42,25 @@ const sections: Array<{ name: string; range: [number, number] }> = [
   { name: 'Cloud Routines', range: [36, 38] },
 ];
 
-const grouped = sections.map((s) => ({
-  name: s.name,
-  items: items.filter((it) => {
-    const n = parseInt(it.num, 10);
-    return n >= s.range[0] && n <= s.range[1];
-  }),
-}));
+const grouped = sections
+  .map((s) => ({
+    name: s.name,
+    items: items.filter((it) => {
+      const n = parseInt(it.num, 10);
+      return n >= s.range[0] && n <= s.range[1];
+    }),
+  }))
+  .filter((g) => g.items.length > 0);
+
+const shorten = (s: unknown, n = 110) => {
+  const str = (s ?? '').toString().replace(/\s+/g, ' ').trim();
+  return str.length > n ? str.slice(0, n - 1) + '…' : str;
+};
 ---
 
 <BaseLayout
   title="use cases — ulk"
-  description="38 scénarios concrets d'utilisation des agents ulk, regroupés par domaine."
+  description="38 scenarios concrets d'utilisation des agents ulk, regroupes par domaine."
 >
   <section class="u-container-wide">
     <header class="u-stack">
@@ -63,7 +70,7 @@ const grouped = sections.map((s) => ({
         Catalogue exhaustif de scenarios concrets d'utilisation du toolkit. Chaque
         fiche comprend contexte, prerequis, etapes, exemple de sortie, variantes,
         agents enchaines et troubleshooting. Source depuis <code>docs/guides/use-cases/</code>.
-        Inclut les Cloud Routines (sessions autonomes sur infra Anthropic).
+        Cliquez sur une card pour voir les details.
       </p>
     </header>
   </section>
@@ -78,27 +85,131 @@ const grouped = sections.map((s) => ({
           <Badge tone="muted">{section.items.length}</Badge>
         </header>
 
-        <ul class="uc-list">
+        <div class="uc-grid">
           {section.items.map((d) => (
-            <li class="uc-list__item">
-              <a class="uc-list__link" href={`/docs/${d.id}`}>
-                <span class="uc-list__num">{d.num}</span>
-                <span class="uc-list__title">{d.title}</span>
-              </a>
-              <div class="uc-list__meta">
-                {d.agent && <Badge tone="muted">{d.agent}</Badge>}
-                {d.phase && <Badge tone="muted">{d.phase}</Badge>}
-                {d.duration && <Badge tone="muted">{d.duration}</Badge>}
-                {d.complexity && <Badge tone="muted">{d.complexity}</Badge>}
-              </div>
-              {d.description && <p class="uc-list__desc u-muted">{d.description}</p>}
-            </li>
+            <button
+              type="button"
+              class="uc-card"
+              data-num={d.num}
+              data-title={d.title}
+              data-description={d.description}
+              data-agent={d.agent}
+              data-phase={d.phase}
+              data-duration={d.duration}
+              data-complexity={d.complexity}
+              data-updated={d.updated}
+              data-href={`/docs/${d.id}`}
+            >
+              <span class="uc-card__top">
+                <span class="uc-card__num">{d.num}</span>
+                {d.phase && <span class="uc-card__phase">{d.phase}</span>}
+              </span>
+              <span class="uc-card__title">{d.title}</span>
+              <span class="uc-card__desc">{shorten(d.description, 90)}</span>
+              <span class="uc-card__footer">
+                {d.agent && <span class="uc-card__agent">{d.agent}</span>}
+                {d.duration && <span class="uc-card__duration">{d.duration}</span>}
+              </span>
+            </button>
           ))}
-        </ul>
+        </div>
       </section>
     ))
   }
+
+  <dialog class="uc-modal" aria-labelledby="uc-modal-title">
+    <button type="button" class="uc-modal__close" aria-label="Close">×</button>
+
+    <header class="uc-modal__header">
+      <span class="uc-modal__num"></span>
+      <h2 id="uc-modal-title" class="uc-modal__title"></h2>
+    </header>
+
+    <div class="uc-modal__badges">
+      <span class="uc-modal__badge uc-modal__badge--brand" data-field="agent" hidden></span>
+      <span class="uc-modal__badge" data-field="phase" hidden></span>
+      <span class="uc-modal__badge" data-field="duration" hidden></span>
+      <span class="uc-modal__badge uc-modal__badge--success" data-field="complexity" hidden></span>
+    </div>
+
+    <div class="uc-modal__body">
+      <p class="uc-modal__description"></p>
+      <p class="uc-modal__updated u-muted" hidden>
+        <strong>Mis a jour :</strong> <span data-field="updated"></span>
+      </p>
+    </div>
+
+    <footer class="uc-modal__footer">
+      <a class="uc-modal__link" href="">Lire la fiche complete →</a>
+    </footer>
+  </dialog>
 </BaseLayout>
+
+<script>
+  // Module scripts run after DOM parsing (already deferred) — no event wrapper needed.
+  const modal = document.querySelector<HTMLDialogElement>('.uc-modal');
+
+  if (modal) {
+    const closeBtn = modal.querySelector<HTMLButtonElement>('.uc-modal__close')!;
+    const numEl = modal.querySelector<HTMLElement>('.uc-modal__num')!;
+    const titleEl = modal.querySelector<HTMLElement>('.uc-modal__title')!;
+    const descEl = modal.querySelector<HTMLElement>('.uc-modal__description')!;
+    const linkEl = modal.querySelector<HTMLAnchorElement>('.uc-modal__link')!;
+    const updatedWrap = modal.querySelector<HTMLElement>('.uc-modal__updated')!;
+    const updatedEl = modal.querySelector<HTMLElement>('[data-field="updated"]')!;
+    const badgeAgent = modal.querySelector<HTMLElement>('[data-field="agent"]')!;
+    const badgePhase = modal.querySelector<HTMLElement>('[data-field="phase"]')!;
+    const badgeDuration = modal.querySelector<HTMLElement>('[data-field="duration"]')!;
+    const badgeComplexity = modal.querySelector<HTMLElement>('[data-field="complexity"]')!;
+
+    function setBadge(el: HTMLElement, value: string | undefined, prefix = '') {
+      if (value) {
+        el.textContent = prefix ? `${prefix}${value}` : value;
+        el.hidden = false;
+      } else {
+        el.hidden = true;
+      }
+    }
+
+    function openCard(card: HTMLButtonElement) {
+      const d = card.dataset;
+      numEl.textContent = d.num ? `#${d.num}` : '';
+      titleEl.textContent = d.title ?? '';
+      descEl.textContent = d.description ?? '';
+
+      setBadge(badgeAgent, d.agent);
+      setBadge(badgePhase, d.phase, 'phase: ');
+      setBadge(badgeDuration, d.duration, 'duree: ');
+      setBadge(badgeComplexity, d.complexity, 'niveau: ');
+
+      if (d.updated) {
+        updatedEl.textContent = d.updated;
+        updatedWrap.hidden = false;
+      } else {
+        updatedWrap.hidden = true;
+      }
+
+      linkEl.href = d.href ?? '#';
+      modal!.showModal();
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('.uc-card').forEach((card) => {
+      card.addEventListener('click', () => openCard(card));
+    });
+
+    closeBtn.addEventListener('click', () => modal.close());
+
+    modal.addEventListener('click', (e) => {
+      const rect = modal.getBoundingClientRect();
+      const outside =
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom;
+      if (outside) modal.close();
+    });
+  }
+</script>
 
 <style>
   .u-section {
@@ -109,80 +220,254 @@ const grouped = sections.map((s) => ({
     margin-bottom: var(--space-md);
   }
 
-  .uc-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  /* ── Card grid ─────────────────────────────────── */
+  .uc-grid {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 0;
+    border: 1px solid var(--uz-border);
+    border-top: 2px solid var(--uz-accent);
+    background: var(--uz-bg);
   }
 
-  .uc-list__item {
-    padding: var(--space-sm) var(--space-md);
-    border-bottom: 1px solid var(--nd-border);
-    transition: background var(--motion-fast);
+  .uc-card {
+    appearance: none;
+    background: var(--uz-bg);
+    border: none;
+    border-right: 1px solid var(--uz-border);
+    border-bottom: 1px solid var(--uz-border);
+    padding: var(--uz-space-lg);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: var(--uz-space-sm);
+    font-family: inherit;
+    color: inherit;
+    transition: background var(--uz-motion-fast), border-color var(--uz-motion-fast);
+    min-height: 168px;
   }
 
-  .uc-list__item:first-child {
-    border-top: 1px solid var(--nd-border);
+  .uc-card:hover {
+    background: var(--uz-surface-2);
+    border-bottom-color: var(--uz-accent);
   }
 
-  .uc-list__item:hover {
-    background: var(--nd-surface);
+  .uc-card:focus-visible {
+    outline: var(--uz-focus-ring);
+    outline-offset: -2px;
   }
 
-  .uc-list__link {
-    font-family: var(--font-ui);
-    font-size: var(--text-body-sm);
-    color: var(--nd-text-primary);
+  .uc-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--uz-space-sm);
+  }
+
+  .uc-card__num {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-accent);
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  .uc-card__phase {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-text-4);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border: 1px solid var(--uz-border);
+    padding: 1px var(--uz-space-xs);
+  }
+
+  .uc-card__title {
+    font-family: var(--uz-font-sans);
+    font-size: var(--uz-body-sm);
+    font-weight: 600;
+    color: var(--uz-text-1);
+    line-height: 1.35;
+  }
+
+  .uc-card__desc {
+    font-size: var(--uz-caption);
+    color: var(--uz-text-3);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .uc-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--uz-space-sm);
+    margin-top: var(--uz-space-xs);
+  }
+
+  .uc-card__agent {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    color: var(--uz-accent);
+    letter-spacing: 0.04em;
+  }
+
+  .uc-card__duration {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    color: var(--uz-text-4);
+  }
+
+  /* ── Modal ─────────────────────────────────────── */
+  .uc-modal {
+    width: min(560px, 92vw);
+    max-height: 88vh;
+    padding: 0;
+    border: 1px solid var(--uz-border-strong);
+    background: var(--uz-bg);
+    color: var(--uz-text-1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  }
+
+  .uc-modal::backdrop {
+    background: rgba(10, 10, 10, 0.5);
+  }
+
+  .uc-modal__close {
+    position: absolute;
+    top: var(--uz-space-sm);
+    right: var(--uz-space-sm);
+    background: transparent;
+    border: 1px solid var(--uz-border);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--uz-font-mono);
+    font-size: 18px;
+    color: var(--uz-text-3);
+    cursor: pointer;
+    line-height: 1;
+    transition: background var(--uz-motion-fast), border-color var(--uz-motion-fast);
+  }
+
+  .uc-modal__close:hover {
+    background: var(--uz-surface-2);
+    border-color: var(--uz-border-strong);
+    color: var(--uz-text-1);
+  }
+
+  .uc-modal__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uz-space-xs);
+    padding: var(--uz-space-xl);
+    padding-right: calc(var(--uz-space-xl) + 32px);
+    border-bottom: 1px solid var(--uz-border);
+  }
+
+  .uc-modal__num {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-text-4);
+    letter-spacing: 0.06em;
+  }
+
+  .uc-modal__title {
+    font-family: var(--uz-font-sans);
+    font-size: var(--uz-heading);
+    line-height: var(--uz-lh-heading);
+    font-weight: 600;
+    color: var(--uz-text-1);
+    margin: 0;
+  }
+
+  .uc-modal__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uz-space-xs);
+    padding: var(--uz-space-md) var(--uz-space-xl) 0;
+  }
+
+  .uc-modal__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--uz-space-2xs) var(--uz-space-sm);
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--uz-border-strong);
+    background: transparent;
+    color: var(--uz-text-3);
+    white-space: nowrap;
+  }
+
+  .uc-modal__badge--brand {
+    border-color: var(--uz-accent);
+    color: var(--uz-accent);
+  }
+
+  .uc-modal__badge--success {
+    border-color: var(--uz-success);
+    color: var(--uz-success);
+  }
+
+  .uc-modal__body {
+    padding: var(--uz-space-md) var(--uz-space-xl) var(--uz-space-xl);
+  }
+
+  .uc-modal__description {
+    font-family: var(--uz-font-sans);
+    font-size: var(--uz-body);
+    line-height: var(--uz-lh-body);
+    color: var(--uz-text-2);
+    margin: 0;
+  }
+
+  .uc-modal__updated {
+    margin-top: var(--uz-space-md);
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+  }
+
+  .uc-modal__footer {
+    padding: var(--uz-space-md) var(--uz-space-xl);
+    border-top: 1px solid var(--uz-border);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .uc-modal__link {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    color: var(--uz-accent);
     text-decoration: none;
-    font-weight: 500;
-    display: inline-flex;
-    gap: var(--space-sm);
-    align-items: baseline;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: var(--uz-space-sm) var(--uz-space-md);
+    border: 1px solid var(--uz-accent);
+    transition: background var(--uz-motion-fast);
   }
 
-  .uc-list__num {
-    font-family: var(--font-mono);
-    color: var(--nd-text-secondary);
-    font-size: var(--text-label);
-  }
-
-  .uc-list__link:hover {
-    color: var(--nd-interactive);
-  }
-
-  .uc-list__meta {
-    display: inline-flex;
-    gap: var(--space-xs);
-    margin-left: var(--space-sm);
-    vertical-align: middle;
-  }
-
-  .uc-list__desc {
-    margin: var(--space-xs) 0 0;
-    font-size: var(--text-label);
-    color: var(--nd-text-secondary);
-    font-family: var(--font-mono);
-    letter-spacing: 0.02em;
+  .uc-modal__link:hover {
+    background: var(--uz-accent-soft);
+    text-decoration: none;
   }
 
   @media (max-width: 640px) {
-    .uc-list__item {
-      padding: var(--space-sm);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
+    .uc-grid {
+      grid-template-columns: 1fr;
     }
 
-    .uc-list__meta {
-      margin-left: 0;
-      flex-wrap: wrap;
-    }
-
-    .uc-list__link {
-      min-height: 44px;
-      align-items: center;
+    .uc-modal {
+      width: 100vw;
+      max-height: 100vh;
+      height: 100vh;
+      margin: 0;
     }
   }
 </style>

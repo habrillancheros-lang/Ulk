@@ -172,23 +172,22 @@ const shorten = (s: unknown, n = 120) => {
 </BaseLayout>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const modalEl = document.querySelector('.agent-modal') as HTMLDialogElement | null;
-    if (!modalEl) return;
-    const modal: HTMLDialogElement = modalEl;
+  // Module scripts run after DOM parsing (already deferred) — no event wrapper needed.
+  const modal = document.querySelector<HTMLDialogElement>('.agent-modal');
 
-    const closeBtn = modal.querySelector('.agent-modal__close') as HTMLButtonElement;
-    const iconEl = modal.querySelector('.agent-modal__icon') as HTMLElement;
-    const numEl = modal.querySelector('.agent-modal__num') as HTMLElement;
-    const nameEl = modal.querySelector('.agent-modal__name') as HTMLElement;
-    const descEl = modal.querySelector('.agent-modal__description') as HTMLElement;
-    const toolsWrap = modal.querySelector('.agent-modal__tools') as HTMLElement;
-    const toolsEl = modal.querySelector('[data-field="tools"]') as HTMLElement;
-    const linkEl = modal.querySelector('.agent-modal__link') as HTMLAnchorElement;
-    const badgeModel = modal.querySelector('[data-field="model"]') as HTMLElement;
-    const badgePhase = modal.querySelector('[data-field="phase"]') as HTMLElement;
-    const badgeMemory = modal.querySelector('[data-field="memory"]') as HTMLElement;
-    const badgeInvocation = modal.querySelector('[data-field="invocation"]') as HTMLElement;
+  if (modal) {
+    const closeBtn = modal.querySelector<HTMLButtonElement>('.agent-modal__close')!;
+    const iconEl = modal.querySelector<HTMLElement>('.agent-modal__icon')!;
+    const numEl = modal.querySelector<HTMLElement>('.agent-modal__num')!;
+    const nameEl = modal.querySelector<HTMLElement>('.agent-modal__name')!;
+    const descEl = modal.querySelector<HTMLElement>('.agent-modal__description')!;
+    const toolsWrap = modal.querySelector<HTMLElement>('.agent-modal__tools')!;
+    const toolsEl = modal.querySelector<HTMLElement>('[data-field="tools"]')!;
+    const linkEl = modal.querySelector<HTMLAnchorElement>('.agent-modal__link')!;
+    const badgeModel = modal.querySelector<HTMLElement>('[data-field="model"]')!;
+    const badgePhase = modal.querySelector<HTMLElement>('[data-field="phase"]')!;
+    const badgeMemory = modal.querySelector<HTMLElement>('[data-field="memory"]')!;
+    const badgeInvocation = modal.querySelector<HTMLElement>('[data-field="invocation"]')!;
 
     function openCard(card: HTMLButtonElement) {
       const d = card.dataset;
@@ -221,7 +220,7 @@ const shorten = (s: unknown, n = 120) => {
       }
 
       linkEl.href = d.href ?? '#';
-      modal.showModal();
+      modal!.showModal();
     }
 
     document.querySelectorAll<HTMLButtonElement>('.agent-card').forEach((card) => {
@@ -230,17 +229,16 @@ const shorten = (s: unknown, n = 120) => {
 
     closeBtn.addEventListener('click', () => modal.close());
 
-    // Click outside (on ::backdrop) closes the modal
     modal.addEventListener('click', (e) => {
       const rect = modal.getBoundingClientRect();
-      const clickedInside =
-        e.clientX >= rect.left &&
-        e.clientX <= rect.right &&
-        e.clientY >= rect.top &&
-        e.clientY <= rect.bottom;
-      if (!clickedInside) modal.close();
+      const outside =
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom;
+      if (outside) modal.close();
     });
-  });
+  }
 </script>
 
 <style>
