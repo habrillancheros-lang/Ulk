@@ -1,0 +1,34 @@
+version: 2
+
+project_name: ulk
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - main: .
+    binary: ulk
+    ldflags:
+      - -s -w -X github.com/izo/ulk/cmd.version={{.Version}}
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.txt"
+
+# Homebrew tap publishing (ULK-174) — nécessite goreleaser-pro ou GitHub Action séparée
+# Formule à générer manuellement ou via nfpm pour la v1 OSS
+
+release:
+  github:
+    owner: izo
+    name: Ulk
