@@ -1,8 +1,10 @@
 ---
 /**
  * /agents — catalogue of all numbered agents.
- * Card grid grouped by primary phase. Click a card opens a modal with the agent's
- * metadata + link to its full documentation page.
+ * Layout :
+ *   1. "Agents majeurs" — pinned at top (curated list)
+ *   2. Phase grid — DEFINE/PLAN/BUILD/VERIFY/REVIEW/SHIP/ORCHESTRATOR
+ *   3. "Agents VPS" — pinned at bottom (own section)
  */
 import { getCollection } from 'astro:content';
 import { Icon } from 'astro-icon/components';
@@ -31,6 +33,22 @@ const toolsToString = (tools: unknown): string => {
   return '';
 };
 
+const isVps = (id: string) => id.startsWith('vps/');
+
+// Curated list of "major" agents. Order = display order.
+const MAJOR_AGENTS = [
+  'bruce',
+  'godspeed',
+  'shuri',
+  'task-runner',
+  '2b3',
+  'tony',
+  'blackemperor',
+  'sargeras',
+  'robocop',
+  'vision',
+];
+
 const withSlug = agents
   .map((a) => ({
     ...a,
@@ -38,8 +56,18 @@ const withSlug = agents
     primaryPhase: primaryPhase(a.data.phase as string | undefined),
     num: numericPrefix(a.id),
     icon: iconForAgent(a.id, a.data.phase as string | undefined),
+    isVps: isVps(a.id),
   }))
   .sort((a, b) => a.num - b.num);
+
+// Major: lookup by `name` from the agent frontmatter.
+const majors = MAJOR_AGENTS
+  .map((name) => withSlug.find((a) => a.data.name === name))
+  .filter((a): a is NonNullable<typeof a> => !!a);
+
+// Phase grid: every non-VPS agent that is NOT in majors.
+const majorIds = new Set(majors.map((a) => a.id));
+const nonVpsAgents = withSlug.filter((a) => !a.isVps && !majorIds.has(a.id));
 
 const phaseOrder = [
   'define',
@@ -55,9 +83,12 @@ const phaseOrder = [
 const byPhase: Record<string, typeof withSlug> = Object.fromEntries(
   phaseOrder.map((p) => [p, [] as typeof withSlug]),
 );
-for (const a of withSlug) {
+for (const a of nonVpsAgents) {
   (byPhase[a.primaryPhase] ?? byPhase.unclassified).push(a);
 }
+
+// VPS: own section at the bottom.
+const vpsAgents = withSlug.filter((a) => a.isVps);
 
 const phaseLabels: Record<string, string> = {
   define: 'DEFINE — cadrage, ideation, spec',
@@ -74,6 +105,8 @@ const shorten = (s: unknown, n = 120) => {
   const str = (s ?? '').toString().replace(/\s+/g, ' ').trim();
   return str.length > n ? str.slice(0, n - 1) + '…' : str;
 };
+
+type AgentCard = (typeof withSlug)[number];
 ---
 
 <BaseLayout
@@ -85,7 +118,7 @@ const shorten = (s: unknown, n = 120) => {
       <p class="u-label">CATALOGUE</p>
       <h1 class="u-h1">Agents ({agents.length})</h1>
       <p class="u-muted">
-        Every numbered agent in <code>agents/</code>, grouped by lifecycle phase.
+        Every numbered agent in <code>agents/</code>. Majors first, then by lifecycle phase, VPS at the bottom.
         Click a card to open agent details.
       </p>
     </header>
@@ -93,6 +126,44 @@ const shorten = (s: unknown, n = 120) => {
 
   <Divider />
 
+  {/* ── Majeurs ─────────────────────────────────────────── */}
+  <section class="u-container-wide u-phase u-phase--major">
+    <header class="u-cluster u-phase__header">
+      <h2 class="u-label u-label--accent">★ AGENTS MAJEURS — colonne vertébrale ulk</h2>
+      <Badge tone="muted">{majors.length} agents</Badge>
+    </header>
+
+    <div class="agent-grid">
+      {majors.map((a: AgentCard) => (
+        <button
+          type="button"
+          class="agent-card agent-card--major"
+          data-name={a.data.name ?? a.id}
+          data-num={a.num.toString().padStart(2, '0')}
+          data-model={(a.data.model as string | undefined) ?? '—'}
+          data-phase={a.primaryPhase}
+          data-memory={(a.data.memory as string | undefined) ?? ''}
+          data-invocation={(a.data.invocation as string | undefined) ?? ''}
+          data-description={(a.data.description ?? '').toString()}
+          data-tools={toolsToString(a.data.tools)}
+          data-icon={a.icon}
+          data-href={`/agents/${a.slug}`}
+        >
+          <span class="agent-card__top">
+            <Icon name={a.icon} class="agent-card__icon" aria-hidden="true" />
+            <span class="agent-card__num">{a.num.toString().padStart(2, '0')}</span>
+          </span>
+          <span class="agent-card__name">{a.data.name ?? a.id}</span>
+          <span class="agent-card__desc">{shorten(a.data.description, 90)}</span>
+          <span class="agent-card__footer">
+            <span class="agent-card__model">{(a.data.model as string | undefined) ?? '—'}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  {/* ── Phase grid (everything except majors and VPS) ────── */}
   {
     phaseOrder.map((phase) => {
       const list = byPhase[phase];
@@ -106,7 +177,7 @@ const shorten = (s: unknown, n = 120) => {
           </header>
 
           <div class="agent-grid">
-            {list.map((a) => (
+            {list.map((a: AgentCard) => (
               <button
                 type="button"
                 class="agent-card"
@@ -137,6 +208,48 @@ const shorten = (s: unknown, n = 120) => {
       );
     })
   }
+
+  {/* ── VPS section (bottom, opt-in via --with-vps) ──────── */}
+  {vpsAgents.length > 0 && (
+    <section class="u-container-wide u-phase u-phase--vps">
+      <header class="u-cluster u-phase__header">
+        <h2 class="u-label u-label--vps">⚙ AGENTS VPS — opt-in via <code>./install.sh --with-vps</code></h2>
+        <Badge tone="muted">{vpsAgents.length} agents</Badge>
+      </header>
+      <p class="u-muted u-vps__intro">
+        Agents dédiés à l'administration de serveur (audit, sécurité, réseau, Docker, déploiement, monitoring, backups, incidents, migration, compliance…). Non installés par défaut — activer avec <code>--with-vps</code>.
+      </p>
+
+      <div class="agent-grid">
+        {vpsAgents.map((a: AgentCard) => (
+          <button
+            type="button"
+            class="agent-card agent-card--vps"
+            data-name={a.data.name ?? a.id}
+            data-num={a.num.toString().padStart(2, '0')}
+            data-model={(a.data.model as string | undefined) ?? '—'}
+            data-phase={a.primaryPhase}
+            data-memory={(a.data.memory as string | undefined) ?? ''}
+            data-invocation={(a.data.invocation as string | undefined) ?? ''}
+            data-description={(a.data.description ?? '').toString()}
+            data-tools={toolsToString(a.data.tools)}
+            data-icon={a.icon}
+            data-href={`/agents/${a.slug}`}
+          >
+            <span class="agent-card__top">
+              <Icon name={a.icon} class="agent-card__icon" aria-hidden="true" />
+              <span class="agent-card__num">{a.num.toString().padStart(2, '0')}</span>
+            </span>
+            <span class="agent-card__name">{a.data.name ?? a.id}</span>
+            <span class="agent-card__desc">{shorten(a.data.description, 90)}</span>
+            <span class="agent-card__footer">
+              <span class="agent-card__model">{(a.data.model as string | undefined) ?? '—'}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </section>
+  )}
 
   <dialog class="agent-modal" aria-labelledby="modal-title">
     <button type="button" class="agent-modal__close" aria-label="Close">×</button>
@@ -250,6 +363,29 @@ const shorten = (s: unknown, n = 120) => {
     margin-bottom: var(--space-md);
   }
 
+  .u-label--accent {
+    color: var(--uz-accent);
+  }
+
+  .u-label--vps {
+    color: var(--uz-text-3);
+  }
+
+  .u-vps__intro {
+    margin-block: var(--uz-space-md) var(--uz-space-lg);
+    max-width: 720px;
+  }
+
+  .u-phase--major .agent-grid {
+    border-top-width: 3px;
+  }
+
+  .u-phase--vps {
+    margin-top: var(--uz-space-2xl);
+    padding-top: var(--uz-space-xl);
+    border-top: 1px dashed var(--uz-border);
+  }
+
   /* ── Card grid ─────────────────────────────────── */
   .agent-grid {
     display: grid;
@@ -278,9 +414,21 @@ const shorten = (s: unknown, n = 120) => {
     min-height: 144px;
   }
 
+  .agent-card--major {
+    background: var(--uz-surface-1, var(--uz-bg));
+  }
+
+  .agent-card--vps {
+    opacity: 0.85;
+  }
+
   .agent-card:hover {
     background: var(--uz-surface-2);
     border-bottom-color: var(--uz-accent);
+  }
+
+  .agent-card--major:hover {
+    opacity: 1;
   }
 
   .agent-card:focus-visible {
@@ -509,5 +657,3 @@ const shorten = (s: unknown, n = 120) => {
     }
   }
 </style>
-</content>
-</invoke>

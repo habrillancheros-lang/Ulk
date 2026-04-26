@@ -45,10 +45,10 @@ Prompt: "Read [agent.file] then follow its instructions.
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:a11y-auditor` | sonnet | 🔍review | Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le co... |
-| `/ulk:agathe` | sonnet | 🔍review | Agathe Vuachet — DA · Graphic designer · UI · UX · Print. Garante du design s... |
+| `/ulk:agathe` | sonnet | 🔍review | Agathe — DA · Graphic designer · UI · UX · Print. Garante du design system, d... |
 | `/ulk:alex` | **opus** | 🔍review | Alex — Conseiller-auditeur musitech. Audite et conseille sur les projets à l'... |
 | `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité + greffe de modules entre projets. mode=audit (défa... |
-| `/ulk:astride` | sonnet | 💡define | Astride Framery — consultante en coaching stratégique, dialogue social, analy... |
+| `/ulk:astride` | sonnet | 💡define | Astride — consultante en coaching stratégique, dialogue social, analyse de ge... |
 | `/ulk:claude-md-optimizer [split|audit|optimize]` | sonnet | 🔍review | Audite et optimise le CLAUDE.md d'un projet. Trois modes — audit (scoring A-F... |
 | `/ulk:cutkiller` | sonnet | 🔍review | Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub A... |
 | `/ulk:ed209` | **opus** | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |

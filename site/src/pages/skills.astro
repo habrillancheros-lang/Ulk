@@ -1,0 +1,307 @@
+---
+/**
+ * /skills — catalogue des skills bundlées et opt-in.
+ * Référence : .claude/rules/install-reference.md
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Badge from '~/components/srcl/Badge.astro';
+import Divider from '~/components/srcl/Divider.astro';
+
+type SkillRow = {
+  name: string;
+  invocation?: string;
+  desc: string;
+  source?: string;
+};
+
+type SkillGroup = {
+  id: string;
+  title: string;
+  intro: string;
+  install: string;
+  optIn: boolean;
+  count: number;
+  rows: SkillRow[];
+};
+
+const groups: SkillGroup[] = [
+  {
+    id: 'figma',
+    title: 'Figma — design → code',
+    intro: 'Skills officielles Figma, bundlées. Lecture de fichiers Figma, extraction de tokens, génération de code, mapping Code Connect.',
+    install: 'Bundlée par défaut',
+    optIn: false,
+    count: 7,
+    rows: [
+      { name: 'figma-use', invocation: '/figma-use', desc: 'Extraction de design tokens depuis un fichier Figma' },
+      { name: 'figma-implement-design', invocation: '/figma-implement-design [url]', desc: 'Du Figma au code (handoff vers Brique)' },
+      { name: 'figma-generate-design', desc: 'Générer une mockup Figma à partir d\'une direction validée' },
+      { name: 'figma-generate-library', desc: 'Générer une bibliothèque de composants Figma' },
+      { name: 'figma-create-design-system-rules', desc: 'Poser les règles d\'un design system Figma' },
+      { name: 'figma-code-connect', invocation: '/figma-code-connect', desc: 'Mapping Figma ↔ composants code' },
+      { name: 'figma-create-new-file', invocation: '/figma-create-new-file [type] [nom]', desc: 'Créer un fichier Figma vide d\'un type donné' },
+    ],
+  },
+  {
+    id: 'swift',
+    title: 'Swift — iOS / macOS',
+    intro: 'Skills Swift bundlées. SwiftUI, SwiftData, Concurrency, Testing, Accessibilité, Architecture, Sécurité.',
+    install: 'Bundlée par défaut',
+    optIn: false,
+    count: 7,
+    rows: [
+      { name: 'swiftui-pro', desc: 'SwiftUI moderne — animations, layout, performance' },
+      { name: 'swiftdata-pro', desc: 'SwiftData — modèle, requêtes, migrations' },
+      { name: 'swift-concurrency-pro', desc: 'async/await, actors, structured concurrency' },
+      { name: 'swift-testing-pro', desc: 'Swift Testing framework + XCTest legacy' },
+      { name: 'ios-accessibility', desc: 'VoiceOver, Dynamic Type, contraste — WCAG mobile' },
+      { name: 'swift-architecture', desc: 'MVVM, Coordinators, Composable Architecture' },
+      { name: 'swift-security', desc: 'Keychain, App Transport Security, code signing' },
+    ],
+  },
+  {
+    id: 'flutter',
+    title: 'Flutter',
+    intro: 'Skills Flutter bundlées. Tests + sécurité OWASP Mobile.',
+    install: 'Bundlée par défaut',
+    optIn: false,
+    count: 2,
+    rows: [
+      { name: 'flutter-tester', desc: 'Widget tests, golden tests, integration tests' },
+      { name: 'owasp-mobile-security', desc: 'OWASP Mobile Top 10 appliqué Flutter' },
+    ],
+  },
+  {
+    id: 'context',
+    title: 'Contexte & qualité — analyse de session',
+    intro: 'Audits du contexte de la session Claude Code. Score de santé, détection du token waste, diagrammes d\'architecture.',
+    install: 'Bundlée par défaut',
+    optIn: false,
+    count: 2,
+    rows: [
+      { name: 'context-audit', invocation: '/context-audit', desc: 'Health score 0-100 — détecte MCP inutiles, CLAUDE.md bloaté, skills surdimensionnées' },
+      { name: 'architecture-diagram', invocation: '/architecture-diagram', desc: 'Diagrammes HTML+SVG self-contained, $0, 100% local (Cocoon-AI, MIT)' },
+    ],
+  },
+  {
+    id: 'design-opt',
+    title: 'Design (opt-in)',
+    intro: 'Skills design optionnelles, à activer explicitement à l\'install.',
+    install: '--with-hue-skill · --with-nothing-design · --with-logo-generator-skill · --with-cwb-app-icon',
+    optIn: true,
+    count: 4,
+    rows: [
+      { name: 'hue', invocation: '/hue', desc: 'Génère un design language complet (tokens + composants + previews) à partir d\'une marque, URL ou screenshots — utilisé par Stark (58)' },
+      { name: 'nothing-design', desc: 'Référence Nothing design system (dominikmartn, MIT)' },
+      { name: 'logo-generator', invocation: '/logo-generator', desc: 'Logos SVG+PNG via Google Gemini API (~$0.01-0.05/image, requiert GEMINI_API_KEY)' },
+      { name: 'cwb-app-icon', invocation: '/cwb-app-icon', desc: 'AppIcon.appiconset natif iOS/macOS via SnapAI (~$0.04/img, iOS 26 Liquid Glass)' },
+    ],
+  },
+  {
+    id: 'a11y-opt',
+    title: 'Accessibilité (opt-in)',
+    intro: 'Skills accessibilité (RAWeb / RAAM) — référentiels français.',
+    install: '--with-a11y-skills',
+    optIn: true,
+    count: 4,
+    rows: [
+      { name: 'raweb-audit', desc: 'Audit RAWeb — référentiel d\'accessibilité web français' },
+      { name: 'raweb-code', desc: 'Implémentation RAWeb dans le code' },
+      { name: 'raam-audit', desc: 'Audit RAAM — accessibilité mobile français' },
+      { name: 'raam-code', desc: 'Implémentation RAAM dans le code' },
+    ],
+  },
+  {
+    id: 'obsidian-opt',
+    title: 'Obsidian (opt-in)',
+    intro: 'Skills Obsidian — kepano, vault knowledge management.',
+    install: '--with-obsidian-skills',
+    optIn: true,
+    count: 2,
+    rows: [
+      { name: 'kepano-defuddle', desc: 'Outil de capture web vers Obsidian (kepano)' },
+      { name: 'kepano-obsidian-markdown', desc: 'Markdown discipline Obsidian-compatible' },
+    ],
+  },
+  {
+    id: 'addy-opt',
+    title: 'Addy Osmani (opt-in)',
+    intro: 'Skills d\'Addy Osmani — performance web, optimisation.',
+    install: '--with-addy-skills',
+    optIn: true,
+    count: 0,
+    rows: [
+      { name: 'addy-skills', desc: 'Voir le contenu sur le repo upstream' },
+    ],
+  },
+];
+
+const totalBundled = groups.filter((g) => !g.optIn).reduce((n, g) => n + g.count, 0);
+const totalOptIn = groups.filter((g) => g.optIn).reduce((n, g) => n + g.count, 0);
+---
+
+<BaseLayout
+  title="skills — ulk"
+  description="Skills Claude Code bundlées avec ulk + skills opt-in (design, a11y, Obsidian, performance)."
+>
+  <section class="u-container-wide">
+    <header class="u-stack">
+      <p class="u-label">CATALOGUE</p>
+      <h1 class="u-h1">Skills</h1>
+      <p class="u-muted">
+        Skills Claude Code embarquées par ulk. Les bundlées s'installent automatiquement (<code>./install.sh</code>),
+        les opt-in nécessitent un flag explicite. Toutes vivent sous <code>~/.claude/skills/</code>.
+      </p>
+      <p class="u-muted">
+        Référence install : <code>.claude/rules/install-reference.md</code> · Protocoles : <code>framework/agents/_shared/figma-protocol.md</code>
+      </p>
+      <div class="skill-stats">
+        <Badge tone="muted">{totalBundled} bundlées</Badge>
+        <Badge tone="muted">{totalOptIn} opt-in</Badge>
+      </div>
+    </header>
+  </section>
+
+  <Divider />
+
+  {groups.map((group) => (
+    <section class="u-container-wide skill-group" id={group.id}>
+      <header class="u-cluster skill-group__header">
+        <h2 class="u-label">{group.title}</h2>
+        <Badge tone="muted">{group.count} skill{group.count > 1 ? 's' : ''}</Badge>
+        {group.optIn && <Badge tone="warn">opt-in</Badge>}
+      </header>
+      <p class="u-muted skill-group__intro">{group.intro}</p>
+      <p class="skill-group__install">
+        <span class="skill-group__install-label">install :</span>
+        <code>{group.install}</code>
+      </p>
+
+      <table class="skill-table">
+        <thead>
+          <tr>
+            <th>Skill</th>
+            <th>Invocation</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {group.rows.map((row) => (
+            <tr>
+              <td><code>{row.name}</code></td>
+              <td>{row.invocation ? <code>{row.invocation}</code> : <span class="u-muted">—</span>}</td>
+              <td>{row.desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+
+  <section class="u-container-wide skill-footer">
+    <h2 class="u-label">Comment activer une skill opt-in ?</h2>
+    <pre class="skill-codeblock"><code>{`./install.sh --with-hue-skill --with-logo-generator-skill --with-a11y-skills`}</code></pre>
+    <p class="u-muted">
+      Plusieurs flags peuvent être combinés. La liste complète des flags <code>--with-*</code> se trouve dans
+      <a href="/install"><code>/install</code></a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .skill-stats {
+    display: flex;
+    gap: var(--uz-space-xs);
+    margin-top: var(--uz-space-sm);
+  }
+
+  .skill-group {
+    margin-block: var(--uz-space-2xl);
+  }
+
+  .skill-group__header {
+    margin-bottom: var(--uz-space-sm);
+    gap: var(--uz-space-sm);
+  }
+
+  .skill-group__intro {
+    margin-bottom: var(--uz-space-sm);
+    max-width: 720px;
+  }
+
+  .skill-group__install {
+    margin-bottom: var(--uz-space-md);
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-body-sm);
+    color: var(--uz-text-3);
+  }
+
+  .skill-group__install-label {
+    color: var(--uz-text-4);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-right: var(--uz-space-xs);
+  }
+
+  .skill-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-body-sm);
+    border: 1px solid var(--uz-border);
+    border-top: 2px solid var(--uz-accent);
+  }
+
+  .skill-table th,
+  .skill-table td {
+    text-align: left;
+    padding: var(--uz-space-sm) var(--uz-space-md);
+    border-bottom: 1px solid var(--uz-border);
+    vertical-align: top;
+  }
+
+  .skill-table th {
+    background: var(--uz-surface-2);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: var(--uz-label);
+    color: var(--uz-text-2);
+  }
+
+  .skill-table td:first-child {
+    width: 22%;
+    color: var(--uz-accent);
+  }
+
+  .skill-table td:nth-child(2) {
+    width: 26%;
+    color: var(--uz-text-3);
+  }
+
+  .skill-footer {
+    margin-block: var(--uz-space-2xl);
+    padding-top: var(--uz-space-xl);
+    border-top: 1px dashed var(--uz-border);
+  }
+
+  .skill-codeblock {
+    background: var(--uz-surface-2);
+    border: 1px solid var(--uz-border);
+    padding: var(--uz-space-md);
+    overflow-x: auto;
+    margin-block: var(--uz-space-md);
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-body-sm);
+  }
+
+  @media (max-width: 640px) {
+    .skill-table {
+      font-size: var(--uz-caption);
+    }
+    .skill-table th,
+    .skill-table td {
+      padding: var(--uz-space-xs) var(--uz-space-sm);
+    }
+  }
+</style>
