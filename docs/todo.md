@@ -12,8 +12,8 @@ spec: docs/spec.md
 
 ### Recherche Apple
 
-- [ ] #APPLE-001 [P2] Vérifier l'opportunité d'utiliser Apple Vision framework — https://developer.apple.com/documentation/vision #research #apple #effort-S
-- [ ] #APPLE-002 [P2] Vérifier l'opportunité d'utiliser Apple FoundationModels framework — https://developer.apple.com/documentation/FoundationModels #research #apple #effort-S
+- [ ] #APPLE-001 [P2] Intégrer Apple Vision framework — wrapper Swift pour Wails (ULK-178+) : OCR screenshots Figma, analyse a11y dashboard → voir `docs/research/apple-frameworks-spike.md` #apple #macos #effort-M
+- [ ] #APPLE-002 [P2] Intégrer Apple FoundationModels dans l'app Wails — appel Swift natif (sans subprocess apfel) pour micro-tâches in-app → voir `docs/research/apple-frameworks-spike.md` #apple #macos #effort-S
 
 ### Epic : Refonte CLI Go (v5.x)
 
@@ -73,6 +73,8 @@ spec: docs/spec.md
 
 
 ## Done
+
+### Recherche Apple
 
 ### Epic : Refonte CLI Go (v5.x) — Phase D/E
 - [x] #ULK-189 [P2] Guide portabilité Cursor/Aider/Codex — `docs/guides/portability.md` : matrice 5 agents pivots, snippets Cursor/Aider/Codex, table frontmatter #docs #oss #effort-M <!--done:2026-04-26-->
