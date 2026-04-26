@@ -8,6 +8,7 @@ on:
       - 'framework/cheatheet/**'
       - 'framework/tools/**'
       - 'framework/tests/**'
+      - 'framework/cli/**'
       - '.github/workflows/**'
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - 'framework/cheatheet/**'
       - 'framework/tools/**'
       - 'framework/tests/**'
+      - 'framework/cli/**'
       - '.github/workflows/**'
 
 concurrency:
@@ -81,3 +83,28 @@ jobs:
 
       - name: Test install.sh (bats)
         run: bats framework/tests/install.bats
+
+  test-go:
+    name: Go CLI (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: framework/cli/go.mod
+          cache-dependency-path: framework/cli/go.sum
+
+      - name: Test
+        working-directory: framework/cli
+        run: go test -race -count=1 ./...
+
+      - name: Build
+        working-directory: framework/cli
+        run: go build -o /dev/null ./cmd/ulk

@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -26,10 +27,11 @@ type installFlags struct {
 	withTelemetry   bool
 	withCWBAppIcon  bool
 	// behaviour
-	dryRun  bool
-	noTUI   bool
-	profile string
-	source  string // override source dir
+	dryRun    bool
+	noTUI     bool
+	auditOnly bool
+	profile   string
+	source    string // override source dir
 }
 
 var installCmd = &cobra.Command{
@@ -56,6 +58,7 @@ func init() {
 	f.Bool("with-cwb-app-icon", false, "Install cwb-app-icon skill (requires OpenAI key)")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
+	f.Bool("audit-only", false, "Report what would change, write JSON to .ulk-reports/, no install")
 	f.String("profile", "full", "Skill profile: web|ios|mobile|full")
 	f.String("source", "", "Override source directory (default: auto-detect)")
 	rootCmd.AddCommand(installCmd)
@@ -95,6 +98,10 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 		} else {
 			state.Modules = result.Modules
 		}
+	}
+
+	if flags.auditOnly {
+		return runAuditReport(state, sourceDir, claudeDir, isFirstRun)
 	}
 
 	if flags.dryRun {
@@ -182,6 +189,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-cwb-app-icon", &flags.withCWBAppIcon)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
+	boolFlag("audit-only", &flags.auditOnly)
 	if err != nil {
 		return flags, err
 	}
@@ -297,5 +305,63 @@ func printModules(state *installer.State) {
 		}
 		fmt.Printf("  %s  %-20s %s\n", status, m.Key, m.Description)
 	}
+}
+
+// runAuditReport writes a pre-installation audit JSON to .ulk-reports/ without
+// touching ~/.claude. Useful for CI dry-runs and governance checks.
+func runAuditReport(state *installer.State, sourceDir, claudeDir string, isFirstRun bool) error {
+	type moduleEntry struct {
+		Key         string `json:"key"`
+		Description string `json:"description"`
+		Enabled     bool   `json:"enabled"`
+	}
+	type report struct {
+		GeneratedAt string        `json:"generatedAt"`
+		Version     string        `json:"version"`
+		SourceDir   string        `json:"sourceDir"`
+		ClaudeDir   string        `json:"claudeDir"`
+		IsFirstRun  bool          `json:"isFirstRun"`
+		Modules     []moduleEntry `json:"modules"`
+	}
+
+	modules := make([]moduleEntry, 0, len(installer.All))
+	enabled := 0
+	for _, m := range installer.All {
+		on := state.Modules[m.Key]
+		if on {
+			enabled++
+		}
+		modules = append(modules, moduleEntry{Key: m.Key, Description: m.Description, Enabled: on})
+	}
+
+	now := time.Now().UTC()
+	r := report{
+		GeneratedAt: now.Format(time.RFC3339),
+		Version:     state.Version,
+		SourceDir:   sourceDir,
+		ClaudeDir:   claudeDir,
+		IsFirstRun:  isFirstRun,
+		Modules:     modules,
+	}
+
+	if err := os.MkdirAll(".ulk-reports", 0o755); err != nil {
+		return fmt.Errorf("create .ulk-reports: %w", err)
+	}
+	stamp := now.Format("2006-01-02T150405Z")
+	outPath := filepath.Join(".ulk-reports", "audit-"+stamp+".json")
+	data, err := json.MarshalIndent(r, "", "  ")
+	if err != nil {
+		return fmt.Errorf("marshal report: %w", err)
+	}
+	if err := os.WriteFile(outPath, data, 0o644); err != nil {
+		return fmt.Errorf("write report: %w", err)
+	}
+
+	fmt.Printf("[audit-only] %s\n", outPath)
+	fmt.Printf("  source   : %s\n", sourceDir)
+	fmt.Printf("  claude   : %s\n", claudeDir)
+	fmt.Printf("  first run: %v\n", isFirstRun)
+	fmt.Printf("  modules  : %d/%d enabled\n", enabled, len(modules))
+	return nil
 }
 

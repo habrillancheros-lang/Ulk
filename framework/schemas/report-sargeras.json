@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/izo/ulk/schemas/report-sargeras.json",
+  "title": "SargerasReport",
+  "description": "Output report of the Sargeras (45) 10-axis code audit agent",
+  "type": "object",
+  "required": ["agent", "date", "project", "globalScore", "axes"],
+  "properties": {
+    "agent": {
+      "const": "sargeras",
+      "description": "Agent identifier"
+    },
+    "version": {
+      "type": "string",
+      "description": "Sargeras agent version"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Audit date (YYYY-MM-DD)"
+    },
+    "commit": {
+      "type": "string",
+      "description": "Git commit SHA at time of audit"
+    },
+    "project": {
+      "type": "string",
+      "description": "Project name"
+    },
+    "stack": {
+      "type": "object",
+      "description": "Detected technology stack",
+      "properties": {
+        "lang":      { "type": "string" },
+        "framework": { "type": "string" },
+        "orm":       { "type": "string" },
+        "css":       { "type": "string" },
+        "deploy":    { "type": "string" },
+        "testRunner":{ "type": "string" },
+        "monorepo":  { "type": "string" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "description": "Project size metrics",
+      "properties": {
+        "files": { "type": "integer" },
+        "lines": { "type": "integer" }
+      }
+    },
+    "globalScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Weighted average score across all applicable axes"
+    },
+    "axes": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "One entry per audit axis, in order",
+      "items": {
+        "type": "object",
+        "required": ["index", "name"],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "name": {
+            "type": "string",
+            "description": "Axis name (e.g. 'Architecture & Structure')"
+          },
+          "score": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 10,
+            "description": "Score 0-10, or null if N/A"
+          },
+          "na": {
+            "type": "boolean",
+            "default": false,
+            "description": "True when axis does not apply (e.g. Design System on a CLI)"
+          },
+          "critiques": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of critical issues on this axis"
+          },
+          "warnings": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of warnings on this axis"
+          }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "description": "All findings across axes",
+      "items": {
+        "type": "object",
+        "required": ["axis", "priority", "title"],
+        "properties": {
+          "axis": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Axis index this issue belongs to"
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2", "P3"],
+            "description": "P0=blocker, P1=important, P2=nice-to-have, P3=minor"
+          },
+          "title": { "type": "string" },
+          "file": {
+            "type": "string",
+            "description": "Relative file path with optional line range (path/file.ts:L10-L25)"
+          },
+          "description": { "type": "string" },
+          "recommendation": { "type": "string" }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "description": "Top-level action items (max 10)",
+      "items": { "type": "string" },
+      "maxItems": 10
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

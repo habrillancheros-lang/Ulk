@@ -71,16 +71,19 @@ spec: docs/spec.md
 
 ## In Progress
 
-- [ ] #ULK-189 [P2] Guide portabilité Cursor/Aider/Codex #docs #oss #effort-M
-- [ ] #ULK-190 [P2] Template contribution "agent en 5 min" #oss #community #effort-S
-- [ ] #ULK-191 [P2] Flag `--audit-only` dans install.sh #install #ux #effort-M
-- [ ] #ULK-192 [P2] CI matrix multiplateforme #ci #oss #effort-S
-- [ ] #ULK-193 [P2] Schémas JSON rapports structurés #quality #schemas #effort-M
+## Done (ajouts récents)
 
 ## Blocked
 
 
 ## Done
+
+### Epic : Refonte CLI Go (v5.x) — Phase D/E
+- [x] #ULK-189 [P2] Guide portabilité Cursor/Aider/Codex — `docs/guides/portability.md` : matrice 5 agents pivots, snippets Cursor/Aider/Codex, table frontmatter #docs #oss #effort-M <!--done:2026-04-26-->
+- [x] #ULK-190 [P2] Template contribution "agent en 5 min" — `CONTRIBUTING.md` reécrit + `.github/ISSUE_TEMPLATE/new-agent.md` ; checklist 8 items, frontmatter minimal, 5 étapes #oss #community #effort-S <!--done:2026-04-26-->
+- [x] #ULK-191 [P2] Flag `--audit-only` dans install.sh — `cmd/install.go` : flag cobra + `runAuditReport()`, JSON vers `.ulk-reports/audit-<ts>.json` ; install.sh délègue via Go wrapper #install #ux #effort-M <!--done:2026-04-26-->
+- [x] #ULK-192 [P2] CI matrix multiplateforme — `test.yml` : job `test-go` matrix `[ubuntu-latest, macos-latest]`, `-race`, build check ; paths trigger `framework/cli/**` #ci #oss #effort-S <!--done:2026-04-26-->
+- [x] #ULK-193 [P2] Schémas JSON rapports structurés — `framework/schemas/report-sargeras.json` (10 axes, score/null N/A, issues P0-P3) + `report-ed209.json` (findings CRITIQUE→INFO, CVSS, CWE, OWASP, verdict) #quality #schemas #effort-M <!--done:2026-04-26-->
 
 ### Epic : Skills Community (Phase F)
 - [x] #ULK-194 [P2] Intégrer logo-generator-skill (op7418) — opt-in `--with-logo-generator-skill` ; Gemini API (~$0.01-0.05/run) ; hooks remplacés : Stark (58) au lieu de brique/agamotto ; MIT ; OWNERSHIP.md + CLAUDE.md mis à jour #skills #community #effort-S <!--done:2026-04-26-->

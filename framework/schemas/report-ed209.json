@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/izo/ulk/schemas/report-ed209.json",
+  "title": "ED209Report",
+  "description": "Output report of the ED-209 (52) security audit agent",
+  "type": "object",
+  "required": ["agent", "date", "project", "verdict", "findings", "summary"],
+  "properties": {
+    "agent": {
+      "const": "ed209",
+      "description": "Agent identifier"
+    },
+    "version": {
+      "type": "string",
+      "description": "ED-209 agent version"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Audit date (YYYY-MM-DD)"
+    },
+    "commit": {
+      "type": "string",
+      "description": "Git commit SHA at time of audit"
+    },
+    "project": {
+      "type": "string",
+      "description": "Project name"
+    },
+    "stack": {
+      "type": "object",
+      "description": "Detected technology stack",
+      "properties": {
+        "lang":      { "type": "string" },
+        "framework": { "type": "string" },
+        "orm":       { "type": "string" },
+        "auth":      { "type": "string" },
+        "deploy":    { "type": "string" }
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "CONDITIONAL_PASS"],
+      "description": "Overall security verdict"
+    },
+    "findings": {
+      "type": "array",
+      "description": "All security findings, ordered by severity",
+      "items": {
+        "type": "object",
+        "required": ["severity", "title", "axis", "description"],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": ["CRITIQUE", "HAUTE", "MOYENNE", "BASSE", "INFO"],
+            "description": "Finding severity level"
+          },
+          "title": {
+            "type": "string",
+            "description": "Short finding title"
+          },
+          "axis": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Security axis index (1=Secrets, 2=Injection, 3=Auth, 4=Access Control, 5=Crypto, 6=Dependencies, 7=Config, 8=CORS/Headers, 9=Rate limiting, 10=Supply chain)"
+          },
+          "axisName": {
+            "type": "string",
+            "description": "Human-readable axis name"
+          },
+          "files": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Affected file paths with optional line references (path/file.ts:L42-L58)"
+          },
+          "description": {
+            "type": "string",
+            "description": "Technical description of the vulnerability"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "Code snippet or command that reproduces the issue"
+          },
+          "impact": {
+            "type": "string",
+            "description": "What an attacker can concretely do"
+          },
+          "remediation": {
+            "type": "string",
+            "description": "Fixed code or precise remediation steps"
+          },
+          "cwe": {
+            "type": "string",
+            "pattern": "^CWE-[0-9]+$",
+            "description": "CWE identifier (e.g. CWE-89)"
+          },
+          "owasp": {
+            "type": "string",
+            "description": "OWASP Top 10 category (e.g. A03:2021 – Injection)"
+          },
+          "cvss": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10,
+            "description": "CVSS v3.1 base score (optional)"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["critique", "haute", "moyenne", "basse", "info"],
+      "description": "Finding counts by severity",
+      "properties": {
+        "critique": { "type": "integer", "minimum": 0 },
+        "haute":    { "type": "integer", "minimum": 0 },
+        "moyenne":  { "type": "integer", "minimum": 0 },
+        "basse":    { "type": "integer", "minimum": 0 },
+        "info":     { "type": "integer", "minimum": 0 }
+      }
+    },
+    "axes": {
+      "type": "array",
+      "description": "Per-axis status summary",
+      "items": {
+        "type": "object",
+        "required": ["index", "name", "findingCount"],
+        "properties": {
+          "index":        { "type": "integer", "minimum": 1, "maximum": 10 },
+          "name":         { "type": "string" },
+          "findingCount": { "type": "integer", "minimum": 0 },
+          "maxSeverity": {
+            "type": ["string", "null"],
+            "enum": ["CRITIQUE", "HAUTE", "MOYENNE", "BASSE", "INFO", null]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["red", "orange", "yellow", "green"],
+            "description": "Traffic-light status derived from maxSeverity"
+          }
+        }
+      }
+    },
+    "topRemediations": {
+      "type": "array",
+      "description": "Top 3 priority actions",
+      "items": { "type": "string" },
+      "maxItems": 3
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
