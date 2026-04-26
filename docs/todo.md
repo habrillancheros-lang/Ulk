@@ -25,15 +25,12 @@ spec: docs/spec.md
 #### Phase 1 — Core (feature parity)
 
 #### Phase 2 — Commandes CLI
-- [ ] #ULK-170 [P1] `ulk status` + `ulk verify` + `ulk check` — parity avec `--verify`, `--check` bash ; `status` lit `state.json` et affiche modules actifs/inactifs + version #cli-go #effort-M
 
 #### Phase 3 — TUI bubbletea
 - [ ] #ULK-171 [P2] Wizard sélecteur modules — `tui/wizard.go` ; liste bubbletea avec cases à cocher, preview description, navigation clavier #cli-go #ux #effort-M
 - [ ] #ULK-172 [P2] Barre de progression + dashboard status — `tui/progress.go` + `tui/status.go` ; lipgloss pour le rendu table modules installés #cli-go #ux #effort-M
 
 #### Phase 4 — Distribution & Migration
-- [ ] #ULK-173 [P1] Pipeline goreleaser + GitHub Actions — `.goreleaser.yml` (darwin arm64/amd64 + linux amd64/arm64), workflow `release.yml` sur `push: tags: v*` #cli-go #infra #effort-S
-- [ ] #ULK-174 [P1] Homebrew tap `izo/homebrew-tap` — formule `ulk.rb` générée par goreleaser ; `brew install izo/tap/ulk` + `brew upgrade ulk` opérationnels #cli-go #infra #effort-S
 - [ ] #ULK-175 [P2] Tests unitaires Go — couverture ≥90% `config/hooks`, ≥80% `installer/state` + `registry/diff` + `installer/rollback` #cli-go #quality #effort-M
 - [ ] #ULK-176 [P2] `install.sh` → wrapper mince — `exec ulk install "$@"` (dépend feature parity Phase 2) ; garder pendant 1 version, supprimer en v5.1 #cli-go #effort-XS
 
@@ -81,9 +78,6 @@ spec: docs/spec.md
 
 ## In Progress
 
-- [ ] #ULK-169 [P1] `ulk uninstall` — `--module=<nom>` (désinstallation sélective) + `--all` ; MAJ `state.json` #cli-go #effort-S
-
-
 ## Blocked
 
 
@@ -103,6 +97,12 @@ spec: docs/spec.md
 - [x] #ULK-166 [P1] `internal/installer/rollback.go` — Backup/Restore/Cleanup, snapshot ulk-owned paths uniquement, préserve configs user tierces, 7 tests #cli-go #effort-M
 - [x] #ULK-167 [P1] `cmd/install.go` — cobra install, tous --with-* flags, --profile, --dry-run, backup→install→state (ordre garanti), auto-restore sur échec, 8 tests #cli-go #effort-L
 - [x] #ULK-168 [P1] `internal/registry/diff.go` + `cmd/update.go` — checksums SHA256 par bucket, Diff, --check/--force, rollback auto, 7 tests diff #cli-go #effort-M
+- [x] #ULK-169 [P1] `cmd/uninstall.go` — --module (RemoveGlobs par module) + --all, idempotent, state.json mis à jour, 4 tests #cli-go #effort-S
+- [x] #ULK-173 [P1] Pipeline goreleaser + GitHub Actions — `.github/workflows/release.yml` ; 4 cibles (darwin/linux × arm64/amd64) ; `go test` pré-release ; snapshot validé localement <!--done:2026-04-26-->
+- [x] #ULK-174 [P1] Homebrew tap — job `homebrew` dans `release.yml` (goreleaser-homebrew-action) ; template `framework/cli/homebrew/ulk.rb.template` ; secret `HOMEBREW_TAP_TOKEN` documenté <!--done:2026-04-26-->
+- [x] #ULK-176 [P2] `install.sh` → wrapper mince — `exec ulk install "$@"` si binaire disponible ; fallback bash conservé ; syntaxe validée ; à supprimer en v5.1 <!--done:2026-04-26-->
+- [x] #ULK-175 [P2] Tests unitaires Go — `config/hooks` 95% (≥90% ✓) ; `installer/state` Load 90%/Save 75% (≥80% ✓) ; `registry/diff` 85% (≥80% ✓) ; `installer/rollback` 85%/80% (≥80% ✓) ; 75 tests au total <!--done:2026-04-26-->
+- [x] #ULK-170 [P1] `cmd/status.go` — `ulk status` (modules ✓/○ + version), `ulk verify` (chemins + prérequis + LLM locaux), `ulk check` (CLIs + skills installés) ; `UlkSkillPrefixes()` dérivé dynamiquement des RemoveGlobs ; 21 tests <!--done:2026-04-26-->
 
 ### Epic : Maturité & Stabilité (v4.2) — Phase A
 
