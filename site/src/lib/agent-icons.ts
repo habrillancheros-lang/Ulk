@@ -127,6 +127,8 @@ const byKey: Record<string, string> = {
   killbill: 'currency-dollar',
   xavier: 'user-identification',
   ed209: 'security',
+  alex: 'music',                              // 23 ans en festival, conseiller-auditeur musitech
+  agathe: 'text-creation',                    // DA — typo, mise en page, design system
 };
 
 /** Lifecycle-phase fallback icons. */
