@@ -25,7 +25,6 @@ spec: docs/spec.md
 #### Phase 1 — Core (feature parity)
 
 #### Phase 2 — Commandes CLI
-- [ ] #ULK-167 [P1] `ulk install` — feature parity complète (tous les `--with-*`, `--profile`, `--dry-run`, `--no-tui`) + écriture `state.json` en dernier #cli-go #effort-L
 - [ ] #ULK-168 [P1] `ulk update` — `internal/registry/diff.go` checksums SHA256 ; `--check` (dry) + update sélectif ; affiche diff avant confirmation #cli-go #effort-M
 - [ ] #ULK-169 [P1] `ulk uninstall` — `--module=<nom>` (désinstallation sélective) + `--all` ; MAJ `state.json` #cli-go #effort-S
 - [ ] #ULK-170 [P1] `ulk status` + `ulk verify` + `ulk check` — parity avec `--verify`, `--check` bash ; `status` lit `state.json` et affiche modules actifs/inactifs + version #cli-go #effort-M
@@ -83,6 +82,8 @@ spec: docs/spec.md
 ## Todo
 
 ## In Progress
+
+- [ ] #ULK-167 [P1] `ulk install` — feature parity complète (tous les `--with-*`, `--profile`, `--dry-run`, `--no-tui`) + écriture `state.json` en dernier #cli-go #effort-L
 
 
 ## Blocked
