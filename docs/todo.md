@@ -83,6 +83,11 @@ spec: docs/spec.md
 - [ ] #ULK-192 [P2] CI matrix multiplateforme — `test.yml` : ajout jobs `ubuntu-latest` + `windows-latest` (bash subset) ; badge "Tested on Linux/macOS/Windows" dans README #ci #oss #effort-S
 - [ ] #ULK-193 [P2] Schémas JSON rapports structurés — `framework/schemas/report-sargeras.json` + `framework/schemas/report-ed209.json` ; validation `ajv` post-run ; agents génèrent JSON + markdown en parallèle ; repositionne ulk comme "guide auditable à structure reproductible" #quality #schemas #effort-M
 
+#### Phase F — Skills community
+
+- [ ] #ULK-194 [P2] Intégrer logo-generator-skill (op7418) — https://github.com/op7418/logo-generator-skill ; bundle opt-in `--with-logo-generator-skill` ; copier dans `framework/community-skills/logo-generator/` puis installer sous `~/.claude/skills/logo-generator/` ; documenter source/licence/version dans SKILL.md ; mention dans CLAUDE.md section "Community Skills" ; hint d'invocation depuis brique/agamotto si pertinent #skills #community #effort-S
+- [ ] #ULK-195 [P2] Intégrer architecture-diagram-generator (Cocoon-AI) — https://github.com/Cocoon-AI/architecture-diagram-generator ; bundle opt-in `--with-architecture-diagram-skill` ; copier dans `framework/community-skills/architecture-diagram/` puis installer sous `~/.claude/skills/architecture-diagram/` ; documenter source/licence/version dans SKILL.md ; mention dans CLAUDE.md section "Community Skills" ; hint d'invocation depuis shuri (01) / strange (16) pour génération de diagrammes d'architecture #skills #community #docs #effort-S
+
 
 ## Todo
 
