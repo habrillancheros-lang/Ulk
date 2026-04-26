@@ -10,6 +10,7 @@
 #   --with-a11y-skills  Install Luxembourg accessibility skills (RAWeb/RAAM)
 #   --with-nothing-design Install Nothing design system skill
 #   --with-hue-skill    Install Hue design language generator (dominikmartn)
+#   --with-logo-generator-skill Install logo generator skill via Gemini API (op7418, requiert GEMINI_API_KEY)
 #   --with-memory-loop  Install memory loop hooks
 #   --with-xavier-hook  Install Xavier context check hook (SessionStart, 0 tokens)
 #   --with-claude-design-skills Enable Claude Design export support (beta)
@@ -76,6 +77,7 @@ OPT_STITCH_MCP=false
 OPT_CAVEMAN=false
 OPT_CLI_TELEMETRY=false
 OPT_CWB_APP_ICON=false
+OPT_LOGO_GENERATOR=false
 OPT_DRY=false
 OPT_NO_INTERACTIVE=false
 OPT_WIZARD_DONE=false
@@ -97,6 +99,7 @@ while [ $# -gt 0 ]; do
     --with-stitch-mcp)          OPT_STITCH_MCP=true ;;
     --with-caveman-skill)        OPT_CAVEMAN=true ;;
     --with-cwb-app-icon)         OPT_CWB_APP_ICON=true ;;
+    --with-logo-generator-skill) OPT_LOGO_GENERATOR=true ;;
     --with-cli-telemetry)        OPT_CLI_TELEMETRY=true ;;
     --profile)
       shift
@@ -373,7 +376,7 @@ cmd_wizard() {
 
   # ── Step 2 : Module selection ─────────────────────────────────────────────────
   _wizard_steps 2
-  printf "  ${D}Inclus par défaut : Figma (7) · Swift (7) · Flutter (2) · context-audit${NC}\n\n"
+  printf "  ${D}Inclus par défaut : Figma (7) · Swift (7) · Flutter (2) · context-audit · architecture-diagram${NC}\n\n"
 
   local figma_label="Figma MCP         Configurer le serveur MCP Figma"
   [ "$figma_configured" = true ] && figma_label="${figma_label} (déjà configuré)"
@@ -391,6 +394,7 @@ cmd_wizard() {
     "Memory loop       Hooks mémoire cross-session (Obsidian-compatible)" \
     "Nothing design    Système de design minimaliste · dominikmartn" \
     "Hue               Générateur de design language · dominikmartn" \
+    "Logo generator    SVG+PNG logos via Gemini API · op7418 (requiert GEMINI_API_KEY)" \
     "Addy skills       Web performance · Core Web Vitals · addyosmani" \
     "A11y skills       Accessibilité RAWeb/RAAM (Luxembourg)" \
     "Obsidian skills   Markdown + defuddle · kepano")" || {
@@ -405,6 +409,7 @@ cmd_wizard() {
   echo "$CHOICES" | grep -q "^Memory"         && OPT_MEMORY=true
   echo "$CHOICES" | grep -q "^Nothing design" && OPT_NOTHING=true
   echo "$CHOICES" | grep -q "^Hue"           && OPT_HUE=true
+  echo "$CHOICES" | grep -q "^Logo"          && OPT_LOGO_GENERATOR=true
   echo "$CHOICES" | grep -q "^Addy"           && OPT_ADDY=true
   echo "$CHOICES" | grep -q "^A11y"           && OPT_A11Y=true
   echo "$CHOICES" | grep -q "^Obsidian"       && OPT_OBSIDIAN=true
@@ -413,7 +418,7 @@ cmd_wizard() {
 
   # ── Résumé avant install ──────────────────────────────────────────────────────
   _wizard_steps 3
-  local skills_v="Figma(7) · Swift(7) · Flutter(2) · context-audit"
+  local skills_v="Figma(7) · Swift(7) · Flutter(2) · context-audit · arch-diagram"
   [ "$OPT_ADDY" = true ]     && skills_v="${skills_v} · Addy"
   [ "$OPT_A11Y" = true ]     && skills_v="${skills_v} · A11y"
   [ "$OPT_OBSIDIAN" = true ] && skills_v="${skills_v} · Obsidian"
@@ -636,6 +641,10 @@ cmd_install() {
   # Source: community-skills/context-audit/ — health score + token-waste analysis for Claude Code setups
   _install_context_audit_skill
 
+  # Architecture diagram skill (Cocoon-AI) — bundled by default, zero cost, no API
+  # Source: community-skills/architecture-diagram/ — vendored from github.com/Cocoon-AI/architecture-diagram-generator (MIT)
+  _install_architecture_diagram_skill
+
   # Figma MCP skills (officiel Figma)
   # Source: community-skills/figma/ — vendored from github.com/figma/mcp-server-guide (Figma Terms)
   _install_figma_skills
@@ -698,6 +707,12 @@ cmd_install() {
     _install_caveman_skill
   fi
 
+  # Logo generator skill (op7418) — Gemini API, opt-in (coût API)
+  # Source: community-skills/logo-generator/ — vendored from github.com/op7418/logo-generator-skill (MIT)
+  if [ "$OPT_LOGO_GENERATOR" = true ]; then
+    _install_logo_generator_skill
+  fi
+
   # cwb-app-icon skill (Code with Beto) — native Apple adaptation
   # Source: community-skills/cwb-app-icon/ — MIT licence, crédits Beto (codewithbeto.dev)
   if [ "$OPT_CWB_APP_ICON" = true ]; then
@@ -746,6 +761,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"✓|Swift skills|SwiftUI · SwiftData · Concurrency · Testing · A11y…"
     tbl="$tbl"$'\n'"✓|Flutter skills|Flutter Tester · OWASP Security"
     tbl="$tbl"$'\n'"✓|context-audit|/context-audit — health score 0-100"
+    tbl="$tbl"$'\n'"✓|arch-diagram|/architecture-diagram — HTML+SVG, \$0, no API"
     tbl="$tbl"$'\n'"$([ "$OPT_FIGMA_MCP" = true ]  && echo "✓|Figma MCP|configuré"   || echo "○|Figma MCP|--with-figma-mcp")"
     tbl="$tbl"$'\n'"$([ "$OPT_STITCH_MCP" = true ] && echo "✓|Stitch MCP|configuré"  || echo "○|Stitch MCP|--with-stitch-mcp")"
     tbl="$tbl"$'\n'"$([ "$OPT_VPS" = true ] && echo "✓|VPS agents|inclus" || echo "○|VPS agents|--with-vps")"
@@ -753,6 +769,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_A11Y" = true ] && echo "✓|A11y skills|RAWeb + RAAM" || echo "○|A11y skills|--with-a11y-skills")"
     tbl="$tbl"$'\n'"$([ "$OPT_NOTHING" = true ] && echo "✓|Nothing design|inclus" || echo "○|Nothing design|--with-nothing-design")"
     tbl="$tbl"$'\n'"$([ "$OPT_HUE" = true ] && echo "✓|Hue|design language generator" || echo "○|Hue|--with-hue-skill")"
+    tbl="$tbl"$'\n'"$([ "$OPT_LOGO_GENERATOR" = true ] && echo "✓|logo-generator|SVG+PNG logos via Gemini API" || echo "○|logo-generator|--with-logo-generator-skill")"
     tbl="$tbl"$'\n'"$([ "$OPT_OBSIDIAN" = true ] && echo "✓|Obsidian skills|obsidian-markdown + defuddle" || echo "○|Obsidian skills|--with-obsidian-skills")"
     tbl="$tbl"$'\n'"$([ "$OPT_MEMORY" = true ] && echo "✓|Memory loop|hooks installés" || echo "○|Memory loop|--with-memory-loop")"
     tbl="$tbl"$'\n'"$([ "$OPT_XAVIER" = true ] && echo "✓|Xavier hook|SessionStart context check" || echo "○|Xavier hook|--with-xavier-hook")"
@@ -783,6 +800,7 @@ cmd_install() {
       printf "  ${OK}  Flutter skills  Testing · OWASP Security\n" || \
       printf "  ${WARN}  Flutter skills  ${D}skipped (profile: %s)${NC}\n" "$OPT_PROFILE"
     printf "  ${OK}  context-audit   /context-audit — health score 0-100\n"
+    printf "  ${OK}  arch-diagram    /architecture-diagram — HTML+SVG, \$0, no API\n"
     [ "$OPT_FIGMA_MCP" = true ] \
       && printf "  ${OK}  Figma MCP       configuré\n" \
       || printf "  ${WARN}  Figma MCP       ${D}--with-figma-mcp${NC}\n"
@@ -799,6 +817,7 @@ cmd_install() {
     [ "$OPT_XAVIER" = true ] && printf "  ${OK}  Xavier hook     SessionStart context check\n" || printf "  ${WARN}  Xavier hook     ${D}--with-xavier-hook${NC}\n"
     [ "$OPT_CLI_TELEMETRY" = true ] && printf "  ${OK}  CLI telemetry   hook installé → ./tools/cli-report.sh\n" || printf "  ${WARN}  CLI telemetry   ${D}--with-cli-telemetry${NC}\n"
     [ "$OPT_CWB_APP_ICON" = true ] && printf "  ${OK}  cwb-app-icon    SnapAI → native AppIcon (iOS/macOS)\n" || printf "  ${WARN}  cwb-app-icon    ${D}--with-cwb-app-icon${NC}\n"
+    [ "$OPT_LOGO_GENERATOR" = true ] && printf "  ${OK}  logo-generator  SVG+PNG logos via Gemini API\n" || printf "  ${WARN}  logo-generator  ${D}--with-logo-generator-skill${NC}\n"
     if command -v apfel >/dev/null 2>&1 || command -v ollama >/dev/null 2>&1; then
       printf "  ${OK}  LLM local       micro-tasks, 0 Claude tokens\n"
     else

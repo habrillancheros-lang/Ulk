@@ -92,6 +92,26 @@ Quand le trigger se produit, ouvrir une issue GitHub ulk et assigner le responsa
 | Trigger | Nouvelle version SnapAI · Nouvel API iOS Liquid Glass · WWDC icon guidelines |
 | Fréquence estimée | ~1x/an |
 
+### Architecture Diagram (1 skill)
+| Champ | Valeur |
+|-------|--------|
+| Dossier | `community-skills/architecture-diagram/` |
+| Source | [Cocoon-AI/architecture-diagram-generator](https://github.com/Cocoon-AI/architecture-diagram-generator) |
+| Licence | MIT |
+| Responsable | **@izo** (mainteneur ulk) |
+| Trigger | Mises à jour du template HTML/SVG · Nouveaux exemples de diagrammes |
+| Fréquence estimée | Rarement (SKILL.md stable, output text-only) |
+
+### Logo Generator (1 skill)
+| Champ | Valeur |
+|-------|--------|
+| Dossier | `community-skills/logo-generator/` |
+| Source | [op7418/logo-generator-skill](https://github.com/op7418/logo-generator-skill) |
+| Licence | MIT (déclarée README, pas de fichier LICENSE physique) |
+| Responsable | **@izo** (mainteneur ulk) |
+| Trigger | Nouvelle version Gemini API · Nouveaux modèles image Google · Breaking changes google-genai SDK |
+| Fréquence estimée | ~1-2x/an · Repo actif (dernière MAJ avril 2026) |
+
 ### Context Audit (1 skill)
 | Champ | Valeur |
 |-------|--------|
@@ -136,8 +156,10 @@ Comparer avec la version source actuelle pour détecter une skill obsolète :
 | Swift (7) | ✅ Oui | **Incohérence reconnue** — devrait être opt-in via `--profile ios` (ULK-081) |
 | Flutter (2) | ✅ Oui | **Incohérence reconnue** — devrait être opt-in via `--profile mobile` (ULK-081) |
 | context-audit (1) | ✅ Oui | Utile à tous les profils |
+| architecture-diagram (1) | ✅ Oui | $0, zero-dep, utile à tous les profils (docs, reverse-doc, spec) |
 | A11y RAWeb/RAAM (4) | ❌ Opt-in | Correct — standards géographiquement spécifiques (Luxembourg) · WCAG généraliste couvert autrement |
 | Nothing design (1) | ❌ Opt-in | Correct — très niche |
 | Obsidian (2) | ❌ Opt-in | Correct — use-case spécifique |
+| logo-generator (1) | ❌ Opt-in | Correct — coût API Gemini, clé requise (même modèle que cwb-app-icon) |
 
 **Action** : ULK-081 (`--profile web|ios|mobile|full`) résoudra l'incohérence Swift/Flutter. Les a11y skills restent opt-in — elles sont géographiquement spécifiques et ne doivent pas être imposées.

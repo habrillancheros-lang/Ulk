@@ -23,10 +23,6 @@ spec: docs/spec.md
 #### Phase 0 — Spike & Setup
 
 #### Phase 1 — Core (feature parity)
-- [ ] #ULK-162 [P1] `internal/installer/state.go` — r/w `~/.ulk/state.json` (schema complet : version, modules, checksums, backup) ; tests unitaires #cli-go #effort-S
-- [ ] #ULK-163 [P1] `internal/config/hooks.go` — merge JSON hooks/settings (remplace heredoc Python dans `skills.sh`) ; tests avec fixtures des 3 cas déjà patchés #cli-go #effort-M
-- [ ] #ULK-164 [P1] `internal/installer/modules.go` — définition des 14 modules (remplace 109 `OPT_*` bash) avec métadonnées (label, description, dépendances) #cli-go #effort-S
-- [ ] #ULK-165 [P1] `internal/installer/installer.go` — logique de copie agents/skills/commands + subagents `.claude/agents/` ; parity complète avec `cmd_install()` bash #cli-go #effort-L
 - [ ] #ULK-166 [P1] `internal/installer/rollback.go` — backup `~/.ulk/backups/<version>/` pré-install + restore automatique si erreur en cours de copie #cli-go #effort-M
 
 #### Phase 2 — Commandes CLI
@@ -83,14 +79,9 @@ spec: docs/spec.md
 
 #### Phase F — Skills community
 
-- [ ] #ULK-194 [P2] Intégrer logo-generator-skill (op7418) — https://github.com/op7418/logo-generator-skill ; bundle opt-in `--with-logo-generator-skill` ; copier dans `framework/community-skills/logo-generator/` puis installer sous `~/.claude/skills/logo-generator/` ; documenter source/licence/version dans SKILL.md ; mention dans CLAUDE.md section "Community Skills" ; hint d'invocation depuis brique/agamotto si pertinent #skills #community #effort-S
-- [ ] #ULK-195 [P2] Intégrer architecture-diagram-generator (Cocoon-AI) — https://github.com/Cocoon-AI/architecture-diagram-generator ; bundle opt-in `--with-architecture-diagram-skill` ; copier dans `framework/community-skills/architecture-diagram/` puis installer sous `~/.claude/skills/architecture-diagram/` ; documenter source/licence/version dans SKILL.md ; mention dans CLAUDE.md section "Community Skills" ; hint d'invocation depuis shuri (01) / strange (16) pour génération de diagrammes d'architecture #skills #community #docs #effort-S
 
 
 ## Todo
-
-- [ ] #ULK-160 [P0] Spike goreleaser — valider chaîne build → GitHub Release → homebrew-tap sur un Hello World Go avant de porter la logique ; 1 journée max #cli-go #infra #effort-S
-- [ ] #ULK-161 [P0] Init module Go — `framework/cli/`, `go.mod`, cobra root, Makefile (`make build`, `make test`, `make release-dry`) #cli-go #effort-XS
 
 ## In Progress
 
@@ -99,6 +90,18 @@ spec: docs/spec.md
 
 
 ## Done
+
+### Epic : Skills Community (Phase F)
+- [x] #ULK-194 [P2] Intégrer logo-generator-skill (op7418) — opt-in `--with-logo-generator-skill` ; Gemini API (~$0.01-0.05/run) ; hooks remplacés : Stark (58) au lieu de brique/agamotto ; MIT ; OWNERSHIP.md + CLAUDE.md mis à jour #skills #community #effort-S <!--done:2026-04-26-->
+- [x] #ULK-195 [P2] Intégrer architecture-diagram-generator (Cocoon-AI) — **bundlé par défaut** (zero-dep, $0, MIT) ; HTML+SVG self-contained ; hooks shuri (01) + strange (16) ; OWNERSHIP.md + CLAUDE.md mis à jour #skills #community #docs #effort-S <!--done:2026-04-26-->
+
+### Epic : Refonte CLI Go (v5.x) — Phase 0
+- [x] #ULK-160 [P0] Spike goreleaser — chaîne build → 4 cibles (darwin/linux × arm64/amd64) validée ; homebrew tap OSS via GitHub Action (ULK-174) #cli-go #infra #effort-S
+- [x] #ULK-161 [P0] Init module Go — `framework/cli/`, `go.mod`, cobra root, Makefile (`make build`, `make test`, `make release-dry`) #cli-go #effort-XS
+- [x] #ULK-162 [P1] `internal/installer/state.go` — r/w `~/.ulk/state.json`, écriture atomique via tmp+rename, 6 tests unitaires #cli-go #effort-S
+- [x] #ULK-163 [P1] `internal/config/hooks.go` — MergeHooks unifié (remplace 3 heredocs Python), dédup (matcher,command), préserve champs settings.json, 8 tests avec fixtures réelles #cli-go #effort-M
+- [x] #ULK-164 [P1] `internal/installer/modules.go` — 14 modules (slice ordonnée), ByKey/ByFlag/DefaultModules, state.go refactorisé pour utiliser DefaultModules(), 5 tests #cli-go #effort-S
+- [x] #ULK-165 [P1] `internal/installer/installer.go` — Options/Installer/Result, copie commands+subagents+skills+community, mergeHooks, dry-run, progress callback, 9 tests #cli-go #effort-L
 
 ### Epic : Maturité & Stabilité (v4.2) — Phase A
 

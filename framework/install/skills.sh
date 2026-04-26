@@ -118,6 +118,28 @@ _install_caveman_skill() {
   _step_ok "caveman-compress" "/caveman-compress — compression CLAUDE.md (-46% tokens attendus)"
 }
 
+_install_architecture_diagram_skill() {
+  local src="$SCRIPT_DIR/framework/community-skills/architecture-diagram"
+  if [ ! -f "${src}/SKILL.md" ]; then
+    printf "  ${WARN}  %-22s ${D}community-skills/architecture-diagram/SKILL.md not found${NC}\n" "architecture-diagram"
+    return
+  fi
+  run rm -rf "$SKILLS_DIR/architecture-diagram"
+  run cp -r "$src" "$SKILLS_DIR/architecture-diagram"
+  _step_ok "architecture-diagram" "/architecture-diagram — HTML+SVG diagrams, $0, no API (Cocoon-AI)"
+}
+
+_install_logo_generator_skill() {
+  local src="$SCRIPT_DIR/framework/community-skills/logo-generator"
+  if [ ! -f "${src}/SKILL.md" ]; then
+    _step_warn "logo-generator" "community-skills/logo-generator/SKILL.md not found"
+    return
+  fi
+  run rm -rf "$SKILLS_DIR/logo-generator"
+  run cp -r "$src" "$SKILLS_DIR/logo-generator"
+  _step_ok "logo-generator" "/logo-generator — SVG+PNG logos via Gemini API (~\$0.01-0.05/run, clé GEMINI_API_KEY requise)"
+}
+
 _install_hue_skill() {
   local hue_src="$SCRIPT_DIR/framework/community-skills/hue"
   if [ ! -f "${hue_src}/SKILL.md" ]; then
