@@ -264,7 +264,7 @@ cd ulk && ./install.sh`}</code></pre>
 <style>
   /* ── Zed-style hero ───────────────────────────── */
   .hz-hero-wrap {
-    padding-block: var(--uz-space-xl);
+    padding-block: var(--uz-space-md);
   }
 
   .hz-hero {
@@ -272,12 +272,12 @@ cd ulk && ./install.sh`}</code></pre>
     isolation: isolate;
     overflow: hidden;
     width: 100%;
-    padding: var(--uz-space-5xl) var(--uz-space-xl); /* 96/24 = 4/1 cells */
+    padding: var(--uz-space-xl) var(--uz-space-xl); /* 24px = 1 cell */
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--uz-space-2xl);
+    gap: var(--uz-space-lg);
     background: linear-gradient(to top, rgba(255, 107, 31, 0.07) 0%, transparent 60%);
     border: 1px solid var(--uz-border);
     border-radius: var(--uz-radius-lg);
@@ -308,7 +308,7 @@ cd ulk && ./install.sh`}</code></pre>
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--uz-space-xl);
+    gap: var(--uz-space-md);
     text-align: center;
   }
 
@@ -397,14 +397,16 @@ cd ulk && ./install.sh`}</code></pre>
     gap: 0;
     border: 1px solid var(--uz-border);
     border-top: 2px solid var(--uz-accent);
-    border-radius: var(--uz-radius-md);
     overflow: hidden;
   }
 
   .hz-phase {
     position: relative;
-    padding: var(--uz-space-xl); /* 24px = 1 cell */
+    padding: var(--uz-space-xl);
     border-right: 1px solid var(--uz-border);
+    background: var(--uz-bg);
+    display: flex;
+    flex-direction: column;
   }
 
   .hz-phase:last-child {
@@ -477,14 +479,15 @@ cd ulk && ./install.sh`}</code></pre>
   .hz-phase__desc {
     font-size: var(--uz-caption);
     color: var(--uz-text-4);
-    margin-bottom: var(--uz-space-md);
     line-height: 1.4;
+    margin-bottom: var(--uz-space-md);
   }
 
   .hz-phase__agents {
     list-style: none;
     padding: 0;
     margin: 0;
+    margin-top: auto;
     display: flex;
     flex-direction: column;
     gap: var(--uz-space-sm);
