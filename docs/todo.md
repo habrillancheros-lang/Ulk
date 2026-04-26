@@ -86,6 +86,7 @@ spec: docs/spec.md
 #### Phase F — Skills community
 
 - [ ] #ULK-194 [P2] Intégrer logo-generator-skill (op7418) — https://github.com/op7418/logo-generator-skill ; bundle opt-in `--with-logo-generator-skill` ; copier dans `framework/community-skills/logo-generator/` puis installer sous `~/.claude/skills/logo-generator/` ; documenter source/licence/version dans SKILL.md ; mention dans CLAUDE.md section "Community Skills" ; hint d'invocation depuis brique/agamotto si pertinent #skills #community #effort-S
+- [ ] #ULK-195 [P2] Intégrer architecture-diagram-generator (Cocoon-AI) — https://github.com/Cocoon-AI/architecture-diagram-generator ; bundle opt-in `--with-architecture-diagram-skill` ; copier dans `framework/community-skills/architecture-diagram/` puis installer sous `~/.claude/skills/architecture-diagram/` ; documenter source/licence/version dans SKILL.md ; mention dans CLAUDE.md section "Community Skills" ; hint d'invocation depuis shuri (01) / strange (16) pour génération de diagrammes d'architecture #skills #community #docs #effort-S
 
 
 ## Todo
