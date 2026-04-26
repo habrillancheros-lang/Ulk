@@ -6,9 +6,9 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
-	"time"
 
 	"github.com/izo/ulk/internal/installer"
+	"github.com/izo/ulk/tui"
 	"github.com/spf13/cobra"
 )
 
@@ -35,30 +35,16 @@ func runStatus(_ *cobra.Command, _ []string) error {
 
 	claudeDir, _ := resolveClaudeDir()
 
-	fmt.Printf("ulk %s\n", state.Version)
-	fmt.Printf("  Installed : %s\n", state.InstalledAt.Format(time.RFC3339))
-	fmt.Printf("  Updated   : %s\n", state.UpdatedAt.Format(time.RFC3339))
-	fmt.Printf("  claude dir: %s\n", state.ClaudeDir)
-	fmt.Println()
-
 	// Counts
 	nCmds, _ := countFiles(filepath.Join(claudeDir, "commands", "ulk"), ".md")
 	nAgents := countGlob(filepath.Join(claudeDir, "agents"), "ulk-*.md")
 	nSkills := countSkills(claudeDir)
-	fmt.Printf("  Agents  : %d commands\n", nCmds)
-	fmt.Printf("  Subagents: %d memory agents\n", nAgents)
-	fmt.Printf("  Skills  : %d installed\n", nSkills)
+	fmt.Printf("  Commands : %d\n", nCmds)
+	fmt.Printf("  Subagents: %d\n", nAgents)
+	fmt.Printf("  Skills   : %d\n", nSkills)
 	fmt.Println()
 
-	// Modules
-	fmt.Println("Modules:")
-	for _, m := range installer.All {
-		symbol := "○"
-		if state.Modules[m.Key] {
-			symbol = "✓"
-		}
-		fmt.Printf("  %s  %-20s %s\n", symbol, m.Key, m.Description)
-	}
+	fmt.Print(tui.RenderModuleTable(state))
 	return nil
 }
 

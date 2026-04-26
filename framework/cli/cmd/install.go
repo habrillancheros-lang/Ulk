@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/izo/ulk/internal/installer"
+	"github.com/izo/ulk/tui"
 	"github.com/spf13/cobra"
 )
 
@@ -82,6 +83,19 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 	// Merge --with-* flags into modules (additive: flags only enable, never disable)
 	applyFlags(flags, state)
 	applyProfile(flags.profile, state)
+
+	// Launch interactive wizard on first run unless --no-tui or --dry-run
+	if isFirstRun && !flags.noTUI && !flags.dryRun {
+		result, err := tui.RunWizard(state.Modules)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "TUI unavailable, continuing with defaults: %v\n", err)
+		} else if result.Canceled {
+			fmt.Println("Installation canceled.")
+			return nil
+		} else {
+			state.Modules = result.Modules
+		}
+	}
 
 	if flags.dryRun {
 		fmt.Println("[dry-run] ulk install — nothing will be written")

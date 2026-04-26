@@ -27,8 +27,6 @@ spec: docs/spec.md
 #### Phase 2 — Commandes CLI
 
 #### Phase 3 — TUI bubbletea
-- [ ] #ULK-171 [P2] Wizard sélecteur modules — `tui/wizard.go` ; liste bubbletea avec cases à cocher, preview description, navigation clavier #cli-go #ux #effort-M
-- [ ] #ULK-172 [P2] Barre de progression + dashboard status — `tui/progress.go` + `tui/status.go` ; lipgloss pour le rendu table modules installés #cli-go #ux #effort-M
 
 #### Phase 4 — Distribution & Migration
 - [ ] #ULK-175 [P2] Tests unitaires Go — couverture ≥90% `config/hooks`, ≥80% `installer/state` + `registry/diff` + `installer/rollback` #cli-go #quality #effort-M
@@ -77,6 +75,9 @@ spec: docs/spec.md
 ## Todo
 
 ## In Progress
+
+- [ ] #ULK-171 [P2] Wizard sélecteur modules — `tui/wizard.go` ; liste bubbletea avec cases à cocher, preview description, navigation clavier #cli-go #ux #effort-M
+- [ ] #ULK-172 [P2] Barre de progression + dashboard status — `tui/progress.go` + `tui/status.go` ; lipgloss pour le rendu table modules installés #cli-go #ux #effort-M
 
 ## Blocked
 

@@ -1,8 +1,8 @@
 ---
 /**
  * /agents — catalogue of all numbered agents.
- * Groups by primary phase (define / plan / build / verify / review / ship / orchestrator)
- * and renders one mono table per group.
+ * Card grid grouped by primary phase. Click a card opens a modal with the agent's
+ * metadata + link to its full documentation page.
  */
 import { getCollection } from 'astro:content';
 import { Icon } from 'astro-icon/components';
@@ -25,12 +25,19 @@ const numericPrefix = (id: string) => {
   return match ? parseInt(match[1], 10) : 999;
 };
 
+const toolsToString = (tools: unknown): string => {
+  if (Array.isArray(tools)) return tools.join(', ');
+  if (typeof tools === 'string') return tools;
+  return '';
+};
+
 const withSlug = agents
   .map((a) => ({
     ...a,
     slug: a.id,
     primaryPhase: primaryPhase(a.data.phase as string | undefined),
     num: numericPrefix(a.id),
+    icon: iconForAgent(a.id, a.data.phase as string | undefined),
   }))
   .sort((a, b) => a.num - b.num);
 
@@ -63,7 +70,7 @@ const phaseLabels: Record<string, string> = {
   unclassified: 'UNCLASSIFIED',
 };
 
-const shorten = (s: unknown, n = 140) => {
+const shorten = (s: unknown, n = 120) => {
   const str = (s ?? '').toString().replace(/\s+/g, ' ').trim();
   return str.length > n ? str.slice(0, n - 1) + '…' : str;
 };
@@ -79,7 +86,7 @@ const shorten = (s: unknown, n = 140) => {
       <h1 class="u-h1">Agents ({agents.length})</h1>
       <p class="u-muted">
         Every numbered agent in <code>agents/</code>, grouped by lifecycle phase.
-        Click a row to open the full agent page.
+        Click a card to open agent details.
       </p>
     </header>
   </section>
@@ -98,41 +105,143 @@ const shorten = (s: unknown, n = 140) => {
             <Badge tone="muted">{list.length} agents</Badge>
           </header>
 
-          <table class="srcl-table">
-            <thead>
-              <tr>
-                <th class="u-col-icon" aria-label="icon"> </th>
-                <th class="u-col-num">#</th>
-                <th class="u-col-name">NAME</th>
-                <th class="u-col-model">MODEL</th>
-                <th class="u-col-desc">DESCRIPTION</th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((a) => (
-                <tr>
-                  <td class="u-col-icon">
-                    <Icon
-                      name={iconForAgent(a.id, a.data.phase as string | undefined)}
-                      class="u-agent-icon"
-                      aria-hidden="true"
-                    />
-                  </td>
-                  <td class="u-col-num">{a.num.toString().padStart(2, '0')}</td>
-                  <td class="u-col-name">
-                    <a href={`/agents/${a.slug}`}>{a.data.name ?? a.id}</a>
-                  </td>
-                  <td class="u-col-model">{a.data.model ?? '—'}</td>
-                  <td class="u-col-desc">{shorten(a.data.description)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div class="agent-grid">
+            {list.map((a) => (
+              <button
+                type="button"
+                class="agent-card"
+                data-name={a.data.name ?? a.id}
+                data-num={a.num.toString().padStart(2, '0')}
+                data-model={(a.data.model as string | undefined) ?? '—'}
+                data-phase={a.primaryPhase}
+                data-memory={(a.data.memory as string | undefined) ?? ''}
+                data-invocation={(a.data.invocation as string | undefined) ?? ''}
+                data-description={(a.data.description ?? '').toString()}
+                data-tools={toolsToString(a.data.tools)}
+                data-icon={a.icon}
+                data-href={`/agents/${a.slug}`}
+              >
+                <span class="agent-card__top">
+                  <Icon name={a.icon} class="agent-card__icon" aria-hidden="true" />
+                  <span class="agent-card__num">{a.num.toString().padStart(2, '0')}</span>
+                </span>
+                <span class="agent-card__name">{a.data.name ?? a.id}</span>
+                <span class="agent-card__desc">{shorten(a.data.description, 90)}</span>
+                <span class="agent-card__footer">
+                  <span class="agent-card__model">{(a.data.model as string | undefined) ?? '—'}</span>
+                </span>
+              </button>
+            ))}
+          </div>
         </section>
       );
     })
   }
+
+  <dialog class="agent-modal" aria-labelledby="modal-title">
+    <button type="button" class="agent-modal__close" aria-label="Close">×</button>
+
+    <header class="agent-modal__header">
+      <span class="agent-modal__icon-wrap">
+        <iconify-icon class="agent-modal__icon" icon="" width="24" height="24" aria-hidden="true"></iconify-icon>
+      </span>
+      <div class="agent-modal__heading">
+        <span class="agent-modal__num"></span>
+        <h2 id="modal-title" class="agent-modal__name"></h2>
+      </div>
+    </header>
+
+    <div class="agent-modal__badges">
+      <span class="agent-modal__badge agent-modal__badge--brand" data-field="model"></span>
+      <span class="agent-modal__badge" data-field="phase"></span>
+      <span class="agent-modal__badge agent-modal__badge--success" data-field="memory" hidden></span>
+      <span class="agent-modal__badge" data-field="invocation" hidden></span>
+    </div>
+
+    <div class="agent-modal__body">
+      <p class="agent-modal__description"></p>
+      <p class="agent-modal__tools" hidden>
+        <strong>tools:</strong> <span data-field="tools"></span>
+      </p>
+    </div>
+
+    <footer class="agent-modal__footer">
+      <a class="agent-modal__link" href="">View full documentation →</a>
+    </footer>
+  </dialog>
 </BaseLayout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modalEl = document.querySelector('.agent-modal') as HTMLDialogElement | null;
+    if (!modalEl) return;
+    const modal: HTMLDialogElement = modalEl;
+
+    const closeBtn = modal.querySelector('.agent-modal__close') as HTMLButtonElement;
+    const iconEl = modal.querySelector('.agent-modal__icon') as HTMLElement;
+    const numEl = modal.querySelector('.agent-modal__num') as HTMLElement;
+    const nameEl = modal.querySelector('.agent-modal__name') as HTMLElement;
+    const descEl = modal.querySelector('.agent-modal__description') as HTMLElement;
+    const toolsWrap = modal.querySelector('.agent-modal__tools') as HTMLElement;
+    const toolsEl = modal.querySelector('[data-field="tools"]') as HTMLElement;
+    const linkEl = modal.querySelector('.agent-modal__link') as HTMLAnchorElement;
+    const badgeModel = modal.querySelector('[data-field="model"]') as HTMLElement;
+    const badgePhase = modal.querySelector('[data-field="phase"]') as HTMLElement;
+    const badgeMemory = modal.querySelector('[data-field="memory"]') as HTMLElement;
+    const badgeInvocation = modal.querySelector('[data-field="invocation"]') as HTMLElement;
+
+    function openCard(card: HTMLButtonElement) {
+      const d = card.dataset;
+      iconEl.setAttribute('icon', d.icon ?? '');
+      numEl.textContent = d.num ?? '';
+      nameEl.textContent = d.name ?? '';
+      descEl.textContent = d.description ?? '';
+      badgeModel.textContent = d.model ?? '';
+      badgePhase.textContent = `phase: ${d.phase ?? ''}`;
+
+      if (d.memory) {
+        badgeMemory.textContent = `memory: ${d.memory}`;
+        badgeMemory.hidden = false;
+      } else {
+        badgeMemory.hidden = true;
+      }
+
+      if (d.invocation) {
+        badgeInvocation.textContent = d.invocation;
+        badgeInvocation.hidden = false;
+      } else {
+        badgeInvocation.hidden = true;
+      }
+
+      if (d.tools) {
+        toolsEl.textContent = d.tools;
+        toolsWrap.hidden = false;
+      } else {
+        toolsWrap.hidden = true;
+      }
+
+      linkEl.href = d.href ?? '#';
+      modal.showModal();
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('.agent-card').forEach((card) => {
+      card.addEventListener('click', () => openCard(card));
+    });
+
+    closeBtn.addEventListener('click', () => modal.close());
+
+    // Click outside (on ::backdrop) closes the modal
+    modal.addEventListener('click', (e) => {
+      const rect = modal.getBoundingClientRect();
+      const clickedInside =
+        e.clientX >= rect.left &&
+        e.clientX <= rect.right &&
+        e.clientY >= rect.top &&
+        e.clientY <= rect.bottom;
+      if (!clickedInside) modal.close();
+    });
+  });
+</script>
 
 <style>
   .u-phase {
@@ -143,124 +252,264 @@ const shorten = (s: unknown, n = 140) => {
     margin-bottom: var(--space-md);
   }
 
-  .srcl-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-family: var(--font-mono);
-    font-size: var(--text-body-sm);
-    color: var(--nd-text-primary);
-    table-layout: fixed;
+  /* ── Card grid ─────────────────────────────────── */
+  .agent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0;
+    border: 1px solid var(--uz-border);
+    border-top: 2px solid var(--uz-accent);
+    background: var(--uz-bg);
   }
 
-  .srcl-table th {
-    padding: var(--space-xs) var(--space-sm);
-    border-bottom: 1px solid var(--nd-border-visible);
-    color: var(--nd-text-secondary);
-    font-weight: 400;
-    font-size: var(--text-label);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+  .agent-card {
+    appearance: none;
+    background: var(--uz-bg);
+    border: none;
+    border-right: 1px solid var(--uz-border);
+    border-bottom: 1px solid var(--uz-border);
+    padding: var(--uz-space-lg);
     text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: var(--uz-space-sm);
+    font-family: inherit;
+    color: inherit;
+    transition: background var(--uz-motion-fast), border-color var(--uz-motion-fast);
+    min-height: 144px;
   }
 
-  .srcl-table td {
-    padding: var(--space-xs) var(--space-sm);
-    border-bottom: 1px solid var(--nd-border);
-    vertical-align: top;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .agent-card:hover {
+    background: var(--uz-surface-2);
+    border-bottom-color: var(--uz-accent);
+  }
+
+  .agent-card:focus-visible {
+    outline: var(--uz-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .agent-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .agent-card__icon {
+    width: 20px;
+    height: 20px;
+    color: var(--uz-accent);
+  }
+
+  .agent-card__num {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-text-4);
+    letter-spacing: 0.04em;
+  }
+
+  .agent-card__name {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-body-sm);
+    font-weight: 600;
+    color: var(--uz-text-1);
+    letter-spacing: 0.02em;
+  }
+
+  .agent-card__desc {
+    font-size: var(--uz-caption);
+    color: var(--uz-text-3);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .agent-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--uz-space-xs);
+  }
+
+  .agent-card__model {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    color: var(--uz-accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── Modal ─────────────────────────────────────── */
+  .agent-modal {
+    width: min(560px, 92vw);
+    max-height: 88vh;
+    padding: 0;
+    border: 1px solid var(--uz-border-strong);
+    background: var(--uz-bg);
+    color: var(--uz-text-1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  }
+
+  .agent-modal::backdrop {
+    background: rgba(10, 10, 10, 0.5);
+  }
+
+  .agent-modal__close {
+    position: absolute;
+    top: var(--uz-space-sm);
+    right: var(--uz-space-sm);
+    background: transparent;
+    border: 1px solid var(--uz-border);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--uz-font-mono);
+    font-size: 18px;
+    color: var(--uz-text-3);
+    cursor: pointer;
+    line-height: 1;
+    transition: background var(--uz-motion-fast), border-color var(--uz-motion-fast);
+  }
+
+  .agent-modal__close:hover {
+    background: var(--uz-surface-2);
+    border-color: var(--uz-border-strong);
+    color: var(--uz-text-1);
+  }
+
+  .agent-modal__header {
+    display: flex;
+    align-items: center;
+    gap: var(--uz-space-md);
+    padding: var(--uz-space-xl);
+    border-bottom: 1px solid var(--uz-border);
+  }
+
+  .agent-modal__icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--uz-accent-soft);
+    border: 1px solid var(--uz-accent-border);
+    color: var(--uz-accent);
+    flex-shrink: 0;
+  }
+
+  .agent-modal__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .agent-modal__num {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-text-4);
+    letter-spacing: 0.06em;
+  }
+
+  .agent-modal__name {
+    font-family: var(--uz-font-sans);
+    font-size: var(--uz-heading);
+    line-height: var(--uz-lh-heading);
+    font-weight: 600;
+    color: var(--uz-text-1);
+    margin: 0;
+  }
+
+  .agent-modal__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uz-space-xs);
+    padding: var(--uz-space-md) var(--uz-space-xl) 0;
+  }
+
+  .agent-modal__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--uz-space-2xs) var(--uz-space-sm);
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--uz-border-strong);
+    background: transparent;
+    color: var(--uz-text-3);
     white-space: nowrap;
   }
 
-  .srcl-table td.u-col-desc {
-    white-space: normal;
-    color: var(--nd-text-secondary);
-    font-size: var(--text-label);
+  .agent-modal__badge--brand {
+    border-color: var(--uz-accent);
+    color: var(--uz-accent);
+  }
+
+  .agent-modal__badge--success {
+    border-color: var(--uz-success);
+    color: var(--uz-success);
+  }
+
+  .agent-modal__body {
+    padding: var(--uz-space-md) var(--uz-space-xl) var(--uz-space-xl);
+  }
+
+  .agent-modal__description {
+    font-family: var(--uz-font-sans);
+    font-size: var(--uz-body);
+    line-height: var(--uz-lh-body);
+    color: var(--uz-text-2);
+    margin: 0;
+  }
+
+  .agent-modal__tools {
+    margin-top: var(--uz-space-md);
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-body-sm);
+    color: var(--uz-text-3);
     line-height: 1.5;
-    padding-block: var(--space-sm);
+    word-break: break-word;
   }
 
-  .srcl-table tbody tr:hover td {
-    background: var(--nd-surface);
+  .agent-modal__footer {
+    padding: var(--uz-space-md) var(--uz-space-xl);
+    border-top: 1px solid var(--uz-border);
+    display: flex;
+    justify-content: flex-end;
   }
 
-  .u-col-icon {
-    width: 32px;
-    text-align: center;
-    padding: 0;
-    color: var(--nd-text-disabled);
+  .agent-modal__link {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    color: var(--uz-accent);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: var(--uz-space-sm) var(--uz-space-md);
+    border: 1px solid var(--uz-accent);
+    transition: background var(--uz-motion-fast);
   }
 
-  .u-agent-icon {
-    width: 16px;
-    height: 16px;
-    display: inline-block;
-    vertical-align: middle;
-    image-rendering: pixelated;
-  }
-
-  .u-col-num {
-    width: 40px;
-    color: var(--nd-text-disabled);
-    font-size: var(--text-label);
-  }
-
-  .u-col-name {
-    width: 200px;
-  }
-
-  .u-col-name a {
-    color: var(--nd-interactive);
+  .agent-modal__link:hover {
+    background: var(--uz-accent-soft);
     text-decoration: none;
   }
 
-  .u-col-name a:hover {
-    text-decoration: underline;
-  }
-
-  .u-col-model {
-    width: 80px;
-    color: var(--nd-text-disabled);
-    font-size: var(--text-label);
-  }
-
   @media (max-width: 640px) {
-    .srcl-table {
-      table-layout: auto;
+    .agent-grid {
+      grid-template-columns: 1fr;
     }
 
-    .u-col-icon,
-    .u-col-model,
-    .u-col-desc {
-      display: none;
-    }
-
-    .u-col-num {
-      width: auto;
-      padding-right: var(--space-xs);
-    }
-
-    .u-col-name {
-      width: auto;
-    }
-
-    .srcl-table td {
-      white-space: normal;
-    }
-
-    .srcl-table th,
-    .srcl-table td {
-      padding: var(--space-sm) var(--space-sm);
-    }
-
-    /* Increase touch target height */
-    .srcl-table tbody tr {
-      min-height: 44px;
-    }
-
-    .u-col-name a {
-      display: block;
-      padding-block: var(--space-xs);
+    .agent-modal {
+      width: 100vw;
+      max-height: 100vh;
+      height: 100vh;
+      margin: 0;
     }
   }
 </style>
+</content>
+</invoke>

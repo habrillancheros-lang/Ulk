@@ -351,7 +351,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Audite et optimise le CLAUDE.md d'un projet. Délègue l'audit qualité au plugin officiel Anthropic /claude-md-improver (scoring A-F sur 100 points), puis ajoute des vérifications ulk-spécifiques (taille, rules/, imports, conflits). Utilise /claude-md-management:revise-claude-md pour appliquer les mises à jour. Tâche récurrente — relancer après changements significatifs.",
+      "description": "Audite et optimise le CLAUDE.md d'un projet. Trois modes — audit (scoring A-F), split (découpage en @imports pour réduire la taille), optimize (application des corrections). Délègue l'audit qualité au plugin officiel /claude-md-improver. Mode split particulièrement utile quand CLAUDE.md dépasse 200 lignes (consomme trop de contexte).",
       "tools": [
         "View",
         "Read",
@@ -362,7 +362,7 @@
         "MultiEdit",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:claude-md-optimizer or \"optimize claude.md\" or \"audit claude.md\"",
+      "invocation": "/ulk:claude-md-optimizer [split|audit|optimize] or \"optimize claude.md\" or \"audit claude.md\" or \"split claude.md\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
