@@ -1,11 +1,11 @@
 ---
 name: claude-md-optimizer
 type: custom-command
-description: Audite et optimise le CLAUDE.md d'un projet. Délègue l'audit qualité au plugin officiel Anthropic /claude-md-improver (scoring A-F sur 100 points), puis ajoute des vérifications ulk-spécifiques (taille, rules/, imports, conflits). Utilise /claude-md-management:revise-claude-md pour appliquer les mises à jour. Tâche récurrente — relancer après changements significatifs.
+description: Audite et optimise le CLAUDE.md d'un projet. Trois modes — audit (scoring A-F), split (découpage en @imports pour réduire la taille), optimize (application des corrections). Délègue l'audit qualité au plugin officiel /claude-md-improver. Mode split particulièrement utile quand CLAUDE.md dépasse 200 lignes (consomme trop de contexte).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
 phase: review
-invocation: /ulk:claude-md-optimizer or "optimize claude.md" or "audit claude.md"
+invocation: /ulk:claude-md-optimizer [split|audit|optimize] or "optimize claude.md" or "audit claude.md" or "split claude.md"
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
@@ -308,6 +308,59 @@ Vérifier et informer sur l'auto memory :
 Relancer après : changement de stack, ajout de dépendances majeures,
 ou quand Claude ne suit plus les instructions.
 ```
+
+## Mode `split` : Découpage en @imports
+
+> Invoquer avec : `split` ou `/ulk:claude-md-optimizer split`
+> Déclencheur automatique : quand le CLAUDE.md dépasse 200 lignes.
+
+Objectif : réduire un CLAUDE.md volumineux en extrayant les sections de référence vers des fichiers importés via `@`, en ne gardant que les règles actives dans le fichier principal.
+
+### Règle garder vs extraire
+
+| Type de contenu | Action |
+|-----------------|--------|
+| Commandes build/test/lint exactes | **Garder** dans CLAUDE.md |
+| Règles actives courtes (≤10 lignes) | **Garder** dans CLAUDE.md |
+| Règles d'hygiène contexte | **Garder** dans CLAUDE.md |
+| Tableaux de référence (agents, skills, CLI) | **Extraire** → `.claude/rules/` |
+| Protocoles détaillés | **Extraire** → `.claude/rules/` |
+| Listes de community skills | **Extraire** → `.claude/rules/` |
+| Notes de référence longues | **Extraire** → `.claude/rules/` |
+| Documentation déjà dans `_shared/` | **Supprimer** (redondant) |
+
+### Algorithme
+
+1. Lire `CLAUDE.md`, mesurer (`wc -l`), lister les sections `##`
+2. Pour chaque section, évaluer : taille + type (actif vs référence)
+3. Décider les extractions (seuil : section > 20 lignes ET type référence)
+4. Pour chaque section à extraire :
+   - Créer `.claude/rules/<topic>.md` avec le contenu extrait
+   - Remplacer la section dans CLAUDE.md par `@.claude/rules/<topic>.md`
+5. Vérifier le résultat : CLAUDE.md cible < 150 lignes
+
+### Format fichiers extraits
+
+```markdown
+# <Titre de la section>
+
+[Contenu extrait verbatim — aucune modification]
+```
+
+### Sortie attendue
+
+```
+Avant : N lignes (Xk tokens)
+Après : ~80-120 lignes (~2-3k tokens)
+
+Fichiers créés dans .claude/rules/ :
+  - <topic>.md  (N lignes extraites)
+  - ...
+
+CLAUDE.md : X sections → imports @
+```
+
+---
 
 ## Mode récurrent
 
