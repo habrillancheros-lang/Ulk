@@ -1,5 +1,5 @@
 /**
- * agent-icons — maps each ulk agent to a streamline-pixel icon name.
+ * agent-icons — maps each ulk agent to a Carbon Design System icon.
  *
  * Strategy:
  *   1. `byKey` — hand-picked icons for flagship / named agents, keyed by
@@ -7,133 +7,141 @@
  *   2. `byPhase` — fallback using the agent's lifecycle phase frontmatter.
  *   3. `DEFAULT_ICON` — last-resort fallback.
  *
- * All icon names below have been verified against the installed
- * @iconify-json/streamline-pixel pack (662 icons, CC BY 4.0).
+ * Icons sourced from @iconify-json/carbon (Apache-2.0, IBM).
+ * Browse: https://icon-sets.iconify.design/carbon/
  */
 
-const PREFIX = 'streamline-pixel';
+const PREFIX = 'carbon';
 
-/** Flagship agents — hand-picked icons that match the agent's personality/role. */
+/** Flagship agents — hand-picked Carbon icons that match the agent's role. */
 const byKey: Record<string, string> = {
   // Orchestrators
-  bruce: 'pet-animals-dog', // "Petit mais costaud" — Swedish Vallhund
-  blackemperor: 'interface-essential-crown',
-  lovecraft: 'entertainment-events-hobbies-horror-ghost',
-  orchestrateur: 'interface-essential-cog-double',
+  bruce: 'bot',                                // AI orchestrator (Vallhund mascot)
+  blackemperor: 'badge',                       // emperor / authority
+  lovecraft: 'face-mask',                      // eldritch horror, hidden face
+  orchestrateur: 'rotate-360',
 
   // Diagnostic & health
-  godspeed: 'interface-essential-safari-compass',
-  gandalf: 'design-magic-wand',
-  agamotto: 'interface-essential-clock', // Eye of Agamotto = time stone
+  godspeed: 'compass',
+  gandalf: 'magic-wand-filled',
+  agamotto: 'time',                            // Eye of Agamotto = time stone
 
   // Documentation pipeline
-  shuri: 'content-files-note-book',
-  friday: 'interface-essential-information-circle-1',
-  strange: 'content-files-archive-books-1', // reverse doc — ancient tomes
-  'claude-md-optimizer': 'content-files-notepad',
-  registry: 'content-files-folder-open',
-  documentation: 'content-files-book',
-  obsidian: 'content-files-archive-books-2',
-  'obsidian-vault': 'content-files-archive-books-2',
+  shuri: 'notebook',
+  friday: 'information-filled',
+  strange: 'book',
+  'claude-md-optimizer': 'document-blank',
+  registry: 'folder-open',
+  documentation: 'book',
+  obsidian: 'notebook-reference',
+  'obsidian-vault': 'notebook-reference',
 
   // Build & execute
-  'task-runner': 'interface-essential-hammer-1',
-  robocop: 'technology-robot-ai',
-  tony: 'interface-essential-cog-search',
-  rodin: 'interface-essential-question-help-circle-1', // Socratic
-  sensei: 'school-science-graduation-cap',
-  'project-decomposer': 'design-color-palette-sample',
-  'legacy-revival': 'interface-essential-refresh',
+  'task-runner': 'task',
+  robocop: 'bot',
+  tony: 'tool-kit',
+  rodin: 'help-filled',                        // Socratic — questions
+  sensei: 'education',
+  'project-decomposer': 'tree-view',
+  'legacy-revival': 'renew',
 
   // Audits & review
-  vision: 'interface-essential-view-eye',
-  sargeras: 'interface-essential-skull-1', // legendary 10-axis audit
-  'perf-auditor': 'interface-essential-flash',
-  'a11y-auditor': 'interface-essential-heart-favorite',
-  'seo-auditor': 'interface-essential-search-1',
-  'visual-auditor': 'interface-essential-paginate-filter-picture',
-  'backoffice-auditor': 'coding-apps-websites-database',
-  'frontend-qa': 'interface-essential-view-eye',
-  'shadcn-migrator': 'internet-network-arrow-sync',
-  astride: 'interface-essential-crown', // snob review
-  amiral: 'map-navigation-compass-direction',
-  cutkiller: 'interface-essential-hammer-2',
-  'tools-checker': 'interface-essential-wrench-1',
-  'analyze-astro': 'coding-apps-websites-programming-hold-code',
-  'analyze-next': 'coding-apps-websites-programming-hold-code',
-  'analyze-nuxt': 'coding-apps-websites-programming-hold-code',
-  'analyze-spip': 'coding-apps-websites-programming-hold-code',
-  'analyze-swiftui': 'coding-apps-websites-android',
+  vision: 'view-filled',
+  sargeras: 'warning-alt-filled',              // legendary 10-axis audit
+  'perf-auditor': 'meter-alt',
+  'a11y-auditor': 'accessibility',
+  'seo-auditor': 'search',
+  'visual-auditor': 'image-search',
+  'backoffice-auditor': 'data-base',
+  'frontend-qa': 'screen',
+  'shadcn-migrator': 'arrows-horizontal',
+  astride: 'star',
+  amiral: 'direction-curve',
+  cutkiller: 'cut',
+  'tools-checker': 'tools',
+  'analyze-astro': 'code',
+  'analyze-next': 'code',
+  'analyze-nuxt': 'code',
+  'analyze-spip': 'code',
+  'analyze-swiftui': 'apple',
 
   // Design / frontend
-  stark: 'design-color-painting-palette',
-  brique: 'design-color-brush-paint',
-  'pencil-generator': 'design-pencil',
-  'svg-analyzer': 'design-color-palette-sample',
+  stark: 'color-palette',
+  brique: 'paint-brush',
+  'pencil-generator': 'pen',
+  'svg-analyzer': 'image',
 
   // Mobile
-  fluke: 'coding-apps-websites-android',
-  steve: 'mobile-phone',
-  happy: 'interface-essential-heart-favorite',
-  'blueprint-mobile': 'mobile-phone',
-  'bundle-mobile': 'mobile-phone',
-  'blueprint-saas': 'coding-app-website-ui',
-  'bundle-frontend': 'coding-app-website-ui',
-  'bundle-backend': 'coding-apps-websites-database',
+  fluke: 'mobile',
+  steve: 'apple',
+  happy: 'face-satisfied',
+  'blueprint-mobile': 'mobile',
+  'bundle-mobile': 'mobile',
+  'blueprint-saas': 'application-web',
+  'bundle-frontend': 'application-web',
+  'bundle-backend': 'data-base',
 
   // Sync & sessions
-  '2b3': 'interface-essential-flag',
-  bifrost: 'interface-essential-synchronize-arrows-square-1',
-  brigitte: 'chat-email',
-  ranma: 'internet-network-arrow-sync',
+  '2b3': 'flag',
+  bifrost: 'data-share',
+  brigitte: 'email',
+  ranma: 'renew',
 
   // Ship / deploy
-  'deploy-aws': 'business-products-boat-success',
-  'deploy-cloudflare': 'internet-network-cloud-off',
-  'deploy-netlify': 'internet-network-upload',
-  'deploy-vercel': 'interface-essential-flash',
-  'deploy-docker': 'internet-network-upload',
-  'marketing-maestro': 'interface-essential-speaker-announce',
-  picsou: 'business-products-money',
+  'deploy-aws': 'cloud-services',
+  'deploy-cloudflare': 'cloud',
+  'deploy-netlify': 'cloud-upload',
+  'deploy-vercel': 'lightning',
+  'deploy-docker': 'container-image',
+  'marketing-maestro': 'bullhorn',
+  picsou: 'piggy-bank',
 
   // Tests
-  'test-unit': 'school-science-test-flask',
-  'test-e2e': 'school-science-test-flask',
+  'test-unit': 'chemistry',
+  'test-e2e': 'chemistry-reference',
 
   // VPS ops
-  'reseau-vps': 'internet-network-wifi-monitor',
-  'securite-vps': 'coding-apps-websites-shield-lock',
-  'compliance-vps': 'business-products-cash-shield',
-  'monitoring-vps': 'health-monitor-heart-beat',
-  'backups-vps': 'content-files-archive-books-2',
-  'incidents-vps': 'interface-essential-alert',
-  'migration-vps': 'internet-network-arrow-sync',
-  'cleanup-vps': 'interface-essential-wrench-2',
-  'environnements-vps': 'interface-essential-cog-browser',
-  'installateur-vps': 'interface-essential-cog-hand-give',
-  'couts-ressources-vps': 'business-products-money',
-  'deploiement-vps': 'internet-network-upload',
-  'docker-vps': 'coding-apps-websites-plugin',
-  'cicd-vps': 'internet-network-arrow-sync',
-  'audit-vps': 'interface-essential-view-eye',
-  'documentation-vps': 'content-files-book',
-  'orchestrateur-vps': 'interface-essential-cog-double',
-  'frontend-orchestrateur': 'interface-essential-cog-double',
+  'reseau-vps': 'network-3',
+  'securite-vps': 'security',
+  'compliance-vps': 'enterprise',
+  'monitoring-vps': 'activity',
+  'backups-vps': 'archive',
+  'incidents-vps': 'warning-alt',
+  'migration-vps': 'data-share',
+  'cleanup-vps': 'clean',
+  'environnements-vps': 'cube',
+  'installateur-vps': 'package',
+  'couts-ressources-vps': 'currency-dollar',
+  'deploiement-vps': 'cloud-upload',
+  'docker-vps': 'container-image',
+  'cicd-vps': 'continuous-integration',
+  'audit-vps': 'view-filled',
+  'documentation-vps': 'book',
+  'orchestrateur-vps': 'rotate-360',
+  'frontend-orchestrateur': 'rotate-360',
+
+  // Specials / new agents
+  routine: 'calendar',
+  'ci-guard': 'gateway-security',
+  'context-audit': 'meter',
+  killbill: 'currency-dollar',
+  xavier: 'user-identification',
+  ed209: 'security',
 };
 
 /** Lifecycle-phase fallback icons. */
 const byPhase: Record<string, string> = {
-  define: 'content-files-pencil-brush',
-  plan: 'interface-essential-calendar-date',
-  build: 'interface-essential-hammer-1',
-  verify: 'school-science-test-flask',
-  review: 'interface-essential-view-eye',
-  ship: 'business-products-boat-success',
-  orchestrator: 'interface-essential-crown',
-  unclassified: 'design-color-palette-sample',
+  define: 'idea',
+  plan: 'calendar',
+  build: 'code',
+  verify: 'chemistry',
+  review: 'view',
+  ship: 'rocket',
+  orchestrator: 'rotate-360',
+  unclassified: 'cube',
 };
 
-const DEFAULT_ICON = 'design-color-palette-sample';
+const DEFAULT_ICON = 'cube';
 
 /**
  * Derive the mapping key from an agent id ("orchestrators/25-bruce" → "bruce").

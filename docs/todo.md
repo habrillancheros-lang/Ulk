@@ -23,7 +23,6 @@ spec: docs/spec.md
 #### Phase 0 — Spike & Setup
 
 #### Phase 1 — Core (feature parity)
-- [ ] #ULK-166 [P1] `internal/installer/rollback.go` — backup `~/.ulk/backups/<version>/` pré-install + restore automatique si erreur en cours de copie #cli-go #effort-M
 
 #### Phase 2 — Commandes CLI
 - [ ] #ULK-167 [P1] `ulk install` — feature parity complète (tous les `--with-*`, `--profile`, `--dry-run`, `--no-tui`) + écriture `state.json` en dernier #cli-go #effort-L
@@ -102,6 +101,7 @@ spec: docs/spec.md
 - [x] #ULK-163 [P1] `internal/config/hooks.go` — MergeHooks unifié (remplace 3 heredocs Python), dédup (matcher,command), préserve champs settings.json, 8 tests avec fixtures réelles #cli-go #effort-M
 - [x] #ULK-164 [P1] `internal/installer/modules.go` — 14 modules (slice ordonnée), ByKey/ByFlag/DefaultModules, state.go refactorisé pour utiliser DefaultModules(), 5 tests #cli-go #effort-S
 - [x] #ULK-165 [P1] `internal/installer/installer.go` — Options/Installer/Result, copie commands+subagents+skills+community, mergeHooks, dry-run, progress callback, 9 tests #cli-go #effort-L
+- [x] #ULK-166 [P1] `internal/installer/rollback.go` — Backup/Restore/Cleanup, snapshot ulk-owned paths uniquement, préserve configs user tierces, 7 tests #cli-go #effort-M
 
 ### Epic : Maturité & Stabilité (v4.2) — Phase A
 

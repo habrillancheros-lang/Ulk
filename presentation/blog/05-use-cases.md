@@ -19,84 +19,91 @@ Trois scénarios. Pour chacun : la situation de départ, la commande clé, la d�
 
 ---
 
-## Use case #1 — Nouveau projet from-scratch → prod
+## Use case #1 — Du prompt zéro au blog Astro déployé (Instagram → blog)
 
 ### Situation
 
-Un brief dans la tête, ou en une page. Pas de repo. Objectif : sortir une v0 en prod (Vercel) en moins d'une semaine.
+Aucun brief écrit. Aucune préparation. Une seule phrase tapée à Claude Code. Objectif : un blog Astro statique qui se nourrit d'un compte Instagram, déployé sur Vercel, avec design system généré depuis l'identité visuelle du compte.
 
-### Étapes
+C'est exactement le scénario du script vidéo (`video/script-demo-complete.md`).
 
-#### 1. Cadrage avec Tony (50)
-
-```
-/ulk:tony
-```
-
-Tony lance un questionnaire :
-
-- Quel est le brief (1-2 paragraphes) ?
-- Web, mobile, API, CLI ?
-- Volume d'utilisateurs prévu ?
-- Contraintes (budget, deadline, équipe) ?
-
-Sortie : recommandation stack (ex. Next.js + Postgres Neon + Vercel + Clerk auth), archi (monorepo Turborepo), timing (5 phases × 1 jour). Handoff automatique vers Shuri.
-
-#### 2. Spec + todo via Shuri (01)
-
-Shuri reprend le résultat de Tony et produit :
-
-- `docs/spec.md` (frontmatter + sections : objectif, scope, non-scope, archi, contraintes).
-- `docs/todo.md` (Monoboard Kanban : Backlog · Now · Doing · Done).
-- Sync vers `CLAUDE.md` et `README.md`.
-
-#### 3. Décomposition via project-decomposer (35)
+### Le prompt unique
 
 ```
-/ulk:project-decomposer
+/ulk:bruce je veux construire un outil qui transforme un compte Instagram
+en blog Astro déployable. Brief, archi, design system depuis le visuel
+du compte, code, audit, déploiement Vercel. Tu pilotes tout.
 ```
 
-Génère **un seul fichier markdown** contenant la suite de prompts Claude Code à exécuter, étape par étape. Chaque prompt est auto-suffisant (fonctionne même sans contexte).
+### Enchaînement automatique des agents (11 étapes)
 
-#### 4. Implémentation via Task Runner (04) ou directement
+#### 1. Bruce (25) — routage
 
-Pour chaque tâche du todo, exécuter le prompt correspondant. À la fin de chaque étape :
+Reçoit le prompt, invoque Godspeed, dresse le plan de bataille en 11 étapes, demande validation.
+
+#### 2. Godspeed (00) — diagnostic
+
+Repo vide. Vérifie aussi les CLI dispo (`gh`, `vercel`, `node`, `claude`) et la présence d'un LLM local (`ollama` → 2b3 l'utilisera pour les commits, 0 token Claude).
+
+#### 3. Tony (50) — stack + archi + timing
+
+Questionnaire court : volume de posts, source (API Meta Graph vs scraping), régénération, hosting images, multi-comptes ?
+
+Sortie : Astro 5 SSG + content collections + TypeScript strict + Meta Graph API + Tailwind v4 + GitHub Action cron daily. Timing 4 phases × 0.5 jour = 2 jours dev solo. Handoff vers Stark.
+
+#### 4. Stark (58) — design system depuis Instagram
+
+Nouveauté avril 2026. Analyse l'URL du compte Instagram, extrait le langage visuel via la skill Hue. Produit `design-model.yaml` (palette, typo, échelle d'espacement, radii), `tokens.css`, et 6 composants prévisualisés en HTML statique avant d'écrire la moindre ligne de TypeScript.
+
+Cibles : `PostCard`, `PostGrid`, `PostDetail`, `StoryStrip`, `HeaderProfile`, `FooterMinimal`. Handoff vers Shuri pour la doc, Brique (01 frontend) pour l'implémentation.
+
+#### 5. Shuri (01) — spec + todo + sync
+
+Reprend Tony + Stark. Produit `docs/spec.md` (frontmatter + 9 sections), `docs/todo.md` (Now : 8 items, Backlog plein), sync vers `CLAUDE.md` et `README.md`.
+
+#### 6. project-decomposer (35) — 12 prompts auto-suffisants
+
+Transforme le todo en `docs/prompts.md` : 12 prompts Claude Code auto-suffisants. Chacun fonctionne même sans contexte préalable — assurance contre la dérive.
+
+#### 7. Implémentation guidée
+
+Exécution séquentielle des 12 prompts. Sub-agent `Explore` à chaque exploration de dépendance lourde (règle 3 d'hygiène). Plugin officiel `/feature-dev` délégué pour la moitié des tests vitest.
+
+#### 8. 2b3 (08) — checkpoint propre
+
+`tsc strict`, lint, vitest (14/14 verts), scan secrets, todo → Done, mémoire capturée vers `docs/_memory/architecture/insta-pipeline.md`, message de commit suggéré par `ollama gemma3:1b` local (zéro token Claude pour le commit).
+
+#### 9. Sargeras (45) — audit 10 axes avant prod
+
+Sécurité 92, performance 88, tests 78 (sync.ts à 62 % couverture, ajouté Backlog), CI/CD 80, a11y 86 (4 alts manquants → Backlog). Pas bloquant pour la v1.
+
+#### 10. Killbill (56) — audit coûts
+
+Vercel sur ce projet : 0 $ (free tier OK pour 500 posts statiques). Sur le compte global : 60 $/mois identifiés en gaspillage sur d'autres projets dormants. Mode `dry-run` par défaut.
+
+#### 11. Xavier (57) → déploiement
+
+Vérifie repo, comptes (GitHub : izo ✓, Vercel : math-drouet ⚠️ perso intentionnel pour démo), token Meta Graph (read-only ✓). Puis `vercel --prod` — déployé en 38 s.
+
+### Bonus : programmation des cloud routines
 
 ```
-/ulk:2b3
+/ulk:routine
 ```
 
-→ commit propre, todo à jour, mémoire capturée.
+Bouquet recommandé : 2b3 daily 18h, Godspeed weekly Mon, Sargeras weekly Mon, Robocop sur `check_suite.completed (failed)`, Lovecraft daily 8h, Killbill monthly 1st, ED-209 monthly 15th, plus le cron GitHub Action `insta-sync` daily 06:00 UTC. Sessions autonomes sans machine locale.
 
-#### 5. Audit avant prod via Sargeras (45)
+### Délivrables obtenus
 
-```
-/ulk:sargeras
-```
+- Blog Astro statique en prod, vraies images du compte Instagram, design Stark.
+- Doc complète : `docs/spec.md`, `docs/todo.md`, `CLAUDE.md`, `README.md`, `docs/prompts.md`, `design-model.yaml`, `tokens.css`.
+- Repo git propre avec un commit lisible (« feat(v1): blog Astro depuis compte Insta + design Stark + cron daily »).
+- 14 tests verts.
+- Rapport Sargeras initial archivé pour traçabilité.
+- 8 cloud routines actives.
+- Mémoire vault prête pour J+1.
 
-Rapport 10 axes. Bloque la prod si un score < 70 sur sécurité ou tests.
-
-#### 6. Vérification de contexte via Xavier (57)
-
-Avant le déploiement :
-
-```
-/ulk:xavier
-```
-
-Confirme : bon repo, bon compte Vercel, bon compte GitHub, bonne db Neon (pas la prod d'un autre projet).
-
-#### 7. Déploiement
-
-CLI Vercel direct (`vercel deploy --prod`) ou via plugin officiel.
-
-#### 8. Mémoire entre sessions
-
-```
-/ulk:lovecraft memory capture
-```
-
-Capture les décisions du projet pour les futures sessions.
+**Durée réelle** : ~24 minutes de tournage, ~2 jours de dev équivalent en solo sans ulk.
 
 ### Délivrables obtenus
 
@@ -299,6 +306,7 @@ Sessions autonomes programmées via l'agent Routine (53). Triggers recommandés 
 |---|---|
 | Je ne sais pas par où commencer | Bruce (25) |
 | Brief vague → archi + stack | Tony (50) |
+| Identité visuelle / design system | Stark (58) |
 | Doc à créer / synchroniser | Shuri (01) |
 | Doc à reconstituer depuis le code | Strange (16) ou Lovecraft (47) |
 | Audit complet | Sargeras (45) |
@@ -309,6 +317,7 @@ Sessions autonomes programmées via l'agent Routine (53). Triggers recommandés 
 | Fin de session / commit | 2b3 (08) |
 | Vérification de contexte | Xavier (57) |
 | Mémoire entre sessions | Lovecraft (47) |
+| Programmation cloud routines | Routine (53) |
 
 ## Suite
 

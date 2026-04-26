@@ -92,6 +92,37 @@ import Divider from '~/components/srcl/Divider.astro';
       </p>
     </Card>
 
+    <Card title="Cocoon-AI/architecture-diagram-generator — MIT">
+      <p class="u-muted">
+        <a href="https://github.com/Cocoon-AI/architecture-diagram-generator">
+          github.com/Cocoon-AI/architecture-diagram-generator
+        </a> · by Cocoon AI · vendored 2026-04-26
+      </p>
+      <p>
+        Architecture diagram generator skill — produces self-contained
+        HTML+SVG diagrams (Google Fonts CDN only, zero JavaScript, zero
+        external API). Stateless and free, complements
+        <code>shuri (01)</code> and <code>strange (16)</code> for technical
+        documentation. <strong>Bundled by default</strong> — no flag needed.
+      </p>
+    </Card>
+
+    <Card title="op7418/logo-generator-skill — MIT">
+      <p class="u-muted">
+        <a href="https://github.com/op7418/logo-generator-skill">
+          github.com/op7418/logo-generator-skill
+        </a> · by op7418 · vendored 2026-04-26
+      </p>
+      <p>
+        Logo generator skill — 5-phase pipeline (brief → concepts → SVG → PNG
+        → showcase) using Google Gemini 3.1 Flash Image (Nano Banana,
+        ~$0.01-0.05/image). Complements <code>Stark (58)</code> for the brand
+        → design system → logo workflow. Installed via
+        <code>install.sh --with-logo-generator-skill</code> (requires
+        <code>GEMINI_API_KEY</code>).
+      </p>
+    </Card>
+
     <Card title="shadcn/ui — MIT">
       <p class="u-muted">
         <a href="https://ui.shadcn.com">ui.shadcn.com</a>
@@ -103,26 +134,26 @@ import Divider from '~/components/srcl/Divider.astro';
       </p>
     </Card>
 
-    <Card title="Streamline Icons — CC BY 4.0">
+    <Card title="Carbon Design System Icons — Apache-2.0">
       <p class="u-muted">
-        <a href="https://www.streamlinehq.com/icons/pixel">
-          streamlinehq.com/icons/pixel
-        </a> · by Streamline · imported 2026-04-11 · ULK-056
+        <a href="https://carbondesignsystem.com/elements/icons/library/">
+          carbondesignsystem.com/elements/icons
+        </a> · by IBM
       </p>
       <p>
-        All agent icons on this site are drawn from the
-        <strong>Streamline Pixel</strong> pack (662 pixel-art glyphs), consumed
-        via Iconify through
-        <code>@iconify-json/streamline-pixel</code> and rendered by
-        <code>astro-icon</code>. The mapping from each ulk agent to its icon
-        lives in <code>site/src/lib/agent-icons.ts</code>.
+        All agent and section icons on this site are drawn from the
+        <strong>Carbon Design System</strong> icon library (2,600+ glyphs),
+        consumed via Iconify through <code>@iconify-json/carbon</code> and
+        rendered by <code>astro-icon</code> (build-time inlining) or the
+        <code>iconify-icon</code> web component (runtime). The mapping from
+        each ulk agent to its icon lives in
+        <code>site/src/lib/agent-icons.ts</code>.
       </p>
       <p>
-        Streamline Pixel is released under
-        <a href="https://creativecommons.org/licenses/by/4.0/">
-          Creative Commons Attribution 4.0 International (CC BY 4.0)
-        </a>. The license requires attribution on any page where the icons are
-        displayed — which this card provides for the entire site.
+        Carbon icons are released under the
+        <a href="https://www.apache.org/licenses/LICENSE-2.0">
+          Apache License 2.0
+        </a>, which permits free use including in commercial projects.
       </p>
     </Card>
 

@@ -65,7 +65,7 @@ Source : `CLAUDE.md` section "Agent System" — *« Agent folders : orchestrator
 
 ### Numérotation
 
-Chaque agent a un numéro global préservé. Le prochain disponible est **58**. Le registre `framework/agents/registry.json` est auto-généré par `node framework/cheatheet/generate-registry.cjs`.
+Chaque agent a un numéro global préservé. Le prochain disponible est **59** (Stark a pris le 58, ajouté en avril 2026). Le registre `framework/agents/registry.json` est auto-généré par `node framework/cheatheet/generate-registry.cjs`.
 
 ### Phases (frontmatter `phase:`)
 

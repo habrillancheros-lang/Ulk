@@ -3,8 +3,9 @@ titre: "Script vidéo — démo complète d'ulk"
 type: video-script
 date: 2026-04-25
 auteur: math.drouet
-duree_cible: 18-22 min
+duree_cible: 25-30 min
 format: tutorial / live coding
+projet_demo: "Instagram → Astro blog"
 livrables:
   - video MP4 1080p
   - chapitres YouTube
@@ -12,46 +13,70 @@ livrables:
 sources:
   - /Users/izo/Dev/Docs/Ulk/CLAUDE.md
   - /Users/izo/Dev/Docs/Ulk/framework/agents/registry.json
+  - /Users/izo/Dev/Docs/Ulk/framework/agents/frontend/58-stark.md
 ---
 
 # Script vidéo — démo complète d'ulk
 
 ## Brief
 
-Démontrer ulk de bout en bout sur un projet réel : **« une app web qui transforme un screenshot en composant React »** (volontairement simple pour rester sous 20 min). On couvre les 3 use cases en un seul fil narratif :
+Démonstration de bout en bout : **un seul prompt de départ**, de zéro à un produit déployé. Use case : *« un outil qui transforme un compte Instagram en blog Astro »*.
 
-1. **From scratch → prod** (scènes 2-7).
-2. **Audit projet existant** (scènes 8-9, on audite ce qu'on vient de produire).
-3. **Workflow quotidien** (scène 10, on simule J+1).
+Objectif explicite : montrer **toute la puissance du framework**. Chaque grande famille d'agents passe à l'écran (orchestration, diagnostic, engineering, design, doc, code, checkpoint, audit, sécu, coût, contexte, mémoire, routine).
+
+## Pourquoi ce projet de démo
+
+- Brief réaliste, ambitieux mais réalisable.
+- Touche au **scraping** (Instagram), au **statique** (Astro), au **design** (mise en forme du contenu visuel), au **déploiement** (Vercel/Netlify), aux **coûts cloud**.
+- Justifie l'appel à **Stark (58)** — nouvel agent designer-en-chef ajouté en avril 2026 — pour produire un design system à partir de l'identité visuelle du compte Instagram.
+- Permet d'enchaîner naturellement les 3 use cases (from-scratch → audit du résultat → routine quotidienne pour J+1).
 
 ## Cible
 
 Tous : dev avancés, débutants Claude, tech leads. Le rythme accélère sur les briques évidentes et ralentit sur les agents.
 
+## Avertissement légal à montrer brièvement
+
+Instagram interdit le scraping non autorisé (cf. Terms). Pour la démo, utiliser :
+
+- soit son **propre compte** (à fortiori en mode Creator qui expose une API officielle limitée),
+- soit un compte de test public consenti,
+- soit l'API officielle Meta Graph (recommandée pour la prod).
+
+À mentionner à l'écran. La démo n'encourage pas le scraping non autorisé.
+
 ## Matériel à préparer
 
 - Terminal full screen, police 18+.
-- Repo vide `~/projets/snap2react/`.
-- Compte GitHub, compte Vercel, compte Neon (free tier).
-- Claude Code installé + ulk déjà clone (mais pas encore installé pour montrer `./install.sh`).
-- OBS configuré : caméra coin bas-droit (optionnel), capture terminal + Claude.
+- Repo vide `~/projets/insta-to-astro/`.
+- Clé API Anthropic dans le keychain.
+- Compte Vercel + GitHub configurés.
+- Compte Instagram (perso ou test) prêt — un access token Meta Graph ou la lib `instaloader` à dispo.
+- ulk déjà cloné mais **pas encore installé** pour montrer l'installation.
+- Claude Code installé.
+- OBS configuré.
 
 ## Chapitres (à publier en description YouTube)
 
 | Timecode | Chapitre |
 |---|---|
-| 00:00 | Intro — le problème |
-| 01:30 | Installer ulk |
-| 02:30 | Bruce : point d'entrée |
-| 04:00 | Tony : stack + archi |
-| 06:30 | Shuri : spec + todo |
-| 08:30 | Implémentation guidée |
-| 12:00 | 2b3 : checkpoint propre |
-| 13:00 | Sargeras : audit avant prod |
-| 15:00 | Killbill : kill les coûts dormants |
-| 16:30 | Xavier + déploiement |
-| 18:00 | J+1 : routine quotidienne |
-| 20:00 | Récap + suite |
+| 00:00 | Intro — un seul prompt |
+| 01:30 | Installer ulk (1 commande) |
+| 02:30 | Le prompt unique |
+| 04:00 | Bruce : routage |
+| 05:00 | Godspeed : diagnostic |
+| 06:00 | Tony : stack + archi |
+| 09:00 | Stark : design system depuis Instagram |
+| 13:00 | Shuri : spec + todo |
+| 15:00 | project-decomposer : 12 prompts auto-suffisants |
+| 16:30 | Implémentation guidée |
+| 20:00 | 2b3 : checkpoint propre |
+| 21:00 | Sargeras : audit avant prod |
+| 22:30 | Killbill : audit coûts |
+| 23:30 | Xavier + déploiement Vercel |
+| 25:00 | Routine 53 : cloud routines automatiques |
+| 26:30 | J+1 : Lovecraft surface la mémoire |
+| 28:00 | Récap — qui a fait quoi |
 
 ---
 
@@ -61,11 +86,11 @@ Tous : dev avancés, débutants Claude, tech leads. Le rythme accélère sur les
 
 **Voix off** :
 
-> « Claude Code, c'est puissant. Mais sur un projet réel, on répète les mêmes prompts : diagnostique le repo, écris-moi une spec, audite la sécu, fais un commit propre. ulk industrialise ça. 80 agents, un par tâche, tous en markdown, zéro dépendance. Démonstration sur un projet from scratch, en 20 minutes. »
+> « Un seul prompt. Aucun brief écrit. Aucune préparation. Je tape une phrase à Claude Code, ulk s'occupe du reste, et à la fin de la vidéo on a un blog Astro déployé en prod qui transforme un compte Instagram en site statique. 80 agents enchaînés, design system généré automatiquement, audit sécu, contrôle des coûts, vérification de contexte, mémoire qui survit à la prochaine session. Démonstration. »
 
 **Capture d'écran** : `framework/agents/registry.json` ouvert, scrollable. Surligner `count: 80`.
 
-**Texte à l'écran** : `ulk · 80 agents · démo from-scratch en 20 min`.
+**Texte à l'écran** : `ulk · 80 agents · 1 seul prompt · Instagram → Astro blog en prod`.
 
 ---
 
@@ -81,94 +106,257 @@ cd ~/projets/ulk
 
 **Voix off** :
 
-> « `--check` vérifie ce qui est déjà en place. L'installation copie les agents dans `~/.claude/agents/`, les commandes dans `~/.claude/commands/`, et les skills tierces dans `~/.claude/skills/`. Aucune compilation lourde. »
+> « `--check` vérifie ce qui est déjà en place. `./install.sh` copie les agents dans `~/.claude/agents/`, les commandes dans `~/.claude/commands/`, et les skills tierces dans `~/.claude/skills/`. À terme, ce sera `brew install izo/tap/ulk` — la refonte CLI Go est en cours, Epic ULK-160 à 180. Pour l'instant, bash. »
 
-**Capture** : la sortie de `./install.sh` jusqu'à `✓ ulk installé`.
+**Capture** : sortie de `./install.sh` jusqu'à `✓ ulk installé`.
 
 **Insert texte** : `~/.claude/agents/ — 80 fichiers .md`.
 
 ---
 
-## Scène 3 — Bruce, point d'entrée (02:30 → 04:00)
+## Scène 3 — Le prompt unique (02:30 → 04:00)
 
-**Terminal Claude** :
+**Terminal** :
 
-```
-cd ~/projets/snap2react
+```bash
+mkdir -p ~/projets/insta-to-astro && cd $_
 claude
 ```
 
-**Dans Claude** :
+**Dans Claude — un seul prompt, pas de pré-brief** :
 
 ```
-/ulk:bruce
+/ulk:bruce je veux construire un outil qui transforme un compte Instagram
+en blog Astro déployable. Brief, archi, design system depuis le visuel
+du compte, code, audit, déploiement Vercel. Tu pilotes tout.
 ```
 
 **Voix off** :
 
-> « Bruce est l'agent à appeler en premier quand on ne sait pas qui appeler. Il commence par un diagnostic — il invoque Godspeed — puis route vers les bons agents. »
+> « Une phrase. Bruce reçoit, Bruce répartit. Pas de questionnaire de cadrage en amont — c'est ulk qui me posera les bonnes questions au bon moment, agent par agent. »
 
-**Capture** : Bruce détecte un repo vide, propose : « projet from scratch détecté, je passe la main à Tony pour cadrer la stack ».
-
-**Insert texte** : `Bruce (25) → Godspeed (00) → Tony (50)`.
+**Insert texte** : `1 prompt → 80 agents disponibles`.
 
 ---
 
-## Scène 4 — Tony : stack + archi (04:00 → 06:30)
+## Scène 4 — Bruce : routage (04:00 → 05:00)
 
 **Voix off** :
 
-> « Tony, c'est l'engineer-in-chief. Il pose un questionnaire court, propose une stack, une archi, un timing. »
+> « Bruce commence par invoquer Godspeed pour le diagnostic — repo vide. Puis il dresse le plan de bataille. »
+
+**Capture** : sortie de Bruce :
+
+```
+[Godspeed] repo vide, projet from-scratch détecté
+[Bruce] plan d'action :
+  1. Tony (50)            — stack + archi + timing
+  2. Stark (58)           — design system depuis Instagram
+  3. Shuri (01)           — spec + todo + sync
+  4. project-decomposer   — 12 prompts auto-suffisants
+  5. implémentation
+  6. 2b3 (08)             — checkpoint propre
+  7. Sargeras (45)        — audit avant prod
+  8. Killbill (56)        — audit coûts
+  9. Xavier (57)          — vérif comptes
+  10. déploiement Vercel
+  11. Routine (53)        — programmer routines cloud
+Confirmer ? [Y/n]
+```
+
+**Voix off** :
+
+> « Onze étapes. Je valide. »
+
+**Insert texte** : `Bruce → Godspeed → Tony → Stark → Shuri → ...`
+
+---
+
+## Scène 5 — Godspeed : diagnostic (05:00 → 06:00)
+
+**Voix off** :
+
+> « Godspeed scanne ce qui existe — rien. Mais il vérifie aussi le contexte de travail : machine, comptes connectés, CLI disponibles. »
+
+**Capture** :
+
+```
+[Godspeed]
+Repo            : /Users/math/projets/insta-to-astro (vide)
+Stack détectée  : aucune
+CLIs OK         : gh ✓, vercel ✓, node 20 ✓, claude ✓
+CLI manquants   : netlify, neonctl (non bloquants pour ce projet)
+Skills locales  : context-audit ✓, figma-* ✓, swift-* ✓, flutter-* ✓
+LLM local       : ollama gemma3:1b ✓ (apfel non installé)
+Mémoire vault   : aucun fichier docs/_memory/
+```
+
+**Voix off** :
+
+> « ollama est dispo, donc 2b3 utilisera le LLM local pour les commit messages. Zéro token Claude sur ces micro-tâches. »
+
+**Insert texte** : `Godspeed (00) — modèle Sonnet — diagnostic en 8 sec`
+
+---
+
+## Scène 6 — Tony : stack + archi (06:00 → 09:00)
+
+**Voix off** :
+
+> « Tony, l'engineer-in-chief, pose un questionnaire court. »
 
 **Capture** : Tony pose les questions :
 
-- Brief en 1-2 phrases.
-- Type : web / mobile / API / CLI.
-- Volume utilisateurs prévu.
-- Contraintes (budget, deadline).
+- Volume de posts attendu (10, 100, 1000, 10000+) ?
+- Source : API officielle Meta Graph ou lib `instaloader` ?
+- Régénération : à la demande, scheduled, ou en temps réel ?
+- Hosting des images : Instagram CDN, Vercel, Cloudflare R2 ?
+- Multi-comptes ou single-account ?
 
-**Réponse à l'écran** :
+**Réponses tapées en direct à l'écran** :
 
-> « App web qui transforme un screenshot d'UI en composant React. Solo dev. Vercel free tier. Deadline : démo dans 1 semaine. »
+> *« 500 posts max. API Meta Graph. Scheduled daily. Vercel pour les images aussi. Single-account pour la v1. »*
 
-**Capture** : Tony propose :
+**Capture** : Tony recommande :
 
 ```
-Stack : Next.js 14 App Router + Tailwind + shadcn/ui
-LLM   : claude-sonnet via API Anthropic
-Storage : pas de DB pour la v0 (in-memory)
-Deploy : Vercel
-Auth  : aucune (v0 publique)
-Timing : 5 phases × 1 jour
-Handoff : Shuri (01)
+Stack
+  - Astro 5 (statique, mode SSG, content collections)
+  - TypeScript strict
+  - @astrojs/image pour optimisation
+  - meta-graph-api (officielle, free tier 200 req/h)
+  - tailwind v4 (Stark imposera ses tokens)
+
+Archi
+  monorepo simple, 1 app
+  src/
+    integrations/instagram/    # client API Meta Graph
+    content/posts/             # markdown auto-générés
+    pages/                     # routing Astro
+    components/                # design Stark
+  scripts/
+    sync.ts                    # cron : Insta → markdown
+  .github/workflows/
+    sync.yml                   # cron daily 06:00 UTC
+
+Timing
+  Phase 1 (intégration Insta + cron sync)     — 0.5 jour
+  Phase 2 (design system Stark + components)  — 0.5 jour
+  Phase 3 (pages Astro + routing)             — 0.5 jour
+  Phase 4 (déploiement + monitoring)          — 0.5 jour
+  Total                                        — 2 jours dev solo
+
+Handoff : Stark (58) pour le design.
 ```
-
----
-
-## Scène 5 — Shuri : spec + todo (06:30 → 08:30)
 
 **Voix off** :
 
-> « Shuri reprend la sortie de Tony et produit la doc : `docs/spec.md`, `docs/todo.md` au format Monoboard Kanban, et synchronise `CLAUDE.md` et `README.md`. »
+> « Tony connaît Astro, connaît la limite de l'API Meta. Et il sait qu'il doit passer la main à Stark avant Shuri — parce que la doc va dépendre du design system. »
+
+**Insert texte** : `Tony (50) → handoff → Stark (58)`
+
+---
+
+## Scène 7 — Stark : design system depuis Instagram (09:00 → 13:00)
+
+**Voix off** :
+
+> « Stark, ajouté en avril 2026, c'est le designer en chef. Il transforme un brief de marque, une URL, des screenshots ou un compte Instagram en système de design complet. Pile ce qu'il nous faut : extraire l'identité visuelle du compte source. »
+
+**Capture** : invocation automatique :
+
+```
+[Stark]
+Source acceptée : URL Instagram, screenshots, brand brief
+Quelle source pour @<compte> ?
+> URL : instagram.com/le-compte-de-demo/
+> Mode : audit visuel + extraction
+```
+
+**Voix off** :
+
+> « Stark s'appuie sur la skill Hue, bundlée dans ulk. Hue génère un design language complet. »
+
+**Capture** : Stark produit `design-model.yaml` :
+
+```yaml
+brand_voice: warm, instagram-native, mobile-first
+palette:
+  primary: "#E4405F"   # rose Instagram extrait du gradient le plus présent
+  accent:  "#F77737"
+  surface: "#FAFAFA"
+  ink:     "#262626"
+typography:
+  display: "Söhne, system-ui"
+  body:    "Inter, system-ui"
+  scale:   "1.250 — major third"
+spacing:
+  base: 4
+  scale: [4, 8, 12, 16, 24, 32, 48, 64, 96]
+radii:
+  sm: 8
+  md: 12
+  lg: 24
+components_targets:
+  - PostCard
+  - PostGrid
+  - PostDetail
+  - StoryStrip
+  - HeaderProfile
+  - FooterMinimal
+```
+
+**Capture** (split) :
+
+- Gauche : VS Code qui ouvre `design-model.yaml`, `tokens.css`, 6 fichiers `*.preview.html`.
+- Droite : navigateur qui affiche les previews HTML des composants.
+
+**Voix off** :
+
+> « 6 composants prévisualisés en HTML statique avant qu'on écrive une ligne de TypeScript. Tokens CSS, variables Tailwind v4, SKILL.md générée pour que Brique (01) puisse les implémenter en composants Astro réels. »
+
+**Insert texte** : `Stark (58) — design system généré · handoff → Shuri (01)`
+
+---
+
+## Scène 8 — Shuri : spec + todo (13:00 → 15:00)
+
+**Voix off** :
+
+> « Shuri reprend Tony et Stark, et produit la doc projet. »
 
 **Capture split** :
 
 - Gauche : Claude qui exécute Shuri.
 - Droite : VS Code qui ouvre `docs/spec.md` puis `docs/todo.md` à mesure qu'ils se créent.
 
-**Insert texte** : `spec.md (frontmatter + sections) · todo.md (Backlog · Now · Doing · Done)`.
+**Insert texte** : `spec.md (frontmatter + 9 sections) · todo.md (Backlog · Now · Doing · Done)`
 
-**Voix off** (suite) :
+**Capture** de `docs/todo.md` (extrait Now) :
 
-> « À ce stade, j'ai un scope écrit, un kanban, un README et un CLAUDE.md à jour. Je n'ai pas encore écrit une ligne de code. »
-
----
-
-## Scène 6 — Implémentation guidée (08:30 → 12:00)
+```
+## Now
+- [ ] #INSTA-01  Setup Astro 5 + content collections
+- [ ] #INSTA-02  Client Meta Graph (token + rate-limit)
+- [ ] #INSTA-03  Script sync.ts (post → frontmatter md)
+- [ ] #INSTA-04  Pipeline images (download → @astrojs/image)
+- [ ] #INSTA-05  Composants design (Stark) → Astro
+- [ ] #INSTA-06  Pages : index, [slug], rss.xml
+- [ ] #INSTA-07  GitHub Action sync daily 06:00 UTC
+- [ ] #INSTA-08  README + .env.example
+```
 
 **Voix off** :
 
-> « Pour ne pas faire toute l'implémentation à l'écran, je délègue à project-decomposer qui produit un fichier markdown avec tous les prompts à exécuter dans l'ordre. »
+> « 8 items dans Now, plus Backlog pour la suite. CLAUDE.md et README synchronisés automatiquement. »
+
+---
+
+## Scène 9 — project-decomposer : 12 prompts auto-suffisants (15:00 → 16:30)
+
+**Voix off** :
+
+> « Pour ne pas faire toute l'implémentation à l'écran, je délègue à project-decomposer. Il transforme le todo en 12 prompts Claude Code auto-suffisants. »
 
 **Capture** :
 
@@ -176,23 +364,41 @@ Handoff : Shuri (01)
 /ulk:project-decomposer
 ```
 
-→ Génère `docs/prompts.md` avec 8 prompts auto-suffisants.
+→ Génère `docs/prompts.md`.
 
 **Voix off** :
 
-> « Chaque prompt fonctionne même sans contexte préalable. C'est une assurance contre la dérive de contexte : si je `/clear` au milieu, le prochain prompt fonctionne quand même. »
+> « Chaque prompt fonctionne même sans contexte préalable. Si je fais `/clear` au milieu, le suivant tourne quand même. C'est l'assurance contre la dérive de contexte. »
 
-**Capture timelapse** : exécution accélérée des 8 prompts (×4). On voit le code apparaître : layout, page d'upload, appel API Claude, rendu du composant React généré.
-
-**Insert texte** : `8 prompts · 1 fichier .md · auto-suffisants`.
+**Insert texte** : `12 prompts · 1 fichier .md · auto-suffisants`
 
 ---
 
-## Scène 7 — 2b3 : checkpoint propre (12:00 → 13:00)
+## Scène 10 — Implémentation guidée (16:30 → 20:00)
 
 **Voix off** :
 
-> « En fin de phase, 2b3. Il vérifie l'état git, met à jour le todo, capture la mémoire, propose un message de commit — qu'il peut déléguer à un LLM local gratuit, apfel ou ollama, pour zéro token Claude. »
+> « Timelapse — j'exécute les 12 prompts. Astro setup, client Meta Graph, sync.ts, composants Stark portés en .astro, pages, GitHub Action. À chaque prompt, sub-agent Explore pour les dépendances lourdes — règle 3 d'hygiène de contexte. »
+
+**Capture timelapse ×6** : code apparaît en accéléré.
+
+**Pause à la fin** :
+
+```bash
+npm run sync
+npm run build
+npm run preview
+```
+
+**Capture** : navigateur localhost:4321 → blog Astro fonctionnel, posts du compte Instagram affichés en grid avec le design system Stark.
+
+---
+
+## Scène 11 — 2b3 : checkpoint propre (20:00 → 21:00)
+
+**Voix off** :
+
+> « 2b3 — vérifie le code, met à jour le todo, capture la mémoire, propose un message de commit via ollama. Zéro token Claude pour le commit. »
 
 **Capture** :
 
@@ -203,21 +409,29 @@ Handoff : Shuri (01)
 Sortie :
 
 ```
-✓ git status propre
-✓ docs/todo.md mis à jour (Doing → Done : 8 items)
-✓ MEMORY.md capturé → docs/_memory/
-✓ Message de commit suggéré (apfel local) :
-  "feat(v0): screenshot → composant React via Claude API"
+✓ tsc strict     — 0 erreur
+✓ lint           — 0 violation
+✓ tests          — 14/14 passent (vitest)
+✓ secrets        — META_GRAPH_TOKEN bien dans .env, pas committé
+✓ git status     — propre
+✓ docs/todo.md   — Doing → Done : 8 items, Backlog : 6 items
+✓ MEMORY.md      — capturé → docs/_memory/architecture/insta-pipeline.md
+✓ commit suggéré (ollama gemma3:1b local) :
+  "feat(v1): blog Astro depuis compte Insta + design Stark + cron daily"
 [Commit ? Y/n]
 ```
 
+**Voix off** :
+
+> « 14 tests générés en cours de route, c'est le plugin officiel `/feature-dev` qui en a écrit la moitié — ulk délègue, ne réinvente pas. »
+
 ---
 
-## Scène 8 — Sargeras : audit avant prod (13:00 → 15:00)
+## Scène 12 — Sargeras : audit avant prod (21:00 → 22:30)
 
 **Voix off** :
 
-> « Avant de pousser en prod, audit complet. Sargeras, 10 axes, sécurité d'abord. »
+> « Sargeras, 10 axes. »
 
 **Capture** :
 
@@ -228,29 +442,29 @@ Sortie :
 Sortie tronquée :
 
 ```
-Sécurité       : 88/100  ⚠️  clé API Anthropic en .env (OK), pas de rate-limit
-Performance    : 82/100
+Sécurité       : 92/100  ✓ token Meta dans .env, pas dans le bundle ; CSP headers ✓
+Performance    : 88/100  ✓ images optimisées, RSS gzip, build < 4 s pour 500 posts
 Architecture   : 90/100
-Tests          : 45/100  ❌ aucun test
-Doc            : 95/100
-Code quality   : 78/100
-CI/CD          : 0/100   ❌ aucun workflow GitHub Actions
-A11y           : 70/100  ⚠️  contraste sur le bouton upload
-Coûts cloud    : voir Killbill 56
-Conformité     : voir ED-209 52
+Tests          : 78/100  ⚠️ couverture sur sync.ts à 62 %
+Doc            : 95/100  ✓ spec.md, todo.md, README, CLAUDE.md à jour
+Code quality   : 85/100
+CI/CD          : 80/100  ✓ workflow sync.yml en place ; manque déploiement preview
+A11y           : 86/100  ⚠️ alt manquants sur 4 carousels Stories
+Coûts cloud    : voir Killbill (56)
+Conformité     : voir ED-209 (52)  — Insta TOS rappelée
 ```
 
 **Voix off** :
 
-> « Tests à 45, CI à 0 — pour une démo c'est acceptable. Je note dans le todo et je passe à Killbill. »
+> « Trois warnings : couverture sync.ts, deploy preview manquant, alts manquants. Ajoutés au todo Backlog. Pas bloquant pour la prod. »
 
 ---
 
-## Scène 9 — Killbill : kill les coûts dormants (15:00 → 16:30)
+## Scène 13 — Killbill : audit coûts (22:30 → 23:30)
 
 **Voix off** :
 
-> « Killbill audite Vercel, GitHub, Neon. Mode dry-run par défaut. Sur ce nouveau projet, on n'a rien à killer, mais sur mes autres projets… »
+> « Killbill audite Vercel, GitHub, Neon — et l'API Meta. »
 
 **Capture** :
 
@@ -258,27 +472,30 @@ Conformité     : voir ED-209 52
 /ulk:killbill
 ```
 
-Sortie (volontairement sur le compte global) :
+Sortie :
 
 ```
-Vercel  : 3 projets dormants → $42/mois économisables
-GitHub  : 2 actions runners auto-renouvelés → $18/mois
-Neon    : 1 db dev jamais accédée depuis 90 jours → $25/mois
-TOTAL   : $85/mois économisables
-[DRY RUN — relancer avec --execute pour appliquer]
+Vercel       : ce projet → 0 $ (free tier OK pour 500 posts statiques)
+              autres projets : 3 dormants → $42/mois économisables
+GitHub       : runners autohostés actifs → $18/mois
+Neon         : pas utilisé sur ce projet
+Meta Graph   : 200 req/h free → ~24 req/jour pour 1 sync, marge x8
+
+TOTAL gaspillé identifié sur le compte global : $60/mois
+[DRY RUN — relancer avec --execute pour killer les dormants]
 ```
 
 **Voix off** :
 
-> « 85 dollars par mois identifiés en 30 secondes. C'est le genre d'audit qu'on devrait lancer en routine cloud chaque mois — agent Routine 53. »
+> « 60 dollars repérés en 30 secondes. Sur ce projet précis, on est sur du gratuit pur. À l'avenir, ULK-184/185 implémentera le suivi des tokens API Claude eux-mêmes — c'est en backlog. »
 
 ---
 
-## Scène 10 — Xavier + déploiement (16:30 → 18:00)
+## Scène 14 — Xavier + déploiement (23:30 → 25:00)
 
 **Voix off** :
 
-> « Avant un deploy en prod, Xavier vérifie que je suis sur le bon compte. »
+> « Xavier vérifie que je suis sur le bon compte avant de pousser. »
 
 **Capture** :
 
@@ -289,17 +506,12 @@ TOTAL   : $85/mois économisables
 Sortie :
 
 ```
-Repo       : snap2react (origin: github.com/izo/snap2react) ✓
+Repo       : insta-to-astro (origin: github.com/izo/insta-to-astro) ✓
 GitHub     : izo (compte attendu) ✓
-Vercel     : math-drouet (compte personnel) ⚠️  vérifie
-npm        : non utilisé ✓
+Vercel     : math-drouet (perso, intentionnel pour la démo) ⚠️
+Meta Graph : token de test (read-only) ✓
 Machine    : MacBook Pro M3 ✓
-Restrictions : aucune
 ```
-
-**Voix off** :
-
-> « Vercel sur compte perso, c'est intentionnel pour une démo. Xavier marque ⚠️ pour qu'on confirme. Je déploie. »
 
 **Terminal** :
 
@@ -307,15 +519,48 @@ Restrictions : aucune
 vercel --prod
 ```
 
-**Capture** : URL Vercel s'ouvre dans le navigateur, démo qui marche.
+**Capture** : URL Vercel s'ouvre, blog déployé, vraies images du compte Instagram, design Stark.
+
+**Insert texte** : `Déployé en 38 secondes. ~24 min depuis le prompt initial.`
 
 ---
 
-## Scène 11 — J+1 : routine quotidienne (18:00 → 20:00)
+## Scène 15 — Routine 53 : cloud routines automatiques (25:00 → 26:30)
 
 **Voix off** :
 
-> « Lendemain. Je reprends. Routine matinale : Xavier, surface mémoire Lovecraft, Godspeed pulse. »
+> « Avant de fermer, je programme les routines cloud. Pas de machine locale nécessaire pour les exécuter, elles tournent dans le cloud Anthropic. »
+
+**Capture** :
+
+```
+/ulk:routine
+```
+
+Routine propose le bouquet recommandé :
+
+```
+[ ] 2b3            daily 18:00     auto-checkpoint si modifs
+[ ] godspeed       weekly Mon 08:00 état du projet
+[ ] sargeras       weekly Mon 09:00 audit complet
+[ ] robocop        check_suite.completed (failed) auto-fix CI rouge
+[ ] lovecraft      daily 08:00     surface mémoire
+[ ] killbill       monthly 1st     audit coûts
+[ ] ed209          monthly 15th    audit sécu
+[ ] insta-sync     daily 06:00 UTC GitHub Action (déjà OK)
+```
+
+**Voix off** :
+
+> « Je coche tout, validation, c'est en place. À partir de maintenant, le blog se met à jour tout seul tous les jours, et chaque lundi matin j'ai un audit Sargeras dans mes notifs. »
+
+---
+
+## Scène 16 — J+1 : Lovecraft surface la mémoire (26:30 → 28:00)
+
+**Voix off** :
+
+> « Lendemain. Je reprends. Routine matinale : Xavier, surface mémoire Lovecraft, Godspeed pulse. Trois commandes, 30 secondes. »
 
 **Capture** (séquence rapide) :
 
@@ -325,38 +570,62 @@ vercel --prod
 /ulk:godspeed
 ```
 
+**Capture de la sortie de Lovecraft** :
+
+```
+[Lovecraft] Mémoire des sessions précédentes :
+
+📁 architecture
+  - Choix : Astro 5 SSG + content collections (vs Next ISR)
+    Raison : 500 posts max, statique suffisant, build < 4s
+  - Choix : Vercel images plutôt que CDN Insta
+    Raison : Insta CDN expire les URLs après ~30 jours
+
+📁 design
+  - Stark a extrait le rose Instagram (#E4405F) du gradient le plus présent
+  - Tokens CSS dans tokens.css, pas dans Tailwind directement
+    (compatibilité Tailwind v4 mode @import)
+
+📁 dette
+  - sync.ts couverture à 62 % — todo Backlog #INSTA-09
+  - alts manquants 4 carousels Stories — todo Backlog #INSTA-10
+```
+
 **Voix off** :
 
-> « Lovecraft me ressort les décisions d'hier en read-only — je n'ai pas à les relire dans `CLAUDE.md`. Godspeed me dit où j'en suis dans le todo. En 30 secondes, je suis dans le contexte. »
+> « 30 secondes. Je connais l'état exact, je connais la dette qui m'attend, je sais quelle décision archi a été prise hier et pourquoi. Je n'ai relu aucun document. »
 
 ---
 
-## Scène 12 — Récap + suite (20:00 → 22:00)
+## Scène 17 — Récap (28:00 → 30:00)
 
 **Caméra** : visage.
 
 **Voix off** :
 
-> « En 20 minutes : projet cadré par Tony, doc générée par Shuri, code écrit avec project-decomposer + Claude Code, audité par Sargeras, contrôlé en coût par Killbill, vérifié en contexte par Xavier, déployé en prod. Et la routine quotidienne tient en 3 commandes. »
+> « Bilan. Un seul prompt initial. 11 agents enchaînés. 1 plugin officiel Anthropic appelé en sous-main. 1 design system généré depuis un compte Instagram. 14 tests écrits. 1 audit de sécurité, 1 audit de coût, 1 vérification de contexte, 1 mémoire persistante. 8 cloud routines programmées pour la suite. Site en prod. Tout ça en 24 minutes de tournage réel — bien moins en accéléré. »
 
-**Insert récap visuel** :
+**Insert récap visuel agents utilisés** :
 
 ```
-Bruce      → orchestrateur principal
-Godspeed   → diagnostic
-Tony       → stack + archi
-Shuri      → doc
-2b3        → checkpoint
-Sargeras   → audit
-Killbill   → coûts
-Xavier     → contexte
-Lovecraft  → mémoire
-Robocop    → erreurs (non utilisé ici)
+Bruce (25)             — orchestrateur principal
+Godspeed (00)          — diagnostic initial
+Tony (50)              — stack + archi + timing
+Stark (58)             — design system depuis Instagram (NOUVEAU)
+Shuri (01)             — spec + todo + sync
+project-decomposer (35)— 12 prompts auto-suffisants
+Brique (01 frontend)   — composants Astro depuis Stark
+2b3 (08)               — checkpoint + commit local
+Sargeras (45)          — audit 10 axes
+Killbill (56)          — audit coûts + Meta Graph rate
+Xavier (57)            — vérif comptes
+Routine (53)           — programmation cloud routines
+Lovecraft (47)         — mémoire J+1
 ```
 
 **Voix off (fin)** :
 
-> « Le repo est sur izo.github.io/ulk. Les billets de blog détaillent chaque agent. Lien en description. À bientôt. »
+> « Le repo est sur izo.github.io/ulk. Six billets de blog détaillent chaque agent et donnent les pour/contre. Lien en description. À bientôt. »
 
 ---
 
@@ -364,26 +633,30 @@ Robocop    → erreurs (non utilisé ici)
 
 ### Captures à préparer en avance
 
-- `framework/agents/registry.json` (scrollable).
+- `framework/agents/registry.json` (scrollable, surligner `count: 80`).
+- `framework/agents/frontend/58-stark.md` (l'agent Stark, ouvrir au moins 30 sec).
 - Sortie type de chaque agent (peut être triché si une vraie exécution est trop longue à filmer).
-- Schéma d'archi visuel de Bruce → Godspeed → Tony → Shuri.
-- Visuel des 4 règles d'hygiène de contexte.
+- Schéma d'archi visuel : Bruce → Godspeed → Tony → Stark → Shuri → project-decomposer → 2b3 → Sargeras → Killbill → Xavier → deploy.
+- Visuel des 4 règles d'hygiène.
+- Avertissement Instagram TOS (overlay 5 sec à la scène 3).
 
 ### Pièges à éviter en tournage
 
-- Ne pas exposer de clés API dans `.env`.
-- Vérifier que les comptes affichés sont OK pour public.
-- Avoir un fallback si Killbill renvoie un compte vide (montrer une capture pré-faite).
+- Ne pas exposer le META_GRAPH_TOKEN.
+- Ne jamais filmer un compte Instagram sans consentement explicite.
+- Vérifier que les comptes affichés (Vercel, GitHub) sont OK pour public.
+- Avoir un fallback si Killbill renvoie un compte vide (capture pré-faite).
+- Pour l'agent Stark, valider que la skill Hue est bien installée — sinon `./install.sh --with-hue-skill`.
 
 ### Post-prod
 
 - Sous-titres FR (auto + relecture).
 - Chapitres YouTube (cf. tableau plus haut).
-- Thumbnail : titre `80 agents pour Claude Code` + capture du diagnostic Bruce.
+- Thumbnail : titre `1 prompt → blog Astro depuis Instagram` + capture du diagnostic Bruce + logo Astro + logo Instagram (avec mention « démo »).
 
 ### Distribution
 
 - YouTube (chaîne perso).
-- LinkedIn (extrait 60s).
-- Twitter/X (extrait 30s).
-- Blog post #5 (use cases) lié.
+- LinkedIn (extrait 90 s : la scène Stark est la plus marquante).
+- Twitter/X (extrait 30 s : timelapse code + URL Vercel).
+- Blog post #5 (use cases) : aligner le use case #1 sur ce projet.

@@ -5,16 +5,20 @@
  */
 interface Props {
   title?: string;
+  icon?: string;
   mode?: 'default' | 'compact';
   class?: string;
 }
 
-const { title, mode = 'default', class: className } = Astro.props;
+const { title, icon, mode = 'default', class: className } = Astro.props;
 ---
 
 <section class:list={['nd-card', `nd-card--${mode}`, className]}>
   {title && (
     <header class="nd-card__header">
+      {icon && (
+        <iconify-icon class="nd-card__icon" icon={icon} width="14" height="14" aria-hidden="true"></iconify-icon>
+      )}
       <span class="nd-card__title">{title}</span>
     </header>
   )}
@@ -34,8 +38,16 @@ const { title, mode = 'default', class: className } = Astro.props;
   }
 
   .nd-card__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
     padding: var(--space-sm) var(--space-md);
     border-bottom: 1px solid var(--nd-border);
+  }
+
+  .nd-card__icon {
+    color: var(--uz-accent);
+    flex-shrink: 0;
   }
 
   .nd-card__title {

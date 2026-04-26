@@ -25,11 +25,11 @@ export default defineConfig({
     enabled: false,
   },
   integrations: [
-    // Iconify via astro-icon — Streamline Pixel pack (CC BY 4.0).
+    // Iconify via astro-icon — Carbon Design System icons (Apache-2.0).
     // Icons are inlined as SVG at build time; no runtime fetch.
     icon({
       include: {
-        'streamline-pixel': ['*'],
+        carbon: ['*'],
       },
     }),
   ],

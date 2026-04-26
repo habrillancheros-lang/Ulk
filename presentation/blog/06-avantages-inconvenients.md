@@ -73,7 +73,7 @@ C'est rare : peu de frameworks Claude Code formalisent l'hygiène à ce niveau.
 
 ### 9. Extensible
 
-Numérotation globale préservée (prochain : 58). Convention d'authoring documentée (`.claude/rules/agents-authoring.md`). Le générateur `framework/cheatheet/generate-registry.cjs` met à jour le registre automatiquement.
+Numérotation globale préservée (prochain : 59). Convention d'authoring documentée (`.claude/rules/agents-authoring.md`). Le générateur `framework/cheatheet/generate-registry.cjs` met à jour le registre automatiquement.
 
 Ajouter son propre agent prend une dizaine de minutes.
 

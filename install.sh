@@ -189,6 +189,7 @@ cmd_help() {
   printf "    Swift skills (7)  SwiftUI Pro · SwiftData · Concurrency · Testing · A11y · Architecture · Security\n"
   printf "    Flutter skills (2) Flutter Tester · OWASP Mobile Security\n"
   printf "    context-audit (1) /context-audit — health score 0-100 · MCP · CLAUDE.md · settings\n"
+  printf "    arch-diagram (1)  /architecture-diagram — HTML+SVG, \$0, no API (Cocoon-AI, MIT)\n"
   echo
   printf "  ${B}What's new in v4.1.0:${NC}\n"
   printf "    + 7 new agents : Tony (50) engineer · ED-209 (52) security · Routine (53) cron\n"
@@ -222,6 +223,8 @@ cmd_help() {
   printf "    ${C}--with-xavier-hook${NC}       Install Xavier context check hook (SessionStart, 0 Claude tokens)\n"
   printf "    ${C}--with-cli-telemetry${NC}     Track CLI usage via PostToolUse hook → ./tools/cli-report.sh\n"
   printf "    ${C}--with-cwb-app-icon${NC}      Install cwb-app-icon skill (SnapAI → native AppIcon, requires OpenAI key)\n"
+  printf "    ${C}--with-hue-skill${NC}         Install Hue design language generator (dominikmartn, MIT)\n"
+  printf "    ${C}--with-logo-generator-skill${NC} Install logo generator (op7418 — Gemini API, requires GEMINI_API_KEY)\n"
   printf "    ${C}--with-caveman-skill${NC}     Install caveman-compress skill (token compression, MIT)\n"
   printf "    ${C}--with-claude-design-skills${NC} Enable Claude Design export support (beta)\n"
   printf "    ${C}--profile${NC} web|ios|mobile|full  Skill profile (default: full)\n"

@@ -410,6 +410,9 @@ Plan    : pause projet acme-old, supprimer runner-debug, suppr db neon-staging-2
 - **Sensei (38)** — le maître japonais. Mode apprentissage, explique le code.
 - **Bifrost (21)** — le pont arc-en-ciel d'Asgard (mythologie nordique / *Thor* Marvel). Sync entre mondes (Linear, Notion, GitHub).
 - **Rodin (46)** — *Auguste Rodin*, sculpteur français, *Le Penseur*. Méthode socratique : creuser par questions.
+- **Stark (58)** — ajouté en avril 2026. Designer-en-chef. Transforme un brief de marque, une URL, des screenshots ou une codebase en système de design complet via la skill Hue. Modes : `from-scratch` (nouveau design system) et `audit` (extraction du langage visuel implicite). Produit `design-model.yaml`, `tokens.css`, composants prévisualisés en HTML statique. Handoff vers **Brique (01 frontend)** pour l'implémentation.
+
+  Référence culturelle : le fichier source cite *« Sometimes you gotta run before you can walk. »* — la phrase est attribuée à Tony Stark dans le film *Iron Man* (2008). Le rôle (designer-en-chef qui prototype, itère, livre vite) colle au personnage. Note importante : malgré la citation dans le fichier source, l'auteur a indiqué que **Tony (50, engineer-in-chief)** ne doit PAS être associé à Stark/Iron Man — Stark (58) est l'agent qui occupe ce namespace. Pour Tony (50), l'origine reste à confirmer.
 
 ## Ordre d'apprentissage recommandé
 

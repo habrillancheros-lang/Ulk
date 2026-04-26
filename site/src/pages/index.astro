@@ -178,11 +178,20 @@ const useCases = [
 
     <div class="hz-orchestrator">
       <span class="hz-orch__label">ORCHESTRATED BY</span>
-      <a href="/agents" class="hz-orch__name">Bruce</a>
+      <a href="/agents" class="hz-orch__name">
+        <iconify-icon icon="carbon:bot" width="14" height="14" aria-hidden="true"></iconify-icon>
+        Bruce
+      </a>
       <span class="hz-orch__sep">·</span>
-      <a href="/agents" class="hz-orch__name">Blackemperor</a>
+      <a href="/agents" class="hz-orch__name">
+        <iconify-icon icon="carbon:badge" width="14" height="14" aria-hidden="true"></iconify-icon>
+        Blackemperor
+      </a>
       <span class="hz-orch__sep">·</span>
-      <a href="/agents" class="hz-orch__name">Godspeed</a>
+      <a href="/agents" class="hz-orch__name">
+        <iconify-icon icon="carbon:compass" width="14" height="14" aria-hidden="true"></iconify-icon>
+        Godspeed
+      </a>
       <span class="hz-orch__aside">— auto-detect, route, remember</span>
     </div>
   </section>
@@ -198,7 +207,7 @@ const useCases = [
 
     <div class="hz-qs-grid">
       {/* Install block */}
-      <Card title="INSTALL">
+      <Card title="INSTALL" icon="carbon:terminal">
         <pre class="u-pre"><code>{`git clone https://github.com/izo/ulk
 cd ulk && ./install.sh`}</code></pre>
         <p class="u-muted hz-note">
@@ -208,7 +217,7 @@ cd ulk && ./install.sh`}</code></pre>
       </Card>
 
       {/* Commands block */}
-      <Card title="INVOKE">
+      <Card title="INVOKE" icon="carbon:script">
         <pre class="u-pre"><code>{`/ulk:bruce          # auto-detect & orchestrate
 /ulk:godspeed       # diagnose project state
 /ulk:sargeas audit  # 10-axis code audit
@@ -263,7 +272,7 @@ cd ulk && ./install.sh`}</code></pre>
     isolation: isolate;
     overflow: hidden;
     width: 100%;
-    padding: var(--uz-space-5xl) var(--uz-space-lg);
+    padding: var(--uz-space-5xl) var(--uz-space-xl); /* 96/24 = 4/1 cells */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -350,13 +359,13 @@ cd ulk && ./install.sh`}</code></pre>
     margin: 0;
   }
 
-  /* ── Section layout ───────────────────────────── */
+  /* ── Section layout — 24px grid multiples ───────── */
   .hz-section {
-    padding-block: var(--uz-space-2xl);
+    padding-block: var(--uz-space-3xl); /* 48px = 2 cells */
   }
 
   .hz-section__head {
-    margin-bottom: var(--uz-space-xl);
+    margin-bottom: var(--uz-space-xl); /* 24px = 1 cell */
   }
 
   .hz-section__sub {
@@ -394,12 +403,38 @@ cd ulk && ./install.sh`}</code></pre>
   }
 
   .hz-phase {
-    padding: var(--uz-space-lg);
+    position: relative;
+    padding: var(--uz-space-xl); /* 24px = 1 cell */
     border-right: 1px solid var(--uz-border);
   }
 
   .hz-phase:last-child {
     border-right: none;
+  }
+
+  /* Arrow connector between phases — sits on the right border */
+  .hz-phase::after {
+    content: '›';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--uz-bg);
+    color: var(--uz-accent);
+    font-family: var(--uz-font-mono);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    z-index: 2;
+  }
+
+  .hz-phase:last-child::after {
+    display: none;
   }
 
   .hz-phase__top {
@@ -485,8 +520,8 @@ cd ulk && ./install.sh`}</code></pre>
     display: flex;
     align-items: center;
     gap: var(--uz-space-sm);
-    margin-top: var(--uz-space-lg);
-    padding: var(--uz-space-md) var(--uz-space-lg);
+    margin-top: var(--uz-space-xl); /* 24px = 1 cell */
+    padding: var(--uz-space-lg) var(--uz-space-xl); /* 16/24 — half-cell vertical */
     border: 1px solid var(--uz-border);
     border-radius: var(--uz-radius-md);
     background: var(--uz-surface-1);
@@ -502,6 +537,9 @@ cd ulk && ./install.sh`}</code></pre>
   }
 
   .hz-orch__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     font-family: var(--uz-font-mono);
     font-size: var(--uz-label);
     font-weight: 500;
@@ -528,7 +566,7 @@ cd ulk && ./install.sh`}</code></pre>
   .hz-qs-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--uz-space-md);
+    gap: var(--uz-space-xl); /* 24px = 1 cell */
   }
 
   .hz-note {
@@ -540,12 +578,12 @@ cd ulk && ./install.sh`}</code></pre>
   .hz-cases {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--uz-space-md);
+    gap: var(--uz-space-xl); /* 24px = 1 cell */
     margin-bottom: var(--uz-space-xl);
   }
 
   .hz-case {
-    padding: var(--uz-space-lg);
+    padding: var(--uz-space-xl); /* 24px = 1 cell */
     border: 1px solid var(--uz-border);
     border-radius: var(--uz-radius-md);
     background: var(--uz-surface-1);
@@ -566,7 +604,7 @@ cd ulk && ./install.sh`}</code></pre>
     border: 1px solid var(--uz-accent-border);
     border-radius: var(--uz-radius-sm);
     color: var(--uz-accent);
-    margin-bottom: var(--uz-space-md);
+    margin-bottom: var(--uz-space-xl); /* 24px = 1 cell */
   }
 
   .hz-case__head {
@@ -619,6 +657,10 @@ cd ulk && ./install.sh`}</code></pre>
       border-right: none;
     }
 
+    .hz-phase:nth-child(3)::after {
+      display: none;
+    }
+
     .hz-phase:nth-child(4) {
       border-top: 1px solid var(--uz-border);
     }
@@ -661,6 +703,16 @@ cd ulk && ./install.sh`}</code></pre>
 
     .hz-phase:nth-child(even) {
       border-right: none;
+    }
+
+    /* Re-show arrow on 3rd cell (back to start of row at 2-col), hide on end-of-row cells */
+    .hz-phase:nth-child(3)::after {
+      display: flex;
+    }
+
+    .hz-phase:nth-child(2)::after,
+    .hz-phase:nth-child(4)::after {
+      display: none;
     }
 
     .hz-phase:nth-child(n+3) {

@@ -73,14 +73,14 @@ p a,
 }
 
 .u-container {
-  max-width: 800px;
-  padding-inline: var(--space-lg);
+  max-width: 816px; /* 34 × 24 — grid-aligned */
+  padding-inline: var(--space-xl); /* 24px = 1 cell */
   margin-inline: auto;
 }
 
 .u-container-wide {
-  max-width: 1080px;
-  padding-inline: var(--space-lg);
+  max-width: 1080px; /* 45 × 24 — grid-aligned */
+  padding-inline: var(--space-xl); /* 24px = 1 cell */
   margin-inline: auto;
 }
 
@@ -225,32 +225,38 @@ p a,
   overflow-x: auto;
 }
 
-/* ── Blueprint grid — full V+H grid, ambient on entire page ── */
+/* ── Blueprint grid — 24px cells, anchored to centered content ── */
 
-/* Body carries the ambient grid — zed.dev-style atmosphere throughout */
+/* Cell size = --uz-space-xl (24px) so card paddings/gaps snap to grid lines.
+ * background-position centers the grid on the viewport, so a centered 1080px
+ * container (= 45 cells wide) always has its edges land on grid lines. */
 body {
   background-image:
-    repeating-linear-gradient(to right,  rgba(0,0,0,0.055) 0px, rgba(0,0,0,0.055) 1px, transparent 1px, transparent 60px),
-    repeating-linear-gradient(to bottom, rgba(0,0,0,0.03)  0px, rgba(0,0,0,0.03)  1px, transparent 1px, transparent 60px);
+    repeating-linear-gradient(to right,  rgba(0,0,0,0.045) 0px, rgba(0,0,0,0.045) 1px, transparent 1px, transparent 24px),
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0.025) 0px, rgba(0,0,0,0.025) 1px, transparent 1px, transparent 24px);
+  background-position: center top;
 }
 
 [data-theme='dark'] body {
   background-image:
-    repeating-linear-gradient(to right,  rgba(255,255,255,0.07)  0px, rgba(255,255,255,0.07)  1px, transparent 1px, transparent 60px),
-    repeating-linear-gradient(to bottom, rgba(255,255,255,0.04)  0px, rgba(255,255,255,0.04)  1px, transparent 1px, transparent 60px);
+    repeating-linear-gradient(to right,  rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 24px),
+    repeating-linear-gradient(to bottom, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 24px);
+  background-position: center top;
 }
 
 /* u-blueprint-grid — enhanced version for sections that need extra emphasis */
 .u-blueprint-grid {
   background-image:
-    repeating-linear-gradient(to right,  rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 60px),
-    repeating-linear-gradient(to bottom, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 60px);
+    repeating-linear-gradient(to right,  rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 1px, transparent 1px, transparent 24px),
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0.045) 0px, rgba(0,0,0,0.045) 1px, transparent 1px, transparent 24px);
+  background-position: center top;
 }
 
 [data-theme='dark'] .u-blueprint-grid {
   background-image:
-    repeating-linear-gradient(to right,  rgba(255,255,255,0.10) 0px, rgba(255,255,255,0.10) 1px, transparent 1px, transparent 60px),
-    repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 60px);
+    repeating-linear-gradient(to right,  rgba(255,255,255,0.09) 0px, rgba(255,255,255,0.09) 1px, transparent 1px, transparent 24px),
+    repeating-linear-gradient(to bottom, rgba(255,255,255,0.055) 0px, rgba(255,255,255,0.055) 1px, transparent 1px, transparent 24px);
+  background-position: center top;
 }
 
 /* Legacy alias — keep for pages using the old dot-grid class */

@@ -75,4 +75,5 @@ Dernière vérification : 2026-04-25 (HEAD `47c441f`).
 - **ULK-184/185/186** : extension Killbill pour suivre les coûts API Claude. Quand livré, mettre à jour le billet #6 (inconvénient #5) et le billet #4 (description Killbill).
 - **Tests golden files** (Epic ULK-181 → ULK-183, livré) : déjà reflété dans le billet #3 (`framework/tests/`) et le billet #6 (inconvénient #6).
 - **Nouvelles options install.sh** : `--with-caveman-skill`, `--install-deps` (déjà reflétés dans le billet #1).
-- **Compteur d'agents** : 80 actuellement. Si ça change, mettre à jour les 8 fichiers de présentation.
+- **Compteur d'agents** : **80 actuellement** (Stark 58 ajouté en avril 2026). Si ça change, mettre à jour les 8 fichiers de présentation.
+- **Stark (58)** intégré : référencé dans le billet #4 (premier nouvel agent dans la section hors top 10), billet #5 (use case #1 Insta → Astro), slides (slide dédiée + ajout dans la table top agents), script vidéo (scène 7).

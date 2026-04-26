@@ -13,7 +13,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@iconify-json/streamline-pixel": "^1.2.0",
+    "@iconify-json/carbon": "^1.2.20",
     "astro": "^6.1.5",
     "astro-icon": "^1.1.5"
   },

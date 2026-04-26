@@ -136,13 +136,14 @@ Grille : `framework/agents/_shared/phase-grid.md`
 
 ---
 
-## Top 10 — vue d'ensemble
+## Top agents — vue d'ensemble
 
 | # | Agent | Rôle |
 |---|---|---|
 | 25 | Bruce | Orchestrateur principal |
 | 00 | Godspeed | Diagnostic projet |
 | 50 | Tony | Stack + archi + timing |
+| 58 | **Stark** | **Design system (NOUVEAU)** |
 | 08 | 2b3 | Checkpoint commit |
 | 45 | Sargeras | Audit 10 axes |
 | 01 | Shuri | Pipeline doc |
@@ -266,6 +267,25 @@ Auto-intégré : 2b3 capture · Godspeed surface · Gandalf audite santé.
 
 ---
 
+## Stark (58) — designer-en-chef · NOUVEAU
+
+```
+/ulk:stark
+```
+
+Brief / URL / screenshots / codebase → design system complet via la skill **Hue**.
+
+Sortie :
+
+- `design-model.yaml` (palette, typo, espacement, radii)
+- `tokens.css`
+- 6 composants prévisualisés en HTML statique
+- Handoff vers Brique (01 frontend) pour implémentation
+
+→ Démontré dans le use case `Insta → Astro` (vidéo).
+
+---
+
 ## Godspeed (00) + Robocop (11)
 
 **Godspeed** — diagnostic rapide, scanne stack/état/dette. Sous-agent de Bruce.
@@ -274,19 +294,23 @@ Auto-intégré : 2b3 capture · Godspeed surface · Gandalf audite santé.
 
 ---
 
-## Use case 1 — From scratch → prod
+## Use case 1 — Insta → Astro blog (1 prompt)
 
 ```
-/ulk:bruce       # détecte projet vide
-/ulk:tony        # stack + archi
-/ulk:shuri       # spec + todo
-/ulk:project-decomposer  # 8 prompts auto-suffisants
-# … implémentation …
-/ulk:2b3         # commit propre
-/ulk:sargeras    # audit avant prod
-/ulk:xavier      # vérif comptes
-vercel --prod
+/ulk:bruce je veux construire un outil qui transforme un compte
+Instagram en blog Astro déployable. Brief, archi, design system
+depuis le visuel du compte, code, audit, déploiement. Tu pilotes.
 ```
+
+Enchaînement automatique :
+
+```
+Bruce → Godspeed → Tony → Stark → Shuri → project-decomposer
+→ implémentation → 2b3 → Sargeras → Killbill → Xavier → vercel --prod
+→ Routine 53 (cloud routines)
+```
+
+→ Vidéo de démo : ~24 min.
 
 ---
 
