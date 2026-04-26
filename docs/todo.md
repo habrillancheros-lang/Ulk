@@ -29,8 +29,6 @@ spec: docs/spec.md
 #### Phase 3 — TUI bubbletea
 
 #### Phase 4 — Distribution & Migration
-- [ ] #ULK-175 [P2] Tests unitaires Go — couverture ≥90% `config/hooks`, ≥80% `installer/state` + `registry/diff` + `installer/rollback` #cli-go #quality #effort-M
-- [ ] #ULK-176 [P2] `install.sh` → wrapper mince — `exec ulk install "$@"` (dépend feature parity Phase 2) ; garder pendant 1 version, supprimer en v5.1 #cli-go #effort-XS
 
 #### Phase 5 — App macOS (Wails, v5.x+)
 - [ ] #ULK-177 [P3] Spike Wails v2 — scaffold `.app` macOS en Go ; valider build + signature + DMG ; 2 jours max #cli-go #macos #effort-S
@@ -43,8 +41,6 @@ spec: docs/spec.md
 > Réponse aux 10 inconvénients structurels (analyse 2026-04-25). Spec : `docs/spec.md` § Phase 4.
 
 #### Phase A — Tests de régression de prompts
-
-- [ ] #ULK-183 [P2] Étendre golden files à 10 agents — ajouter vision (05), sargeras (45), robocop (11), ed209 (52), killbill (56) ; cible : agents les plus fréquemment modifiés #quality #testing #effort-S
 
 #### Phase B — Budget tokens API Claude
 
