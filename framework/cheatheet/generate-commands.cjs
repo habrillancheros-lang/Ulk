@@ -105,7 +105,7 @@ function isSkipped(filename) {
 
 console.log(`\ngenerate-commands${DRY_RUN ? ' (dry-run)' : ''}\n`);
 
-// 1. Mirror categories (numbered + de-numbered aliases)
+// 1. Mirror categories (alias-only — no numbered copies)
 for (const cat of MIRROR_CATS) {
   const src  = path.join(AGENTS, cat);
   const dest = path.join(CMDS, cat);
@@ -117,14 +117,10 @@ for (const cat of MIRROR_CATS) {
     const rel      = path.relative(src, file);
     const filename = path.basename(file);
     if (isSkipped(filename)) continue;
-    // Numbered copy (e.g. 00-orchestrateur.md)
-    cp(file, path.join(dest, rel));
-    // De-numbered alias: prefer frontmatter name:, fall back to stripped filename
+    // Only alias: prefer frontmatter name:, fall back to stripped filename (no number prefix)
     const alias = aliasFilename(file, filename);
-    if (alias !== filename) {
-      const relDir = path.dirname(rel);
-      cp(file, path.join(dest, relDir === '.' ? alias : path.join(relDir, alias)));
-    }
+    const relDir = path.dirname(rel);
+    cp(file, path.join(dest, relDir === '.' ? alias : path.join(relDir, alias)));
   }
 }
 
@@ -150,15 +146,10 @@ for (const cat of FLATTEN_CATS) {
 
   const files = fs.readdirSync(src).filter(f => f.endsWith('.md') && !isSkipped(f));
   for (const filename of files) {
-    const srcFile   = path.join(src, filename);
-    const numbered = path.join(destAgents, filename);
-    const alias    = aliasFilename(srcFile, filename);
-
-    cp(srcFile, numbered);
-    // Only write alias if different from numbered name
-    if (alias !== filename) {
-      cp(srcFile, path.join(destAgents, alias));
-    }
+    const srcFile = path.join(src, filename);
+    const alias   = aliasFilename(srcFile, filename);
+    // Only write alias (de-numbered) — no numbered copies
+    cp(srcFile, path.join(destAgents, alias));
   }
 }
 

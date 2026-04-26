@@ -453,12 +453,32 @@ Mode full :
 5. Génération docs/todo.md Monoboard
 6. Sync CLAUDE.md + README.md
 7. Rapport final
+8. Handoff automatique → 2b3 (08) checkpoint
+9. Suggestion → /clear (nouvelle session)
 
 Mode spec : Phases S1 → S3
 Mode todo : Phases T1 → T4
 Mode sync : Phases Y1 → Y5
 Mode convert : Phases K1 → K4
 ```
+
+### Handoff post-full (obligatoire)
+
+À la fin de **mode full** uniquement, Shuri enchaîne automatiquement :
+
+1. **Lancer 2b3 (08)** — checkpoint non-interactif sur le diff produit (spec.md + todo.md + CLAUDE.md + README.md). Stage + commit groupé `docs(spec+todo+sync): generate full documentation pipeline`.
+2. **Suggérer `/clear`** — la spec/todo/sync étant terminées, une nouvelle session démarre proprement pour la phase d'implémentation.
+
+```
+✅ Documentation complète générée.
+✅ 2b3 checkpoint : commit [hash] créé.
+
+💡 Recommandation : tapez `/clear` pour démarrer une session fraîche
+   avant d'attaquer l'implémentation (Règle 2 d'hygiène de contexte —
+   nouvelle tâche = nouvelle session).
+```
+
+> Cette chaîne s'applique **uniquement** à `mode=full`. Les modes spec/todo/sync/convert standalone ne déclenchent pas 2b3 (l'utilisateur peut les enchaîner à sa guise).
 
 ---
 
