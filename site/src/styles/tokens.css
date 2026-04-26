@@ -75,11 +75,11 @@
   --uz-space-4xl: 64px;
   --uz-space-5xl: 96px;
 
-  /* ── Radii — sharp by default ── */
-  --uz-radius-sm:   4px;
-  --uz-radius-md:   6px;
-  --uz-radius-lg:   8px;
-  --uz-radius-pill: 9999px;
+  /* ── Radii — zero: no rounded corners ── */
+  --uz-radius-sm:   0;
+  --uz-radius-md:   0;
+  --uz-radius-lg:   0;
+  --uz-radius-pill: 0;
 
   /* ── Motion ── */
   --uz-motion-fast: 120ms cubic-bezier(0.2, 0, 0.2, 1);

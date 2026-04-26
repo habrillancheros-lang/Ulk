@@ -19,13 +19,12 @@ const { tone = 'default', class: className } = Astro.props;
   .nd-badge {
     display: inline-flex;
     align-items: center;
-    padding: 3px 10px;
+    padding: var(--space-xs) var(--space-sm);
     font-family: var(--font-mono);
     font-size: var(--text-label);
     font-weight: 400;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    border-radius: 999px;
     border: 1px solid var(--nd-border-visible);
     background: transparent;
     color: var(--nd-text-secondary);

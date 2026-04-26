@@ -32,16 +32,15 @@ const { title, icon, mode = 'default', class: className } = Astro.props;
     display: block;
     background: var(--nd-surface);
     border: 1px solid var(--nd-border-visible);
-    border-radius: 12px;
     overflow: hidden;
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-xl);
   }
 
   .nd-card__header {
     display: flex;
     align-items: center;
     gap: var(--space-xs);
-    padding: var(--space-sm) var(--space-md);
+    padding: var(--space-md) var(--space-xl);
     border-bottom: 1px solid var(--nd-border);
   }
 
@@ -60,7 +59,7 @@ const { title, icon, mode = 'default', class: className } = Astro.props;
   }
 
   .nd-card__body {
-    padding: var(--space-md);
+    padding: var(--space-xl);
     color: var(--nd-text-primary);
     font-family: var(--font-ui);
     font-size: var(--text-body-sm);
@@ -68,6 +67,6 @@ const { title, icon, mode = 'default', class: className } = Astro.props;
   }
 
   .nd-card--compact .nd-card__body {
-    padding: var(--space-sm) var(--space-md);
+    padding: var(--space-md) var(--space-xl);
   }
 </style>

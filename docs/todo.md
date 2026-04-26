@@ -25,8 +25,6 @@ spec: docs/spec.md
 #### Phase 1 — Core (feature parity)
 
 #### Phase 2 — Commandes CLI
-- [ ] #ULK-168 [P1] `ulk update` — `internal/registry/diff.go` checksums SHA256 ; `--check` (dry) + update sélectif ; affiche diff avant confirmation #cli-go #effort-M
-- [ ] #ULK-169 [P1] `ulk uninstall` — `--module=<nom>` (désinstallation sélective) + `--all` ; MAJ `state.json` #cli-go #effort-S
 - [ ] #ULK-170 [P1] `ulk status` + `ulk verify` + `ulk check` — parity avec `--verify`, `--check` bash ; `status` lit `state.json` et affiche modules actifs/inactifs + version #cli-go #effort-M
 
 #### Phase 3 — TUI bubbletea
@@ -83,7 +81,7 @@ spec: docs/spec.md
 
 ## In Progress
 
-- [ ] #ULK-167 [P1] `ulk install` — feature parity complète (tous les `--with-*`, `--profile`, `--dry-run`, `--no-tui`) + écriture `state.json` en dernier #cli-go #effort-L
+- [ ] #ULK-169 [P1] `ulk uninstall` — `--module=<nom>` (désinstallation sélective) + `--all` ; MAJ `state.json` #cli-go #effort-S
 
 
 ## Blocked
@@ -103,6 +101,8 @@ spec: docs/spec.md
 - [x] #ULK-164 [P1] `internal/installer/modules.go` — 14 modules (slice ordonnée), ByKey/ByFlag/DefaultModules, state.go refactorisé pour utiliser DefaultModules(), 5 tests #cli-go #effort-S
 - [x] #ULK-165 [P1] `internal/installer/installer.go` — Options/Installer/Result, copie commands+subagents+skills+community, mergeHooks, dry-run, progress callback, 9 tests #cli-go #effort-L
 - [x] #ULK-166 [P1] `internal/installer/rollback.go` — Backup/Restore/Cleanup, snapshot ulk-owned paths uniquement, préserve configs user tierces, 7 tests #cli-go #effort-M
+- [x] #ULK-167 [P1] `cmd/install.go` — cobra install, tous --with-* flags, --profile, --dry-run, backup→install→state (ordre garanti), auto-restore sur échec, 8 tests #cli-go #effort-L
+- [x] #ULK-168 [P1] `internal/registry/diff.go` + `cmd/update.go` — checksums SHA256 par bucket, Diff, --check/--force, rollback auto, 7 tests diff #cli-go #effort-M
 
 ### Epic : Maturité & Stabilité (v4.2) — Phase A
 

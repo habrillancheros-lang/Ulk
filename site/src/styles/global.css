@@ -286,7 +286,6 @@ body {
 .uz-hero__eyebrow-dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
   background: var(--uz-accent);
   flex-shrink: 0;
 }
@@ -394,7 +393,6 @@ body {
 
   .prose pre {
     padding: var(--space-sm);
-    border-radius: 6px;
     font-size: var(--text-caption);
   }
 
