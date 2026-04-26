@@ -236,6 +236,50 @@ git pull && ./install.sh
 
 L'idempotence de `install.sh` garantit que la mise a jour ecrase proprement les fichiers existants.
 
+### 5.5 CLI Go (v5+)
+
+À partir de v5, ulk est distribué comme un binaire Go unique (`ulk`). `install.sh` devient un wrapper mince qui délègue au binaire si présent.
+
+**Source** : `framework/cli/` · **Spec** : `docs/spec-cli-go.md` · **Guide** : `docs/guides/cli-go.md`
+
+**Commandes** :
+
+| Commande | Rôle |
+|----------|------|
+| `ulk install [--with-*]` | installation, TUI wizard au premier run |
+| `ulk update [--check]` | diff checksums + rollback auto sur erreur |
+| `ulk uninstall [--module \| --all]` | désinstallation idempotente |
+| `ulk status` | modules ✓/○ + version |
+| `ulk verify` | chemins + prérequis + LLM locaux |
+| `ulk check` | CLIs + skills installés |
+
+**Architecture** :
+
+```
+ulk (cobra root)
+├── cmd/                    # commandes (install, update, uninstall, status…)
+├── internal/
+│   ├── installer/          # state.go (atomic), modules.go (14), installer.go, rollback.go
+│   ├── config/hooks.go     # fusion settings.json
+│   └── registry/diff.go    # checksums SHA256 (update)
+└── tui/                    # bubbletea + lipgloss (wizard, progress, status)
+```
+
+**State** : `~/.ulk/state.json` (écriture atomique tmp+rename). Trois usages : modules actifs, détection de changements, pointeur backup.
+
+**Modules** : 14 opt-in définis dans `internal/installer/modules.go` — 4 essentiels par défaut (Figma, Swift, Flutter, context-audit), 10 optionnels (VPS, Agent Teams, addy/a11y/obsidian skills, hooks…).
+
+**Distribution** : `goreleaser` (4 cibles darwin/linux × arm64/amd64) → release GitHub + Homebrew tap (`framework/cli/homebrew/ulk.rb.template`).
+
+**Build local** :
+
+```bash
+cd framework/cli
+make build        # → ./bin/ulk
+make test         # 75+ tests unitaires
+make release-dry  # simule release goreleaser
+```
+
 ---
 
 ## 6. Packages

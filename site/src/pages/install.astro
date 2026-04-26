@@ -82,6 +82,34 @@ cd ulk`}</CodeBlock>
       <CodeBlock language="bash">brew install Arthur-Ficial/tap/apfel</CodeBlock>
     </Card>
 
+    <Card title="2b. CLI GO (v5+)">
+      <p>
+        From v5, ulk ships as a single Go binary (<code>ulk</code>) that
+        progressively replaces <code>install.sh</code>. The shell script
+        stays as a thin wrapper for backwards compatibility.
+      </p>
+      <CodeBlock language="bash">{`ulk install [--with-*]    # install — interactive TUI wizard on first run
+ulk update [--check]      # diff checksums + auto-rollback on error
+ulk uninstall [--module]  # remove one module, or --all
+ulk status                # modules ✓/○ + version
+ulk verify                # paths + prereqs + local LLMs
+ulk check                 # detected CLIs + installed skills`}</CodeBlock>
+      <p class="u-muted">
+        State lives in <code>~/.ulk/state.json</code> (atomic write). 14 opt-in
+        modules; backup &amp; rollback are automatic. The TUI wizard
+        (bubbletea + lipgloss) lets you pick modules at first install.
+      </p>
+      <p class="u-muted">
+        Architecture &amp; flow:
+        <a href="/docs/guides/cli-go">/docs/guides/cli-go</a>.
+      </p>
+      <p class="u-muted"><strong>Build locally:</strong></p>
+      <CodeBlock language="bash">{`cd framework/cli
+make build        # → ./bin/ulk
+make test         # 75+ unit tests
+make release-dry  # simulate goreleaser release`}</CodeBlock>
+    </Card>
+
     <Card title="3. VERIFY">
       <p>
         Confirm the agents are wired up and the CLI helpers can be found.

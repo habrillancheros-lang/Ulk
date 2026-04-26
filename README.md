@@ -44,6 +44,23 @@ brew install Arthur-Ficial/tap/apfel  # LLM local Apple Intelligence
 
 Mise à jour : `git pull && ./install.sh` — Désinstallation : `./install.sh --uninstall`
 
+## CLI Go (v5+)
+
+À partir de v5, ulk est distribué comme un binaire Go unique (`ulk`) qui remplace progressivement `install.sh`. Le bash reste en wrapper de compatibilité.
+
+```bash
+ulk install [--with-*]    # installation avec TUI wizard au premier run
+ulk update [--check]      # diff checksums + rollback auto sur erreur
+ulk uninstall [--module]  # désinstalle un module ou tout (--all)
+ulk status                # modules ✓/○ + version
+ulk verify                # chemins + prérequis + LLM locaux
+ulk check                 # CLIs + skills installés
+```
+
+État persistant dans `~/.ulk/state.json` (écriture atomique). Backup/rollback automatique. 14 modules opt-in (Figma, Swift, Flutter, VPS, Agent Teams…).
+
+Architecture, flux et build local : **[docs/guides/cli-go.md](docs/guides/cli-go.md)**
+
 ## Par où commencer
 
 | Commande | Ce que ça fait |
