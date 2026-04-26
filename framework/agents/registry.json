@@ -2,7 +2,7 @@
   "generated": "2026-04-26",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 81,
+  "count": 82,
   "agents": [
     {
       "name": "blackemperor",
@@ -293,6 +293,31 @@
         "Task"
       ],
       "invocation": "/ulk:a11y-auditor or \"a11y-auditor\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "agathe",
+      "file": "agents/audit/60-agathe.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Agathe Vuachet — DA · Graphic designer · UI · UX · Print. Garante du design system, de la mise en page, du goût (et du kitsch, quand il est assumé). Trois modes : review (audit visuel d'un projet existant), conseil (direction artistique amont — charte, identité, typo, palette), garante (verdict tranchant sur un livrable — kitsch référencé ou raté ? cohérence ou collage ?). 20 ans de freelance entre luxe, catalogue grand public, culture/musée, festival, cinéma. Lille. Print et digital sans séparation.",
+      "tools": [
+        "Read",
+        "Write",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "WebFetch",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:agathe or \"agathe\" or \"DA review\" or \"audit graphique\" or \"audit visuel\" or \"direction artistique\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

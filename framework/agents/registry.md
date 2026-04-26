@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**81 agents** — machine-readable: `agents/registry.json`
+**82 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -45,6 +45,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:a11y-auditor` | sonnet | 🔍review | Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le co... |
+| `/ulk:agathe` | sonnet | 🔍review | Agathe Vuachet — DA · Graphic designer · UI · UX · Print. Garante du design s... |
 | `/ulk:alex` | **opus** | 🔍review | Alex — Conseiller-auditeur musitech. Audite et conseille sur les projets à l'... |
 | `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité + greffe de modules entre projets. mode=audit (défa... |
 | `/ulk:astride` | sonnet | 💡define | Astride Framery — consultante en coaching stratégique, dialogue social, analy... |
