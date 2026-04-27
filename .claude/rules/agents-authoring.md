@@ -83,7 +83,14 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
 
 ## Conventions
 
-- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **61**.
+- **Golden test obligatoire** : à la création de tout nouvel agent, créer
+  `framework/tests/agents/<name>.golden.md`. Ce fichier définit les invariants
+  structurels (frontmatter attendu, sections requises, patterns clés, patterns
+  interdits). Sans golden test, une régression silencieuse peut supprimer une
+  section critique lors d'un refactor. Voir `framework/tests/agents/bruce.golden.md`
+  comme référence de format.
+
+- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **62**.
   Trous individuels (historiques, ne pas réutiliser) : 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37.
   > Note : 12 n'est PAS un trou — `agents/test/` existe (agents de test).
 - **Sous-dossiers collections** (préfixes de groupe, namespace distinct des fichiers racine) :
