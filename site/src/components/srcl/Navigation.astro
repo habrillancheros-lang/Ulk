@@ -113,18 +113,39 @@ function isActive(href: string): boolean {
 </nav>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  // Module scripts are deferred — DOM is parsed by the time this runs.
+  // (Previously used astro:page-load, which only fires when ClientRouter is enabled.)
+  function initNavBurger() {
     const nav = document.querySelector('.nd-nav');
-    const burger = document.querySelector('.nd-nav__burger');
-    const drawer = document.querySelector('.nd-nav__drawer');
+    const burger = document.querySelector<HTMLButtonElement>('.nd-nav__burger');
+    const drawer = document.querySelector<HTMLElement>('.nd-nav__drawer');
     if (!nav || !burger || !drawer) return;
+    if (burger.dataset.bound === '1') return;
+    burger.dataset.bound = '1';
+
+    function setOpen(open: boolean) {
+      nav!.classList.toggle('is-open', open);
+      burger!.setAttribute('aria-expanded', String(open));
+      drawer!.setAttribute('aria-hidden', String(!open));
+      document.body.classList.toggle('nd-nav-open', open);
+    }
 
     burger.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('is-open');
-      burger.setAttribute('aria-expanded', String(isOpen));
-      drawer.setAttribute('aria-hidden', String(!isOpen));
+      setOpen(!nav.classList.contains('is-open'));
     });
-  });
+
+    // Close drawer when a link is tapped (anchor nav on same-page or after route).
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setOpen(false));
+    });
+
+    // Close on Escape.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) setOpen(false);
+    });
+  }
+
+  initNavBurger();
 </script>
 
 <style>
@@ -243,8 +264,17 @@ function isActive(href: string): boolean {
     align-items: center;
     justify-content: center;
     margin-left: auto;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 0;
     cursor: pointer;
+    color: inherit;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  .nd-nav__burger:focus-visible {
+    outline: var(--uz-focus-ring);
+    outline-offset: 2px;
   }
 
   .nd-nav__burger-icon {

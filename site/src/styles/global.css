@@ -372,6 +372,13 @@ body {
   color: var(--uz-text-3);
 }
 
+/* ── Body scroll-lock when nav drawer or modal is open ── */
+body.nd-nav-open,
+body.uz-modal-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
 /* ── Mobile responsive ──────────────────────────── */
 @media (max-width: 640px) {
   .u-container,
@@ -380,11 +387,14 @@ body {
   }
 
   .u-h1 {
-    font-size: var(--uz-heading);
+    font-size: var(--uz-display-md);
+    line-height: var(--uz-lh-display-md);
+    letter-spacing: var(--uz-tracking-display-md);
   }
 
   .u-h2 {
-    font-size: var(--uz-body);
+    font-size: var(--uz-heading);
+    line-height: var(--uz-lh-heading);
   }
 
   .u-stack-lg > * + * {
