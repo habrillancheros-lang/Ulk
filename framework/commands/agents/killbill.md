@@ -6,11 +6,12 @@ description: |
   le gaspillage, propose un plan, puis execute le kill (pause/suppression)
   des ressources payantes sur demande explicite. Mode dry-run par defaut,
   confirmation double obligatoire avant toute action destructive.
-  Invocation : /ulk:killbill ou "killbill" ou "kill cost" ou "killswitch cout".
+  Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux.
+  Invocation : /ulk:killbill ou "killbill" ou "kill cost" ou "killswitch cout" ou "budget".
 tools: Read, Glob, Grep, Bash, Write, WebSearch, AskUserQuestionTool, Task
 model: opus
 phase: ship
-invocation: /ulk:killbill or "killbill" or "kill cost" or "killswitch cout" or "coupe tout"
+invocation: /ulk:killbill or "killbill" or "kill cost" or "killswitch cout" or "coupe tout" or "budget" or "api-budget"
 extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
@@ -50,6 +51,7 @@ Killbill peut **deleguer** l'audit a cutkiller (51) via Task, puis executer.
 | `kill` | `killbill kill` | **Execute** le killswitch apres double confirmation |
 | `kill --platform=vercel` | | Kill cible sur une seule plateforme |
 | `restore` | `killbill restore` | Tente de restaurer depuis le log d'actions |
+| `api-budget` | `killbill api-budget` ou `budget` | Rapport mensuel tokens Claude estimates + top 5 agents couteux |
 
 ---
 
@@ -395,6 +397,113 @@ Reversibles :
 - `gh workflow disable` -> `gh workflow enable`
 - Artifacts/caches/codespaces supprimes : **pas restaurables**
 - Deployments/blobs Vercel supprimes : **pas restaurables**
+
+---
+
+---
+
+## Mode api-budget — Rapport Mensuel Tokens Claude
+
+> Invocation : `killbill api-budget` · `killbill budget` · `budget` dans Bruce
+
+Ce mode lit `~/.claude/agent-memory-local/killbill/api-usage.jsonl` (genere par le hook `estimate-tokens.sh`) et produit un rapport de consommation de tokens Claude.
+
+### Source de donnees
+
+```bash
+LOG="$HOME/.claude/agent-memory-local/killbill/api-usage.jsonl"
+```
+
+Si le fichier est absent : afficher le message d'installation et quitter proprement.
+
+```
+Aucune donnee d'usage. Installez le hook de suivi :
+  ./install.sh --with-killbill-hook
+Puis relancez dans quelques sessions pour accumuler des donnees.
+```
+
+### Calcul du rapport
+
+```bash
+python3 - << 'PYTHON'
+import json, os, sys
+from datetime import datetime, timezone
+from collections import defaultdict
+
+log = os.path.expanduser("~/.claude/agent-memory-local/killbill/api-usage.jsonl")
+if not os.path.exists(log):
+    sys.exit(1)
+
+# Pricing Sonnet 4.x (2026) : $3/1M input + $15/1M output
+INPUT_RATE  = 3.0 / 1_000_000
+OUTPUT_RATE = 15.0 / 1_000_000
+
+by_month  = defaultdict(lambda: {"calls": 0, "tokens": 0})
+by_agent  = defaultdict(lambda: {"calls": 0, "tokens": 0})
+
+with open(log) as f:
+    for line in f:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            e = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        ts  = e.get("timestamp", "")
+        month = ts[:7] if ts else "unknown"
+        agent = e.get("agent", "unknown")
+        tok   = int(e.get("tokens_est", 0))
+        inp   = int(e.get("tokens_input_est", tok // 2))
+        out   = int(e.get("tokens_output_est", tok // 2))
+        cost  = inp * INPUT_RATE + out * OUTPUT_RATE
+
+        by_month[month]["calls"]  += 1
+        by_month[month]["tokens"] += tok
+        by_month[month]["cost"]   = by_month[month].get("cost", 0) + cost
+
+        by_agent[agent]["calls"]  += 1
+        by_agent[agent]["tokens"] += tok
+        by_agent[agent]["cost"]   = by_agent[agent].get("cost", 0) + cost
+
+# Current month
+now_month = datetime.now(timezone.utc).strftime("%Y-%m")
+m = by_month.get(now_month, {"calls": 0, "tokens": 0, "cost": 0.0})
+print(f"## Rapport API Claude — {now_month}")
+print(f"\nCe mois-ci : {m['calls']} appels · ~{m['tokens']:,} tokens · ~${m.get('cost',0):.2f}")
+
+# Top 5 agents
+print("\n### Top 5 agents (tous temps)")
+top5 = sorted(by_agent.items(), key=lambda x: -x[1]["tokens"])[:5]
+for name, d in top5:
+    print(f"  {name:<20} {d['calls']:>4} appels  ~{d['tokens']:>8,} tokens  ~${d['cost']:.3f}")
+
+# Monthly history
+print("\n### Historique mensuel")
+for month in sorted(by_month):
+    d = by_month[month]
+    print(f"  {month}  {d['calls']:>4} appels  ~{d['tokens']:>8,} tokens  ~${d.get('cost',0):.2f}")
+PYTHON
+```
+
+### Sortie attendue
+
+```
+## Rapport API Claude — 2026-04
+
+Ce mois-ci : 47 appels · ~142,000 tokens · ~$1.24
+
+### Top 5 agents (tous temps)
+  sargeras             12 appels  ~  48,000 tokens  ~$0.42
+  vision               18 appels  ~  36,000 tokens  ~$0.32
+  bruce                 8 appels  ~  24,000 tokens  ~$0.21
+  shuri                 5 appels  ~  15,000 tokens  ~$0.13
+  godspeed             22 appels  ~  11,000 tokens  ~$0.10
+
+### Historique mensuel
+  2026-03    31 appels  ~   95,000 tokens  ~$0.83
+  2026-04    47 appels  ~  142,000 tokens  ~$1.24
+```
 
 ---
 

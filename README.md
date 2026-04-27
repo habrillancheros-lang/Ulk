@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-4.1.0-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-4.2.0-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -31,10 +31,14 @@ Ou depuis le dépôt cloné :
 ./install.sh --with-a11y-skills       # + skills accessibilité (RAWeb/RAAM)
 ./install.sh --with-obsidian-skills   # + skills Obsidian (kepano)
 ./install.sh --with-nothing-design    # + skill Nothing design system (dominikmartn)
-./install.sh --with-memory-loop       # + hooks memory loop
-./install.sh --with-cli-telemetry     # + suivi usage CLI → ./tools/cli-report.sh
-./install.sh --with-caveman-skill     # + /caveman-compress — compression CLAUDE.md (-46% tokens)
-./install.sh --install-deps           # Installer les CLIs manquants (sélecteur interactif)
+./install.sh --with-memory-loop           # + hooks memory loop
+./install.sh --with-xavier-hook           # + hook SessionStart Xavier (carte contexte, 0 tokens Claude)
+./install.sh --with-cli-telemetry         # + suivi usage CLI → ./tools/cli-report.sh
+./install.sh --with-cwb-app-icon          # + skill cwb-app-icon (SnapAI → AppIcon natif iOS/macOS, requiert OpenAI key)
+./install.sh --with-hue-skill             # + Hue design language generator (dominikmartn, MIT)
+./install.sh --with-logo-generator-skill  # + logo generator (SVG+PNG, Gemini API, requiert GEMINI_API_KEY)
+./install.sh --with-caveman-skill         # + /caveman-compress — compression CLAUDE.md (-46% tokens)
+./install.sh --install-deps               # Installer les CLIs manquants (sélecteur interactif)
 ./install.sh --check                  # Diagnostic CLI + Skills
 ./install.sh --verify                 # Vérifier l'installation
 
@@ -118,7 +122,7 @@ Optionnels : `--with-nothing-design` (dominikmartn) · `--with-a11y-skills` (RAW
 - **macOS ou Linux** — install.sh est un script bash
 - **curl** — pour l'installation distante (déjà présent sur macOS/Linux)
 
-## Agents (78)
+## Agents (82)
 
 Liste complète par catégorie : **[agents/registry.md](agents/registry.md)**
 

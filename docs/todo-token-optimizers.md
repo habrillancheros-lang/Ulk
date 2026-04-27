@@ -70,7 +70,8 @@ prefixes:
 - [ ] #TOK-001 [P0] Décision : Token Savior **vs** Code Review Graph — un seul agent ou complémentaires ? Décider après SPIKE-003 et SPIKE-005 #tokens #decision #effort-XS
 - [ ] #TOK-002 [P0] Décision : TTL par défaut cache MCP — suggestion 5 min lecture, 0 écriture ; valider sur SPIKE-002 #tokens #decision #effort-XS
 - [ ] #TOK-003 [P1] Décision : Caveman mode — invocation par flag frontmatter, skill globale, ou les deux ? #tokens #decision #effort-XS
-- [ ] #TOK-004 [P2] Décision : politique licences — exclure AGPL ; documenter dans `framework/agents/_shared/token-optimizers-protocol.md` #tokens #decision #effort-XS
+- [ ] #TOK-004 [P2] Décision : Spike RTK — lancer avant ou après benchmark bash wrapper ? (voir SPIKE-006) #tokens #decision #effort-XS
+- [ ] #TOK-005 [P2] Décision : politique licences — exclure AGPL ; documenter dans `framework/agents/_shared/token-optimizers-protocol.md` #tokens #decision #effort-XS
 
 ## Todo
 
