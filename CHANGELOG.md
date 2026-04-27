@@ -5,6 +5,38 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.2.0] - 2026-04-27
+
+### Added
+
+- **CLI Go natif** (`framework/cli/`) — binaire `ulk` multiplateforme (darwin/linux × arm64/amd64) :
+  - Commandes : `install`, `update`, `uninstall`, `status`, `verify`, `check`
+  - TUI bubbletea : wizard sélecteur de modules + barre de progression
+  - Distribution goreleaser + homebrew tap (`brew install izo/tap/ulk`)
+  - 75 tests unitaires Go ≥ 90% coverage
+- **Epic Maturité & Stabilité Phase 4** (ULK-181→188) :
+  - Framework golden files agents (`framework/tests/agents/` — 21+ agents testés, CI `test-agents.yml`)
+  - Hook PreToolUse token estimator + skill `killbill api-budget` + alerte coût pré-audit Bruce
+  - Mode First Run Bruce (5 agents restreints, `bruce unlock`) + commandes verbes métier (`audit code`, `audit security`, `budget`)
+- **Portabilité & Communauté** (ULK-189→193) :
+  - Guide portabilité Cursor/Aider/Codex (`docs/guides/portability.md`)
+  - `CONTRIBUTING.md` reécrit + template issue "agent en 5 min"
+  - Flag `--audit-only` dans `install.sh` → `.ulk-reports/audit-<ts>.json`
+  - CI matrix multiplateforme `ubuntu-latest` + `macos-latest` (Go)
+  - Schémas JSON structurés : `report-sargeras.json` + `report-ed209.json`
+- **Skills community** (ULK-194→195) :
+  - `logo-generator` (op7418, MIT) — SVG+PNG via Gemini API — opt-in `--with-logo-generator-skill`
+  - `architecture-diagram` (Cocoon-AI, MIT) — HTML+SVG self-contained, $0 — bundlé par défaut
+- **Agents #52–60** : ED-209 (audit sécu OWASP), Routine (cloud routines), CI Guard (auto-fix CI), Context Audit, Killbill (cost killer), Xavier (context vérificateur), Stark (designer en chef), Alex (musitech), Agathe (DA)
+- **Site Astro** — pages `/skills`, `/cli`, `/ia` (apfel/vision/ollama) ; page `/agents` restructurée (majeurs ↑, VPS ↓)
+- **Chaîne CMS migration** : Tony (Phase 1bis) → Ranma → Stark — analyse SPIP/WordPress/Kirby/Drupal automatique
+
+### Changed
+
+- **`docs/spec.md`** v4.1.0 → v4.2.0 : 10 drifts corrigés (82 agents, structure `framework/**`, 11 subagents, 36 _shared, 13 schemas, 50 CLIs, §5.6 CLI Go, agents #52-60)
+- **`CLAUDE.md`** : 11 subagents (ajout tony/xavier/fluke/tools-checker) ; URL site → `ulk.regrets.app`
+- **`install.sh`** : `--audit-only` flag ; wrapper mince vers `ulk install` si binaire Go disponible
+
 ## [4.1.0] - 2026-04-13
 
 ### Added
