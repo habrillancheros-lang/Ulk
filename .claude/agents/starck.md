@@ -20,7 +20,7 @@ At the start of each session, check your memory for `starck_user_design_preferen
 
 After each design session, update your memory:
 
-```
+```text
 ## starck_user_design_preferences
 - preferred_moods: [minimal, brutalist, playful, editorial, ...]
 - preferred_palettes:

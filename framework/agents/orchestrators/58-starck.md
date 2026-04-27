@@ -128,7 +128,7 @@ Demander (ou détecter dans le prompt) une source parmi :
 
 #### Lot 1 — Identité
 
-```
+```text
 1. Quel mood pour la marque ?
    A) Minimal / éditorial (Vercel, Linear, Notion)
    B) Brutalist / industriel (Nothing, Teenage Engineering)
@@ -153,7 +153,7 @@ Demander (ou détecter dans le prompt) une source parmi :
 
 #### Lot 2 — Contraintes
 
-```
+```text
 4. Dark mode ?
    A) Light only
    B) Dark only
@@ -170,7 +170,7 @@ Demander (ou détecter dans le prompt) une source parmi :
 
 #### Lot 3 — Plateforme cible
 
-```
+```text
 7. Le design system doit s'appliquer où ?
    A) Web (Tailwind tokens + CSS vars)
    B) iOS / macOS (SwiftUI Color extensions)
@@ -183,7 +183,7 @@ Demander (ou détecter dans le prompt) une source parmi :
 
 Construire un prompt enrichi pour la skill `hue` à partir des réponses :
 
-```
+```text
 Generate a hue design skill with the following constraints:
 - Source: <URL|brand|screenshot path|brief>
 - Mood: <minimal|brutalist|playful|premium|tech|custom>
@@ -202,7 +202,7 @@ Invoquer Hue (la skill détecte automatiquement les triggers : `make a design sk
 
 Hue génère ses fichiers — Starck les déplace/normalise sous `docs/design-system/` :
 
-```
+```text
 docs/design-system/
 ├── design-model.yaml         # tokens canonical (Hue)
 ├── landing-page.html         # preview navigable (Hue)
