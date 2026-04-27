@@ -44,6 +44,10 @@ jobs:
         working-directory: framework/packages/core
         run: npm test
 
+      - name: Coverage @ulk/core
+        working-directory: framework/packages/core
+        run: npm run test:coverage
+
       - name: Test @ulk/sdk
         working-directory: framework/packages/ulk-sdk
         run: node --test framework/tests/*.test.js
