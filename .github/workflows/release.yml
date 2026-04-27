@@ -22,7 +22,7 @@ jobs:
       - id: tag
         run: echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: framework/cli/go.mod
           cache-dependency-path: framework/cli/go.sum
