@@ -137,7 +137,7 @@ ulk tire parti des features récentes de Claude Code :
 | Subagent forké | 2.1.117 | `CLAUDE_CODE_FORK_SUBAGENT=1` réduit la pollution contexte des orchestrateurs |
 | Sonnet 4.6 / Opus 4.6 | 2.1.45, 2.1.68 | Modèles par défaut ; agents critiques pinned sur Opus |
 
-## Agents (83)
+## Agents (84)
 
 Liste complète par catégorie : **[agents/registry.md](agents/registry.md)**
 

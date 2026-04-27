@@ -160,7 +160,7 @@ header() {
       "$(gum style --bold --foreground "#FFFDF5" "AI Development Toolkit")" \
       "" \
       "$(gum style --foreground "#AF5FFF" "v${VERSION}  ·  github.com/${REPO}")" \
-      "$(gum style --foreground "#626880" "83 agents  ·  skills  ·  orchestration")")"
+      "$(gum style --foreground "#626880" "84 agents  ·  skills  ·  orchestration")")"
     gum join --horizontal --align center "$_logo" "   " "$_info"
   else
     printf "  ${C}${B}██╗   ██╗██╗     ██╗  ██╗${NC}\n"
@@ -201,9 +201,9 @@ cmd_help() {
   printf "    context-audit (1) /context-audit — health score 0-100 · MCP · CLAUDE.md · settings\n"
   printf "    arch-diagram (1)  /architecture-diagram — HTML+SVG, \$0, no API (Cocoon-AI, MIT)\n"
   echo
-  printf "  ${B}What's new in v4.1.0:${NC}\n"
-  printf "    + 7 new agents : Tony (50) engineer · ED-209 (52) security · Routine (53) cron\n"
-  printf "                     CI Guard (54) · Context Audit (55) · Killbill (56) · Xavier (57)\n"
+  printf "  ${B}What's new in v4.2.0:${NC}\n"
+  printf "    + 5 new agents : Stark (58) design system · Alex (59) musitech audit\n"
+  printf "                     Agathe (60) DA · mdr (61) product strategy · Frodo (62) generational audit\n"
   printf "    + LLM local    : apfel + ollama gemma3:1b — micro-tasks, 0 Claude tokens\n"
   printf "    + Notion CLI   : brew install notion-cli — CLI-first, replaces MCP\n"
   printf "    + Vault loop   : lovecraft memory capture/distribute — cross-session memory\n"
@@ -331,7 +331,7 @@ cmd_wizard() {
     "$(gum style --bold --foreground "#FFFDF5" "AI Development Toolkit")" \
     "" \
     "$(gum style --foreground "#AF5FFF" "v${VERSION}  ·  github.com/${REPO}")" \
-    "$(gum style --foreground "#626880" "83 agents  ·  skills  ·  orchestration")" \
+    "$(gum style --foreground "#626880" "84 agents  ·  skills  ·  orchestration")" \
     "" \
     "$(gum style --italic --foreground "#626880" "Charmant, non ?")")"
   gum join --horizontal --align center "$_wolf" "   " "$_logo" "$_info"
@@ -448,7 +448,7 @@ cmd_wizard() {
 
   local summary_tbl
   summary_tbl="Composant|Contenu"
-  summary_tbl="$summary_tbl"$'\n'"Agents|83 commandes · 8 subagents"
+  summary_tbl="$summary_tbl"$'\n'"Agents|84 commandes · 8 subagents"
   summary_tbl="$summary_tbl"$'\n'"Skills|${skills_v}"
   summary_tbl="$summary_tbl"$'\n'"Modules optionnels|${opts_v}"
 
