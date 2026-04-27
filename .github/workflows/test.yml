@@ -49,11 +49,11 @@ jobs:
 
       - name: Test @ulk/sdk
         working-directory: framework/packages/ulk-sdk
-        run: node --test framework/tests/*.test.js
+        run: node --test tests/*.test.js
 
       - name: Test status-board
         working-directory: framework/packages/status-board
-        run: node --test framework/tests/*.test.js
+        run: node --test tests/*.test.js
 
       - name: Typecheck @ulk/core
         working-directory: framework/packages/core
