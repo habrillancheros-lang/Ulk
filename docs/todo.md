@@ -3,6 +3,7 @@ kanban-plugin: board
 project: ulk — AI Development Toolkit
 version: "4.2.0"
 updated: 2026-04-27
+enriched: 2026-04-27
 enriched: 2026-04-25
 generated-by: shuri (mode=todo)
 spec: docs/spec.md
@@ -28,6 +29,8 @@ spec: docs/spec.md
 #### Phase 0 — Spike & Setup
 
 #### Phase 1 — Core (feature parity)
+
+- [ ] #ULK-205 [P1] Définir condition de freeze `install.sh` — lister les commandes Go devant exister avant de rétrograder le Bash en wrapper de compatibilité uniquement ; écrire la condition dans `docs/spec-cli-go.md` § Sortie Bash #cli-go #quality #effort-XS
 
 #### Phase 2 — Commandes CLI
 
@@ -60,6 +63,12 @@ spec: docs/spec.md
 
 
 ## Todo
+
+### Qualité processus (audit Alex, 2026-04-27)
+
+- [ ] #ULK-202 [P1] Règle golden test obligatoire dans `agents-authoring.md` — ajouter une ligne explicite : créer `framework/tests/agents/<name>.golden.md` au moment de la création de tout nouvel agent ; gap de processus confirmé (stark/agathe/mdr/alex absents) #quality #process #effort-XS
+- [ ] #ULK-203 [P1] Golden tests stark, agathe, mdr, alex — 4 fichiers `.golden.md` manquants pour les agents créés en avril 2026 ; couvrir assertions frontmatter + invocation + outputs attendus #quality #tests #effort-S
+- [ ] #ULK-204 [P2] Coverage TS vitest — ajouter `@vitest/coverage-v8` + flag `--coverage` dans `vitest run` ; intégrer le rapport dans le CI (`test.yml`) ; baseline actuelle inconnue #quality #tests #effort-XS
 
 ### Site — Quick wins DA (audit Agathe, 2026-04-27)
 
