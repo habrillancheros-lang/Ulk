@@ -31,6 +31,14 @@ spec: docs/spec.md
 - [ ] #APPLE-001 [P2] Intégrer Apple Vision framework — wrapper Swift pour Wails (ULK-178+) : OCR screenshots Figma, analyse a11y dashboard → voir `docs/research/apple-frameworks-spike.md` #apple #macos #effort-M
 - [ ] #APPLE-002 [P2] Intégrer Apple FoundationModels dans l'app Wails — appel Swift natif (sans subprocess apfel) pour micro-tâches in-app → voir `docs/research/apple-frameworks-spike.md` #apple #macos #effort-S
 
+### Epic : Managed Agents Anthropic (intégration cloud)
+
+> Spec : `docs/spec-managed-agents.md` · Backlog détaillé : `docs/todo-managed-agents.md`
+> Beta header `managed-agents-2026-04-01` · 5 agents prioritaires : ed209, sargeras, lovecraft, ci-guard, 2b3
+
+- [ ] #ULK-213 [P2] Spike POC ed209 en Managed Agents — voir `#SPIKE-MA-001` dans todo-managed-agents.md ; valider faisabilité avant industrialisation #managed-agents #spike #effort-L
+- [ ] #ULK-214 [P2] Générateur YAML + flag `--with-managed-agents` — voir Phase 1 dans todo-managed-agents.md (TOOL-MA-001 à 005) #managed-agents #tooling #effort-XL
+
 ### Epic : Refonte CLI Go (v5.x)
 
 > Spec : `docs/spec-cli-go.md` · Audit : `docs/engineering-audit.md`

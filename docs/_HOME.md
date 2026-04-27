@@ -23,6 +23,7 @@ status: active
 | Cahier des charges | Contexte, objectifs, périmètre, contraintes | [[01-cahier-des-charges]] |
 | Spécification | Spécification maître v4.1.0 | [[spec]] |
 | Spec CLI Go | Refonte installateur — Phase 1 CLI + Phase 2 app macOS | [[spec-cli-go]] |
+| Spec Managed Agents | Intégration Anthropic Managed Agents (cloud, routines, audits) | [[spec-managed-agents]] |
 | Doc technique | Architecture, stack, agents, packages, hooks | [[02-doc-technique]] |
 | Architecture | Diagrammes Mermaid, flux, orchestration | [[06-architecture]] |
 | ADR | Architecture Decision Records | [[adr]] |
