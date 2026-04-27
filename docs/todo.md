@@ -72,10 +72,10 @@ spec: docs/spec.md
 
 ### Site — Quick wins DA (audit Agathe, 2026-04-27)
 
-- [ ] #ULK-196 [P2] Migration prose tokens — remplacer les 8 occurrences `--nd-*` dans la section `.prose` de `global.css` par leurs équivalents `--uz-*` (blockquote, hr, table, th, td) ; zéro risque visuel, les aliases pointent déjà vers --uz #site #design-system #effort-XS
-- [ ] #ULK-197 [P2] h1 mobile trop petit — `.u-h1` mobile passe de `var(--text-subheading)` (16px) à `var(--uz-heading)` (20px) dans le media query ≤640px de `global.css` ; le titre doit tenir son rôle d'ancrage #site #typographie #effort-XS
-- [ ] #ULK-198 [P3] Typo "sargeas" → "sargeras" dans `site/src/pages/index.astro` — Quick Start ligne `/ulk:sargeas audit` #site #contenu #effort-XS
-- [ ] #ULK-199 [P2] Contraste text-4 dark — vérifier tous les usages de `--uz-text-4` (#525252) sur fond `--uz-bg` dark (#0A0A0A) pour les éléments < 14px ; passer à `--uz-text-3` sur les cas < AA (ratio cible ≥ 4.5:1) #site #accessibilite #effort-XS
+- [x] #ULK-196 [P2] Migration prose tokens — remplacer les 8 occurrences `--nd-*` dans la section `.prose` de `global.css` par leurs équivalents `--uz-*` (blockquote, hr, table, th, td) ; zéro risque visuel, les aliases pointent déjà vers --uz #site #design-system #effort-XS <!--done:2026-04-27-->
+- [x] #ULK-197 [P2] h1 mobile trop petit — `.u-h1` mobile passe de `var(--text-subheading)` (16px) à `var(--uz-heading)` (20px) dans le media query ≤640px de `global.css` ; le titre doit tenir son rôle d'ancrage #site #typographie #effort-XS <!--done:2026-04-27-->
+- [x] #ULK-198 [P3] Typo "sargeas" → "sargeras" dans `site/src/pages/index.astro` — Quick Start ligne `/ulk:sargeas audit` #site #contenu #effort-XS <!--done:2026-04-27-->
+- [x] #ULK-199 [P2] Contraste text-4 dark — vérifier tous les usages de `--uz-text-4` (#525252) sur fond `--uz-bg` dark (#0A0A0A) pour les éléments < 14px ; passer à `--uz-text-3` sur les cas < AA (ratio cible ≥ 4.5:1) #site #accessibilite #effort-XS <!--done:2026-04-27-->
 
 ## In Progress
 

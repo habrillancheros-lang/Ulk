@@ -61,7 +61,7 @@ const pipeline = [
     icon: 'carbon:chart-evaluation',
     desc: 'Audit & improve',
     agents: [
-      { label: 'Sargeas',  note: '10-axis audit' },
+      { label: 'Sargeras',  note: '10-axis audit' },
       { label: 'Robocop',  note: 'error detective' },
       { label: 'ED-209',   note: 'security scan' },
     ],
@@ -88,7 +88,7 @@ const useCases = [
   {
     icon: 'carbon:debug',
     label: 'AUDIT A CODEBASE',
-    cmd: '/ulk:sargeas audit',
+    cmd: '/ulk:sargeras audit',
     desc: '10-axis parallel audit — code quality, perf, a11y, SEO, security, visual. Honest scores.',
   },
   {
@@ -740,5 +740,15 @@ cd ulk && ./install.sh`}</code></pre>
     .hz-links {
       flex-wrap: wrap;
     }
+  }
+
+  /* ── Dark mode — caption text AA compliance ──── */
+  :global([data-theme='dark']) .hz-phase__desc,
+  :global([data-theme='dark']) .hz-agent__note,
+  :global([data-theme='dark']) .hz-hero-platform,
+  :global([data-theme='dark']) .hz-orch__label,
+  :global([data-theme='dark']) .hz-orch__sep,
+  :global([data-theme='dark']) .hz-orch__aside {
+    color: var(--uz-text-3);
   }
 </style>
