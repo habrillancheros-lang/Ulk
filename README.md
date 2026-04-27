@@ -122,7 +122,7 @@ Optionnels : `--with-nothing-design` (dominikmartn) · `--with-a11y-skills` (RAW
 - **macOS ou Linux** — install.sh est un script bash
 - **curl** — pour l'installation distante (déjà présent sur macOS/Linux)
 
-## Agents (82)
+## Agents (83)
 
 Liste complète par catégorie : **[agents/registry.md](agents/registry.md)**
 

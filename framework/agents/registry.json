@@ -2,7 +2,7 @@
   "generated": "2026-04-27",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 82,
+  "count": 83,
   "agents": [
     {
       "name": "blackemperor",
@@ -66,6 +66,30 @@
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:lovecraft or \"lovecraft\" or \"doc hub\" or \"vault complet\" or \"documentation obsidian\" or \"lovecraft memory\" or \"lovecraft harmonize\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "mdr",
+      "file": "agents/orchestrators/61-mdr.md",
+      "category": "orchestrators",
+      "model": "opus",
+      "phase": "orchestrator",
+      "description": "mdr — Senior Product Strategist. 10+ ans en SaaS B2B, IoT, mobile et santé numérique. Photographe documentaire dans l'âme, pragmatique en mission. 4 modes : audit (rapport produit complet), advise (sparring partner stratégique), llm-integration (audit/intégration LLM open source dans produit existant), roadmap (plan stratégique 18-24 mois). Complémentaire à Tony (50, engineering) et Stark (58, design) — couvre la strate produit/business/UX qu'aucun autre agent ne traite. Multilingue FR/EN/ES.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "Task",
+        "WebFetch",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:mdr or \"mdr\" or \"product strategy\" or \"stratégie produit\" or \"audit produit\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
