@@ -287,6 +287,14 @@ Rapport : docs/audits/stark-audit-{date}.md
 Design model : docs/design-system/{name}/design-model.yaml
 ```
 
+**Si question d'adéquation à une cible générationnelle (avant ou après design system) :**
+```
+HANDOFF → Frodo (62) [audit générationnel]
+Question : pour quelle cohorte ce design system est-il conçu ?
+Frodo audite 5 cohortes × 5 dimensions et remonte le décalage cible/réalité
+avant que Stark ne fige les tokens.
+```
+
 **Après audit sur un projet en migration (toute stack source → toute cible) :**
 ```
 HANDOFF → Ranma (31) [OBLIGATOIRE]

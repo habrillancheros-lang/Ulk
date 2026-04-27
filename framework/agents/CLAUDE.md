@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this directory.
 
 ## Overview
 
-83 specialized AI agent definitions for the ulk toolkit. Each agent is a Markdown file with YAML frontmatter defining a focused, autonomous sub-agent for Claude Code.
+84 specialized AI agent definitions for the ulk toolkit. Each agent is a Markdown file with YAML frontmatter defining a focused, autonomous sub-agent for Claude Code.
 
 ## Agent Definition Structure
 
@@ -26,7 +26,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 
 > Auto-generated — do not edit manually.
 
-- **Machine-readable**: `registry.json` — 83 agents, full frontmatter
+- **Machine-readable**: `registry.json` — 84 agents, full frontmatter
 - **Human-readable**: `registry.md` — table by category
 - **Regenerate**: `node framework/cheatheet/generate-registry.cjs`
 
@@ -89,6 +89,7 @@ Never hardcode model versions — use aliases `opus` / `sonnet` only.
 | `docs/audits/sargeras-*.md` | sargeras (45) |
 | `docs/audits/ed209-*.md` | ed209 (52) |
 | `docs/audits/cutkiller-*.md` | cutkiller (51) |
+| `docs/audits/frodo-*.md` + `.json` | frodo (62) |
 | `docs/audits/audit-{a11y,perf,seo,visual,shadcn,marketing,frontend,landing,backoffice}-*.md` | agents d'audit automatisés |
 | `docs/reports/{astride,amiral,pre-release,claude-md-audit,audit-summary}-*.md` | reviews ponctuelles + blackemperor |
 | `docs/api/` | happy (49) |
@@ -98,7 +99,7 @@ Never hardcode model versions — use aliases `opus` / `sonnet` only.
 
 ### Convention `docs/audits/` vs `docs/reports/`
 
-- **`docs/audits/`** — rapports d'audit automatisés et récurrents (datés, comparables entre eux). Générés par les agents de la catégorie `audit/` (sargeras, ed209, cutkiller) et par les auditeurs spécialisés (a11y, perf, seo, visual, shadcn, backoffice, frontend-qa, marketing).
+- **`docs/audits/`** — rapports d'audit automatisés et récurrents (datés, comparables entre eux). Générés par les agents de la catégorie `audit/` (sargeras, ed209, cutkiller, frodo) et par les auditeurs spécialisés (a11y, perf, seo, visual, shadcn, backoffice, frontend-qa, marketing).
 - **`docs/reports/`** — rapports ponctuels, reviews custom, synthèses manuelles (astride, amiral, pre-release, claude-md-audit, blackemperor audit-summary).
 
 ## Configuration

@@ -482,6 +482,7 @@ Agents indépendants lancés en parallèle :
 | a11y-auditor (06) | audit, release |
 | perf-auditor (07) | audit, legacy, release |
 | ed209 (52) | audit, release |
+| frodo (62) | audit (sur demande — adéquation générationnelle) |
 | robocop (11) | legacy, release, ship |
 | documentalist (13) | ship |
 | `/simplify` (natif) | legacy, ship |

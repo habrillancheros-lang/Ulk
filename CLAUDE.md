@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ulk** is an AI-assisted development toolkit — a monorepo of 83 specialized AI agents for Claude Code.
+**ulk** is an AI-assisted development toolkit — a monorepo of 84 specialized AI agents for Claude Code.
 
 - **framework/agents/** — Agent definitions (custom commands)
 - **framework/packages/core** — Shared TypeScript library (parser, types, GitHub client)
@@ -46,11 +46,11 @@ Full registry: `framework/tools/cli-registry.json` · Skills: `~/.claude/skills/
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit · **Routine (53)** cloud routine architect · **CI Guard (54)** CI/CD auto-fix · **Context Audit (55)** token waste + health score · **Killbill (56)** cost killer + killswitch Vercel/GitHub/Neon · **Xavier (57)** vérificateur de contexte de travail (comptes/machine/restrictions) · **Stark (58)** designer en chef (brief/marque/URL → design system complet via Hue) · **Alex (59)** conseiller-auditeur musitech (Laravel + IA + APIs musicales) · **Agathe (60)** DA garante du goût, du design system, de la mise en page (review/conseil/garante) · **mdr (61)** Senior Product Strategist (audit/advise/llm-integration/roadmap — strate produit/business/UX, complémentaire à Tony et Stark)
+Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit · **Routine (53)** cloud routine architect · **CI Guard (54)** CI/CD auto-fix · **Context Audit (55)** token waste + health score · **Killbill (56)** cost killer + killswitch Vercel/GitHub/Neon · **Xavier (57)** vérificateur de contexte de travail (comptes/machine/restrictions) · **Stark (58)** designer en chef (brief/marque/URL → design system complet via Hue) · **Alex (59)** conseiller-auditeur musitech (Laravel + IA + APIs musicales) · **Agathe (60)** DA garante du goût, du design system, de la mise en page (review/conseil/garante) · **mdr (61)** Senior Product Strategist (audit/advise/llm-integration/roadmap — strate produit/business/UX, complémentaire à Tony et Stark) · **Frodo (62)** auditeur générationnel (5 cohortes Boomers→Gen Alpha × 5 dimensions UX, code + rendu, skill canonique `docs/generational-audit/`)
 
 Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/` · `specials/` (quarantaine, vide)
 
-Agent numbering: numéros globaux préservés, prochain: **62**. Registry: `framework/agents/registry.json` (auto-généré via `node framework/cheatheet/generate-registry.cjs`).
+Agent numbering: numéros globaux préservés, prochain: **63**. Registry: `framework/agents/registry.json` (auto-généré via `node framework/cheatheet/generate-registry.cjs`).
 
 Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `framework/agents/_shared/phase-grid.md`.
 

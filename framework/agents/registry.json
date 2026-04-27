@@ -2,7 +2,7 @@
   "generated": "2026-04-27",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 83,
+  "count": 84,
   "agents": [
     {
       "name": "blackemperor",
@@ -483,6 +483,30 @@
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:ed209 or \"ed209\" or \"audit securite\" or \"security audit\" or \"audit secu\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "frodo",
+      "file": "agents/audit/62-frodo.md",
+      "category": "audit",
+      "model": "opus",
+      "phase": "review",
+      "description": "Audit générationnel d'un projet tech. Évalue l'adéquation à 5 cohortes (Boomers, Gen X, Millennials, Gen Z, Gen Alpha) sur 5 dimensions (UI patterns, interaction, accessibilité, densité contenu, trust signals). Combine audit du code source (statique) et de l'expérience rendue (dynamique). Produit un rapport markdown + un JSON validé contre schéma. Sources NN/g, Pew, Baymard, WebAIM, WCAG, CNIL. Utiliser quand on demande un audit générationnel, une analyse d'audience, une évaluation cross-génération, ou pour savoir quelle génération un produit cible réellement.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch",
+        "Bash",
+        "Write",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:frodo or \"frodo\" or \"audit générationnel\" or \"generational audit\" or \"audit cohorte\" or \"audit audience\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

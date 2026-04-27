@@ -712,6 +712,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "budget" / "api budget" / "combien de tokens ?" / "coût claude ?" | **Budget** | Lancer killbill api-budget — rapport tokens Claude estimés ce mois |
 | "audit code" / "audit qualité" / "code review" | **Audit Code** | Lancer vision (05) mode=audit |
 | "audit sécurité" / "audit security" / "vulnérabilités" | **Audit Sécurité** | Lancer ed209 (52) mode=audit |
+| "audit générationnel" / "generational audit" / "pour qui ce produit" / "audit cohorte" / "audit audience" | **Audit Générationnel** | Lancer frodo (62) — 5 cohortes × 5 dimensions |
 | "doc" / "documentation" / "mets à jour les docs" / "update readme" | **Docs** | Lancer shuri (01) mode=sync |
 | "synchro" / "pousse sur Notion" / "update Linear" | **Sync** | Lancer brigitte |
 | "checkpoint" / "on commit" / "wrap up" / "c'est bon" / "fin de session" / "je ferme" | **Checkpoint** | Lancer 2b3 — routine de fin de session (vérif + docs + todo + simplification + commit) |
@@ -775,6 +776,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `budget` | killbill (56) api-budget | Rapport tokens Claude estimés + coût mensuel |
 | `audit code` | vision (05) mode=audit | Audit qualité du code |
 | `audit security` | ed209 (52) mode=audit | Audit sécurité |
+| `audit gen` / `audit generational` | frodo (62) | Audit générationnel (5 cohortes × 5 dimensions) |
 | `doc` / `docs` | shuri (01) mode=sync | Mettre à jour CLAUDE.md + README.md |
 | `apple` | steve (27) | API + SwiftUI |
 | `migrate` | ranma (31) | Planifier migration |
