@@ -41,7 +41,7 @@ __pycache__/
 # Build artifacts
 dist/
 build/
-packages/core/coverage/
+framework/packages/core/coverage/
 
 # Environment variables
 .env

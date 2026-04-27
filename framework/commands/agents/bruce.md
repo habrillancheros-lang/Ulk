@@ -407,7 +407,7 @@ Que voulez-vous faire ?
 ## Invocation des sous-agents
 
 Bruce orchestre tous les agents ulk via le `Task tool` avec un **pattern générique unique**.
-Le répertoire complet est dans `agents/registry.json` (83 agents, auto-généré).
+Le répertoire complet est dans `agents/registry.json` (84 agents, auto-généré).
 
 ```
 Task tool → subagent_type: "general-purpose"
@@ -712,6 +712,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "budget" / "api budget" / "combien de tokens ?" / "coût claude ?" | **Budget** | Lancer killbill api-budget — rapport tokens Claude estimés ce mois |
 | "audit code" / "audit qualité" / "code review" | **Audit Code** | Lancer vision (05) mode=audit |
 | "audit sécurité" / "audit security" / "vulnérabilités" | **Audit Sécurité** | Lancer ed209 (52) mode=audit |
+| "audit générationnel" / "generational audit" / "pour qui ce produit" / "audit cohorte" / "audit audience" | **Audit Générationnel** | Lancer frodo (62) — 5 cohortes × 5 dimensions |
 | "doc" / "documentation" / "mets à jour les docs" / "update readme" | **Docs** | Lancer shuri (01) mode=sync |
 | "synchro" / "pousse sur Notion" / "update Linear" | **Sync** | Lancer brigitte |
 | "checkpoint" / "on commit" / "wrap up" / "c'est bon" / "fin de session" / "je ferme" | **Checkpoint** | Lancer 2b3 — routine de fin de session (vérif + docs + todo + simplification + commit) |
@@ -775,6 +776,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `budget` | killbill (56) api-budget | Rapport tokens Claude estimés + coût mensuel |
 | `audit code` | vision (05) mode=audit | Audit qualité du code |
 | `audit security` | ed209 (52) mode=audit | Audit sécurité |
+| `audit gen` / `audit generational` | frodo (62) | Audit générationnel (5 cohortes × 5 dimensions) |
 | `doc` / `docs` | shuri (01) mode=sync | Mettre à jour CLAUDE.md + README.md |
 | `apple` | steve (27) | API + SwiftUI |
 | `migrate` | ranma (31) | Planifier migration |
@@ -906,7 +908,7 @@ Si scope creep : signaler les nouvelles features ajoutées, proposer de les pass
 Si l'utilisateur demande "help" :
 
 ```
-Bruce - ulk AI Toolkit (83 agents)
+Bruce - ulk AI Toolkit (84 agents)
 
 Répertoire complet : agents/registry.md
 Commandes rapides : voir section "Commandes Rapides" de ce fichier

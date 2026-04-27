@@ -90,7 +90,7 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
   section critique lors d'un refactor. Voir `framework/tests/agents/bruce.golden.md`
   comme référence de format.
 
-- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **62**.
+- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **63**.
   Trous individuels (historiques, ne pas réutiliser) : 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37.
   > Note : 12 n'est PAS un trou — `agents/test/` existe (agents de test).
 - **Sous-dossiers collections** (préfixes de groupe, namespace distinct des fichiers racine) :

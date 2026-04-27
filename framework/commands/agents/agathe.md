@@ -457,6 +457,7 @@ Handoff après validation utilisateur :
 | Audit accessibilité exhaustif | → **a11y-auditor** (06) |
 | Logo à générer | → skill `logo-generator` |
 | App icon iOS / macOS | → skill `cwb-app-icon` |
+| Question d'adéquation cible / audience générationnelle | → **Frodo (62)** — audit 5 cohortes × 5 dimensions |
 | Charte à documenter (Notion/markdown) | → **Shuri (01)** mode=spec |
 | Pré-presse / portage impression | → hors périmètre ulk (prestataire externe) |
 

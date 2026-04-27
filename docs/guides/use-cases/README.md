@@ -1,8 +1,8 @@
 ---
 title: Use Cases ulk
-description: 38 scénarios concrets d'utilisation des agents ulk, regroupés par domaine
-updated: 2026-04-14
-version: 1.1.0
+description: 39 scénarios concrets d'utilisation des agents ulk, regroupés par domaine
+updated: 2026-04-27
+version: 1.2.0
 ---
 
 # Use Cases ulk
@@ -60,6 +60,7 @@ Format d'une fiche : contexte → prérequis → étapes → exemple → variant
 | [19](/docs/guides/use-cases/19-seo-auditor) | Audit SEO technique | `seo-auditor` (32) |
 | [20](/docs/guides/use-cases/20-ed209-security) | Audit sécurité | `ed-209` (52) |
 | [21](/docs/guides/use-cases/21-vision-visual-audit) | Audit visuel d'interfaces | `vision` (05) |
+| [39](/docs/guides/use-cases/39-frodo-generational) | Audit générationnel (5 cohortes × 5 dimensions) | `frodo` (62) |
 | [22](/docs/guides/use-cases/22-amiral-pr-review) | Review PR | `amiral` (41) |
 | [23](/docs/guides/use-cases/23-claude-md-optimizer) | Scoring CLAUDE.md | `claude-md-optimizer` (42) |
 | [24](/docs/guides/use-cases/24-tools-checker) | Diagnostic CLI/Skills/MCP | `tools-checker` (43) |

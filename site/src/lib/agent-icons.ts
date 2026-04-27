@@ -129,6 +129,8 @@ const byKey: Record<string, string> = {
   ed209: 'security',
   alex: 'music',                              // 23 ans en festival, conseiller-auditeur musitech
   agathe: 'text-creation',                    // DA — typo, mise en page, design system
+  mdr: 'strategy-play',                       // Senior Product Strategist
+  frodo: 'group',                             // 5 cohortes générationnelles × 5 dimensions
 };
 
 /** Lifecycle-phase fallback icons. */

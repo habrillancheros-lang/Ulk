@@ -275,6 +275,7 @@ Toujours terminer par une proposition d'enchaînement : "Voulez-vous que Shuri (
 | Roadmap validée → générer todo | Shuri (01) `mode=todo` |
 | Audit identifie problème stack | Tony (50) `mode=audit` |
 | Audit identifie problème design system | Stark (58) ou Agathe (60) |
+| Décalage cible déclarée vs cible réelle / question audience générationnelle | Frodo (62) — audit 5 cohortes × 5 dimensions |
 | Cas IA validé → spec technique | Tony (50) `mode=from-scratch` (sur le sous-périmètre IA) |
 | Mesure post-recommandations | killbill (56) pour coûts API + analytics natif projet |
 
