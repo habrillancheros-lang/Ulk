@@ -68,7 +68,7 @@ spec: docs/spec.md
 
 - [x] #ULK-202 [P1] Règle golden test obligatoire dans `agents-authoring.md` — ajouter une ligne explicite : créer `framework/tests/agents/<name>.golden.md` au moment de la création de tout nouvel agent ; gap de processus confirmé (stark/agathe/mdr/alex absents) #quality #process #effort-XS <!--done:2026-04-27-->
 - [x] #ULK-203 [P1] Golden tests stark, agathe, mdr, alex — 4 fichiers `.golden.md` manquants pour les agents créés en avril 2026 ; couvrir assertions frontmatter + invocation + outputs attendus #quality #tests #effort-S <!--done:2026-04-27-->
-- [ ] #ULK-204 [P2] Coverage TS vitest — ajouter `@vitest/coverage-v8` + flag `--coverage` dans `vitest run` ; intégrer le rapport dans le CI (`test.yml`) ; baseline actuelle inconnue #quality #tests #effort-XS
+- [x] #ULK-204 [P2] Coverage TS vitest — ajouter `@vitest/coverage-v8` + flag `--coverage` dans `vitest run` ; intégrer le rapport dans le CI (`test.yml`) ; baseline actuelle inconnue #quality #tests #effort-XS <!--done:2026-04-27-->
 
 ### Site — Quick wins DA (audit Agathe, 2026-04-27)
 
