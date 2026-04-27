@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GenerationalAuditReport",
+  "type": "object",
+  "required": ["meta", "inventory", "scores", "dimensions", "frictions", "recommendations", "compliance", "sources"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["project_name", "audit_date", "scope", "global_confidence"],
+      "properties": {
+        "project_name": { "type": "string" },
+        "audit_date": { "type": "string", "format": "date" },
+        "version_or_commit": { "type": "string" },
+        "scope": {
+          "type": "string",
+          "enum": ["code_only", "rendered_only", "both"]
+        },
+        "global_confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "properties": {
+        "project_type": { "type": "string" },
+        "stack": { "type": "array", "items": { "type": "string" } },
+        "target_declared": { "type": ["string", "null"] },
+        "geo_market": { "type": "string" },
+        "sector": { "type": "string" },
+        "code_files_analyzed": { "type": "integer" },
+        "rendered_pages_analyzed": { "type": "integer" }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "required": ["boomers", "gen_x", "millennials", "gen_z", "gen_alpha"],
+      "properties": {
+        "boomers": { "$ref": "#/definitions/genScore" },
+        "gen_x": { "$ref": "#/definitions/genScore" },
+        "millennials": { "$ref": "#/definitions/genScore" },
+        "gen_z": { "$ref": "#/definitions/genScore" },
+        "gen_alpha": { "$ref": "#/definitions/genScore" }
+      }
+    },
+    "primary_audience_detected": {
+      "type": "string",
+      "enum": ["boomers", "gen_x", "millennials", "gen_z", "gen_alpha", "mixed", "unclear"]
+    },
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "ui_patterns": { "$ref": "#/definitions/dimension" },
+        "interaction_models": { "$ref": "#/definitions/dimension" },
+        "accessibility": { "$ref": "#/definitions/dimension" },
+        "content_density": { "$ref": "#/definitions/dimension" },
+        "trust_signals": { "$ref": "#/definitions/dimension" }
+      }
+    },
+    "frictions": {
+      "type": "object",
+      "properties": {
+        "boomers": { "$ref": "#/definitions/frictionList" },
+        "gen_x": { "$ref": "#/definitions/frictionList" },
+        "millennials": { "$ref": "#/definitions/frictionList" },
+        "gen_z": { "$ref": "#/definitions/frictionList" },
+        "gen_alpha": { "$ref": "#/definitions/frictionList" }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "required": ["target_generation", "zone", "action", "effort"],
+        "properties": {
+          "target_generation": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["boomers", "gen_x", "millennials", "gen_z", "gen_alpha", "all"]
+            }
+          },
+          "zone": { "type": "string" },
+          "action": { "type": "string" },
+          "effort": { "type": "string", "enum": ["S", "M", "L"] },
+          "expected_impact": { "type": "string", "enum": ["low", "medium", "high"] },
+          "rationale_source": { "type": "string" }
+        }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "properties": {
+        "gdpr": { "type": "string", "enum": ["compliant", "partial", "non_compliant", "not_applicable", "unknown"] },
+        "accessibility_eaa": { "type": "string", "enum": ["compliant", "partial", "non_compliant", "not_applicable", "unknown"] },
+        "minors_protection": { "type": "string", "enum": ["compliant", "partial", "non_compliant", "not_applicable", "unknown"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "publisher"],
+        "properties": {
+          "title": { "type": "string" },
+          "publisher": { "type": "string" },
+          "year": { "type": "integer" },
+          "url": { "type": "string" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "genScore": {
+      "type": "object",
+      "required": ["score", "confidence", "verdict"],
+      "properties": {
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "verdict": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "dimension": {
+      "type": "object",
+      "properties": {
+        "patterns_observed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pattern": { "type": "string" },
+              "evidence": { "type": "string" },
+              "scores": {
+                "type": "object",
+                "properties": {
+                  "boomers": { "type": "integer", "minimum": 0, "maximum": 5 },
+                  "gen_x": { "type": "integer", "minimum": 0, "maximum": 5 },
+                  "millennials": { "type": "integer", "minimum": 0, "maximum": 5 },
+                  "gen_z": { "type": "integer", "minimum": 0, "maximum": 5 },
+                  "gen_alpha": { "type": "integer", "minimum": 0, "maximum": 5 }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "frictionList": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["description", "evidence", "source_ref"],
+        "properties": {
+          "description": { "type": "string" },
+          "evidence": { "type": "string" },
+          "source_ref": { "type": "string" }
+        }
+      }
+    }
+  }
+}
