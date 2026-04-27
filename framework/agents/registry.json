@@ -495,7 +495,7 @@
       "category": "audit",
       "model": "opus",
       "phase": "ship",
-      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux. Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\" ou \"budget\".",
+      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux. Mode accountability : correlation des commandes couteuses avec les sessions (lit le journal accountability livre par PR #104, .ulk-reports/accountability.jsonl). Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\" ou \"budget\" ou \"accountability\".",
       "tools": [
         "Read",
         "Glob",
@@ -506,7 +506,7 @@
         "AskUserQuestionTool",
         "Task"
       ],
-      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\" or \"budget\" or \"api-budget\"",
+      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\" or \"budget\" or \"api-budget\" or \"accountability\" or \"cost-correlate\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
