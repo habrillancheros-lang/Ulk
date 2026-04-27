@@ -6,8 +6,9 @@
 # CI        : voir .github/workflows/test.yml
 
 setup() {
-  # Répertoire racine du projet
-  REPO_ROOT="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." && pwd)"
+  # Répertoire racine du projet (test file vit dans framework/tests/, repo root = ../..)
+  REPO_ROOT="$(cd "$(dirname "$BATS_TEST_FILENAME")/../.." && pwd)"
+  FRAMEWORK_ROOT="$REPO_ROOT/framework"
   INSTALL_SH="$REPO_ROOT/install.sh"
 
   # Répertoire temporaire isolé pour chaque test
@@ -114,9 +115,9 @@ teardown() {
 }
 
 @test "tools/check-tools.py est autonome et testable" {
-  local script="$REPO_ROOT/tools/check-tools.py"
+  local script="$FRAMEWORK_ROOT/tools/check-tools.py"
   [ -f "$script" ]
-  run python3 "$script" "$REPO_ROOT/tools/cli-registry.json" --no-color
+  run python3 "$script" "$FRAMEWORK_ROOT/tools/cli-registry.json" --no-color
   [ "$status" -eq 0 ] || [ "$status" -eq 1 ]
   # Doit afficher au moins une ligne avec un tool
   [[ "$output" == *"/"* ]]  # score X/Y

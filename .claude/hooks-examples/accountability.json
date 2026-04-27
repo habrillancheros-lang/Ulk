@@ -1,0 +1,33 @@
+{
+  "_comment": "Accountability hook — append mutation events (Edit/Write/MultiEdit/NotebookEdit/Bash) to <project>/.ulk-reports/accountability.jsonl. Spec: framework/accountability/protocol.md",
+  "_install": "Run ./install.sh --with-accountability to install the hook script and merge this definition into ~/.claude/settings.json.",
+  "_requires": "python3 (for JSON parsing in the hook script)",
+  "_report": "./framework/tools/accountability-report.sh",
+
+  "hooks": {
+    "PostToolUse": [
+      {
+        "_comment": "Track file mutations.",
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/log-accountability.sh",
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "_comment": "Track shell command invocations (root-of-command only, head of command).",
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/log-accountability.sh",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

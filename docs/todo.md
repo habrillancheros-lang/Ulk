@@ -5,11 +5,27 @@ version: "4.2.0"
 updated: 2026-04-27
 enriched: 2026-04-27
 enriched: 2026-04-25
+enriched: 2026-04-27 # ULK-213→222 architecture agentique + dette CI post-PR #104
 generated-by: shuri (mode=todo)
 spec: docs/spec.md
 ---
 
 ## Backlog
+
+### Architecture agentique — gaps post-PR #104 (analyse 2026-04-27)
+
+> Suite directe à PR #104 (accountability layer = gap #3 livré). Reste 5 gaps stratégiques + 4 dettes CI/suites. Ordre proposé : `audit trail (✅) → refusal scope → permissions → Sentinel → vault curation → feedback loop`.
+
+- [ ] #ULK-213 [P1] Refusal scope explicite par agent — frontmatter `refuses:` (ou `out_of_scope:`) sur les 83 agents ; enforcer via PreToolUse hook qui bloque si l'agent tente une action déclarée out-of-scope (ex : Stark écrit du business logic, ED-209 désactive une protection sans approbation) ; cible la promesse "brutally clear on the role the agent absolutely does not [play]" #governance #agents #effort-L
+- [ ] #ULK-214 [P1] Permissions par agent (read-only / scoped-write / full) — frontmatter `permissions:` + glob de scope ; PreToolUse hook valide qu'un agent `read-only` ne peut pas Edit/Write, qu'un `scoped-write:framework/agents/**` ne peut pas toucher `.env`, etc. ; complète #ULK-213 ; rend la barrière bidirectionnelle "protect the world from your agents" tangible #governance #security #effort-L
+- [ ] #ULK-215 [P1] Sentinel — orchestrateur de la triade de protection — agent ou protocole `framework/agents/_shared/sentinel-protocol.md` qui déclenche en cascade Xavier+ED-209 avant push, Killbill+ED-209 avant deploy, Gandalf auto à 50% contexte ; aujourd'hui les 4 vivent en silos et l'utilisateur doit s'en souvenir ; gap #6 mis en évidence par les CI failures de PR #104 (drift caché par path filters) #agents #governance #effort-M
+- [ ] #ULK-216 [P2] Vault curation — Lovecraft (47) gagne `memory curate` — scoring de pertinence + dédup + aging (>N jours sans usage = archive) ; sans ça la promesse "curating the datasets your agents reason on" reste wishful thinking ; prolonge `lovecraft memory capture/distribute/surface` existants #agents #memory #effort-M
+- [ ] #ULK-217 [P3] Feedback loop — agent meta-analyse — détecte les patterns d'échec récurrents (commits revertés, robocop appelé après tel agent, accountability journal montre Edit→Edit sur même fichier en boucle) et propose des PR de patch sur les prompts agents concernés ; consomme `accountability.jsonl` (livré PR #104) ; c'est le différenciant qui matche le claim "shaped by our data" #agents #ai #effort-XL
+- [x] #ULK-218 [P1] Wiring accountability dans Killbill (56) — premier consommateur réel : Killbill lit `accountability.jsonl`, corrèle les commandes Bash coûteuses (vercel/neonctl) avec leur fenêtre temporelle pour estimer le coût d'une session ; preuve de valeur du journal ; spec : `framework/accountability/protocol.md` § Consommateurs #agents #cost #effort-M <!--done:2026-04-27-->
+- [x] #ULK-219 [P2] Wiring accountability dans Gandalf (34) — détection drift contexte : trop de Edit sur le même fichier = signal de boucle, déclenche `/rewind` ou `/compact` proactif ; deuxième preuve de valeur après #ULK-218 #agents #context #effort-M <!--done:2026-04-27-->
+- [x] #ULK-220 [P2] Fix cli-telemetry hook silencieusement cassé — bug pattern `python3 - <<'PY'` consume le heredoc comme stdin, donc `sys.stdin.read()` retourne vide et aucun log n'est jamais écrit (découvert en écrivant `log-accountability.sh` PR #104) ; appliquer le même pattern `HOOK_INPUT="$(cat)"` env var ; vérifier `~/.claude/cli-usage.jsonl` après fix #install #hooks #effort-XS <!--done:2026-04-27-->
+- [ ] #ULK-221 [P3] Roadmap accountability v1.1 — protocole d'attribution agent : chaque orchestrateur logge `{"type":"agent_invoke","agent":"<nom>"}` avant délégation ; permet de répondre "qui a fait quoi" et pas seulement "quoi a été fait" ; spec : `framework/accountability/protocol.md` § Limites connues v1 #accountability #agents #effort-M
+- [ ] #ULK-222 [P3] CI Guard — forcer test.yml hors path filters — workflow distinct ou cron weekly qui exécute `test`/`test-shell`/`test-go` même sans changement de fichier qualifiant ; sinon le drift type "PR #104 surface 9/11 bats rouges" se reproduira ; complémentaire au Sentinel (#ULK-215) #ci #quality #effort-S
 
 ### Compatibilité Claude Code 2.1 (analyse changelog, 2026-04-27)
 

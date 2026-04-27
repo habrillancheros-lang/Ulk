@@ -1,0 +1,3 @@
+# Journal entries are project-local audit trails — never commit.
+# (See protocol.md — journals live in <project>/.ulk-reports/accountability.jsonl)
+*.jsonl

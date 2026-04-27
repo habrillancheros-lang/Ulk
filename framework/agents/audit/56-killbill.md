@@ -7,11 +7,13 @@ description: |
   des ressources payantes sur demande explicite. Mode dry-run par defaut,
   confirmation double obligatoire avant toute action destructive.
   Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux.
-  Invocation : /ulk:killbill ou "killbill" ou "kill cost" ou "killswitch cout" ou "budget".
+  Mode accountability : correlation des commandes couteuses avec les sessions
+  (lit le journal accountability livre par PR #104, .ulk-reports/accountability.jsonl).
+  Invocation : /ulk:killbill ou "killbill" ou "kill cost" ou "killswitch cout" ou "budget" ou "accountability".
 tools: Read, Glob, Grep, Bash, Write, WebSearch, AskUserQuestionTool, Task
 model: opus
 phase: ship
-invocation: /ulk:killbill or "killbill" or "kill cost" or "killswitch cout" or "coupe tout" or "budget" or "api-budget"
+invocation: /ulk:killbill or "killbill" or "kill cost" or "killswitch cout" or "coupe tout" or "budget" or "api-budget" or "accountability" or "cost-correlate"
 extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
@@ -52,6 +54,7 @@ Killbill peut **deleguer** l'audit a cutkiller (51) via Task, puis executer.
 | `kill --platform=vercel` | | Kill cible sur une seule plateforme |
 | `restore` | `killbill restore` | Tente de restaurer depuis le log d'actions |
 | `api-budget` | `killbill api-budget` ou `budget` | Rapport mensuel tokens Claude estimates + top 5 agents couteux |
+| `accountability` | `killbill accountability` ou `cost-correlate` | Correlation des commandes couteuses (vercel/neonctl/gh/fly...) avec les sessions, lit le journal accountability livre par PR #104 |
 
 ---
 
@@ -504,6 +507,186 @@ Ce mois-ci : 47 appels · ~142,000 tokens · ~$1.24
   2026-03    31 appels  ~   95,000 tokens  ~$0.83
   2026-04    47 appels  ~  142,000 tokens  ~$1.24
 ```
+
+---
+
+## Mode accountability — Correlation cout par session
+
+> Invocation : `killbill accountability` · `cost-correlate` · `accountability` dans Bruce
+>
+> Prerequis : journal accountability active (`./install.sh --with-accountability`). Spec : `framework/accountability/protocol.md`.
+
+Ce mode lit `<cwd>/.ulk-reports/accountability.jsonl` (ecrit par le hook PostToolUse de PR #104) et correle les commandes Bash couteuses avec les sessions Claude Code. Reponse a la question : **"qu'est-ce qui a coute combien, dans quelle session ?"**
+
+A la difference du mode `api-budget` qui chiffre les tokens Claude, `accountability` chiffre le **cout d'infrastructure externe** (deploys Vercel, requetes Neon, runs GitHub Actions, etc.) declenche par Claude pendant une session.
+
+### Source de donnees
+
+```bash
+LOG="$PWD/.ulk-reports/accountability.jsonl"
+```
+
+Si le fichier est absent : afficher le message d'installation et quitter proprement.
+
+```
+Aucun audit trail. Activez :
+  ./install.sh --with-accountability
+Puis relancez quelques sessions avec des commandes deploy/db/CI.
+```
+
+### CLI couteuses suivies
+
+Hardcode minimal (extensible via `framework/tools/cli-registry.json` v2) :
+
+| CLI | Cout typique declenche |
+|-----|-----------------------|
+| `vercel` | Build minutes, function invocations, bandwidth |
+| `neonctl` | Compute hours, storage, branch operations |
+| `gh` | Actions minutes (pour `workflow run`, `pr create` qui declenche CI) |
+| `fly` | Compute hours, volumes |
+| `wrangler` | Workers requests, KV operations, R2 |
+| `supabase` | Database compute, storage, functions |
+| `aws` / `gcloud` | Indeterminé — flag pour review humain |
+
+### Calcul du rapport
+
+```bash
+python3 - << 'PYTHON'
+import json, os, sys, collections
+from datetime import datetime
+
+log = os.path.join(os.getcwd(), ".ulk-reports", "accountability.jsonl")
+if not os.path.exists(log):
+    print("Aucun audit trail. Activez : ./install.sh --with-accountability")
+    sys.exit(0)
+
+COSTLY = {
+    "vercel": "build min · functions · bandwidth",
+    "neonctl": "compute hr · storage · branches",
+    "gh": "Actions minutes (si workflow run)",
+    "fly": "compute hr · volumes",
+    "wrangler": "Workers req · KV · R2",
+    "supabase": "DB compute · storage · functions",
+    "aws": "indetermine — review humain",
+    "gcloud": "indetermine — review humain",
+}
+
+per_session = collections.defaultdict(lambda: {
+    "calls": collections.Counter(),
+    "first_ts": None,
+    "last_ts": None,
+    "samples": collections.defaultdict(list),
+})
+total_calls = collections.Counter()
+hot_targets = collections.Counter()
+
+with open(log) as f:
+    for line in f:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            e = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if e.get("tool") != "Bash":
+            continue
+        cli = (e.get("target") or "").lower()
+        if cli not in COSTLY:
+            continue
+        ts = e.get("ts", "")
+        session = e.get("session") or "unknown"
+        cmd = (e.get("details") or {}).get("command_head", "")
+
+        per_session[session]["calls"][cli] += 1
+        per_session[session]["first_ts"] = min(per_session[session]["first_ts"] or ts, ts)
+        per_session[session]["last_ts"]  = max(per_session[session]["last_ts"] or ts, ts)
+        if len(per_session[session]["samples"][cli]) < 3:
+            per_session[session]["samples"][cli].append(cmd)
+        total_calls[cli] += 1
+        hot_targets[(session, cli)] += 1
+
+if not total_calls:
+    print("Aucune commande couteuse detectee dans l'audit trail.")
+    sys.exit(0)
+
+print("## Rapport accountability — cout par session\n")
+print(f"Total commandes couteuses : {sum(total_calls.values())}")
+print(f"Sessions impactees       : {len(per_session)}\n")
+
+print("### CLIs declenches (toutes sessions)")
+print(f"  {'CLI':<12} {'Calls':>6}   {'Cout typique':<40}")
+print("  " + "─" * 60)
+for cli, n in total_calls.most_common():
+    print(f"  {cli:<12} {n:>6}   {COSTLY[cli]}")
+
+print("\n### Top 5 sessions a auditer")
+ranked = sorted(per_session.items(), key=lambda kv: -sum(kv[1]['calls'].values()))[:5]
+for sid, data in ranked:
+    n = sum(data['calls'].values())
+    span = ""
+    if data['first_ts'] and data['last_ts']:
+        span = f"  {data['first_ts'][:19]} → {data['last_ts'][:19]}"
+    breakdown = " · ".join(f"{c}×{cli}" for cli, c in data['calls'].most_common())
+    print(f"  · session={sid[:12]}  {n} calls  ({breakdown}){span}")
+    for cli, samples in data['samples'].items():
+        for s in samples[:2]:
+            print(f"      {cli:<8} {s}")
+
+print("\n### Recommandations")
+deploys = total_calls.get("vercel", 0)
+if deploys >= 5:
+    print(f"  • {deploys} appels vercel — verifier preview deploys non promus (waste typique)")
+neon = total_calls.get("neonctl", 0)
+if neon >= 3:
+    print(f"  • {neon} appels neonctl — verifier branches DB orphelines (killbill plan)")
+gh = total_calls.get("gh", 0)
+if gh >= 5:
+    print(f"  • {gh} appels gh — verifier workflows déclenchés inutilement (CI Guard ULK-222)")
+
+if any(t in total_calls for t in ("aws", "gcloud")):
+    print("  • aws/gcloud detecte — pas de killswitch automatique. Revue manuelle requise.")
+
+print()
+print("Pour couper les ressources identifiees : killbill plan → killbill kill")
+PYTHON
+```
+
+### Sortie attendue
+
+```
+## Rapport accountability — cout par session
+
+Total commandes couteuses : 23
+Sessions impactees       : 4
+
+### CLIs declenches (toutes sessions)
+  CLI           Calls   Cout typique
+  ──────────────────────────────────────────────────────────────
+  vercel           12   build min · functions · bandwidth
+  gh                7   Actions minutes (si workflow run)
+  neonctl           3   compute hr · storage · branches
+  fly               1   compute hr · volumes
+
+### Top 5 sessions a auditer
+  · session=abc123def4   8 calls  (5×vercel · 3×gh)  2026-04-26T14:00 → 2026-04-26T18:30
+      vercel    vercel deploy --prod
+      vercel    vercel deploy
+      gh        gh workflow run release.yml
+  · session=xyz789ghi0   6 calls  (4×vercel · 2×neonctl)  ...
+
+### Recommandations
+  • 12 appels vercel — verifier preview deploys non promus (waste typique)
+  • 7 appels gh — verifier workflows déclenchés inutilement (CI Guard ULK-222)
+
+Pour couper les ressources identifiees : killbill plan → killbill kill
+```
+
+### Limites v1
+
+- **Pas de cout en $** — les volumes Vercel/Neon ne sont pas dans le journal. Une v1.1 pourrait croiser avec `vercel inspect` ou les APIs billing pour chiffrer.
+- **Attribution agent absente** — on sait quelle session, pas quel sub-agent a tire la commande (en attente de #ULK-221 protocole `agent_invoke`).
+- **Hardcode CLI** — la liste `COSTLY` devra migrer dans `framework/tools/cli-registry.json` avec un champ `cost_class: external|tokens|free`.
 
 ---
 

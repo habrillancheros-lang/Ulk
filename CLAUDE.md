@@ -54,6 +54,16 @@ Agent numbering: numéros globaux préservés, prochain: **62**. Registry: `fram
 
 Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `framework/agents/_shared/phase-grid.md`.
 
+## Accountability (Audit Trail)
+
+Audit trail unifié des mutations agents (Edit · Write · MultiEdit · NotebookEdit · Bash) → `<projet>/.ulk-reports/accountability.jsonl`. Activation : `./install.sh --with-accountability` (PostToolUse hook, opt-in, gitignored).
+
+Lecture : `./framework/tools/accountability-report.sh [--since YYYY-MM-DD] [--tool Edit] [--file <pat>] [--json]`
+
+Consommateurs prévus : Killbill (56) cost correlation · Gandalf (34) drift detection · Sargeras (45) base factuelle audit · ED-209 (52) écritures suspectes · 2b3 (08) résumé checkpoint · mdr (61) métriques produit.
+
+Spec complète : `framework/accountability/protocol.md`
+
 ## Memory
 
 11 agents with persistent memory via `.claude/agents/` + `memory: local`. Stored in `~/.claude/agent-memory-local/<agent>/`.

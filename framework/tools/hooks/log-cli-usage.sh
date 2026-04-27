@@ -13,6 +13,12 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit 0
 fi
 
+# Capture stdin (Claude Code hook payload) before python eats the heredoc.
+# Without this, `python3 - <<'PY'` redirects the heredoc to python's stdin,
+# leaving sys.stdin.read() empty and the hook silently no-ops.
+HOOK_INPUT="$(cat)"
+export HOOK_INPUT
+
 python3 - "$LOG" "$KNOWN_CLIS" <<'PY'
 import json, sys, os, datetime
 
@@ -20,7 +26,7 @@ log_file = sys.argv[1]
 known = set(sys.argv[2].split())
 
 try:
-    data = json.loads(sys.stdin.read())
+    data = json.loads(os.environ.get("HOOK_INPUT", ""))
 except (json.JSONDecodeError, ValueError):
     sys.exit(0)
 

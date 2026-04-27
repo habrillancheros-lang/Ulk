@@ -163,6 +163,154 @@ Oublie les pistes abandonnées et les explorations initiales."
 
 ---
 
+## Phase 1.6 : Drift detection objective (accountability journal)
+
+> Source : `framework/accountability/protocol.md` · journal `<cwd>/.ulk-reports/accountability.jsonl` (livré par PR #104).
+
+Phase 1.5 utilise des heuristiques. Phase 1.6 utilise des **données factuelles** : l'audit trail des mutations agents. Si le journal n'existe pas, sauter cette phase et recommander `./install.sh --with-accountability`.
+
+### Patterns détectés
+
+| Pattern | Signal | Règle violée |
+|---------|--------|-------------|
+| **Edit loop** | ≥4 mutations sur le **même fichier** dans les 100 dernières entrées | Règle 1 (corriger au lieu de rewind) |
+| **Bash spam** | ≥10 Bash invocations dans la session courante | Exploration sans plan → Règle 3 (sub-agent) |
+| **Mutation burst** | ≥20 mutations en moins de 10 min | Panic mode → `/compact` immédiat ou `/clear` |
+| **Cross-domain drift** | Mutations dans ≥3 dossiers top-level très différents (ex: `framework/agents/` + `site/` + `docs/`) | Règle 2 (multi-tasking dans une session) |
+
+### Calcul
+
+```bash
+python3 - << 'PYTHON'
+import json, os, sys, collections
+from datetime import datetime, timedelta
+
+log = os.path.join(os.getcwd(), ".ulk-reports", "accountability.jsonl")
+if not os.path.exists(log):
+    print("ℹ️  Phase 1.6 skipped — pas de journal accountability.")
+    print("    Activer : ./install.sh --with-accountability")
+    sys.exit(0)
+
+# Lire les 200 dernières entrées (suffisant pour une session typique)
+entries = []
+with open(log) as f:
+    for line in f:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            entries.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+entries = entries[-200:]
+if not entries:
+    print("ℹ️  Phase 1.6 skipped — journal vide.")
+    sys.exit(0)
+
+# Session courante = la session la plus représentée dans les 100 dernières entrées
+recent = entries[-100:]
+sessions = collections.Counter(e.get("session") for e in recent if e.get("session"))
+current_session = sessions.most_common(1)[0][0] if sessions else None
+
+session_entries = [e for e in recent if e.get("session") == current_session] if current_session else recent
+
+signals = []
+
+# Pattern 1 — Edit loop sur même fichier
+file_mutations = collections.Counter()
+for e in session_entries:
+    if e.get("tool") in {"Edit", "Write", "MultiEdit"}:
+        tgt = e.get("target")
+        if tgt:
+            file_mutations[tgt] += 1
+hot = [(f, n) for f, n in file_mutations.most_common(3) if n >= 4]
+if hot:
+    for f, n in hot:
+        signals.append(("Edit loop", "Règle 1",
+            f"{n} mutations sur {f} — tu corriges en boucle."))
+
+# Pattern 2 — Bash spam
+bash_count = sum(1 for e in session_entries if e.get("tool") == "Bash")
+if bash_count >= 10:
+    signals.append(("Bash spam", "Règle 3",
+        f"{bash_count} appels Bash dans cette session — délègue les explorations à un sub-agent."))
+
+# Pattern 3 — Mutation burst (≥20 mutations en <10 min)
+times = []
+for e in session_entries:
+    ts = e.get("ts", "")
+    try:
+        times.append(datetime.fromisoformat(ts.split(".")[0]))
+    except (ValueError, IndexError):
+        pass
+if len(times) >= 20:
+    times.sort()
+    for i in range(len(times) - 19):
+        window = times[i+19] - times[i]
+        if window < timedelta(minutes=10):
+            signals.append(("Mutation burst", "Règle 4",
+                f"20 mutations en {window} — panic mode. /compact ou /clear maintenant."))
+            break
+
+# Pattern 4 — Cross-domain drift
+def top_dir(path):
+    if not path:
+        return None
+    parts = path.lstrip("/").split("/")
+    return parts[0] if parts else None
+domains = collections.Counter()
+for e in session_entries:
+    if e.get("tool") in {"Edit", "Write", "MultiEdit"}:
+        d = top_dir(e.get("target"))
+        if d and not d.startswith("."):
+            domains[d] += 1
+if len(domains) >= 3 and all(c >= 2 for c in domains.values()):
+    top3 = ", ".join(d for d, _ in domains.most_common(3))
+    signals.append(("Cross-domain drift", "Règle 2",
+        f"Mutations dans {len(domains)} domaines ({top3}) — tu chaînes plusieurs tâches."))
+
+# Rapport
+print(f"## Phase 1.6 — Drift signals (session {current_session[:12] if current_session else 'unknown'})")
+print(f"Analyse : {len(session_entries)} mutations, {bash_count} commandes Bash\n")
+if not signals:
+    print("✅ Aucun drift objectif détecté dans le journal.")
+else:
+    for label, rule, msg in signals:
+        icon = "🔴" if label == "Mutation burst" else "⚠️"
+        print(f"{icon} {label} ({rule}) — {msg}")
+PYTHON
+```
+
+### Sortie attendue
+
+**Cas sain :**
+
+```
+## Phase 1.6 — Drift signals (session abc123def4)
+Analyse : 23 mutations, 4 commandes Bash
+
+✅ Aucun drift objectif détecté dans le journal.
+```
+
+**Cas drift :**
+
+```
+## Phase 1.6 — Drift signals (session abc123def4)
+Analyse : 41 mutations, 14 commandes Bash
+
+⚠️ Edit loop (Règle 1) — 6 mutations sur framework/agents/audit/56-killbill.md — tu corriges en boucle.
+⚠️ Bash spam (Règle 3) — 14 appels Bash dans cette session — délègue les explorations à un sub-agent.
+⚠️ Cross-domain drift (Règle 2) — Mutations dans 3 domaines (framework, docs, site) — tu chaînes plusieurs tâches.
+```
+
+### Limites v1
+
+- **Session courante = inférence** — déduit de la session la plus représentée dans les 100 dernières entrées (heuristique, pas exact).
+- **Seuils fixes** — 4/10/20/3 sont des défauts. À calibrer empiriquement après quelques semaines d'usage.
+- **Pas de différenciation refactor vs drift** — un refacto légitime peut déclencher Edit loop. Le signal reste utile car il provoque une pause, l'utilisateur tranche.
+
+---
+
 ## Phase 2 : Recommandations
 
 ### 2.1 - Zone Verte (< 30%)

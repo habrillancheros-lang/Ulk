@@ -263,6 +263,70 @@ PY
   _step_ok "CLI telemetry" "hook installé → rapport : ./tools/cli-report.sh"
 }
 
+_enable_accountability() {
+  local hook_src="$SCRIPT_DIR/framework/tools/hooks/log-accountability.sh"
+  local hook_dst="$CLAUDE_DIR/hooks/log-accountability.sh"
+  local hooks_json="$SCRIPT_DIR/.claude/hooks-examples/accountability.json"
+  local settings="$CLAUDE_DIR/settings.json"
+
+  if [ ! -f "$hook_src" ]; then
+    _step_warn "Accountability" "tools/hooks/log-accountability.sh introuvable"
+    return
+  fi
+  if ! command -v python3 >/dev/null 2>&1; then
+    _step_warn "Accountability" "python3 requis — non installé"
+    return
+  fi
+
+  run mkdir -p "$CLAUDE_DIR/hooks"
+  run cp "$hook_src" "$hook_dst"
+  run chmod +x "$hook_dst"
+
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] merge accountability hooks into settings.json${NC}\n" >&2
+    _step_ok "Accountability" "hook script → ~/.claude/hooks/log-accountability.sh"
+    return
+  fi
+
+  _backup_config "$settings"
+  python3 - "$hooks_json" "$settings" <<'PY'
+import json, sys, os
+
+hooks_path, settings_path = sys.argv[1], sys.argv[2]
+hooks_data = json.load(open(hooks_path))["hooks"]
+settings = json.load(open(settings_path)) if os.path.exists(settings_path) else {}
+
+existing_hooks = settings.get("hooks", {})
+for event, handlers in hooks_data.items():
+    if event not in existing_hooks:
+        existing_hooks[event] = []
+    for h in handlers:
+        merged = []
+        for hook in h.get("hooks", []):
+            cmd = hook.get("command", "")
+            exists = any(
+                cmd == hk.get("command", "")
+                for existing_h in existing_hooks[event]
+                for hk in existing_h.get("hooks", [])
+            )
+            if not exists:
+                merged.append(hook)
+        if merged:
+            existing_entry = next(
+                (e for e in existing_hooks[event] if e.get("matcher") == h.get("matcher")),
+                None
+            )
+            if existing_entry:
+                existing_entry.setdefault("hooks", []).extend(merged)
+            else:
+                existing_hooks[event].append({"matcher": h.get("matcher", "*"), "hooks": merged})
+
+settings["hooks"] = existing_hooks
+json.dump(settings, open(settings_path, "w"), indent=2)
+PY
+  _step_ok "Accountability" "hook installé → rapport : ./framework/tools/accountability-report.sh"
+}
+
 _enable_memory_loop() {
   local src="$SCRIPT_DIR/.claude/hooks-examples/memory-loop.json"
   local settings="$CLAUDE_DIR/settings.json"
