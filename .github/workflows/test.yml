@@ -111,4 +111,4 @@ jobs:
 
       - name: Build
         working-directory: framework/cli
-        run: go build -o /dev/null ./cmd/ulk
+        run: go build -o /dev/null .
