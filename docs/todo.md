@@ -11,6 +11,16 @@ spec: docs/spec.md
 
 ## Backlog
 
+### Compatibilité Claude Code 2.1 (analyse changelog, 2026-04-27)
+
+- [ ] #ULK-206 [P2] Évaluer distribution ulk comme plugin Claude Code — packager `framework/agents/` + `framework/commands/` dans un manifest plugin (CC 2.0.12+) ; permettrait `claude plugin install izo/ulk` au lieu de `install.sh` ; étudier compat marketplace officiel + co-existence avec install.sh actuel #plugins #distribution #effort-L
+- [ ] #ULK-207 [P2] Migrer agents d'audit vers `isolation: "worktree"` — Sargeras (45), ED-209 (52), Vision (05), Robocop (11) déclarent worktree-isolated dans frontmatter (CC 2.1.49) ; contexte propre, pas de pollution main thread ; tester que rapports sont écrits au bon endroit (main repo, pas worktree temporaire) #agents #cleanup #effort-M
+- [ ] #ULK-208 [P3] Évaluer remplacement Routine (53) par `/loop` natif — Claude Code 2.1.71 introduit `/loop` pour prompts récurrents ; comparer avec routines cloud actuelles (cron-based) ; documenter migration dans `_shared/routines-protocol.md` ou déprécier Routine si redondant #agents #routines #effort-M
+- [ ] #ULK-209 [P3] Status line custom ulk — fournir un script `framework/tools/statusline.sh` qui affiche état Kanban (P0 restantes / total, dernier agent invoqué, dernier commit) ; opt-in via `--with-statusline` dans install.sh ; doc dans CLAUDE.md #tooling #ux #effort-M
+- [ ] #ULK-210 [P3] Skills `context: fork` pour audits ulk — adopter le frontmatter `context: fork` (CC 2.1.0) pour les skills d'audit (context-audit, etc.) afin qu'elles s'exécutent dans un fork isolé ; documenter dans `_shared/discovery-protocol.md` #skills #cleanup #effort-S
+- [ ] #ULK-211 [P3] Migration TodoWrite → TaskCreate — Claude Code 2.1.16 introduit système de tâches natif avec dépendances ; évaluer migration de TodoWrite (utilisé par task-runner 04) vers TaskCreate ; impacterait shuri/task-runner/2b3 #agents #tasks #effort-M
+- [ ] #ULK-212 [P3] Audit mentions `/fork` dans la doc — Claude Code 2.1.71 a renommé `/fork` en `/branch` (alias conservé) ; grep dans `framework/agents/`, `docs/`, `site/` et remplacer par `/branch` (avec note "ex `/fork`" si pédagogique) #docs #cleanup #effort-XS
+
 ### Site — Chantiers DA (audit Agathe, 2026-04-27)
 
 - [x] #ULK-200 [P2] Nettoyage aliases `--nd-*` dans global.css + pages .astro — auditer toutes les occurrences `--nd-` hors `tokens.css` et remplacer par leurs équivalents `--uz-*` ; supprimer le bloc backward-compat de `tokens.css` une fois migration complète #site #design-system #effort-M <!--done:2026-04-27-->

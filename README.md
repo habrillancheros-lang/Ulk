@@ -116,11 +116,26 @@ Optionnels : `--with-nothing-design` (dominikmartn) · `--with-a11y-skills` (RAW
 
 ## Prérequis
 
-- **Claude Code** — [claude.ai/code](https://claude.ai/code) (Desktop, Web, ou CLI)
+- **Claude Code 2.1+** — [claude.ai/code](https://claude.ai/code) (Desktop, Web, ou CLI ; native binary recommandé depuis 2.1.113)
 - **git** — cloner et mettre à jour ulk
 - **Node.js 18+** — pour les générateurs (`cheatheet/`)
-- **macOS ou Linux** — install.sh est un script bash
+- **macOS, Linux, ou Windows** — install.sh (bash/Git Bash) ; PowerShell tool natif sur Windows depuis CC 2.1.84
 - **curl** — pour l'installation distante (déjà présent sur macOS/Linux)
+
+## Compatibilité Claude Code 2.1
+
+ulk tire parti des features récentes de Claude Code :
+
+| Feature CC | Version | Usage ulk |
+|------------|---------|-----------|
+| Skills hot-reload | 2.1.0 | Agents et skills disponibles immédiatement après ajout, sans redémarrage |
+| Auto-memory natif | 2.1.32+ | Coexiste avec `lovecraft (47)` et le memory loop opt-in (`--with-memory-loop`) |
+| Hooks `SessionEnd`/`PreCompact` | 2.1.85, 2.1.105 | Alternative aux routines cron pour `2b3` (checkpoint automatique) |
+| `/loop` natif | 2.1.71 | Recommandé en remplacement progressif des cron-based routines (`Routine 53`) |
+| `/branch` (ex `/fork`) | 2.1.71 | Forks de conversation pour explorer plusieurs pistes |
+| `isolation: "worktree"` | 2.1.49 | Audits propres (Sargeras, ED-209) — voir `docs/todo.md` ULK-207 |
+| Subagent forké | 2.1.117 | `CLAUDE_CODE_FORK_SUBAGENT=1` réduit la pollution contexte des orchestrateurs |
+| Sonnet 4.6 / Opus 4.6 | 2.1.45, 2.1.68 | Modèles par défaut ; agents critiques pinned sur Opus |
 
 ## Agents (83)
 
