@@ -622,6 +622,26 @@ Organiser par phases : Fondations, Contenu, Fonctionnalités, Finalisation."
 
 ---
 
+## Déclenchement automatique depuis Tony et Stark
+
+Ranma est **invoqué automatiquement** (sans confirmation supplémentaire) par Tony et Stark dès qu'un contexte de migration est détecté — quelle que soit la combinaison source/cible :
+
+| Agent déclencheur | Condition | Ce que Ranma reçoit |
+|-------------------|-----------|---------------------|
+| **Tony (50)** | Audit de tout projet avec migration détectée | Synthèse source Phase 1bis + rapport `docs/engineering-audit.md` |
+| **Stark (58)** | Audit design de tout projet en migration | Design model extrait + rapport `docs/audits/stark-audit-*.md` |
+
+**Combinaisons couvertes** (non exhaustif) :
+- CMS → CMS : WordPress → SPIP, SPIP → Astro, Kirby → Nuxt Content…
+- CMS → Framework JS : WordPress → Next.js, SPIP → Astro, Drupal → Nuxt…
+- Framework JS → Framework JS : Next.js → Nuxt, Gatsby → Astro, CRA → Vite…
+- PHP → Moderne : Laravel → NestJS, Symfony → Fastify, CodeIgniter → Laravel…
+- Autres : Rails → Django, Jekyll → Hugo, Express → Hono…
+
+Dans ces cas, Ranma **hérite du contexte déjà collecté** et peut sauter la Phase 1 (exploration) si la synthèse source est fournie. Il reprend directement à la Phase 2 (questions interactives sur stack cible + périmètre).
+
+---
+
 ## Notes
 
 - **Ranma** = transformation fluide entre deux formes

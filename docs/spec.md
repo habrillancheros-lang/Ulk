@@ -1,9 +1,9 @@
 ---
 title: "Spécification projet — ulk"
 type: spec
-version: "4.1.0"
+version: "4.2.0"
 date: 2026-04-03
-updated: 2026-04-13
+updated: 2026-04-27
 status: active
 author: shuri
 tags:
@@ -30,7 +30,7 @@ tags:
 
 ### 1.2 Vision
 
-**ulk** est un AI Development Toolkit open-source qui étend Claude Code (CLI officiel d'Anthropic) avec un écosystème de 46+ agents spécialisés couvrant l'intégralité du cycle de développement logiciel — de la spécification au déploiement, en passant par l'audit, le débogage et la synchronisation.
+**ulk** est un AI Development Toolkit open-source qui étend Claude Code (CLI officiel d'Anthropic) avec un écosystème de 82 agents spécialisés couvrant l'intégralité du cycle de développement logiciel — de la spécification au déploiement, en passant par l'audit, le débogage et la synchronisation.
 
 **Mission** : Devenir le standard pour le développement assisté par IA, en fournissant aux développeurs un compagnon intelligent, frugal en tokens, et progressivement extensible.
 
@@ -38,11 +38,11 @@ tags:
 
 | Objectif | Description | Mesure |
 |----------|-------------|--------|
-| Automatisation AI | 46+ agents spécialisés couvrant tout le cycle dev | Nombre d'agents actifs |
+| Automatisation AI | 82 agents spécialisés couvrant tout le cycle dev | Nombre d'agents actifs |
 | Frugalité contexte | CLI-first + context-protocol pour économiser les tokens LLM | -30% tokens via context-protocol |
 | Installation légère | Une commande pour installer, zéro configuration | `curl \| bash` ou `install.sh` |
 | Orchestration intelligente | Bruce + Blackemperor comme points d'entrée uniques | Réduction du temps de démarrage |
-| Mémoire persistante | 7 subagents avec auto-memory inter-sessions | Sessions reprises sans reconnaissance |
+| Mémoire persistante | 11 subagents avec auto-memory inter-sessions | Sessions reprises sans reconnaissance |
 | Extensibilité | Skills CLI, agents custom, blueprints métier | SDK agents en roadmap |
 | Documentation vivante | Site GitHub Pages + génération automatique | Auto-deploy sur push |
 
@@ -60,7 +60,7 @@ tags:
 |----------|--------|-------------|
 | Claude Code sans mémoire inter-sessions | Perd le contexte à chaque session | Subagents avec `memory: local` |
 | Consommation de tokens excessive | Coûts élevés, sessions courtes | CLI-first + context-protocol |
-| Agents monolithiques non réutilisables | Chaque projet repart de zéro | 46+ agents spécialisés installables |
+| Agents monolithiques non réutilisables | Chaque projet repart de zéro | 82 agents spécialisés installables |
 | Pas de workflow documentaire standardisé | Docs obsolètes, spec inexistante | Pipeline Shuri (spec → todo → sync) |
 | Orchestration manuelle des tâches | Pertes de temps, oublis | Bruce + task-runner avec Kanban |
 | Pas de standard pour le dev assisté par IA | Pratiques inconsistantes | ulk comme référence méthodologique |
@@ -131,22 +131,23 @@ Utilisateur: "checkpoint"
 
 ## 4. Portée (Scope)
 
-### 4.1 In scope (v3.x — actuel)
+### 4.1 In scope (v4.x — actuel)
 
-- [x] 46+ agents spécialisés (agents/ + sous-dossiers)
-- [x] 7 subagents persistants (.claude/agents/ avec auto-memory)
+- [x] 82 agents spécialisés (framework/agents/ + sous-dossiers)
+- [x] 11 subagents persistants (.claude/agents/ avec auto-memory)
 - [x] 12+ skills CLI custom (skills/ulk-*/)
 - [x] Installation locale (symlinks) et distante (curl | bash)
 - [x] Orchestrateurs Bruce (PM) et Blackemperor (5 modes)
 - [x] Pipeline documentaire Shuri (spec → todo → sync)
-- [x] Protocoles partagés (8 fichiers _shared/)
-- [x] Schemas JSON (10 schemas cross-platform)
-- [x] Site GitHub Pages avec référence des commandes
-- [x] Générateur de documentation (cheatheet/)
-- [x] Registre CLI (33 outils, diagnostic automatique)
+- [x] Protocoles partagés (36 fichiers framework/agents/_shared/)
+- [x] Schemas JSON (13 schemas cross-platform, framework/schemas/)
+- [x] Site GitHub Pages (Astro) avec référence des commandes
+- [x] Générateur de documentation (framework/cheatheet/)
+- [x] Registre CLI (50 outils, diagnostic automatique, framework/tools/)
 - [x] Path-specific rules (.claude/rules/)
-- [x] App macOS SwiftUI (clients/app-apple/ — 34 fichiers Swift, partiellement fonctionnelle)
 - [x] Agent Teams (expérimental, activation manuelle)
+- [x] CLI Go natif (framework/cli/) — cobra + bubbletea TUI + goreleaser + homebrew tap
+- [x] Framework de tests golden files (framework/tests/agents/ — 21+ agents testés)
 
 ### 4.2 Out of scope (v3.x)
 
@@ -180,9 +181,9 @@ Utilisateur: "checkpoint"
 | Runtime agents | Claude Code CLI (Anthropic) | Runtime officiel, intégration native |
 | Langage agents | Markdown + frontmatter YAML | Auto-documenté, diff-able, zéro dépendance |
 | Générateur docs | Node.js sans dépendances | Cheatheet — portable, léger |
-| Site web | HTML/CSS statique | GitHub Pages, zéro infrastructure |
-| App native | Swift / SwiftUI (macOS) | clients/app-apple/ |
-| Schemas | JSON Schema draft-07 | Cross-platform JS ↔ Swift |
+| Site web | Astro (GitHub Pages) | Auto-deploy sur push main |
+| CLI natif | Go + cobra + bubbletea | Distribution binaire, zéro runtime |
+| Schemas | JSON Schema draft-07 | Cross-platform JS ↔ Go |
 | CI/CD | GitHub Actions | Auto-deploy + cron hebdomadaire |
 | Gestion source | Git + gh CLI | Standard, CLI > MCP |
 
@@ -199,23 +200,35 @@ Utilisateur: "checkpoint"
 
 ```
 ulk/
-├── agents/                     # Sources des agents (46+ fichiers .md)
-│   ├── _shared/                # 8 protocoles partagés
-│   ├── 10-analyze/             # Analyseurs de stack (5 agents)
-│   ├── 11-deploy/              # Déploiement (5 agents)
-│   ├── 12-test/                # Tests (2 agents)
-│   ├── 15-frontend/            # Suite frontend (7 agents + checklists)
-│   └── agents-vps/             # Suite VPS (optionnelle)
+├── framework/
+│   ├── agents/                 # Sources des agents (82 fichiers .md)
+│   │   ├── _shared/            # 36 protocoles partagés
+│   │   ├── analyze/            # Analyseurs de stack (5 agents)
+│   │   ├── deploy/             # Déploiement (5 agents)
+│   │   ├── test/               # Tests (2 agents)
+│   │   ├── frontend/           # Suite frontend (7 agents + checklists)
+│   │   ├── vps/                # Suite VPS (optionnelle)
+│   │   ├── routines/           # Agents de cloud routines
+│   │   ├── orchestrators/      # Orchestrateurs (bruce, blackemperor…)
+│   │   ├── docs/               # Agents documentaires (shuri, friday…)
+│   │   ├── audit/              # Agents d'audit (sargeras, ed209…)
+│   │   ├── session/            # Agents de session (robocop, 2b3…)
+│   │   ├── mobile/             # Agents mobile (steve, fluke…)
+│   │   ├── sync/               # Agents de sync (brigitte, bifrost…)
+│   │   └── specials/           # Quarantaine (vide)
+│   ├── cheatheet/              # Générateur de documentation (Node.js)
+│   ├── cli/                    # CLI Go natif (cobra + bubbletea TUI)
+│   ├── community-skills/       # Skills communautaires (figma, swift, flutter…)
+│   ├── install/                # Scripts d'installation décomposés
+│   ├── packages/               # Packages TypeScript (core, status-board)
+│   ├── schemas/                # 13 JSON schemas cross-platform
+│   ├── tests/                  # Framework de tests golden files (21+ agents)
+│   └── tools/                  # Registre CLI + diagnostic
 ├── commands/                   # Miroir installable (symlinké via install.sh)
-├── skills/                     # 12 skills CLI custom (ulk-*/SKILL.md)
-├── schemas/                    # 10 JSON schemas cross-platform
 ├── .claude/
-│   ├── agents/                 # 7 subagents avec mémoire persistante
-│   └── rules/                  # 6 règles path-specific
-├── clients/app-apple/          # App macOS SwiftUI (34 fichiers Swift)
-├── site/                       # GitHub Pages (index.html + data/)
-├── cheatheet/                  # Générateur de documentation (Node.js)
-├── tools/                      # Registre CLI + diagnostic
+│   ├── agents/                 # 11 subagents avec mémoire persistante
+│   └── rules/                  # Règles path-specific
+├── site/                       # GitHub Pages (Astro)
 ├── install.sh                  # Installation locale (symlinks)
 ├── install-remote.sh           # Installation distante (copie)
 └── uninstall.sh                # Désinstallation
@@ -244,6 +257,29 @@ Ni l'un ni l'autre → informer l'utilisateur
 | `gws` | Google Calendar/Gmail MCP | Productivity |
 
 MCP maintenus (pas de CLI viable) : Figma, Notion, Linear.
+
+### 5.6 CLI Go natif (framework/cli/)
+
+Un CLI Go distribué indépendamment du runtime Node.js, pour les opérations d'installation et de maintenance.
+
+| Aspect | Détail |
+|--------|--------|
+| Framework | [cobra](https://github.com/spf13/cobra) — commandes structurées |
+| TUI | [bubbletea](https://github.com/charmbracelet/bubbletea) — wizard sélecteur modules + barre de progression |
+| Distribution | [goreleaser](https://goreleaser.com) — 4 cibles : darwin/linux × arm64/amd64 |
+| Homebrew | `brew install izo/tap/ulk` |
+| Tests | 75 tests unitaires Go, couverture ≥ 90% |
+
+**Commandes exposées :**
+
+| Commande | Action |
+|----------|--------|
+| `ulk install` | Installation locale avec sélecteur TUI des modules |
+| `ulk update` | Mise à jour depuis le repo |
+| `ulk uninstall` | Désinstallation propre |
+| `ulk status` | État de l'installation (agents, skills, subagents) |
+| `ulk verify` | Vérification de l'intégrité de l'installation |
+| `ulk check` | Diagnostic environnement CLI + Skills |
 
 ---
 
@@ -298,6 +334,15 @@ MCP maintenus (pas de CLI viable) : Figma, Notion, Linear.
 | 45 | **Sargeras** | opus | Audit omniscient 10 axes, métriques quantitatives, verdict |
 | 46 | **Rodin** | opus | Interlocuteur socratique anti-chambre d'écho |
 | 50 | **Tony** | opus | Ingénieur en chef : brief → stack + architecture + timing (modes from-scratch / audit) |
+| 52 | **ED-209** | opus | Audit sécurité 10 axes OWASP — rapport structuré (report-ed209.json) |
+| 53 | **Routine** | sonnet | Architecte de cloud routines autonomes |
+| 54 | **CI Guard** | sonnet | Auto-fix CI/CD — détecte et corrige les failing workflows |
+| 55 | **Context Audit** | sonnet | Health score contexte 0-100, détecte token waste |
+| 56 | **Killbill** | sonnet | Cost killer — killswitch Vercel/GitHub/Neon + api-budget |
+| 57 | **Xavier** | sonnet | Vérificateur de contexte de travail (comptes/machine/restrictions) |
+| 58 | **Stark** | sonnet | Designer en chef (brief/marque/URL → design system complet via Hue) |
+| 59 | **Alex** | opus | Conseiller-auditeur musitech (Laravel + IA + APIs musicales) |
+| 60 | **Agathe** | sonnet | DA garante du goût, design system, mise en page |
 
 ### 6.3 Agents spécialisés (sous-dossiers)
 
@@ -323,33 +368,62 @@ Unit (Jest/Vitest), E2E (Playwright/Cypress).
 
 ### 6.4 Subagents persistants (.claude/agents/)
 
-7 subagents avec `memory: local` pour la persistance inter-sessions :
+11 subagents avec `memory: local` pour la persistance inter-sessions :
 
 | Subagent | Clé mémoire | Persiste |
 |----------|-------------|----------|
-| bruce | `bruce_project_state` | État projet, stack, dernière/prochaine tâche |
+| bruce | `bruce_project_state` | État projet, stack, dernière/prochaine tâche, préférences |
 | godspeed | `godspeed_cache` | Cache diagnostic (expire au prochain commit) |
 | gandalf | `gandalf_last_check` | % contexte, alertes, recommandations |
 | task-runner | `taskrunner_metrics` | Vélocité, ajustements catégories, blockers |
 | 2b3 | `checkpoint_patterns` | Issues récurrents, taux de succès simplification |
 | strange | `analysis_state` | État analyse, lacunes, documents générés |
-| steve | `api_decisions` | Décisions API, plateformes cibles, phase |
-| bill | `android_state` | Stack web, source API, phases complétées |
+| steve | `steve_project_state` | Décisions API, plateformes cibles, signing, phases |
+| fluke | `fluke_project_state` | Stack web, source API, flutter vs kotlin, form factors Android, phases |
+| tony | `tony_user_preferences` + `tony_project_history` | Stacks préférées, tech évitées, niveau expérience, historique projets |
+| xavier | `xavier_known_projects` + `xavier_recurring_mismatches` | Index global projets connus, fingerprint comptes, mismatches récurrents |
+| tools-checker | *(sans clé persistante)* | Diagnostic environnement CLI + Skills |
 
 Stockage : `~/.claude/agent-memory-local/<agent-name>/`
 
 ### 6.5 Protocoles partagés (_shared/)
 
+36 fichiers dans `framework/agents/_shared/` (sélection des principaux) :
+
 | Fichier | Usage |
 |---------|-------|
 | `base-rules.md` | Règles communes, formats, conventions de scoring |
 | `context-protocol.md` | Passage de contexte inter-agents (-30% tokens) |
+| `context-hygiene-protocol.md` | 4 règles obligatoires : `/rewind`, `/clear`, sub-agents, `/compact` |
 | `update-protocol.md` | Mise à jour incrémentale (jamais de réécriture complète) |
 | `auditor-base.md` | Template rapport + scoring pour agents d'audit |
 | `stack-detection.md` | Détection automatique de stack |
 | `agent-teams.md` | Patterns de coordination multi-agents (experimental) |
 | `cli-tools-protocol.md` | Priorité CLI > MCP |
 | `claude-code-mastery.md` | Bonnes pratiques avancées Claude Code |
+| `model-policy.md` | Critères opus vs sonnet + assignation courante |
+| `memory-protocol.md` | Vault loop : MEMORY.md → docs/_memory/ |
+| `plugins-protocol.md` | Délégation aux plugins officiels Anthropic |
+| `figma-protocol.md` | Skills et MCP Figma |
+| `local-llm-protocol.md` | Protocole apfel + ollama pour micro-tâches locales |
+| `notion-protocol.md` | CLI notion-cli prioritaire, MCP en fallback |
+| `routines-protocol.md` | Sessions autonomes sans machine locale |
+| `phase-grid.md` | Grille des 6 phases + mapping agents |
+| `discovery-protocol.md` | Frontmatter étendu, spec complète |
+| `workflows.md` | Patterns d'invocation par cas d'usage |
+| `simplify-principles.md` | Principes de simplification (2b3, vision) |
+| `reverse-doc-base.md` | Base documentation inversée (strange) |
+| `amiral-audit-axes.md` · `amiral-delivery-protocol.md` · `amiral-graft-protocol.md` | Protocoles audit open-source (amiral) |
+| `apfel-protocol.md` | LLM local Apple Silicon (apfel) |
+| `asc-commands.md` | Commandes App Store Connect |
+| `claude-design-protocol.md` | Protocole design Claude |
+| `design-system-template.md` | Template design system |
+| `ios-roadmap.md` | Roadmap iOS |
+| `pencil-spec.md` | Spécification Pencil |
+| `strange-prompt-mode.md` · `strange-rewrite-templates.md` | Modes et templates Strange (16) |
+| `swift-starter-kit-templates.md` | Templates Swift starter kit |
+| `vault-harmonize.md` · `vault-memory.md` | Vault Obsidian + mémoire croisée |
+| `checklists/` | Checklists partagées (code, UX, Tailwind, shadcn, UI) |
 
 ---
 
@@ -378,18 +452,25 @@ memory: local
 ---
 ```
 
-### 7.3 Schemas JSON (schemas/)
+### 7.3 Schemas JSON (framework/schemas/)
 
-10 schemas validant les structures de données cross-platform :
+13 schemas validant les structures de données cross-platform :
 
 | Schema | Usage |
 |--------|-------|
 | `todo.schema.json` | Format todo.md Monoboard Kanban |
+| `todo-file.schema.json` | Structure fichier todo complet |
 | `spec.schema.json` | Structure docs/spec.md |
 | `project.schema.json` | Métadonnées projet |
 | `dashboard.schema.json` | Dashboard de suivi |
 | `cli-registry.schema.json` | Registre outils CLI |
-| + 5 autres | Recettage, releases, etc. |
+| `skills-registry.schema.json` | Registre des skills installées |
+| `recettage-item.schema.json` | Items de recettage QA |
+| `recettage-state.schema.json` | État global de recettage |
+| `report-ed209.json` | Rapport audit sécurité (ed209) |
+| `report-sargeras.json` | Rapport audit omniscient (sargeras) |
+| `figma-design-system-rules.schema.json` | Règles design system Figma |
+| `README.md` | Documentation des schemas |
 
 ### 7.4 Format todo.md (Monoboard Kanban)
 
@@ -408,9 +489,9 @@ Format des cartes :
 - Courte : `- [ ] #PREFIX-NNN [PX] Titre #zone #effort-size`
 - Détaillée : avec checklist, dépendances, zone fichier
 
-### 7.5 Registre CLI (tools/cli-registry.json)
+### 7.5 Registre CLI (framework/tools/cli-registry.json)
 
-33 outils CLI référencés avec leur équivalent MCP et fallback.
+50 outils CLI référencés avec leur équivalent MCP et fallback.
 
 ---
 
@@ -696,36 +777,45 @@ Réduire les frictions sur projets non-greenfield et améliorer la portabilité 
 
 | Fichier | Rôle |
 |---------|------|
-| `CLAUDE.md` | Instructions projet pour Claude Code (>200 lignes — à optimiser) |
-| `agents/*.md` | Définitions des agents |
-| `agents/_shared/*.md` | Protocoles partagés |
-| `.claude/agents/*.md` | Subagents avec mémoire persistante |
+| `CLAUDE.md` | Instructions projet pour Claude Code |
+| `framework/agents/*.md` | Définitions des agents |
+| `framework/agents/_shared/*.md` | Protocoles partagés (36 fichiers) |
+| `framework/agents/registry.json` | Registre machine-readable (source de vérité) |
+| `.claude/agents/*.md` | 11 subagents avec mémoire persistante |
 | `.claude/rules/*.md` | Règles path-specific (chargées à la demande) |
 | `install.sh` | Script d'installation locale |
 | `install-remote.sh` | One-liner installation distante |
-| `tools/cli-registry.json` | Registre des 33 outils CLI |
-| `tools/check-tools.sh` | Diagnostic environnement |
-| `cheatheet/generate-unified-docs.js` | Générateur de documentation |
-| `site/data/commands.json` | Référence des 66 commandes (site web) |
+| `framework/tools/cli-registry.json` | Registre des 50 outils CLI |
+| `framework/tools/check-tools.sh` | Diagnostic environnement |
+| `framework/cheatheet/generate-registry.cjs` | Générateur de registre agents |
+| `framework/cheatheet/generate-commands.cjs` | Générateur de commandes installables |
+| `framework/cli/` | CLI Go natif (cobra + bubbletea) |
+| `framework/schemas/` | 13 JSON schemas cross-platform |
+| `framework/tests/agents/` | Golden files tests (21+ agents) |
 
 ### 13.4 Convention de numérotation des agents
 
 | Plage | Catégorie |
 |-------|-----------|
 | 00-09 | Agents core (diagnostic, doc, tasks, audit) |
-| 10-analyze/ | Analyseurs de stack (sous-dossier) |
-| 11-deploy/ | Agents de déploiement (sous-dossier) |
 | 11-19 | Agents debug, reverse-doc, orchestrateurs |
-| 12-test/ | Agents de test (sous-dossier) |
-| 15-frontend/ | Suite frontend (sous-dossier) |
 | 20-29 | Agents sync, communications, orchestrateurs PM |
 | 30-39 | Agents spécialisés (SEO, migration, vault) |
 | 40-49 | Agents avancés (audit omniscient, mobiles, IA) |
-| 50+ | Agents stratégiques (engineering, architecture) — prochain : 51 |
+| 50-60 | Agents stratégiques (engineering, architecture, design, sécurité) |
+| 61+ | Prochain disponible : **61** |
+
+Sous-dossiers (namespace distinct, numérotation indépendante) :
+- `analyze/` — Analyseurs de stack (5 agents)
+- `deploy/` — Déploiement (5 agents)
+- `test/` — Tests (2 agents)
+- `frontend/` — Suite frontend (7 agents + checklists)
+- `vps/` — Suite VPS optionnelle (17+ agents)
+- `routines/` — Cloud routines autonomes
 
 ---
 
-*Spec générée le 2026-04-03 par Shuri (01) en mode orchestré.*
+*Spec générée le 2026-04-03 par Shuri (01) en mode orchestré. Mise à jour 2026-04-27 (v4.2.0) — drifts D-01 à D-10 corrigés.*
 *Prochaine étape recommandée : `shuri mode=todo` pour générer docs/todo.md.*
 
 ---

@@ -287,6 +287,19 @@ Rapport : docs/audits/stark-audit-{date}.md
 Design model : docs/design-system/{name}/design-model.yaml
 ```
 
+**Après audit sur un projet en migration (toute stack source → toute cible) :**
+```
+HANDOFF → Ranma (31) [OBLIGATOIRE]
+Contexte : migration détectée (source → cible)
+Design model extrait : docs/design-system/{name}/design-model.yaml
+Rapport Stark : docs/audits/stark-audit-{date}.md
+Note : Ranma planifie la migration technique ; le design model devient
+       l'input pour le design system de la stack cible.
+
+Après Ranma → Tony (50) si architecture cible non encore définie
+            → Brique (01) si stack cible confirmée et design system validé
+```
+
 ---
 
 ## Règles Absolues
@@ -297,3 +310,7 @@ Design model : docs/design-system/{name}/design-model.yaml
 4. **Philosophie falsifiable** — chaque principe doit pouvoir être violé pour qu'on puisse dire "c'est juste"
 5. **Stark orchestre, Hue génère** — Stark supervise la qualité, Hue exécute la génération
 6. **Précision typographique** — px, line-height, letter-spacing, weight et use-case pour chaque taille
+7. **MIGRATION DÉTECTÉE (OBLIGATOIRE)** : Dès que le mode `audit` porte sur un projet dans un contexte de migration — quelle que soit la stack source ou cible (CMS, framework JS, PHP, Ruby, Python…) :
+   - **Analyse complète obligatoire** : thèmes/templates/composants existants, tokens CSS implicites, styles hérités, page builders, CSS custom, langage visuel de la stack source
+   - **Invoquer Ranma (31)** avant de produire le design system cible — la migration technique et le design system cible doivent être coordonnés
+   - Cette obligation est **polyvalente** : WordPress, SPIP, Next.js, Nuxt, Laravel, Rails… toute source déclenche Ranma + analyse visuelle complète

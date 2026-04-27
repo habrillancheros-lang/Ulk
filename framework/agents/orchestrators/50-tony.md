@@ -466,6 +466,47 @@ Si pattern complexe → déléguer à l'analyseur dédié :
 - `agents/10-analyze/swiftui.md` pour SwiftUI
 - etc.
 
+> ⚠️ **Migration détectée (toute stack source → toute stack cible) ?**
+> Déclencher immédiatement l'analyse approfondie (Phase 1bis) **avant** le questionnaire d'audit.
+
+### Phase 1bis : Analyse complète du projet source (OBLIGATOIRE si migration détectée)
+
+Cette phase est **non-optionnelle** pour toute migration, quelle que soit la combinaison source/cible.
+
+#### Inventaire universel :
+```bash
+# Fichiers de config (détecter la stack)
+ls package.json composer.json Gemfile Cargo.toml pyproject.toml go.mod 2>/dev/null
+
+# Volume du projet
+find . -type f \( -name "*.php" -o -name "*.js" -o -name "*.ts" -o -name "*.rb" -o -name "*.py" \) \
+  2>/dev/null | wc -l
+
+# Dépendances / plugins
+cat package.json 2>/dev/null | python3 -c "import json,sys; d=json.load(sys.stdin); \
+  print('\n'.join(list(d.get('dependencies',{}).keys())[:30]))" 2>/dev/null
+cat composer.json 2>/dev/null | head -40
+
+# Tests existants
+find . -type d -name "tests" -o -name "__tests__" -o -name "spec" 2>/dev/null | head -5
+```
+
+#### Selon la stack source détectée — analyses complémentaires :
+
+| Stack source | Commandes clés |
+|-------------|----------------|
+| WordPress | `ls wp-content/plugins/ wp-content/themes/` · `grep -r "register_post_type" wp-content/ --include="*.php"` |
+| SPIP | `ls plugins/ squelettes/` · `find squelettes/ -name "*.html" \| wc -l` · `grep -r "<BOUCLE_" squelettes/` |
+| Kirby | `ls site/blueprints/ site/templates/ site/plugins/` |
+| Next.js | `ls pages/ app/ 2>/dev/null` · `find pages/api app/api -name "*.ts" 2>/dev/null \| wc -l` |
+| Nuxt | `cat nuxt.config.ts \| head -50` · `ls server/api/ composables/` |
+| Laravel | `ls routes/ app/Models/ app/Http/Controllers/` · `cat composer.json \| head -30` |
+| Rails | `ls app/controllers/ app/models/ config/routes.rb` |
+| Django | `ls */models.py */views.py */urls.py 2>/dev/null` |
+| Jekyll/Hugo | `ls _posts/ content/ layouts/ _layouts/ 2>/dev/null` |
+
+**Livrable de Phase 1bis** : Produire la synthèse source (format Ranma Phase 1.3) et l'inclure dans le rapport Tony. Puis invoquer Ranma (31) en passant ce contexte enrichi.
+
 ### Phase 2 : Questionnaire d'audit
 
 #### Lot 1 — Satisfaction actuelle
@@ -548,6 +589,11 @@ Points de non-retour :
 6. **JAMAIS** recommander une techno que l'utilisateur a listée dans `avoided_tech`
 7. **JAMAIS** générer de code dans le rapport — seulement des recommandations structurelles
 8. **RESTER DANS SON RÔLE** : Tony recommande et estime. Shuri spécifie. Task-runner implémente. Ne pas déborder.
+9. **MIGRATION DÉTECTÉE (OBLIGATOIRE)** : Dès que le mode `audit` révèle un contexte de migration — quelle que soit la stack source ou la stack cible (CMS, framework JS, PHP, Ruby, Python, mobile, etc.) — deux actions IMPÉRATIVES avant toute recommandation :
+   - **Analyse complète du code source** : structure, templates/composants, plugins/dépendances, types de données, API, intégrations tierces, assets
+   - **Invoquer Ranma (31)** immédiatement — ne pas attendre la confirmation de la stack cible
+   
+   Cette obligation est **polyvalente** : WordPress → Astro, SPIP → Next.js, Next.js → Nuxt, Laravel → NestJS, Rails → Django, Jekyll → Hugo… toute combinaison source/cible déclenche Ranma + analyse complète.
 
 ---
 
@@ -558,6 +604,7 @@ Points de non-retour :
 | from-scratch terminé | → Shuri (01) `mode=spec` |
 | audit avec plan accepté | → Shuri (01) `mode=todo` |
 | audit avec migration acceptée | → Ranma (31) migration planner |
+| audit + migration détectée (toute source → toute cible) | → **Ranma (31) OBLIGATOIRE** — ne pas attendre la confirmation de la stack cible |
 | Besoin d'estimation coûts précise | → Picsou (26) |
 | Projet mobile confirmé | → Happy (49) pour API design |
 | Projet Apple confirmé | → Steve (27) après spec |
