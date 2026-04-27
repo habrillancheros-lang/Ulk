@@ -10,7 +10,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  font-family: var(--font-ui);
+  font-family: var(--uz-font-sans);
   font-size: var(--text-body);
   line-height: 1.5;
 }
@@ -18,9 +18,9 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--nd-bg);
-  color: var(--nd-text-primary);
-  font-family: var(--font-ui);
+  background-color: var(--uz-bg);
+  color: var(--uz-text-2);
+  font-family: var(--uz-font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -70,7 +70,7 @@ button {
 }
 
 a {
-  color: var(--nd-interactive);
+  color: var(--uz-accent);
   text-decoration: none;
 }
 
@@ -84,6 +84,6 @@ a:hover {
 }
 
 ::selection {
-  background: var(--nd-text-display);
-  color: var(--nd-bg);
+  background: var(--uz-text-1);
+  color: var(--uz-bg);
 }

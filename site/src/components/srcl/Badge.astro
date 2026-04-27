@@ -20,32 +20,32 @@ const { tone = 'default', class: className } = Astro.props;
     display: inline-flex;
     align-items: center;
     padding: var(--space-xs) var(--space-sm);
-    font-family: var(--font-mono);
+    font-family: var(--uz-font-mono);
     font-size: var(--text-label);
     font-weight: 400;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    border: 1px solid var(--nd-border-visible);
+    border: 1px solid var(--uz-border-strong);
     background: transparent;
-    color: var(--nd-text-secondary);
+    color: var(--uz-text-3);
     white-space: nowrap;
   }
 
   /* brand — accent red, use for version / primary status */
   .nd-badge--brand {
-    border-color: var(--nd-accent);
-    color: var(--nd-accent);
+    border-color: var(--uz-accent);
+    color: var(--uz-accent);
   }
 
   /* success — connected, healthy */
   .nd-badge--success {
-    border-color: var(--nd-success);
-    color: var(--nd-success);
+    border-color: var(--uz-success);
+    color: var(--uz-success);
   }
 
   /* muted — metadata, secondary info */
   .nd-badge--muted {
-    border-color: var(--nd-border-visible);
-    color: var(--nd-text-secondary);
+    border-color: var(--uz-border-strong);
+    color: var(--uz-text-3);
   }
 </style>

@@ -22,7 +22,14 @@
   color: var(--uz-text-1);
 }
 
-.u-h3,
+.u-h3 {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-subheading);
+  line-height: var(--uz-lh-subheading);
+  font-weight: 500;
+  color: var(--uz-text-2);
+}
+
 .u-label {
   font-family: var(--uz-font-mono);
   font-size: var(--uz-label);
@@ -218,9 +225,9 @@ p a,
 /* ── Pre utility ─────────────────────────────────── */
 .u-pre {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--uz-font-mono);
   font-size: var(--text-body-sm);
-  color: var(--nd-text-primary);
+  color: var(--uz-text-2);
   white-space: pre;
   overflow-x: auto;
 }

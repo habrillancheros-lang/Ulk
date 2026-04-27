@@ -37,12 +37,12 @@
   --uz-display-xl: 56px;
   --uz-display-lg: 40px;
   --uz-display-md: 28px;
-  --uz-heading:    20px;
-  --uz-subheading: 16px;
+  --uz-heading:    20px;    /* .u-h2 — Geist Sans, 600 */
+  --uz-subheading: 16px;    /* .u-h3 — Geist Mono, 500, no-uppercase (sub-section titles in long docs) */
   --uz-body:       15px;
   --uz-body-sm:    13px;
   --uz-caption:    12px;
-  --uz-label:      11px;
+  --uz-label:      11px;    /* .u-label — Geist Mono, 500, uppercase+tracking */
 
   /* ── Line heights ── */
   --uz-lh-display-xl: 60px;
@@ -90,28 +90,9 @@
   --uz-focus-offset:  2px;
 
   /* ════════════════════════════════════════════
-     BACKWARD-COMPAT — aliases for Nothing tokens
-     Remove once all .astro/.css files are migrated
+     BACKWARD-COMPAT — size and spacing aliases
+     Remove once --text-* / --space-* are migrated
      ════════════════════════════════════════════ */
-  --nd-bg:             var(--uz-bg);
-  --nd-surface:        var(--uz-surface-1);
-  --nd-surface-raised: var(--uz-surface-2);
-  --nd-border:         var(--uz-border);
-  --nd-border-visible: var(--uz-border-strong);
-  --nd-text-disabled:  var(--uz-text-4);
-  --nd-text-secondary: var(--uz-text-3);
-  --nd-text-primary:   var(--uz-text-2);
-  --nd-text-display:   var(--uz-text-1);
-  --nd-accent:         var(--uz-accent);
-  --nd-accent-subtle:  var(--uz-accent-soft);
-  --nd-success:        var(--uz-success);
-  --nd-warning:        var(--uz-warning);
-  --nd-interactive:    var(--uz-accent);
-
-  /* ── Font aliases (for unmigrated components) ── */
-  --font-display: var(--uz-font-sans);
-  --font-ui:      var(--uz-font-sans);
-  --font-mono:    var(--uz-font-mono);
 
   /* ── Text size aliases ── */
   --text-display-xl: var(--uz-display-xl);

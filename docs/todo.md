@@ -13,8 +13,8 @@ spec: docs/spec.md
 
 ### Site — Chantiers DA (audit Agathe, 2026-04-27)
 
-- [ ] #ULK-200 [P2] Nettoyage aliases `--nd-*` dans global.css + pages .astro — auditer toutes les occurrences `--nd-` hors `tokens.css` et remplacer par leurs équivalents `--uz-*` ; supprimer le bloc backward-compat de `tokens.css` une fois migration complète #site #design-system #effort-M
-- [ ] #ULK-201 [P2] Introduire `.u-h3` intermédiaire — Geist Mono 16px, weight 500, sans uppercase, sans tracking caps ; destiné aux sous-sections dans les pages docs longues ; documenter dans `tokens.css` #site #typographie #effort-S
+- [x] #ULK-200 [P2] Nettoyage aliases `--nd-*` dans global.css + pages .astro — auditer toutes les occurrences `--nd-` hors `tokens.css` et remplacer par leurs équivalents `--uz-*` ; supprimer le bloc backward-compat de `tokens.css` une fois migration complète #site #design-system #effort-M <!--done:2026-04-27-->
+- [x] #ULK-201 [P2] Introduire `.u-h3` intermédiaire — Geist Mono 16px, weight 500, sans uppercase, sans tracking caps ; destiné aux sous-sections dans les pages docs longues ; documenter dans `tokens.css` #site #typographie #effort-S <!--done:2026-04-27-->
 
 ### Recherche Apple
 
