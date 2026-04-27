@@ -131,16 +131,16 @@ const navRight = [
 
       .nd-skip:focus {
         position: fixed;
-        left: var(--space-md);
-        top: var(--space-md);
+        left: var(--uz-space-md);
+        top: var(--uz-space-md);
         width: auto;
         height: auto;
-        padding: var(--space-xs) var(--space-md);
+        padding: var(--uz-space-xs) var(--uz-space-md);
         background: var(--uz-accent);
         color: #fff;
         z-index: 100;
         font-family: var(--uz-font-mono);
-        font-size: var(--text-label);
+        font-size: var(--uz-label);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         text-decoration: none;
@@ -148,25 +148,25 @@ const navRight = [
 
       main {
         display: block;
-        padding-block: var(--space-2xl);
+        padding-block: var(--uz-space-2xl);
       }
 
       .nd-footer {
-        padding-block-end: var(--space-2xl);
+        padding-block-end: var(--uz-space-2xl);
       }
 
       .nd-footer__inner {
         display: flex;
         align-items: center;
-        gap: var(--space-md);
-        padding-block-start: var(--space-md);
+        gap: var(--uz-space-md);
+        padding-block-start: var(--uz-space-md);
       }
 
       .nd-footer__bruce {
         display: flex;
         align-items: center;
-        gap: var(--space-md);
-        padding-block-start: var(--space-xl);
+        gap: var(--uz-space-md);
+        padding-block-start: var(--uz-space-xl);
         opacity: 0.7;
         transition: opacity var(--uz-motion-fast, 150ms);
       }
@@ -192,7 +192,7 @@ const navRight = [
 
       .nd-footer__copy {
         font-family: var(--uz-font-mono);
-        font-size: var(--text-label);
+        font-size: var(--uz-label);
         color: var(--uz-text-3);
         text-transform: uppercase;
         letter-spacing: 0.06em;
@@ -204,12 +204,12 @@ const navRight = [
 
       .nd-footer a {
         font-family: var(--uz-font-mono);
-        font-size: var(--text-label);
+        font-size: var(--uz-label);
         color: var(--uz-text-3);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         text-decoration: none;
-        transition: color var(--motion-fast);
+        transition: color var(--uz-motion-fast);
       }
 
       .nd-footer a:hover {
@@ -219,13 +219,13 @@ const navRight = [
 
       @media (max-width: 640px) {
         main {
-          padding-block: var(--space-xl);
+          padding-block: var(--uz-space-xl);
         }
 
         .nd-footer__inner {
           flex-direction: column;
           align-items: flex-start;
-          gap: var(--space-sm);
+          gap: var(--uz-space-sm);
         }
 
         .nd-footer__spacer {

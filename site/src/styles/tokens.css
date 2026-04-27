@@ -89,49 +89,6 @@
   --uz-focus-ring:    2px solid var(--uz-accent);
   --uz-focus-offset:  2px;
 
-  /* ════════════════════════════════════════════
-     BACKWARD-COMPAT — size and spacing aliases
-     Remove once --text-* / --space-* are migrated
-     ════════════════════════════════════════════ */
-
-  /* ── Text size aliases ── */
-  --text-display-xl: var(--uz-display-xl);
-  --text-display-lg: var(--uz-display-lg);
-  --text-display-md: var(--uz-display-md);
-  --text-heading:    var(--uz-heading);
-  --text-subheading: var(--uz-subheading);
-  --text-body:       var(--uz-body);
-  --text-body-sm:    var(--uz-body-sm);
-  --text-caption:    var(--uz-caption);
-  --text-label:      var(--uz-label);
-
-  /* ── Spacing aliases ── */
-  --space-2xs: var(--uz-space-2xs);
-  --space-xs:  var(--uz-space-xs);
-  --space-sm:  var(--uz-space-sm);
-  --space-md:  var(--uz-space-md);
-  --space-lg:  var(--uz-space-lg);
-  --space-xl:  var(--uz-space-xl);
-  --space-2xl: var(--uz-space-2xl);
-  --space-3xl: var(--uz-space-3xl);
-  --space-4xl: var(--uz-space-4xl);
-  --space-1:   var(--uz-space-sm);
-  --space-2:   var(--uz-space-md);
-  --space-3:   var(--uz-space-lg);
-  --space-4:   var(--uz-space-xl);
-  --space-6:   var(--uz-space-2xl);
-  --space-8:   var(--uz-space-3xl);
-  --space-12:  var(--uz-space-4xl);
-
-  /* ── Motion aliases ── */
-  --motion-fast:       var(--uz-motion-fast);
-  --motion-base:       var(--uz-motion-base);
-  --focus-ring:        var(--uz-focus-ring);
-  --focus-ring-offset: var(--uz-focus-offset);
-
-  /* ── Misc ── */
-  --font-size-base:   var(--uz-body);
-  --line-height-base: 1.6;
 }
 
 /* ── Dark mode ── */

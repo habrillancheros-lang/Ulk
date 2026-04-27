@@ -112,11 +112,11 @@ const sectionLabel = (s: string) =>
 
 <style>
   .u-section {
-    margin-block: var(--space-xl);
+    margin-block: var(--uz-space-xl);
   }
 
   .u-section__header {
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--uz-space-md);
   }
 
   .doc-list {
@@ -128,9 +128,9 @@ const sectionLabel = (s: string) =>
   }
 
   .doc-list__item {
-    padding: var(--space-sm) var(--space-md);
+    padding: var(--uz-space-sm) var(--uz-space-md);
     border-bottom: 1px solid var(--uz-border);
-    transition: background var(--motion-fast);
+    transition: background var(--uz-motion-fast);
   }
 
   .doc-list__item:first-child {
@@ -143,11 +143,11 @@ const sectionLabel = (s: string) =>
 
   .doc-list__link {
     font-family: var(--uz-font-sans);
-    font-size: var(--text-body-sm);
+    font-size: var(--uz-body-sm);
     color: var(--uz-text-2);
     text-decoration: none;
     font-weight: 500;
-    transition: color var(--motion-fast);
+    transition: color var(--uz-motion-fast);
   }
 
   .doc-list__link:hover {
@@ -156,8 +156,8 @@ const sectionLabel = (s: string) =>
   }
 
   .doc-list__desc {
-    margin: var(--space-xs) 0 0;
-    font-size: var(--text-label);
+    margin: var(--uz-space-xs) 0 0;
+    font-size: var(--uz-label);
     color: var(--uz-text-3);
     font-family: var(--uz-font-mono);
     letter-spacing: 0.02em;
@@ -165,12 +165,12 @@ const sectionLabel = (s: string) =>
 
   @media (max-width: 640px) {
     .doc-list__item {
-      padding: var(--space-sm);
+      padding: var(--uz-space-sm);
     }
 
     .doc-list__link {
       display: block;
-      padding-block: var(--space-xs);
+      padding-block: var(--uz-space-xs);
       min-height: 44px;
       display: flex;
       align-items: center;

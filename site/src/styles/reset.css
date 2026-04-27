@@ -11,7 +11,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   font-family: var(--uz-font-sans);
-  font-size: var(--text-body);
+  font-size: var(--uz-body);
   line-height: 1.5;
 }
 
@@ -79,8 +79,8 @@ a:hover {
 }
 
 :focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: var(--uz-focus-ring);
+  outline-offset: var(--uz-focus-offset);
 }
 
 ::selection {

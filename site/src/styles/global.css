@@ -65,29 +65,29 @@ p a,
 
 /* ── Layout primitives ────────────────────────────── */
 .u-stack > * + * {
-  margin-top: var(--space-md);
+  margin-top: var(--uz-space-md);
 }
 
 .u-stack-lg > * + * {
-  margin-top: var(--space-xl);
+  margin-top: var(--uz-space-xl);
 }
 
 .u-cluster {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
+  gap: var(--uz-space-sm);
   align-items: center;
 }
 
 .u-container {
   max-width: 816px; /* 34 × 24 — grid-aligned */
-  padding-inline: var(--space-xl); /* 24px = 1 cell */
+  padding-inline: var(--uz-space-xl); /* 24px = 1 cell */
   margin-inline: auto;
 }
 
 .u-container-wide {
   max-width: 1080px; /* 45 × 24 — grid-aligned */
-  padding-inline: var(--space-xl); /* 24px = 1 cell */
+  padding-inline: var(--uz-space-xl); /* 24px = 1 cell */
   margin-inline: auto;
 }
 
@@ -172,44 +172,44 @@ p a,
   background: transparent;
   border: none;
   padding: 0;
-  font-size: var(--text-body-sm);
+  font-size: var(--uz-body-sm);
   line-height: 1.6;
 }
 
 .prose ul,
 .prose ol {
-  padding-left: var(--space-lg);
+  padding-left: var(--uz-space-lg);
 }
 
 .prose li {
-  margin-top: var(--space-xs);
+  margin-top: var(--uz-space-xs);
 }
 
 .prose blockquote {
   border-left: 2px solid var(--uz-border-strong);
-  padding-left: var(--space-md);
+  padding-left: var(--uz-space-md);
   color: var(--uz-text-3);
 }
 
 .prose hr {
   border: none;
   border-top: 1px solid var(--uz-border);
-  margin: var(--space-2xl) 0;
+  margin: var(--uz-space-2xl) 0;
 }
 
 .prose table {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--uz-font-mono);
-  font-size: var(--text-body-sm);
+  font-size: var(--uz-body-sm);
 }
 
 .prose th {
   text-align: left;
-  padding: var(--space-xs) var(--space-sm);
+  padding: var(--uz-space-xs) var(--uz-space-sm);
   border-bottom: 1px solid var(--uz-border-strong);
   color: var(--uz-text-3);
-  font-size: var(--text-label);
+  font-size: var(--uz-label);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   white-space: nowrap;
@@ -217,7 +217,7 @@ p a,
 
 .prose td {
   text-align: left;
-  padding: var(--space-xs) var(--space-sm);
+  padding: var(--uz-space-xs) var(--uz-space-sm);
   border-bottom: 1px solid var(--uz-border);
   vertical-align: top;
 }
@@ -226,7 +226,7 @@ p a,
 .u-pre {
   margin: 0;
   font-family: var(--uz-font-mono);
-  font-size: var(--text-body-sm);
+  font-size: var(--uz-body-sm);
   color: var(--uz-text-2);
   white-space: pre;
   overflow-x: auto;
@@ -376,7 +376,7 @@ body {
 @media (max-width: 640px) {
   .u-container,
   .u-container-wide {
-    padding-inline: var(--space-md);
+    padding-inline: var(--uz-space-md);
   }
 
   .u-h1 {
@@ -384,31 +384,31 @@ body {
   }
 
   .u-h2 {
-    font-size: var(--text-body);
+    font-size: var(--uz-body);
   }
 
   .u-stack-lg > * + * {
-    margin-top: var(--space-lg);
+    margin-top: var(--uz-space-lg);
   }
 
   /* Prose — mobile adjustments */
   .prose {
-    font-size: var(--text-body-sm);
+    font-size: var(--uz-body-sm);
   }
 
   .prose h1 {
-    font-size: var(--text-subheading);
-    margin-top: var(--space-xl);
+    font-size: var(--uz-subheading);
+    margin-top: var(--uz-space-xl);
   }
 
   .prose h2 {
-    font-size: var(--text-body);
-    margin-top: var(--space-lg);
+    font-size: var(--uz-body);
+    margin-top: var(--uz-space-lg);
   }
 
   .prose pre {
-    padding: var(--space-sm);
-    font-size: var(--text-caption);
+    padding: var(--uz-space-sm);
+    font-size: var(--uz-caption);
   }
 
   /* Scrollable prose tables on mobile */
@@ -421,10 +421,10 @@ body {
 
   .prose th {
     white-space: nowrap;
-    padding: var(--space-xs) var(--space-sm);
+    padding: var(--uz-space-xs) var(--uz-space-sm);
   }
 
   .prose td {
-    padding: var(--space-xs) var(--space-sm);
+    padding: var(--uz-space-xs) var(--uz-space-sm);
   }
 }

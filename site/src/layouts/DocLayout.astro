@@ -49,22 +49,22 @@ const { title, description, crumbs = [], kicker, icon } = Astro.props;
 
 <style>
   .doc-header {
-    margin-block: var(--space-xl) var(--space-lg);
+    margin-block: var(--uz-space-xl) var(--uz-space-lg);
   }
 
   .doc-header__kicker {
     font-family: var(--uz-font-mono);
-    font-size: var(--text-label);
+    font-size: var(--uz-label);
     color: var(--uz-text-4);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--uz-space-sm);
   }
 
   .doc-header__title-row {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
+    gap: var(--uz-space-md);
   }
 
   .doc-header__icon {
@@ -80,18 +80,18 @@ const { title, description, crumbs = [], kicker, icon } = Astro.props;
   }
 
   .doc-header__desc {
-    margin-top: var(--space-sm);
+    margin-top: var(--uz-space-sm);
     max-width: 680px;
-    font-size: var(--text-body-sm);
+    font-size: var(--uz-body-sm);
   }
 
   @media (max-width: 640px) {
     .doc-header {
-      margin-block: var(--space-lg) var(--space-md);
+      margin-block: var(--uz-space-lg) var(--uz-space-md);
     }
 
     .doc-header__title-row {
-      gap: var(--space-sm);
+      gap: var(--uz-space-sm);
     }
 
     .doc-header__icon {
