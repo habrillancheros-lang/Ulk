@@ -1,0 +1,21 @@
+{
+  "_comment": "RTK token compression hook for ulk — auto-installé en base depuis 2026-04-27. PreToolUse sur Bash : suggère 'rtk proxy <cmd>' pour les commandes verbose whitelistées (git, gh, npm test, pytest, cargo test, terraform plan, logs…). Source: github.com/rtk-ai/rtk (MIT). Install RTK: brew install rtk.",
+  "_install": "Auto-installé par ./install.sh (base). Pour merger manuellement, copier le bloc hooks ci-dessous dans ~/.claude/settings.json.",
+  "_requires": "python3 (parse JSON hook payload) + rtk binary (sinon le hook no-op gracieusement)",
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "_comment": "Hint Claude to wrap verbose commands with `rtk proxy` for token compression.",
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/rtk-compress.sh",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

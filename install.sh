@@ -741,6 +741,10 @@ cmd_install() {
     _enable_teams
   fi
 
+  # RTK token compression hook (base install — no flag, adopted 2026-04-27)
+  # Hook script no-ops if rtk binary isn't installed, so it's safe even before `brew install rtk`.
+  _enable_rtk_hook
+
   # Memory loop hooks
   if [ "$OPT_MEMORY" = true ]; then
     _enable_memory_loop

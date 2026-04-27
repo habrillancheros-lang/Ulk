@@ -35,7 +35,8 @@ Options et community skills : @.claude/rules/install-reference.md
 
 **Priority rule**: CLI available → use it (0 tokens). No CLI + MCP configured → use MCP. Neither → inform user.
 
-Key CLIs: `gh` (GitHub), `vercel` (deploy), `neonctl` (DB), `gws` (Google), `resend` (email).
+Key CLIs: `gh` (GitHub), `vercel` (deploy), `neonctl` (DB), `gws` (Google), `resend` (email), `rtk` (token compression).
+Token compression: `rtk` (rtk-ai/rtk, MIT) — adopté en base ulk depuis 2026-04-27. Pour les commandes verbose (`git status/log/diff`, `gh pr list/view`, `npm test`, `pytest`, `cargo test`, `terraform plan`, logs CI…), préférer `rtk proxy <cmd>` — gain -60 à -90% tokens. Hook PreToolUse `rtk-compress.sh` actif en base avec whitelist : suggère `rtk proxy` quand approprié. Install : `brew install rtk` · `curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh`. Stats : `rtk gain`.
 LLM-local: `apfel` **(optionnel, macOS 26+ Apple Silicon)** + `ollama gemma3:1b` **(optionnel, multiplateforme)** — délèguent les micro-tâches (classification, TODO/secrets, commit message) à un LLM local gratuit. apfel = fichiers courts (<4K tokens), ollama = diffs longs (128K ctx). Install : `brew install Arthur-Ficial/tap/apfel` · `brew install ollama && ollama pull gemma3:1b`. Protocole unifié : `framework/agents/_shared/local-llm-protocol.md`. Utilisé par godspeed (00) et 2b3 (08) uniquement ; fallback Claude si aucun.
 MCP-only: Figma, Linear (no viable CLI). Notion: CLI-first (`notion` via `brew install notion-cli` + `notion auth`) — fallback MCP. Protocole: `framework/agents/_shared/notion-protocol.md`.
 
