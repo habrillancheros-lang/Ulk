@@ -10,7 +10,7 @@ paths:
 ## Options install.sh
 
 ```bash
-./install.sh                              # Installation de base (inclut Figma + Swift + Flutter skills)
+./install.sh                              # Installation de base (Figma + Swift + Flutter skills + RTK CLI recommandée)
 ./install.sh --with-vps                   # + agents VPS
 ./install.sh --with-teams                 # + Agent Teams (expérimental)
 ./install.sh --with-figma-mcp             # + configurer le serveur MCP Figma automatiquement
@@ -27,6 +27,15 @@ paths:
 ./install.sh --with-caveman-skill         # + skill caveman-compress (compression CLAUDE.md -46% tokens, MIT)
 ./install.sh --dry-run                    # Simuler sans modifier
 ```
+
+## CLIs requises en base
+
+RTK (Rust Token Killer) — proxy CLI qui compresse la sortie des commandes verbose (-60 à -90% tokens). Adopté en base ulk depuis 2026-04-27 (priority `required` dans `framework/tools/cli-registry.json`).
+
+Install : `brew install rtk` (macOS) · `curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh` (Linux/macOS) · `cargo install --git https://github.com/rtk-ai/rtk` · binaires : github.com/rtk-ai/rtk/releases.
+Source : github.com/rtk-ai/rtk (MIT) · ⚠️ collision de nom avec `reachingforthejack/rtk` (Rust Type Kit) — vérifier avec `rtk --version`.
+Usage : `rtk proxy <cmd>` ou `<cmd> | rtk` pour les sorties volumineuses (npm test, gh pr list, terraform plan, logs CI). Stats : `rtk gain` · `rtk gain --history`.
+Hook PostToolUse de réécriture transparente : suivi (limites actuelles du protocole hooks Claude Code pour la modification d'output).
 
 ## Community Skills (bundlés par défaut)
 

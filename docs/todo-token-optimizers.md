@@ -31,7 +31,7 @@ prefixes:
 - [ ] #SPIKE-003 [P1] Spike Token Savior (2.10) — installer, indexer `framework/packages/core/`, comparer "lire fichier entier" vs "naviguer par symbole" sur 3 tâches type ; livrable : `docs/research/spike-token-savior.md` #tokens #spike #effort-M
 - [ ] #SPIKE-004 [P1] Spike Caveman Claude (2.1) — appliquer le system prompt à 2b3 (08) en mode checkpoint ; mesurer output tokens sur 5 checkpoints ; vérifier lisibilité PR comments générées #tokens #spike #effort-S
 - [ ] #SPIKE-005 [P2] Spike Code Review Graph (2.3) — indexer monorepo ulk avec Tree-sitter ; mesurer tokens sargeras avant/après ; comparer avec Token Savior #tokens #spike #effort-L
-- [ ] #SPIKE-006 [P2] Spike RTK (2.2) vs bash wrapper — implémenter wrapper bash naïf (`grep -v ^DEBUG | head -200 | dedup`) ; comparer avec RTK sur 3 commandes verbose (npm test, gh pr list, terraform plan) #tokens #spike #effort-S
+- [x] #SPIKE-006 [P2] Spike RTK (2.2) vs bash wrapper — ~~comparer avec wrapper bash naïf~~ tranché 2026-04-27 : RTK adopté en base sans spike (validation mainteneur, ROI évident vs maintenance d'un wrapper interne) #tokens #spike #effort-S <!--done:2026-04-27-->
 - [ ] #SPIKE-007 [P3] Bench Claude Token Optimizer (2.5) vs claude-md-improver — appliquer aux mêmes 3 CLAUDE.md ; valider décision reject ou réviser #tokens #spike #effort-S
 
 ### Phase 2 — Intégration P0
@@ -55,7 +55,7 @@ prefixes:
 
 - [ ] #INTG-012 [P2] MCP Code Review Graph (optionnel) — flag `--with-code-graph` ; doc d'install Tree-sitter + indexation initiale ; benchmark inclus dans la doc #tokens #mcp #effort-L
 - [ ] #INTG-013 [P2] Agent `code-graph` (numéro 61) — `framework/agents/audit/code-graph.md` ; navigateur AST monorepo ; invocable par sargeras et ed209 pour audits ciblés #tokens #agent #effort-L
-- [ ] #INTG-014 [P2] Décision RTK — basée sur SPIKE-006 ; si retenu : flag `--with-rtk` + hook PostToolUse ; sinon : intégrer wrapper bash dans `framework/tools/log-compressor.sh` #tokens #hooks #effort-S
+- [x] #INTG-014 [P2] Décision RTK — RTK retenu : ajouté à `cli-registry.json` priority `required`, doc d'install dans `install-reference.md`, agents invoquent `rtk proxy <cmd>` pour les commandes verbose ; hook PostToolUse de réécriture transparente : suivi (limites du protocole hooks Claude Code actuel) #tokens #hooks #effort-S <!--done:2026-04-27-->
 
 ### Phase 5 — Documentation & métriques
 
@@ -70,7 +70,7 @@ prefixes:
 - [ ] #TOK-001 [P0] Décision : Token Savior **vs** Code Review Graph — un seul agent ou complémentaires ? Décider après SPIKE-003 et SPIKE-005 #tokens #decision #effort-XS
 - [ ] #TOK-002 [P0] Décision : TTL par défaut cache MCP — suggestion 5 min lecture, 0 écriture ; valider sur SPIKE-002 #tokens #decision #effort-XS
 - [ ] #TOK-003 [P1] Décision : Caveman mode — invocation par flag frontmatter, skill globale, ou les deux ? #tokens #decision #effort-XS
-- [ ] #TOK-004 [P2] Décision : Spike RTK — lancer avant ou après benchmark bash wrapper ? (voir SPIKE-006) #tokens #decision #effort-XS
+- [x] #TOK-004 [P2] Décision : Spike RTK — caduc, RTK adopté en base le 2026-04-27 sans spike préalable (validation mainteneur) #tokens #decision #effort-XS <!--done:2026-04-27-->
 - [ ] #TOK-005 [P2] Décision : politique licences — exclure AGPL ; documenter dans `framework/agents/_shared/token-optimizers-protocol.md` #tokens #decision #effort-XS
 
 ## Todo
@@ -79,4 +79,6 @@ prefixes:
 
 ## Done
 
-> Aucune tâche complétée — initialisation 2026-04-26.
+- [x] #SPIKE-006 [P2] Spike RTK vs bash wrapper — RTK adopté sans spike (mainteneur) <!--done:2026-04-27-->
+- [x] #INTG-014 [P2] Décision RTK — adopté en base : `cli-registry.json` priority `required` + `rtk proxy <cmd>` <!--done:2026-04-27-->
+- [x] #TOK-004 [P2] Décision Spike RTK — caduc <!--done:2026-04-27-->

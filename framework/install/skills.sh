@@ -305,6 +305,74 @@ PY
   fi
 }
 
+_enable_rtk_hook() {
+  local hook_src="$SCRIPT_DIR/framework/tools/hooks/rtk-compress.sh"
+  local hook_dst="$CLAUDE_DIR/hooks/rtk-compress.sh"
+  local hooks_json="$SCRIPT_DIR/.claude/hooks-examples/rtk.json"
+  local settings="$CLAUDE_DIR/settings.json"
+
+  if [ ! -f "$hook_src" ]; then
+    _step_warn "RTK hook" "framework/tools/hooks/rtk-compress.sh introuvable"
+    return
+  fi
+  if ! command -v python3 >/dev/null 2>&1; then
+    _step_warn "RTK hook" "python3 requis — non installé"
+    return
+  fi
+
+  run mkdir -p "$CLAUDE_DIR/hooks"
+  run cp "$hook_src" "$hook_dst"
+  run chmod +x "$hook_dst"
+
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] merge rtk-compress hook into settings.json${NC}\n" >&2
+    _step_ok "RTK hook" "PreToolUse Bash → rtk proxy hint (whitelist)"
+    return
+  fi
+
+  _backup_config "$settings"
+  python3 - "$hooks_json" "$settings" <<'PY'
+import json, sys, os
+
+hooks_path, settings_path = sys.argv[1], sys.argv[2]
+hooks_data = json.load(open(hooks_path)).get("hooks", {})
+settings = json.load(open(settings_path)) if os.path.exists(settings_path) else {}
+
+existing_hooks = settings.get("hooks", {})
+for event, handlers in hooks_data.items():
+    if event not in existing_hooks:
+        existing_hooks[event] = []
+    for h in handlers:
+        merged = []
+        for hook in h.get("hooks", []):
+            cmd = hook.get("command", "")
+            exists = any(
+                cmd == hk.get("command", "")
+                for existing_h in existing_hooks[event]
+                for hk in existing_h.get("hooks", [])
+            )
+            if not exists:
+                merged.append(hook)
+        if merged:
+            existing_entry = next(
+                (e for e in existing_hooks[event] if e.get("matcher") == h.get("matcher")),
+                None,
+            )
+            if existing_entry:
+                existing_entry.setdefault("hooks", []).extend(merged)
+            else:
+                existing_hooks[event].append({"matcher": h.get("matcher", "*"), "hooks": merged})
+
+settings["hooks"] = existing_hooks
+json.dump(settings, open(settings_path, "w"), indent=2)
+PY
+  if command -v rtk >/dev/null 2>&1; then
+    _step_ok "RTK hook" "PreToolUse Bash actif (whitelist) — rtk binaire détecté"
+  else
+    _step_ok "RTK hook" "installé — rtk binaire absent, hook no-op (brew install rtk pour activer)"
+  fi
+}
+
 _enable_xavier_hook() {
   local src="$SCRIPT_DIR/.claude/hooks-examples/xavier-session-check.json"
   local settings="$CLAUDE_DIR/settings.json"

@@ -443,20 +443,24 @@
       "command": "rtk",
       "check": "rtk --version",
       "install": {
-        "note": "Proxy CLI transparent — réécrit automatiquement les commandes via le hook Claude Code pour économiser 60-90% de tokens. Vérifier la documentation interne. ⚠️ Collision de nom avec reachingforthejack/rtk (Rust Type Kit) : vérifier avec `rtk gain`."
+        "macos": "brew install rtk",
+        "linux": "curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh",
+        "cargo": "cargo install --git https://github.com/rtk-ai/rtk",
+        "note": "Proxy CLI qui compresse la sortie des commandes verbose (-60 à -90% tokens). Source: github.com/rtk-ai/rtk (MIT). Adopté en base ulk depuis 2026-04-27. ⚠️ Collision de nom avec reachingforthejack/rtk (Rust Type Kit) : vérifier avec `rtk --version` (doit afficher rtk-ai/rtk)."
       },
       "replaces_mcp": null,
       "required_by": [
-        "install.sh hook",
-        "all agents (transparent)"
+        "all agents (verbose commands)"
       ],
-      "priority": "recommended",
+      "priority": "required",
       "category": "dev-tools",
       "examples": [
+        "rtk proxy git status",
+        "rtk proxy gh pr list",
+        "npm test | rtk",
         "rtk gain",
         "rtk gain --history",
-        "rtk discover",
-        "rtk proxy git status"
+        "rtk discover"
       ]
     },
     {

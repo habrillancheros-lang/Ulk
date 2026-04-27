@@ -68,12 +68,12 @@ Les sessions Claude Code dérivent en consommation de tokens via plusieurs canau
 ### 2.2 RTK (Rust Token Killer)
 
 - **Quoi** : binaire Rust qui compresse la sortie terminal avant qu'elle n'atteigne le contexte Claude.
-- **Mécanisme** : pipe shell (`cmd | rtk`) — strip de couleurs, dédup lignes, troncature intelligente.
+- **Mécanisme** : proxy CLI (`rtk proxy <cmd>`) ou pipe shell (`cmd | rtk`) — strip de couleurs, dédup lignes, troncature intelligente, regroupement.
 - **Gain annoncé** : -60 à -90% par session.
 - **Recouvrement ulk** : **fort** avec `Context Mode` (SQLite) et la règle CLI-first.
 - **Risque** : binaire externe = dépendance install supplémentaire, perte d'info sur logs structurés (JSON).
-- **Reco initiale** : **observe** → benchmark dans un spike d'1 jour, comparer avec un wrapper bash simple (`grep -v` + `head`).
-- **Forme dans ulk** : si retenu, hook PostToolUse Bash + flag `--with-rtk` à `install.sh`.
+- **Décision (2026-04-27)** : **adopt** — validé par mainteneur (izo). Inclus dans l'install de base ulk (priority `required` dans `cli-registry.json`).
+- **Forme dans ulk** : recommandé dans `cli-registry.json` (install via `brew install rtk` ou `curl … | sh`). Invocation par les agents via `rtk proxy <cmd>` pour les commandes verbose. Hook PostToolUse de réécriture transparente : à concevoir en suivi (limites actuelles du protocole hooks Claude Code pour la modification d'output).
 
 ### 2.3 Code Review Graph
 
@@ -164,7 +164,7 @@ Les sessions Claude Code dérivent en consommation de tokens via plusieurs canau
 | 2.6 | Ghost Tokens | **adapt** | Extension `/context-audit` | P1 |
 | 2.9 | Claude Token Efficient | **adapt** | Update CLAUDE.md + base-rules | P1 |
 | 2.3 | Code Review Graph | **adapt** | MCP optionnel + agent dédié | P2 |
-| 2.2 | RTK | **observe** | Spike 1 jour vs bash wrapper | P2 |
+| 2.2 | RTK | **adopt** (2026-04-27) | CLI required dans registry · invocation `rtk proxy <cmd>` | P1 |
 | 2.8 | Claude Context (Zilliz) | **observe** | Doc guide large-codebase | P3 |
 | 2.5 | Claude Token Optimizer | **reject (doublon)** | Benchmark vs claude-md-improver | — |
 
@@ -200,7 +200,7 @@ Livrables :
 ### Phase 4 — Intégration P2
 
 - MCP Code Review Graph (optionnel) + agent `code-graph` (numéro 61)
-- Décision finale RTK vs bash wrapper
+- ~~Décision finale RTK vs bash wrapper~~ — tranché 2026-04-27 : RTK adopté (cf. §2.2)
 
 ### Phase 5 — Documentation
 
@@ -246,6 +246,6 @@ Livrables :
 1. Token Savior **vs** Code Review Graph : un seul agent navigateur ou les deux complémentaires ?
 2. Cache MCP : TTL par défaut (suggestion : 5 min lecture, 0 écriture) ?
 3. Caveman mode : invocation par flag agent ou skill globale ?
-4. Spike RTK : avant ou après benchmark bash wrapper ?
+4. ~~Spike RTK : avant ou après benchmark bash wrapper ?~~ — tranché 2026-04-27 : RTK adopté en base sans spike préalable (validation mainteneur).
 
 > Décisions à trancher en revue de spec avec mainteneur (izo) avant Phase 1.
