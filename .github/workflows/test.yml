@@ -63,7 +63,13 @@ jobs:
         run: node --test framework/tests/cheatheet.test.mjs
 
       - name: Test tools/check-tools.py
-        run: python3 framework/tools/check-tools.py framework/tools/cli-registry.json --no-color
+        # Script exits 0 (all essentials present) or 1 (some essentials missing).
+        # On a fresh CI runner, Claude Code CLI is missing → exit 1 is expected.
+        # We just check the script runs without crashing (no syntax / import error).
+        run: |
+          python3 framework/tools/check-tools.py framework/tools/cli-registry.json --no-color
+          rc=$?
+          test $rc -eq 0 -o $rc -eq 1
 
   test-shell:
     runs-on: ubuntu-latest
