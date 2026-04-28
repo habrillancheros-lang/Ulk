@@ -13,6 +13,12 @@ extends:
   - _shared/cli-tools-protocol.md
   - _shared/agent-teams.md
   - _shared/memory-protocol.md
+  - _shared/context-manifest-protocol.md
+context_budget: 16000
+loads_mcps: linear, notion, figma
+loads_files: docs/spec.md, docs/todo.md, CLAUDE.md
+mcp_cap_strategy: summarize
+mcp_cap_threshold: 4000
 ---
 
 # Bruce - Point d'Entrée & Product Manager ulk

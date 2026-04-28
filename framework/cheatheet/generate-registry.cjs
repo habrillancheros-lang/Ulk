@@ -108,6 +108,13 @@ function buildRegistry() {
 
     if (!fm.name) continue; // Skip files without frontmatter name
 
+    const csvList = (val) => val ? val.split(/\s*,\s*/).filter(Boolean) : [];
+    const intOrNull = (val) => {
+      if (val == null || val === '') return null;
+      const n = parseInt(String(val), 10);
+      return Number.isFinite(n) ? n : null;
+    };
+
     agents.push({
       name: fm.name,
       file: `agents/${relPath}`,
@@ -127,6 +134,13 @@ function buildRegistry() {
       outputs: fm.outputs || null,
       stack: fm.stack || null,
       cost: fm.cost || null,
+      // Context manifest (ULK-CM1, _shared/context-manifest-protocol.md)
+      context_budget: intOrNull(fm.context_budget),
+      loads_skills: csvList(fm.loads_skills),
+      loads_mcps: csvList(fm.loads_mcps),
+      loads_files: csvList(fm.loads_files),
+      mcp_cap_strategy: fm.mcp_cap_strategy || null,
+      mcp_cap_threshold: intOrNull(fm.mcp_cap_threshold),
     });
   }
 

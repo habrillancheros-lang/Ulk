@@ -106,6 +106,27 @@ Référence canonique : `framework/agents/_shared/context-hygiene-protocol.md` �
 
 Audit : agent `gandalf` (34, vérifie les 4 règles) · skill `/context-audit` (score 0-100)
 
+## Context Manifest (ULK-CM1)
+
+Frontmatter étendu permettant à chaque agent de **déclarer son budget de contexte** + ses dépendances chargées (skills, MCPs, fichiers projet) + sa stratégie de capping MCP. Bruce calcule la somme avant routing pour prévenir le context rot et alerter sur les invocations coûteuses.
+
+```yaml
+context_budget: 12000
+loads_skills: skill1, skill2
+loads_mcps: github, linear
+loads_files: docs/spec.md, docs/todo.md
+mcp_cap_strategy: truncate | summarize | paginate | none
+mcp_cap_threshold: 4000
+```
+
+Spec : `framework/agents/_shared/context-manifest-protocol.md`
+Outil : `framework/tools/mcp-budget-check.sh` (mesure + cap d'une sortie verbose, fallback `apfel`/`ollama`)
+Pilotes : `bruce` (25), `sargeras` (45), `task-runner` (04). Propagation progressive aux 69 agents.
+
+## Détection commits hors-ulk (Godspeed phase 1.6)
+
+Godspeed (00) scanne la fenêtre `[dernier checkpoint .. HEAD]` et flagge les commits faits **sans passer par ulk** (Claude Code mobile, dictée vocale, edits IDE manuels, copilotes tiers). Heuristique multi-signaux : absence de trailer `claude.ai/code`, auteur ≠ session, style hors convention, absence dans `.ulk-reports/accountability.jsonl`. Bruce route ensuite vers `doc-mason` (mise en forme) et `chronicler` (archivage) — agents livrés sur la branche `feat/doc-flow`.
+
 ## Plugins Officiels Anthropic (intégrés)
 
 Principe : **ne pas réinventer** — déléguer aux plugins officiels quand ils couvrent le besoin.

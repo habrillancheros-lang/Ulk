@@ -12,6 +12,11 @@ extends:
   - _shared/context-protocol.md
   - _shared/cli-tools-protocol.md
   - _shared/memory-protocol.md
+  - _shared/context-manifest-protocol.md
+context_budget: 10000
+loads_files: docs/todo.md, docs/spec.md
+mcp_cap_strategy: truncate
+mcp_cap_threshold: 4000
 ---
 
 # Agent Task Runner
