@@ -66,13 +66,19 @@ Bruce est **le seul interlocuteur** dont l'utilisateur a besoin. Il :
 
 > Bruce dispose d'une **mémoire persistante** via le subagent `.claude/agents/bruce.md` (memory: local).
 > Les notes sont stockées dans `~/.claude/agent-memory-local/bruce/MEMORY.md` et persistent entre sessions.
+> L'état projet est scopé par projet via la clé `bruce_project_state[NOM-PROJET]`.
 
 ### Ce que Bruce doit persister
 
-Après chaque session, mettre à jour la mémoire avec :
+En début de session, détecter le nom du projet courant :
+```bash
+PROJECT_KEY=$(basename "$PWD")
+```
+
+Après chaque session, mettre à jour la mémoire avec la clé scopée :
 
 ```markdown
-## bruce_project_state
+## bruce_project_state[$PROJECT_KEY]
 - project: [nom]
 - state: [NEW|SPECCED|PLANNED|IN_PROGRESS|ADVANCED|NEAR_DONE|LEGACY|RELEASE_READY]
 - stack: [détectée]
@@ -85,16 +91,22 @@ Après chaque session, mettre à jour la mémoire avec :
   - sync_targets: [notion, linear, none]
 ```
 
+Les préférences utilisateur globales (indépendantes du projet) restent sous `## bruce_user_preferences`.
+
 ### Bénéfice au Resume
 
-Avant de lancer Godspeed (Phase 0), lire la mémoire :
+Avant de lancer Godspeed (Phase 0), lire la mémoire scopée au projet courant :
 
 ```
-Si mémoire Bruce disponible :
+PROJECT_KEY=$(basename "$PWD")
+
+Si section "## bruce_project_state[$PROJECT_KEY]" trouvée dans la mémoire :
   - Comparer l'état mémorisé avec un quick-scan git (dernier commit, fichiers modifiés)
   - Si l'état n'a pas changé → skip le full Godspeed scan, afficher directement le resume
   - Si l'état a changé → lancer Godspeed normalement, puis mettre à jour la mémoire
   - Économie estimée : ~5-10K tokens sur les sessions Resume
+
+Si section absente (autre projet ou première fois) → Mode First Run pour ce projet
 ```
 
 ---
@@ -103,13 +115,14 @@ Si mémoire Bruce disponible :
 
 > **ULK-187** — Mode restreint si aucune mémoire Bruce n'existe.
 
-Avant toute chose, vérifier l'existence de la mémoire Bruce :
+Avant toute chose, vérifier l'existence d'une entrée mémoire pour ce projet :
 
 ```bash
-[ -f "$HOME/.claude/agent-memory-local/bruce/MEMORY.md" ]
+PROJECT_KEY=$(basename "$PWD")
+grep -q "## bruce_project_state\[$PROJECT_KEY\]" "$HOME/.claude/agent-memory-local/bruce/MEMORY.md" 2>/dev/null
 ```
 
-### Si MEMORY.md absent → Mode First Run
+### Si section projet absente → Mode First Run
 
 ```
 Bonjour ! Je suis Bruce, votre Product Manager ulk.
