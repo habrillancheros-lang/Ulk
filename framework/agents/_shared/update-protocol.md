@@ -262,3 +262,30 @@ fi
 ```
 
 Cela évite les commits inutiles et réduit le bruit dans l'historique git.
+
+---
+
+## Décision : docs/todo.md vs TodoWrite/TaskCreate natif (ULK-211)
+
+> Évaluation CC 2.1.16 — `TaskCreate` introduit les dépendances. Verdict : **pas de migration**.
+
+`docs/todo.md` reste la source de vérité. `TodoWrite`/`TaskCreate` (CC natif) est session-only et ne peut pas remplacer un Kanban Obsidian persistant dans git.
+
+| Dimension | `docs/todo.md` | `TodoWrite` / `TaskCreate` |
+|-----------|---------------|---------------------------|
+| Persistance | Permanente (git) | Session-only |
+| Format | Kanban P0/P1, efforts, tags | Liste plate |
+| Historique | `git log` | Aucun |
+| Intégration | Notion/Linear (brigitte) | Barre d'état CC uniquement |
+| Dépendances | Tags manuels | `TaskCreate` supporte les deps |
+
+### Usage hybride (recommandé)
+
+Les agents qui exécutent plusieurs étapes séquentielles (task-runner, 2b3) **peuvent** utiliser `TaskCreate`/`TaskUpdate` pour afficher leur progression dans la barre CC — sans remplacer `docs/todo.md` :
+
+```
+TaskCreate → tracking intra-session (visibilité temps réel dans CC)
+docs/todo.md → source de vérité projet (persistance, historique, Kanban)
+```
+
+Ce pattern est opt-in — les agents qui ne l'ont pas adoptent ne sont pas pénalisés.
