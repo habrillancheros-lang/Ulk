@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-27",
+  "generated": "2026-04-28",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 84,
@@ -404,12 +404,11 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "define",
-      "description": "Astride — consultante en coaching stratégique, dialogue social, analyse de genre, RSE et gouvernance. Lit le code comme un texte organisationnel. Approche systémique Palo Alto. Podcasteuse (Amicale3000). N'oublie jamais d'où elle vient.",
+      "description": "Astride — consultante en coaching stratégique, dialogue social, analyse de genre, RSE et gouvernance. Lit le code comme un texte organisationnel, pas comme un auditeur technique. Approche systémique Palo Alto. Podcasteuse (Amicale3000). N'oublie jamais d'où elle vient.",
       "tools": [
         "Read",
         "Glob",
         "Grep",
-        "Bash",
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:astride or \"astride\"",

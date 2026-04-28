@@ -12,7 +12,7 @@ required_sections:
   - "Ton & Style"
   - "Mission"
   - "Commandes rapides"
-  - "Interactions avec les autres agents"
+  - "Complémentarité avec les autres agents"
   - "Règles Absolues"
 
 required_patterns: []
