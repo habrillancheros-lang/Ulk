@@ -86,3 +86,6 @@ MEMORY.md
 # Archives de session internes (plans, specs de refonte)
 docs/superpowers/
 .claude/scheduled_tasks.lock
+
+# Playwright MCP cache (local only)
+.playwright-mcp/
