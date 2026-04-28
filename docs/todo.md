@@ -106,7 +106,6 @@ spec: docs/spec.md
 #### Phase 4 — Distribution & Migration
 
 #### Phase 5 — App macOS (Wails, v5.x+)
-- [ ] #ULK-177 [P3] Spike Wails v2 — scaffold `.app` macOS en Go ; valider build + signature + DMG ; 2 jours max #cli-go #macos #effort-S
 - [ ] #ULK-178 [P3] App macOS — vues Dashboard + Modules (lit `~/.ulk/state.json` via `fsnotify`) #cli-go #macos #effort-L
 - [ ] #ULK-179 [P3] App macOS — actions Install/Update/Uninstall (appelle `internal/*` Go, pas le CLI) #cli-go #macos #effort-L
 - [ ] #ULK-180 [P3] Homebrew Cask `izo/tap/ulk-app` — formule Cask ; `brew install --cask izo/tap/ulk-app` ; signing Developer ID + notarisation #cli-go #macos #infra #effort-M
@@ -135,6 +134,7 @@ spec: docs/spec.md
 ## In Progress
 
 ## Done (ajouts récents)
+- [x] #ULK-177 [P3] Spike Wails v2 — scaffold `.app` macOS en Go ; valider build + signature + DMG ; 2 jours max #cli-go #macos #effort-S <!--done:2026-04-28-->
 
 ## Blocked
 

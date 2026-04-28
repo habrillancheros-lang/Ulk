@@ -40,8 +40,13 @@ __pycache__/
 
 # Build artifacts
 dist/
-build/
+site/build/
+site/.astro/
+packages/core/build/
+packages/status-board/build/
+framework/cli/app/build/bin/
 framework/packages/core/coverage/
+packages/core/coverage/
 
 # Environment variables
 .env
