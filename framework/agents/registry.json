@@ -1,8 +1,8 @@
 {
-  "generated": "2026-04-29",
+  "generated": "2026-04-28",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 84,
+  "count": 83,
   "agents": [
     {
       "name": "blackemperor",
@@ -404,11 +404,12 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "define",
-      "description": "Astride — consultante en coaching stratégique, dialogue social, analyse de genre, RSE et gouvernance. Lit le code comme un texte organisationnel, pas comme un auditeur technique. Approche systémique Palo Alto. Podcasteuse (Amicale3000). N'oublie jamais d'où elle vient.",
+      "description": "Astride — consultante en coaching stratégique, dialogue social, analyse de genre, RSE et gouvernance. Lit le code comme un texte organisationnel. Approche systémique Palo Alto. Podcasteuse (Amicale3000). N'oublie jamais d'où elle vient.",
       "tools": [
         "Read",
         "Glob",
         "Grep",
+        "Bash",
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:astride or \"astride\"",
@@ -489,36 +490,12 @@
       "cost": null
     },
     {
-      "name": "frodo",
-      "file": "agents/audit/62-frodo.md",
-      "category": "audit",
-      "model": "opus",
-      "phase": "review",
-      "description": "Audit générationnel d'un projet tech. Évalue l'adéquation à 5 cohortes (Boomers, Gen X, Millennials, Gen Z, Gen Alpha) sur 5 dimensions (UI patterns, interaction, accessibilité, densité contenu, trust signals). Combine audit du code source (statique) et de l'expérience rendue (dynamique). Produit un rapport markdown + un JSON validé contre schéma. Sources NN/g, Pew, Baymard, WebAIM, WCAG, CNIL. Utiliser quand on demande un audit générationnel, une analyse d'audience, une évaluation cross-génération, ou pour savoir quelle génération un produit cible réellement.",
-      "tools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "WebFetch",
-        "Bash",
-        "Write",
-        "Task",
-        "AskUserQuestionTool"
-      ],
-      "invocation": "/ulk:frodo or \"frodo\" or \"audit générationnel\" or \"generational audit\" or \"audit cohorte\" or \"audit audience\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null
-    },
-    {
       "name": "killbill",
       "file": "agents/audit/56-killbill.md",
       "category": "audit",
       "model": "opus",
       "phase": "ship",
-      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux. Mode accountability : correlation des commandes couteuses avec les sessions (lit le journal accountability livre par PR #104, .ulk-reports/accountability.jsonl). Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\" ou \"budget\" ou \"accountability\".",
+      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux. Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\" ou \"budget\".",
       "tools": [
         "Read",
         "Glob",
@@ -529,7 +506,7 @@
         "AskUserQuestionTool",
         "Task"
       ],
-      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\" or \"budget\" or \"api-budget\" or \"accountability\" or \"cost-correlate\"",
+      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\" or \"budget\" or \"api-budget\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

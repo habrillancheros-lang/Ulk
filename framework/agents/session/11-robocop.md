@@ -5,10 +5,12 @@ description: Detective and fixer for all types of errors - runtime, compilation,
 tools: View, Read, Grep, Glob, Bash, Write, Edit, MultiEdit, AskUserQuestionTool, Task
 model: opus
 phase: review
+isolation: worktree
 invocation: /ulk:robocop or "robocop"
 extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
+  - _shared/worktree-protocol.md
 ---
 
 # Robocop - Error Hunter & Fixer
