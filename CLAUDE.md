@@ -27,6 +27,7 @@ node framework/cheatheet/generate-commands.cjs     # Regenerate commands/ from a
 ./install.sh --verify                     # Vérifier l'installation
 ./install.sh --uninstall                  # Désinstaller
 ulk install --audit-only                  # Audit pré-install → .ulk-reports/audit-<ts>.json (sans écrire dans ~/.claude)
+./install.sh --with-statusline            # Statusline ulk (cwd · modèle · ctx% · P0 Kanban · git hash)
 ```
 
 Options et community skills : @.claude/rules/install-reference.md

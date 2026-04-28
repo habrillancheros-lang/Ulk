@@ -85,6 +85,7 @@ OPT_STITCH_MCP=false
 OPT_CAVEMAN=false
 OPT_CLI_TELEMETRY=false
 OPT_ACCOUNTABILITY=false
+OPT_STATUSLINE=false
 OPT_CWB_APP_ICON=false
 OPT_LOGO_GENERATOR=false
 OPT_DRY=false
@@ -112,6 +113,7 @@ while [ $# -gt 0 ]; do
     --with-logo-generator-skill) OPT_LOGO_GENERATOR=true ;;
     --with-cli-telemetry)        OPT_CLI_TELEMETRY=true ;;
     --with-accountability)       OPT_ACCOUNTABILITY=true ;;
+    --with-statusline)           OPT_STATUSLINE=true ;;
     --profile)
       shift
       case "${1:-full}" in
@@ -236,6 +238,7 @@ cmd_help() {
   printf "    ${C}--with-xavier-hook${NC}       Install Xavier context check hook (SessionStart, 0 Claude tokens)\n"
   printf "    ${C}--with-cli-telemetry${NC}     Track CLI usage via PostToolUse hook → ./tools/cli-report.sh\n"
   printf "    ${C}--with-accountability${NC}    Audit trail hook (Edit/Write/Bash → .ulk-reports/accountability.jsonl)\n"
+  printf "    ${C}--with-statusline${NC}        Install ulk statusline (cwd · modèle · ctx%% · P0 Kanban · git)\n"
   printf "    ${C}--with-cwb-app-icon${NC}      Install cwb-app-icon skill (SnapAI → native AppIcon, requires OpenAI key)\n"
   printf "    ${C}--with-hue-skill${NC}         Install Hue design language generator (dominikmartn, MIT)\n"
   printf "    ${C}--with-logo-generator-skill${NC} Install logo generator (op7418 — Gemini API, requires GEMINI_API_KEY)\n"
@@ -775,6 +778,11 @@ cmd_install() {
     _enable_accountability
   fi
 
+  # ULK statusline
+  if [ "$OPT_STATUSLINE" = true ]; then
+    _enable_statusline
+  fi
+
   # Write version + source
   run sh -c "printf '%s' '$VERSION' > '$ULK_DIR/.version'"
   run sh -c "printf 'https://github.com/%s' '$REPO' > '$ULK_DIR/.source'"
@@ -804,6 +812,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_XAVIER" = true ] && echo "✓|Xavier hook|SessionStart context check" || echo "○|Xavier hook|--with-xavier-hook")"
     tbl="$tbl"$'\n'"$([ "$OPT_CLI_TELEMETRY" = true ] && echo "✓|CLI telemetry|hook installé → ./tools/cli-report.sh" || echo "○|CLI telemetry|--with-cli-telemetry")"
     tbl="$tbl"$'\n'"$([ "$OPT_ACCOUNTABILITY" = true ] && echo "✓|Accountability|audit trail → .ulk-reports/accountability.jsonl" || echo "○|Accountability|--with-accountability")"
+    tbl="$tbl"$'\n'"$([ "$OPT_STATUSLINE" = true ] && echo "✓|Statusline|cwd · modèle · ctx% · P0 · git" || echo "○|Statusline|--with-statusline")"
     tbl="$tbl"$'\n'"$([ "$OPT_CWB_APP_ICON" = true ] && echo "✓|cwb-app-icon|SnapAI → native AppIcon (iOS/macOS)" || echo "○|cwb-app-icon|--with-cwb-app-icon")"
     local _apfel_v="" _ollama_v=""
     _apfel_v="$(command -v apfel >/dev/null 2>&1 && apfel --version 2>/dev/null || true)"
@@ -847,6 +856,7 @@ cmd_install() {
     [ "$OPT_XAVIER" = true ] && printf "  ${OK}  Xavier hook     SessionStart context check\n" || printf "  ${WARN}  Xavier hook     ${D}--with-xavier-hook${NC}\n"
     [ "$OPT_CLI_TELEMETRY" = true ] && printf "  ${OK}  CLI telemetry   hook installé → ./tools/cli-report.sh\n" || printf "  ${WARN}  CLI telemetry   ${D}--with-cli-telemetry${NC}\n"
     [ "$OPT_ACCOUNTABILITY" = true ] && printf "  ${OK}  Accountability  audit trail → .ulk-reports/accountability.jsonl\n" || printf "  ${WARN}  Accountability  ${D}--with-accountability${NC}\n"
+    [ "$OPT_STATUSLINE" = true ] && printf "  ${OK}  Statusline      ulk statusline installée\n" || printf "  ${WARN}  Statusline      ${D}--with-statusline${NC}\n"
     [ "$OPT_CWB_APP_ICON" = true ] && printf "  ${OK}  cwb-app-icon    SnapAI → native AppIcon (iOS/macOS)\n" || printf "  ${WARN}  cwb-app-icon    ${D}--with-cwb-app-icon${NC}\n"
     [ "$OPT_LOGO_GENERATOR" = true ] && printf "  ${OK}  logo-generator  SVG+PNG logos via Gemini API\n" || printf "  ${WARN}  logo-generator  ${D}--with-logo-generator-skill${NC}\n"
     if command -v apfel >/dev/null 2>&1 || command -v ollama >/dev/null 2>&1; then

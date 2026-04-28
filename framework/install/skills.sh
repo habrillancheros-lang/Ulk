@@ -477,3 +477,40 @@ PY
     _step_warn "Xavier hook" "python3 absent — merge manuel requis dans ~/.claude/hooks/"
   fi
 }
+
+_enable_statusline() {
+  local src="$SCRIPT_DIR/framework/tools/statusline.sh"
+  local dst="$CLAUDE_DIR/statusline-command.sh"
+  local settings="$CLAUDE_DIR/settings.json"
+
+  if [ ! -f "$src" ]; then
+    _step_warn "Statusline" "framework/tools/statusline.sh introuvable"
+    return
+  fi
+
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] cp statusline.sh → %s${NC}\n" "$dst" >&2
+    return
+  fi
+
+  # Backup existing script if present
+  [ -f "$dst" ] && run cp "$dst" "${dst}.bak.$(date +%Y%m%d-%H%M%S)"
+
+  run cp "$src" "$dst"
+  run chmod +x "$dst"
+
+  # Add statusLine to settings.json if missing
+  if command -v python3 >/dev/null 2>&1 && [ -f "$settings" ]; then
+    _backup_config "$settings"
+    python3 - "$settings" "$dst" <<'PY'
+import json, sys, os
+settings_path, dst = sys.argv[1], sys.argv[2]
+settings = json.load(open(settings_path)) if os.path.exists(settings_path) else {}
+if "statusLine" not in settings:
+    settings["statusLine"] = {"type": "command", "command": f"bash {dst}"}
+    json.dump(settings, open(settings_path, "w"), indent=2)
+PY
+  fi
+
+  _step_ok "Statusline" "ulk statusline → ~/.claude/statusline-command.sh (cwd · modèle · ctx% · P0 · git)"
+}
