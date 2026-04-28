@@ -74,8 +74,6 @@ spec: docs/spec.md
 
 ### Site — Chantiers DA (audit Agathe, 2026-04-27)
 
-- [x] #ULK-200 [P2] Nettoyage aliases `--nd-*` dans global.css + pages .astro — auditer toutes les occurrences `--nd-` hors `tokens.css` et remplacer par leurs équivalents `--uz-*` ; supprimer le bloc backward-compat de `tokens.css` une fois migration complète #site #design-system #effort-M <!--done:2026-04-27-->
-- [x] #ULK-201 [P2] Introduire `.u-h3` intermédiaire — Geist Mono 16px, weight 500, sans uppercase, sans tracking caps ; destiné aux sous-sections dans les pages docs longues ; documenter dans `tokens.css` #site #typographie #effort-S <!--done:2026-04-27-->
 
 ### Recherche Apple
 
@@ -121,30 +119,18 @@ spec: docs/spec.md
 
 #### Phase B — Budget tokens API Claude
 
-- [x] #ULK-184 [P1] Hook PreToolUse token estimator — `.claude/hooks-examples/estimate-tokens.sh` + `token-estimator.json` ; PreToolUse matcher=Task ; log JSONL (agent, tokens_est, tokens_input_est, tokens_output_est, timestamp) <!--done:2026-04-26-->
-- [x] #ULK-185 [P1] Mode `api-budget` killbill (56) — section + script Python inline ; top 5 agents, historique mensuel, coût $USD (Sonnet $3/$15 per 1M) ; invocation `killbill api-budget` ou `budget` <!--done:2026-04-26-->
-- [x] #ULK-186 [P2] Alerte coût pré-audit Bruce — Phase 5.1 : bash + python3 one-liner lit api-usage.jsonl, affiche "≈ Xk tokens (~$Y)" avant la liste des audits ; skip si fichier absent <!--done:2026-04-26-->
 
 #### Phase C — UX Starter Pack
 
-- [x] #ULK-187 [P1] Mode First Run Bruce — Phase -1 : détection MEMORY.md absent → mode restreint 5 agents (godspeed/shuri/task-runner/2b3/robocop) + message accueil ; `bruce unlock` → mode normal ; `first_run: false` persisté après checkpoint 2b3 <!--done:2026-04-26-->
-- [x] #ULK-188 [P1] Commandes verbes métier Bruce — table d'intentions : `budget`→killbill api-budget, `audit code`→vision (05), `audit security`→ed209 (52), `doc`→shuri mode=sync ; Commandes Rapides : 4 nouvelles entrées <!--done:2026-04-26-->
 
 
 ## Todo
 
 ### Qualité processus (audit Alex, 2026-04-27)
 
-- [x] #ULK-202 [P1] Règle golden test obligatoire dans `agents-authoring.md` — ajouter une ligne explicite : créer `framework/tests/agents/<name>.golden.md` au moment de la création de tout nouvel agent ; gap de processus confirmé (stark/agathe/mdr/alex absents) #quality #process #effort-XS <!--done:2026-04-27-->
-- [x] #ULK-203 [P1] Golden tests stark, agathe, mdr, alex — 4 fichiers `.golden.md` manquants pour les agents créés en avril 2026 ; couvrir assertions frontmatter + invocation + outputs attendus #quality #tests #effort-S <!--done:2026-04-27-->
-- [x] #ULK-204 [P2] Coverage TS vitest — ajouter `@vitest/coverage-v8` + flag `--coverage` dans `vitest run` ; intégrer le rapport dans le CI (`test.yml`) ; baseline actuelle inconnue #quality #tests #effort-XS <!--done:2026-04-27-->
 
 ### Site — Quick wins DA (audit Agathe, 2026-04-27)
 
-- [x] #ULK-196 [P2] Migration prose tokens — remplacer les 8 occurrences `--nd-*` dans la section `.prose` de `global.css` par leurs équivalents `--uz-*` (blockquote, hr, table, th, td) ; zéro risque visuel, les aliases pointent déjà vers --uz #site #design-system #effort-XS <!--done:2026-04-27-->
-- [x] #ULK-197 [P2] h1 mobile trop petit — `.u-h1` mobile passe de `var(--text-subheading)` (16px) à `var(--uz-heading)` (20px) dans le media query ≤640px de `global.css` ; le titre doit tenir son rôle d'ancrage #site #typographie #effort-XS <!--done:2026-04-27-->
-- [x] #ULK-198 [P3] Typo "sargeas" → "sargeras" dans `site/src/pages/index.astro` — Quick Start ligne `/ulk:sargeas audit` #site #contenu #effort-XS <!--done:2026-04-27-->
-- [x] #ULK-199 [P2] Contraste text-4 dark — vérifier tous les usages de `--uz-text-4` (#525252) sur fond `--uz-bg` dark (#0A0A0A) pour les éléments < 14px ; passer à `--uz-text-3` sur les cas < AA (ratio cible ≥ 4.5:1) #site #accessibilite #effort-XS <!--done:2026-04-27-->
 
 ## In Progress
 
@@ -153,7 +139,21 @@ spec: docs/spec.md
 ## Blocked
 
 
-## Done
+## Done- [x] #ULK-200 [P2] Nettoyage aliases `--nd-*` dans global.css + pages .astro — auditer toutes les occurrences `--nd-` hors `tokens.css` et remplacer par leurs équivalents `--uz-*` ; supprimer le bloc backward-compat de `tokens.css` une fois migration complète #site #design-system #effort-M <!--done:2026-04-27-->
+- [x] #ULK-201 [P2] Introduire `.u-h3` intermédiaire — Geist Mono 16px, weight 500, sans uppercase, sans tracking caps ; destiné aux sous-sections dans les pages docs longues ; documenter dans `tokens.css` #site #typographie #effort-S <!--done:2026-04-27-->
+- [x] #ULK-184 [P1] Hook PreToolUse token estimator — `.claude/hooks-examples/estimate-tokens.sh` + `token-estimator.json` ; PreToolUse matcher=Task ; log JSONL (agent, tokens_est, tokens_input_est, tokens_output_est, timestamp) <!--done:2026-04-26-->
+- [x] #ULK-185 [P1] Mode `api-budget` killbill (56) — section + script Python inline ; top 5 agents, historique mensuel, coût $USD (Sonnet $3/$15 per 1M) ; invocation `killbill api-budget` ou `budget` <!--done:2026-04-26-->
+- [x] #ULK-186 [P2] Alerte coût pré-audit Bruce — Phase 5.1 : bash + python3 one-liner lit api-usage.jsonl, affiche "≈ Xk tokens (~$Y)" avant la liste des audits ; skip si fichier absent <!--done:2026-04-26-->
+- [x] #ULK-187 [P1] Mode First Run Bruce — Phase -1 : détection MEMORY.md absent → mode restreint 5 agents (godspeed/shuri/task-runner/2b3/robocop) + message accueil ; `bruce unlock` → mode normal ; `first_run: false` persisté après checkpoint 2b3 <!--done:2026-04-26-->
+- [x] #ULK-188 [P1] Commandes verbes métier Bruce — table d'intentions : `budget`→killbill api-budget, `audit code`→vision (05), `audit security`→ed209 (52), `doc`→shuri mode=sync ; Commandes Rapides : 4 nouvelles entrées <!--done:2026-04-26-->
+- [x] #ULK-202 [P1] Règle golden test obligatoire dans `agents-authoring.md` — ajouter une ligne explicite : créer `framework/tests/agents/<name>.golden.md` au moment de la création de tout nouvel agent ; gap de processus confirmé (stark/agathe/mdr/alex absents) #quality #process #effort-XS <!--done:2026-04-27-->
+- [x] #ULK-203 [P1] Golden tests stark, agathe, mdr, alex — 4 fichiers `.golden.md` manquants pour les agents créés en avril 2026 ; couvrir assertions frontmatter + invocation + outputs attendus #quality #tests #effort-S <!--done:2026-04-27-->
+- [x] #ULK-204 [P2] Coverage TS vitest — ajouter `@vitest/coverage-v8` + flag `--coverage` dans `vitest run` ; intégrer le rapport dans le CI (`test.yml`) ; baseline actuelle inconnue #quality #tests #effort-XS <!--done:2026-04-27-->
+- [x] #ULK-196 [P2] Migration prose tokens — remplacer les 8 occurrences `--nd-*` dans la section `.prose` de `global.css` par leurs équivalents `--uz-*` (blockquote, hr, table, th, td) ; zéro risque visuel, les aliases pointent déjà vers --uz #site #design-system #effort-XS <!--done:2026-04-27-->
+- [x] #ULK-197 [P2] h1 mobile trop petit — `.u-h1` mobile passe de `var(--text-subheading)` (16px) à `var(--uz-heading)` (20px) dans le media query ≤640px de `global.css` ; le titre doit tenir son rôle d'ancrage #site #typographie #effort-XS <!--done:2026-04-27-->
+- [x] #ULK-198 [P3] Typo "sargeas" → "sargeras" dans `site/src/pages/index.astro` — Quick Start ligne `/ulk:sargeas audit` #site #contenu #effort-XS <!--done:2026-04-27-->
+- [x] #ULK-199 [P2] Contraste text-4 dark — vérifier tous les usages de `--uz-text-4` (#525252) sur fond `--uz-bg` dark (#0A0A0A) pour les éléments < 14px ; passer à `--uz-text-3` sur les cas < AA (ratio cible ≥ 4.5:1) #site #accessibilite #effort-XS <!--done:2026-04-27-->
+
 
 ### Recherche Apple
 
