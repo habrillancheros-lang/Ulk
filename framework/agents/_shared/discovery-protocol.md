@@ -57,6 +57,37 @@ cost: low | medium | high     # Estimation consommation tokens
 
 ---
 
+## Skills frontmatter (`community-skills/**/*.md`)
+
+Les skills ont leur propre frontmatter, distinct des agents custom-commands.
+
+```yaml
+---
+name: skill-name              # Identifiant (utilisé dans /skill-name)
+description: |                # Description courte — affichée dans le catalogue
+  Ce que fait la skill.
+context: fork                 # (CC 2.1.0+, opt-in) — exécute la skill dans un
+                              # contexte forké : les appels d'outils ne polluent
+                              # pas le contexte de la session principale.
+                              # Recommandé pour les skills d'audit (lecture intensive).
+                              # ⚠️  Champ ignoré silencieusement si la version CC
+                              # ne le supporte pas — aucun risque à l'ajouter.
+---
+```
+
+### Skills qui bénéficient de `context: fork`
+
+| Skill | Raison |
+|-------|--------|
+| `context-audit` | Lit de nombreux fichiers de config + settings |
+| `raweb-audit` | Audit WCAG intensif en lecture |
+| `raam-audit` | Audit mobile intensif en lecture |
+
+> **Analogie agents** : `context: fork` (skills) ≡ `isolation: worktree` (agents).
+> Pour les agents, voir `_shared/worktree-protocol.md`.
+
+---
+
 ## Phases du cycle de développement
 
 | Phase | Emoji | Agents typiques |

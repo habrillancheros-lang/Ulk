@@ -6,6 +6,7 @@ description: >
   generating audit reports, checking conformance levels, or preparing for
   Luxembourg accessibility certification. Covers all 17 themes with systematic
   test procedures. Default target: Level AA.
+context: fork
 metadata:
   author: luxembourg-accessibility-skillset
   version: 1.2.0

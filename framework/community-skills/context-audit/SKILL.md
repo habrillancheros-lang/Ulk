@@ -1,6 +1,7 @@
 ---
 name: context-audit
 description: Audit your Claude Code setup for token waste and context bloat. Checks MCP servers, CLAUDE.md rules, skills, settings, and file permissions. Returns a health score (0-100) with specific fixes. Run /context first, then invoke this skill.
+context: fork
 ---
 
 # Context Audit
