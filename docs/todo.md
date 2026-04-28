@@ -64,7 +64,7 @@ spec: docs/spec.md
 
 ### Compatibilité Claude Code 2.1 (analyse changelog, 2026-04-27)
 
-- [ ] #ULK-206 [P2] Évaluer distribution ulk comme plugin Claude Code — packager `framework/agents/` + `framework/commands/` dans un manifest plugin (CC 2.0.12+) ; permettrait `claude plugin install izo/ulk` au lieu de `install.sh` ; étudier compat marketplace officiel + co-existence avec install.sh actuel #plugins #distribution #effort-L
+- [x] #ULK-206 [P2] Évaluer distribution ulk comme plugin Claude Code — packager `framework/agents/` + `framework/commands/` dans un manifest plugin (CC 2.0.12+) ; permettrait `claude plugin install izo/ulk` au lieu de `install.sh` ; étudier compat marketplace officiel + co-existence avec install.sh actuel #plugins #distribution #effort-L <!--no-go:2026-04-28-->
 - [ ] #ULK-207 [P2] Migrer agents d'audit vers `isolation: "worktree"` — Sargeras (45), ED-209 (52), Vision (05), Robocop (11) déclarent worktree-isolated dans frontmatter (CC 2.1.49) ; contexte propre, pas de pollution main thread ; tester que rapports sont écrits au bon endroit (main repo, pas worktree temporaire) #agents #cleanup #effort-M
 - [ ] #ULK-208 [P3] Évaluer remplacement Routine (53) par `/loop` natif — Claude Code 2.1.71 introduit `/loop` pour prompts récurrents ; comparer avec routines cloud actuelles (cron-based) ; documenter migration dans `_shared/routines-protocol.md` ou déprécier Routine si redondant #agents #routines #effort-M
 - [ ] #ULK-209 [P3] Status line custom ulk — fournir un script `framework/tools/statusline.sh` qui affiche état Kanban (P0 restantes / total, dernier agent invoqué, dernier commit) ; opt-in via `--with-statusline` dans install.sh ; doc dans CLAUDE.md #tooling #ux #effort-M
