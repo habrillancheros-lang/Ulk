@@ -2,7 +2,7 @@
   "generated": "2026-04-28",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 84,
+  "count": 86,
   "agents": [
     {
       "name": "blackemperor",
@@ -173,6 +173,52 @@
         "mcp__chrome-devtools__evaluate_script"
       ],
       "invocation": "/ulk:agamotto or \"agamotto\" or \"reverse design system\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "chronicler",
+      "file": "agents/docs/63-chronicler.md",
+      "category": "docs",
+      "model": "sonnet",
+      "phase": "ship",
+      "description": "Agent de capture documentaire continue. Tient un journal append-only des événements de session (edits, writes, commits, invocations) dans docs/_chronicle/ et compacte quotidiennement en pages wiki Obsidian-compatibles. Frontière nette avec lovecraft (mémoire structurée par catégories) : chronicler trace le flux, lovecraft archive les décisions. Invoquer pour : digest quotidien, status du chronicle, pause/reprise, compaction d'événements en pages wiki.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "Task"
+      ],
+      "invocation": "/ulk:chronicle or \"chronicler\" or \"digest jour\" or \"chronicle status\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "doc-mason",
+      "file": "agents/docs/64-doc-mason.md",
+      "category": "docs",
+      "model": "sonnet",
+      "phase": "review, build",
+      "description": "Agent de mise en forme et d'état des docs projet. Audite docs/, normalise les frontmatters, casse les wikilinks morts, dédupe, archive l'obsolète vers docs/_attic/, détecte les contradictions inter-pages (mode deep, LLM-assisté). Trois modes : audit (rapport seul), fix (corrections sécuritaires), deep (LLM-assisté avec confirmation). Routé par Bruce après Godspeed phase 1.6 pour documenter les commits hors-ulk. Ne touche jamais spec.md/todo.md.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "MultiEdit",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:doc-mason or \"doc-mason\" or \"remettre la doc en état\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

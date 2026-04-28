@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**84 agents** — machine-readable: `agents/registry.json`
+**86 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -35,6 +35,8 @@ Prompt: "Read [agent.file] then follow its instructions.
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:agamotto` | **opus** | 🔍review | Reverse design system agent - analyse un fichier Figma, Pencil ou Penpot pour... |
+| `/ulk:chronicle` | sonnet | 🚀ship | Agent de capture documentaire continue. Tient un journal append-only des évén... |
+| `/ulk:doc-mason` | sonnet | 🔍review, 🔨build | Agent de mise en forme et d'état des docs projet. Audite docs/, normalise les... |
 | `/ulk:friday` | sonnet | 🚀ship | Gestionnaire de documentation unifié : génère le contexte LLM (docs/context.m... |
 | `/ulk:marketing-maestro` | sonnet | 🚀ship | Orchestrateur marketing pour sites vitrines - audite, optimise et améliore la... |
 | `/ulk:obsidian-vault` | sonnet | 🚀ship | Transforme le dossier /docs en vault Obsidian complet — structure, frontmatte... |
