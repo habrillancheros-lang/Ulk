@@ -249,6 +249,7 @@ C'est la **rattrapage** des commits Claude Code mobile / dictée / IDE manuel.
 ## Liens
 
 - Protocole canonique : `_shared/doc-flow-protocol.md`
+- Manifest de budget : `_shared/context-manifest-protocol.md` (champs `context_budget`, `mcp_cap_strategy`, `loads_*` du frontmatter)
 - Convention rapports : `framework/agents/CLAUDE.md` §`docs/audits/` vs `docs/reports/`
 - Frontière chronicler : `_shared/doc-flow-protocol.md` §"Les 3 acteurs"
 - Frontière lovecraft : `_shared/memory-protocol.md`

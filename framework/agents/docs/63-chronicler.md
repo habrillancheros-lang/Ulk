@@ -47,6 +47,13 @@ Tu **ne touches jamais** `docs/_memory/` (territoire lovecraft) ni `docs/spec.md
 
 ## Modes d'invocation
 
+| Mode | Trigger | Effet | Écriture |
+|------|---------|-------|----------|
+| `digest` | `/ulk:chronicle` (par défaut) | Compacte le journal du jour en pages wiki | `docs/_chronicle/wiki/` + INDEX |
+| `status` | `/ulk:chronicle status` | Renvoie l'état du chronicle | Lecture seule |
+| `pause` / `resume` | `/ulk:chronicle pause` / `resume` | Toggle du hook PostToolUse | `.chronicle-pause` (touch/rm) |
+| `attach` | Bruce après Godspeed phase 1.6 | Importe un commit external comme source | append au journal du jour |
+
 ### Mode 1 — `digest` (par défaut quand on tape `/ulk:chronicle`)
 
 Lire le journal du jour `docs/_chronicle/<today>.md` et produire :
@@ -212,6 +219,7 @@ next:
 ## Liens
 
 - Protocole canonique : `_shared/doc-flow-protocol.md`
+- Manifest de budget : `_shared/context-manifest-protocol.md` (champs `context_budget`, `mcp_cap_strategy`, `loads_*` du frontmatter)
 - Hook installé via : `./install.sh --with-chronicle`
 - Skill Obsidian-compat : à venir (`~/.claude/skills/chronicle/`)
 - Frontière lovecraft : `_shared/memory-protocol.md`

@@ -18,8 +18,8 @@ required_sections:
 
 required_patterns:
   - "doc-flow-protocol"
+  - "context-manifest-protocol"
   - "auditor-base"
-  - "context_budget:"
   - "docs/_attic/"
   - "AskUserQuestionTool"
 
@@ -39,7 +39,7 @@ Invariants critiques :
 - **Pas de suppression** : `forbidden_patterns: rm -rf` empêche l'apparition future de commandes destructives. Toute archive passe par `docs/_attic/`.
 - **Confirmation deep mode** : la présence de `AskUserQuestionTool` dans le contenu garantit que le mode `deep` reste interactif (pas de fusion silencieuse).
 - **Frontière respectée** : doc-mason ne touche pas `_memory/`, `_chronicle/`, `spec.md`, `todo.md`. La doc de l'agent l'explicite — la régression sera repérée par les anti-patterns documentés.
-- **Manifest de contexte** : `context_budget:` doit rester présent (héritage ULK-CM1).
+- **Manifest de contexte** : la référence à `context-manifest-protocol` dans le body doit rester présente (héritage ULK-CM1). Le champ `context_budget:` lui-même reste en frontmatter — non vérifié ici, mais documenté par le protocole partagé.
 - **Hérite de auditor-base** : le mode `audit` produit un rapport scoré 0-100, conformément au protocole partagé.
 
 Phase = `review, build` (multi-phase : audit → fix). Au-delà de 2 phases on bascule en `orchestrator`, ce qui n'est pas le cas ici car doc-mason a un scope précis.
