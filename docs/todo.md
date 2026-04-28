@@ -70,7 +70,7 @@ spec: docs/spec.md
 - [ ] #ULK-209 [P3] Status line custom ulk — fournir un script `framework/tools/statusline.sh` qui affiche état Kanban (P0 restantes / total, dernier agent invoqué, dernier commit) ; opt-in via `--with-statusline` dans install.sh ; doc dans CLAUDE.md #tooling #ux #effort-M
 - [ ] #ULK-210 [P3] Skills `context: fork` pour audits ulk — adopter le frontmatter `context: fork` (CC 2.1.0) pour les skills d'audit (context-audit, etc.) afin qu'elles s'exécutent dans un fork isolé ; documenter dans `_shared/discovery-protocol.md` #skills #cleanup #effort-S
 - [ ] #ULK-211 [P3] Migration TodoWrite → TaskCreate — Claude Code 2.1.16 introduit système de tâches natif avec dépendances ; évaluer migration de TodoWrite (utilisé par task-runner 04) vers TaskCreate ; impacterait shuri/task-runner/2b3 #agents #tasks #effort-M
-- [ ] #ULK-212 [P3] Audit mentions `/fork` dans la doc — Claude Code 2.1.71 a renommé `/fork` en `/branch` (alias conservé) ; grep dans `framework/agents/`, `docs/`, `site/` et remplacer par `/branch` (avec note "ex `/fork`" si pédagogique) #docs #cleanup #effort-XS
+- [x] #ULK-212 [P3] Audit mentions `/fork` dans la doc — Claude Code 2.1.71 a renommé `/fork` en `/branch` (alias conservé) ; grep dans `framework/agents/`, `docs/`, `site/` et remplacer par `/branch` (avec note "ex `/fork`" si pédagogique) #docs #cleanup #effort-XS <!--done:2026-04-28 rien à changer, codebase déjà propre-->
 
 ### Site — Chantiers DA (audit Agathe, 2026-04-27)
 
