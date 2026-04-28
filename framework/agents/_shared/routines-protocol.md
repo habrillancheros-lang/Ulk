@@ -3,6 +3,41 @@
 > Référencé par : `53-routine.md` · `54-ci-guard.md`  
 > Docs officielles : `https://code.claude.com/docs/en/routines`
 
+---
+
+## `/loop` natif vs Routines cloud — Table de décision (ULK-208)
+
+> Évaluation : CC 2.1.71 introduit `/loop` pour prompts récurrents.
+> **Conclusion : les deux sont complémentaires, pas concurrents.** Routine (53) reste pertinent.
+
+| Critère | `/loop` (intra-session) | Routine cloud (53) |
+|---------|------------------------|--------------------|
+| Infra | Machine locale + session CC active | Anthropic cloud, sans machine locale |
+| Trigger | Timer dans la session courante | cron / GitHub event / API |
+| Durée | Session-only (7j max via CronCreate) | Permanente |
+| Supervision | Machine allumée + CC ouvert requis | Zéro supervision |
+| Use case | Polling dev, rappels, vérifications locales | Audits récurrents, CI-fix, checkpoints nocturnes |
+| Implémentation ulk | `CronCreate` tool, `ScheduleWakeup` | `53-routine.md` → `claude.ai/routines` |
+
+### Règle de choix
+
+```
+/loop / CronCreate  → tâche utile PENDANT qu'on travaille (je suis là)
+Routine cloud (53)  → tâche utile QUAND je ne suis PAS là
+```
+
+### Exemples concrets
+
+| Tâche | Outil recommandé |
+|-------|-----------------|
+| "Rappelle-moi dans 2 semaines de vérifier X" | `CronCreate` (session) |
+| "Audit sargeras chaque lundi 9h" | Routine cloud (53) |
+| "Vérifier toutes les 5min si le build passe" | `/loop` natif |
+| "CI échoue → robocop corrige automatiquement" | Routine cloud — GitHub trigger |
+| "Checkpoint quotidien 18h" | Routine cloud (53) |
+
+---
+
 ## Qu'est-ce qu'une Routine ?
 
 Une Routine est une session Claude Code cloud autonome avec :
