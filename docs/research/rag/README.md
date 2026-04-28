@@ -8,7 +8,7 @@
 
 ## Pourquoi ce dossier
 
-Le RAG est mentionné dans 3 fichiers du framework (`61-mdr.md`, `_shared/strange-prompt-mode.md`) sans aucun protocole partagé ni guide de référence. Ce dossier centralise la veille et les retours d'expérience pour alimenter :
+Le RAG est mentionné dans 2 fichiers source du framework (`61-mdr.md`, `_shared/strange-prompt-mode.md`) sans aucun protocole partagé ni guide de référence (le 3ᵉ hit, `commands/agents/mdr.md`, est auto-généré depuis `61-mdr.md`). Ce dossier centralise la veille et les retours d'expérience pour alimenter :
 
 - Les recommandations de stack faites par **Tony (50)** quand un projet implique de la donnée externe / contexte injecté
 - L'évaluation de complexité technique faite par **mdr (61)** ("Trivial RAG simple / Modéré fine-tuning / Lourd agent multi-étapes")

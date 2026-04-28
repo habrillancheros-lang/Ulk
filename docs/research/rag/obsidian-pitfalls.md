@@ -1,7 +1,7 @@
 # Note de veille : Obsidian comme RAG "10 minutes" — pièges en production
 
 **Date** : 2026-04-28
-**Source** : YouTube — `https://www.youtube.com/watch?v=lxW-JUV1x_o`
+**Source** : YouTube — [https://www.youtube.com/watch?v=lxW-JUV1x_o](https://www.youtube.com/watch?v=lxW-JUV1x_o)
 **Format source** : vidéo (~20 min)
 **Verdict** : **À éviter en production**, OK pour expérimentation perso à petite échelle
 
@@ -82,4 +82,4 @@ Quand on suspecte du RAG dans un système tiers, cocher les signaux :
 
 ## Liens à archiver
 
-- Vidéo source : `https://www.youtube.com/watch?v=lxW-JUV1x_o`
+- Vidéo source : [https://www.youtube.com/watch?v=lxW-JUV1x_o](https://www.youtube.com/watch?v=lxW-JUV1x_o)
