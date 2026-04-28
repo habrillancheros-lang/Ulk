@@ -152,6 +152,7 @@ Options :
   --with-cwb-app-icon     Skill cwb-app-icon
   --dry-run               Simuler sans modifier
   --no-tui                Mode non-interactif (CI/CD friendly)
+  --audit-only            Audit pré-install → .ulk-reports/audit-<ts>.json (sans écrire dans ~/.claude/)
   --profile [web|ios|mobile|full]  Profil de skills prédéfini
 ```
 
@@ -526,6 +527,53 @@ Les tests sur darwin-arm64 ne peuvent pas tourner en GitHub Actions standard
 Voir `docs/engineering-audit.md` section 5 — Plan de migration progressive.
 
 Invariant : l'`install.sh` reste fonctionnel à chaque étape de la transition.
+
+### § Sortie Bash — Condition de freeze install.sh
+
+`install.sh` peut être réduit au wrapper `exec ulk install "$@"` (Phase 4) **si et seulement si** toutes les conditions ci-dessous sont satisfaites.
+
+#### Commandes Go requises (feature parity complète)
+
+| Commande `ulk` | Équivalent bash | Options critiques |
+|---|---|---|
+| `ulk install` | `./install.sh` | tous les `--with-*`, `--dry-run`, `--no-tui`, `--audit-only`, `--profile` |
+| `ulk uninstall --all` | `./install.sh --uninstall` · `./uninstall.sh` | — |
+| `ulk uninstall --module <nom>` | — | — |
+| `ulk verify` | `./install.sh --verify` | — |
+| `ulk check` | `./install.sh --check` · `framework/tools/check-tools.sh` | — |
+| `ulk install-deps` | `./install.sh --install-deps` | `--all`, `--dry-run`, `--no-tui` |
+| `ulk status` | — | — |
+| `ulk update` | `git pull && ./install.sh` | `--check`, `--force` |
+
+#### Critères de test (tous doivent être verts)
+
+- [ ] `ulk install --dry-run` n'écrit rien dans `~/.claude/`
+- [ ] `ulk install --no-tui` est idempotent (second run = no-op si checksums identiques)
+- [ ] `ulk install --audit-only` génère un rapport JSON valide sans modifier `~/.claude/`
+- [ ] `ulk uninstall --all` + `ulk install` → état identique à une première installation
+- [ ] `ulk verify` retourne le même résultat que `./install.sh --verify` sur environnement propre
+- [ ] `ulk check` couvre tous les CLIs de `framework/tools/cli-registry.json`
+- [ ] CI matrix darwin-arm64 + linux-amd64 × Go 1.22/1.23 : 100% vert (§5.3)
+- [ ] `brew install izo/tap/ulk` fonctionne (Phase 3 terminée)
+
+#### Condition formelle de déclenchement
+
+```
+freeze_ok = (
+  toutes les commandes du tableau ci-dessus présentes dans le binaire `ulk`
+  ET tous les critères de test passent
+  ET brew tap live (ulk_version >= "4.2.0")
+)
+```
+
+Procédure : tag `v4.3.0-freeze-candidate` → CI valide → merge PR `feat: freeze install.sh` → `install.sh` réduit à :
+
+```bash
+#!/usr/bin/env bash
+exec ulk install "$@"
+```
+
+Supprimé en v4.4.0 (un cycle après le freeze).
 
 ---
 

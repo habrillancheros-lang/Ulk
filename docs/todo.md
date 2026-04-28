@@ -97,7 +97,7 @@ spec: docs/spec.md
 
 #### Phase 1 — Core (feature parity)
 
-- [ ] #ULK-205 [P1] Définir condition de freeze `install.sh` — lister les commandes Go devant exister avant de rétrograder le Bash en wrapper de compatibilité uniquement ; écrire la condition dans `docs/spec-cli-go.md` § Sortie Bash #cli-go #quality #effort-XS
+- [x] #ULK-205 [P1] Définir condition de freeze `install.sh` — lister les commandes Go devant exister avant de rétrograder le Bash en wrapper de compatibilité uniquement ; écrire la condition dans `docs/spec-cli-go.md` § Sortie Bash #cli-go #quality #effort-XS
 
 #### Phase 2 — Commandes CLI
 
