@@ -123,6 +123,10 @@ spec: docs/spec.md
 
 
 
+### Skills Community (Phase G)
+
+- [ ] #ULK-241 [P2] Intégrer kami (tw93) — skill design system pour documents professionnels générés par IA (One-Pager, Long Doc, Letter, Portfolio, Resume, Slides) ; esthétique parcheminée + accents bleu encre, SVG inline (12 types), multilingue EN/ZH/JA, profil marque via `~/.config/kami/brand.md` ; install opt-in `--with-kami-skill` (`npx skills add tw93/kami -a claude-code -g -y`) ; hooks : Shuri (01) docs pipeline, mdr (61) livrables produit, Tony (50) specs/briefs ; OWNERSHIP.md + CLAUDE.md mis à jour #skills #community #docs #effort-S
+
 ## Todo
 
 ### Qualité processus (audit Alex, 2026-04-27)
