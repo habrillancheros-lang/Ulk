@@ -1,0 +1,231 @@
+---
+kanban-plugin: board
+project: ulk — AI Development Toolkit
+version: "4.3.0"
+updated: 2026-04-29
+merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..249 renumérés (conflits)
+---
+
+## Backlog
+
+### Tooling code / token efficiency
+
+- [ ] 🟠 **[ULK-213]** Benchmarker [`tirth8205/code-review-graph`](https://github.com/tirth8205/code-review-graph) — claim **49× fewer tokens** sur le coding quotidien via knowledge graph (vs flat files). 1 session ulk type, comparer avec baseline actuelle
+- [ ] **[ULK-222]** Investiguer [`blader/humanizer`](https://github.com/blader/humanizer) — humaniser code/texte (à creuser)
+
+### Browser automation
+
+- [ ] 🟠 **[ULK-214]** Évaluer [`vercel-labs/agent-browser`](https://github.com/vercel-labs/agent-browser) comme alternative à `chrome-devtools-mcp` — accessibility tree au lieu de screenshots, pas de mess HTML. Pertinent : règle CLAUDE.md globale interdit `claude-in-chrome` et Playwright → vérifier compatibilité avec la stack `chrome-devtools-mcp` autorisée
+
+### Claude usage monitoring
+
+- [ ] 🟠 **[ULK-215]** Investiguer [`Gronsten/claude-usage-monitor`](https://github.com/Gronsten/claude-usage-monitor) — fenêtre 5 h temps réel + active session tokens, affiche le cap inline. Synergie possible : Killbill (56) `api-budget` mode
+- [ ] 🟠 **[ULK-223]** Investiguer [`phuryn/claude-usage`](https://github.com/phuryn/claude-usage) — historique par session / jour / semaine, où est passé le spend. Complémentaire à ULK-215 (real-time vs historique)
+
+### Hygiène contexte ulk
+
+- [ ] **[ULK-218]** Décider : trim ou lazy-load des 5 skills oversized (`hue` 831L · `a11y-raam-code` 673L · `a11y-raweb-code` 547L · `figma-create-design-system-rules` 541L · `kepano-obsidian-bases` 504L) — stratégie : déplacer vers pool on-demand, invoquer via `find-skills`
+- [ ] **[ULK-220]** Purger ou rafraîchir mémoire stale godspeed (`~/.claude/agent-memory-local/ulk-godspeed/` — 34 j sans écriture)
+
+### Apple frameworks (déférés à Wails)
+
+- [ ] **[ULK-224]** Lors du spike Wails (ULK-177+), noter dans la spec que le layer Swift peut appeler **Apple Vision** (OCR screenshots Figma/a11y, ~100 LOC wrapper Swift) et **FoundationModels** (modèle 3B on-device, latence ~200ms vs 800ms apfel subprocess) — imports conditionnels macOS 26+. Verdict spike : MAYBE / pas d'intégration CGo côté Go CLI. Source : `docs/09-research/apple-frameworks-spike.md` (APPLE-001 + APPLE-002)
+
+### Audit MCP→CLI (analyse 2026-04-29)
+
+> Analyse exhaustive des remplacements MCP → CLI dans Ulk (cf. `docs/spec.md` § 5.5). Source : awesome-cli-apps + awesome-shell + audit codebase. Ordre proposé : `drifts (P1) → Tier 1 essential/required (P1) → bundles thématiques (P2) → wrapper Linear + doc (P2)`.
+
+#### Drifts à corriger en priorité
+
+- [ ] #ULK-248 [P1] Compléter `replaces_mcp` pour `wrangler` (Cloudflare) — `framework/tools/cli-registry.json` : passer `replaces_mcp: null` → `replaces_mcp: cloudflare-mcp` ; ajouter exemples `wrangler kv:key list`, `wrangler d1 execute`, `wrangler r2 object` ; preuve : MCP Cloudflare encore chargé en session (~10-12K tokens) alors que `wrangler` couvre 90% #cli-first #registry #effort-XS
+- [ ] #ULK-249 [P1] Promouvoir `gws` `optional` → `recommended` — `framework/tools/cli-registry.json` (entrée `gws`) ; remplace 3 MCPs Google (Calendar + Gmail + Drive, ~10-12K tokens cumulés) ; mettre à jour `_shared/cli-tools-protocol.md` pour mentionner explicitement la bascule #cli-first #registry #effort-XS
+- [ ] #ULK-225 [P1] Dédoublonner Figma MCP dans agamotto — `framework/agents/docs/17-agamotto.md:5` charge `mcp__claude_ai_Figma__*` ET `mcp__plugin_figma_figma__*` ; garder seulement le canonique référencé par `_shared/figma-protocol.md` ; tester que les opérations Figma de l'agent restent fonctionnelles #agents #cleanup #effort-XS
+- [ ] #ULK-226 [P2] Wrapper `framework/tools/linear.sh` — script bash + jq + curl qui factorise les 5-6 ops Linear courantes (list issues, create issue, add comment, list projects, list cycles) via GraphQL ; permet de réduire l'usage du MCP Linear sans le supprimer (fallback) ; doc : nouveau `_shared/linear-protocol.md` calqué sur `notion-protocol.md` #cli-first #tooling #effort-M
+
+#### Tier 1 — CLIs `essential`/`required` à ajouter au registry
+
+- [ ] #ULK-227 [P1] Ajouter `ripgrep` (`rg`) + `fd` au registry — priority `essential` ; remplace `grep`/`find` partout dans les agents (Strange, Sargeras, Gandalf, etc.) — 10× plus rapide ; install : `brew install ripgrep fd` ; mettre à jour `cli-tools-protocol.md` pour recommander `rg` par défaut #cli-first #registry #effort-S
+- [ ] #ULK-228 [P1] Ajouter `mise` au registry — priority `required` ; remplace asdf/nvm/rbenv/pyenv (un seul outil pour Node/Python/Ruby/Go/Java/Rust) ; install : `brew install mise` ; consommateur : Tony (50) provisionne `.tool-versions` lors du brief ; tous les agents honorent l'env automatiquement #cli-first #registry #effort-S
+- [ ] #ULK-229 [P1] Ajouter `jc` + `yq` au registry — priority `required` ; `jc` convertit la sortie de 80+ commandes Unix en JSON (`dig | jc --dig | jq`, `df | jc --df`) ; `yq` parse YAML (CI configs, k8s, Astro frontmatter) ; install : `brew install jc yq` ; consommateurs : tous les agents qui parsent des sorties shell #cli-first #registry #effort-S
+- [ ] #ULK-230 [P1] Ajouter `sentry-cli` au registry — priority `required`, `replaces_mcp: sentry-mcp` ; install : `brew install getsentry/tools/sentry-cli` ; consommateurs : Killbill (56) corrèle erreurs/coûts, CI Guard (54) upload sourcemaps, Robocop (11) fetch dernière issue avant fix #cli-first #registry #monitoring #effort-S
+- [ ] #ULK-231 [P1] Ajouter `playwright` au registry — priority `required`, `replaces_mcp: browser-mcp / puppeteer-mcp` ; install : `npm i -g playwright && playwright install` ; consommateurs : Frodo (62) audit générationnel multi-device, mdr (61) UX testing, complément `defuddle` pour pages JS-heavy ⚠️ À clarifier : rule CLAUDE.md « JAMAIS Playwright » vise le MCP plugin — confirmer que l'usage CLI agentique est autorisé avant d'intégrer #cli-first #registry #browser #effort-S
+- [ ] #ULK-232 [P1] Ajouter `gitleaks` + `trivy` au registry — priority `required` ; `gitleaks` scanne secrets dans git (pre-commit), `trivy` scanne vulns Docker/IaC/dépendances ; install : `brew install gitleaks trivy` ; consommateur principal : ED-209 (52) audit sécurité ; integration possible dans `.hooks/pre-commit` #cli-first #registry #security #effort-S
+- [ ] #ULK-233 [P1] Ajouter `fastlane` + `xcbeautify` + `swiftformat` + `swiftlint` au registry — priority `required` (mobile) / `recommended` ; install : `brew install fastlane xcbeautify swiftformat swiftlint` ; consommateurs : Steve (27), Bill, agents `mobile/` ; supporte le pipeline TestFlight/App Store et le format/lint Swift agentique #cli-first #registry #apple #effort-S
+- [ ] #ULK-234 [P1] Ajouter `imagemagick` (`magick`) au registry — priority `required` ; install : `brew install imagemagick` ; consommateurs : Stark (58), Hue (skill), `logo-generator` (skill), `cwb-app-icon` (skill) ; conversion/resize/format des assets #cli-first #registry #design #effort-XS
+
+#### Tier 2 — Bundles thématiques `install.sh` opt-in
+
+- [ ] #ULK-235 [P2] Bundle `--with-cloud-clis` — ajouter `aws`, `gcloud`, `doctl`, `render`, `railway`, `netlify`, `s5cmd`, `rclone` au registry (priority `recommended`) ; flag opt-in `install.sh --with-cloud-clis` ; bundle pensé pour Routine (53) cloud, Killbill (56) audit coûts multi-cloud, deploy/* agents #cli-first #registry #install #effort-M
+- [ ] #ULK-236 [P2] Bundle `--with-database-clis` — ajouter `mycli`, `litecli`, `iredis`, `usql`, `mongosh`, `prisma`, `redis-cli` au registry (priority `recommended`) ; flag opt-in ; consommateurs : Tony, Bruce, agents `analyze/`, Robocop debug DB #cli-first #registry #install #effort-M
+- [ ] #ULK-237 [P2] Bundle `--with-security-clis` — ajouter `sops`, `age`, `bw` (Bitwarden), `doppler`, `trufflehog` au registry (priority `recommended`) ; flag opt-in ; consommateur principal : ED-209 (52), agents deploy gérant secrets #cli-first #registry #install #security #effort-M
+- [ ] #ULK-238 [P2] Bundle `--with-notif-clis` — ajouter `himalaya` (mail), `gcalcli` (calendar), `twilio-cli` (SMS), `ntfy`, `pingme` (multi-canal), `slack-cli`, `terminal-notifier` au registry (priority `recommended`) ; flag opt-in ; consommateurs : Brigitte, CI Guard, Routine (notif fin de cron), 2b3 (push checkpoint) #cli-first #registry #install #effort-M
+- [ ] #ULK-239 [P2] Bundles `--with-{container,monitoring,ai,doc,data,design,devops,mobile}-clis` — déclinaisons restantes selon `spec.md` § 5.5.4 ; au total ~40-50 CLIs supplémentaires `recommended` ; chaque bundle doit avoir un agent consommateur identifié dans le `required_by` du registry ; mettre à jour `.claude/rules/install-reference.md` #cli-first #registry #install #effort-L
+
+#### Documentation et protocoles
+
+- [ ] #ULK-240 [P2] Mettre à jour `_shared/cli-tools-protocol.md` — section nouvelle "MCPs incompressibles" listant les 5 confirmés (Figma, Linear, Pencil/Penpot, Chrome DevTools, shadcn registry) avec justification ; section "Drifts à surveiller" (renvoi vers `gandalf` pour audit régulier) ; ajouter règle d'or "avant de créer un MCP wrapper, vérifier qu'aucune CLI ne couvre 80% du besoin" ; cross-link `cli-registry.json` → `cli-tools-protocol.md` #docs #cli-first #effort-S
+
+### Architecture agentique — gaps post-PR #104 (analyse 2026-04-27)
+
+> Suite directe à PR #104 (accountability layer = gap #3 livré). Reste 5 gaps stratégiques + 2 dettes CI. Ordre proposé : `refusal scope → permissions → Sentinel → vault curation → feedback loop`.
+
+- [ ] #ULK-241 [P1] Refusal scope explicite par agent — frontmatter `refuses:` (ou `out_of_scope:`) sur les 84 agents ; enforcer via PreToolUse hook qui bloque si l'agent tente une action déclarée out-of-scope (ex : Stark écrit du business logic, ED-209 désactive une protection sans approbation) #governance #agents #effort-L
+- [ ] #ULK-242 [P1] Permissions par agent (read-only / scoped-write / full) — frontmatter `permissions:` + glob de scope ; PreToolUse hook valide qu'un agent `read-only` ne peut pas Edit/Write, qu'un `scoped-write:framework/agents/**` ne peut pas toucher `.env` ; complète #ULK-241 #governance #security #effort-L
+- [ ] #ULK-243 [P1] Sentinel — orchestrateur de la triade de protection — agent ou protocole `framework/agents/_shared/sentinel-protocol.md` qui déclenche en cascade Xavier+ED-209 avant push, Killbill+ED-209 avant deploy, Gandalf auto à 50% contexte ; aujourd'hui les 4 vivent en silos ; gap #6 mis en évidence par les CI failures de PR #104 #agents #governance #effort-M
+- [ ] #ULK-244 [P2] Vault curation — Lovecraft (47) gagne `memory curate` — scoring de pertinence + dédup + aging (>N jours sans usage = archive) ; prolonge `lovecraft memory capture/distribute/surface` existants #agents #memory #effort-M
+- [ ] #ULK-245 [P3] Feedback loop — agent meta-analyse — détecte les patterns d'échec récurrents (commits revertés, robocop appelé après tel agent, accountability journal montre Edit→Edit sur même fichier en boucle) et propose des PR de patch sur les prompts agents concernés ; consomme `accountability.jsonl` (livré PR #104) #agents #ai #effort-XL
+- [ ] #ULK-246 [P3] Roadmap accountability v1.1 — protocole d'attribution agent : chaque orchestrateur logge `{"type":"agent_invoke","agent":"<nom>"}` avant délégation ; permet de répondre "qui a fait quoi" ; spec : `framework/accountability/protocol.md` § Limites connues v1 #accountability #agents #effort-M
+- [ ] #ULK-247 [P2] CI Guard — forcer test.yml hors path filters — workflow distinct ou cron weekly qui exécute `test`/`test-shell`/`test-go` même sans changement de fichier qualifiant ; sinon le drift type "PR #104 surface 9/11 bats rouges" se reproduira ; complémentaire au Sentinel (#ULK-243) #ci #quality #effort-S
+
+### Epic : Managed Agents Anthropic (intégration cloud)
+
+> Spec : `docs/spec-managed-agents.md` · Beta header `managed-agents-2026-04-01` · 5 agents prioritaires : ed209, sargeras, lovecraft, ci-guard, 2b3
+> ⚠️ CLIs avec secrets (gh, vercel, neonctl, apfel) ne tournent **jamais** dans la sandbox — toujours via custom tool host-side.
+
+#### Phase 0 — Spike (validation avant industrialisation)
+
+- [ ] #SPIKE-MA-001 [P0] POC `ed209` en Managed Agents — créer manuellement agent + environment + session via `ant` CLI ; injecter le prompt ed209 (52) ; faire tourner sur repo ulk ; mesurer durée + coût + qualité rapport vs Claude Code ; livrable : `docs/research/spike-managed-agents-ed209.md` #managed-agents #spike #effort-L
+- [ ] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents — même exercice avec `memory_store` attaché ; vérifier que les écritures dans `/mnt/memory/<store>/` persistent ; livrable : `docs/research/spike-managed-agents-memory.md` #managed-agents #spike #memory #effort-L
+- [ ] #SPIKE-MA-003 [P1] Test custom tool host-side (Pattern 9) — POC agent qui appelle `gh pr create` via custom tool côté orchestrateur Node ; valider que le secret reste host-side ; livrable : `docs/research/spike-managed-agents-custom-tool.md` #managed-agents #spike #security #effort-M
+- [ ] #SPIKE-MA-004 [P2] Bench coût Sonnet 4.6 vs Opus 4.7 sur `sargeras` — même prompt, même repo, mesurer `usage` SSE ; décider modèle par défaut ; livrable : `docs/research/spike-managed-agents-models.md` #managed-agents #spike #cost #effort-M
+
+#### Phase 1 — Tooling (générateur + install)
+
+- [ ] #TOOL-MA-001 [P0] Installer `ant` CLI dans `install.sh` — détection OS + brew tap (macOS) / curl release (Linux) ; ajout flag `--with-managed-agents` ; doc dans `.claude/rules/install-reference.md` ; vérifier `xattr -d com.apple.quarantine` sur macOS #managed-agents #install #effort-M
+- [ ] #TOOL-MA-002 [P0] Générateur `framework/cheatheet/generate-managed-agents.cjs` — lit `framework/agents/<category>/<name>.md`, extrait frontmatter + corps, produit `framework/managed-agents/<name>.agent.yaml` (champs : `name`, `model`, `system`, `tools`, `mcp_servers`, `skills`) ; frontmatter optionnel `managed-agents:` (model, tools whitelist, custom tools) ; idempotent #managed-agents #tooling #effort-L
+- [ ] #TOOL-MA-003 [P0] Environments par défaut — créer `framework/managed-agents/_shared/environments/` avec 3 templates : `audit.environment.yaml` (unrestricted), `dev.environment.yaml` (package_managers_and_custom + GitHub allowed), `ci.environment.yaml` (restreint) #managed-agents #tooling #effort-S
+- [ ] #TOOL-MA-004 [P0] Orchestrateur TypeScript template — `framework/managed-agents/_shared/orchestrator-template.ts` : stream SSE, send kickoff, gère `agent.custom_tool_use` (Pattern 9), `requires_action`, terminaison propre (Pattern 5), reconnect avec dedup (Pattern 1) ; type-safe via `@anthropic-ai/sdk` #managed-agents #orchestrator #effort-L
+- [ ] #TOOL-MA-005 [P0] `install.sh --with-managed-agents` end-to-end — installe ant + applique tous les `*.agent.yaml` et `*.environment.yaml` ; capture les IDs dans `.ulk/managed-agents/ids.json` (gitignored) ; idempotent (update via `--version` si déjà créé) #managed-agents #install #effort-M
+- [ ] #TOOL-MA-006 [P1] Audit-only mode — `ulk install --audit-only --with-managed-agents` simule sans créer ; output JSON dans `.ulk-reports/ma-audit-<ts>.json` #managed-agents #install #audit #effort-M
+- [ ] #TOOL-MA-007 [P1] Helper `ulk ma <agent> <prompt>` — CLI thin wrapper qui charge l'AGENT_ID depuis `ids.json`, crée une session, ouvre stream, affiche output text #managed-agents #cli #effort-M
+- [ ] #TOOL-MA-008 [P2] Golden tests pour le générateur — `framework/tests/managed-agents/<agent>.golden.yaml` ; vérifie que `generate-managed-agents.cjs` produit le YAML attendu ; intégré au CI #managed-agents #tests #effort-M
+
+#### Phase 2 — Portage des 5 agents prioritaires
+
+- [ ] #PORT-MA-001 [P0] Portage `ed209` (52) — security audit — frontmatter `managed-agents: {model: claude-sonnet-4-6, tools: [bash, read, grep, glob, web_fetch]}` ; rapport dans `/mnt/session/outputs/ed209-<ts>.md` ; orchestrateur `framework/managed-agents/orchestrators/ed209.ts` #managed-agents #portage #security #effort-M
+- [ ] #PORT-MA-002 [P0] Portage `sargeras` (45) — 10-axis audit — activer `task_budget: {type: tokens, total: 200000}` (beta `task-budgets-2026-03-13`) ; golden test sur les 10 axes #managed-agents #portage #audit #effort-M
+- [ ] #PORT-MA-003 [P1] Portage `lovecraft memory capture` (47) — attache `memory_store` du workspace ; lit `MEMORY.md` du repo monté, écrit dans `/mnt/memory/<store>/` ; orchestrateur capture les writes pour sync inverse vers `docs/_memory/` #managed-agents #portage #memory #effort-L
+- [ ] #PORT-MA-004 [P1] Portage `2b3` (08) — daily checkpoint — needs `github_repository` resource ; custom tool `git_push` côté orchestrateur (token GitHub host-side) ; produit commit + push + update `docs/todo.md` #managed-agents #portage #checkpoint #effort-L
+- [ ] #PORT-MA-005 [P1] Portage `ci-guard` (54) — CI auto-fix — trigger webhook `check_suite.completed` (handler GitHub Actions ou Vercel function) ; clone repo + analyse logs CI + propose patch via PR ; custom tool `gh_pr_create` host-side #managed-agents #portage #ci #effort-XL
+- [ ] #PORT-MA-006 [P2] Documenter pattern de portage — `framework/agents/_shared/managed-agents-protocol.md` à partir des 5 portages ; checklist (frontmatter, custom tools, env, golden test, orchestrateur) #managed-agents #docs #effort-M
+
+#### Phase 3 — Routines
+
+- [ ] #ROUT-MA-001 [P1] Mode `routine` agent 53 — quand l'agent crée une routine, propose Managed Agents si l'agent cible est dans `framework/managed-agents/` ; sinon fallback Claude Code routine #managed-agents #routines #agent-53 #effort-M
+- [ ] #ROUT-MA-002 [P1] Trigger handlers — Lambda/Vercel function templates : `cron-daily.ts` (appelle `sessions.create`), `webhook-github.ts` (parse event, route vers agent) ; doc dans `framework/agents/_shared/routines-protocol.md` #managed-agents #routines #infra #effort-M
+- [ ] #ROUT-MA-003 [P2] Migration routines existantes — pour chaque agent porté Phase 2 qui a une routine (sargeras weekly, ed209 monthly, lovecraft daily, 2b3 daily) : remplacer la routine cron locale par un trigger Managed Agents ; rétrocompat via flag `routines.local: true` #managed-agents #routines #migration #effort-L
+- [ ] #ROUT-MA-004 [P3] Bascule vers cloud routines Anthropic natives — si/quand Anthropic propose des routines first-class, déprécier les triggers GitHub Actions ; tracker l'évolution #managed-agents #routines #observe #effort-S
+
+#### Phase 4 — Memory bridge (lovecraft ↔ memory_store)
+
+- [ ] #MEM-MA-001 [P1] `lovecraft memory sync` — nouvelle commande qui pousse `docs/_memory/<category>/` vers le memory_store du workspace ; gère conflits via `precondition: content_sha256` ; logs dans `.ulk-reports/memory-sync-<ts>.json` #managed-agents #memory #lovecraft #effort-M
+- [ ] #MEM-MA-002 [P1] `lovecraft memory pull` — symétrique : tire le contenu du memory_store vers `docs/_memory/` ; détecte conflits ; PR auto si écart > N fichiers #managed-agents #memory #effort-M
+- [ ] #MEM-MA-003 [P2] Audit + redact UI — `lovecraft memory audit` liste les memory_versions récentes ; `lovecraft memory redact <version_id>` pour purger contenu d'une version (PII, secret leak) #managed-agents #memory #audit #effort-M
+- [ ] #MEM-MA-004 [P2] Description memory_store écrite pour le modèle — protocole `_shared/memory-protocol.md` Phase 6 : règles de rédaction (description = prompt destiné à Claude, pas à l'humain) #managed-agents #memory #docs #effort-S
+
+#### Phase 5 — Skills upload
+
+- [ ] #SKILL-MA-001 [P2] Pipeline upload skills locales → `/v1/skills` — script `framework/tools/upload-skills.sh` ; POST vers Skills API (beta `skills-2025-10-02`) ; capture `skill_id` + `version` dans `.ulk/managed-agents/skills.json` #managed-agents #skills #effort-M
+- [ ] #SKILL-MA-002 [P2] Auto-attach skills aux agents portés — générateur (TOOL-MA-002) ajoute les skills figma/hue/swift correspondantes dans `agent.yaml` `skills:` quand l'agent ulk les invoque #managed-agents #skills #generator #effort-M
+- [ ] #SKILL-MA-003 [P3] Skills officielles Anthropic — proposer `xlsx`, `docx`, `pptx`, `pdf` aux agents doc (shuri 01, agathe 60, mdr 61) si portés #managed-agents #skills #observe #effort-S
+
+#### Phase 6 — Distribution & docs
+
+- [ ] #DOC-MA-001 [P1] Guide utilisateur `docs/guides/managed-agents.md` — getting started (install + premier agent), liste des agents disponibles en MA, modèle de coût, FAQ #managed-agents #docs #effort-M
+- [ ] #DOC-MA-002 [P1] Section dans `docs/spec.md` § 4.x — référence vers `spec-managed-agents.md`, statut d'avancement, agents portés #managed-agents #docs #effort-S
+- [ ] #DOC-MA-003 [P2] Diagramme architecture — `framework/managed-agents/_shared/architecture.svg` (via `/architecture-diagram` skill) : Setup (control plane CLI/YAML) vs Runtime (data plane SDK/SSE) #managed-agents #docs #diagram #effort-S
+- [ ] #DOC-MA-004 [P2] Update `CLAUDE.md` (root) — bloc "Managed Agents" listant les agents disponibles + invocation `ulk ma <agent>` + lien vers guide #managed-agents #docs #effort-XS
+- [ ] #DOC-MA-005 [P2] Update `framework/tools/cli-registry.json` — ajouter `ant` dans la liste des CLIs ulk-aware ; protocole CLI-first applicable #managed-agents #docs #cli #effort-XS
+- [ ] #DOC-MA-006 [P3] Onboarding interactif via Tony (50) — Tony détecte si projet candidat à Managed Agents (CI lourde, audits réguliers) et propose `--with-managed-agents` dans le brief stack #managed-agents #docs #onboarding #effort-M
+
+### Epic : Token Optimizers (analyse 2026-04-26)
+
+> Spec : `docs/spec-token-optimizers.md` · Objectif : réduire la consommation de tokens Claude sans dégrader la qualité des agents.
+> Décisions ouvertes à trancher avant Phase 1 (TOK-001..003 + TOK-005).
+
+#### Décisions ouvertes (à trancher avant Phase 1)
+
+- [ ] #TOK-001 [P0] Décision : Token Savior **vs** Code Review Graph — un seul agent ou complémentaires ? Décider après SPIKE-003 et SPIKE-005 #tokens #decision #effort-XS
+- [ ] #TOK-002 [P0] Décision : TTL par défaut cache MCP — suggestion 5 min lecture, 0 écriture ; valider sur SPIKE-002 #tokens #decision #effort-XS
+- [ ] #TOK-003 [P1] Décision : Caveman mode — invocation par flag frontmatter, skill globale, ou les deux ? #tokens #decision #effort-XS
+- [ ] #TOK-005 [P2] Décision : politique licences — exclure AGPL ; documenter dans `framework/agents/_shared/token-optimizers-protocol.md` #tokens #decision #effort-XS
+
+#### Phase 1 — Spikes (validation des gains annoncés)
+
+- [ ] #SPIKE-001 [P0] Spike Context Mode (2.4) — installer, intercepter `gh pr view` + 1 appel MCP GitHub, mesurer tokens avant/après sur projet ulk ; livrable : `docs/research/spike-context-mode.md` (gain mesuré, install steps, blockers) #tokens #spike #effort-M
+- [ ] #SPIKE-002 [P0] Spike Token Optimizer MCP (2.7) — wrapper sur MCP `mcp__github__list_pull_requests` ; mesurer hit rate cache sur 10 invocations agents (sargeras, godspeed) ; livrable : `docs/research/spike-mcp-cache.md` #tokens #spike #mcp #effort-M
+- [ ] #SPIKE-003 [P1] Spike Token Savior (2.10) — installer, indexer `framework/packages/core/`, comparer "lire fichier entier" vs "naviguer par symbole" sur 3 tâches type ; livrable : `docs/research/spike-token-savior.md` #tokens #spike #effort-M
+- [ ] #SPIKE-004 [P1] Spike Caveman Claude (2.1) — appliquer le system prompt à 2b3 (08) en mode checkpoint ; mesurer output tokens sur 5 checkpoints ; vérifier lisibilité PR comments générées #tokens #spike #effort-S
+- [ ] #SPIKE-005 [P2] Spike Code Review Graph (2.3) — indexer monorepo ulk avec Tree-sitter ; mesurer tokens sargeras avant/après ; comparer avec Token Savior #tokens #spike #effort-L
+- [ ] #SPIKE-007 [P3] Bench Claude Token Optimizer (2.5) vs claude-md-improver — appliquer aux mêmes 3 CLAUDE.md ; valider décision reject ou réviser #tokens #spike #effort-S
+
+#### Phase 2 — Intégration P0
+
+- [ ] #INTG-001 [P0] Hook Context Mode `framework/hooks-examples/context-mode.sh` — PostToolUse matcher=Bash + MCP github ; intercepte stdout > 2K tokens, stocke dans `.claude/state/context-mode.sqlite`, renvoie pointeur `[context-mode#<id>]` #tokens #hooks #effort-M
+- [ ] #INTG-002 [P0] Skill `/context-mode` — `~/.claude/skills/context-mode/` : commandes `query <id>`, `list`, `purge`, `stats` ; lit la SQLite, renvoie l'output ciblé à la demande #tokens #skill #effort-M
+- [ ] #INTG-003 [P0] Wrapper MCP cache `framework/tools/mcp-cache/` — proxy MCP léger (TS) avec TTL configurable par serveur, key = SHA(tool+args), store in-memory + JSON snapshot ; flag `--with-mcp-cache` dans `install.sh` #tokens #mcp #effort-L
+- [ ] #INTG-004 [P0] Doc `framework/agents/_shared/token-optimizers-protocol.md` — référence canonique : matrice outils, décisions, invocations ; héritée par gandalf, killbill, context-audit #tokens #docs #effort-S
+- [ ] #INTG-005 [P0] Mise à jour `gandalf` (34) — Phase 6 "Token Optimizers Health" : vérifier hooks Context Mode actif, cache MCP actif, skills installées #tokens #agent #effort-S
+- [ ] #INTG-017 [P0] Baseline tokens — run `killbill api-budget` avant intégration ; capturer dans `docs/reports/token-baseline-2026-04.md` #tokens #metrics #effort-XS
+
+#### Phase 3 — Intégration P1
+
+- [ ] #INTG-006 [P1] Skill `/caveman` — `~/.claude/skills/caveman/` : system prompt opt-in style télégraphique ; invocation manuelle ou via flag agent `caveman: true` dans frontmatter #tokens #skill #effort-S
+- [ ] #INTG-007 [P1] Frontmatter `caveman: true` supporté — parseur agents (`framework/packages/core`) ; quand actif, injecte le system prompt caveman au début ; tests unitaires #tokens #core #effort-M
+- [ ] #INTG-008 [P1] Extension `/context-audit` ghost tokens — détecter whitespace excessif, fichiers binaires accidentels, blocks invisibles ; ajouter section "Ghost tokens" au score #tokens #skill #effort-M
+- [ ] #INTG-009 [P1] Update `CLAUDE.md` projet — bloc concision étendu (heuristiques Claude Token Efficient) ; bloc identique propagé dans `framework/agents/_shared/base-rules.md` #tokens #docs #effort-S
+- [ ] #INTG-010 [P1] Skill `/symbols` (Token Savior wrapper) — `~/.claude/skills/symbols/` : commandes `list <fichier>`, `view <symbole>`, `find <name>` ; backend LSP local #tokens #skill #effort-L
+- [ ] #INTG-011 [P1] Hint d'invocation `/symbols` dans agents code-heavy — vision (05), sargeras (45), robocop (11), simplify ; encourager navigation symbolique avant lecture fichier #tokens #agents #effort-S
+- [ ] #INTG-015 [P1] Guide `docs/guides/token-optimization.md` — recense tous les leviers ulk (les 4 règles + outils retenus + invocations) #tokens #docs #effort-M
+- [ ] #INTG-016 [P1] Guide `docs/guides/large-codebase.md` — option Claude Context (Zilliz) documentée comme avancée pour monorepos > 100K LOC ; non intégré au core #tokens #docs #effort-S
+- [ ] #INTG-018 [P1] Mesure post-intégration — re-run `killbill api-budget` après Phase 2 et après Phase 3 ; mettre à jour `docs/reports/token-progress.md` #tokens #metrics #effort-XS
+
+#### Phase 4 — Intégration P2
+
+- [ ] #INTG-012 [P2] MCP Code Review Graph (optionnel) — flag `--with-code-graph` ; doc d'install Tree-sitter + indexation initiale ; benchmark inclus dans la doc #tokens #mcp #effort-L
+- [ ] #INTG-013 [P2] Agent `code-graph` (numéro 63) — `framework/agents/audit/code-graph.md` ; navigateur AST monorepo ; invocable par sargeras et ed209 pour audits ciblés #tokens #agent #effort-L
+- [ ] #INTG-019 [P2] Section spec principale — ajouter référence à `spec-token-optimizers.md` dans `docs/spec.md` § Phase 4 (Maturité & Stabilité) #tokens #docs #effort-XS
+
+### Recherche Apple
+
+- [ ] #APPLE-001 [P2] Intégrer Apple Vision framework — wrapper Swift pour Wails (ULK-178+) : OCR screenshots Figma, analyse a11y dashboard → voir `docs/09-research/apple-frameworks-spike.md` #apple #macos #effort-M
+- [ ] #APPLE-002 [P2] Intégrer Apple FoundationModels dans l'app Wails — appel Swift natif (sans subprocess apfel) pour micro-tâches in-app → voir `docs/09-research/apple-frameworks-spike.md` #apple #macos #effort-S
+
+### Epic : Refonte CLI Go (v5.x) — Phase 5 App macOS (Wails)
+
+- [ ] #ULK-178 [P3] App macOS — vues Dashboard + Modules (lit `~/.ulk/state.json` via `fsnotify`) #cli-go #macos #effort-L
+- [ ] #ULK-179 [P3] App macOS — actions Install/Update/Uninstall (appelle `internal/*` Go, pas le CLI) #cli-go #macos #effort-L
+- [ ] #ULK-180 [P3] Homebrew Cask `izo/tap/ulk-app` — formule Cask ; `brew install --cask izo/tap/ulk-app` ; signing Developer ID + notarisation #cli-go #macos #infra #effort-M
+
+## Todo
+
+## In Progress
+
+## Blocked
+
+## Done
+
+- [x] **[ULK-216]** Créer `.claudeignore` racine projet + ajouter deny rules `Read`/`Glob` sur `node_modules/**`, `dist/**`, `.git/**` — gain estimé +20 pts context-audit
+- [x] **[ULK-217]** Fix timeouts hooks : `rtk-compress.sh` 3ms→5000ms · vibe-island (PreCompact/SessionEnd/SessionStart/Stop/SubagentStart/SubagentStop) · hooks inline memory SessionStart/Stop · PermissionRequest caudex
+- [x] **[ULK-219]** Désactiver `playwright@claude-plugins-official` (contradiction avec règle CLAUDE.md global « JAMAIS Playwright »)
+- [x] **[ULK-221]** Corriger nom Coolify CLI dans veille.md (`coolify` → `coolify-cli`) — déjà appliqué lors de la réorganisation
+- [x] #SPIKE-006 [P2] Spike RTK vs bash wrapper — RTK adopté sans spike (mainteneur, ROI évident vs maintenance d'un wrapper interne) #tokens #spike <!--done:2026-04-27-->
+- [x] #INTG-014 [P2] Décision RTK — RTK retenu : ajouté à `cli-registry.json` priority `required`, doc d'install dans `install-reference.md`, agents invoquent `rtk proxy <cmd>` pour les commandes verbose #tokens <!--done:2026-04-27-->
+- [x] #TOK-004 [P2] Décision : Spike RTK — caduc, RTK adopté en base le 2026-04-27 sans spike préalable #tokens #decision <!--done:2026-04-27-->
+- [x] #ULK-177 [P3] Spike Wails v2 — scaffold `.app` macOS en Go ; valider build + signature + DMG ; 2 jours max #cli-go #macos <!--done:2026-04-28-->
+- [x] #ULK-205 [P1] Définir condition de freeze `install.sh` — lister les commandes Go devant exister avant de rétrograder le Bash en wrapper de compatibilité ; écrire la condition dans `docs/spec-cli-go.md` § Sortie Bash #cli-go <!--done:2026-04-27-->
+- [x] #ULK-206 [P2] Évaluer distribution ulk comme plugin Claude Code — no-go : co-existence install.sh + marketplace incompatible à court terme <!--no-go:2026-04-28-->
+- [x] #ULK-207 [P2] Migrer agents d'audit vers `isolation: "worktree"` — Sargeras (45), ED-209 (52), Vision (05), Robocop (11) déclarent worktree-isolated dans frontmatter (CC 2.1.49) <!--done:2026-04-28-->
+- [x] #ULK-208 [P3] Évaluer remplacement Routine (53) par `/loop` natif — verdict : complémentaires, Routine (53) non redondant, table décision ajoutée dans routines-protocol.md <!--done:2026-04-28-->
+- [x] #ULK-209 [P3] Status line custom ulk — `framework/tools/statusline.sh` opt-in `--with-statusline` <!--done:2026-04-28-->
+- [x] #ULK-210 [P3] Skills `context: fork` pour audits ulk — adopter le frontmatter `context: fork` (CC 2.1.0) pour les skills d'audit <!--done:2026-04-28-->
+- [x] #ULK-211 [P3] Migration TodoWrite → TaskCreate — verdict : pas de migration, TaskCreate opt-in intra-session, docs/todo.md reste source de vérité <!--done:2026-04-28-->
+- [x] #ULK-212 [P3] Audit mentions `/fork` → `/branch` — codebase déjà propre, rien à changer <!--done:2026-04-28-->
+
+> Historique complet des 190+ items antérieurs (ULK-000..204) → `git log --follow docs/08-todos/todo.md`
+
+%% kanban:settings
+{
+  "kanban-plugin": "board",
+  "monoboard-background-gradient": "retroFuture"
+}

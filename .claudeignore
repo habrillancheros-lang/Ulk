@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+coverage/
+.git/
+*.min.js
+*.min.css
+*.map
+*.lock
+__pycache__/
+.env
+.env.*
+*.pyc
+*.pyo
