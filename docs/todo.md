@@ -69,8 +69,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 0 — Spike (validation avant industrialisation)
 
-- [ ] #SPIKE-MA-001 [P0] POC `ed209` en Managed Agents — voir `## Blocked`
-- [ ] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents — voir `## Blocked`
 - [ ] #SPIKE-MA-003 [P1] Test custom tool host-side (Pattern 9) — POC agent qui appelle `gh pr create` via custom tool côté orchestrateur Node ; valider que le secret reste host-side ; livrable : `docs/research/spike-managed-agents-custom-tool.md` #managed-agents #spike #security #effort-M
 - [ ] #SPIKE-MA-004 [P2] Bench coût Sonnet 4.6 vs Opus 4.7 sur `sargeras` — même prompt, même repo, mesurer `usage` SSE ; décider modèle par défaut ; livrable : `docs/research/spike-managed-agents-models.md` #managed-agents #spike #cost #effort-M
 
@@ -116,12 +114,10 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 ### Epic : Token Optimizers (analyse 2026-04-26)
 
 > Spec : `docs/spec-token-optimizers.md` · Objectif : réduire la consommation de tokens Claude sans dégrader la qualité des agents.
-> Décisions ouvertes à trancher avant Phase 1 (TOK-001..003 + TOK-005).
+> Décisions ouvertes à trancher avant Phase 1 (TOK-001, TOK-003, TOK-005). TOK-002 ✅ fermé.
 
 #### Décisions ouvertes (à trancher avant Phase 1)
 
-- [ ] #TOK-001 [P0] Décision Token Savior vs Code Review Graph — voir `## Blocked`
-- [ ] #TOK-002 [P0] Décision TTL par défaut cache MCP — voir `## Blocked`
 - [ ] #TOK-005 [P2] Décision : politique licences — exclure AGPL ; documenter dans `framework/agents/_shared/token-optimizers-protocol.md` #tokens #decision #effort-XS
 
 #### Phase 1 — Spikes (validation des gains annoncés)
