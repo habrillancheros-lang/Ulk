@@ -150,12 +150,12 @@
     },
     {
       "id": "linear",
-      "name": "Linear API Key",
-      "command": null,
-      "check": "test -n \"$LINEAR_API_KEY\"",
+      "name": "Linear (wrapper GraphQL)",
+      "command": "framework/tools/linear.sh",
+      "check": "test -n \"$LINEAR_API_KEY\" && command -v jq",
       "check_type": "config",
       "install": {
-        "note": "Export LINEAR_API_KEY dans .zshrc/.bashrc. Pas de CLI officiel, utiliser curl + API GraphQL."
+        "note": "Export LINEAR_API_KEY dans .zshrc/.bashrc. Wrapper : framework/tools/linear.sh (curl + jq). Générer une clé sur https://linear.app/settings/api."
       },
       "replaces_mcp": "linear-mcp",
       "required_by": [
@@ -165,9 +165,15 @@
       "priority": "optional",
       "category": "project-management",
       "fallback": "mcp",
-      "fallback_reason": "Pas de CLI officiel. Le MCP reste plus pratique pour les opérations complexes.",
+      "fallback_reason": "Pas de CLI officiel. Le MCP reste préférable pour les opérations complexes (filtres GraphQL custom).",
+      "protocol": "agents/_shared/linear-protocol.md",
       "examples": [
-        "curl -s -X POST https://api.linear.app/graphql -H 'Authorization: $LINEAR_API_KEY' -H 'Content-Type: application/json' -d '{\"query\": \"{ issues { nodes { title state { name } } } }\"}'"
+        "./framework/tools/linear.sh list-teams",
+        "./framework/tools/linear.sh list-issues --team ENG --state 'In Progress'",
+        "./framework/tools/linear.sh get-issue ENG-42",
+        "./framework/tools/linear.sh create-issue --team ENG --title 'Fix auth' --priority 2",
+        "./framework/tools/linear.sh add-comment --issue ENG-42 --body 'Deployed to staging'",
+        "./framework/tools/linear.sh list-cycles --team ENG --active"
       ]
     },
     {

@@ -18,9 +18,14 @@ Avant d'utiliser un outil, vérifier sa disponibilité :
 - **Base de données** : `neonctl` si Neon, sinon `psql`/`mysql` direct
 - **Containers** : `docker`, `kubectl` direct
 
+## Linear — CLI-first (depuis 2026-04-29)
+
+- **CLI** : `framework/tools/linear.sh` + `$LINEAR_API_KEY` + `jq` — prioritaire
+- **Fallback MCP** : `mcp__claude_ai_Linear__*` si `LINEAR_API_KEY` absent ou pour les opérations complexes
+- Protocole : `_shared/linear-protocol.md`
+
 ## Outils MCP maintenus (pas de CLI viable)
 - **Figma** : MCP requis (pas de CLI pour lire les nodes/tokens) — namespace canonique : `mcp__plugin_figma_figma__*`
-- **Linear** : MCP préféré (API GraphQL possible mais verbose)
 
 ## Notion — CLI-first
 

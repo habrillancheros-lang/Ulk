@@ -37,7 +37,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Drifts à corriger en priorité
 
-- [ ] #ULK-226 [P2] Wrapper `framework/tools/linear.sh` — script bash + jq + curl qui factorise les 5-6 ops Linear courantes (list issues, create issue, add comment, list projects, list cycles) via GraphQL ; permet de réduire l'usage du MCP Linear sans le supprimer (fallback) ; doc : nouveau `_shared/linear-protocol.md` calqué sur `notion-protocol.md` #cli-first #tooling #effort-M
 
 #### Tier 1 — CLIs `essential`/`required` à ajouter au registry
 
@@ -202,6 +201,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #ULK-226 [P2] Wrapper `framework/tools/linear.sh` — 7 sous-commandes GraphQL (list-teams, list-issues, get-issue, create-issue, add-comment, list-projects, list-cycles) + `_shared/linear-protocol.md` + cli-registry.json + CLAUDE.md mis à jour <!--done:2026-04-29-->
 - [x] #ULK-225 [P1] Dédoublonner Figma MCP dans agamotto — alignement sur le namespace canonique `mcp__plugin_figma_figma__*` (cohérence avec brique) ; 5 outils Figma migrés `mcp__claude_ai_Figma__*` → `mcp__plugin_figma_figma__*` dans frontmatter + 5 références dans le corps ; registry régénéré <!--done:2026-04-29-->
 - [x] #ULK-248 [P1] Wrangler `replaces_mcp: cloudflare-mcp` — `framework/tools/cli-registry.json` mis à jour : `replaces_mcp: null` → `cloudflare-mcp`, ajout exemples `wrangler kv:key list`, `wrangler d1 execute`, `wrangler r2 object get` ; install note précise « couvre ~90% du MCP Cloudflare » <!--done:2026-04-29-->
 - [x] #ULK-249 [P1] Promotion `gws` `optional` → `recommended` — `framework/tools/cli-registry.json` ; `replaces_mcp` enrichi avec `google-drive-mcp` ; `_shared/cli-tools-protocol.md` § « Outils prioritaires » mentionne explicitement la bascule (~10-12K tokens MCP économisés) <!--done:2026-04-29-->
