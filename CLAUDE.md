@@ -129,6 +129,17 @@ Plugins clés : `/feature-dev` (task-runner) · `/simplify` (vision, 2b3) · `/c
 
 Prérequis : plugins installés via le marketplace Claude Code (`~/.claude/plugins/`).
 
+## Skill /symbols (bundlée — token optimization)
+
+Navigation LSP TypeScript/JavaScript. Alternative à `Read` pour les fichiers > 150 lignes.
+Installée dans `~/.claude/skills/symbols/`. Prérequis : `npm install -g typescript-language-server typescript`.
+
+Invocations : `/symbols list <fichier>` · `/symbols view <fichier> <symbole>` · `/symbols refs <fichier> <symbole>`
+
+Économies mesurées : −74% (signature fonction 221L) · −43% (interface 191L) · 0% avec fallback sur fichiers barrel.
+Règle de fallback : si `documentSymbol` retourne 0 symboles (fichier barrel/re-export) → `Read` directement.
+Source : `framework/community-skills/symbols/` (ulk, MIT). Spike : `docs/research/spike-token-savior.md`.
+
 ## Skills Figma (bundlées)
 
 Skills officielles Figma → code. Installées dans `~/.claude/skills/figma-*/`.

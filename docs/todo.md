@@ -150,7 +150,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 #### Phase 1 — Spikes (validation des gains annoncés)
 
 - [x] #SPIKE-002 [P0] Spike Token Optimizer MCP — voir `## Done` <!--done:2026-04-29-->
-- [ ] #SPIKE-003 [P1] Spike Token Savior (2.10) — installer, indexer `framework/packages/core/`, comparer "lire fichier entier" vs "naviguer par symbole" sur 3 tâches type ; livrable : `docs/research/spike-token-savior.md` #tokens #spike #effort-M
+- [x] #SPIKE-003 [P1] Spike Token Savior (2.10) — voir `## Done` <!--done:2026-04-29-->
 - [ ] #SPIKE-004 [P1] Spike Caveman Claude (2.1) — appliquer le system prompt à 2b3 (08) en mode checkpoint ; mesurer output tokens sur 5 checkpoints ; vérifier lisibilité PR comments générées #tokens #spike #effort-S
 - [ ] #SPIKE-005 [P2] Spike Code Review Graph (2.3) — indexer monorepo ulk avec Tree-sitter ; mesurer tokens sargeras avant/après ; comparer avec Token Savior #tokens #spike #effort-L
 - [ ] #SPIKE-007 [P3] Bench Claude Token Optimizer (2.5) vs claude-md-improver — appliquer aux mêmes 3 CLAUDE.md ; valider décision reject ou réviser #tokens #spike #effort-S
@@ -167,7 +167,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [ ] #INTG-007 [P1] Frontmatter `caveman: true` supporté — parseur agents (`framework/packages/core`) ; quand actif, injecte le system prompt caveman au début ; tests unitaires #tokens #core #effort-M
 - [ ] #INTG-008 [P1] Extension `/context-audit` ghost tokens — détecter whitespace excessif, fichiers binaires accidentels, blocks invisibles ; ajouter section "Ghost tokens" au score #tokens #skill #effort-M
 - [ ] #INTG-009 [P1] Update `CLAUDE.md` projet — bloc concision étendu (heuristiques Claude Token Efficient) ; bloc identique propagé dans `framework/agents/_shared/base-rules.md` #tokens #docs #effort-S
-- [ ] #INTG-010 [P1] Skill `/symbols` (Token Savior wrapper) — `~/.claude/skills/symbols/` : commandes `list <fichier>`, `view <symbole>`, `find <name>` ; backend LSP local #tokens #skill #effort-L
 - [ ] #INTG-011 [P1] Hint d'invocation `/symbols` dans agents code-heavy — vision (05), sargeras (45), robocop (11), simplify ; encourager navigation symbolique avant lecture fichier #tokens #agents #effort-S
 - [ ] #INTG-015 [P1] Guide `docs/guides/token-optimization.md` — recense tous les leviers ulk (les 4 règles + outils retenus + invocations) #tokens #docs #effort-M
 - [ ] #INTG-016 [P1] Guide `docs/guides/large-codebase.md` — option Claude Context (Zilliz) documentée comme avancée pour monorepos > 100K LOC ; non intégré au core #tokens #docs #effort-S
@@ -198,11 +197,13 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [?] #SPIKE-MA-001 [P0] POC `ed209` en Managed Agents <!--blocked:TOOL-MA-001 (ant CLI absente)--> <!--blocked-since:2026-04-29-->
 - [?] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents <!--blocked:TOOL-MA-001 (ant CLI absente)--> <!--blocked-since:2026-04-29-->
-- [?] #TOK-001 [P0] Décision Token Savior vs Code Review Graph <!--blocked:SPIKE-003+SPIKE-005 non faits--> <!--blocked-since:2026-04-29-->
+- [?] #TOK-001 [P0] Décision Token Savior vs Code Review Graph <!--blocked:SPIKE-005 non fait (SPIKE-003 ✅ ADOPT-CONDITIONAL)--> <!--blocked-since:2026-04-29-->
 - [?] #INTG-003 [P0] Wrapper MCP cache `framework/tools/mcp-cache/` — proxy MCP léger (TS) avec TTL configurable <!--blocked:SPIKE-002 verdict DEFER — réactiver si audit CLI-first révèle >10% appels MCP résiduels--> <!--blocked-since:2026-04-29-->
 
 ## Done
 
+- [x] #INTG-010 [P1] Skill `/symbols` — `framework/community-skills/symbols/SKILL.md` ; commandes `list|view|refs` (documentSymbol+hover+findReferences) ; règle fallback : 0 symboles → Read ; prérequis `typescript-language-server` ; bundlée par défaut dans `install.sh` ; doc dans `CLAUDE.md` + `install-reference.md` <!--done:2026-04-29-->
+- [x] #SPIKE-003 [P1] Spike Token Savior — LSP `documentSymbol + hover` vs `Read` fichier sur `framework/packages/core/` (917L, 5 fichiers TS) ; verdict **ADOPT-CONDITIONAL** (−53% tokens moyenne sur 3 tâches : T1 −74%, T2 −43%, T3 0% fallback barrel) ; débloque INTG-010 ; prérequis `typescript-language-server` ; livrable : `docs/research/spike-token-savior.md` <!--done:2026-04-29-->
 - [x] #PORT-MA-005 [P1] Portage `ci-guard` (54) — frontmatter `managed-agents: {env: ulk-ci, trigger: webhook-check_suite.completed, custom_tools: [gh_pr_create]}` ; orchestrateur `orchestrators/ci-guard.ts` (exports CIGuardPayload + webhook handler) ; draft PR uniquement ; golden test <!--done:2026-04-29-->
 - [x] #PORT-MA-004 [P1] Portage `2b3` (08) — frontmatter `managed-agents: {env: ulk-dev, custom_tools: [git_commit, git_push], trigger: cron-daily-18h}` ; orchestrateur `orchestrators/2b3.ts` ; execFileSync args tableau (pas d'injection) ; golden test <!--done:2026-04-29-->
 - [x] #PORT-MA-003 [P1] Portage `lovecraft memory capture` (47) — frontmatter `managed-agents: {memory_store: true, output: /mnt/memory/{store}/}` ; orchestrateur `orchestrators/lovecraft-memory-capture.ts` ; custom tool `memory_sync_write` (validation anti-traversal) ; golden test <!--done:2026-04-29-->

@@ -668,6 +668,10 @@ cmd_install() {
   # Source: community-skills/context-audit/ — health score + token-waste analysis for Claude Code setups
   _install_context_audit_skill
 
+  # Symbols skill (ulk) — LSP-powered symbolic navigation, -40 to -74% tokens on large TS/JS files
+  # Source: community-skills/symbols/ — requires typescript-language-server (npm install -g typescript-language-server typescript)
+  _install_symbols_skill
+
   # Architecture diagram skill (Cocoon-AI) — bundled by default, zero cost, no API
   # Source: community-skills/architecture-diagram/ — vendored from github.com/Cocoon-AI/architecture-diagram-generator (MIT)
   _install_architecture_diagram_skill
@@ -819,6 +823,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"✓|Swift skills|SwiftUI · SwiftData · Concurrency · Testing · A11y…"
     tbl="$tbl"$'\n'"✓|Flutter skills|Flutter Tester · OWASP Security"
     tbl="$tbl"$'\n'"✓|context-audit|/context-audit — health score 0-100"
+    tbl="$tbl"$'\n'"✓|symbols|/symbols list|view|refs — LSP navigation, -40 à -74% tokens"
     tbl="$tbl"$'\n'"✓|arch-diagram|/architecture-diagram — HTML+SVG, \$0, no API"
     tbl="$tbl"$'\n'"$([ "$OPT_FIGMA_MCP" = true ]  && echo "✓|Figma MCP|configuré"   || echo "○|Figma MCP|--with-figma-mcp")"
     tbl="$tbl"$'\n'"$([ "$OPT_STITCH_MCP" = true ] && echo "✓|Stitch MCP|configuré"  || echo "○|Stitch MCP|--with-stitch-mcp")"
@@ -862,6 +867,7 @@ cmd_install() {
       printf "  ${OK}  Flutter skills  Testing · OWASP Security\n" || \
       printf "  ${WARN}  Flutter skills  ${D}skipped (profile: %s)${NC}\n" "$OPT_PROFILE"
     printf "  ${OK}  context-audit   /context-audit — health score 0-100\n"
+    printf "  ${OK}  symbols         /symbols list|view|refs — LSP navigation, -40 à -74%% tokens\n"
     printf "  ${OK}  arch-diagram    /architecture-diagram — HTML+SVG, \$0, no API\n"
     [ "$OPT_FIGMA_MCP" = true ] \
       && printf "  ${OK}  Figma MCP       configuré\n" \

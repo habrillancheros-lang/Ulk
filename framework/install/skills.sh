@@ -13,6 +13,17 @@ _install_context_audit_skill() {
   _step_ok "context-audit" "/context-audit — token waste + health score"
 }
 
+_install_symbols_skill() {
+  local src="$SCRIPT_DIR/framework/community-skills/symbols"
+  if [ ! -f "${src}/SKILL.md" ]; then
+    printf "  ${WARN}  %-14s ${D}community-skills/symbols/SKILL.md not found${NC}\n" "symbols"
+    return
+  fi
+  run rm -rf "$SKILLS_DIR/symbols"
+  run cp -r "$src" "$SKILLS_DIR/symbols"
+  _step_ok "symbols" "/symbols list|view|refs — LSP navigation, -40 to -74% tokens"
+}
+
 _install_figma_skills() {
   local n=0
   local figma_src="$SCRIPT_DIR/framework/community-skills/figma"
