@@ -68,6 +68,12 @@ Consommateurs prévus : Killbill (56) cost correlation · Gandalf (34) drift det
 
 Spec complète : `framework/accountability/protocol.md`
 
+## Context Mode (token optimization)
+
+Hook PostToolUse opt-in qui intercepte les outputs > 2 000 tokens (`Bash`, `mcp__github__*`) et les stocke dans `~/.claude/state/context-mode.sqlite`, retournant un pointeur compact `[context-mode#<id>]`. Activation : `./install.sh --with-context-mode`. Économie estimée : **-$8 à -$24/mois** sur les output tokens (cf. `docs/research/spike-context-mode.md`). Requiert `python3` + `sqlite3` (présents par défaut macOS/Linux).
+
+Query d'une entrée stockée : `sqlite3 ~/.claude/state/context-mode.sqlite "SELECT content FROM entries WHERE id='<id>';"`
+
 ## Memory
 
 11 agents with persistent memory via `.claude/agents/` + `memory: local`. Stored in `~/.claude/agent-memory-local/<agent>/`.

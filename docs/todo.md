@@ -156,7 +156,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 2 — Intégration P0
 
-- [ ] #INTG-001 [P0] Hook Context Mode `framework/hooks-examples/context-mode.sh` — PostToolUse matcher=Bash + MCP github ; intercepte stdout > 2K tokens, stocke dans `.claude/state/context-mode.sqlite`, renvoie pointeur `[context-mode#<id>]` #tokens #hooks #effort-M
 - [ ] #INTG-002 [P0] Skill `/context-mode` — `~/.claude/skills/context-mode/` : commandes `query <id>`, `list`, `purge`, `stats` ; lit la SQLite, renvoie l'output ciblé à la demande #tokens #skill #effort-M
 - [ ] #INTG-003 [P0] Wrapper MCP cache `framework/tools/mcp-cache/` — proxy MCP léger (TS) avec TTL configurable par serveur, key = SHA(tool+args), store in-memory + JSON snapshot ; flag `--with-mcp-cache` dans `install.sh` #tokens #mcp #effort-L
 - [ ] #INTG-004 [P0] Doc `framework/agents/_shared/token-optimizers-protocol.md` — référence canonique : matrice outils, décisions, invocations ; héritée par gandalf, killbill, context-audit #tokens #docs #effort-S
@@ -204,6 +203,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #INTG-001 [P0] Hook Context Mode prod — `framework/tools/hooks/context-mode.sh` (Python+sqlite3, fail-safe), `.claude/hooks-examples/context-mode.json` (matcher Bash|mcp_github), `install.sh --with-context-mode` + `_enable_context_mode()`, doc CLAUDE.md + install-reference.md ; testé sur 9KB output → pointeur `[context-mode#<id>]` <!--done:2026-04-29-->
 - [x] #SPIKE-001 [P0] Spike Context Mode — verdict ADOPT ; gain -$8 à -$24/mois (5-9% baseline) sur outputs verbeux Bash/MCP ; hook POC `framework/hooks-examples/context-mode.sh` + SQLite + settings fragment ; seuil 8KB (~2K tokens) <!--done:2026-04-29-->
 - [x] #INTG-017 [P0] Baseline tokens — `docs/reports/token-baseline-2026-04.md` : 258M tokens, ~$352/mois, cache write (44%) + cache read (41%) + output (16%), 2 331 turns, mix sonnet 74.5% / opus 25.5% <!--done:2026-04-29-->
 - [x] #ULK-226 [P2] Wrapper `framework/tools/linear.sh` — 7 sous-commandes GraphQL (list-teams, list-issues, get-issue, create-issue, add-comment, list-projects, list-cycles) + `_shared/linear-protocol.md` + cli-registry.json + CLAUDE.md mis à jour <!--done:2026-04-29-->
