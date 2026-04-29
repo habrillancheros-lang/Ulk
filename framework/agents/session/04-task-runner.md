@@ -13,6 +13,7 @@ extends:
   - _shared/cli-tools-protocol.md
   - _shared/memory-protocol.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/faru-protocol.md
 ---
 
 # Agent Task Runner
@@ -50,12 +51,43 @@ Pour exécuter **toutes** les tâches restantes de manière autonome jusqu'à co
 
 ---
 
-## Phase 1 : État des lieux
-
-### 1.1 - Charger docs/todo.md
+## Phase 0.5 : Détection du mode documentaire
 
 ```bash
+# Détection automatique — voir _shared/faru-protocol.md
+DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null \
+  | sed 's/doc-mode:[[:space:]]*//' | tr -d '[:space:]"'"'"')
+[ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ] && {
+  [ -d backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
+}
+echo "▸ Mode documentaire : $DOC_MODE"
+```
+
+| `DOC_MODE` | Source des tâches | Mise à jour statut |
+|---|---|---|
+| `obsidian` | `docs/todo.md` (Kanban) | Déplacer la ligne dans `## Done` |
+| `coexist` | `docs/todo.md` (Kanban) | Idem — `backlog/` réservé aux specs/kata |
+| `faru` | `backlog/*/CARD.md` (`type: task`) | `sed` frontmatter `status: wip/done` |
+
+---
+
+## Phase 1 : État des lieux
+
+### 1.1 - Charger les tâches
+
+**Mode `obsidian` ou `coexist`** :
+```bash
 cat docs/todo.md
+```
+
+**Mode `faru`** :
+```bash
+# Tâches todo
+grep -rl "^status: todo" backlog/*/CARD.md 2>/dev/null | sort
+# Tâches en cours
+grep -rl "^status: wip" backlog/*/CARD.md 2>/dev/null | sort
+# Lire une carte
+cat backlog/<slug>/CARD.md
 ```
 
 Extraire :
@@ -228,8 +260,9 @@ Checklist :
 Critère atteint ? [Oui/Non]
 ```
 
-### 3.2 - Mise à jour docs/todo.md
+### 3.2 - Mise à jour du statut
 
+**Mode `obsidian` ou `coexist`** — mettre à jour `docs/todo.md` :
 ```markdown
 ### #001 · 🏗️ Setup du projet
 > ✅ **Terminé** le [date heure]
@@ -240,6 +273,15 @@ Critère atteint ? [Oui/Non]
 
 **Résumé :** [1-2 lignes sur ce qui a été fait]
 **Commits :** [hash1], [hash2]
+```
+
+**Mode `faru`** — mettre à jour le frontmatter de la carte :
+```bash
+CARD="backlog/<slug>/CARD.md"
+sed -i 's/^status: wip/status: done/' "$CARD"
+# Ajouter la date de complétion
+sed -i "/^status: done/a completed: $(date +%Y-%m-%d)" "$CARD"
+git add "$CARD" && git commit -m "board: done — <titre de la tâche>"
 ```
 
 ### 3.3 - Commit Git

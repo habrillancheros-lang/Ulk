@@ -23,21 +23,50 @@ Avantages clés face à `docs/todo.md` (Obsidian Kanban) :
 | Git | Fichier unique, diffs bruités | Commit par carte (`board: <titre>`) |
 | Live reload | Requiert Obsidian ouvert | OUI (`faru` — serveur local) |
 
-## Quand choisir faru vs Obsidian
+## Règle de décision — quel mode choisir ?
 
+### Trois modes
+
+| Mode | Valeur `doc-mode:` | Comportement |
+|---|---|---|
+| **obsidian** | `obsidian` | Tout dans `docs/todo.md` + `docs/spec.md` (mode historique) |
+| **coexist** | `coexist` ou absent + `backlog/` présent | `docs/todo.md` pour les tasks session · `backlog/` pour specs, kata, milestones |
+| **faru** | `faru` | `backlog/` pour tout (tasks + specs + kata) |
+
+### Déclarer le mode dans `CLAUDE.md`
+
+Ajouter en frontmatter YAML :
+
+```yaml
+---
+doc-mode: coexist    # obsidian | coexist | faru
+---
 ```
-Obsidian Kanban (docs/todo.md)  →  projet solo, vault Obsidian existant,
-                                   besoin de wikilinks inter-notes
 
-faru (backlog/)                 →  équipe, beaucoup de cartes spec,
-                                   dispatch agent automatisé,
-                                   kata récurrents (dojo),
-                                   CI headless sans Obsidian
+Si le champ est absent, les agents appliquent la détection automatique.
+
+### Algorithme de détection (snippet réutilisable par tous les agents)
+
+```bash
+# ── Détection du mode documentaire ──────────────────────────────────────────
+DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null \
+  | sed 's/doc-mode:[[:space:]]*//' | tr -d '[:space:]"'"'"')
+if [ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ]; then
+  [ -d backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
+fi
+# DOC_MODE = obsidian | coexist | faru
 ```
 
-Les deux modes sont **compatibles** dans un même projet. Il est possible de
-maintenir `docs/todo.md` (Obsidian) pour les tâches de session et `backlog/`
-(faru) pour les specs long-courrier et les kata.
+### Règle de répartition (mode `coexist` — recommandé)
+
+| Type de contenu | Durée/Nature | Outil |
+|---|---|---|
+| Tâche de session | < 1 jour, atomique | `docs/todo.md` (Obsidian Kanban) |
+| Epic / milestone | Multi-jours, structuré | `backlog/YYYY-MM-DD-milestone-*/` (faru) |
+| Spec | Documentaire long-courrier | `backlog/YYYY-MM-DD-spec-*/` (faru) |
+| Kata récurrent | Cron, dojo | `backlog/YYYY-MM-DD-kata-*/` (faru) |
+
+Les deux modes sont **compatibles** dans un même projet grâce à `coexist`.
 
 ## Install
 
