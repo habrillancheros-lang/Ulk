@@ -107,9 +107,9 @@
       "check": "wrangler --version",
       "install": {
         "global": "npm i -g wrangler",
-        "note": "Puis `wrangler login`. Déploiement Cloudflare Workers et Pages."
+        "note": "Puis `wrangler login`. Déploiement Cloudflare Workers et Pages. Couvre ~90% du MCP Cloudflare (KV, D1, R2, Workers)."
       },
-      "replaces_mcp": null,
+      "replaces_mcp": "cloudflare-mcp",
       "required_by": [
         "deploy:cloudflare"
       ],
@@ -120,6 +120,9 @@
         "wrangler deploy",
         "wrangler tail",
         "wrangler d1 create my-database",
+        "wrangler d1 execute my-database --command 'SELECT 1'",
+        "wrangler kv:key list --binding=MY_KV",
+        "wrangler r2 object get my-bucket/path/to/file",
         "wrangler pages domains list"
       ]
     },
@@ -580,13 +583,13 @@
       "check": "gws --version",
       "install": {
         "global": "npm i -g @googleworkspace/cli",
-        "note": "Remplace potentiellement les MCP Google Calendar et Gmail."
+        "note": "Remplace 3 MCPs Google (Calendar + Gmail + Drive, ~10-12K tokens cumulés). Promu recommended depuis 2026-04-29."
       },
-      "replaces_mcp": "google-calendar-mcp, gmail-mcp",
+      "replaces_mcp": "google-calendar-mcp, gmail-mcp, google-drive-mcp",
       "required_by": [
         "brigitte"
       ],
-      "priority": "optional",
+      "priority": "recommended",
       "category": "productivity",
       "examples": [
         "gws mcp -s drive,gmail,calendar,sheets"

@@ -37,9 +37,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Drifts à corriger en priorité
 
-- [ ] #ULK-248 [P1] Compléter `replaces_mcp` pour `wrangler` (Cloudflare) — `framework/tools/cli-registry.json` : passer `replaces_mcp: null` → `replaces_mcp: cloudflare-mcp` ; ajouter exemples `wrangler kv:key list`, `wrangler d1 execute`, `wrangler r2 object` ; preuve : MCP Cloudflare encore chargé en session (~10-12K tokens) alors que `wrangler` couvre 90% #cli-first #registry #effort-XS
-- [ ] #ULK-249 [P1] Promouvoir `gws` `optional` → `recommended` — `framework/tools/cli-registry.json` (entrée `gws`) ; remplace 3 MCPs Google (Calendar + Gmail + Drive, ~10-12K tokens cumulés) ; mettre à jour `_shared/cli-tools-protocol.md` pour mentionner explicitement la bascule #cli-first #registry #effort-XS
-- [ ] #ULK-225 [P1] Dédoublonner Figma MCP dans agamotto — `framework/agents/docs/17-agamotto.md:5` charge `mcp__claude_ai_Figma__*` ET `mcp__plugin_figma_figma__*` ; garder seulement le canonique référencé par `_shared/figma-protocol.md` ; tester que les opérations Figma de l'agent restent fonctionnelles #agents #cleanup #effort-XS
 - [ ] #ULK-226 [P2] Wrapper `framework/tools/linear.sh` — script bash + jq + curl qui factorise les 5-6 ops Linear courantes (list issues, create issue, add comment, list projects, list cycles) via GraphQL ; permet de réduire l'usage du MCP Linear sans le supprimer (fallback) ; doc : nouveau `_shared/linear-protocol.md` calqué sur `notion-protocol.md` #cli-first #tooling #effort-M
 
 #### Tier 1 — CLIs `essential`/`required` à ajouter au registry
@@ -205,6 +202,9 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #ULK-225 [P1] Dédoublonner Figma MCP dans agamotto — alignement sur le namespace canonique `mcp__plugin_figma_figma__*` (cohérence avec brique) ; 5 outils Figma migrés `mcp__claude_ai_Figma__*` → `mcp__plugin_figma_figma__*` dans frontmatter + 5 références dans le corps ; registry régénéré <!--done:2026-04-29-->
+- [x] #ULK-248 [P1] Wrangler `replaces_mcp: cloudflare-mcp` — `framework/tools/cli-registry.json` mis à jour : `replaces_mcp: null` → `cloudflare-mcp`, ajout exemples `wrangler kv:key list`, `wrangler d1 execute`, `wrangler r2 object get` ; install note précise « couvre ~90% du MCP Cloudflare » <!--done:2026-04-29-->
+- [x] #ULK-249 [P1] Promotion `gws` `optional` → `recommended` — `framework/tools/cli-registry.json` ; `replaces_mcp` enrichi avec `google-drive-mcp` ; `_shared/cli-tools-protocol.md` § « Outils prioritaires » mentionne explicitement la bascule (~10-12K tokens MCP économisés) <!--done:2026-04-29-->
 - [x] **[ULK-216]** Créer `.claudeignore` racine projet + ajouter deny rules `Read`/`Glob` sur `node_modules/**`, `dist/**`, `.git/**` — gain estimé +20 pts context-audit
 - [x] **[ULK-217]** Fix timeouts hooks : `rtk-compress.sh` 3ms→5000ms · vibe-island (PreCompact/SessionEnd/SessionStart/Stop/SubagentStart/SubagentStop) · hooks inline memory SessionStart/Stop · PermissionRequest caudex
 - [x] **[ULK-219]** Désactiver `playwright@claude-plugins-official` (contradiction avec règle CLAUDE.md global « JAMAIS Playwright »)
