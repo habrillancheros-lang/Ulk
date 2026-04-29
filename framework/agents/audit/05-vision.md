@@ -90,6 +90,8 @@ git shortlog -sn | head -5
 
 Identifier : langages, frameworks, build/test, linters, CI/CD.
 
+> 💡 **Navigation symbolique (TypeScript/JavaScript)** — Pour les fichiers > 150 lignes, préférer `/symbols list <file>` ou `/symbols view <file> <symbol>` plutôt que `Read` complet (−40 à −74% tokens). Utiliser `/symbols refs <file> <symbol>` pour tracer l'impact cross-fichier d'un type ou d'une fonction. Fallback `Read` si le fichier est un barrel/re-export (0 symboles retournés).
+
 ## Phase A2 : Audit multi-niveaux (8 dimensions)
 
 ### 2.1 - 🏗️ ARCHITECTURE

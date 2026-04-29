@@ -279,6 +279,8 @@ find .github/workflows -name '*.yml' -o -name '*.yaml' 2>/dev/null | wc -l
 
 ## Phase 3 — Audit profond (10 axes)
 
+> 💡 **Navigation symbolique (TypeScript/JavaScript)** — Avant de `Read` un fichier entier pour analyser un axe, vérifier : `wc -l <file>`. Si > 150 lignes, utiliser `/symbols list <file>` pour le plan du fichier, `/symbols view <file> <symbol>` pour une signature ciblée (−40 à −74% tokens). `/symbols refs` pour les impacts cross-fichier. Fallback `Read` si le fichier est un barrel ou retourne 0 symboles.
+
 Pour chaque axe, appliquer la grille d'evaluation ci-dessous. Adapter les criteres au stack detecte.
 
 ### 1. Architecture & Structure (score /10)
