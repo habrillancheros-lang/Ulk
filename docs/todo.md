@@ -24,8 +24,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ### Hygiène contexte ulk
 
-- [ ] **[ULK-220]** Purger ou rafraîchir mémoire stale godspeed (`~/.claude/agent-memory-local/ulk-godspeed/` — 34 j sans écriture)
-
 ### Apple frameworks (déférés à Wails)
 
 - [ ] **[ULK-224]** Lors du spike Wails (ULK-177+), noter dans la spec que le layer Swift peut appeler **Apple Vision** (OCR screenshots Figma/a11y, ~100 LOC wrapper Swift) et **FoundationModels** (modèle 3B on-device, latence ~200ms vs 800ms apfel subprocess) — imports conditionnels macOS 26+. Verdict spike : MAYBE / pas d'intégration CGo côté Go CLI. Source : `docs/09-research/apple-frameworks-spike.md` (APPLE-001 + APPLE-002)
@@ -78,23 +76,12 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 1 — Tooling (générateur + install)
 
-- [x] #TOOL-MA-001 [P0] Installer `ant` CLI dans `install.sh` — voir `## Done` <!--done:2026-04-29-->
-- [x] #TOOL-MA-002 [P0] Générateur `generate-managed-agents.cjs` — voir `## Done` <!--done:2026-04-29-->
-- [x] #TOOL-MA-003 [P0] Environments par défaut — voir `## Done` <!--done:2026-04-29-->
-- [x] #TOOL-MA-004 [P0] Orchestrateur TypeScript template — voir `## Done` <!--done:2026-04-29-->
-- [x] #TOOL-MA-005 [P0] `install.sh --with-managed-agents` end-to-end — voir `## Done` <!--done:2026-04-29-->
 - [ ] #TOOL-MA-006 [P1] Audit-only mode — `ulk install --audit-only --with-managed-agents` simule sans créer ; output JSON dans `.ulk-reports/ma-audit-<ts>.json` #managed-agents #install #audit #effort-M
 - [ ] #TOOL-MA-007 [P1] Helper `ulk ma <agent> <prompt>` — CLI thin wrapper qui charge l'AGENT_ID depuis `ids.json`, crée une session, ouvre stream, affiche output text #managed-agents #cli #effort-M
 - [ ] #TOOL-MA-008 [P2] Golden tests pour le générateur — `framework/tests/managed-agents/<agent>.golden.yaml` ; vérifie que `generate-managed-agents.cjs` produit le YAML attendu ; intégré au CI #managed-agents #tests #effort-M
 
 #### Phase 2 — Portage des 5 agents prioritaires
 
-- [x] #PORT-MA-001 [P0] Portage `ed209` (52) — voir `## Done` <!--done:2026-04-29-->
-- [x] #PORT-MA-002 [P0] Portage `sargeras` (45) — voir `## Done` <!--done:2026-04-29-->
-
-- [x] #PORT-MA-003 [P1] Portage `lovecraft memory capture` (47) — voir `## Done` <!--done:2026-04-29-->
-- [x] #PORT-MA-004 [P1] Portage `2b3` (08) — voir `## Done` <!--done:2026-04-29-->
-- [x] #PORT-MA-005 [P1] Portage `ci-guard` (54) — voir `## Done` <!--done:2026-04-29-->
 - [ ] #PORT-MA-006 [P2] Documenter pattern de portage — `framework/agents/_shared/managed-agents-protocol.md` à partir des 5 portages ; checklist (frontmatter, custom tools, env, golden test, orchestrateur) #managed-agents #docs #effort-M
 
 #### Phase 3 — Routines
@@ -135,26 +122,12 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [ ] #TOK-001 [P0] Décision Token Savior vs Code Review Graph — voir `## Blocked`
 - [ ] #TOK-002 [P0] Décision TTL par défaut cache MCP — voir `## Blocked`
-- [ ] #TOK-003 [P1] Décision : Caveman mode — invocation par flag frontmatter, skill globale, ou les deux ? #tokens #decision #effort-XS
 - [ ] #TOK-005 [P2] Décision : politique licences — exclure AGPL ; documenter dans `framework/agents/_shared/token-optimizers-protocol.md` #tokens #decision #effort-XS
 
 #### Phase 1 — Spikes (validation des gains annoncés)
 
-- [x] #SPIKE-002 [P0] Spike Token Optimizer MCP — voir `## Done` <!--done:2026-04-29-->
-- [x] #SPIKE-003 [P1] Spike Token Savior (2.10) — voir `## Done` <!--done:2026-04-29-->
-- [ ] #SPIKE-004 [P1] Spike Caveman Claude (2.1) — appliquer le system prompt à 2b3 (08) en mode checkpoint ; mesurer output tokens sur 5 checkpoints ; vérifier lisibilité PR comments générées #tokens #spike #effort-S
 - [ ] #SPIKE-005 [P2] Spike Code Review Graph (2.3) — indexer monorepo ulk avec Tree-sitter ; mesurer tokens sargeras avant/après ; comparer avec Token Savior #tokens #spike #effort-L
 - [ ] #SPIKE-007 [P3] Bench Claude Token Optimizer (2.5) vs claude-md-improver — appliquer aux mêmes 3 CLAUDE.md ; valider décision reject ou réviser #tokens #spike #effort-S
-
-#### Phase 2 — Intégration P0
-
-- [x] #INTG-002 [P0] Skill `/context-mode` — voir `## Done` <!--done:2026-04-29-->
-- [x] #INTG-004 [P0] Doc protocole token-optimizers — voir `## Done` <!--done:2026-04-29-->
-- [x] #INTG-005 [P0] Gandalf Phase 6 — voir `## Done` <!--done:2026-04-29-->
-
-#### Phase 3 — Intégration P1
-
-- [ ] #INTG-011 [P1] Hint d'invocation `/symbols` dans agents code-heavy — vision (05), sargeras (45), robocop (11), simplify ; encourager navigation symbolique avant lecture fichier #tokens #agents #effort-S
 
 #### Phase 4 — Intégration P2
 
@@ -186,6 +159,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #ULK-220 [P2] Purge mémoire stale godspeed — `~/.claude/agent-memory-local/ulk-godspeed/` supprimé (34 j sans écriture, aucun état critique) <!--done:2026-04-29-->
 - [x] #ULK-218 [P2] Skills oversized — verdict **NO ACTION** : skills sont on-demand (pas eager-load), coût réel ~$0.025/invocation · ~$2.50/mois (pas $40). Vrai levier cache write = accumulation conversation → `/compact` proactif (règle 4). Base prompt mesurée : ~12K tokens · $2.79/mois. <!--done:2026-04-29-->
 - [x] #INTG-018 [P1] Mesure post-Phase 2 — `docs/reports/token-progress.md` : output/turn −15,8 % signal (heuristiques concision), projection −$57 à −$103/mois selon activation /caveman + Context Mode <!--done:2026-04-29-->
 - [x] #INTG-016 [P1] Guide `docs/guides/large-codebase.md` — Zilliz Cloud + Milvus local + Code Review Graph ; tableau décision par taille (< 10K → > 500K LOC) ; pourquoi non intégré au core <!--done:2026-04-29-->
