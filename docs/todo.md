@@ -101,9 +101,9 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [x] #PORT-MA-001 [P0] Portage `ed209` (52) — voir `## Done` <!--done:2026-04-29-->
 - [x] #PORT-MA-002 [P0] Portage `sargeras` (45) — voir `## Done` <!--done:2026-04-29-->
 
-- [ ] #PORT-MA-003 [P1] Portage `lovecraft memory capture` (47) — attache `memory_store` du workspace ; lit `MEMORY.md` du repo monté, écrit dans `/mnt/memory/<store>/` ; orchestrateur capture les writes pour sync inverse vers `docs/_memory/` #managed-agents #portage #memory #effort-L
-- [ ] #PORT-MA-004 [P1] Portage `2b3` (08) — daily checkpoint — needs `github_repository` resource ; custom tool `git_push` côté orchestrateur (token GitHub host-side) ; produit commit + push + update `docs/todo.md` #managed-agents #portage #checkpoint #effort-L
-- [ ] #PORT-MA-005 [P1] Portage `ci-guard` (54) — CI auto-fix — trigger webhook `check_suite.completed` (handler GitHub Actions ou Vercel function) ; clone repo + analyse logs CI + propose patch via PR ; custom tool `gh_pr_create` host-side #managed-agents #portage #ci #effort-XL
+- [x] #PORT-MA-003 [P1] Portage `lovecraft memory capture` (47) — voir `## Done` <!--done:2026-04-29-->
+- [x] #PORT-MA-004 [P1] Portage `2b3` (08) — voir `## Done` <!--done:2026-04-29-->
+- [x] #PORT-MA-005 [P1] Portage `ci-guard` (54) — voir `## Done` <!--done:2026-04-29-->
 - [ ] #PORT-MA-006 [P2] Documenter pattern de portage — `framework/agents/_shared/managed-agents-protocol.md` à partir des 5 portages ; checklist (frontmatter, custom tools, env, golden test, orchestrateur) #managed-agents #docs #effort-M
 
 #### Phase 3 — Routines
@@ -203,6 +203,9 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #PORT-MA-005 [P1] Portage `ci-guard` (54) — frontmatter `managed-agents: {env: ulk-ci, trigger: webhook-check_suite.completed, custom_tools: [gh_pr_create]}` ; orchestrateur `orchestrators/ci-guard.ts` (exports CIGuardPayload + webhook handler) ; draft PR uniquement ; golden test <!--done:2026-04-29-->
+- [x] #PORT-MA-004 [P1] Portage `2b3` (08) — frontmatter `managed-agents: {env: ulk-dev, custom_tools: [git_commit, git_push], trigger: cron-daily-18h}` ; orchestrateur `orchestrators/2b3.ts` ; execFileSync args tableau (pas d'injection) ; golden test <!--done:2026-04-29-->
+- [x] #PORT-MA-003 [P1] Portage `lovecraft memory capture` (47) — frontmatter `managed-agents: {memory_store: true, output: /mnt/memory/{store}/}` ; orchestrateur `orchestrators/lovecraft-memory-capture.ts` ; custom tool `memory_sync_write` (validation anti-traversal) ; golden test <!--done:2026-04-29-->
 - [x] #PORT-MA-002 [P0] Portage `sargeras` (45) — frontmatter `managed-agents: {model: sonnet-4-6, env: ulk-audit, task_budget: 200000}` ; orchestrateur `orchestrators/sargeras.ts` ; golden test 10 axes `framework/tests/managed-agents/sargeras.golden.md` <!--done:2026-04-29-->
 - [x] #PORT-MA-001 [P0] Portage `ed209` (52) — frontmatter `managed-agents: {model: sonnet-4-6, env: ulk-audit, output: /mnt/session/outputs/ed209-{ts}.md}` ; orchestrateur `orchestrators/ed209.ts` ; golden test 10 axes sécurité `framework/tests/managed-agents/ed209.golden.md` <!--done:2026-04-29-->
 - [x] #TOOL-MA-005 [P0] `install.sh --with-managed-agents` end-to-end — flag + `_install_managed_agents()` (ant CLI detection + npm fallback) + `generate-managed-agents.cjs` run ; IDs → `.ulk/managed-agents/ids.json` (gitignored) ; 99 agents YAML générables <!--done:2026-04-29-->

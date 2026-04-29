@@ -14,6 +14,12 @@ extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
   - _shared/routines-protocol.md
+managed-agents:
+  model: claude-sonnet-4-6
+  environment: ulk-ci
+  custom_tools: [gh_pr_create]
+  trigger: webhook-check_suite.completed
+  output_path: /mnt/session/outputs/ci-guard-{ts}.md
 ---
 
 # CI Guard (54)
