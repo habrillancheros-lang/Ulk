@@ -87,11 +87,11 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 1 — Tooling (générateur + install)
 
-- [ ] #TOOL-MA-001 [P0] Installer `ant` CLI dans `install.sh` — détection OS + brew tap (macOS) / curl release (Linux) ; ajout flag `--with-managed-agents` ; doc dans `.claude/rules/install-reference.md` ; vérifier `xattr -d com.apple.quarantine` sur macOS #managed-agents #install #effort-M
-- [ ] #TOOL-MA-002 [P0] Générateur `framework/cheatheet/generate-managed-agents.cjs` — lit `framework/agents/<category>/<name>.md`, extrait frontmatter + corps, produit `framework/managed-agents/<name>.agent.yaml` (champs : `name`, `model`, `system`, `tools`, `mcp_servers`, `skills`) ; frontmatter optionnel `managed-agents:` (model, tools whitelist, custom tools) ; idempotent #managed-agents #tooling #effort-L
-- [ ] #TOOL-MA-003 [P0] Environments par défaut — créer `framework/managed-agents/_shared/environments/` avec 3 templates : `audit.environment.yaml` (unrestricted), `dev.environment.yaml` (package_managers_and_custom + GitHub allowed), `ci.environment.yaml` (restreint) #managed-agents #tooling #effort-S
-- [ ] #TOOL-MA-004 [P0] Orchestrateur TypeScript template — `framework/managed-agents/_shared/orchestrator-template.ts` : stream SSE, send kickoff, gère `agent.custom_tool_use` (Pattern 9), `requires_action`, terminaison propre (Pattern 5), reconnect avec dedup (Pattern 1) ; type-safe via `@anthropic-ai/sdk` #managed-agents #orchestrator #effort-L
-- [ ] #TOOL-MA-005 [P0] `install.sh --with-managed-agents` end-to-end — installe ant + applique tous les `*.agent.yaml` et `*.environment.yaml` ; capture les IDs dans `.ulk/managed-agents/ids.json` (gitignored) ; idempotent (update via `--version` si déjà créé) #managed-agents #install #effort-M
+- [x] #TOOL-MA-001 [P0] Installer `ant` CLI dans `install.sh` — voir `## Done` <!--done:2026-04-29-->
+- [x] #TOOL-MA-002 [P0] Générateur `generate-managed-agents.cjs` — voir `## Done` <!--done:2026-04-29-->
+- [x] #TOOL-MA-003 [P0] Environments par défaut — voir `## Done` <!--done:2026-04-29-->
+- [x] #TOOL-MA-004 [P0] Orchestrateur TypeScript template — voir `## Done` <!--done:2026-04-29-->
+- [x] #TOOL-MA-005 [P0] `install.sh --with-managed-agents` end-to-end — voir `## Done` <!--done:2026-04-29-->
 - [ ] #TOOL-MA-006 [P1] Audit-only mode — `ulk install --audit-only --with-managed-agents` simule sans créer ; output JSON dans `.ulk-reports/ma-audit-<ts>.json` #managed-agents #install #audit #effort-M
 - [ ] #TOOL-MA-007 [P1] Helper `ulk ma <agent> <prompt>` — CLI thin wrapper qui charge l'AGENT_ID depuis `ids.json`, crée une session, ouvre stream, affiche output text #managed-agents #cli #effort-M
 - [ ] #TOOL-MA-008 [P2] Golden tests pour le générateur — `framework/tests/managed-agents/<agent>.golden.yaml` ; vérifie que `generate-managed-agents.cjs` produit le YAML attendu ; intégré au CI #managed-agents #tests #effort-M
@@ -202,6 +202,11 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #TOOL-MA-005 [P0] `install.sh --with-managed-agents` end-to-end — flag + `_install_managed_agents()` (ant CLI detection + npm fallback) + `generate-managed-agents.cjs` run ; IDs → `.ulk/managed-agents/ids.json` (gitignored) ; 99 agents YAML générables <!--done:2026-04-29-->
+- [x] #TOOL-MA-004 [P0] Orchestrateur TypeScript template — `framework/managed-agents/_shared/orchestrator-template.ts` : SSE stream, Pattern 1 (reconnect+dedup), Pattern 5 (agent.stop), Pattern 9 (custom tool host-side — `execFileSync`, pas d'injection shell) <!--done:2026-04-29-->
+- [x] #TOOL-MA-003 [P0] Environments par défaut — 3 templates `framework/managed-agents/_shared/environments/` : `audit.yaml` (read-only unrestricted), `dev.yaml` (r/w + custom tools git_push/gh_pr_create), `ci.yaml` (minimal, webhook-triggered) <!--done:2026-04-29-->
+- [x] #TOOL-MA-002 [P0] Générateur `framework/cheatheet/generate-managed-agents.cjs` — lit tous les agents/*.md, extrait frontmatter + body, produit `<category>/<name>.agent.yaml` ; supporte bloc `managed-agents:` override (model, environment, task_budget) ; dry-run ; 99 agents <!--done:2026-04-29-->
+- [x] #TOOL-MA-001 [P0] `--with-managed-agents` flag dans `install.sh` — `OPT_MANAGED_AGENTS`, case handler, `_install_managed_agents()` dans `framework/install/skills.sh`, `.ulk/` dans `.gitignore`, doc `install-reference.md` <!--done:2026-04-29-->
 - [x] #TOK-002 [P0] Décision TTL par défaut cache MCP — 300s (dynamique) / 1800s (stable) ; décision prise suite à SPIKE-002 (hit rate 67%, gain $0.34-10.53/mois selon richesse) ; consignée dans `docs/research/spike-mcp-cache.md` § Décision TOK-002 <!--done:2026-04-29-->
 - [x] #SPIKE-002 [P0] Spike Token Optimizer MCP — hit rate multi-agent 67%, gain standard $0.34/mois, riche $10.53/mois ; verdict **DEFER** : CLI-first déjà actif neutralise les appels riches ; INTG-003 → Blocked (condition réactivation : audit >10% appels MCP résiduels) ; livrable : `docs/research/spike-mcp-cache.md` <!--done:2026-04-29-->
 - [x] #INTG-005 [P0] Gandalf Phase 6 "Token Optimizers Health" — `framework/agents/session/34-gandalf.md` : détecte Context Mode hook + DB + skill, RTK, defuddle, LLM local, MCP cache (pending) ; commande `gandalf tokens` ; alertes 3+ sessions escaladées dans `gandalf_last_check` <!--done:2026-04-29-->

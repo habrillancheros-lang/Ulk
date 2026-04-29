@@ -16,6 +16,7 @@
 #   --with-accountability Install audit trail hook (PostToolUse → .ulk-reports/accountability.jsonl)
 #   --with-context-mode Install Context Mode hook (PostToolUse, intercepts >2K-token outputs → SQLite)
 #   --with-claude-design-skills Enable Claude Design export support (beta)
+#   --with-managed-agents   Install Managed Agents support (ant CLI + generator + env templates)
 #   --with-caveman-skill    Install caveman-compress (token compression, MIT)
 #   --profile <name>    Skill profile: web|ios|mobile|full (default: full)
 #                         web    = figma only (no swift, no flutter)
@@ -90,6 +91,7 @@ OPT_CONTEXT_MODE=false
 OPT_STATUSLINE=false
 OPT_CWB_APP_ICON=false
 OPT_LOGO_GENERATOR=false
+OPT_MANAGED_AGENTS=false
 OPT_DRY=false
 OPT_NO_INTERACTIVE=false
 OPT_WIZARD_DONE=false
@@ -110,6 +112,7 @@ while [ $# -gt 0 ]; do
     --without-obsidian-skills) OPT_OBSIDIAN=false ;;
     --with-figma-mcp)           OPT_FIGMA_MCP=true ;;
     --with-stitch-mcp)          OPT_STITCH_MCP=true ;;
+    --with-managed-agents)       OPT_MANAGED_AGENTS=true ;;
     --with-caveman-skill)        OPT_CAVEMAN=true ;;
     --with-cwb-app-icon)         OPT_CWB_APP_ICON=true ;;
     --with-logo-generator-skill) OPT_LOGO_GENERATOR=true ;;
@@ -787,6 +790,15 @@ cmd_install() {
     _enable_context_mode
   fi
 
+  # Managed Agents support (ant CLI + generator + environment templates)
+  if [ "$OPT_MANAGED_AGENTS" = true ]; then
+    _install_managed_agents
+    # Generate agent YAML files from framework/agents/
+    if command -v node >/dev/null 2>&1; then
+      run node "$SCRIPT_DIR/framework/cheatheet/generate-managed-agents.cjs" ${OPT_DRY:+--dry-run}
+    fi
+  fi
+
   # ULK statusline
   if [ "$OPT_STATUSLINE" = true ]; then
     _enable_statusline
@@ -822,6 +834,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_CLI_TELEMETRY" = true ] && echo "✓|CLI telemetry|hook installé → ./tools/cli-report.sh" || echo "○|CLI telemetry|--with-cli-telemetry")"
     tbl="$tbl"$'\n'"$([ "$OPT_ACCOUNTABILITY" = true ] && echo "✓|Accountability|audit trail → .ulk-reports/accountability.jsonl" || echo "○|Accountability|--with-accountability")"
     tbl="$tbl"$'\n'"$([ "$OPT_CONTEXT_MODE" = true ] && echo "✓|Context Mode|hook installé → ~/.claude/state/context-mode.sqlite" || echo "○|Context Mode|--with-context-mode")"
+    tbl="$tbl"$'\n'"$([ "$OPT_MANAGED_AGENTS" = true ] && echo "✓|Managed Agents|agent YAMLs générés → framework/managed-agents/" || echo "○|Managed Agents|--with-managed-agents (beta)")"
     tbl="$tbl"$'\n'"$([ "$OPT_STATUSLINE" = true ] && echo "✓|Statusline|cwd · modèle · ctx% · P0 · git" || echo "○|Statusline|--with-statusline")"
     tbl="$tbl"$'\n'"$([ "$OPT_CWB_APP_ICON" = true ] && echo "✓|cwb-app-icon|SnapAI → native AppIcon (iOS/macOS)" || echo "○|cwb-app-icon|--with-cwb-app-icon")"
     local _apfel_v="" _ollama_v=""
@@ -867,6 +880,7 @@ cmd_install() {
     [ "$OPT_CLI_TELEMETRY" = true ] && printf "  ${OK}  CLI telemetry   hook installé → ./tools/cli-report.sh\n" || printf "  ${WARN}  CLI telemetry   ${D}--with-cli-telemetry${NC}\n"
     [ "$OPT_ACCOUNTABILITY" = true ] && printf "  ${OK}  Accountability  audit trail → .ulk-reports/accountability.jsonl\n" || printf "  ${WARN}  Accountability  ${D}--with-accountability${NC}\n"
     [ "$OPT_CONTEXT_MODE" = true ] && printf "  ${OK}  Context Mode    hook installé → ~/.claude/state/context-mode.sqlite\n" || printf "  ${WARN}  Context Mode    ${D}--with-context-mode${NC}\n"
+    [ "$OPT_MANAGED_AGENTS" = true ] && printf "  ${OK}  Managed Agents  agent YAMLs → framework/managed-agents/\n" || printf "  ${WARN}  Managed Agents  ${D}--with-managed-agents (beta)${NC}\n"
     [ "$OPT_STATUSLINE" = true ] && printf "  ${OK}  Statusline      ulk statusline installée\n" || printf "  ${WARN}  Statusline      ${D}--with-statusline${NC}\n"
     [ "$OPT_CWB_APP_ICON" = true ] && printf "  ${OK}  cwb-app-icon    SnapAI → native AppIcon (iOS/macOS)\n" || printf "  ${WARN}  cwb-app-icon    ${D}--with-cwb-app-icon${NC}\n"
     [ "$OPT_LOGO_GENERATOR" = true ] && printf "  ${OK}  logo-generator  SVG+PNG logos via Gemini API\n" || printf "  ${WARN}  logo-generator  ${D}--with-logo-generator-skill${NC}\n"

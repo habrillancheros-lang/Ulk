@@ -1,0 +1,52 @@
+# audit.environment.yaml — Environnement pour les agents d'audit (ed209, sargeras)
+# Permissions : unrestricted — lecture complète du code + outils d'analyse
+# Agents : ed209 (52) · sargeras (45) · cutkiller (51) · frodo (62)
+
+name: ulk-audit
+description: Environnement d'audit — lecture unrestricted, web fetch, bash read-only
+
+allowed_tools:
+  - type: bash
+    # Read-only + analysis tools. No git push, no npm install, no file writes.
+    allowed_commands:
+      - grep
+      - find
+      - cat
+      - ls
+      - wc
+      - head
+      - tail
+      - diff
+      - git log
+      - git diff
+      - git show
+      - git status
+      - node --version
+      - npm list
+      - pip list
+      - cargo metadata
+  - type: computer
+    enabled: false
+  - type: web_search
+    enabled: true
+  - type: web_fetch
+    enabled: true
+    allowed_domains: []  # unrestricted
+
+file_access:
+  type: read_only
+  paths:
+    - /mnt/repo/**
+
+output_paths:
+  - /mnt/session/outputs/
+
+memory:
+  enabled: false
+
+network:
+  enabled: true
+
+execution:
+  max_tokens: 8192
+  timeout_seconds: 600

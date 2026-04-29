@@ -1,0 +1,69 @@
+# ci.environment.yaml — Environnement restreint pour le CI (ci-guard, triggers webhook)
+# Permissions : minimal — analyse logs CI + proposition de patch uniquement
+# Agents : ci-guard (54)
+# Trigger : webhook check_suite.completed (GitHub Actions / Vercel)
+
+name: ulk-ci
+description: Environnement CI — lecture logs + analyse + patch proposal via PR
+
+allowed_tools:
+  - type: bash
+    allowed_commands:
+      - grep
+      - find
+      - cat
+      - ls
+      - wc
+      - head
+      - tail
+      - diff
+      - git log
+      - git diff
+      - git show
+      - node --version
+      - npm list
+  - type: computer
+    enabled: false
+  - type: web_search
+    enabled: false
+  - type: web_fetch
+    enabled: false
+
+file_access:
+  type: read_only
+  paths:
+    - /mnt/repo/**
+
+output_paths:
+  - /mnt/session/outputs/
+
+memory:
+  enabled: false
+
+network:
+  enabled: false
+
+custom_tools:
+  - name: gh_pr_create
+    description: Create a patch PR from CI analysis (runs host-side)
+    input_schema:
+      type: object
+      properties:
+        title:
+          type: string
+        body:
+          type: string
+        patch_files:
+          type: array
+          items:
+            type: object
+            properties:
+              path:
+                type: string
+              content:
+                type: string
+      required: [title, body, patch_files]
+
+execution:
+  max_tokens: 4096
+  timeout_seconds: 300

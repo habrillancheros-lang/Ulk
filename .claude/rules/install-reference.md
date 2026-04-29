@@ -28,6 +28,7 @@ paths:
 ./install.sh --with-logo-generator-skill  # + skill logo-generator (SVG+PNG logos via Gemini API, requiert GEMINI_API_KEY)
 ./install.sh --with-cwb-app-icon          # + skill cwb-app-icon (SnapAI → AppIcon natif iOS/macOS, requiert clé OpenAI)
 ./install.sh --with-caveman-skill         # + skill caveman-compress (compression CLAUDE.md -46% tokens, MIT)
+./install.sh --with-managed-agents        # + Managed Agents support : ant CLI (beta) + generate-managed-agents.cjs + env templates → framework/managed-agents/ · IDs → .ulk/managed-agents/ids.json
 ./install.sh --dry-run                    # Simuler sans modifier
 ```
 

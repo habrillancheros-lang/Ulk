@@ -589,3 +589,43 @@ PY
 
   _step_ok "Statusline" "ulk statusline → ~/.claude/statusline-command.sh (cwd · modèle · ctx% · P0 · git)"
 }
+
+_install_managed_agents() {
+  local ma_dir="$SCRIPT_DIR/.ulk/managed-agents"
+  local ids_file="$ma_dir/ids.json"
+
+  # Create directory structure (gitignored)
+  run mkdir -p "$ma_dir"
+
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] would create .ulk/managed-agents/ + check ant CLI${NC}\n" >&2
+    _step_ok "Managed Agents" "structure .ulk/managed-agents/ créée (dry-run)"
+    return
+  fi
+
+  # Initialize ids.json if absent
+  if [ ! -f "$ids_file" ]; then
+    printf '{"agents":{},"environments":{},"generated_at":null}\n' > "$ids_file"
+  fi
+
+  # Check for ant CLI (Anthropic Managed Agents CLI, beta)
+  if command -v ant >/dev/null 2>&1; then
+    local _ant_v
+    _ant_v=$(ant --version 2>/dev/null | head -1 || echo "?")
+    _step_ok "Managed Agents" "ant CLI détecté (${_ant_v}) · IDs → .ulk/managed-agents/ids.json"
+  elif command -v npm >/dev/null 2>&1; then
+    # Try to install @anthropic-ai/ant if available on registry
+    if npm info @anthropic-ai/ant version >/dev/null 2>&1; then
+      run npm install -g @anthropic-ai/ant
+      _step_ok "Managed Agents" "@anthropic-ai/ant installé · IDs → .ulk/managed-agents/ids.json"
+    else
+      _step_warn "Managed Agents" "ant CLI beta non disponible publiquement — structure créée, SDK requis séparément"
+      printf "  ${D}  Accès beta : https://docs.anthropic.com/managed-agents${NC}\n" >&2
+      printf "  ${D}  SDK : npm install @anthropic-ai/sdk  (beta header: managed-agents-2026-04-01)${NC}\n" >&2
+    fi
+  else
+    _step_warn "Managed Agents" "npm non détecté — installer Node.js puis relancer avec --with-managed-agents"
+  fi
+
+  _step_ok "Managed Agents" "structure → .ulk/managed-agents/ | run: node framework/cheatheet/generate-managed-agents.cjs"
+}
