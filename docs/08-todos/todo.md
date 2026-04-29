@@ -126,6 +126,7 @@ spec: docs/spec.md
 ### Skills Community (Phase G)
 
 - [ ] #ULK-241 [P2] Intégrer kami (tw93) — skill design system pour documents professionnels générés par IA (One-Pager, Long Doc, Letter, Portfolio, Resume, Slides) ; esthétique parcheminée + accents bleu encre, SVG inline (12 types), multilingue EN/ZH/JA, profil marque via `~/.config/kami/brand.md` ; install opt-in `--with-kami-skill` (`npx skills add tw93/kami -a claude-code -g -y`) ; hooks : Shuri (01) docs pipeline, mdr (61) livrables produit, Tony (50) specs/briefs ; OWNERSHIP.md + CLAUDE.md mis à jour #skills #community #docs #effort-S
+- [ ] #ULK-242 [P2] Intégrer pomodoro (jakedahn) — skill référence du System Skill Pattern : timer Pomodoro + mémoire persistante SQLite (sessions, analytics, patterns) ; insights productivité cumulatifs (meilleurs créneaux, taux de complétion) ; install via marketplace Claude Code (`/plugin marketplace add jakedahn/pomodoro`) ; démo du pattern CLI + SKILL.md + DB pour toute skill stateful dans ulk ; hooks : 2b3 (08) checkpoint fin de session, Gandalf (34) audit durée/contexte ; OWNERSHIP.md + CLAUDE.md mis à jour #skills #community #productivity #effort-S
 
 ## Todo
 
