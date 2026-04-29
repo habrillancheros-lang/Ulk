@@ -1543,6 +1543,63 @@
         "swiftlint analyze --compiler-log-path /path/to/build.log",
         "swiftlint autocorrect"
       ]
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "command": null,
+      "check": "ls ~/.claude/plugins/chrome-devtools-mcp 2>/dev/null && echo INSTALLED || echo ABSENT",
+      "install": {
+        "note": "Plugin MCP officiel. Install via le marketplace Claude Code : Extensions → chrome-devtools-mcp. Règle globale CLAUDE.md : UNIQUEMENT mcp__chrome-devtools__* pour tests navigateur — jamais Playwright MCP ni claude-in-chrome. Cloudflare Browser Rendering couvrable via wrangler (Workers) + @cloudflare/puppeteer."
+      },
+      "replaces_mcp": "browser-mcp",
+      "required_by": [
+        "frodo",
+        "mdr",
+        "perf-auditor"
+      ],
+      "priority": "recommended",
+      "category": "browser",
+      "mcp_tools": [
+        "navigate_page",
+        "take_screenshot",
+        "evaluate_script",
+        "lighthouse_audit",
+        "get_console_message",
+        "list_network_requests",
+        "performance_start_trace",
+        "emulate"
+      ],
+      "examples": [
+        "mcp__plugin_chrome-devtools-mcp_chrome-devtools__navigate_page {url: 'https://example.com'}",
+        "mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_screenshot {}",
+        "mcp__plugin_chrome-devtools-mcp_chrome-devtools__lighthouse_audit {url: 'https://...'}",
+        "mcp__plugin_chrome-devtools-mcp_chrome-devtools__emulate {device: 'iPhone 14'}"
+      ]
+    },
+    {
+      "id": "hyperbrowser",
+      "name": "Hyperbrowser",
+      "command": null,
+      "check": "node -e \"require('@hyperbrowser/sdk')\" 2>/dev/null && echo INSTALLED || echo ABSENT",
+      "install": {
+        "global": "npm install -g @hyperbrowser/sdk",
+        "local": "npm install @hyperbrowser/sdk",
+        "mcp": "npx @hyperbrowser/mcp",
+        "note": "Browser cloud headless (hyperbrowser.ai). Requiert HYPERBROWSER_API_KEY. Alternative à chrome-devtools-mcp pour CI/cloud/headless sans Chrome local. Supporte scraping JS-heavy, multi-device, sessions persistantes. Plan gratuit disponible."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "frodo",
+        "routine"
+      ],
+      "priority": "optional",
+      "category": "browser",
+      "examples": [
+        "HYPERBROWSER_API_KEY=hb_... node -e \"const {Hyperbrowser} = require('@hyperbrowser/sdk'); ...\"",
+        "npx @hyperbrowser/mcp  # MCP server pour agents",
+        "# Scraping JS-heavy sans Chrome local — idéal cloud routines"
+      ]
     }
   ]
 }

@@ -40,7 +40,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Tier 1 — CLIs `essential`/`required` à ajouter au registry
 
-- [ ] #ULK-231 [P1] Ajouter `playwright` au registry — priority `required`, `replaces_mcp: browser-mcp / puppeteer-mcp` ; install : `npm i -g playwright && playwright install` ; consommateurs : Frodo (62) audit générationnel multi-device, mdr (61) UX testing, complément `defuddle` pour pages JS-heavy ⚠️ À clarifier : rule CLAUDE.md « JAMAIS Playwright » vise le MCP plugin — confirmer que l'usage CLI agentique est autorisé avant d'intégrer #cli-first #registry #browser #effort-S
 
 #### Tier 2 — Bundles thématiques `install.sh` opt-in
 
@@ -195,6 +194,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #ULK-231 [P1] `chrome-devtools-mcp` + `hyperbrowser` ajoutés au registry (remplacement playwright) — `chrome-devtools-mcp` : MCP déjà installé, `replaces_mcp: browser-mcp`, outils lighthouse/emulate/screenshot/network ; `hyperbrowser` : cloud browser headless, HYPERBROWSER_API_KEY, idéal CI/cloud routines sans Chrome local <!--done:2026-04-29-->
 - [x] #ULK-234 [P1] `imagemagick` (`magick`) ajouté au registry — priority `recommended`, category `media` ; consommateurs : Stark (58), logo-generator, cwb-app-icon, hue <!--done:2026-04-29-->
 - [x] #ULK-233 [P1] `fastlane` + `xcbeautify` + `swiftformat` + `swiftlint` ajoutés au registry — priority `recommended`, category `mobile` ; consommateurs : Steve (27), 2b3 <!--done:2026-04-29-->
 - [x] #ULK-232 [P1] `gitleaks` + `trivy` ajoutés au registry — priority `recommended`, category `security` ; consommateur principal : ED-209 (52) <!--done:2026-04-29-->
