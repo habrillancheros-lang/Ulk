@@ -148,7 +148,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 1 — Spikes (validation des gains annoncés)
 
-- [ ] #SPIKE-001 [P0] Spike Context Mode (2.4) — installer, intercepter `gh pr view` + 1 appel MCP GitHub, mesurer tokens avant/après sur projet ulk ; livrable : `docs/research/spike-context-mode.md` (gain mesuré, install steps, blockers) #tokens #spike #effort-M
 - [ ] #SPIKE-002 [P0] Spike Token Optimizer MCP (2.7) — wrapper sur MCP `mcp__github__list_pull_requests` ; mesurer hit rate cache sur 10 invocations agents (sargeras, godspeed) ; livrable : `docs/research/spike-mcp-cache.md` #tokens #spike #mcp #effort-M
 - [ ] #SPIKE-003 [P1] Spike Token Savior (2.10) — installer, indexer `framework/packages/core/`, comparer "lire fichier entier" vs "naviguer par symbole" sur 3 tâches type ; livrable : `docs/research/spike-token-savior.md` #tokens #spike #effort-M
 - [ ] #SPIKE-004 [P1] Spike Caveman Claude (2.1) — appliquer le system prompt à 2b3 (08) en mode checkpoint ; mesurer output tokens sur 5 checkpoints ; vérifier lisibilité PR comments générées #tokens #spike #effort-S
@@ -205,6 +204,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #SPIKE-001 [P0] Spike Context Mode — verdict ADOPT ; gain -$8 à -$24/mois (5-9% baseline) sur outputs verbeux Bash/MCP ; hook POC `framework/hooks-examples/context-mode.sh` + SQLite + settings fragment ; seuil 8KB (~2K tokens) <!--done:2026-04-29-->
 - [x] #INTG-017 [P0] Baseline tokens — `docs/reports/token-baseline-2026-04.md` : 258M tokens, ~$352/mois, cache write (44%) + cache read (41%) + output (16%), 2 331 turns, mix sonnet 74.5% / opus 25.5% <!--done:2026-04-29-->
 - [x] #ULK-226 [P2] Wrapper `framework/tools/linear.sh` — 7 sous-commandes GraphQL (list-teams, list-issues, get-issue, create-issue, add-comment, list-projects, list-cycles) + `_shared/linear-protocol.md` + cli-registry.json + CLAUDE.md mis à jour <!--done:2026-04-29-->
 - [x] #ULK-225 [P1] Dédoublonner Figma MCP dans agamotto — alignement sur le namespace canonique `mcp__plugin_figma_figma__*` (cohérence avec brique) ; 5 outils Figma migrés `mcp__claude_ai_Figma__*` → `mcp__plugin_figma_figma__*` dans frontmatter + 5 références dans le corps ; registry régénéré <!--done:2026-04-29-->

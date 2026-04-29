@@ -1,0 +1,27 @@
+{
+  "_comment": "Fragment settings.json — Context Mode hook (INTG-001). Fusionner manuellement dans ~/.claude/settings.json.",
+  "_install": "Copier le bloc 'PostToolUse' dans ~/.claude/settings.json sous la clé 'hooks'.",
+  "_env": "CONTEXT_MODE_THRESHOLD=8000  # bytes (~2K tokens). Ajuster selon usage.",
+  "PostToolUse": [
+    {
+      "matcher": "Bash",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "CONTEXT_MODE_THRESHOLD=8000 /path/to/framework/hooks-examples/context-mode.sh",
+          "timeout": 5000
+        }
+      ]
+    },
+    {
+      "matcher": "mcp__github__*",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "CONTEXT_MODE_THRESHOLD=8000 /path/to/framework/hooks-examples/context-mode.sh",
+          "timeout": 5000
+        }
+      ]
+    }
+  ]
+}
