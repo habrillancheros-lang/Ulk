@@ -156,7 +156,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 #### Phase 3 — Intégration P1
 
 - [ ] #INTG-011 [P1] Hint d'invocation `/symbols` dans agents code-heavy — vision (05), sargeras (45), robocop (11), simplify ; encourager navigation symbolique avant lecture fichier #tokens #agents #effort-S
-- [ ] #INTG-018 [P1] Mesure post-intégration — re-run `killbill api-budget` après Phase 2 et après Phase 3 ; mettre à jour `docs/reports/token-progress.md` #tokens #metrics #effort-XS
 
 #### Phase 4 — Intégration P2
 
@@ -188,6 +187,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #INTG-018 [P1] Mesure post-Phase 2 — `docs/reports/token-progress.md` : output/turn −15,8 % signal (heuristiques concision), projection −$57 à −$103/mois selon activation /caveman + Context Mode <!--done:2026-04-29-->
 - [x] #INTG-016 [P1] Guide `docs/guides/large-codebase.md` — Zilliz Cloud + Milvus local + Code Review Graph ; tableau décision par taille (< 10K → > 500K LOC) ; pourquoi non intégré au core <!--done:2026-04-29-->
 - [x] #INTG-015 [P1] Guide `docs/guides/token-optimization.md` — 8 sections : règles contexte + heuristiques concision + RTK + Context Mode + /symbols + /caveman + tableau récap + pile recommandée ; gain combiné estimé −$40 à −$80/mois <!--done:2026-04-29-->
 - [x] #INTG-009 [P1] Bloc concision étendu (heuristiques Token Efficient) — table anti-patterns + règles terse/exceptions ; propagé dans `CLAUDE.md` § Concision + `framework/agents/_shared/base-rules.md` § Concision <!--done:2026-04-29-->
