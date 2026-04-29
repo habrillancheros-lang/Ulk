@@ -158,8 +158,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [x] #INTG-002 [P0] Skill `/context-mode` — voir `## Done` <!--done:2026-04-29-->
 - [ ] #INTG-003 [P0] Wrapper MCP cache `framework/tools/mcp-cache/` — proxy MCP léger (TS) avec TTL configurable par serveur, key = SHA(tool+args), store in-memory + JSON snapshot ; flag `--with-mcp-cache` dans `install.sh` #tokens #mcp #effort-L
-- [ ] #INTG-004 [P0] Doc `framework/agents/_shared/token-optimizers-protocol.md` — référence canonique : matrice outils, décisions, invocations ; héritée par gandalf, killbill, context-audit #tokens #docs #effort-S
-- [ ] #INTG-005 [P0] Mise à jour `gandalf` (34) — Phase 6 "Token Optimizers Health" : vérifier hooks Context Mode actif, cache MCP actif, skills installées #tokens #agent #effort-S
+- [x] #INTG-004 [P0] Doc protocole token-optimizers — voir `## Done` <!--done:2026-04-29-->
+- [x] #INTG-005 [P0] Gandalf Phase 6 — voir `## Done` <!--done:2026-04-29-->
 
 #### Phase 3 — Intégration P1
 
@@ -203,6 +203,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #INTG-005 [P0] Gandalf Phase 6 "Token Optimizers Health" — `framework/agents/session/34-gandalf.md` : détecte Context Mode hook + DB + skill, RTK, defuddle, LLM local, MCP cache (pending) ; commande `gandalf tokens` ; alertes 3+ sessions escaladées dans `gandalf_last_check` <!--done:2026-04-29-->
+- [x] #INTG-004 [P0] Doc `_shared/token-optimizers-protocol.md` — matrice leviers (4 règles + outils intégrés/en attente), décisions ouvertes (TOK-001..005), invocations standard, health check délégué à gandalf Phase 6 ; hérité par gandalf via `extends:` <!--done:2026-04-29-->
 - [x] #INTG-002 [P0] Skill `/context-mode` — `framework/community-skills/context-mode/SKILL.md` : query/list/stats/purge via sqlite3 inline ; installée avec `--with-context-mode` via `_enable_context_mode()` <!--done:2026-04-29-->
 - [x] #INTG-001 [P0] Hook Context Mode prod — `framework/tools/hooks/context-mode.sh` (Python+sqlite3, fail-safe), `.claude/hooks-examples/context-mode.json` (matcher Bash|mcp_github), `install.sh --with-context-mode` + `_enable_context_mode()`, doc CLAUDE.md + install-reference.md ; testé sur 9KB output → pointeur `[context-mode#<id>]` <!--done:2026-04-29-->
 - [x] #SPIKE-001 [P0] Spike Context Mode — verdict ADOPT ; gain -$8 à -$24/mois (5-9% baseline) sur outputs verbeux Bash/MCP ; hook POC `framework/hooks-examples/context-mode.sh` + SQLite + settings fragment ; seuil 8KB (~2K tokens) <!--done:2026-04-29-->
