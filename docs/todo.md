@@ -24,7 +24,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ### Hygiène contexte ulk
 
-- [ ] **[ULK-218]** Décider : trim ou lazy-load des 5 skills oversized (`hue` 831L · `a11y-raam-code` 673L · `a11y-raweb-code` 547L · `figma-create-design-system-rules` 541L · `kepano-obsidian-bases` 504L) — stratégie : déplacer vers pool on-demand, invoquer via `find-skills`
 - [ ] **[ULK-220]** Purger ou rafraîchir mémoire stale godspeed (`~/.claude/agent-memory-local/ulk-godspeed/` — 34 j sans écriture)
 
 ### Apple frameworks (déférés à Wails)
@@ -187,6 +186,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #ULK-218 [P2] Skills oversized — verdict **NO ACTION** : skills sont on-demand (pas eager-load), coût réel ~$0.025/invocation · ~$2.50/mois (pas $40). Vrai levier cache write = accumulation conversation → `/compact` proactif (règle 4). Base prompt mesurée : ~12K tokens · $2.79/mois. <!--done:2026-04-29-->
 - [x] #INTG-018 [P1] Mesure post-Phase 2 — `docs/reports/token-progress.md` : output/turn −15,8 % signal (heuristiques concision), projection −$57 à −$103/mois selon activation /caveman + Context Mode <!--done:2026-04-29-->
 - [x] #INTG-016 [P1] Guide `docs/guides/large-codebase.md` — Zilliz Cloud + Milvus local + Code Review Graph ; tableau décision par taille (< 10K → > 500K LOC) ; pourquoi non intégré au core <!--done:2026-04-29-->
 - [x] #INTG-015 [P1] Guide `docs/guides/token-optimization.md` — 8 sections : règles contexte + heuristiques concision + RTK + Context Mode + /symbols + /caveman + tableau récap + pile recommandée ; gain combiné estimé −$40 à −$80/mois <!--done:2026-04-29-->

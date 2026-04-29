@@ -60,14 +60,21 @@ Coût/turn sprint : **$0,159** — légèrement au-dessus de la baseline ($0,151
 
 ## Analyse par poste de coût
 
-### Cache write — $153,87/mois (44% — levier non encore exploité)
+### Cache write — $153,87/mois (44% — vrai levier : accumulation conversation)
 
-Le poste dominant reste le cache write. Chaque session recrée le cache depuis `CLAUDE.md` (~12K tokens désormais avec les nouveaux blocs) + agents injectés. **Les optimizers Phase 2 ne l'adressent pas directement.**
+Le cache write est dominé par l'**accumulation de la conversation** (~8 700 tokens/turn en moyenne), pas par les fichiers statiques. Mesures réelles (ULK-218) :
 
-Leviers futurs (Phase 3) :
-- Réduire `CLAUDE.md` (claude-md-optimizer / caveman-compress)
-- Lazy-load skills oversized (`hue` 831L, `a11y-raam-code` 673L…) — ULK-218
-- Réduire le nombre d'agents injectés en contexte
+| Source | Tokens | Coût/mois |
+|--------|--------|-----------|
+| Base prompt (CLAUDE.md + règles) | ~12 273 / session | ~$2,79 |
+| Skills oversized (on-demand, non eager) | ~33 134 si toutes invoquées | ~$2,50 |
+| **Accumulation conversation** | ~650 000 / session | **~$147** |
+
+**ULK-218 fermé (NO ACTION)** : skills chargées à la demande, pas en eager-load. Économie réelle du lazy-load < $2,50/mois. Vrai levier = `/compact` proactif à 50 % (règle 4).
+
+Levier cache write Phase 3 :
+- `/compact` proactif (règle 4) — réduit directement l'accumulation conversation
+- Sessions courtes, 1 tâche = 1 session (règle 2)
 
 ### Output — $56,03/mois (16%) → ~$47/mois projeté
 
@@ -100,9 +107,7 @@ La cible de $250/mois est accessible avec le scénario maximal **si `/caveman` e
 
 1. **Activer Context Mode** : `./install.sh --with-context-mode` → −$8 à −$24/mois
 2. **Activer `/caveman` en début de session** → −$11,77/mois supplémentaires
-3. **Réduire CLAUDE.md** (levier cache write, +44% du coût) — candidat ULK-218 :
-   - Lazy-load skills oversized (hue, a11y-raam, figma-create-design-system-rules)
-   - Compresser via `--with-caveman-skill` (CLAUDE.md compression, −46%)
+3. **`/compact` proactif à 50 %** (règle 4) — vrai levier cache write : ~$147/mois vient de l'accumulation conversation, pas des fichiers statiques (ULK-218 fermé NO ACTION)
 4. **Prochaine mesure** : fin mai 2026, même méthode jsonl, comparer les 4 postes
 
 ---
@@ -111,6 +116,6 @@ La cible de $250/mois est accessible avec le scénario maximal **si `/caveman` e
 
 Phase 3 restante (backlog) :
 - INTG-003 : MCP cache wrapper TS (DEFER — ROI insuffisant)
-- ULK-218 : lazy-load skills oversized → impact direct cache write
+- ULK-218 : ~~lazy-load skills oversized~~ → **FERMÉ NO ACTION** (skills on-demand, coût réel < $2,50/mois)
 - ROUT-* : routines cloud (économies d'infrastructure)
 - Mesure mai 2026 → INTG-019 (à créer si delta significatif)
