@@ -80,8 +80,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 0 — Spike (validation avant industrialisation)
 
-- [ ] #SPIKE-MA-001 [P0] POC `ed209` en Managed Agents — créer manuellement agent + environment + session via `ant` CLI ; injecter le prompt ed209 (52) ; faire tourner sur repo ulk ; mesurer durée + coût + qualité rapport vs Claude Code ; livrable : `docs/research/spike-managed-agents-ed209.md` #managed-agents #spike #effort-L
-- [ ] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents — même exercice avec `memory_store` attaché ; vérifier que les écritures dans `/mnt/memory/<store>/` persistent ; livrable : `docs/research/spike-managed-agents-memory.md` #managed-agents #spike #memory #effort-L
+- [ ] #SPIKE-MA-001 [P0] POC `ed209` en Managed Agents — voir `## Blocked`
+- [ ] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents — voir `## Blocked`
 - [ ] #SPIKE-MA-003 [P1] Test custom tool host-side (Pattern 9) — POC agent qui appelle `gh pr create` via custom tool côté orchestrateur Node ; valider que le secret reste host-side ; livrable : `docs/research/spike-managed-agents-custom-tool.md` #managed-agents #spike #security #effort-M
 - [ ] #SPIKE-MA-004 [P2] Bench coût Sonnet 4.6 vs Opus 4.7 sur `sargeras` — même prompt, même repo, mesurer `usage` SSE ; décider modèle par défaut ; livrable : `docs/research/spike-managed-agents-models.md` #managed-agents #spike #cost #effort-M
 
@@ -141,8 +141,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Décisions ouvertes (à trancher avant Phase 1)
 
-- [ ] #TOK-001 [P0] Décision : Token Savior **vs** Code Review Graph — un seul agent ou complémentaires ? Décider après SPIKE-003 et SPIKE-005 #tokens #decision #effort-XS
-- [ ] #TOK-002 [P0] Décision : TTL par défaut cache MCP — suggestion 5 min lecture, 0 écriture ; valider sur SPIKE-002 #tokens #decision #effort-XS
+- [ ] #TOK-001 [P0] Décision Token Savior vs Code Review Graph — voir `## Blocked`
+- [ ] #TOK-002 [P0] Décision TTL par défaut cache MCP — voir `## Blocked`
 - [ ] #TOK-003 [P1] Décision : Caveman mode — invocation par flag frontmatter, skill globale, ou les deux ? #tokens #decision #effort-XS
 - [ ] #TOK-005 [P2] Décision : politique licences — exclure AGPL ; documenter dans `framework/agents/_shared/token-optimizers-protocol.md` #tokens #decision #effort-XS
 
@@ -198,6 +198,11 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 ## In Progress
 
 ## Blocked
+
+- [?] #SPIKE-MA-001 [P0] POC `ed209` en Managed Agents <!--blocked:TOOL-MA-001 (ant CLI absente)--> <!--blocked-since:2026-04-29-->
+- [?] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents <!--blocked:TOOL-MA-001 (ant CLI absente)--> <!--blocked-since:2026-04-29-->
+- [?] #TOK-001 [P0] Décision Token Savior vs Code Review Graph <!--blocked:SPIKE-003+SPIKE-005 non faits--> <!--blocked-since:2026-04-29-->
+- [?] #TOK-002 [P0] Décision TTL par défaut cache MCP <!--blocked:SPIKE-002 non fait--> <!--blocked-since:2026-04-29-->
 
 ## Done
 
