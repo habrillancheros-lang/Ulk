@@ -40,14 +40,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Tier 1 — CLIs `essential`/`required` à ajouter au registry
 
-- [ ] #ULK-227 [P1] Ajouter `ripgrep` (`rg`) + `fd` au registry — priority `essential` ; remplace `grep`/`find` partout dans les agents (Strange, Sargeras, Gandalf, etc.) — 10× plus rapide ; install : `brew install ripgrep fd` ; mettre à jour `cli-tools-protocol.md` pour recommander `rg` par défaut #cli-first #registry #effort-S
-- [ ] #ULK-228 [P1] Ajouter `mise` au registry — priority `required` ; remplace asdf/nvm/rbenv/pyenv (un seul outil pour Node/Python/Ruby/Go/Java/Rust) ; install : `brew install mise` ; consommateur : Tony (50) provisionne `.tool-versions` lors du brief ; tous les agents honorent l'env automatiquement #cli-first #registry #effort-S
-- [ ] #ULK-229 [P1] Ajouter `jc` + `yq` au registry — priority `required` ; `jc` convertit la sortie de 80+ commandes Unix en JSON (`dig | jc --dig | jq`, `df | jc --df`) ; `yq` parse YAML (CI configs, k8s, Astro frontmatter) ; install : `brew install jc yq` ; consommateurs : tous les agents qui parsent des sorties shell #cli-first #registry #effort-S
-- [ ] #ULK-230 [P1] Ajouter `sentry-cli` au registry — priority `required`, `replaces_mcp: sentry-mcp` ; install : `brew install getsentry/tools/sentry-cli` ; consommateurs : Killbill (56) corrèle erreurs/coûts, CI Guard (54) upload sourcemaps, Robocop (11) fetch dernière issue avant fix #cli-first #registry #monitoring #effort-S
 - [ ] #ULK-231 [P1] Ajouter `playwright` au registry — priority `required`, `replaces_mcp: browser-mcp / puppeteer-mcp` ; install : `npm i -g playwright && playwright install` ; consommateurs : Frodo (62) audit générationnel multi-device, mdr (61) UX testing, complément `defuddle` pour pages JS-heavy ⚠️ À clarifier : rule CLAUDE.md « JAMAIS Playwright » vise le MCP plugin — confirmer que l'usage CLI agentique est autorisé avant d'intégrer #cli-first #registry #browser #effort-S
-- [ ] #ULK-232 [P1] Ajouter `gitleaks` + `trivy` au registry — priority `required` ; `gitleaks` scanne secrets dans git (pre-commit), `trivy` scanne vulns Docker/IaC/dépendances ; install : `brew install gitleaks trivy` ; consommateur principal : ED-209 (52) audit sécurité ; integration possible dans `.hooks/pre-commit` #cli-first #registry #security #effort-S
-- [ ] #ULK-233 [P1] Ajouter `fastlane` + `xcbeautify` + `swiftformat` + `swiftlint` au registry — priority `required` (mobile) / `recommended` ; install : `brew install fastlane xcbeautify swiftformat swiftlint` ; consommateurs : Steve (27), Bill, agents `mobile/` ; supporte le pipeline TestFlight/App Store et le format/lint Swift agentique #cli-first #registry #apple #effort-S
-- [ ] #ULK-234 [P1] Ajouter `imagemagick` (`magick`) au registry — priority `required` ; install : `brew install imagemagick` ; consommateurs : Stark (58), Hue (skill), `logo-generator` (skill), `cwb-app-icon` (skill) ; conversion/resize/format des assets #cli-first #registry #design #effort-XS
 
 #### Tier 2 — Bundles thématiques `install.sh` opt-in
 
@@ -202,6 +195,13 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #ULK-234 [P1] `imagemagick` (`magick`) ajouté au registry — priority `recommended`, category `media` ; consommateurs : Stark (58), logo-generator, cwb-app-icon, hue <!--done:2026-04-29-->
+- [x] #ULK-233 [P1] `fastlane` + `xcbeautify` + `swiftformat` + `swiftlint` ajoutés au registry — priority `recommended`, category `mobile` ; consommateurs : Steve (27), 2b3 <!--done:2026-04-29-->
+- [x] #ULK-232 [P1] `gitleaks` + `trivy` ajoutés au registry — priority `recommended`, category `security` ; consommateur principal : ED-209 (52) <!--done:2026-04-29-->
+- [x] #ULK-230 [P1] `sentry-cli` ajouté au registry — priority `recommended`, `replaces_mcp: sentry-mcp`, category `monitoring` ; consommateurs : Killbill (56), CI Guard (54), Robocop (11) <!--done:2026-04-29-->
+- [x] #ULK-229 [P1] `jc` + `yq` ajoutés au registry — priority `recommended`, category `data` ; `jc` convertit 80+ commandes Unix en JSON, `yq` parse YAML <!--done:2026-04-29-->
+- [x] #ULK-228 [P1] `mise` ajouté au registry — priority `recommended`, category `runtime` ; remplace asdf/nvm/rbenv/pyenv <!--done:2026-04-29-->
+- [x] #ULK-227 [P1] `ripgrep` (`rg`) + `fd` ajoutés au registry — priority `essential`, category `search` ; 10× plus rapide que grep/find ; `cli-tools-protocol.md` à mettre à jour pour recommander `rg` <!--done:2026-04-29-->
 - [x] #INTG-010 [P1] Skill `/symbols` — `framework/community-skills/symbols/SKILL.md` ; commandes `list|view|refs` (documentSymbol+hover+findReferences) ; règle fallback : 0 symboles → Read ; prérequis `typescript-language-server` ; bundlée par défaut dans `install.sh` ; doc dans `CLAUDE.md` + `install-reference.md` <!--done:2026-04-29-->
 - [x] #SPIKE-003 [P1] Spike Token Savior — LSP `documentSymbol + hover` vs `Read` fichier sur `framework/packages/core/` (917L, 5 fichiers TS) ; verdict **ADOPT-CONDITIONAL** (−53% tokens moyenne sur 3 tâches : T1 −74%, T2 −43%, T3 0% fallback barrel) ; débloque INTG-010 ; prérequis `typescript-language-server` ; livrable : `docs/research/spike-token-savior.md` <!--done:2026-04-29-->
 - [x] #PORT-MA-005 [P1] Portage `ci-guard` (54) — frontmatter `managed-agents: {env: ulk-ci, trigger: webhook-check_suite.completed, custom_tools: [gh_pr_create]}` ; orchestrateur `orchestrators/ci-guard.ts` (exports CIGuardPayload + webhook handler) ; draft PR uniquement ; golden test <!--done:2026-04-29-->

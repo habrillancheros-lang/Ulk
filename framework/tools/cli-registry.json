@@ -1223,6 +1223,326 @@
         "head -200 file.ts | ollama run gemma3:1b \"list TODO, FIXME with line numbers\"",
         "ollama run gemma3:1b \"classify this project: $(ls -la | head -20)\""
       ]
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "command": "rg",
+      "check": "rg --version",
+      "install": {
+        "macos": "brew install ripgrep",
+        "linux": "apt install ripgrep",
+        "windows": "winget install BurntSushi.ripgrep.MSVC",
+        "note": "10× plus rapide que grep. Respecte .gitignore automatiquement. Remplace grep dans tous les agents de recherche."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "strange",
+        "sargeras",
+        "gandalf",
+        "robocop",
+        "ed209"
+      ],
+      "priority": "essential",
+      "category": "search",
+      "examples": [
+        "rg 'function parseSpec' framework/packages/",
+        "rg --type ts 'TodoItem' --glob '!node_modules'",
+        "rg -l 'replaces_mcp' framework/tools/",
+        "rg -n 'TODO|FIXME' src/ --stats"
+      ]
+    },
+    {
+      "id": "fd",
+      "name": "fd",
+      "command": "fd",
+      "check": "fd --version",
+      "install": {
+        "macos": "brew install fd",
+        "linux": "apt install fd-find",
+        "windows": "winget install sharkdp.fd",
+        "note": "Alternative moderne à `find`. Syntaxe simple, rapide, respecte .gitignore. Remplace `find` dans les agents."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "strange",
+        "sargeras",
+        "godspeed",
+        "robocop"
+      ],
+      "priority": "essential",
+      "category": "search",
+      "examples": [
+        "fd --extension md docs/",
+        "fd --type f --extension ts framework/packages/",
+        "fd 'SKILL.md' ~/.claude/skills/",
+        "fd --hidden --no-ignore '.env' ."
+      ]
+    },
+    {
+      "id": "mise",
+      "name": "mise",
+      "command": "mise",
+      "check": "mise --version",
+      "install": {
+        "macos": "brew install mise",
+        "linux": "curl https://mise.run | sh",
+        "windows": "winget install jdx.mise",
+        "note": "Remplace asdf/nvm/rbenv/pyenv. Gère Node, Python, Ruby, Go, Java, Rust via `.tool-versions`. Tony (50) provisionne `.tool-versions` au brief."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "tony",
+        "godspeed"
+      ],
+      "priority": "recommended",
+      "category": "runtime",
+      "examples": [
+        "mise install",
+        "mise use node@20",
+        "mise use python@3.12",
+        "mise exec -- npm run build"
+      ]
+    },
+    {
+      "id": "jc",
+      "name": "jc (JSON CLI output converter)",
+      "command": "jc",
+      "check": "jc --version",
+      "install": {
+        "macos": "brew install jc",
+        "linux": "pip3 install jc",
+        "note": "Convertit la sortie de 80+ commandes Unix en JSON structuré. Facilite le parsing dans les agents."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "godspeed",
+        "sargeras",
+        "ci-guard"
+      ],
+      "priority": "recommended",
+      "category": "data",
+      "examples": [
+        "df -h | jc --df | jq '.[].use_percent'",
+        "dig example.com | jc --dig | jq '.[].answer'",
+        "ls -la | jc --ls | jq '[.[] | select(.size > 10000)]'",
+        "ps aux | jc --ps | jq '[.[] | select(.command | test(\"node\"))]'"
+      ]
+    },
+    {
+      "id": "yq",
+      "name": "yq (YAML processor)",
+      "command": "yq",
+      "check": "yq --version",
+      "install": {
+        "macos": "brew install yq",
+        "linux": "snap install yq",
+        "windows": "winget install MikeFarah.yq",
+        "note": "Parse et édite YAML. Indispensable pour CI configs, k8s manifests, frontmatter Obsidian, Astro configs."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "ci-guard",
+        "godspeed",
+        "sargeras",
+        "tony"
+      ],
+      "priority": "recommended",
+      "category": "data",
+      "examples": [
+        "yq '.name' package.yaml",
+        "yq '.jobs.build.steps[].uses' .github/workflows/ci.yml",
+        "yq -i '.version = \"2.0.0\"' package.yaml",
+        "yq '. | keys' docs/spec.md"
+      ]
+    },
+    {
+      "id": "sentry-cli",
+      "name": "Sentry CLI",
+      "command": "sentry-cli",
+      "check": "sentry-cli --version",
+      "install": {
+        "macos": "brew install getsentry/tools/sentry-cli",
+        "linux": "curl -sL https://sentry.io/get-cli/ | bash",
+        "windows": "winget install GmbH.sentry-cli",
+        "note": "Requiert `SENTRY_AUTH_TOKEN` + `SENTRY_ORG` + `SENTRY_PROJECT`. Upload sourcemaps, fetch issues, release tracking."
+      },
+      "replaces_mcp": "sentry-mcp",
+      "required_by": [
+        "killbill",
+        "ci-guard",
+        "robocop"
+      ],
+      "priority": "recommended",
+      "category": "monitoring",
+      "examples": [
+        "sentry-cli releases new v1.2.3",
+        "sentry-cli releases files v1.2.3 upload-sourcemaps ./dist",
+        "sentry-cli issues list --project my-app --status unresolved",
+        "sentry-cli send-event -m 'Deploy failed'"
+      ]
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "command": "gitleaks",
+      "check": "gitleaks version",
+      "install": {
+        "macos": "brew install gitleaks",
+        "linux": "curl -sSfL https://raw.githubusercontent.com/gitleaks/gitleaks/master/scripts/install.sh | sh -s -- -b /usr/local/bin",
+        "note": "Scanne secrets dans git history + working tree. Intégrable en pre-commit hook. Consommateur principal : ED-209 (52)."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "ed209"
+      ],
+      "priority": "recommended",
+      "category": "security",
+      "examples": [
+        "gitleaks detect --source . --verbose",
+        "gitleaks git --log-opts '--all'",
+        "gitleaks detect --no-git --source ./src",
+        "gitleaks protect --staged"
+      ]
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "command": "trivy",
+      "check": "trivy --version",
+      "install": {
+        "macos": "brew install trivy",
+        "linux": "apt-get install trivy",
+        "note": "Scanner de vulnérabilités : dépendances npm/pip/cargo, images Docker, IaC (Terraform, Kubernetes). Consommateur principal : ED-209 (52)."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "ed209"
+      ],
+      "priority": "recommended",
+      "category": "security",
+      "examples": [
+        "trivy fs --scanners vuln .",
+        "trivy image nginx:latest",
+        "trivy config --severity HIGH,CRITICAL ./terraform/",
+        "trivy repo https://github.com/org/repo"
+      ]
+    },
+    {
+      "id": "imagemagick",
+      "name": "ImageMagick",
+      "command": "magick",
+      "check": "magick --version",
+      "install": {
+        "macos": "brew install imagemagick",
+        "linux": "apt install imagemagick",
+        "windows": "winget install ImageMagick.ImageMagick",
+        "note": "Conversion/resize/format des assets graphiques. Consommateurs : Stark (58), skills logo-generator, cwb-app-icon, hue."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "stark",
+        "logo-generator",
+        "cwb-app-icon"
+      ],
+      "priority": "recommended",
+      "category": "media",
+      "examples": [
+        "magick logo.png -resize 512x512 logo-512.png",
+        "magick *.png -quality 85 output.webp",
+        "magick convert -format png icon.svg icon.png",
+        "magick logo.png -background none -gravity center -extent 1024x1024 icon.png"
+      ]
+    },
+    {
+      "id": "fastlane",
+      "name": "Fastlane",
+      "command": "fastlane",
+      "check": "fastlane --version",
+      "install": {
+        "macos": "brew install fastlane",
+        "note": "Automatisation TestFlight / App Store Connect (build, sign, upload, release). Consommateurs : Steve (27), agents mobile/."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "steve",
+        "2b3"
+      ],
+      "priority": "recommended",
+      "category": "mobile",
+      "examples": [
+        "fastlane beta",
+        "fastlane release",
+        "fastlane run increment_build_number",
+        "fastlane deliver --skip_screenshots"
+      ]
+    },
+    {
+      "id": "xcbeautify",
+      "name": "xcbeautify",
+      "command": "xcbeautify",
+      "check": "xcbeautify --version",
+      "install": {
+        "macos": "brew install xcbeautify",
+        "note": "Formate la sortie de `xcodebuild` pour la rendre lisible. Utilisé en pipe : `xcodebuild ... | xcbeautify`."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "steve",
+        "ci-guard"
+      ],
+      "priority": "recommended",
+      "category": "mobile",
+      "examples": [
+        "xcodebuild build | xcbeautify",
+        "xcodebuild test -scheme MyApp | xcbeautify --quiet",
+        "xcodebuild archive | xcbeautify --renderer github-actions"
+      ]
+    },
+    {
+      "id": "swiftformat",
+      "name": "SwiftFormat",
+      "command": "swiftformat",
+      "check": "swiftformat --version",
+      "install": {
+        "macos": "brew install swiftformat",
+        "note": "Formateur de code Swift. Intégrable en pre-commit hook ou CI. Consommateurs : Steve (27), agents mobile/."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "steve",
+        "2b3"
+      ],
+      "priority": "recommended",
+      "category": "mobile",
+      "examples": [
+        "swiftformat .",
+        "swiftformat --lint Sources/",
+        "swiftformat --config .swiftformat Sources/"
+      ]
+    },
+    {
+      "id": "swiftlint",
+      "name": "SwiftLint",
+      "command": "swiftlint",
+      "check": "swiftlint version",
+      "install": {
+        "macos": "brew install swiftlint",
+        "note": "Linter Swift (règles style + correctness). Intégrable Xcode build phase ou CI. Consommateurs : Steve (27), 2b3 Phase 1."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "steve",
+        "2b3"
+      ],
+      "priority": "recommended",
+      "category": "mobile",
+      "examples": [
+        "swiftlint",
+        "swiftlint lint --strict",
+        "swiftlint analyze --compiler-log-path /path/to/build.log",
+        "swiftlint autocorrect"
+      ]
     }
   ]
 }
