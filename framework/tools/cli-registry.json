@@ -1600,6 +1600,38 @@
         "npx @hyperbrowser/mcp  # MCP server pour agents",
         "# Scraping JS-heavy sans Chrome local — idéal cloud routines"
       ]
+    },
+    {
+      "id": "faru",
+      "name": "faru (kanban git-natif, agent-first)",
+      "command": "faru",
+      "check": "faru --version",
+      "install": {
+        "global": "npm install -g faru",
+        "local": "npx faru",
+        "note": "Kanban git-natif pour specs, todos et kata récurrents (dojo). Chaque carte = dossier backlog/YYYY-MM-DD-TYPE-SLUG/CARD.md. Auto-commit git toutes les 5s. Alternative à Obsidian Kanban quand le modèle un-fichier-par-carte est préféré. Source : https://github.com/fluado/faru (MIT). Voir agents/_shared/faru-protocol.md."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "shuri (mode faru)",
+        "task-runner (mode faru)",
+        "2b3 (mode faru)",
+        "ed209 (kata dojo)"
+      ],
+      "priority": "optional",
+      "category": "project-management",
+      "examples": [
+        "faru                                   # lance le board (localhost:3000)",
+        "faru new task \"Titre de la tâche\"      # crée une carte task",
+        "faru new spec \"Auth JWT\"               # crée une carte spec",
+        "faru new kata \"Audit quotidien\"        # crée une carte kata (dojo)",
+        "faru dispatch <slug>                   # dispatche vers un agent Claude",
+        "faru dojo                              # liste les kata + prochain run",
+        "faru status                            # résumé todo/wip/done par type",
+        "faru status --type spec --group priority",
+        "faru archive <slug>                    # marque done + archive",
+        "grep -rl \"^status: wip\" backlog/*/CARD.md  # lister les cartes en cours (sans CLI)"
+      ]
     }
   ]
 }

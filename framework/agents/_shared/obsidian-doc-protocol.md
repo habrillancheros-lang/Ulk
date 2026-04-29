@@ -307,6 +307,23 @@ Voir [[todo#Backlog]] (filtre tag `#spec/<slug>`).
 
 Note : la migration des agents est progressive. Tant qu'un agent n'est pas mis à jour, il continue à écrire l'ancien Monoboard Kanban — qui reste compatible visuellement avec le plugin Kanban Obsidian (même structure `## Colonne` + `- [ ]`). Le seul ajout réellement obligatoire pour activer le plugin est le `kanban-plugin: board` dans le frontmatter.
 
+## Alternative : mode faru (kanban git-natif, un fichier par carte)
+
+**faru** (https://github.com/fluado/faru, MIT) est une alternative à ce protocole
+Obsidian pour les projets qui préfèrent le modèle **un dossier = une carte** :
+
+- Chaque spec / tâche / kata est un dossier `backlog/YYYY-MM-DD-TYPE-SLUG/CARD.md`
+- Board web live (`faru`, localhost:3000) sans Obsidian
+- Auto-commit git atomique par carte
+- Dispatch natif vers agents Claude (`faru dispatch <slug>`)
+- Dojo scheduler pour les kata récurrents (cron)
+
+Référence complète : `_shared/faru-protocol.md` · CLI registry entry : `faru` (optional).
+
+**Coexistence recommandée dans un même projet** :
+- `docs/todo.md` (Obsidian Kanban) → tâches de session (< 1 jour)
+- `backlog/` (faru) → specs long-courrier, milestones, kata récurrents
+
 ## Migration des projets existants
 
 Pour activer Obsidian Kanban sur un `docs/todo.md` existant :
