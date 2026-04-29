@@ -148,7 +148,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 1 — Spikes (validation des gains annoncés)
 
-- [ ] #SPIKE-002 [P0] Spike Token Optimizer MCP (2.7) — wrapper sur MCP `mcp__github__list_pull_requests` ; mesurer hit rate cache sur 10 invocations agents (sargeras, godspeed) ; livrable : `docs/research/spike-mcp-cache.md` #tokens #spike #mcp #effort-M
+- [x] #SPIKE-002 [P0] Spike Token Optimizer MCP — voir `## Done` <!--done:2026-04-29-->
 - [ ] #SPIKE-003 [P1] Spike Token Savior (2.10) — installer, indexer `framework/packages/core/`, comparer "lire fichier entier" vs "naviguer par symbole" sur 3 tâches type ; livrable : `docs/research/spike-token-savior.md` #tokens #spike #effort-M
 - [ ] #SPIKE-004 [P1] Spike Caveman Claude (2.1) — appliquer le system prompt à 2b3 (08) en mode checkpoint ; mesurer output tokens sur 5 checkpoints ; vérifier lisibilité PR comments générées #tokens #spike #effort-S
 - [ ] #SPIKE-005 [P2] Spike Code Review Graph (2.3) — indexer monorepo ulk avec Tree-sitter ; mesurer tokens sargeras avant/après ; comparer avec Token Savior #tokens #spike #effort-L
@@ -157,7 +157,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 #### Phase 2 — Intégration P0
 
 - [x] #INTG-002 [P0] Skill `/context-mode` — voir `## Done` <!--done:2026-04-29-->
-- [ ] #INTG-003 [P0] Wrapper MCP cache `framework/tools/mcp-cache/` — proxy MCP léger (TS) avec TTL configurable par serveur, key = SHA(tool+args), store in-memory + JSON snapshot ; flag `--with-mcp-cache` dans `install.sh` #tokens #mcp #effort-L
 - [x] #INTG-004 [P0] Doc protocole token-optimizers — voir `## Done` <!--done:2026-04-29-->
 - [x] #INTG-005 [P0] Gandalf Phase 6 — voir `## Done` <!--done:2026-04-29-->
 
@@ -199,10 +198,12 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [?] #SPIKE-MA-001 [P0] POC `ed209` en Managed Agents <!--blocked:TOOL-MA-001 (ant CLI absente)--> <!--blocked-since:2026-04-29-->
 - [?] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents <!--blocked:TOOL-MA-001 (ant CLI absente)--> <!--blocked-since:2026-04-29-->
 - [?] #TOK-001 [P0] Décision Token Savior vs Code Review Graph <!--blocked:SPIKE-003+SPIKE-005 non faits--> <!--blocked-since:2026-04-29-->
-- [?] #TOK-002 [P0] Décision TTL par défaut cache MCP <!--blocked:SPIKE-002 non fait--> <!--blocked-since:2026-04-29-->
+- [?] #INTG-003 [P0] Wrapper MCP cache `framework/tools/mcp-cache/` — proxy MCP léger (TS) avec TTL configurable <!--blocked:SPIKE-002 verdict DEFER — réactiver si audit CLI-first révèle >10% appels MCP résiduels--> <!--blocked-since:2026-04-29-->
 
 ## Done
 
+- [x] #TOK-002 [P0] Décision TTL par défaut cache MCP — 300s (dynamique) / 1800s (stable) ; décision prise suite à SPIKE-002 (hit rate 67%, gain $0.34-10.53/mois selon richesse) ; consignée dans `docs/research/spike-mcp-cache.md` § Décision TOK-002 <!--done:2026-04-29-->
+- [x] #SPIKE-002 [P0] Spike Token Optimizer MCP — hit rate multi-agent 67%, gain standard $0.34/mois, riche $10.53/mois ; verdict **DEFER** : CLI-first déjà actif neutralise les appels riches ; INTG-003 → Blocked (condition réactivation : audit >10% appels MCP résiduels) ; livrable : `docs/research/spike-mcp-cache.md` <!--done:2026-04-29-->
 - [x] #INTG-005 [P0] Gandalf Phase 6 "Token Optimizers Health" — `framework/agents/session/34-gandalf.md` : détecte Context Mode hook + DB + skill, RTK, defuddle, LLM local, MCP cache (pending) ; commande `gandalf tokens` ; alertes 3+ sessions escaladées dans `gandalf_last_check` <!--done:2026-04-29-->
 - [x] #INTG-004 [P0] Doc `_shared/token-optimizers-protocol.md` — matrice leviers (4 règles + outils intégrés/en attente), décisions ouvertes (TOK-001..005), invocations standard, health check délégué à gandalf Phase 6 ; hérité par gandalf via `extends:` <!--done:2026-04-29-->
 - [x] #INTG-002 [P0] Skill `/context-mode` — `framework/community-skills/context-mode/SKILL.md` : query/list/stats/purge via sqlite3 inline ; installée avec `--with-context-mode` via `_enable_context_mode()` <!--done:2026-04-29-->
