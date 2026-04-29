@@ -6,11 +6,46 @@ updated: 2026-04-27
 enriched: 2026-04-27
 enriched: 2026-04-25
 enriched: 2026-04-27 # ULK-213→222 architecture agentique + dette CI post-PR #104
+enriched: 2026-04-29 # ULK-223→240 audit MCP→CLI (drifts + Tier 1 + bundles)
 generated-by: shuri (mode=todo)
 spec: docs/spec.md
 ---
 
 ## Backlog
+
+### Audit MCP→CLI (analyse 2026-04-29)
+
+> Analyse exhaustive des remplacements MCP → CLI dans Ulk (cf. `docs/spec.md` § 5.5). Source : awesome-cli-apps + awesome-shell + audit codebase. Ordre proposé : `drifts (P1) → Tier 1 essential/required (P1) → bundles thématiques (P2) → wrapper Linear + doc (P2)`.
+
+#### Drifts à corriger en priorité
+
+- [ ] #ULK-223 [P1] Compléter `replaces_mcp` pour `wrangler` (Cloudflare) — `framework/tools/cli-registry.json` : passer `replaces_mcp: null` → `replaces_mcp: cloudflare-mcp` ; ajouter exemples `wrangler kv:key list`, `wrangler d1 execute`, `wrangler r2 object` ; preuve : MCP Cloudflare encore chargé en session (~10-12K tokens) alors que `wrangler` couvre 90% #cli-first #registry #effort-XS
+- [ ] #ULK-224 [P1] Promouvoir `gws` `optional` → `recommended` — `framework/tools/cli-registry.json` (entrée `gws`) ; remplace 3 MCPs Google (Calendar + Gmail + Drive, ~10-12K tokens cumulés) ; mettre à jour `_shared/cli-tools-protocol.md` pour mentionner explicitement la bascule #cli-first #registry #effort-XS
+- [ ] #ULK-225 [P1] Dédoublonner Figma MCP dans agamotto — `framework/agents/docs/17-agamotto.md:5` charge `mcp__claude_ai_Figma__*` ET `mcp__plugin_figma_figma__*` ; garder seulement le canonique référencé par `_shared/figma-protocol.md` ; tester que les opérations Figma de l'agent restent fonctionnelles #agents #cleanup #effort-XS
+- [ ] #ULK-226 [P2] Wrapper `framework/tools/linear.sh` — script bash + jq + curl qui factorise les 5-6 ops Linear courantes (list issues, create issue, add comment, list projects, list cycles) via GraphQL ; permet de réduire l'usage du MCP Linear sans le supprimer (fallback) ; doc : nouveau `_shared/linear-protocol.md` calqué sur `notion-protocol.md` #cli-first #tooling #effort-M
+
+#### Tier 1 — CLIs `essential`/`required` à ajouter au registry
+
+- [ ] #ULK-227 [P1] Ajouter `ripgrep` (`rg`) + `fd` au registry — priority `essential` ; remplace `grep`/`find` partout dans les agents (Strange, Sargeras, Gandalf, etc.) — 10× plus rapide ; install : `brew install ripgrep fd` ; mettre à jour `cli-tools-protocol.md` pour recommander `rg` par défaut #cli-first #registry #effort-S
+- [ ] #ULK-228 [P1] Ajouter `mise` au registry — priority `required` ; remplace asdf/nvm/rbenv/pyenv (un seul outil pour Node/Python/Ruby/Go/Java/Rust) ; install : `brew install mise` ; consommateur : Tony (50) provisionne `.tool-versions` lors du brief ; tous les agents honorent l'env automatiquement #cli-first #registry #effort-S
+- [ ] #ULK-229 [P1] Ajouter `jc` + `yq` au registry — priority `required` ; `jc` convertit la sortie de 80+ commandes Unix en JSON (`dig | jc --dig | jq`, `df | jc --df`) ; `yq` parse YAML (CI configs, k8s, Astro frontmatter) ; install : `brew install jc yq` ; consommateurs : tous les agents qui parsent des sorties shell #cli-first #registry #effort-S
+- [ ] #ULK-230 [P1] Ajouter `sentry-cli` au registry — priority `required`, `replaces_mcp: sentry-mcp` ; install : `brew install getsentry/tools/sentry-cli` ; consommateurs : Killbill (56) corrèle erreurs/coûts, CI Guard (54) upload sourcemaps, Robocop (11) fetch dernière issue avant fix #cli-first #registry #monitoring #effort-S
+- [ ] #ULK-231 [P1] Ajouter `playwright` au registry — priority `required`, `replaces_mcp: browser-mcp / puppeteer-mcp` ; install : `npm i -g playwright && playwright install` ; consommateurs : Frodo (62) audit générationnel multi-device, mdr (61) UX testing, complément `defuddle` pour pages JS-heavy #cli-first #registry #browser #effort-S
+- [ ] #ULK-232 [P1] Ajouter `gitleaks` + `trivy` au registry — priority `required` ; `gitleaks` scanne secrets dans git (pre-commit), `trivy` scanne vulns Docker/IaC/dépendances ; install : `brew install gitleaks trivy` ; consommateur principal : ED-209 (52) audit sécurité ; integration possible dans `.hooks/pre-commit` #cli-first #registry #security #effort-S
+- [ ] #ULK-233 [P1] Ajouter `fastlane` + `xcbeautify` + `swiftformat` + `swiftlint` au registry — priority `required` (mobile) / `recommended` ; install : `brew install fastlane xcbeautify swiftformat swiftlint` ; consommateurs : Steve (27), Bill, agents `mobile/` ; supporte le pipeline TestFlight/App Store et le format/lint Swift agentique #cli-first #registry #apple #effort-S
+- [ ] #ULK-234 [P1] Ajouter `imagemagick` (`magick`) au registry — priority `required` ; install : `brew install imagemagick` ; consommateurs : Stark (58), Hue (skill), `logo-generator` (skill), `cwb-app-icon` (skill) ; conversion/resize/format des assets #cli-first #registry #design #effort-XS
+
+#### Tier 2 — Bundles thématiques `install.sh` opt-in
+
+- [ ] #ULK-235 [P2] Bundle `--with-cloud-clis` — ajouter `aws`, `gcloud`, `doctl`, `render`, `railway`, `netlify`, `s5cmd`, `rclone` au registry (priority `recommended`) ; flag opt-in `install.sh --with-cloud-clis` ; bundle pensé pour Routine (53) cloud, Killbill (56) audit coûts multi-cloud, deploy/* agents #cli-first #registry #install #effort-M
+- [ ] #ULK-236 [P2] Bundle `--with-database-clis` — ajouter `mycli`, `litecli`, `iredis`, `usql`, `mongosh`, `prisma`, `redis-cli` au registry (priority `recommended`) ; flag opt-in ; consommateurs : Tony, Bruce, agents `analyze/`, Robocop debug DB #cli-first #registry #install #effort-M
+- [ ] #ULK-237 [P2] Bundle `--with-security-clis` — ajouter `sops`, `age`, `bw` (Bitwarden), `doppler`, `trufflehog` au registry (priority `recommended`) ; flag opt-in ; consommateur principal : ED-209 (52), agents deploy gérant secrets #cli-first #registry #install #security #effort-M
+- [ ] #ULK-238 [P2] Bundle `--with-notif-clis` — ajouter `himalaya` (mail), `gcalcli` (calendar), `twilio-cli` (SMS), `ntfy`, `pingme` (multi-canal), `slack-cli`, `terminal-notifier` au registry (priority `recommended`) ; flag opt-in ; consommateurs : Brigitte, CI Guard, Routine (notif fin de cron), 2b3 (push checkpoint) #cli-first #registry #install #effort-M
+- [ ] #ULK-239 [P2] Bundles `--with-{container,monitoring,ai,doc,data,design,devops,mobile}-clis` — déclinaisons restantes selon `spec.md` § 5.5.4 ; au total ~40-50 CLIs supplémentaires `recommended` ; chaque bundle doit avoir un agent consommateur identifié dans le `required_by` du registry ; mettre à jour `.claude/rules/install-reference.md` #cli-first #registry #install #effort-L
+
+#### Documentation et protocoles
+
+- [ ] #ULK-240 [P2] Mettre à jour `_shared/cli-tools-protocol.md` — section nouvelle "MCPs incompressibles" listant les 5 confirmés (Figma, Linear, Pencil/Penpot, Chrome DevTools, shadcn registry) avec justification ; section "Drifts à surveiller" (renvoi vers `gandalf` pour audit régulier) ; ajouter règle d'or "avant de créer un MCP wrapper, vérifier qu'aucune CLI ne couvre 80% du besoin" ; cross-link `cli-registry.json` → `cli-tools-protocol.md` #docs #cli-first #effort-S
 
 ### Architecture agentique — gaps post-PR #104 (analyse 2026-04-27)
 
