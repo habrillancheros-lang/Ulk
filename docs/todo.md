@@ -54,7 +54,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 > Suite directe à PR #104 (accountability layer = gap #3 livré). Reste 5 gaps stratégiques + 2 dettes CI. Ordre proposé : `refusal scope → permissions → Sentinel → vault curation → feedback loop`.
 
-- [ ] #ULK-241 [P1] Refusal scope explicite par agent — frontmatter `refuses:` (ou `out_of_scope:`) sur les 84 agents ; enforcer via PreToolUse hook qui bloque si l'agent tente une action déclarée out-of-scope (ex : Stark écrit du business logic, ED-209 désactive une protection sans approbation) #governance #agents #effort-L
+- [x] #ULK-241 [P1] Refusal scope explicite par agent — `refuses:` frontmatter + PreToolUse hook (`--with-refusal-scope`) ; modes log/warn/strict ; overrides session/one-shot/per-agent ; Lot A (10 agents critiques) ; commit e849b83 <!--done:2026-04-29-->
 - [ ] #ULK-242 [P1] Permissions par agent (read-only / scoped-write / full) — frontmatter `permissions:` + glob de scope ; PreToolUse hook valide qu'un agent `read-only` ne peut pas Edit/Write, qu'un `scoped-write:framework/agents/**` ne peut pas toucher `.env` ; complète #ULK-241 #governance #security #effort-L
 - [ ] #ULK-243 [P1] Sentinel — orchestrateur de la triade de protection — agent ou protocole `framework/agents/_shared/sentinel-protocol.md` qui déclenche en cascade Xavier+ED-209 avant push, Killbill+ED-209 avant deploy, Gandalf auto à 50% contexte ; aujourd'hui les 4 vivent en silos ; gap #6 mis en évidence par les CI failures de PR #104 #agents #governance #effort-M
 - [ ] #ULK-244 [P2] Vault curation — Lovecraft (47) gagne `memory curate` — scoring de pertinence + dédup + aging (>N jours sans usage = archive) ; prolonge `lovecraft memory capture/distribute/surface` existants #agents #memory #effort-M
@@ -160,6 +160,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #ULK-241 [P1] Refusal scope — `refuses:` frontmatter + PreToolUse hook ; modes log/warn/strict ; Lot A 10 agents ; commit e849b83 <!--done:2026-04-29-->
 - [x] #ULK-220 [P2] Purge mémoire stale godspeed — `~/.claude/agent-memory-local/ulk-godspeed/` supprimé (34 j sans écriture, aucun état critique) <!--done:2026-04-29-->
 - [x] #ULK-218 [P2] Skills oversized — verdict **NO ACTION** : skills sont on-demand (pas eager-load), coût réel ~$0.025/invocation · ~$2.50/mois (pas $40). Vrai levier cache write = accumulation conversation → `/compact` proactif (règle 4). Base prompt mesurée : ~12K tokens · $2.79/mois. <!--done:2026-04-29-->
 - [x] #INTG-018 [P1] Mesure post-Phase 2 — `docs/reports/token-progress.md` : output/turn −15,8 % signal (heuristiques concision), projection −$57 à −$103/mois selon activation /caveman + Context Mode <!--done:2026-04-29-->
