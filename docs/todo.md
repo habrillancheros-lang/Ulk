@@ -194,6 +194,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #SPIKE-004 [P1] Spike Caveman Output Mode — prompt télégraphique appliqué à 2b3 (08) sur 5 scénarios ; verdict **ADOPT-CONDITIONAL** : −79% tokens rapports (−18 à −24% session complète) ; mode clean = caveman partout ; bloquants (Phase 1 BLOQUÉE, 4.6 🚨) = normal ; débloque INTG-006/007 + ferme TOK-003 ; livrable : `docs/research/spike-caveman.md` <!--done:2026-04-29-->
+- [x] #TOK-003 [P1] Décision Caveman mode — **les deux** : flag frontmatter `caveman: true` (INTG-007, intégration core) + skill `/caveman` opt-in globale (INTG-006) ; 2b3 (08) = première implémentation avec frontmatter ; fermé par SPIKE-004 <!--done:2026-04-29-->
 - [x] #INTG-011 [P1] Hint `/symbols` dans agents code-heavy — vision (05) après A1.2 stack detection, sargeras (45) début Phase 3 audit profond, robocop (11) dans "Read targeted files" ; règle : > 150L → `/symbols view|list|refs`, fallback `Read` si barrel <!--done:2026-04-29-->
 - [x] #ULK-231 [P1] `chrome-devtools-mcp` + `hyperbrowser` ajoutés au registry (remplacement playwright) — `chrome-devtools-mcp` : MCP déjà installé, `replaces_mcp: browser-mcp`, outils lighthouse/emulate/screenshot/network ; `hyperbrowser` : cloud browser headless, HYPERBROWSER_API_KEY, idéal CI/cloud routines sans Chrome local <!--done:2026-04-29-->
 - [x] #ULK-234 [P1] `imagemagick` (`magick`) ajouté au registry — priority `recommended`, category `media` ; consommateurs : Stark (58), logo-generator, cwb-app-icon, hue <!--done:2026-04-29-->
