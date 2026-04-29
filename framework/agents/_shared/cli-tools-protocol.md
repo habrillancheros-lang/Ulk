@@ -25,6 +25,24 @@ Avant d'utiliser un outil, vérifier sa disponibilité :
 - **CLI** : `notion` (`brew install notion-cli` + `notion auth`) — prioritaire
 - **Fallback MCP** : si CLI absent ou non authentifié — voir `_shared/notion-protocol.md`
 
+## Gestion documentaire (Obsidian-canonical, depuis 2026-04-29)
+
+Trois CLIs **`required`** (registre `framework/tools/cli-registry.json`) couvrent toute la chaîne docs/spec/todo/recherche-web. Voir `_shared/obsidian-doc-protocol.md` pour le détail.
+
+- **`notesmd-cli`** (Yakitrak, Go) — vault Obsidian sans nécessiter l'app desktop ouverte (utilisable en CI/headless). À utiliser pour toute interaction avec `docs/spec*.md`, `docs/spec.base`, `docs/todo.md`, `docs/_memory/**`. Install : `brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli`. Préféré à la CLI officielle Obsidian (qui exige Obsidian.app actif).
+- **`defuddle`** (kepano) — extraction HTML → Markdown propre. **À privilégier sur `WebFetch`** dès que la sortie est réutilisée (note, spec, citation). Install : `npm install -g defuddle`.
+- **`pandoc`** — conversion universelle de documents. **À invoquer dès qu'un agent lit/produit un format non-Markdown** : `.docx`, `.pdf`, `.rst`, `.org`, `.epub`, `.tex`, `.odt`, HTML riche. **Jamais de parser ad-hoc**. Install : `brew install pandoc` · `apt install pandoc` · `winget install pandoc`.
+
+Règle d'enchaînement type :
+
+```bash
+# Brief Word client → spec Obsidian
+pandoc -f docx -t markdown brief.docx | notesmd-cli create name="docs/spec/from-brief" content=-
+
+# Article web → note de recherche Obsidian
+defuddle parse https://example.com/article --markdown | notesmd-cli create name="docs/research/source" content=-
+```
+
 ## LLM local (macOS uniquement)
 - **apfel** : CLI Apple Intelligence — deleguer les micro-taches (extraction, classification, resume) a Apple Intelligence au lieu de consommer des tokens Claude. Gratuit, local, ~1-3s. Voir `_shared/apfel-protocol.md`. Install : `brew install Arthur-Ficial/tap/apfel`
 

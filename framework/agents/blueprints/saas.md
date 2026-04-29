@@ -50,7 +50,7 @@ Bruce diagnostique l'état du projet, pose les questions produit clés et orches
 ```
 /ulk:shuri
 ```
-Génère `docs/spec.md` (cahier des charges) et `docs/todo.md` (Kanban Monoboard priorisé P0–P3).
+Génère `docs/spec.md` (cahier des charges) et `docs/todo.md` (Obsidian Kanban plugin priorisé P0–P3).
 
 ### 3. Bundle Backend — schéma DB + API
 ```

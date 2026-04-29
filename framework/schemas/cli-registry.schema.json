@@ -18,7 +18,7 @@
           "install": { "type": "object" },
           "replaces_mcp": { "type": ["string", "null"] },
           "required_by": { "type": "array", "items": { "type": "string" } },
-          "priority": { "enum": ["required", "recommended", "optional", "mcp-only"] },
+          "priority": { "enum": ["essential", "required", "recommended", "optional", "mcp-only"] },
           "category": { "type": "string" },
           "fallback": { "enum": ["mcp", "api", "none"] },
           "fallback_reason": { "type": "string" },

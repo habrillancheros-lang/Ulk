@@ -13,6 +13,7 @@ extends:
   - _shared/context-protocol.md
   - _shared/memory-protocol.md
   - _shared/local-llm-protocol.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Godspeed - Diagnostic Projet

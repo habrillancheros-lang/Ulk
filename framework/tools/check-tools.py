@@ -535,7 +535,7 @@ def main():
 
     # ── Mode: --missing-json (machine-readable, used by install.sh TUI) ─────────
     if mode_missing_json:
-        missing = _find_missing_tools(registry_path, ("essential", "recommended"))
+        missing = _find_missing_tools(registry_path, ("essential", "required", "recommended"))
         result = []
         for t, cmd in missing:
             result.append({
@@ -555,7 +555,7 @@ def main():
 
     # ── Mode: --install / --install-all ──────────────────────────────────────
     if mode_install:
-        priorities = ("essential", "recommended", "optional") if install_all else ("essential", "recommended")
+        priorities = ("essential", "required", "recommended", "optional") if install_all else ("essential", "required", "recommended")
         _install_missing(registry_path, no_color, priorities=priorities)
         return
 
@@ -574,7 +574,7 @@ def main():
 
     # ── Mode: --missing-recommended ───────────────────────────────────────────
     if mode_missing:
-        missing = _find_missing_tools(registry_path, ("essential", "recommended"))
+        missing = _find_missing_tools(registry_path, ("essential", "required", "recommended"))
 
         if not missing:
             return
@@ -601,6 +601,7 @@ def main():
 
     for prio_key, label, color in [
         ("essential",    "Essentiels",   R),
+        ("required",     "Requis (base ulk)", R),
         ("recommended",  "Recommandés",  C),
         ("optional",     "Optionnels",   D),
         ("mcp-only",     "MCP uniquement", D),

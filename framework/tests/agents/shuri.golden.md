@@ -15,7 +15,7 @@ required_sections:
   - "Phase T1 : Lecture de la spec"
   - "Phase T2 : Découpage en tâches"
   - "Phase T3 : Priorisation"
-  - "Phase T4 : Rédaction Monoboard"
+  - "Phase T4 : Rédaction Obsidian Kanban plugin"
   - "Backlog"
   - "Todo"
   - "In Progress"
@@ -25,8 +25,8 @@ required_sections:
 required_patterns:
   - "docs/spec.md"
   - "docs/todo.md"
-  - "Monoboard"
-  - "Kanban"
+  - "Obsidian Kanban plugin"
+  - "kanban-plugin: board"
   - "| **spec** |"
   - "| **todo** |"
   - "| **sync** |"
@@ -53,8 +53,9 @@ min_table_rows: 10
   l'invoque toujours mais Shuri ne sait plus quoi faire.
 - **Phases S1→S3 et T1→T4** : pipeline strict pour `mode=spec` et `mode=todo`.
   Réordonner ou fusionner ces phases casse la cohérence des outputs.
-- **5 colonnes Monoboard (Backlog/Todo/In Progress/Blocked/Done)** : structure
-  imposée par le format Kanban Obsidian. Si une colonne disparaît, les
-  todo.md générés deviennent invalides.
+- **5 colonnes Obsidian Kanban (Backlog/Todo/In Progress/Blocked/Done)** :
+  structure imposée par le format plugin Kanban Obsidian
+  (`kanban-plugin: board`, voir `_shared/obsidian-doc-protocol.md`). Si une
+  colonne disparaît, les todo.md générés deviennent invalides.
 - **Priorités P0-P2** : convention partagée avec task-runner et bruce. Doit
   rester stable.

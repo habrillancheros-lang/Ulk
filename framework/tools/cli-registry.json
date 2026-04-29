@@ -438,6 +438,64 @@
       ]
     },
     {
+      "id": "defuddle",
+      "name": "Defuddle (kepano)",
+      "command": "defuddle",
+      "check": "defuddle --version",
+      "install": {
+        "macos": "npm install -g defuddle",
+        "linux": "npm install -g defuddle",
+        "windows": "npm install -g defuddle",
+        "npx": "npx defuddle …",
+        "note": "Extrait du Markdown propre depuis du HTML / une URL — gain tokens majeur sur les fetch web. Source : https://github.com/kepano/defuddle (MIT, Steph Ango). Le package `defuddle-cli` historique est fusionné dans `defuddle`. Adopté en base ulk depuis 2026-04-29 (priority `required`)."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "all agents (mode CLI : extraction web → Markdown)"
+      ],
+      "priority": "required",
+      "category": "doc",
+      "examples": [
+        "defuddle parse https://example.com/article --markdown",
+        "defuddle parse page.html --json",
+        "defuddle parse https://example.com --property title --property byline",
+        "curl -s https://example.com | defuddle parse - --markdown"
+      ]
+    },
+    {
+      "id": "notesmd-cli",
+      "name": "NotesMD CLI (Yakitrak, communautaire)",
+      "command": "notesmd-cli",
+      "check": "notesmd-cli --version",
+      "install": {
+        "macos": "brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli",
+        "linux": "brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli   # (Linuxbrew)  ·  ou source: git clone https://github.com/yakitrak/notesmd-cli && cd notesmd-cli && go build -o notesmd-cli . && sudo install -m 755 notesmd-cli /usr/local/bin/",
+        "arch": "yay -S notesmd-cli-bin   # ou: yay -S notesmd-cli (depuis sources)",
+        "windows": "scoop bucket add scoop-yakitrak https://github.com/yakitrak/scoop-yakitrak.git && scoop install notesmd-cli",
+        "go": "go install github.com/yakitrak/notesmd-cli@latest",
+        "note": "CLI communautaire (Go) qui interagit avec un vault Obsidian sans nécessiter l'app Obsidian active — utilisable en CI/headless. Source : https://github.com/Yakitrak/notesmd-cli. Anciennement appelé `obsidian-cli` puis renommé pour éviter la confusion avec la CLI officielle. Adopté en base ulk depuis 2026-04-29 (priority `required`). Préféré à la CLI officielle Obsidian (qui exige l'app desktop ouverte) pour cet usage."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "all agents (gestion documentaire spec/todo · scripts vault)"
+      ],
+      "priority": "required",
+      "category": "doc",
+      "examples": [
+        "notesmd-cli add-vault path=/path/to/vault",
+        "notesmd-cli list-vaults",
+        "notesmd-cli set-default-vault name=ulk",
+        "notesmd-cli daily",
+        "notesmd-cli create name=\"docs/spec/auth\" content=\"# Auth\"",
+        "notesmd-cli print name=\"docs/todo\"",
+        "notesmd-cli search query=\"spec\"",
+        "notesmd-cli search-content query=\"in-progress\"",
+        "notesmd-cli frontmatter set name=\"docs/spec/auth\" key=status value=shipped",
+        "notesmd-cli move from=\"old/path\" to=\"new/path\"",
+        "notesmd-cli list folder=docs"
+      ]
+    },
+    {
       "id": "rtk",
       "name": "RTK (Rust Token Killer)",
       "command": "rtk",
@@ -832,20 +890,23 @@
       "check": "pandoc --version",
       "install": {
         "macos": "brew install pandoc",
-        "linux": "apt install pandoc"
+        "linux": "apt install pandoc",
+        "windows": "winget install pandoc",
+        "note": "Convertisseur universel de documents. Adopté en base ulk depuis 2026-04-29 (priority `required`). Doit être invoqué dès qu'un agent lit/produit un format non-Markdown : .docx, .pdf, .rst, .org, .epub, .tex, .odt, HTML riche. Voir protocole `framework/agents/_shared/obsidian-doc-protocol.md`."
       },
       "replaces_mcp": null,
       "required_by": [
-        "shuri",
-        "friday"
+        "all agents (formats non-Markdown : docx/pdf/rst/org/epub/tex/odt)"
       ],
-      "priority": "recommended",
+      "priority": "required",
       "category": "docs",
       "examples": [
-        "pandoc spec.md -o spec.pdf",
-        "pandoc spec.md -o spec.docx",
-        "pandoc README.md -t html -s -o readme.html",
-        "pandoc input.docx -t markdown -o output.md"
+        "pandoc -f docx -t markdown brief.docx -o docs/brief.md",
+        "pandoc -f markdown -t pdf docs/spec.md -o docs/exports/spec.pdf",
+        "pandoc -f markdown -t html5 -s docs/spec.md -o docs/exports/spec.html",
+        "pandoc -f pdf -t markdown input.pdf -o output.md",
+        "pandoc -f markdown -t docx README.md -o README.docx",
+        "pandoc --from gfm --to commonmark todo.md -o todo-cm.md"
       ]
     },
     {

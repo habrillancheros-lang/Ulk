@@ -35,7 +35,10 @@ Options et community skills : @.claude/rules/install-reference.md
 
 **Priority rule**: CLI available → use it (0 tokens). No CLI + MCP configured → use MCP. Neither → inform user.
 
-Key CLIs: `gh` (GitHub), `vercel` (deploy), `neonctl` (DB), `gws` (Google), `resend` (email), `rtk` (token compression).
+Key CLIs: `gh` (GitHub), `vercel` (deploy), `neonctl` (DB), `gws` (Google), `resend` (email), `rtk` (token compression), `notesmd-cli` (vault Obsidian), `defuddle` (web → Markdown), `pandoc` (conversions de format).
+NotesMD CLI : **obligatoire** depuis 2026-04-29 (priority `required`). Source : https://github.com/Yakitrak/notesmd-cli (Go, MIT). Install : `brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli`. Tous les agents qui touchent `docs/spec*` et `docs/todo.md` doivent privilégier `notesmd-cli daily|create|print|search|frontmatter|move` quand la CLI est dispo, et fallback fichier sinon. Avantage majeur sur la CLI officielle Obsidian : **n'exige pas que l'app desktop soit ouverte** (utilisable CI/headless). Voir `framework/agents/_shared/obsidian-doc-protocol.md`.
+Defuddle CLI : **obligatoire** depuis 2026-04-29 (priority `required`). Source : https://github.com/kepano/defuddle (MIT, kepano). Install : `npm install -g defuddle`. Usage : `defuddle parse <url|file.html> [--markdown|--json]` — pour toute extraction Markdown depuis le web (preferred over `WebFetch` quand la sortie doit être réutilisée). Skill associée : `kepano-defuddle`.
+Pandoc : **obligatoire** depuis 2026-04-29 (priority `required`). Source : https://pandoc.org (GPL-2.0+). Install : `brew install pandoc` · `apt install pandoc` · `winget install pandoc`. À invoquer dès qu'un agent lit/produit un format non-Markdown : `.docx`, `.pdf`, `.rst`, `.org`, `.epub`, `.tex`, `.odt`, HTML riche. Jamais de parser ad-hoc. Exemples : `pandoc -f docx -t markdown brief.docx -o docs/brief.md` · `pandoc -f markdown -t pdf docs/spec.md -o docs/exports/spec.pdf`. Voir `framework/agents/_shared/obsidian-doc-protocol.md` (section *CLI Pandoc*).
 Token compression: `rtk` (rtk-ai/rtk, MIT) — adopté en base ulk depuis 2026-04-27. Pour les commandes verbose (`git status/log/diff`, `gh pr list/view`, `npm test`, `pytest`, `cargo test`, `terraform plan`, logs CI…), préférer `rtk proxy <cmd>` — gain -60 à -90% tokens. Hook PreToolUse `rtk-compress.sh` actif en base avec whitelist : suggère `rtk proxy` quand approprié. Install : `brew install rtk` · `curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh`. Stats : `rtk gain`.
 LLM-local: `apfel` **(optionnel, macOS 26+ Apple Silicon)** + `ollama gemma3:1b` **(optionnel, multiplateforme)** — délèguent les micro-tâches (classification, TODO/secrets, commit message) à un LLM local gratuit. apfel = fichiers courts (<4K tokens), ollama = diffs longs (128K ctx). Install : `brew install Arthur-Ficial/tap/apfel` · `brew install ollama && ollama pull gemma3:1b`. Protocole unifié : `framework/agents/_shared/local-llm-protocol.md`. Utilisé par godspeed (00) et 2b3 (08) uniquement ; fallback Claude si aucun.
 MCP-only: Figma, Linear (no viable CLI). Notion: CLI-first (`notion` via `brew install notion-cli` + `notion auth`) — fallback MCP. Protocole: `framework/agents/_shared/notion-protocol.md`.
@@ -70,7 +73,11 @@ Spec complète : `framework/accountability/protocol.md`
 
 Orchestrators pass `CONTEXTE PROJET:` blocks to sub-agents (saves 3-10K tokens/agent).
 
-State files: `docs/spec.md` (spec) · `docs/todo.md` (Monoboard Kanban) · `CLAUDE.md` (this)
+State files (format Obsidian canonique depuis 2026-04-29 — voir `framework/agents/_shared/obsidian-doc-protocol.md`) :
+- `docs/spec.md` — spec narrative (frontmatter Obsidian + wikilinks + callouts)
+- `docs/spec.base` — vue agrégée Obsidian Base (filtres + formules + groupBy)
+- `docs/todo.md` — board kanban format plugin Obsidian Kanban (mgmeyers/obsidian-kanban) : `kanban-plugin: board` + `## Colonne` + `- [ ]` carte
+- `CLAUDE.md` — ce fichier
 
 ### Knowledge Vault Loop (Obsidian-compatible)
 
@@ -123,6 +130,25 @@ Référence complète : `framework/agents/_shared/figma-protocol.md`
 Invocations : `/figma-implement-design [url]` · `/figma-use` · `/figma-code-connect` · `/figma-generate-design` · `/figma-create-new-file [type] [nom]`
 
 MCP Figma : `./install.sh --with-figma-mcp` ou `claude mcp add --transport http figma https://mcp.figma.com/mcp`
+
+## Skills Obsidian / kepano (bundlées — base canonique pour la doc)
+
+Skills officielles kepano (Steph Ango, MIT) — `~/.claude/skills/kepano-*/`. Source : github.com/kepano/obsidian-skills.
+Référence complète : `framework/agents/_shared/obsidian-doc-protocol.md`
+
+5 skills bundlées par défaut depuis 2026-04-29 :
+- `obsidian-markdown` — frontmatter (YAML) · wikilinks `[[Note]]` · callouts `> [!NOTE]` · MOC files
+- `obsidian-bases` — fichiers `.base` (vues table/cards/list/map · filtres · formules · summaries)
+- `obsidian-cli` — interaction vault en ligne de commande (lecture/écriture/recherche · plugin/theme dev)
+- `json-canvas` — fichiers `.canvas` (mind maps, flowcharts, JSON Canvas Spec 1.0)
+- `defuddle` — extraction Markdown propre depuis le web (token optimization)
+
+Format canonique de la doc projet :
+- `docs/spec.md` → frontmatter + wikilinks + callouts (skill `obsidian-markdown`)
+- `docs/spec.base` → Base Obsidian agrégée (skill `obsidian-bases`)
+- `docs/todo.md` → format plugin Obsidian Kanban (mgmeyers/obsidian-kanban) : `kanban-plugin: board` en frontmatter, colonnes = `## H2`, cartes = `- [ ]`
+
+Opt-out : `./install.sh --without-obsidian-skills`
 
 ## Cloud Routines
 
