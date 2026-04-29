@@ -162,7 +162,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [ ] #INTG-003 [P0] Wrapper MCP cache `framework/tools/mcp-cache/` — proxy MCP léger (TS) avec TTL configurable par serveur, key = SHA(tool+args), store in-memory + JSON snapshot ; flag `--with-mcp-cache` dans `install.sh` #tokens #mcp #effort-L
 - [ ] #INTG-004 [P0] Doc `framework/agents/_shared/token-optimizers-protocol.md` — référence canonique : matrice outils, décisions, invocations ; héritée par gandalf, killbill, context-audit #tokens #docs #effort-S
 - [ ] #INTG-005 [P0] Mise à jour `gandalf` (34) — Phase 6 "Token Optimizers Health" : vérifier hooks Context Mode actif, cache MCP actif, skills installées #tokens #agent #effort-S
-- [ ] #INTG-017 [P0] Baseline tokens — run `killbill api-budget` avant intégration ; capturer dans `docs/reports/token-baseline-2026-04.md` #tokens #metrics #effort-XS
 
 #### Phase 3 — Intégration P1
 
@@ -206,6 +205,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #INTG-017 [P0] Baseline tokens — `docs/reports/token-baseline-2026-04.md` : 258M tokens, ~$352/mois, cache write (44%) + cache read (41%) + output (16%), 2 331 turns, mix sonnet 74.5% / opus 25.5% <!--done:2026-04-29-->
 - [x] #ULK-226 [P2] Wrapper `framework/tools/linear.sh` — 7 sous-commandes GraphQL (list-teams, list-issues, get-issue, create-issue, add-comment, list-projects, list-cycles) + `_shared/linear-protocol.md` + cli-registry.json + CLAUDE.md mis à jour <!--done:2026-04-29-->
 - [x] #ULK-225 [P1] Dédoublonner Figma MCP dans agamotto — alignement sur le namespace canonique `mcp__plugin_figma_figma__*` (cohérence avec brique) ; 5 outils Figma migrés `mcp__claude_ai_Figma__*` → `mcp__plugin_figma_figma__*` dans frontmatter + 5 références dans le corps ; registry régénéré <!--done:2026-04-29-->
 - [x] #ULK-248 [P1] Wrangler `replaces_mcp: cloudflare-mcp` — `framework/tools/cli-registry.json` mis à jour : `replaces_mcp: null` → `cloudflare-mcp`, ajout exemples `wrangler kv:key list`, `wrangler d1 execute`, `wrangler r2 object get` ; install note précise « couvre ~90% du MCP Cloudflare » <!--done:2026-04-29-->
