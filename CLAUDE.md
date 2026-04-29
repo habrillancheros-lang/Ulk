@@ -70,7 +70,11 @@ Spec complète : `framework/accountability/protocol.md`
 
 Orchestrators pass `CONTEXTE PROJET:` blocks to sub-agents (saves 3-10K tokens/agent).
 
-State files: `docs/spec.md` (spec) · `docs/todo.md` (Monoboard Kanban) · `CLAUDE.md` (this)
+State files (format Obsidian canonique depuis 2026-04-29 — voir `framework/agents/_shared/obsidian-doc-protocol.md`) :
+- `docs/spec.md` — spec narrative (frontmatter Obsidian + wikilinks + callouts)
+- `docs/spec.base` — vue agrégée Obsidian Base (filtres + formules + groupBy)
+- `docs/todo.md` — board kanban format plugin Obsidian Kanban (mgmeyers/obsidian-kanban) : `kanban-plugin: board` + `## Colonne` + `- [ ]` carte
+- `CLAUDE.md` — ce fichier
 
 ### Knowledge Vault Loop (Obsidian-compatible)
 
@@ -123,6 +127,25 @@ Référence complète : `framework/agents/_shared/figma-protocol.md`
 Invocations : `/figma-implement-design [url]` · `/figma-use` · `/figma-code-connect` · `/figma-generate-design` · `/figma-create-new-file [type] [nom]`
 
 MCP Figma : `./install.sh --with-figma-mcp` ou `claude mcp add --transport http figma https://mcp.figma.com/mcp`
+
+## Skills Obsidian / kepano (bundlées — base canonique pour la doc)
+
+Skills officielles kepano (Steph Ango, MIT) — `~/.claude/skills/kepano-*/`. Source : github.com/kepano/obsidian-skills.
+Référence complète : `framework/agents/_shared/obsidian-doc-protocol.md`
+
+5 skills bundlées par défaut depuis 2026-04-29 :
+- `obsidian-markdown` — frontmatter (YAML) · wikilinks `[[Note]]` · callouts `> [!NOTE]` · MOC files
+- `obsidian-bases` — fichiers `.base` (vues table/cards/list/map · filtres · formules · summaries)
+- `obsidian-cli` — interaction vault en ligne de commande (lecture/écriture/recherche · plugin/theme dev)
+- `json-canvas` — fichiers `.canvas` (mind maps, flowcharts, JSON Canvas Spec 1.0)
+- `defuddle` — extraction Markdown propre depuis le web (token optimization)
+
+Format canonique de la doc projet :
+- `docs/spec.md` → frontmatter + wikilinks + callouts (skill `obsidian-markdown`)
+- `docs/spec.base` → Base Obsidian agrégée (skill `obsidian-bases`)
+- `docs/todo.md` → format plugin Obsidian Kanban (mgmeyers/obsidian-kanban) : `kanban-plugin: board` en frontmatter, colonnes = `## H2`, cartes = `- [ ]`
+
+Opt-out : `./install.sh --without-obsidian-skills`
 
 ## Cloud Routines
 

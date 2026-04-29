@@ -16,7 +16,7 @@ paths:
 ./install.sh --with-figma-mcp             # + configurer le serveur MCP Figma automatiquement
 ./install.sh --with-addy-skills           # + skills addyosmani
 ./install.sh --with-a11y-skills           # + skills accessibilité (RAWeb/RAAM)
-./install.sh --with-obsidian-skills       # + skills Obsidian (kepano)
+./install.sh --without-obsidian-skills    # opt-out skills Obsidian (5 bundlées par défaut depuis 2026-04-29)
 ./install.sh --with-nothing-design        # + skill Nothing design system (dominikmartn)
 ./install.sh --with-hue-skill             # + skill Hue design language generator (dominikmartn)
 ./install.sh --with-memory-loop           # + hooks memory loop
@@ -45,9 +45,10 @@ Swift (7) : SwiftUI Pro, SwiftData Pro, Concurrency Pro, Testing Pro, iOS A11y, 
 Flutter (2) : Flutter Tester, OWASP Mobile Security — installés sous `~/.claude/skills/flutter-*/`
 context-audit (1) : `/context-audit` — health score 0-100, détecte token waste (MCP inutiles · CLAUDE.md bloaté · skills surdimensionnées · settings manquants) — installé sous `~/.claude/skills/context-audit/`
 architecture-diagram (1) : `/architecture-diagram` — diagrammes d'architecture HTML+SVG self-contained, $0, aucune API, 100% local (Cocoon-AI, MIT) — installé sous `~/.claude/skills/architecture-diagram/` · hint d'invocation depuis shuri (01) et strange (16)
+Obsidian/kepano (5) : `obsidian-markdown` (frontmatter+wikilinks+callouts) · `obsidian-bases` (.base files, vues filtrées avec formules) · `obsidian-cli` (interaction vault en ligne de commande) · `json-canvas` (.canvas files, mind maps/flowcharts) · `defuddle` (extraction Markdown propre depuis le web) — installés sous `~/.claude/skills/kepano-*/` · **base canonique pour la doc ulk** (specs = `obsidian-markdown` + `obsidian-bases` ; todo = format plugin Kanban Obsidian, voir `framework/agents/_shared/obsidian-doc-protocol.md`) · opt-out via `--without-obsidian-skills`
 
 cwb-app-icon (1, opt-in) : `/cwb-app-icon` — génère AppIcon.appiconset natif via SnapAI (IA, ~$0.04) + mobicon · iOS 26 Liquid Glass · macOS/watchOS · installé sous `~/.claude/skills/cwb-app-icon/` via `--with-cwb-app-icon`
 hue (1, opt-in) : `/hue` — génère un design language complet (design-model.yaml + SKILL.md + tokens + composants + previews HTML) à partir d'une marque, URL, screenshots ou codebase · installé sous `~/.claude/skills/hue/` via `--with-hue-skill`
 logo-generator (1, opt-in) : `/logo-generator` — génère logos SVG+PNG via Google Gemini API (~$0.01-0.05/image, requiert `GEMINI_API_KEY`) · pipeline 5 phases (brief → concepts → SVG → PNG → showcase) · installé sous `~/.claude/skills/logo-generator/` via `--with-logo-generator-skill` · hint d'invocation depuis Stark (58)
 
-Sources : `framework/community-skills/figma/` (Figma Inc., Figma Terms) · `framework/community-skills/swift/` (twostraws + communauté) · `framework/community-skills/flutter/` (Harishwarrior) · `framework/community-skills/nothing/` (dominikmartn, MIT) · `framework/community-skills/hue/` (dominikmartn, MIT) · `framework/community-skills/context-audit/` (Vesely/skills) · `framework/community-skills/cwb-app-icon/` (Code with Beto, MIT — adapté natif par ulk) · `framework/community-skills/architecture-diagram/` (Cocoon-AI, MIT) · `framework/community-skills/logo-generator/` (op7418, MIT)
+Sources : `framework/community-skills/figma/` (Figma Inc., Figma Terms) · `framework/community-skills/swift/` (twostraws + communauté) · `framework/community-skills/flutter/` (Harishwarrior) · `framework/community-skills/nothing/` (dominikmartn, MIT) · `framework/community-skills/hue/` (dominikmartn, MIT) · `framework/community-skills/context-audit/` (Vesely/skills) · `framework/community-skills/cwb-app-icon/` (Code with Beto, MIT — adapté natif par ulk) · `framework/community-skills/architecture-diagram/` (Cocoon-AI, MIT) · `framework/community-skills/logo-generator/` (op7418, MIT) · `framework/community-skills/kepano/` (Steph Ango / kepano, MIT — github.com/kepano/obsidian-skills)

@@ -79,7 +79,7 @@ OPT_MEMORY=false
 OPT_XAVIER=false
 OPT_NOTHING=false
 OPT_HUE=false
-OPT_OBSIDIAN=false
+OPT_OBSIDIAN=true   # base: kepano obsidian skills bundled by default (5 skills)
 OPT_FIGMA_MCP=false
 OPT_STITCH_MCP=false
 OPT_CAVEMAN=false
@@ -103,7 +103,8 @@ while [ $# -gt 0 ]; do
     --with-xavier-hook)     OPT_XAVIER=true ;;
     --with-nothing-design)  OPT_NOTHING=true ;;
     --with-hue-skill)       OPT_HUE=true ;;
-    --with-obsidian-skills) OPT_OBSIDIAN=true ;;
+    --with-obsidian-skills) OPT_OBSIDIAN=true ;;   # no-op: bundled by default since 2026-04-29
+    --without-obsidian-skills) OPT_OBSIDIAN=false ;;
     --with-figma-mcp)           OPT_FIGMA_MCP=true ;;
     --with-stitch-mcp)          OPT_STITCH_MCP=true ;;
     --with-caveman-skill)        OPT_CAVEMAN=true ;;
@@ -200,6 +201,8 @@ cmd_help() {
   printf "    Flutter skills (2) Flutter Tester · OWASP Mobile Security\n"
   printf "    context-audit (1) /context-audit — health score 0-100 · MCP · CLAUDE.md · settings\n"
   printf "    arch-diagram (1)  /architecture-diagram — HTML+SVG, \$0, no API (Cocoon-AI, MIT)\n"
+  printf "    Obsidian (5)      obsidian-markdown · obsidian-bases · obsidian-cli · json-canvas · defuddle\n"
+  printf "                      Base canonique pour spec/todo — voir agents/_shared/obsidian-doc-protocol.md\n"
   echo
   printf "  ${B}What's new in v4.2.0:${NC}\n"
   printf "    + 5 new agents : Stark (58) design system · Alex (59) musitech audit\n"
@@ -228,7 +231,7 @@ cmd_help() {
   printf "    ${C}--with-addy-skills${NC}       Install addyosmani community skills\n"
   printf "    ${C}--with-a11y-skills${NC}       Install accessibility skills (RAWeb/RAAM)\n"
   printf "    ${C}--with-nothing-design${NC}    Install Nothing design system skill\n"
-  printf "    ${C}--with-obsidian-skills${NC}   Install kepano Obsidian skills\n"
+  printf "    ${C}--without-obsidian-skills${NC} Opt-out kepano Obsidian skills (5 bundled by default)\n"
   printf "    ${C}--with-memory-loop${NC}       Install memory loop hooks\n"
   printf "    ${C}--with-xavier-hook${NC}       Install Xavier context check hook (SessionStart, 0 Claude tokens)\n"
   printf "    ${C}--with-cli-telemetry${NC}     Track CLI usage via PostToolUse hook → ./tools/cli-report.sh\n"
@@ -277,8 +280,10 @@ _gum_ok() {
 }
 
 _has_explicit_opts() {
+  # Note: OPT_OBSIDIAN defaults to true (bundled by default since 2026-04-29) —
+  # excluded from this check to avoid forcing non-interactive mode.
   [ "$OPT_VPS" = true ] || [ "$OPT_TEAMS" = true ] || [ "$OPT_ADDY" = true ] ||
-  [ "$OPT_A11Y" = true ] || [ "$OPT_MEMORY" = true ] || [ "$OPT_OBSIDIAN" = true ] ||
+  [ "$OPT_A11Y" = true ] || [ "$OPT_MEMORY" = true ] ||
   [ "$OPT_FIGMA_MCP" = true ] || [ "$OPT_NOTHING" = true ] || [ "$OPT_STITCH_MCP" = true ]
 }
 
@@ -390,7 +395,7 @@ cmd_wizard() {
 
   # ── Step 2 : Module selection ─────────────────────────────────────────────────
   _wizard_steps 2
-  printf "  ${D}Inclus par défaut : Figma (7) · Swift (7) · Flutter (2) · context-audit · architecture-diagram${NC}\n\n"
+  printf "  ${D}Inclus par défaut : Figma (7) · Swift (7) · Flutter (2) · context-audit · architecture-diagram · Obsidian (5)${NC}\n\n"
 
   local figma_label="Figma MCP         Configurer le serveur MCP Figma"
   [ "$figma_configured" = true ] && figma_label="${figma_label} (déjà configuré)"
@@ -410,8 +415,7 @@ cmd_wizard() {
     "Hue               Générateur de design language · dominikmartn" \
     "Logo generator    SVG+PNG logos via Gemini API · op7418 (requiert GEMINI_API_KEY)" \
     "Addy skills       Web performance · Core Web Vitals · addyosmani" \
-    "A11y skills       Accessibilité RAWeb/RAAM (Luxembourg)" \
-    "Obsidian skills   Markdown + defuddle · kepano")" || {
+    "A11y skills       Accessibilité RAWeb/RAAM (Luxembourg)")" || {
     printf "\n  ${WARN}  Annulé.\n\n"
     exit 0
   }
@@ -426,16 +430,15 @@ cmd_wizard() {
   echo "$CHOICES" | grep -q "^Logo"          && OPT_LOGO_GENERATOR=true
   echo "$CHOICES" | grep -q "^Addy"           && OPT_ADDY=true
   echo "$CHOICES" | grep -q "^A11y"           && OPT_A11Y=true
-  echo "$CHOICES" | grep -q "^Obsidian"       && OPT_OBSIDIAN=true
 
   echo
 
   # ── Résumé avant install ──────────────────────────────────────────────────────
   _wizard_steps 3
   local skills_v="Figma(7) · Swift(7) · Flutter(2) · context-audit · arch-diagram"
+  [ "$OPT_OBSIDIAN" = true ] && skills_v="${skills_v} · Obsidian(5)"
   [ "$OPT_ADDY" = true ]     && skills_v="${skills_v} · Addy"
   [ "$OPT_A11Y" = true ]     && skills_v="${skills_v} · A11y"
-  [ "$OPT_OBSIDIAN" = true ] && skills_v="${skills_v} · Obsidian"
   [ "$OPT_NOTHING" = true ]  && skills_v="${skills_v} · Nothing"
   [ "$OPT_HUE" = true ]     && skills_v="${skills_v} · Hue"
 
@@ -685,8 +688,11 @@ cmd_install() {
     _install_flutter_skills
   fi
 
-  # Kepano/Obsidian skills (obsidian-markdown + defuddle)
+  # Kepano/Obsidian skills (5 skills, bundled by default — base canonique pour la doc ulk)
   # Source: community-skills/kepano/ — MIT licence, crédits Steph Ango (kepano)
+  # Skills : obsidian-markdown · obsidian-bases · obsidian-cli · json-canvas · defuddle
+  # docs/spec.md → Obsidian Base (.base) · docs/todo.md → Kanban plugin format
+  # Voir : framework/agents/_shared/obsidian-doc-protocol.md
   if [ "$OPT_OBSIDIAN" = true ]; then
     local n_obsidian=0
     local kepano_src="$SCRIPT_DIR/framework/community-skills/kepano"
@@ -700,7 +706,7 @@ cmd_install() {
         n_obsidian=$((n_obsidian + 1))
       done
     fi
-    _step_ok "Obsidian skills" "${n_obsidian} skills (obsidian-markdown + defuddle)"
+    _step_ok "Obsidian skills" "${n_obsidian} skills (markdown · bases · cli · canvas · defuddle)"
   fi
 
   # Nothing design skill (dominikmartn)
@@ -793,7 +799,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_NOTHING" = true ] && echo "✓|Nothing design|inclus" || echo "○|Nothing design|--with-nothing-design")"
     tbl="$tbl"$'\n'"$([ "$OPT_HUE" = true ] && echo "✓|Hue|design language generator" || echo "○|Hue|--with-hue-skill")"
     tbl="$tbl"$'\n'"$([ "$OPT_LOGO_GENERATOR" = true ] && echo "✓|logo-generator|SVG+PNG logos via Gemini API" || echo "○|logo-generator|--with-logo-generator-skill")"
-    tbl="$tbl"$'\n'"$([ "$OPT_OBSIDIAN" = true ] && echo "✓|Obsidian skills|obsidian-markdown + defuddle" || echo "○|Obsidian skills|--with-obsidian-skills")"
+    tbl="$tbl"$'\n'"$([ "$OPT_OBSIDIAN" = true ] && echo "✓|Obsidian skills|markdown · bases · cli · canvas · defuddle (base)" || echo "○|Obsidian skills|opt-out via --without-obsidian-skills")"
     tbl="$tbl"$'\n'"$([ "$OPT_MEMORY" = true ] && echo "✓|Memory loop|hooks installés" || echo "○|Memory loop|--with-memory-loop")"
     tbl="$tbl"$'\n'"$([ "$OPT_XAVIER" = true ] && echo "✓|Xavier hook|SessionStart context check" || echo "○|Xavier hook|--with-xavier-hook")"
     tbl="$tbl"$'\n'"$([ "$OPT_CLI_TELEMETRY" = true ] && echo "✓|CLI telemetry|hook installé → ./tools/cli-report.sh" || echo "○|CLI telemetry|--with-cli-telemetry")"
@@ -836,7 +842,7 @@ cmd_install() {
     [ "$OPT_A11Y" = true ]  && printf "  ${OK}  A11y skills     RAWeb + RAAM\n" || printf "  ${WARN}  A11y skills     ${D}--with-a11y-skills${NC}\n"
     [ "$OPT_NOTHING" = true ] && printf "  ${OK}  Nothing design  inclus\n"   || printf "  ${WARN}  Nothing design  ${D}--with-nothing-design${NC}\n"
     [ "$OPT_HUE" = true ]    && printf "  ${OK}  Hue             inclus\n"   || printf "  ${WARN}  Hue             ${D}--with-hue-skill${NC}\n"
-    [ "$OPT_OBSIDIAN" = true ] && printf "  ${OK}  Obsidian skills inclus\n"  || printf "  ${WARN}  Obsidian skills ${D}--with-obsidian-skills${NC}\n"
+    [ "$OPT_OBSIDIAN" = true ] && printf "  ${OK}  Obsidian skills 5 inclus (base : markdown · bases · cli · canvas · defuddle)\n"  || printf "  ${WARN}  Obsidian skills opt-out actif (${D}--without-obsidian-skills${NC})\n"
     [ "$OPT_MEMORY" = true ] && printf "  ${OK}  Memory loop     installé\n"  || printf "  ${WARN}  Memory loop     ${D}--with-memory-loop${NC}\n"
     [ "$OPT_XAVIER" = true ] && printf "  ${OK}  Xavier hook     SessionStart context check\n" || printf "  ${WARN}  Xavier hook     ${D}--with-xavier-hook${NC}\n"
     [ "$OPT_CLI_TELEMETRY" = true ] && printf "  ${OK}  CLI telemetry   hook installé → ./tools/cli-report.sh\n" || printf "  ${WARN}  CLI telemetry   ${D}--with-cli-telemetry${NC}\n"
@@ -869,7 +875,7 @@ cmd_install() {
     [ "$OPT_MEMORY" = true ]    && _mods="${_mods}$(gum style --foreground "#AF5FFF" "  ✦  Memory loop")\n"
     [ "$OPT_A11Y" = true ]      && _mods="${_mods}$(gum style --foreground "#AF5FFF" "  ✦  A11y skills")\n"
     [ "$OPT_NOTHING" = true ]   && _mods="${_mods}$(gum style --foreground "#AF5FFF" "  ✦  Nothing design")\n"
-    [ "$OPT_OBSIDIAN" = true ]  && _mods="${_mods}$(gum style --foreground "#AF5FFF" "  ✦  Obsidian skills")\n"
+    [ "$OPT_OBSIDIAN" = false ] && _mods="${_mods}$(gum style --foreground "#FF8787" "  ✦  Obsidian skills désactivés (--without-obsidian-skills)")\n"
     [ -z "$_mods" ] && _mods="$(gum style --faint --foreground "#626880" "  installation de base")\n"
 
     gum style \

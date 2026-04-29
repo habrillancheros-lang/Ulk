@@ -6,7 +6,8 @@ description: >
   Dataview-compatible fields, and folder organization for Obsidian vaults.
   Use when creating or converting notes for an Obsidian vault, generating MOC (Map of
   Content) files, adding frontmatter to existing Markdown files, or building structured
-  documentation that will be opened in Obsidian. Does NOT replace Monoboard Kanban format.
+  documentation that will be opened in Obsidian. Canonical format for ulk docs (specs,
+  todo) — see framework/agents/_shared/obsidian-doc-protocol.md.
 metadata:
   author: kepano
   source: https://github.com/kepano/obsidian-skills
@@ -135,8 +136,19 @@ due: 2026-04-15
 - Dated files: `YYYY-MM-DD-title.md` (for journals/dailies)
 - Numbered files for ordered sequences: `01-introduction.md`
 
+## ulk Integration
+
+Since 2026-04-29, Obsidian conventions are the **canonical format** for ulk
+project documentation. See `framework/agents/_shared/obsidian-doc-protocol.md`.
+
+- `docs/spec.md` → frontmatter + wikilinks + callouts (this skill)
+- `docs/spec.base` → Obsidian Base, aggregated view (use `obsidian-bases`)
+- `docs/todo.md` → Kanban plugin format (mgmeyers/obsidian-kanban) — H2 columns,
+  `- [ ]` cards, `kanban-plugin: board` in frontmatter
+- `docs/_memory/` → vault loop notes (lovecraft 47)
+
 ## What This Skill Does NOT Do
 
-- Does NOT modify `docs/todo.md` Monoboard Kanban format
-- Does NOT convert kanban boards to Obsidian format (separate concern)
+- Does NOT generate Obsidian Bases (use the `obsidian-bases` skill)
+- Does NOT generate JSON Canvas (use the `json-canvas` skill)
 - Does NOT require an active Obsidian installation
