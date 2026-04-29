@@ -31,6 +31,19 @@ paths:
 
 ## CLIs requises en base
 
+NotesMD CLI (Yakitrak, communautaire) — CLI Go pour interagir avec un vault Obsidian **sans nécessiter l'app desktop ouverte** (utilisable en CI / headless / hooks Git / cloud routines). Adoptée en base ulk depuis 2026-04-29 (priority `required` dans `framework/tools/cli-registry.json`). Source : https://github.com/Yakitrak/notesmd-cli (MIT). Anciennement appelé `obsidian-cli`, renommé pour éviter la confusion avec la CLI officielle Obsidian.
+Install : `brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli` (macOS/Linuxbrew) · `scoop bucket add scoop-yakitrak https://github.com/yakitrak/scoop-yakitrak.git && scoop install notesmd-cli` (Windows) · `yay -S notesmd-cli-bin` (Arch) · `go install github.com/yakitrak/notesmd-cli@latest`.
+Vérifier : `notesmd-cli --version`. Setup vault : `notesmd-cli add-vault path="$(pwd)"`.
+Usage : `notesmd-cli daily|create|print|search|search-content|frontmatter|move|list|list-vaults|set-default-vault …`. Voir protocole `framework/agents/_shared/obsidian-doc-protocol.md`.
+
+Defuddle (kepano) — Extracteur HTML → Markdown propre. Adopté en base ulk depuis 2026-04-29 (priority `required` dans `framework/tools/cli-registry.json`). Source : https://github.com/kepano/defuddle (MIT). Note : le package `defuddle-cli` historique est fusionné dans `defuddle`.
+Install : `npm install -g defuddle` (ou `npx defuddle …` pour usage ponctuel). Vérifier : `defuddle --version`.
+Usage : `defuddle parse <url|file.html> [--markdown|--json] [--property X]`. Skill associée : `~/.claude/skills/kepano-defuddle/`.
+
+Pandoc — Convertisseur universel de documents. Promu en base ulk depuis 2026-04-29 (priority `required` dans `framework/tools/cli-registry.json`). Source : https://pandoc.org (GPL-2.0+).
+Install : `brew install pandoc` · `apt install pandoc` · `winget install pandoc`. Vérifier : `pandoc --version`.
+Règle : à invoquer dès qu'un agent lit/produit un format non-Markdown (`.docx`, `.pdf`, `.rst`, `.org`, `.epub`, `.tex`, `.odt`, HTML riche). Ne JAMAIS réécrire un parser ad-hoc. Voir protocole `framework/agents/_shared/obsidian-doc-protocol.md` (section *CLI Pandoc*).
+
 RTK (Rust Token Killer) — proxy CLI qui compresse la sortie des commandes verbose (-60 à -90% tokens). Adopté en base ulk depuis 2026-04-27 (priority `required` dans `framework/tools/cli-registry.json`).
 
 Install : `brew install rtk` (macOS) · `curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh` (Linux/macOS) · `cargo install --git https://github.com/rtk-ai/rtk` · binaires : github.com/rtk-ai/rtk/releases.

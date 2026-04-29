@@ -23,6 +23,138 @@ Skills associées (bundlées par défaut sous `~/.claude/skills/kepano-*/`) :
 | `json-canvas` | `.canvas` (architecture, mind maps) |
 | `defuddle` | extraction Markdown propre depuis le web |
 
+## CLI vault — **obligatoire** : `notesmd-cli` (Yakitrak)
+
+ulk utilise la CLI communautaire **NotesMD CLI** (anciennement *Obsidian CLI*,
+renommée pour éviter la confusion avec la CLI officielle bundlée dans l'app
+desktop). Source : https://github.com/Yakitrak/notesmd-cli (Go, MIT).
+
+Priorité `required` dans le registre ulk (`framework/tools/cli-registry.json`,
+depuis 2026-04-29). Tous les agents qui manipulent spec / todo / mémoire doivent
+la considérer comme disponible.
+
+**Pourquoi NotesMD plutôt que la CLI officielle Obsidian ?**
+- ne nécessite **pas que l'app Obsidian soit ouverte** → utilisable en CI / headless / hooks Git / cloud routines
+- binaire Go statique, autonome, scriptable
+- couvre les besoins ulk : open · daily · search · search-content · create · move · delete · list · print · frontmatter · vaults
+
+### Install
+
+| Plateforme | Commande |
+|---|---|
+| macOS / Linuxbrew | `brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli` |
+| Windows (Scoop) | `scoop bucket add scoop-yakitrak https://github.com/yakitrak/scoop-yakitrak.git && scoop install notesmd-cli` |
+| Arch | `yay -S notesmd-cli-bin` |
+| Go | `go install github.com/yakitrak/notesmd-cli@latest` |
+| Source | `git clone https://github.com/yakitrak/notesmd-cli && cd notesmd-cli && go build -o notesmd-cli . && sudo install -m 755 notesmd-cli /usr/local/bin/` |
+
+**Vérification** : `notesmd-cli --version`
+
+**Setup vault** (une fois par projet) :
+
+```bash
+notesmd-cli add-vault path="$(pwd)"
+notesmd-cli set-default-vault name="$(basename "$(pwd)")"
+```
+
+### Protocole d'utilisation par les agents
+
+```
+si command -v notesmd-cli && notesmd-cli list-vaults >/dev/null 2>&1 :
+    → utiliser la CLI (frontmatter atomique, recherche fuzzy, daily natif, met à jour les liens lors d'un move)
+sinon :
+    → fallback "fichier" : Read/Edit/Write directement sur les .md / .base / .canvas
+```
+
+**Note** : la skill kepano `obsidian-cli` (bundle ulk) documente la CLI
+**officielle** Obsidian (binaire `obsidian`, exige l'app desktop ouverte).
+Elle reste disponible à titre informatif, mais ulk privilégie NotesMD CLI
+pour son indépendance vis-à-vis de l'app desktop.
+
+## CLI Defuddle — **obligatoire** (web → Markdown)
+
+`defuddle` (https://github.com/kepano/defuddle, MIT) est en priorité `required`
+dans le registre ulk depuis 2026-04-29. À privilégier systématiquement sur
+`WebFetch` quand le résultat doit être réutilisé (note, spec, mémoire, citation).
+
+- **Install** : `npm install -g defuddle` · vérifier `defuddle --version`
+- **Note** : le package historique `defuddle-cli` est fusionné dans `defuddle`.
+
+```bash
+defuddle parse https://example.com/article --markdown   # → stdout Markdown propre
+defuddle parse page.html --json                          # → JSON avec metadata
+defuddle parse https://example.com --property title --property byline
+```
+
+Workflow type (chaîné avec NotesMD CLI) :
+
+```bash
+md=$(defuddle parse https://example.com/article --markdown)
+notesmd-cli create name="docs/research/source-X" content="$md"
+```
+
+### Exemples canoniques (NotesMD CLI)
+
+```bash
+notesmd-cli daily                                            # ouvre/crée le daily du jour
+notesmd-cli create name="docs/spec/auth" content="# Auth"    # nouvelle note
+notesmd-cli print name="docs/spec/auth"                      # lit une note
+notesmd-cli search query="auth"                              # fuzzy search par nom
+notesmd-cli search-content query="status: in-progress"       # full-text
+notesmd-cli frontmatter set name="docs/spec/auth" key=status value=shipped
+notesmd-cli move from="docs/spec/old" to="docs/archive/old"  # met à jour les liens
+notesmd-cli list folder=docs                                  # arbo du dossier
+```
+
+## CLI Pandoc — **invoquée quand requise** (conversion universelle)
+
+`pandoc` (https://pandoc.org, GPL-2.0+) est l'outil canonique pour toute
+conversion entre formats de documents. À invoquer dès qu'un agent doit produire
+ou consommer un format autre que Markdown / HTML / JSON :
+
+| Source → Cible | Cas d'usage |
+|---|---|
+| `.docx` ↔ Markdown | livrables client, briefs externes |
+| `.pdf` → Markdown | extraction de specs reçues, lectures |
+| Markdown → PDF/HTML/EPUB | export de specs, livrables `docs/exports/` |
+| Markdown → LaTeX | rapports académiques, thèses |
+| `.rst` ↔ Markdown | doc Python/Sphinx |
+| `.org` ↔ Markdown | imports Emacs Org-mode |
+
+**Install** : `brew install pandoc` (macOS) · `apt install pandoc` (Debian/Ubuntu) · `winget install pandoc` (Windows).
+**Vérification** : `pandoc --version`.
+
+### Règle d'invocation
+
+```
+si l'agent doit lire/produire .docx, .pdf, .rst, .org, .epub, .tex, .odt, .html riche :
+    → MUST utiliser pandoc (jamais réécrire un parser ad-hoc)
+sinon (.md / .base / .canvas / .json natifs) :
+    → manipulation directe (skills obsidian-markdown / obsidian-bases / json-canvas)
+```
+
+### Exemples canoniques
+
+```bash
+pandoc -f docx -t markdown brief-client.docx -o docs/brief.md      # docx → md
+pandoc -f markdown -t pdf docs/spec.md -o docs/exports/spec.pdf    # md → pdf
+pandoc -f markdown -t html5 -s docs/spec.md -o docs/exports/spec.html
+pandoc -f pdf -t markdown spec-recue.pdf -o docs/spec-imported.md  # pdf → md (best effort)
+pandoc --from gfm --to commonmark docs/todo.md -o docs/todo-cm.md  # normalisation Markdown
+```
+
+### Chaînage type avec defuddle / notesmd-cli
+
+```bash
+# Brief Word client → spec Obsidian
+pandoc -f docx -t markdown brief.docx \
+  | notesmd-cli create name="docs/spec/from-brief" content=-
+
+# Spec Obsidian → PDF livrable
+pandoc -f markdown -t pdf "$(notesmd-cli print name=docs/spec/auth)" \
+  -o docs/exports/spec-auth.pdf
+```
+
 ## Fichiers canoniques
 
 ```
