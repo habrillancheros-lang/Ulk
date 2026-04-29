@@ -11,6 +11,7 @@ extends:
   - _shared/stack-detection.md
   - _shared/context-protocol.md
   - _shared/agent-teams.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Black Emperor - Orchestrateur Unifié
@@ -358,10 +359,10 @@ Code implémenté mais non couvert par les exigences :
 4. 🟡 Écrire tests E2E (REQ-005)
 ```
 
-### Mise à jour de docs/todo.md (format Monoboard Kanban Obsidian)
+### Mise à jour de docs/todo.md (format Obsidian Kanban plugin)
 
 Pour chaque exigence non complète, ajouter une carte dans la colonne `## Todo` du kanban.
-**Format obligatoire** : format Monoboard Kanban (`kanban-plugin: board`).
+**Format obligatoire** : format Obsidian Kanban plugin (`kanban-plugin: board`). Voir `_shared/obsidian-doc-protocol.md`.
 
 Si `docs/todo.md` absent : créer le fichier avec frontmatter kanban minimal + colonnes vides.
 Si `docs/todo.md` en format legacy : indiquer dans le rapport que la conversion est recommandée.

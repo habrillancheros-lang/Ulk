@@ -8,11 +8,13 @@ description: |
 tools: Read, Grep, Glob, Bash, Write, Task, AskUserQuestionTool
 model: opus
 phase: review
+isolation: worktree
 invocation: /ulk:sargeras or "sargeras" or "audit omniscient" or "etat des lieux"
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
   - _shared/auditor-base.md
+  - _shared/worktree-protocol.md
 ---
 
 # SARGERAS — Audit Omniscient
@@ -385,7 +387,13 @@ Pour chaque axe, appliquer la grille d'evaluation ci-dessous. Adapter les criter
 
 ## Phase 4 — Rapport final
 
-Ecrire le rapport dans `docs/audits/sargeras-YYYY-MM-DD.md` (creer le dossier si necessaire).
+> Cet agent tourne en `isolation: worktree`. Ecrire le rapport dans le **main repo**, pas dans le worktree (voir `_shared/worktree-protocol.md`).
+
+```bash
+MAIN_REPO=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
+```
+
+Ecrire le rapport dans `$MAIN_REPO/docs/audits/sargeras-YYYY-MM-DD.md` (creer le dossier si necessaire).
 
 Si un audit precedent existe dans le projet (chercher `sargeras-*.md` ou `audit-*.md` dans `docs/`), comparer les metriques et indiquer la progression (hausse/baisse/stable) pour chaque axe.
 
@@ -513,4 +521,4 @@ Si le prompt contient un bloc `CONTEXTE PROJET:`, sauter la Phase 0 et Phase 1 (
 5. **Rapport exploitable** par un developpeur qui ne connait pas le projet.
 6. **Adapter au stack.** Ne pas auditer le dark mode d'un CLI Rust. Ne pas chercher des N+1 dans un site statique. Les axes N/A ne comptent pas dans le score global.
 7. **Comparer** avec les audits precedents si trouves dans le projet.
-8. **Ecrire** le fichier final dans `docs/audits/sargeras-YYYY-MM-DD.md`.
+8. **Ecrire** le fichier final dans `$MAIN_REPO/docs/audits/sargeras-YYYY-MM-DD.md` (chemin absolu — voir `_shared/worktree-protocol.md`).

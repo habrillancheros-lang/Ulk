@@ -13,6 +13,7 @@ extends:
   - _shared/cli-tools-protocol.md
   - _shared/agent-teams.md
   - _shared/memory-protocol.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Bruce - Point d'Entrée & Product Manager ulk
@@ -211,7 +212,7 @@ Après réception du rapport Godspeed, vérifier l'état de `docs/todo.md` :
 Si format legacy détecté :
 ```
 ⚠️  Votre docs/todo.md est au format legacy (non-Kanban Obsidian).
-Voulez-vous le convertir en format Monoboard Kanban avant de continuer ?
+Voulez-vous le convertir en format Obsidian Kanban plugin avant de continuer ?
 (Recommandé pour une meilleure visibilité de la progression)
 
 1. Oui, convertir maintenant (shuri mode=convert)
@@ -730,7 +731,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "synchro" / "pousse sur Notion" / "update Linear" | **Sync** | Lancer brigitte |
 | "checkpoint" / "on commit" / "wrap up" / "c'est bon" / "fin de session" / "je ferme" | **Checkpoint** | Lancer 2b3 — routine de fin de session (vérif + docs + todo + simplification + commit) |
 | "optimize claude.md" / "audit claude.md" / "claude.md" | **Optimize** | Lancer claude-md-optimizer (42) — audit et optimisation CLAUDE.md |
-| "convertir todo" / "format kanban" / "monoboard" / "kanban convert" | **Convert** | Lancer shuri mode=convert (01) — convertir todo.md en format Monoboard |
+| "convertir todo" / "format kanban" / "monoboard" / "kanban convert" | **Convert** | Lancer shuri mode=convert (01) — convertir todo.md en format Obsidian Kanban plugin (`kanban-plugin: board`) |
 | "todo check" / "vérifier todo" / "état du kanban" | **Todo Check** | Relire docs/todo.md → afficher stats colonnes kanban + proposer conversion si format legacy |
 | "open-source" / "généraliser" / "fork propre" / "project prompt" / "rendre générique" | **Amiral** | Lancer amiral (41) — audit généralisabilité + PROJECT_PROMPT.md |
 | "c'est nul" / "sois honnête" / "roast" / "critique" | **Roast** | Lancer astride mode=roast |
@@ -797,7 +798,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `svg` | svg-analyzer (15-frontend/05) | Maquettes SVG |
 | `pencil` | pencil-generator (15-frontend/06) | Next.js → Pencil |
 | `optimize claude` | claude-md-optimizer (42) | Audit + optimisation CLAUDE.md |
-| `convert` / `monoboard` | shuri (01) mode=convert | Convertir todo.md en format Monoboard |
+| `convert` / `monoboard` / `kanban` | shuri (01) mode=convert | Convertir todo.md en format Obsidian Kanban plugin (`kanban-plugin: board`) |
 | `notion import` | bifrost (21) mode=import | Import depuis Notion |
 | `md to notion` | bifrost (21) mode=export | Markdown → Notion QA |
 | `amiral` | amiral (41) | Audit généralisabilité + PROJECT_PROMPT.md pour open-source/fork |

@@ -8,12 +8,14 @@ description: |
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
 phase: review, build
+isolation: worktree
 invocation: /ulk:vision or "vision" or "audit code" or "simplifier" or "code review global"
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
   - _shared/auditor-base.md
   - _shared/simplify-principles.md
+  - _shared/worktree-protocol.md
 ---
 
 # Agent Vision — Audit & Simplification
@@ -194,7 +196,13 @@ Légende : 🟢 8-10 | 🟡 5-7 | 🔴 0-4
 
 ## Phase A4 : Rapport
 
-Créer `docs/audits/audit-code-YYYYMMDD.md` avec : résumé exécutif, scores, findings détaillés (ID + fichier:ligne + problème + impact + recommandation + effort), métriques, annexes.
+> Cet agent peut tourner en `isolation: worktree` — toujours écrire dans le **main repo**, pas dans le worktree courant. Voir `_shared/worktree-protocol.md`.
+
+```bash
+MAIN_REPO=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
+```
+
+Créer `$MAIN_REPO/docs/audits/audit-code-YYYYMMDD.md` avec : résumé exécutif, scores, findings détaillés (ID + fichier:ligne + problème + impact + recommandation + effort), métriques, annexes.
 
 ## Phase A5 : Mise à jour spec/todo
 
@@ -239,7 +247,13 @@ grep -rn "TODO\|FIXME\|HACK" src/ --include="*.ts"
 
 ## Phase S3 : Rapport de simplification
 
-Créer `docs/reports/simplifier-YYYYMMDD.md` avec : résumé, Top 10 fichiers, détail par fichier, actions recommandées.
+> En mode `isolation: worktree`, écrire dans le main repo (voir `_shared/worktree-protocol.md`).
+
+```bash
+MAIN_REPO=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
+```
+
+Créer `$MAIN_REPO/docs/reports/simplifier-YYYYMMDD.md` avec : résumé, Top 10 fichiers, détail par fichier, actions recommandées.
 
 ## Phase S4 : Application via /simplify
 

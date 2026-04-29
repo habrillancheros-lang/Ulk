@@ -287,13 +287,13 @@ Si le frontmatter contient `tags: [tag1, tag2]`, vérifier que les tags apparais
 
 ## Phase 5 : Conversion todos → Kanban Obsidian
 
-Pour chaque fichier todo identifié, appliquer la conversion Monoboard complète.
+Pour chaque fichier todo identifié, appliquer la conversion vers le format Obsidian Kanban plugin (voir `_shared/obsidian-doc-protocol.md`).
 
 ### 5.1 - Détecter le format source
 
 | Signal | Format |
 |--------|--------|
-| `kanban-plugin: board` | Déjà Monoboard — valider/réparer seulement |
+| `kanban-plugin: board` | Déjà Obsidian Kanban plugin — valider/réparer seulement |
 | Sections `## P0`, `## P1`... | Format ulk priorités |
 | Sections `## Backlog`, `## Todo`... | Format sections sans Kanban |
 | Checkboxes `- [ ]` sans structure | Format libre |
@@ -535,7 +535,7 @@ tags: [home, moc, navigation]
 │ BOARDS KANBAN                                                │
 ├─────────────────────────────────────────────────────────────┤
 │ [nom-fichier.md]                                            │
-│   Format source → Monoboard Kanban                          │
+│   Format source → Obsidian Kanban plugin                    │
 │   Backlog : [N] · Todo : [N] · In Progress : [N]           │
 │   Blocked : [N] · Done : [N]                                │
 └─────────────────────────────────────────────────────────────┘
@@ -606,7 +606,7 @@ todo-generator génère docs/todo.md
 
 ### kanban-converter (33) vs obsidian-vault (39)
 ```
-kanban-converter : conversion todo.md → Monoboard (usage général, terminal)
+kanban-converter : conversion todo.md → Obsidian Kanban plugin (usage général, terminal)
 obsidian-vault   : conversion todo.md → Kanban + setup vault complet (usage Obsidian)
 ```
 
