@@ -29,6 +29,8 @@ invocation: /ulk:name or "name" or "trigger phrase"
 - `extends:` — liste des fichiers `_shared/` dont l'agent hérite (convention documentaire, voir ci-dessous)
 - `refuses:` — liste de patterns `outil:glob` interdits, enforced par le hook PreToolUse `--with-refusal-scope` (ULK-241). Ex : `refuses: ["bash:git push --force*", "edit:.env*"]`. Voir `_shared/refusal-scope-protocol.md`.
 - `refuses_mode: log|warn|strict` — surcharge locale du mode global (`.ulk/config.json`). `off` désactive l'enforcement pour cet agent.
+- `permissions: read-only | scoped-write | full` — périmètre d'écriture allowlist (ULK-242). Évalué après `refuses:` dans le même hook. `read-only` bloque tout Edit/Write/MultiEdit ; `scoped-write` restreint aux chemins listés dans `permissions_scope:` ; `full` = pas de restriction (défaut implicite). Voir `_shared/permissions-protocol.md`.
+- `permissions_scope:` — liste de globs Unix (requis si `permissions: scoped-write`). Ex : `["docs/**", "CLAUDE.md"]`. Appliqué sur le `file_path` de l'outil.
 
 ## Convention `extends:` (documentaire)
 

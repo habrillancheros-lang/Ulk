@@ -23,6 +23,11 @@ refuses:
   - "edit:src/**/*.ts"
   - "edit:src/**/*.tsx"
 refuses_mode: log
+permissions: scoped-write
+permissions_scope:
+  - "docs/**"
+  - "site/**"
+  - "framework/community-skills/**"
 ---
 
 # Stark — Designer en Chef ulk

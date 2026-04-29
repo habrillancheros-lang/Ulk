@@ -18,6 +18,9 @@ refuses:
   - "edit:.env*"
   - "write:.env*"
 refuses_mode: log
+permissions: scoped-write
+permissions_scope:
+  - "docs/**"
 ---
 
 # Tony — Ingénieur en Chef ulk

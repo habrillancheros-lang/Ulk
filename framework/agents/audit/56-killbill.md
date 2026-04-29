@@ -21,6 +21,7 @@ refuses:
   - "bash:git push --force*"
   - "bash:rm -rf*"
 refuses_mode: log
+permissions: full
 ---
 
 # Killbill — Cost Killer avec Killswitch

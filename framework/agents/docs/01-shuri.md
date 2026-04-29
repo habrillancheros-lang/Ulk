@@ -23,6 +23,11 @@ refuses:
   - "edit:.env*"
   - "write:.env*"
 refuses_mode: log
+permissions: scoped-write
+permissions_scope:
+  - "docs/**"
+  - "CLAUDE.md"
+  - "README.md"
 ---
 
 # Agent Shuri — Pipeline Documentaire

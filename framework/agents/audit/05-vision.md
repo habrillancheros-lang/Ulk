@@ -21,6 +21,10 @@ refuses:
   - "bash:rm -rf*"
   - "write:framework/**"
 refuses_mode: log
+permissions: scoped-write
+permissions_scope:
+  - "docs/audits/**"
+  - "docs/reports/**"
 ---
 
 # Agent Vision — Audit & Simplification

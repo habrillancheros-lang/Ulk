@@ -27,6 +27,7 @@ refuses:
   - "bash:git commit*"
   - "bash:git push*"
 refuses_mode: log
+permissions: read-only
 ---
 
 # SARGERAS — Audit Omniscient
