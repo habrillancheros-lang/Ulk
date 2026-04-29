@@ -17,6 +17,8 @@ export type {
   SpecFileFrontmatter,
   SpecFile,
   Agent,
+  AgentFrontmatter,
+  AgentFile,
   GodspeedReport,
   GitHubIssue,
   GitHubPR,
@@ -37,6 +39,11 @@ export {
   findSectionById,
   flattenSections,
 } from './parsers/spec-parser.js';
+
+export {
+  parseAgentFile,
+  CAVEMAN_PROMPT,
+} from './parsers/agent-parser.js';
 
 // GitHub
 export { GitHubClient } from './github/client.js';

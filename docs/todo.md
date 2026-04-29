@@ -155,7 +155,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 3 — Intégration P1
 
-- [ ] #INTG-007 [P1] Frontmatter `caveman: true` supporté — parseur agents (`framework/packages/core`) ; quand actif, injecte le system prompt caveman au début ; tests unitaires #tokens #core #effort-M
 - [ ] #INTG-008 [P1] Extension `/context-audit` ghost tokens — détecter whitespace excessif, fichiers binaires accidentels, blocks invisibles ; ajouter section "Ghost tokens" au score #tokens #skill #effort-M
 - [ ] #INTG-009 [P1] Update `CLAUDE.md` projet — bloc concision étendu (heuristiques Claude Token Efficient) ; bloc identique propagé dans `framework/agents/_shared/base-rules.md` #tokens #docs #effort-S
 - [ ] #INTG-011 [P1] Hint d'invocation `/symbols` dans agents code-heavy — vision (05), sargeras (45), robocop (11), simplify ; encourager navigation symbolique avant lecture fichier #tokens #agents #effort-S
@@ -193,6 +192,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #INTG-007 [P1] Frontmatter `caveman: true` — `agent-parser.ts` (parseAgentFile + CAVEMAN_PROMPT) + `AgentFrontmatter`/`AgentFile` types + barrel export + 19 tests (105 total, 5 fichiers) ; injection: `caveman:true` → CAVEMAN_PROMPT préfixé dans `content`, `body` = raw <!--done:2026-04-29-->
 - [x] #INTG-006 [P1] Skill `/caveman` — `framework/community-skills/caveman/caveman-output/SKILL.md` + `--with-caveman-output-skill` (install.sh) + doc CLAUDE.md + install-reference.md ; invocation `/caveman` (session) ou `/caveman off` ; −79% tokens rapports ; règle : clean→caveman, bloquant/🚨→normal <!--done:2026-04-29-->
 - [x] #SPIKE-004 [P1] Spike Caveman Output Mode — prompt télégraphique appliqué à 2b3 (08) sur 5 scénarios ; verdict **ADOPT-CONDITIONAL** : −79% tokens rapports (−18 à −24% session complète) ; mode clean = caveman partout ; bloquants (Phase 1 BLOQUÉE, 4.6 🚨) = normal ; débloque INTG-006/007 + ferme TOK-003 ; livrable : `docs/research/spike-caveman.md` <!--done:2026-04-29-->
 - [x] #TOK-003 [P1] Décision Caveman mode — **les deux** : flag frontmatter `caveman: true` (INTG-007, intégration core) + skill `/caveman` opt-in globale (INTG-006) ; 2b3 (08) = première implémentation avec frontmatter ; fermé par SPIKE-004 <!--done:2026-04-29-->

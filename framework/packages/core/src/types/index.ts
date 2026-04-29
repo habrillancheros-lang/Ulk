@@ -140,6 +140,39 @@ export interface Agent {
   invocation?: string;
   /** File path to the agent definition */
   path: string;
+  /** Whether the agent uses terse caveman output mode */
+  caveman?: boolean;
+}
+
+export interface AgentFrontmatter {
+  name?: string;
+  type?: string;
+  description?: string;
+  tools?: string;
+  model?: string;
+  phase?: string;
+  invocation?: string;
+  isolation?: string;
+  memory?: string;
+  /** Activates terse output mode — injects CAVEMAN_PROMPT at top of body */
+  caveman?: boolean;
+  [key: string]: unknown;
+}
+
+export interface AgentFile {
+  /** File path (relative or absolute) */
+  path: string;
+  /** YAML frontmatter key-value pairs */
+  frontmatter: AgentFrontmatter;
+  /** Raw body without frontmatter */
+  body: string;
+  /**
+   * Final agent content ready for use.
+   * When caveman: true, CAVEMAN_PROMPT is prepended before the body.
+   */
+  content: string;
+  /** Convenience flag derived from frontmatter.caveman */
+  hasCaveman: boolean;
 }
 
 // --- Godspeed Report ---
