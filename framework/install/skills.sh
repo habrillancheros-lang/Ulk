@@ -731,3 +731,79 @@ _install_managed_agents() {
 
   _step_ok "Managed Agents" "structure → .ulk/managed-agents/ | run: node framework/cheatheet/generate-managed-agents.cjs"
 }
+
+_enable_sentinel() {
+  local hook_src="$SCRIPT_DIR/framework/tools/hooks/sentinel.sh"
+  local hook_dst="$CLAUDE_DIR/hooks/sentinel.sh"
+  local hooks_json="$SCRIPT_DIR/.claude/hooks-examples/sentinel.json"
+  local settings="$CLAUDE_DIR/settings.json"
+  local config_src="$SCRIPT_DIR/.ulk/config.json"
+
+  if [ ! -f "$hook_src" ]; then
+    _step_warn "Sentinel" "tools/hooks/sentinel.sh introuvable"
+    return
+  fi
+  if ! command -v python3 >/dev/null 2>&1; then
+    _step_warn "Sentinel" "python3 requis — non installé"
+    return
+  fi
+
+  run mkdir -p "$CLAUDE_DIR/hooks" ".ulk" ".ulk-reports"
+  run cp "$hook_src" "$hook_dst"
+  run chmod +x "$hook_dst"
+
+  # Add sentinel key to .ulk/config.json (create or merge)
+  python3 - "$config_src" <<'PY'
+import json, sys, os
+path = sys.argv[1]
+cfg = json.load(open(path)) if os.path.exists(path) else {}
+if "sentinel" not in cfg:
+    cfg["sentinel"] = {
+        "mode": "remind",
+        "cleared_ttl_seconds": 1800,
+        "log_file": ".ulk-reports/sentinel-log.jsonl"
+    }
+    with open(path, "w") as f:
+        json.dump(cfg, f, indent=2)
+PY
+
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] merge sentinel hook into settings.json${NC}\n" >&2
+    _step_ok "Sentinel" "hook + .ulk/config.json (mode: remind) — ULK-243"
+    return
+  fi
+
+  _backup_config "$settings"
+  python3 - "$hooks_json" "$settings" <<'PY'
+import json, sys, os
+
+hooks_path, settings_path = sys.argv[1], sys.argv[2]
+hooks_data = json.load(open(hooks_path))["hooks"]
+settings = json.load(open(settings_path)) if os.path.exists(settings_path) else {}
+
+existing_hooks = settings.get("hooks", {})
+for event, handlers in hooks_data.items():
+    if event not in existing_hooks:
+        existing_hooks[event] = []
+    for h in handlers:
+        merged = []
+        for hook in h.get("hooks", []):
+            cmd = hook.get("command", "")
+            exists = any(
+                cmd == hk.get("command", "")
+                for existing_h in existing_hooks[event]
+                for hk in existing_h.get("hooks", [])
+            )
+            if not exists:
+                merged.append(hook)
+        if merged:
+            existing_hooks[event].append({
+                "matcher": h.get("matcher", ""),
+                "hooks": merged
+            })
+
+settings["hooks"] = existing_hooks
+json.dump(settings, open(settings_path, "w"), indent=2)
+PY
+  _step_ok "Sentinel" "hook installé (mode: remind) | config: .ulk/config.json | rapport: .ulk-reports/sentinel-log.jsonl — ULK-243"
+}

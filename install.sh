@@ -90,6 +90,7 @@ OPT_CLI_TELEMETRY=false
 OPT_ACCOUNTABILITY=false
 OPT_CONTEXT_MODE=false
 OPT_REFUSAL_SCOPE=false
+OPT_SENTINEL=false
 OPT_STATUSLINE=false
 OPT_CWB_APP_ICON=false
 OPT_LOGO_GENERATOR=false
@@ -125,6 +126,7 @@ while [ $# -gt 0 ]; do
     --with-accountability)       OPT_ACCOUNTABILITY=true ;;
     --with-context-mode)         OPT_CONTEXT_MODE=true ;;
     --with-refusal-scope)        OPT_REFUSAL_SCOPE=true ;;
+    --with-sentinel)             OPT_SENTINEL=true ;;
     --with-statusline)           OPT_STATUSLINE=true ;;
     --profile)
       shift
@@ -829,6 +831,11 @@ cmd_install() {
   # Refusal Scope hook (enforce refuses: frontmatter — ULK-241)
   if [ "$OPT_REFUSAL_SCOPE" = true ]; then
     _enable_refusal_scope
+  fi
+
+  # Sentinel hook (cascade xavier+ed209 pre-push, killbill+ed209 pre-deploy — ULK-243)
+  if [ "$OPT_SENTINEL" = true ]; then
+    _enable_sentinel
   fi
 
   # Managed Agents support (ant CLI + generator + environment templates)
