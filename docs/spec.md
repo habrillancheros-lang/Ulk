@@ -3,7 +3,7 @@ title: "Spécification projet — ulk"
 type: spec
 version: "4.2.0"
 date: 2026-04-03
-updated: 2026-04-27
+updated: 2026-04-29
 status: active
 author: shuri
 tags:
@@ -249,14 +249,61 @@ CLI absent + MCP   → utiliser le MCP
 Ni l'un ni l'autre → informer l'utilisateur
 ```
 
-| CLI | Remplace | Catégorie |
-|-----|----------|-----------|
-| `gh` | GitHub MCP | VCS |
-| `vercel` | Vercel MCP | Deploy |
-| `neonctl` | Neon MCP | Database |
-| `gws` | Google Calendar/Gmail MCP | Productivity |
+#### 5.5.1 CLIs qui remplacent un MCP (mapping canonique)
 
-MCP maintenus (pas de CLI viable) : Figma, Notion, Linear.
+| CLI | Remplace | Catégorie | Statut registry |
+|-----|----------|-----------|-----------------|
+| `gh` | GitHub MCP | VCS | `replaces_mcp: github-mcp-server` |
+| `vercel` | Vercel MCP | Deploy | `replaces_mcp: vercel-mcp` |
+| `neonctl` | Neon MCP | Database | `replaces_mcp: neon-mcp-server` |
+| `wrangler` | Cloudflare MCP (KV/D1/R2/Workers) | Deploy | **À compléter** : `replaces_mcp: null` aujourd'hui |
+| `supabase` | Supabase MCP (partiel) | Database | `replaces_mcp: supabase-mcp (partiel)` |
+| `gws` + `gcalcli` + `himalaya` | Google Calendar/Gmail/Drive MCPs | Productivity | `gws` à promouvoir `optional` → `recommended` |
+| `notion` (notion-cli) | Notion MCP | Project mgmt | CLI-first, fallback MCP via `notion-protocol.md` |
+| `figma-export` | Figma MCP (partiel : assets/styles/variables) | Design | `replaces_mcp: figma-mcp (partiel)` — lecture nodes reste MCP |
+| `sentry-cli` | Sentry MCP | Monitoring | À ajouter |
+| `playwright` | Browser/Puppeteer MCP | Browser | À ajouter |
+| `twilio-cli` | Twilio MCP | SMS | À ajouter |
+| `firebase-tools` | Firebase MCP | Backend/Auth | À ajouter |
+| `fastlane` | App Store / Play Store MCPs | Mobile | À ajouter |
+
+#### 5.5.2 MCPs incompressibles (pas de CLI viable)
+
+| MCP | Raison | Agents consommateurs |
+|-----|--------|----------------------|
+| **Figma** (`mcp__plugin_figma_figma`) | Pas de CLI pour lire nodes / extraire tokens / variables détaillées | brique (01), agamotto (17), visual-auditor (03) |
+| **Linear** (`mcp__linear`) | Pas de CLI officielle ; GraphQL via curl viable mais verbose pour ops complexes | brigitte (24) |
+| **Pencil / Penpot** (`mcp__pencil`) | Pas de CLI Penpot officielle | agamotto (17) |
+| **Chrome DevTools** (`mcp__chrome-devtools`) | Aucune CLI couvrant DOM/network/perf/screenshots à parité | visual-auditor (03), frontend-qa (02), seo-auditor (32), agamotto (17) |
+| **shadcn registry** (`mcp__shadcn`) | La CLI `shadcn` ne couvre pas la recherche dans le registry | brique (01), shadcn-migrator (07) |
+
+#### 5.5.3 Drifts détectés (audit 2026-04-29)
+
+1. **Cloudflare** — `wrangler` couvre 90 %+ mais `replaces_mcp: null` dans `framework/tools/cli-registry.json` ; le MCP Cloudflare reste chargé en session (~10-12K tokens)
+2. **Doublon Figma agamotto** — `framework/agents/docs/17-agamotto.md:5` charge `mcp__claude_ai_Figma__*` ET `mcp__plugin_figma_figma__*` simultanément
+3. **`gws` priorité sous-évaluée** — `optional` aujourd'hui, devrait être `recommended` (remplace 3 MCPs Google : Calendar + Gmail + Drive)
+4. **Wrapper Linear absent** — pas de `framework/tools/linear.sh` qui factoriserait les ops courantes (list issues, create comment) en curl + GraphQL + jq, alors que le pattern est documenté
+
+#### 5.5.4 CLIs candidates à ajouter (audit 2026-04-29)
+
+Issues de `agarrharr/awesome-cli-apps` + `alebcay/awesome-shell` + `phmullins/awesome-macos-commandline` (archivé).
+
+- **Tier `essential`/`required`** (11 CLIs) : `ripgrep`, `fd`, `mise`, `jc`, `yq`, `playwright`, `sentry-cli`, `gitleaks`, `trivy`, `fastlane`, `imagemagick`
+- **Tier `recommended`** (~50 CLIs) : groupées par bundles thématiques opt-in via `install.sh` :
+  - `--with-cloud-clis` : `aws`, `gcloud`, `doctl`, `render`, `railway`, `netlify`, `s5cmd`, `rclone`
+  - `--with-database-clis` : `mycli`, `litecli`, `iredis`, `usql`, `mongosh`, `prisma`, `redis-cli`
+  - `--with-container-clis` : `k9s`, `helm`, `kubectx`, `stern`, `dive`
+  - `--with-security-clis` : `sops`, `age`, `bw`, `doppler`, `trufflehog`
+  - `--with-mobile-clis` : `xcbeautify`, `swiftformat`, `swiftlint`, `fastlane`
+  - `--with-notif-clis` : `himalaya`, `gcalcli`, `twilio-cli`, `ntfy`, `pingme`, `slack-cli`, `terminal-notifier`
+  - `--with-monitoring-clis` : `posthog-cli`, `datadog-ci`, `lnav`
+  - `--with-ai-clis` : `llm`, `aichat`, `mods`
+  - `--with-doc-clis` : `glow`, `vale`, `lychee`, `markdownlint-cli2`, `monolith`
+  - `--with-data-clis` : `ast-grep`, `dasel`, `gron`, `jo`, `xsv`
+  - `--with-design-clis` : `svgo`, `pastel`
+  - `--with-devops-clis` : `direnv`, `just`, `act`, `pre-commit`, `xh`
+
+Détail complet du plan d'action : `docs/todo.md` § *Audit MCP→CLI (analyse 2026-04-29)* (#ULK-223 à #ULK-240).
 
 ### 5.6 CLI Go natif (framework/cli/)
 
