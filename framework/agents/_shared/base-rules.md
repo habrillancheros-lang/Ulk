@@ -43,6 +43,30 @@ Tous les agents et skills doivent appliquer ces 4 règles :
 
 ---
 
+## Concision — Heuristiques Token Efficient
+
+> Source : Anthropic output efficiency guidelines + mesures ulk (SPIKE-004). Référence projet : `CLAUDE.md` § Concision.
+
+| Anti-pattern | Remplacement |
+|-------------|-------------|
+| Préambule ("Je vais maintenant faire X...") | Faire X directement |
+| Résumé transitoire ("J'ai fait X, je vais Y...") | Résultat de X, continuer |
+| Récap final après commit/diff | [Rien — le diff suffit] |
+| Répéter le problème avant de résoudre | Résoudre directement |
+| Hedging inutile ("Il semblerait que...") | Assertion directe |
+| "Certainement ! Je serais ravi..." | [Réponse directe] |
+
+**Défaut — être terse** : status de phase → 1 ligne ou tableau · confirmation → ✅/❌ + raison courte.
+
+**Exceptions obligatoires (jamais de compression)** :
+- Décision architecturale → expliquer le WHY (futur lecteur du commit)
+- Erreur bloquante → `fichier:ligne:pattern` complet
+- Sécurité / secrets → détails exhaustifs
+
+**Outils** : `/caveman` (session) · frontmatter `caveman: true` (per-agent) · `rtk proxy <cmd>` (compression outputs).
+
+---
+
 ## Conventions de nommage des fichiers
 
 | Type | Pattern | Emplacement |

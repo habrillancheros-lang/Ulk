@@ -152,6 +152,26 @@ Invocations : `/caveman` (activer pour la session) · `/caveman off` (désactive
 Règle : clean → caveman partout. Bloquant / 🚨 sécurité → revenir au mode normal pour cette phase.
 Source : `framework/community-skills/caveman/caveman-output/` (ulk, MIT). Spike : `docs/research/spike-caveman.md`.
 
+## Concision — Heuristiques Token Efficient
+
+Règles applicables à tous les agents et à Claude lui-même dans cette session. Source : Anthropic output efficiency guidelines + mesures ulk (SPIKE-004).
+
+| Anti-pattern | Impact estimé | Remplacement |
+|-------------|--------------|-------------|
+| Préambule ("Je vais maintenant faire X...") | +20–80 tok/phase | Faire X directement |
+| Résumé transitoire ("J'ai fait X, je vais Y...") | +30–100 tok | Résultat de X, continuer |
+| Récap final après commit/diff | +50–200 tok | [Rien — le diff suffit] |
+| Répéter le problème avant de résoudre | +40–120 tok | Résoudre directement |
+| Hedging inutile ("Il semblerait que...") | +10–30 tok | Assertion directe |
+| "Comme mentionné précédemment..." | +10–20 tok | Référence par ID/titre |
+| Certitude → "Certainement ! Je serais ravi..." | +20–50 tok | [Réponse directe] |
+
+**Quand être terse (défaut)** : status de phase → 1 ligne ou tableau · confirmation → ✅/❌ + raison courte · tâche évidente → résultat sans préambule.
+
+**Exceptions obligatoires (jamais de compression)** : décision architecturale (expliquer le WHY pour le futur lecteur) · erreur bloquante (`fichier:ligne:pattern` complet) · sécurité/secrets (détails exhaustifs).
+
+**Outils** : `/caveman` (session, −79% tokens rapports) · frontmatter `caveman: true` (per-agent) · `rtk proxy <cmd>` (output commandes, −60 à −90%). Référence agent : `framework/agents/_shared/base-rules.md` § Concision.
+
 ## Skills Figma (bundlées)
 
 Skills officielles Figma → code. Installées dans `~/.claude/skills/figma-*/`.
