@@ -48,6 +48,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 | `phase-grid.md` | 6-phase grid + agent mapping |
 | `cli-tools-protocol.md` | CLI > MCP priority — mentions `notesmd-cli`, `defuddle`, `pandoc` (required) |
 | `obsidian-doc-protocol.md` | **Canonical format** for `docs/spec*`, `docs/todo.md`, `docs/_memory/` (Obsidian) + required CLIs |
+| `faru-protocol.md` | Faru mode (git-native kanban): DOC_MODE detection, `backlog/` card format, coexistence rule — Shuri 01, Task Runner 04, 2b3 08 |
 
 ## Workflow Templates (blueprints/ · bundles/)
 
@@ -102,6 +103,9 @@ Never hardcode model versions — use aliases `opus` / `sonnet` only.
 | `docs/apple-starter-kit/` | steve (27) |
 | `docs/android-starter-kit/` | fluke (48) |
 | `docs/rewrite/` | strange (16) |
+| `backlog/spec-*/CARD.md` + `SPEC.md` | shuri mode=spec (DOC_MODE=coexist/faru) |
+| `backlog/task-*/CARD.md` | task-runner (DOC_MODE=faru) |
+| `backlog/kata-*/CARD.md` | shuri mode=todo, task-runner (DOC_MODE=coexist/faru) |
 
 ### Convention `docs/audits/` vs `docs/reports/`
 

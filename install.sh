@@ -14,7 +14,9 @@
 #   --with-memory-loop  Install memory loop hooks
 #   --with-xavier-hook  Install Xavier context check hook (SessionStart, 0 tokens)
 #   --with-accountability Install audit trail hook (PostToolUse → .ulk-reports/accountability.jsonl)
+#   --with-context-mode Install Context Mode hook (PostToolUse, intercepts >2K-token outputs → SQLite)
 #   --with-claude-design-skills Enable Claude Design export support (beta)
+#   --with-managed-agents   Install Managed Agents support (ant CLI + generator + env templates)
 #   --with-caveman-skill    Install caveman-compress (token compression, MIT)
 #   --profile <name>    Skill profile: web|ios|mobile|full (default: full)
 #                         web    = figma only (no swift, no flutter)
@@ -85,9 +87,12 @@ OPT_STITCH_MCP=false
 OPT_CAVEMAN=false
 OPT_CLI_TELEMETRY=false
 OPT_ACCOUNTABILITY=false
+OPT_CONTEXT_MODE=false
 OPT_STATUSLINE=false
 OPT_CWB_APP_ICON=false
 OPT_LOGO_GENERATOR=false
+OPT_MANAGED_AGENTS=false
+OPT_FARU=false
 OPT_DRY=false
 OPT_NO_INTERACTIVE=false
 OPT_WIZARD_DONE=false
@@ -108,11 +113,14 @@ while [ $# -gt 0 ]; do
     --without-obsidian-skills) OPT_OBSIDIAN=false ;;
     --with-figma-mcp)           OPT_FIGMA_MCP=true ;;
     --with-stitch-mcp)          OPT_STITCH_MCP=true ;;
+    --with-managed-agents)       OPT_MANAGED_AGENTS=true ;;
+    --with-faru)                 OPT_FARU=true ;;
     --with-caveman-skill)        OPT_CAVEMAN=true ;;
     --with-cwb-app-icon)         OPT_CWB_APP_ICON=true ;;
     --with-logo-generator-skill) OPT_LOGO_GENERATOR=true ;;
     --with-cli-telemetry)        OPT_CLI_TELEMETRY=true ;;
     --with-accountability)       OPT_ACCOUNTABILITY=true ;;
+    --with-context-mode)         OPT_CONTEXT_MODE=true ;;
     --with-statusline)           OPT_STATUSLINE=true ;;
     --profile)
       shift
@@ -238,10 +246,12 @@ cmd_help() {
   printf "    ${C}--with-xavier-hook${NC}       Install Xavier context check hook (SessionStart, 0 Claude tokens)\n"
   printf "    ${C}--with-cli-telemetry${NC}     Track CLI usage via PostToolUse hook → ./tools/cli-report.sh\n"
   printf "    ${C}--with-accountability${NC}    Audit trail hook (Edit/Write/Bash → .ulk-reports/accountability.jsonl)\n"
+  printf "    ${C}--with-context-mode${NC}      Context Mode hook (intercepts >2K-token outputs → ~/.claude/state/context-mode.sqlite)\n"
   printf "    ${C}--with-statusline${NC}        Install ulk statusline (cwd · modèle · ctx%% · P0 Kanban · git)\n"
   printf "    ${C}--with-cwb-app-icon${NC}      Install cwb-app-icon skill (SnapAI → native AppIcon, requires OpenAI key)\n"
   printf "    ${C}--with-hue-skill${NC}         Install Hue design language generator (dominikmartn, MIT)\n"
   printf "    ${C}--with-logo-generator-skill${NC} Install logo generator (op7418 — Gemini API, requires GEMINI_API_KEY)\n"
+  printf "    ${C}--with-faru${NC}              Setup faru (git-native kanban) : crée backlog/ + .faru config + npm install -g faru\n"
   printf "    ${C}--with-caveman-skill${NC}     Install caveman-compress skill (token compression, MIT)\n"
   printf "    ${C}--with-claude-design-skills${NC} Enable Claude Design export support (beta)\n"
   printf "    ${C}--profile${NC} web|ios|mobile|full  Skill profile (default: full)\n"
@@ -661,6 +671,10 @@ cmd_install() {
   # Source: community-skills/context-audit/ — health score + token-waste analysis for Claude Code setups
   _install_context_audit_skill
 
+  # Symbols skill (ulk) — LSP-powered symbolic navigation, -40 to -74% tokens on large TS/JS files
+  # Source: community-skills/symbols/ — requires typescript-language-server (npm install -g typescript-language-server typescript)
+  _install_symbols_skill
+
   # Architecture diagram skill (Cocoon-AI) — bundled by default, zero cost, no API
   # Source: community-skills/architecture-diagram/ — vendored from github.com/Cocoon-AI/architecture-diagram-generator (MIT)
   _install_architecture_diagram_skill
@@ -724,6 +738,24 @@ cmd_install() {
     _install_hue_skill
   fi
 
+  # faru — git-native kanban agent-first (fluado/faru, MIT)
+  # Docs: framework/agents/_shared/faru-protocol.md
+  if [ "$OPT_FARU" = true ]; then
+    if [ ! -d "$SCRIPT_DIR/backlog" ]; then
+      run mkdir -p "$SCRIPT_DIR/backlog"
+    fi
+    if [ ! -f "$SCRIPT_DIR/.faru" ]; then
+      run bash -c "printf '{\"backlog\":\"backlog\",\"autoCommit\":true,\"port\":3000}\n' > \"$SCRIPT_DIR/.faru\""
+    fi
+    if command -v npm >/dev/null 2>&1; then
+      run npm install -g faru >/dev/null 2>&1 && \
+        _step_ok "faru" "kanban git-natif installé — backlog/ · .faru · \`faru\` CLI" || \
+        _step_warn "faru" "npm install -g faru a échoué — backlog/ + .faru créés, install CLI manuellement"
+    else
+      _step_warn "faru" "npm absent — backlog/ + .faru créés, installez manuellement : npm install -g faru"
+    fi
+  fi
+
   # Caveman compress skill (JuliusBrussee)
   # Source: community-skills/caveman/ — MIT licence, crédits Julius Brussee
   if [ "$OPT_CAVEMAN" = true ]; then
@@ -778,6 +810,20 @@ cmd_install() {
     _enable_accountability
   fi
 
+  # Context Mode hook (intercept verbose tool outputs > 2K tokens)
+  if [ "$OPT_CONTEXT_MODE" = true ]; then
+    _enable_context_mode
+  fi
+
+  # Managed Agents support (ant CLI + generator + environment templates)
+  if [ "$OPT_MANAGED_AGENTS" = true ]; then
+    _install_managed_agents
+    # Generate agent YAML files from framework/agents/
+    if command -v node >/dev/null 2>&1; then
+      run node "$SCRIPT_DIR/framework/cheatheet/generate-managed-agents.cjs" ${OPT_DRY:+--dry-run}
+    fi
+  fi
+
   # ULK statusline
   if [ "$OPT_STATUSLINE" = true ]; then
     _enable_statusline
@@ -798,6 +844,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"✓|Swift skills|SwiftUI · SwiftData · Concurrency · Testing · A11y…"
     tbl="$tbl"$'\n'"✓|Flutter skills|Flutter Tester · OWASP Security"
     tbl="$tbl"$'\n'"✓|context-audit|/context-audit — health score 0-100"
+    tbl="$tbl"$'\n'"✓|symbols|/symbols list|view|refs — LSP navigation, -40 à -74% tokens"
     tbl="$tbl"$'\n'"✓|arch-diagram|/architecture-diagram — HTML+SVG, \$0, no API"
     tbl="$tbl"$'\n'"$([ "$OPT_FIGMA_MCP" = true ]  && echo "✓|Figma MCP|configuré"   || echo "○|Figma MCP|--with-figma-mcp")"
     tbl="$tbl"$'\n'"$([ "$OPT_STITCH_MCP" = true ] && echo "✓|Stitch MCP|configuré"  || echo "○|Stitch MCP|--with-stitch-mcp")"
@@ -812,6 +859,9 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_XAVIER" = true ] && echo "✓|Xavier hook|SessionStart context check" || echo "○|Xavier hook|--with-xavier-hook")"
     tbl="$tbl"$'\n'"$([ "$OPT_CLI_TELEMETRY" = true ] && echo "✓|CLI telemetry|hook installé → ./tools/cli-report.sh" || echo "○|CLI telemetry|--with-cli-telemetry")"
     tbl="$tbl"$'\n'"$([ "$OPT_ACCOUNTABILITY" = true ] && echo "✓|Accountability|audit trail → .ulk-reports/accountability.jsonl" || echo "○|Accountability|--with-accountability")"
+    tbl="$tbl"$'\n'"$([ "$OPT_CONTEXT_MODE" = true ] && echo "✓|Context Mode|hook installé → ~/.claude/state/context-mode.sqlite" || echo "○|Context Mode|--with-context-mode")"
+    tbl="$tbl"$'\n'"$([ "$OPT_MANAGED_AGENTS" = true ] && echo "✓|Managed Agents|agent YAMLs générés → framework/managed-agents/" || echo "○|Managed Agents|--with-managed-agents (beta)")"
+    tbl="$tbl"$'\n'"$([ "$OPT_FARU" = true ] && echo "✓|faru|backlog/ · .faru · faru CLI installée" || echo "○|faru|--with-faru (kanban git-natif)")"
     tbl="$tbl"$'\n'"$([ "$OPT_STATUSLINE" = true ] && echo "✓|Statusline|cwd · modèle · ctx% · P0 · git" || echo "○|Statusline|--with-statusline")"
     tbl="$tbl"$'\n'"$([ "$OPT_CWB_APP_ICON" = true ] && echo "✓|cwb-app-icon|SnapAI → native AppIcon (iOS/macOS)" || echo "○|cwb-app-icon|--with-cwb-app-icon")"
     local _apfel_v="" _ollama_v=""
@@ -839,6 +889,7 @@ cmd_install() {
       printf "  ${OK}  Flutter skills  Testing · OWASP Security\n" || \
       printf "  ${WARN}  Flutter skills  ${D}skipped (profile: %s)${NC}\n" "$OPT_PROFILE"
     printf "  ${OK}  context-audit   /context-audit — health score 0-100\n"
+    printf "  ${OK}  symbols         /symbols list|view|refs — LSP navigation, -40 à -74%% tokens\n"
     printf "  ${OK}  arch-diagram    /architecture-diagram — HTML+SVG, \$0, no API\n"
     [ "$OPT_FIGMA_MCP" = true ] \
       && printf "  ${OK}  Figma MCP       configuré\n" \
@@ -856,6 +907,9 @@ cmd_install() {
     [ "$OPT_XAVIER" = true ] && printf "  ${OK}  Xavier hook     SessionStart context check\n" || printf "  ${WARN}  Xavier hook     ${D}--with-xavier-hook${NC}\n"
     [ "$OPT_CLI_TELEMETRY" = true ] && printf "  ${OK}  CLI telemetry   hook installé → ./tools/cli-report.sh\n" || printf "  ${WARN}  CLI telemetry   ${D}--with-cli-telemetry${NC}\n"
     [ "$OPT_ACCOUNTABILITY" = true ] && printf "  ${OK}  Accountability  audit trail → .ulk-reports/accountability.jsonl\n" || printf "  ${WARN}  Accountability  ${D}--with-accountability${NC}\n"
+    [ "$OPT_CONTEXT_MODE" = true ] && printf "  ${OK}  Context Mode    hook installé → ~/.claude/state/context-mode.sqlite\n" || printf "  ${WARN}  Context Mode    ${D}--with-context-mode${NC}\n"
+    [ "$OPT_MANAGED_AGENTS" = true ] && printf "  ${OK}  Managed Agents  agent YAMLs → framework/managed-agents/\n" || printf "  ${WARN}  Managed Agents  ${D}--with-managed-agents (beta)${NC}\n"
+    [ "$OPT_FARU" = true ] && printf "  ${OK}  faru            backlog/ · .faru · faru CLI\n" || printf "  ${WARN}  faru            ${D}--with-faru (kanban git-natif)${NC}\n"
     [ "$OPT_STATUSLINE" = true ] && printf "  ${OK}  Statusline      ulk statusline installée\n" || printf "  ${WARN}  Statusline      ${D}--with-statusline${NC}\n"
     [ "$OPT_CWB_APP_ICON" = true ] && printf "  ${OK}  cwb-app-icon    SnapAI → native AppIcon (iOS/macOS)\n" || printf "  ${WARN}  cwb-app-icon    ${D}--with-cwb-app-icon${NC}\n"
     [ "$OPT_LOGO_GENERATOR" = true ] && printf "  ${OK}  logo-generator  SVG+PNG logos via Gemini API\n" || printf "  ${WARN}  logo-generator  ${D}--with-logo-generator-skill${NC}\n"

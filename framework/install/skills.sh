@@ -13,6 +13,17 @@ _install_context_audit_skill() {
   _step_ok "context-audit" "/context-audit — token waste + health score"
 }
 
+_install_symbols_skill() {
+  local src="$SCRIPT_DIR/framework/community-skills/symbols"
+  if [ ! -f "${src}/SKILL.md" ]; then
+    printf "  ${WARN}  %-14s ${D}community-skills/symbols/SKILL.md not found${NC}\n" "symbols"
+    return
+  fi
+  run rm -rf "$SKILLS_DIR/symbols"
+  run cp -r "$src" "$SKILLS_DIR/symbols"
+  _step_ok "symbols" "/symbols list|view|refs — LSP navigation, -40 to -74% tokens"
+}
+
 _install_figma_skills() {
   local n=0
   local figma_src="$SCRIPT_DIR/framework/community-skills/figma"
@@ -327,6 +338,81 @@ PY
   _step_ok "Accountability" "hook installé → rapport : ./framework/tools/accountability-report.sh"
 }
 
+_enable_context_mode() {
+  local hook_src="$SCRIPT_DIR/framework/tools/hooks/context-mode.sh"
+  local hook_dst="$CLAUDE_DIR/hooks/context-mode.sh"
+  local hooks_json="$SCRIPT_DIR/.claude/hooks-examples/context-mode.json"
+  local settings="$CLAUDE_DIR/settings.json"
+
+  if [ ! -f "$hook_src" ]; then
+    _step_warn "Context Mode" "tools/hooks/context-mode.sh introuvable"
+    return
+  fi
+  if ! command -v python3 >/dev/null 2>&1; then
+    _step_warn "Context Mode" "python3 requis — non installé"
+    return
+  fi
+  if ! command -v sqlite3 >/dev/null 2>&1; then
+    _step_warn "Context Mode" "sqlite3 requis — non installé"
+    return
+  fi
+
+  local skill_src="$SCRIPT_DIR/framework/community-skills/context-mode"
+  local skill_dst="$CLAUDE_DIR/skills/context-mode"
+
+  run mkdir -p "$CLAUDE_DIR/hooks" "$CLAUDE_DIR/state" "$CLAUDE_DIR/skills"
+  run cp "$hook_src" "$hook_dst"
+  run chmod +x "$hook_dst"
+
+  if [ -d "$skill_src" ]; then
+    run cp -r "$skill_src" "$skill_dst"
+  fi
+
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] merge context-mode hooks into settings.json${NC}\n" >&2
+    _step_ok "Context Mode" "hook + skill /context-mode → ~/.claude/skills/context-mode/"
+    return
+  fi
+
+  _backup_config "$settings"
+  python3 - "$hooks_json" "$settings" <<'PY'
+import json, sys, os
+
+hooks_path, settings_path = sys.argv[1], sys.argv[2]
+hooks_data = json.load(open(hooks_path))["hooks"]
+settings = json.load(open(settings_path)) if os.path.exists(settings_path) else {}
+
+existing_hooks = settings.get("hooks", {})
+for event, handlers in hooks_data.items():
+    if event not in existing_hooks:
+        existing_hooks[event] = []
+    for h in handlers:
+        merged = []
+        for hook in h.get("hooks", []):
+            cmd = hook.get("command", "")
+            exists = any(
+                cmd == hk.get("command", "")
+                for existing_h in existing_hooks[event]
+                for hk in existing_h.get("hooks", [])
+            )
+            if not exists:
+                merged.append(hook)
+        if merged:
+            existing_entry = next(
+                (e for e in existing_hooks[event] if e.get("matcher") == h.get("matcher")),
+                None
+            )
+            if existing_entry:
+                existing_entry.setdefault("hooks", []).extend(merged)
+            else:
+                existing_hooks[event].append({"matcher": h.get("matcher", "*"), "hooks": merged})
+
+settings["hooks"] = existing_hooks
+json.dump(settings, open(settings_path, "w"), indent=2)
+PY
+  _step_ok "Context Mode" "hook installé → DB : ~/.claude/state/context-mode.sqlite | skill : /context-mode"
+}
+
 _enable_memory_loop() {
   local src="$SCRIPT_DIR/.claude/hooks-examples/memory-loop.json"
   local settings="$CLAUDE_DIR/settings.json"
@@ -513,4 +599,44 @@ PY
   fi
 
   _step_ok "Statusline" "ulk statusline → ~/.claude/statusline-command.sh (cwd · modèle · ctx% · P0 · git)"
+}
+
+_install_managed_agents() {
+  local ma_dir="$SCRIPT_DIR/.ulk/managed-agents"
+  local ids_file="$ma_dir/ids.json"
+
+  # Create directory structure (gitignored)
+  run mkdir -p "$ma_dir"
+
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] would create .ulk/managed-agents/ + check ant CLI${NC}\n" >&2
+    _step_ok "Managed Agents" "structure .ulk/managed-agents/ créée (dry-run)"
+    return
+  fi
+
+  # Initialize ids.json if absent
+  if [ ! -f "$ids_file" ]; then
+    printf '{"agents":{},"environments":{},"generated_at":null}\n' > "$ids_file"
+  fi
+
+  # Check for ant CLI (Anthropic Managed Agents CLI, beta)
+  if command -v ant >/dev/null 2>&1; then
+    local _ant_v
+    _ant_v=$(ant --version 2>/dev/null | head -1 || echo "?")
+    _step_ok "Managed Agents" "ant CLI détecté (${_ant_v}) · IDs → .ulk/managed-agents/ids.json"
+  elif command -v npm >/dev/null 2>&1; then
+    # Try to install @anthropic-ai/ant if available on registry
+    if npm info @anthropic-ai/ant version >/dev/null 2>&1; then
+      run npm install -g @anthropic-ai/ant
+      _step_ok "Managed Agents" "@anthropic-ai/ant installé · IDs → .ulk/managed-agents/ids.json"
+    else
+      _step_warn "Managed Agents" "ant CLI beta non disponible publiquement — structure créée, SDK requis séparément"
+      printf "  ${D}  Accès beta : https://docs.anthropic.com/managed-agents${NC}\n" >&2
+      printf "  ${D}  SDK : npm install @anthropic-ai/sdk  (beta header: managed-agents-2026-04-01)${NC}\n" >&2
+    fi
+  else
+    _step_warn "Managed Agents" "npm non détecté — installer Node.js puis relancer avec --with-managed-agents"
+  fi
+
+  _step_ok "Managed Agents" "structure → .ulk/managed-agents/ | run: node framework/cheatheet/generate-managed-agents.cjs"
 }

@@ -67,6 +67,15 @@ const groups: CliGroup[] = [
     ],
   },
   {
+    id: 'kanban-doc',
+    title: 'Kanban & documentation',
+    intro: 'CLI pour la gestion documentaire et les boards kanban des agents.',
+    rows: [
+      { cmd: 'notesmd-cli', purpose: 'Vault Obsidian headless — lecture/écriture spec, todo, mémoire (CLI-first)', install: 'brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli', who: 'shuri, task-runner, 2b3, lovecraft' },
+      { cmd: 'faru', purpose: 'Kanban git-natif agent-first — backlog/ cards, dojo scheduler, faru dispatch (opt-in --with-faru)', install: 'npm install -g faru', who: 'shuri, task-runner, 2b3' },
+    ],
+  },
+  {
     id: 'docker-vps',
     title: 'Docker & VPS (opt-in)',
     intro: 'Activé via <code>./install.sh --with-vps</code>.',

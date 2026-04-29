@@ -13,12 +13,19 @@ Avant d'utiliser un outil, vérifier sa disponibilité :
 ## Outils prioritaires (CLI > MCP)
 - **Git/GitHub** : `gh` (jamais le MCP GitHub)
 - **Déploiement** : `vercel` CLI (jamais le MCP Vercel)
+- **Cloudflare** : `wrangler` (KV, D1, R2, Workers, Pages — couvre ~90% du MCP `cloudflare-mcp`)
+- **Google Workspace** : `gws` (`recommended` depuis 2026-04-29) — remplace les MCPs Calendar + Gmail + Drive (~10-12K tokens cumulés économisés). Install : `npm i -g @googleworkspace/cli`
 - **Base de données** : `neonctl` si Neon, sinon `psql`/`mysql` direct
 - **Containers** : `docker`, `kubectl` direct
 
+## Linear — CLI-first (depuis 2026-04-29)
+
+- **CLI** : `framework/tools/linear.sh` + `$LINEAR_API_KEY` + `jq` — prioritaire
+- **Fallback MCP** : `mcp__claude_ai_Linear__*` si `LINEAR_API_KEY` absent ou pour les opérations complexes
+- Protocole : `_shared/linear-protocol.md`
+
 ## Outils MCP maintenus (pas de CLI viable)
-- **Figma** : MCP requis (pas de CLI pour lire les nodes/tokens)
-- **Linear** : MCP préféré (API GraphQL possible mais verbose)
+- **Figma** : MCP requis (pas de CLI pour lire les nodes/tokens) — namespace canonique : `mcp__plugin_figma_figma__*`
 
 ## Notion — CLI-first
 

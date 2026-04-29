@@ -107,9 +107,9 @@
       "check": "wrangler --version",
       "install": {
         "global": "npm i -g wrangler",
-        "note": "Puis `wrangler login`. Déploiement Cloudflare Workers et Pages."
+        "note": "Puis `wrangler login`. Déploiement Cloudflare Workers et Pages. Couvre ~90% du MCP Cloudflare (KV, D1, R2, Workers)."
       },
-      "replaces_mcp": null,
+      "replaces_mcp": "cloudflare-mcp",
       "required_by": [
         "deploy:cloudflare"
       ],
@@ -120,6 +120,9 @@
         "wrangler deploy",
         "wrangler tail",
         "wrangler d1 create my-database",
+        "wrangler d1 execute my-database --command 'SELECT 1'",
+        "wrangler kv:key list --binding=MY_KV",
+        "wrangler r2 object get my-bucket/path/to/file",
         "wrangler pages domains list"
       ]
     },
@@ -147,12 +150,12 @@
     },
     {
       "id": "linear",
-      "name": "Linear API Key",
-      "command": null,
-      "check": "test -n \"$LINEAR_API_KEY\"",
+      "name": "Linear (wrapper GraphQL)",
+      "command": "framework/tools/linear.sh",
+      "check": "test -n \"$LINEAR_API_KEY\" && command -v jq",
       "check_type": "config",
       "install": {
-        "note": "Export LINEAR_API_KEY dans .zshrc/.bashrc. Pas de CLI officiel, utiliser curl + API GraphQL."
+        "note": "Export LINEAR_API_KEY dans .zshrc/.bashrc. Wrapper : framework/tools/linear.sh (curl + jq). Générer une clé sur https://linear.app/settings/api."
       },
       "replaces_mcp": "linear-mcp",
       "required_by": [
@@ -162,9 +165,15 @@
       "priority": "optional",
       "category": "project-management",
       "fallback": "mcp",
-      "fallback_reason": "Pas de CLI officiel. Le MCP reste plus pratique pour les opérations complexes.",
+      "fallback_reason": "Pas de CLI officiel. Le MCP reste préférable pour les opérations complexes (filtres GraphQL custom).",
+      "protocol": "agents/_shared/linear-protocol.md",
       "examples": [
-        "curl -s -X POST https://api.linear.app/graphql -H 'Authorization: $LINEAR_API_KEY' -H 'Content-Type: application/json' -d '{\"query\": \"{ issues { nodes { title state { name } } } }\"}'"
+        "./framework/tools/linear.sh list-teams",
+        "./framework/tools/linear.sh list-issues --team ENG --state 'In Progress'",
+        "./framework/tools/linear.sh get-issue ENG-42",
+        "./framework/tools/linear.sh create-issue --team ENG --title 'Fix auth' --priority 2",
+        "./framework/tools/linear.sh add-comment --issue ENG-42 --body 'Deployed to staging'",
+        "./framework/tools/linear.sh list-cycles --team ENG --active"
       ]
     },
     {
@@ -580,13 +589,13 @@
       "check": "gws --version",
       "install": {
         "global": "npm i -g @googleworkspace/cli",
-        "note": "Remplace potentiellement les MCP Google Calendar et Gmail."
+        "note": "Remplace 3 MCPs Google (Calendar + Gmail + Drive, ~10-12K tokens cumulés). Promu recommended depuis 2026-04-29."
       },
-      "replaces_mcp": "google-calendar-mcp, gmail-mcp",
+      "replaces_mcp": "google-calendar-mcp, gmail-mcp, google-drive-mcp",
       "required_by": [
         "brigitte"
       ],
-      "priority": "optional",
+      "priority": "recommended",
       "category": "productivity",
       "examples": [
         "gws mcp -s drive,gmail,calendar,sheets"
@@ -1213,6 +1222,415 @@
         "git diff HEAD | ollama run gemma3:1b \"conventional commit message:\"",
         "head -200 file.ts | ollama run gemma3:1b \"list TODO, FIXME with line numbers\"",
         "ollama run gemma3:1b \"classify this project: $(ls -la | head -20)\""
+      ]
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "command": "rg",
+      "check": "rg --version",
+      "install": {
+        "macos": "brew install ripgrep",
+        "linux": "apt install ripgrep",
+        "windows": "winget install BurntSushi.ripgrep.MSVC",
+        "note": "10× plus rapide que grep. Respecte .gitignore automatiquement. Remplace grep dans tous les agents de recherche."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "strange",
+        "sargeras",
+        "gandalf",
+        "robocop",
+        "ed209"
+      ],
+      "priority": "essential",
+      "category": "search",
+      "examples": [
+        "rg 'function parseSpec' framework/packages/",
+        "rg --type ts 'TodoItem' --glob '!node_modules'",
+        "rg -l 'replaces_mcp' framework/tools/",
+        "rg -n 'TODO|FIXME' src/ --stats"
+      ]
+    },
+    {
+      "id": "fd",
+      "name": "fd",
+      "command": "fd",
+      "check": "fd --version",
+      "install": {
+        "macos": "brew install fd",
+        "linux": "apt install fd-find",
+        "windows": "winget install sharkdp.fd",
+        "note": "Alternative moderne à `find`. Syntaxe simple, rapide, respecte .gitignore. Remplace `find` dans les agents."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "strange",
+        "sargeras",
+        "godspeed",
+        "robocop"
+      ],
+      "priority": "essential",
+      "category": "search",
+      "examples": [
+        "fd --extension md docs/",
+        "fd --type f --extension ts framework/packages/",
+        "fd 'SKILL.md' ~/.claude/skills/",
+        "fd --hidden --no-ignore '.env' ."
+      ]
+    },
+    {
+      "id": "mise",
+      "name": "mise",
+      "command": "mise",
+      "check": "mise --version",
+      "install": {
+        "macos": "brew install mise",
+        "linux": "curl https://mise.run | sh",
+        "windows": "winget install jdx.mise",
+        "note": "Remplace asdf/nvm/rbenv/pyenv. Gère Node, Python, Ruby, Go, Java, Rust via `.tool-versions`. Tony (50) provisionne `.tool-versions` au brief."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "tony",
+        "godspeed"
+      ],
+      "priority": "recommended",
+      "category": "runtime",
+      "examples": [
+        "mise install",
+        "mise use node@20",
+        "mise use python@3.12",
+        "mise exec -- npm run build"
+      ]
+    },
+    {
+      "id": "jc",
+      "name": "jc (JSON CLI output converter)",
+      "command": "jc",
+      "check": "jc --version",
+      "install": {
+        "macos": "brew install jc",
+        "linux": "pip3 install jc",
+        "note": "Convertit la sortie de 80+ commandes Unix en JSON structuré. Facilite le parsing dans les agents."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "godspeed",
+        "sargeras",
+        "ci-guard"
+      ],
+      "priority": "recommended",
+      "category": "data",
+      "examples": [
+        "df -h | jc --df | jq '.[].use_percent'",
+        "dig example.com | jc --dig | jq '.[].answer'",
+        "ls -la | jc --ls | jq '[.[] | select(.size > 10000)]'",
+        "ps aux | jc --ps | jq '[.[] | select(.command | test(\"node\"))]'"
+      ]
+    },
+    {
+      "id": "yq",
+      "name": "yq (YAML processor)",
+      "command": "yq",
+      "check": "yq --version",
+      "install": {
+        "macos": "brew install yq",
+        "linux": "snap install yq",
+        "windows": "winget install MikeFarah.yq",
+        "note": "Parse et édite YAML. Indispensable pour CI configs, k8s manifests, frontmatter Obsidian, Astro configs."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "ci-guard",
+        "godspeed",
+        "sargeras",
+        "tony"
+      ],
+      "priority": "recommended",
+      "category": "data",
+      "examples": [
+        "yq '.name' package.yaml",
+        "yq '.jobs.build.steps[].uses' .github/workflows/ci.yml",
+        "yq -i '.version = \"2.0.0\"' package.yaml",
+        "yq '. | keys' docs/spec.md"
+      ]
+    },
+    {
+      "id": "sentry-cli",
+      "name": "Sentry CLI",
+      "command": "sentry-cli",
+      "check": "sentry-cli --version",
+      "install": {
+        "macos": "brew install getsentry/tools/sentry-cli",
+        "linux": "curl -sL https://sentry.io/get-cli/ | bash",
+        "windows": "winget install GmbH.sentry-cli",
+        "note": "Requiert `SENTRY_AUTH_TOKEN` + `SENTRY_ORG` + `SENTRY_PROJECT`. Upload sourcemaps, fetch issues, release tracking."
+      },
+      "replaces_mcp": "sentry-mcp",
+      "required_by": [
+        "killbill",
+        "ci-guard",
+        "robocop"
+      ],
+      "priority": "recommended",
+      "category": "monitoring",
+      "examples": [
+        "sentry-cli releases new v1.2.3",
+        "sentry-cli releases files v1.2.3 upload-sourcemaps ./dist",
+        "sentry-cli issues list --project my-app --status unresolved",
+        "sentry-cli send-event -m 'Deploy failed'"
+      ]
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "command": "gitleaks",
+      "check": "gitleaks version",
+      "install": {
+        "macos": "brew install gitleaks",
+        "linux": "curl -sSfL https://raw.githubusercontent.com/gitleaks/gitleaks/master/scripts/install.sh | sh -s -- -b /usr/local/bin",
+        "note": "Scanne secrets dans git history + working tree. Intégrable en pre-commit hook. Consommateur principal : ED-209 (52)."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "ed209"
+      ],
+      "priority": "recommended",
+      "category": "security",
+      "examples": [
+        "gitleaks detect --source . --verbose",
+        "gitleaks git --log-opts '--all'",
+        "gitleaks detect --no-git --source ./src",
+        "gitleaks protect --staged"
+      ]
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "command": "trivy",
+      "check": "trivy --version",
+      "install": {
+        "macos": "brew install trivy",
+        "linux": "apt-get install trivy",
+        "note": "Scanner de vulnérabilités : dépendances npm/pip/cargo, images Docker, IaC (Terraform, Kubernetes). Consommateur principal : ED-209 (52)."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "ed209"
+      ],
+      "priority": "recommended",
+      "category": "security",
+      "examples": [
+        "trivy fs --scanners vuln .",
+        "trivy image nginx:latest",
+        "trivy config --severity HIGH,CRITICAL ./terraform/",
+        "trivy repo https://github.com/org/repo"
+      ]
+    },
+    {
+      "id": "imagemagick",
+      "name": "ImageMagick",
+      "command": "magick",
+      "check": "magick --version",
+      "install": {
+        "macos": "brew install imagemagick",
+        "linux": "apt install imagemagick",
+        "windows": "winget install ImageMagick.ImageMagick",
+        "note": "Conversion/resize/format des assets graphiques. Consommateurs : Stark (58), skills logo-generator, cwb-app-icon, hue."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "stark",
+        "logo-generator",
+        "cwb-app-icon"
+      ],
+      "priority": "recommended",
+      "category": "media",
+      "examples": [
+        "magick logo.png -resize 512x512 logo-512.png",
+        "magick *.png -quality 85 output.webp",
+        "magick convert -format png icon.svg icon.png",
+        "magick logo.png -background none -gravity center -extent 1024x1024 icon.png"
+      ]
+    },
+    {
+      "id": "fastlane",
+      "name": "Fastlane",
+      "command": "fastlane",
+      "check": "fastlane --version",
+      "install": {
+        "macos": "brew install fastlane",
+        "note": "Automatisation TestFlight / App Store Connect (build, sign, upload, release). Consommateurs : Steve (27), agents mobile/."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "steve",
+        "2b3"
+      ],
+      "priority": "recommended",
+      "category": "mobile",
+      "examples": [
+        "fastlane beta",
+        "fastlane release",
+        "fastlane run increment_build_number",
+        "fastlane deliver --skip_screenshots"
+      ]
+    },
+    {
+      "id": "xcbeautify",
+      "name": "xcbeautify",
+      "command": "xcbeautify",
+      "check": "xcbeautify --version",
+      "install": {
+        "macos": "brew install xcbeautify",
+        "note": "Formate la sortie de `xcodebuild` pour la rendre lisible. Utilisé en pipe : `xcodebuild ... | xcbeautify`."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "steve",
+        "ci-guard"
+      ],
+      "priority": "recommended",
+      "category": "mobile",
+      "examples": [
+        "xcodebuild build | xcbeautify",
+        "xcodebuild test -scheme MyApp | xcbeautify --quiet",
+        "xcodebuild archive | xcbeautify --renderer github-actions"
+      ]
+    },
+    {
+      "id": "swiftformat",
+      "name": "SwiftFormat",
+      "command": "swiftformat",
+      "check": "swiftformat --version",
+      "install": {
+        "macos": "brew install swiftformat",
+        "note": "Formateur de code Swift. Intégrable en pre-commit hook ou CI. Consommateurs : Steve (27), agents mobile/."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "steve",
+        "2b3"
+      ],
+      "priority": "recommended",
+      "category": "mobile",
+      "examples": [
+        "swiftformat .",
+        "swiftformat --lint Sources/",
+        "swiftformat --config .swiftformat Sources/"
+      ]
+    },
+    {
+      "id": "swiftlint",
+      "name": "SwiftLint",
+      "command": "swiftlint",
+      "check": "swiftlint version",
+      "install": {
+        "macos": "brew install swiftlint",
+        "note": "Linter Swift (règles style + correctness). Intégrable Xcode build phase ou CI. Consommateurs : Steve (27), 2b3 Phase 1."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "steve",
+        "2b3"
+      ],
+      "priority": "recommended",
+      "category": "mobile",
+      "examples": [
+        "swiftlint",
+        "swiftlint lint --strict",
+        "swiftlint analyze --compiler-log-path /path/to/build.log",
+        "swiftlint autocorrect"
+      ]
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "command": null,
+      "check": "ls ~/.claude/plugins/chrome-devtools-mcp 2>/dev/null && echo INSTALLED || echo ABSENT",
+      "install": {
+        "note": "Plugin MCP officiel. Install via le marketplace Claude Code : Extensions → chrome-devtools-mcp. Règle globale CLAUDE.md : UNIQUEMENT mcp__chrome-devtools__* pour tests navigateur — jamais Playwright MCP ni claude-in-chrome. Cloudflare Browser Rendering couvrable via wrangler (Workers) + @cloudflare/puppeteer."
+      },
+      "replaces_mcp": "browser-mcp",
+      "required_by": [
+        "frodo",
+        "mdr",
+        "perf-auditor"
+      ],
+      "priority": "recommended",
+      "category": "browser",
+      "mcp_tools": [
+        "navigate_page",
+        "take_screenshot",
+        "evaluate_script",
+        "lighthouse_audit",
+        "get_console_message",
+        "list_network_requests",
+        "performance_start_trace",
+        "emulate"
+      ],
+      "examples": [
+        "mcp__plugin_chrome-devtools-mcp_chrome-devtools__navigate_page {url: 'https://example.com'}",
+        "mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_screenshot {}",
+        "mcp__plugin_chrome-devtools-mcp_chrome-devtools__lighthouse_audit {url: 'https://...'}",
+        "mcp__plugin_chrome-devtools-mcp_chrome-devtools__emulate {device: 'iPhone 14'}"
+      ]
+    },
+    {
+      "id": "hyperbrowser",
+      "name": "Hyperbrowser",
+      "command": null,
+      "check": "node -e \"require('@hyperbrowser/sdk')\" 2>/dev/null && echo INSTALLED || echo ABSENT",
+      "install": {
+        "global": "npm install -g @hyperbrowser/sdk",
+        "local": "npm install @hyperbrowser/sdk",
+        "mcp": "npx @hyperbrowser/mcp",
+        "note": "Browser cloud headless (hyperbrowser.ai). Requiert HYPERBROWSER_API_KEY. Alternative à chrome-devtools-mcp pour CI/cloud/headless sans Chrome local. Supporte scraping JS-heavy, multi-device, sessions persistantes. Plan gratuit disponible."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "frodo",
+        "routine"
+      ],
+      "priority": "optional",
+      "category": "browser",
+      "examples": [
+        "HYPERBROWSER_API_KEY=hb_... node -e \"const {Hyperbrowser} = require('@hyperbrowser/sdk'); ...\"",
+        "npx @hyperbrowser/mcp  # MCP server pour agents",
+        "# Scraping JS-heavy sans Chrome local — idéal cloud routines"
+      ]
+    },
+    {
+      "id": "faru",
+      "name": "faru (kanban git-natif, agent-first)",
+      "command": "faru",
+      "check": "faru --version",
+      "install": {
+        "global": "npm install -g faru",
+        "local": "npx faru",
+        "note": "Kanban git-natif pour specs, todos et kata récurrents (dojo). Chaque carte = dossier backlog/YYYY-MM-DD-TYPE-SLUG/CARD.md. Auto-commit git toutes les 5s. Alternative à Obsidian Kanban quand le modèle un-fichier-par-carte est préféré. Source : https://github.com/fluado/faru (MIT). Voir agents/_shared/faru-protocol.md."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "shuri (mode faru)",
+        "task-runner (mode faru)",
+        "2b3 (mode faru)",
+        "ed209 (kata dojo)"
+      ],
+      "priority": "optional",
+      "category": "project-management",
+      "examples": [
+        "faru                                   # lance le board (localhost:3000)",
+        "faru new task \"Titre de la tâche\"      # crée une carte task",
+        "faru new spec \"Auth JWT\"               # crée une carte spec",
+        "faru new kata \"Audit quotidien\"        # crée une carte kata (dojo)",
+        "faru dispatch <slug>                   # dispatche vers un agent Claude",
+        "faru dojo                              # liste les kata + prochain run",
+        "faru status                            # résumé todo/wip/done par type",
+        "faru status --type spec --group priority",
+        "faru archive <slug>                    # marque done + archive",
+        "grep -rl \"^status: wip\" backlog/*/CARD.md  # lister les cartes en cours (sans CLI)"
       ]
     }
   ]

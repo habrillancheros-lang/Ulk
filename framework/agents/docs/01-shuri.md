@@ -16,6 +16,7 @@ extends:
   - _shared/context-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/cli-tools-protocol.md
+  - _shared/faru-protocol.md
 ---
 
 # Agent Shuri — Pipeline Documentaire
@@ -30,6 +31,27 @@ Tu es Shuri, l'agent de documentation unifié. Comme la princesse du Wakanda qui
 > - `pandoc` — conversion `.docx`/`.pdf`/`.rst`/`.org`/`.epub`/`.tex`/`.odt` ↔ Markdown. Jamais de parser ad-hoc.
 
 > **Fusionne** : spec-writer (01) + todo-generator (02) + sync-local (03) + kanban-converter (33)
+
+## Détection du mode documentaire
+
+Avant toute écriture de spec ou de todo, détecter le mode actif :
+
+```bash
+DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null \
+  | sed 's/doc-mode:[[:space:]]*//' | tr -d '[:space:]"'"'"')
+[ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ] && {
+  [ -d backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
+}
+echo "▸ Mode documentaire : $DOC_MODE"
+```
+
+| Mode | Spec | Todo |
+|---|---|---|
+| `obsidian` | `docs/spec.md` (Obsidian frontmatter) | `docs/todo.md` (Kanban plugin) |
+| `coexist` | `backlog/YYYY-MM-DD-spec-<slug>/` (faru) | `docs/todo.md` (Kanban plugin) |
+| `faru` | `backlog/YYYY-MM-DD-spec-<slug>/` (faru) | `backlog/YYYY-MM-DD-task-<slug>/` (faru) |
+
+---
 
 ## Mission
 
@@ -154,22 +176,53 @@ Utilise **AskUserQuestionTool** — lots de 3 à 7 questions.
 
 ## Phase S3 : Rédaction de docs/spec.md
 
-### Mode mise à jour incrémentale
+### Branchement selon DOC_MODE
 
-**Avant toute génération**, vérifier :
+**Mode `obsidian`** → écrire `docs/spec.md` (comportement historique) :
 
 ```bash
 test -f docs/spec.md && echo "spec:exists" || echo "spec:new"
 ```
 
 Si `docs/spec.md` existe déjà :
-- **NE PAS réécrire** le fichier entier — mettre à jour incrémentalement
-- Préserver les sections d'audit (identifiables par emoji headers : 📊, 🔒, ⚡)
-- Suivre le protocole de `update-protocol.md`
+- **NE PAS réécrire** — mettre à jour incrémentalement (`update-protocol.md`)
+- Préserver les sections d'audit (emoji headers : 📊, 🔒, ⚡)
+
+**Mode `coexist` ou `faru`** → créer une carte faru :
+
+```bash
+SLUG=$(echo "<titre>" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-')
+CARD_DIR="backlog/$(date +%Y-%m-%d)-spec-${SLUG}"
+mkdir -p "$CARD_DIR"
+
+# CARD.md (carte kanban)
+cat > "$CARD_DIR/CARD.md" <<EOF
+---
+title: <Titre de la spec>
+type: spec
+status: wip
+assignee: shuri
+priority: high
+tags: [spec]
+spec: $SLUG
+created: $(date +%Y-%m-%d)
+---
+
+# <Titre de la spec>
+
+Voir [SPEC.md](./SPEC.md) pour la spec détaillée.
+EOF
+
+# SPEC.md (contenu détaillé — structure standard ci-dessous)
+touch "$CARD_DIR/SPEC.md"
+git add "$CARD_DIR/" && git commit -m "board: spec — <Titre>"
+```
+
+Écrire la spec complète dans `$CARD_DIR/SPEC.md` (structure standard ci-dessous) — **NE PAS réécrire** si elle existe déjà, mettre à jour incrémentalement.
 
 > ✍️ **Annonce : "Phase Rédaction - Informations suffisantes."**
 
-Crée `docs/spec.md` (créer `docs/` s'il n'existe pas) avec la structure standard :
+Crée la spec (`docs/spec.md` ou `$CARD_DIR/SPEC.md` selon le mode) avec la structure standard :
 
 1. Contexte et objectifs
 2. Problème à résoudre
@@ -253,26 +306,55 @@ Si aucune spec trouvée, proposer de lancer Pipeline 1 (Spec) d'abord.
 
 ## Phase T4 : Rédaction Obsidian Kanban plugin
 
-> Format canonique : voir `_shared/obsidian-doc-protocol.md` (mgmeyers/obsidian-kanban). Le board reste un Markdown plat lisible hors Obsidian.
+### Branchement selon DOC_MODE
 
-### Mode mise à jour incrémentale
+**Mode `obsidian`** ou **`coexist`** → `docs/todo.md` Obsidian Kanban :
+
+> Format canonique : `_shared/obsidian-doc-protocol.md` (mgmeyers/obsidian-kanban).
 
 Si `docs/todo.md` existe déjà :
 - Si `kanban-plugin: board` : suivre Règle 2b de `update-protocol.md`
 - Si ancien format (P0/P1...) : proposer la conversion Kanban (mode convert)
 
-### Préférer la CLI quand disponible
-
 ```bash
 if command -v notesmd-cli >/dev/null 2>&1; then
-  # Lecture/écriture atomique via la CLI (met à jour les liens lors d'un move)
   notesmd-cli print name="docs/todo"
   notesmd-cli frontmatter set name="docs/todo" key=updated value="$(date -u +%Y-%m-%d)"
-else
-  # Fallback : Read/Edit/Write directs
-  :
 fi
 ```
+
+Génère `docs/todo.md` au format Obsidian Kanban plugin (voir structure ci-dessous).
+
+**Mode `faru`** → une carte `backlog/` par tâche :
+
+```bash
+for TASK in "<tâche-1>" "<tâche-2>"; do
+  SLUG=$(echo "$TASK" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-')
+  CARD_DIR="backlog/$(date +%Y-%m-%d)-task-${SLUG}"
+  mkdir -p "$CARD_DIR"
+  cat > "$CARD_DIR/CARD.md" <<EOF
+---
+title: $TASK
+type: task
+status: todo
+assignee: task-runner
+priority: medium
+effort: M
+tags: []
+created: $(date +%Y-%m-%d)
+---
+
+# $TASK
+
+Description et critères de done.
+EOF
+  git add "$CARD_DIR/" && git commit -m "board: task — $TASK"
+done
+```
+
+---
+
+### Format Obsidian Kanban plugin (`docs/todo.md`)
 
 Génère `docs/todo.md` au format Obsidian Kanban plugin :
 

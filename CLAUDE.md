@@ -42,7 +42,9 @@ Defuddle CLI : **obligatoire** depuis 2026-04-29 (priority `required`). Source :
 Pandoc : **obligatoire** depuis 2026-04-29 (priority `required`). Source : https://pandoc.org (GPL-2.0+). Install : `brew install pandoc` · `apt install pandoc` · `winget install pandoc`. À invoquer dès qu'un agent lit/produit un format non-Markdown : `.docx`, `.pdf`, `.rst`, `.org`, `.epub`, `.tex`, `.odt`, HTML riche. Jamais de parser ad-hoc. Exemples : `pandoc -f docx -t markdown brief.docx -o docs/brief.md` · `pandoc -f markdown -t pdf docs/spec.md -o docs/exports/spec.pdf`. Voir `framework/agents/_shared/obsidian-doc-protocol.md` (section *CLI Pandoc*).
 Token compression: `rtk` (rtk-ai/rtk, MIT) — adopté en base ulk depuis 2026-04-27. Pour les commandes verbose (`git status/log/diff`, `gh pr list/view`, `npm test`, `pytest`, `cargo test`, `terraform plan`, logs CI…), préférer `rtk proxy <cmd>` — gain -60 à -90% tokens. Hook PreToolUse `rtk-compress.sh` actif en base avec whitelist : suggère `rtk proxy` quand approprié. Install : `brew install rtk` · `curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh`. Stats : `rtk gain`.
 LLM-local: `apfel` **(optionnel, macOS 26+ Apple Silicon)** + `ollama gemma3:1b` **(optionnel, multiplateforme)** — délèguent les micro-tâches (classification, TODO/secrets, commit message) à un LLM local gratuit. apfel = fichiers courts (<4K tokens), ollama = diffs longs (128K ctx). Install : `brew install Arthur-Ficial/tap/apfel` · `brew install ollama && ollama pull gemma3:1b`. Protocole unifié : `framework/agents/_shared/local-llm-protocol.md`. Utilisé par godspeed (00) et 2b3 (08) uniquement ; fallback Claude si aucun.
-MCP-only: Figma, Linear (no viable CLI). Notion: CLI-first (`notion` via `brew install notion-cli` + `notion auth`) — fallback MCP. Protocole: `framework/agents/_shared/notion-protocol.md`.
+Faru : `faru` **(optionnel, kanban git-natif agent-first)** — alternative à Obsidian Kanban pour specs, todos et kata récurrents (dojo). Chaque carte = dossier `backlog/YYYY-MM-DD-TYPE-SLUG/CARD.md`. Board web live (`faru`, localhost:3000), auto-commit git atomique, dispatch natif vers agents Claude, dojo scheduler cron. Install : `npm install -g faru`. Protocole : `framework/agents/_shared/faru-protocol.md`. Coexistence recommandée : `docs/todo.md` (Obsidian) pour les tâches de session, `backlog/` (faru) pour specs long-courrier et kata.
+Activation mode faru : déclarer `doc-mode: faru` (ou `coexist`) dans le frontmatter de `CLAUDE.md` (ligne `doc-mode: <valeur>`). Auto-détection : si `backlog/` existe et `doc-mode` absent → `coexist`. Valeurs : `obsidian` (défaut sans `backlog/`) · `coexist` (session tasks → `docs/todo.md`, specs/kata → `backlog/`) · `faru` (tout dans `backlog/`).
+MCP-only: Figma (no viable CLI). Linear: CLI-first (`framework/tools/linear.sh` + `$LINEAR_API_KEY` + `jq`) — fallback MCP pour opérations complexes. Protocole: `framework/agents/_shared/linear-protocol.md`. Notion: CLI-first (`notion` via `brew install notion-cli` + `notion auth`) — fallback MCP. Protocole: `framework/agents/_shared/notion-protocol.md`.
 
 Full registry: `framework/tools/cli-registry.json` · Skills: `~/.claude/skills/ulk-*/` · `swift-*/` · `flutter-*/`
 
@@ -67,6 +69,12 @@ Lecture : `./framework/tools/accountability-report.sh [--since YYYY-MM-DD] [--to
 Consommateurs prévus : Killbill (56) cost correlation · Gandalf (34) drift detection · Sargeras (45) base factuelle audit · ED-209 (52) écritures suspectes · 2b3 (08) résumé checkpoint · mdr (61) métriques produit.
 
 Spec complète : `framework/accountability/protocol.md`
+
+## Context Mode (token optimization)
+
+Hook PostToolUse opt-in qui intercepte les outputs > 2 000 tokens (`Bash`, `mcp__github__*`) et les stocke dans `~/.claude/state/context-mode.sqlite`, retournant un pointeur compact `[context-mode#<id>]`. Activation : `./install.sh --with-context-mode`. Économie estimée : **-$8 à -$24/mois** sur les output tokens (cf. `docs/research/spike-context-mode.md`). Requiert `python3` + `sqlite3` (présents par défaut macOS/Linux).
+
+Skill `/context-mode` (installée avec `--with-context-mode`) : `query <id>` · `list [--limit N] [--tool X]` · `stats` · `purge [--older-than Nd|--all]` — lit directement la DB SQLite via `sqlite3`.
 
 ## Memory
 
@@ -122,6 +130,17 @@ Référence complète : `framework/agents/_shared/plugins-protocol.md`
 Plugins clés : `/feature-dev` (task-runner) · `/simplify` (vision, 2b3) · `/commit` (2b3) · `/pr-review-toolkit:review-pr` (2b3, blackemperor) · `/frontend-design` (brique) · `/claude-md-improver` (claude-md-optimizer)
 
 Prérequis : plugins installés via le marketplace Claude Code (`~/.claude/plugins/`).
+
+## Skill /symbols (bundlée — token optimization)
+
+Navigation LSP TypeScript/JavaScript. Alternative à `Read` pour les fichiers > 150 lignes.
+Installée dans `~/.claude/skills/symbols/`. Prérequis : `npm install -g typescript-language-server typescript`.
+
+Invocations : `/symbols list <fichier>` · `/symbols view <fichier> <symbole>` · `/symbols refs <fichier> <symbole>`
+
+Économies mesurées : −74% (signature fonction 221L) · −43% (interface 191L) · 0% avec fallback sur fichiers barrel.
+Règle de fallback : si `documentSymbol` retourne 0 symboles (fichier barrel/re-export) → `Read` directement.
+Source : `framework/community-skills/symbols/` (ulk, MIT). Spike : `docs/research/spike-token-savior.md`.
 
 ## Skills Figma (bundlées)
 

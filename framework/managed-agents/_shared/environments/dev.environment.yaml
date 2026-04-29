@@ -1,0 +1,84 @@
+# dev.environment.yaml — Environnement pour les agents de développement (2b3, lovecraft)
+# Permissions : package_managers_and_custom + GitHub allowed via custom tool host-side
+# Agents : 2b3 (08) · lovecraft (47) · ci-guard (54)
+# ⚠️ git push et gh CLI s'exécutent UNIQUEMENT via custom tool host-side (Pattern 9)
+
+name: ulk-dev
+description: Environnement de développement — lecture/écriture repo + custom tools host-side
+
+allowed_tools:
+  - type: bash
+    allowed_commands:
+      - grep
+      - find
+      - cat
+      - ls
+      - wc
+      - head
+      - tail
+      - diff
+      - git log
+      - git diff
+      - git status
+      - git add
+      - git commit
+      - node
+      - npm install
+      - npm test
+      - npm run
+      - npx tsc
+      - npx eslint
+      - python3
+  - type: computer
+    enabled: false
+  - type: web_search
+    enabled: false
+  - type: web_fetch
+    enabled: false
+
+file_access:
+  type: read_write
+  paths:
+    - /mnt/repo/**
+    - /mnt/session/outputs/**
+
+output_paths:
+  - /mnt/session/outputs/
+  - /mnt/memory/
+
+memory:
+  enabled: true
+
+network:
+  enabled: false  # GitHub access via custom tool host-side uniquement (Pattern 9)
+
+custom_tools:
+  - name: git_push
+    description: Push commits to GitHub (runs host-side with auth token)
+    input_schema:
+      type: object
+      properties:
+        branch:
+          type: string
+          description: Branch to push
+        force:
+          type: boolean
+          default: false
+      required: [branch]
+  - name: gh_pr_create
+    description: Create a GitHub pull request (runs host-side)
+    input_schema:
+      type: object
+      properties:
+        title:
+          type: string
+        body:
+          type: string
+        base:
+          type: string
+          default: main
+      required: [title, body]
+
+execution:
+  max_tokens: 8192
+  timeout_seconds: 900

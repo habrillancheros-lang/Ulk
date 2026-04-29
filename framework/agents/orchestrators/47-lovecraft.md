@@ -16,6 +16,13 @@ extends:
   - _shared/context-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/cli-tools-protocol.md
+managed-agents:
+  model: claude-sonnet-4-6
+  environment: ulk-dev
+  mode: memory-capture
+  memory_store: true
+  output_path: /mnt/memory/{store}/
+  sync_target: docs/_memory/
 ---
 
 # Agent Lovecraft — Hub Documentation Obsidian

@@ -41,7 +41,14 @@ export function findProjectRoot(startDir = process.cwd()) {
 export function collectProjectData(projectRoot) {
   const root = projectRoot || findProjectRoot();
   const todoPath = resolve(root, 'docs/todo.md');
-  const specPath = resolve(root, 'docs/spec.md');
+
+  // Spec can live at docs/spec.md (convention) or docs/NN-spec/spec.md (ulk layout)
+  const specCandidates = [
+    resolve(root, 'docs/spec.md'),
+    resolve(root, 'docs/07-spec/spec.md'),
+    resolve(root, 'docs/spec/spec.md'),
+  ];
+  const specPath = specCandidates.find(existsSync) ?? resolve(root, 'docs/spec.md');
 
   const result = {
     root,

@@ -1,0 +1,123 @@
+# Token Optimizers Protocol
+
+> Référence canonique des leviers de réduction de consommation de tokens Claude dans ulk.
+> Spec produit : `docs/spec-token-optimizers.md` · Baseline : `docs/reports/token-baseline-2026-04.md`
+> Hérité par : `gandalf` (34, Phase 6) · `killbill` (56) · `context-audit` (skill)
+
+---
+
+## Pourquoi
+
+Baseline avril 2026 : **258M tokens / ~$353/mois** (`docs/reports/token-baseline-2026-04.md`). Répartition :
+
+| Poste | % budget | $/mois | Leviers |
+|-------|----------|--------|---------|
+| Cache write | 44% | $153 | CLAUDE.md slim, skills lazy-load, agents `extends:` modulaires |
+| Cache read | 41% | $143 | Cache TTL MCP (INTG-003), session continuity |
+| Output | 16% | $56 | Context Mode hook, RTK proxy, caveman, hooks de troncature |
+| Input | <1% | $0.06 | (négligeable) |
+
+**Cible post-Phase 2** : <$250/mois (-30%). **Cache write est le principal driver** — les outils qui n'attaquent que l'output (Context Mode, RTK) plafonnent à ~10% de gain.
+
+---
+
+## Matrice des leviers
+
+### Leviers comportementaux (toujours actifs, gratuits)
+
+Les **4 règles d'hygiène de contexte** (`_shared/context-hygiene-protocol.md`) :
+1. `/rewind` au lieu de corriger — évite la pollution durable
+2. `/clear` quand on change de tâche — nouvelle tâche = nouvelle session
+3. Sub-agents pour explorations lourdes — contexte propre
+4. `/compact` proactif à 50-60% — avant le compact auto
+
+### Leviers outillés (intégrés ulk)
+
+| Outil | Cible | Statut | Activation | Gain estimé |
+|-------|-------|--------|------------|-------------|
+| **Context Mode hook** | Output Bash/MCP > 8KB | ✅ Livré (INTG-001) | `--with-context-mode` | -$8 à -$24/mois |
+| **Skill `/context-mode`** | Query/list/stats/purge DB | ✅ Livré (INTG-002) | `--with-context-mode` | (UX) |
+| **RTK proxy** | Output verbose Bash | ✅ Base ulk (2026-04-27) | `rtk proxy <cmd>` | -60 à -90% sur la commande |
+| **defuddle** | Web fetch propre | ✅ Required (2026-04-29) | `defuddle parse <url>` | -50 à -80% vs `WebFetch` brut |
+| **CLI > MCP** | Cache write/read MCP | ✅ Continu | `gh`, `vercel`, `wrangler`, `gws`, `notion`, `linear.sh` | -10 à -20K tokens/turn par MCP retiré |
+| **`extends:` modulaire** | Cache write agents | ✅ Sargeras sprint | Frontmatter `extends:` | Variable (extraction god-files) |
+| **Apfel / Ollama local** | Délégation micro-tâches | ✅ Optionnel | godspeed (00), 2b3 (08) | $0 sur les tâches déléguées |
+
+### Leviers en attente
+
+| Outil | Cible | Statut | Débloque |
+|-------|-------|--------|----------|
+| **MCP cache wrapper** | Cache read MCP | 🔜 INTG-003 (P0) | Après SPIKE-002 |
+| **Skill `/caveman`** | Output style télégraphique | 🔜 INTG-006 (P1) | Après SPIKE-004 |
+| **Skill `/symbols`** (Token Savior) | Navigation symbolique | 🔜 INTG-010 (P1) | Après SPIKE-003 |
+| **Code Review Graph MCP** | Audit monorepos > 100K LOC | 🔜 INTG-012 (P2) | Après SPIKE-005 |
+
+---
+
+## Décisions ouvertes
+
+Tracées dans `docs/todo.md` (Epic Token Optimizers) :
+
+| Décision | Tâche | Bloquée par |
+|----------|-------|-------------|
+| Token Savior vs Code Review Graph | TOK-001 (P0) | SPIKE-003 + SPIKE-005 |
+| TTL par défaut cache MCP | TOK-002 (P0) | SPIKE-002 |
+| Caveman : flag, skill, ou les deux ? | TOK-003 (P1) | SPIKE-004 |
+| Politique licences (exclure AGPL ?) | TOK-005 (P2) | — |
+
+---
+
+## Invocations standard
+
+### Pour les agents qui produisent du verbose
+
+```bash
+# Au lieu de :
+git log --oneline -100
+gh pr list --json number,title,labels,reviewDecision --limit 50
+
+# Préférer :
+rtk proxy git log --oneline -100
+rtk proxy gh pr list --json number,title,labels,reviewDecision --limit 50
+```
+
+### Pour les agents qui fetchent le web
+
+```bash
+# Au lieu de WebFetch brut → réutilisation problématique
+defuddle parse "https://example.com/article" --markdown > /tmp/article.md
+```
+
+### Pour les agents qui touchent docs/spec*/todo
+
+Voir `_shared/obsidian-doc-protocol.md` (CLI `notesmd-cli` prioritaire, économie I/O sur les frontmatter).
+
+### Pour les hooks de session
+
+Activer une fois pour toutes :
+```bash
+./install.sh --with-context-mode    # output Bash/MCP > 8KB → SQLite + pointeur
+./install.sh --with-accountability  # audit trail (consommé par killbill 56)
+```
+
+---
+
+## Health check
+
+Délégué à `gandalf` (34) Phase 6 — "Token Optimizers Health" — vérifie :
+
+- Hook Context Mode actif dans `~/.claude/settings.json` ?
+- DB `~/.claude/state/context-mode.sqlite` accessible + nb d'entrées ?
+- `rtk` installé (`command -v rtk`) ?
+- Skill `~/.claude/skills/context-mode/` présente ?
+- MCP cache wrapper installé (INTG-003, à venir) ?
+
+Output : section "🎯 TOKEN OPTIMIZERS" dans le rapport gandalf, statut ✅/⚠️/🔴.
+
+---
+
+## Notes
+
+- **Ne jamais sacrifier la qualité** d'un agent pour gagner des tokens. Si caveman dégrade un rapport → ne pas activer.
+- **Mesurer avant d'optimiser** : INTG-018 (re-run baseline après chaque phase) est la règle.
+- **Attention au cache write** : c'est 44% du budget, mais aucun outil de cette matrice ne le réduit directement. Levier principal : `claude-md-improver` (officiel) ou `claude-md-optimizer` (42).

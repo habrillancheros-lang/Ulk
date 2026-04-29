@@ -15,6 +15,12 @@ extends:
   - _shared/stack-detection.md
   - _shared/auditor-base.md
   - _shared/worktree-protocol.md
+managed-agents:
+  model: claude-sonnet-4-6
+  environment: ulk-audit
+  tools: [bash, computer, web_fetch]
+  task_budget: 200000
+  output_path: /mnt/session/outputs/sargeras-{ts}.md
 ---
 
 # SARGERAS — Audit Omniscient

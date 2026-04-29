@@ -23,10 +23,13 @@ paths:
 ./install.sh --with-xavier-hook           # + hook SessionStart Xavier (carte contexte + mini-diff, 0 tokens Claude)
 ./install.sh --with-cli-telemetry         # + hook CLI usage tracking → ./framework/tools/cli-report.sh
 ./install.sh --with-accountability        # + audit trail mutations (Edit/Write/Bash) → .ulk-reports/accountability.jsonl
+./install.sh --with-context-mode          # + Context Mode hook + skill /context-mode (query/list/stats/purge) → ~/.claude/state/context-mode.sqlite, économie -$8 à -$24/mois sur output tokens
 ./install.sh --with-statusline            # + statusline ulk (cwd · modèle · ctx% · P0 Kanban · git hash) → ~/.claude/statusline-command.sh
 ./install.sh --with-logo-generator-skill  # + skill logo-generator (SVG+PNG logos via Gemini API, requiert GEMINI_API_KEY)
 ./install.sh --with-cwb-app-icon          # + skill cwb-app-icon (SnapAI → AppIcon natif iOS/macOS, requiert clé OpenAI)
 ./install.sh --with-caveman-skill         # + skill caveman-compress (compression CLAUDE.md -46% tokens, MIT)
+./install.sh --with-managed-agents        # + Managed Agents support : ant CLI (beta) + generate-managed-agents.cjs + env templates → framework/managed-agents/ · IDs → .ulk/managed-agents/ids.json
+./install.sh --with-faru                  # + mode faru : crée backlog/ + .faru config + installe faru CLI (npm install -g faru) → kanban git-natif agent-first pour specs, todos et kata récurrents (dojo)
 ./install.sh --dry-run                    # Simuler sans modifier
 ```
 
@@ -58,6 +61,7 @@ Figma (7) : figma-use, figma-implement-design, figma-code-connect, figma-generat
 Swift (7) : SwiftUI Pro, SwiftData Pro, Concurrency Pro, Testing Pro, iOS A11y, Architecture, Security — installés sous `~/.claude/skills/swift-*/`
 Flutter (2) : Flutter Tester, OWASP Mobile Security — installés sous `~/.claude/skills/flutter-*/`
 context-audit (1) : `/context-audit` — health score 0-100, détecte token waste (MCP inutiles · CLAUDE.md bloaté · skills surdimensionnées · settings manquants) — installé sous `~/.claude/skills/context-audit/`
+symbols (1) : `/symbols list|view|refs` — navigation LSP TypeScript/JavaScript ; remplace la lecture fichier entier quand on cherche un symbole spécifique ; économies mesurées −40 à −74% sur fichiers > 150L — installé sous `~/.claude/skills/symbols/` · prérequis : `npm install -g typescript-language-server typescript`
 architecture-diagram (1) : `/architecture-diagram` — diagrammes d'architecture HTML+SVG self-contained, $0, aucune API, 100% local (Cocoon-AI, MIT) — installé sous `~/.claude/skills/architecture-diagram/` · hint d'invocation depuis shuri (01) et strange (16)
 Obsidian/kepano (5) : `obsidian-markdown` (frontmatter+wikilinks+callouts) · `obsidian-bases` (.base files, vues filtrées avec formules) · `obsidian-cli` (interaction vault en ligne de commande) · `json-canvas` (.canvas files, mind maps/flowcharts) · `defuddle` (extraction Markdown propre depuis le web) — installés sous `~/.claude/skills/kepano-*/` · **base canonique pour la doc ulk** (specs = `obsidian-markdown` + `obsidian-bases` ; todo = format plugin Kanban Obsidian, voir `framework/agents/_shared/obsidian-doc-protocol.md`) · opt-out via `--without-obsidian-skills`
 

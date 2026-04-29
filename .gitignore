@@ -94,3 +94,6 @@ docs/superpowers/
 
 # Playwright MCP cache (local only)
 .playwright-mcp/
+
+# Managed Agents — IDs locaux (scopés à la machine, contiennent des IDs Anthropic)
+.ulk/

@@ -1,0 +1,23 @@
+{
+  "_comment": "Context Mode hook (INTG-001) — intercept verbose tool outputs (>~2K tokens) and store them in ~/.claude/state/context-mode.sqlite. Returns a compact pointer. Reduces output token cost on noisy commands like 'gh pr list --json' or MCP GitHub calls.",
+  "_install": "Run ./install.sh --with-context-mode to install the hook script and merge this definition into ~/.claude/settings.json.",
+  "_requires": "python3 + sqlite3 (both present on macOS/Linux by default)",
+  "_env": "CONTEXT_MODE_THRESHOLD=8000  (bytes, ~2K tokens — adjust if needed)",
+  "_query": "sqlite3 ~/.claude/state/context-mode.sqlite \"SELECT id, tool, byte_size FROM entries ORDER BY created_at DESC LIMIT 10;\"",
+
+  "hooks": {
+    "PostToolUse": [
+      {
+        "_comment": "Intercept verbose Bash and MCP GitHub outputs.",
+        "matcher": "Bash|mcp__github__.*|mcp__claude_ai_GitHub__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/context-mode.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
