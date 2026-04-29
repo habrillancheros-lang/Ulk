@@ -98,8 +98,9 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 2 — Portage des 5 agents prioritaires
 
-- [ ] #PORT-MA-001 [P0] Portage `ed209` (52) — security audit — frontmatter `managed-agents: {model: claude-sonnet-4-6, tools: [bash, read, grep, glob, web_fetch]}` ; rapport dans `/mnt/session/outputs/ed209-<ts>.md` ; orchestrateur `framework/managed-agents/orchestrators/ed209.ts` #managed-agents #portage #security #effort-M
-- [ ] #PORT-MA-002 [P0] Portage `sargeras` (45) — 10-axis audit — activer `task_budget: {type: tokens, total: 200000}` (beta `task-budgets-2026-03-13`) ; golden test sur les 10 axes #managed-agents #portage #audit #effort-M
+- [x] #PORT-MA-001 [P0] Portage `ed209` (52) — voir `## Done` <!--done:2026-04-29-->
+- [x] #PORT-MA-002 [P0] Portage `sargeras` (45) — voir `## Done` <!--done:2026-04-29-->
+
 - [ ] #PORT-MA-003 [P1] Portage `lovecraft memory capture` (47) — attache `memory_store` du workspace ; lit `MEMORY.md` du repo monté, écrit dans `/mnt/memory/<store>/` ; orchestrateur capture les writes pour sync inverse vers `docs/_memory/` #managed-agents #portage #memory #effort-L
 - [ ] #PORT-MA-004 [P1] Portage `2b3` (08) — daily checkpoint — needs `github_repository` resource ; custom tool `git_push` côté orchestrateur (token GitHub host-side) ; produit commit + push + update `docs/todo.md` #managed-agents #portage #checkpoint #effort-L
 - [ ] #PORT-MA-005 [P1] Portage `ci-guard` (54) — CI auto-fix — trigger webhook `check_suite.completed` (handler GitHub Actions ou Vercel function) ; clone repo + analyse logs CI + propose patch via PR ; custom tool `gh_pr_create` host-side #managed-agents #portage #ci #effort-XL
@@ -202,6 +203,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Done
 
+- [x] #PORT-MA-002 [P0] Portage `sargeras` (45) — frontmatter `managed-agents: {model: sonnet-4-6, env: ulk-audit, task_budget: 200000}` ; orchestrateur `orchestrators/sargeras.ts` ; golden test 10 axes `framework/tests/managed-agents/sargeras.golden.md` <!--done:2026-04-29-->
+- [x] #PORT-MA-001 [P0] Portage `ed209` (52) — frontmatter `managed-agents: {model: sonnet-4-6, env: ulk-audit, output: /mnt/session/outputs/ed209-{ts}.md}` ; orchestrateur `orchestrators/ed209.ts` ; golden test 10 axes sécurité `framework/tests/managed-agents/ed209.golden.md` <!--done:2026-04-29-->
 - [x] #TOOL-MA-005 [P0] `install.sh --with-managed-agents` end-to-end — flag + `_install_managed_agents()` (ant CLI detection + npm fallback) + `generate-managed-agents.cjs` run ; IDs → `.ulk/managed-agents/ids.json` (gitignored) ; 99 agents YAML générables <!--done:2026-04-29-->
 - [x] #TOOL-MA-004 [P0] Orchestrateur TypeScript template — `framework/managed-agents/_shared/orchestrator-template.ts` : SSE stream, Pattern 1 (reconnect+dedup), Pattern 5 (agent.stop), Pattern 9 (custom tool host-side — `execFileSync`, pas d'injection shell) <!--done:2026-04-29-->
 - [x] #TOOL-MA-003 [P0] Environments par défaut — 3 templates `framework/managed-agents/_shared/environments/` : `audit.yaml` (read-only unrestricted), `dev.yaml` (r/w + custom tools git_push/gh_pr_create), `ci.yaml` (minimal, webhook-triggered) <!--done:2026-04-29-->
