@@ -64,6 +64,7 @@ extends:
 | `agent-teams.md` | Orchestrateurs supportant Agent Teams |
 | `memory-protocol.md` | Agents avec mémoire persistante |
 | `simplify-principles.md` | Agents avec mode simplification |
+| `obsidian-doc-protocol.md` | Agents qui touchent `docs/spec*`, `docs/todo.md`, `docs/_memory/**` (Shuri 01, Task Runner 04, Bruce 25, 2b3 08, Lovecraft 47, Godspeed 00, …) — format Obsidian + CLIs `notesmd-cli` / `defuddle` / `pandoc` |
 
 ## Phase (champ obligatoire)
 
@@ -146,14 +147,21 @@ Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opu
 - `update-protocol.md` — mises à jour incrémentales (jamais de réécriture complète)
 - `context-protocol.md` — passage de contexte inter-agents (économise 3-10K tokens)
 - `agent-teams.md` — coordination parallèle
-- `cli-tools-protocol.md` — priorité CLI > MCP
+- `cli-tools-protocol.md` — priorité CLI > MCP (mentionne notesmd-cli, defuddle, pandoc)
+- `obsidian-doc-protocol.md` — **format canonique** spec/todo/mémoire (Obsidian) + CLIs requises (notesmd-cli, defuddle, pandoc)
 
-## Format todo.md (Monoboard Kanban)
+## Format todo.md (Obsidian Kanban plugin)
+
+> **Source de vérité (depuis 2026-04-29)** : `framework/agents/_shared/obsidian-doc-protocol.md`.
+> Le format ci-dessous reste le squelette canonique (déjà aligné sur le plugin
+> mgmeyers/obsidian-kanban) ; toute évolution se fait dans le protocole.
 
 ```markdown
 ---
 kanban-plugin: board
 project: Nom du Projet
+title: Todo — <projet>
+tags: [todo, ulk]
 ---
 
 ## Backlog
@@ -171,3 +179,11 @@ project: Nom du Projet
 
 Priorités : P0 (critique), P1 (élevée), P2 (moyenne), P3 (faible).
 Efforts : XS (<30min), S (1-2h), M (2-4h), L (4-8h), XL (1-2j), XXL (3-5j).
+
+**Outils canoniques** (CLIs `required`, voir `framework/tools/cli-registry.json`) :
+- Lecture/écriture du board → `notesmd-cli` (Yakitrak — pas besoin d'Obsidian app)
+  - `notesmd-cli print name="docs/todo"` · `notesmd-cli search-content query="P0"`
+  - Manipulation atomique : `notesmd-cli frontmatter set …` · `notesmd-cli move from=… to=…`
+- Recherche web → spec/note → `defuddle parse <url> --markdown | notesmd-cli create name=… content=-`
+- Conversion `.docx`/`.pdf`/`.rst` → Markdown → `pandoc` (jamais de parser ad-hoc)
+- Spec agrégée → `docs/spec.base` (Obsidian Base, skill `kepano-obsidian-bases`)

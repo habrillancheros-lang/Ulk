@@ -80,6 +80,13 @@ Tous les agents et skills doivent appliquer ces 4 règles :
 
 ## Format des tâches (todo.md)
 
+> **Format canonique du fichier** : voir `_shared/obsidian-doc-protocol.md`
+> (`docs/todo.md` est un board Obsidian Kanban — `kanban-plugin: board` en
+> frontmatter, colonnes = `## H2`, cartes = `- [ ]`). Le format ci-dessous
+> décrit le **détail d'une carte** (sous-bullets) — pas le squelette du fichier.
+> Pour la spec, utiliser `docs/spec.md` (frontmatter + wikilinks) et
+> `docs/spec.base` (vue agrégée Obsidian Base).
+
 ```markdown
 ## [emoji] P[0-3] - [Niveau]
 
