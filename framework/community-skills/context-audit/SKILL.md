@@ -137,6 +137,98 @@ Flags:
 - No `.claudeignore` → all project files visible, bloating `/add` and file context
 - Missing deny rules for `node_modules/`, `dist/`, `.git/`, large asset dirs
 
+### 2F — Ghost tokens
+
+> Tokens that consume budget without delivering signal. Often invisible — rendered Markdown hides whitespace, zero-width chars, empty sections, and HTML comments while they still cost tokens.
+
+Scope: files routinely loaded into Claude's context — `CLAUDE.md` (global + project), `.claude/rules/*.md`, `.claude/agents/*.md`, `~/.claude/skills/*/SKILL.md`, and any file recently `/add`-ed in the session.
+
+#### 2F.1 — Excessive whitespace
+
+For each candidate file:
+
+```bash
+# Blank line ratio (>30% blank → flag)
+awk 'BEGIN{e=0;t=0}/^[[:space:]]*$/{e++}{t++}END{if(t>0)printf "%.0f\n", e/t*100}' "$f"
+
+# Trailing whitespace lines
+grep -cE '[[:space:]]+$' "$f"
+
+# Runs of 3+ consecutive blank lines (count occurrences)
+awk 'BEGIN{c=0;n=0}/^[[:space:]]*$/{c++}!/^[[:space:]]*$/{if(c>=3)n++;c=0}END{print n}' "$f"
+```
+
+| Finding | Threshold | Severity |
+|---------|-----------|----------|
+| Blank line ratio | > 30% | WARNING |
+| Trailing whitespace | > 20 lines | INFO |
+| Runs of 3+ blank lines | > 5 occurrences | WARNING |
+
+#### 2F.2 — Accidental binaries / large assets
+
+Files that ended up in a context-loaded path but should not be (binaries, generated assets):
+
+```bash
+# Binaries / large files in .claude/, docs/, project root
+find ~/.claude .claude docs -type f \
+  \( -size +100k -o -name '*.png' -o -name '*.jpg' -o -name '*.pdf' \
+     -o -name '*.zip' -o -name '*.mp4' -o -name '*.lock' \) \
+  2>/dev/null | head -20
+
+# Files claiming to be text but with non-UTF-8 content
+file --mime-type ~/.claude/skills/*/SKILL.md .claude/rules/*.md 2>/dev/null \
+  | grep -v 'text/' | grep -v ': inode/'
+```
+
+| Finding | Severity |
+|---------|----------|
+| Binary > 100 KB inside `.claude/` or `docs/` not gitignored | CRITICAL |
+| Asset file referenced via `@import` in CLAUDE.md | CRITICAL |
+| Generated file (`.lock`, `.min.*`, `.map`) reachable from CLAUDE.md `@import` | WARNING |
+
+#### 2F.3 — Invisible blocks
+
+Content that costs tokens but contributes nothing visible:
+
+```bash
+# Zero-width / BOM characters in context files
+grep -lP '[\x{200B}\x{200C}\x{200D}\x{FEFF}\x{2060}]' \
+  ~/.claude/CLAUDE.md ./CLAUDE.md .claude/rules/*.md 2>/dev/null
+
+# Lines > 500 chars (likely minified/inlined data — bad for both readability and token reuse)
+awk 'length>500{print FILENAME":"NR":"length}' \
+  ~/.claude/CLAUDE.md ./CLAUDE.md .claude/rules/*.md 2>/dev/null
+
+# HTML comments (rendered invisible but tokenized)
+grep -cE '<!--' ~/.claude/CLAUDE.md ./CLAUDE.md 2>/dev/null
+
+# Empty section skeletons (heading immediately followed by another heading)
+awk '/^#+ /{if(prev)print FILENAME":"NR-1":"prev; prev=$0} !/^#+ /&&NF{prev=""}' \
+  ./CLAUDE.md .claude/rules/*.md 2>/dev/null
+
+# Code fences containing only whitespace
+awk '/^```/{f=!f;if(f){s=NR;n=0}else if(n==0)print FILENAME":"s; next}f&&NF{n++}' \
+  ./CLAUDE.md .claude/rules/*.md 2>/dev/null
+```
+
+| Finding | Severity |
+|---------|----------|
+| Zero-width / BOM character in any context file | WARNING |
+| Line > 500 chars in CLAUDE.md / rules / skills | WARNING |
+| HTML comment block > 5 lines (commented-out content) | INFO |
+| Empty section skeleton (heading with no body) | INFO |
+| Empty code fence (` ```lang ` with only whitespace) | INFO |
+
+#### 2F.4 — Estimate ghost token cost
+
+Rough heuristic to express findings as tokens:
+
+```
+ghost_tokens ≈ (whitespace_excess_chars + invisible_chars + binary_bytes_referenced) / 4
+```
+
+Report ghost tokens both as raw count and as % of `/context` total. Flag any single file whose ghost tokens exceed **10% of its own size** as a refactor candidate.
+
 ---
 
 ## Step 3 — Score
@@ -160,6 +252,12 @@ Start at **100 points**. Apply deductions:
 | Stale memory files (>30 days) | −3 each |
 | No `.claudeignore` in project | −10 |
 | Missing `permissions.deny` for build artifacts | −10 |
+| Ghost tokens — file with >30% blank lines | −3 each |
+| Ghost tokens — file with >5 runs of 3+ blank lines | −2 each |
+| Ghost tokens — zero-width / BOM character in context file | −5 each file |
+| Ghost tokens — line >500 chars in CLAUDE.md/rules/skills | −2 each occurrence |
+| Ghost tokens — binary/asset >100 KB reachable from CLAUDE.md | −10 each |
+| Ghost tokens — file with ghost tokens >10% of its size | −5 each |
 
 **Health labels**:
 | Score | Label |
@@ -186,6 +284,13 @@ CONTEXT BREAKDOWN (from /context)
   Conversation:     X,XXX tokens
   ─────────────────────────────
   TOTAL:            XX,XXX / XXX,XXX tokens (XX%)
+
+GHOST TOKENS
+  Whitespace excess:   ~X,XXX tokens   (N files)
+  Invisible blocks:    ~XXX tokens     (zero-width: N · long lines: N · empty sections: N)
+  Binary references:   ~X,XXX tokens   (N files)
+  ─────────────────────────────
+  Ghost total:         ~X,XXX tokens   (X% of context)
 
 HEALTH SCORE: XX/100 — [LABEL]
 
@@ -220,11 +325,18 @@ After presenting the report, offer:
 - Add `BASH_MAX_OUTPUT_LENGTH=150000` to env settings
 - Add hook timeouts to `settings.json`
 - Create `.claudeignore` with standard patterns
+- Strip trailing whitespace from CLAUDE.md / rules / skills
+- Collapse runs of 3+ blank lines down to a single blank line
+- Remove zero-width / BOM characters from context files
+- Add binary patterns (`*.png`, `*.pdf`, `*.zip`) to `.claudeignore`
 
 **Show diff, user confirms before applying**:
 - Removing rules from CLAUDE.md
 - Removing MCP server entries from settings
 - Deleting stale memory files
+- Removing HTML comment blocks > 5 lines from CLAUDE.md
+- Removing empty section skeletons (heading with no body)
+- Removing empty code fences
 
 For CLAUDE.md edits, show the specific lines to remove and explain why each one triggers a filter, before making any changes.
 
@@ -248,4 +360,21 @@ __pycache__/
 *.pyc
 .env*
 *.log
+
+# Binary assets (ghost token sources)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.pdf
+*.zip
+*.tar
+*.tar.gz
+*.mp4
+*.mov
+*.woff
+*.woff2
+*.ttf
+*.otf
 ```
