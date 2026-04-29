@@ -174,7 +174,7 @@ Utilise **AskUserQuestionTool** — lots de 3 à 7 questions.
 - ✅ Spécifique au projet ET à son pattern
 - ✅ Attends les réponses avant le lot suivant
 
-## Phase S3 : Rédaction de la spec
+## Phase S3 : Rédaction de docs/spec.md
 
 ### Branchement selon DOC_MODE
 
@@ -304,7 +304,7 @@ Si aucune spec trouvée, proposer de lancer Pipeline 1 (Spec) d'abord.
 | **[P2] Moyenne** | Améliore significativement | `## Todo` |
 | **[P3] Faible** | Nice-to-have | `## Backlog` |
 
-## Phase T4 : Génération du backlog
+## Phase T4 : Rédaction Obsidian Kanban plugin
 
 ### Branchement selon DOC_MODE
 
