@@ -23,7 +23,7 @@ paths:
 ./install.sh --with-xavier-hook           # + hook SessionStart Xavier (carte contexte + mini-diff, 0 tokens Claude)
 ./install.sh --with-cli-telemetry         # + hook CLI usage tracking → ./framework/tools/cli-report.sh
 ./install.sh --with-accountability        # + audit trail mutations (Edit/Write/Bash) → .ulk-reports/accountability.jsonl
-./install.sh --with-context-mode          # + Context Mode hook (intercepte outputs >2K tokens → ~/.claude/state/context-mode.sqlite, économie -$8 à -$24/mois sur output tokens)
+./install.sh --with-context-mode          # + Context Mode hook + skill /context-mode (query/list/stats/purge) → ~/.claude/state/context-mode.sqlite, économie -$8 à -$24/mois sur output tokens
 ./install.sh --with-statusline            # + statusline ulk (cwd · modèle · ctx% · P0 Kanban · git hash) → ~/.claude/statusline-command.sh
 ./install.sh --with-logo-generator-skill  # + skill logo-generator (SVG+PNG logos via Gemini API, requiert GEMINI_API_KEY)
 ./install.sh --with-cwb-app-icon          # + skill cwb-app-icon (SnapAI → AppIcon natif iOS/macOS, requiert clé OpenAI)

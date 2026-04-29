@@ -346,13 +346,20 @@ _enable_context_mode() {
     return
   fi
 
-  run mkdir -p "$CLAUDE_DIR/hooks" "$CLAUDE_DIR/state"
+  local skill_src="$SCRIPT_DIR/framework/community-skills/context-mode"
+  local skill_dst="$CLAUDE_DIR/skills/context-mode"
+
+  run mkdir -p "$CLAUDE_DIR/hooks" "$CLAUDE_DIR/state" "$CLAUDE_DIR/skills"
   run cp "$hook_src" "$hook_dst"
   run chmod +x "$hook_dst"
 
+  if [ -d "$skill_src" ]; then
+    run cp -r "$skill_src" "$skill_dst"
+  fi
+
   if [ "$OPT_DRY" = true ]; then
     printf "  ${D}[dry-run] merge context-mode hooks into settings.json${NC}\n" >&2
-    _step_ok "Context Mode" "hook script → ~/.claude/hooks/context-mode.sh"
+    _step_ok "Context Mode" "hook + skill /context-mode → ~/.claude/skills/context-mode/"
     return
   fi
 
@@ -392,7 +399,7 @@ for event, handlers in hooks_data.items():
 settings["hooks"] = existing_hooks
 json.dump(settings, open(settings_path, "w"), indent=2)
 PY
-  _step_ok "Context Mode" "hook installé → DB : ~/.claude/state/context-mode.sqlite"
+  _step_ok "Context Mode" "hook installé → DB : ~/.claude/state/context-mode.sqlite | skill : /context-mode"
 }
 
 _enable_memory_loop() {
