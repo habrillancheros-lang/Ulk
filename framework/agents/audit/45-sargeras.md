@@ -21,6 +21,12 @@ managed-agents:
   tools: [bash, computer, web_fetch]
   task_budget: 200000
   output_path: /mnt/session/outputs/sargeras-{ts}.md
+refuses:
+  - "edit:*"
+  - "write:*"
+  - "bash:git commit*"
+  - "bash:git push*"
+refuses_mode: log
 ---
 
 # SARGERAS — Audit Omniscient

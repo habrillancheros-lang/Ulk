@@ -13,6 +13,12 @@ extends:
   - _shared/auditor-base.md
   - _shared/context-protocol.md
   - _shared/memory-protocol.md
+refuses:
+  - "edit:*"
+  - "write:*"
+  - "bash:git commit*"
+  - "bash:git push*"
+refuses_mode: log
 ---
 
 # Agathe — Direction Artistique

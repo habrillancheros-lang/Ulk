@@ -89,6 +89,7 @@ OPT_CAVEMAN_OUTPUT=false
 OPT_CLI_TELEMETRY=false
 OPT_ACCOUNTABILITY=false
 OPT_CONTEXT_MODE=false
+OPT_REFUSAL_SCOPE=false
 OPT_STATUSLINE=false
 OPT_CWB_APP_ICON=false
 OPT_LOGO_GENERATOR=false
@@ -123,6 +124,7 @@ while [ $# -gt 0 ]; do
     --with-cli-telemetry)        OPT_CLI_TELEMETRY=true ;;
     --with-accountability)       OPT_ACCOUNTABILITY=true ;;
     --with-context-mode)         OPT_CONTEXT_MODE=true ;;
+    --with-refusal-scope)        OPT_REFUSAL_SCOPE=true ;;
     --with-statusline)           OPT_STATUSLINE=true ;;
     --profile)
       shift
@@ -822,6 +824,11 @@ cmd_install() {
   # Context Mode hook (intercept verbose tool outputs > 2K tokens)
   if [ "$OPT_CONTEXT_MODE" = true ]; then
     _enable_context_mode
+  fi
+
+  # Refusal Scope hook (enforce refuses: frontmatter — ULK-241)
+  if [ "$OPT_REFUSAL_SCOPE" = true ]; then
+    _enable_refusal_scope
   fi
 
   # Managed Agents support (ant CLI + generator + environment templates)

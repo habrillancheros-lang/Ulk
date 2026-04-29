@@ -1,0 +1,13 @@
+{
+  "refusal_scope": {
+    "mode": "log",
+    "bypass_env": "ULK_REFUSAL_BYPASS",
+    "log_file": ".ulk-reports/refusal-log.jsonl",
+    "global_refuses": [
+      "bash:git push --force*",
+      "bash:rm -rf /*",
+      "edit:.env",
+      "write:.env"
+    ]
+  }
+}

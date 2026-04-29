@@ -27,6 +27,8 @@ invocation: /ulk:name or "name" or "trigger phrase"
 - `memory: local` — uniquement pour les subagents `.claude/agents/` (persistent memory)
 - `isolation: worktree` — si l'agent doit travailler en worktree isolé (CC 2.1.49+). Bénéfices : contexte propre, pas de pollution main thread, branche dédiée pour review. **Piège** : les rapports écrits en chemin relatif disparaissent à la cleanup du worktree → toujours résoudre `MAIN_REPO=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)` et écrire en absolu. Voir `_shared/worktree-protocol.md`. Agents concernés : vision (05), sargeras (45), ed209 (52), robocop (11)
 - `extends:` — liste des fichiers `_shared/` dont l'agent hérite (convention documentaire, voir ci-dessous)
+- `refuses:` — liste de patterns `outil:glob` interdits, enforced par le hook PreToolUse `--with-refusal-scope` (ULK-241). Ex : `refuses: ["bash:git push --force*", "edit:.env*"]`. Voir `_shared/refusal-scope-protocol.md`.
+- `refuses_mode: log|warn|strict` — surcharge locale du mode global (`.ulk/config.json`). `off` désactive l'enforcement pour cet agent.
 
 ## Convention `extends:` (documentaire)
 

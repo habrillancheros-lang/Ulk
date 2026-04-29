@@ -97,3 +97,5 @@ docs/superpowers/
 
 # Managed Agents — IDs locaux (scopés à la machine, contiennent des IDs Anthropic)
 .ulk/
+# Exception: config projet versionnable (refusal-scope, etc.)
+!.ulk/config.json

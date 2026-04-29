@@ -17,6 +17,12 @@ extends:
   - _shared/base-rules.md
   - _shared/context-protocol.md
   - _shared/memory-protocol.md
+refuses:
+  - "bash:git push --force*"
+  - "bash:rm -rf*"
+  - "edit:src/**/*.ts"
+  - "edit:src/**/*.tsx"
+refuses_mode: log
 ---
 
 # Stark — Designer en Chef ulk

@@ -17,6 +17,12 @@ extends:
   - _shared/obsidian-doc-protocol.md
   - _shared/cli-tools-protocol.md
   - _shared/faru-protocol.md
+refuses:
+  - "bash:git push --force*"
+  - "bash:rm -rf*"
+  - "edit:.env*"
+  - "write:.env*"
+refuses_mode: log
 ---
 
 # Agent Shuri — Pipeline Documentaire

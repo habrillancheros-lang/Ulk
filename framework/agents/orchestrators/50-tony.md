@@ -12,6 +12,12 @@ extends:
   - _shared/stack-detection.md
   - _shared/context-protocol.md
   - _shared/memory-protocol.md
+refuses:
+  - "bash:git push --force*"
+  - "bash:rm -rf*"
+  - "edit:.env*"
+  - "write:.env*"
+refuses_mode: log
 ---
 
 # Tony — Ingénieur en Chef ulk

@@ -1,0 +1,24 @@
+{
+  "_comment": "Refusal Scope hook — enforce agent refuses: frontmatter (ULK-241). Blocks or logs tool calls that match declared refusal patterns.",
+  "_install": "Run ./install.sh --with-refusal-scope to install the hook script and merge this definition into ~/.claude/settings.json.",
+  "_requires": "python3",
+  "_config": ".ulk/config.json (mode: log|warn|strict, global_refuses list)",
+  "_report": "./framework/tools/refusal-report.sh [--agent NAME] [--since YYYY-MM-DD] [--blocked] [--bypassed]",
+  "_override": "ULK_REFUSAL_BYPASS=1 (session) | [BYPASS: reason] prefix (one-shot) | refuses_mode: off in agent frontmatter",
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "_comment": "Enforce refuses: patterns on Bash, Edit, Write, MultiEdit",
+        "matcher": "Bash|Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/refusal-scope.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -16,6 +16,11 @@ extends:
   - _shared/auditor-base.md
   - _shared/simplify-principles.md
   - _shared/worktree-protocol.md
+refuses:
+  - "bash:git push*"
+  - "bash:rm -rf*"
+  - "write:framework/**"
+refuses_mode: log
 ---
 
 # Agent Vision — Audit & Simplification

@@ -424,6 +424,86 @@ PY
   _step_ok "Context Mode" "hook installé → DB : ~/.claude/state/context-mode.sqlite | skill : /context-mode"
 }
 
+_enable_refusal_scope() {
+  local hook_src="$SCRIPT_DIR/framework/tools/hooks/refusal-scope.sh"
+  local hook_dst="$CLAUDE_DIR/hooks/refusal-scope.sh"
+  local hooks_json="$SCRIPT_DIR/.claude/hooks-examples/refusal-scope.json"
+  local settings="$CLAUDE_DIR/settings.json"
+  local config_src="$SCRIPT_DIR/.ulk/config.json"
+
+  if [ ! -f "$hook_src" ]; then
+    _step_warn "Refusal Scope" "tools/hooks/refusal-scope.sh introuvable"
+    return
+  fi
+  if ! command -v python3 >/dev/null 2>&1; then
+    _step_warn "Refusal Scope" "python3 requis — non installé"
+    return
+  fi
+
+  run mkdir -p "$CLAUDE_DIR/hooks" ".ulk" ".ulk-reports"
+  run cp "$hook_src" "$hook_dst"
+  run chmod +x "$hook_dst"
+
+  # Seed .ulk/config.json if absent
+  if [ ! -f "$config_src" ]; then
+    cat > "$config_src" <<'JSON'
+{
+  "refusal_scope": {
+    "mode": "log",
+    "bypass_env": "ULK_REFUSAL_BYPASS",
+    "log_file": ".ulk-reports/refusal-log.jsonl",
+    "global_refuses": [
+      "bash:git push --force*",
+      "bash:rm -rf /*",
+      "edit:.env",
+      "write:.env"
+    ]
+  }
+}
+JSON
+  fi
+
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] merge refusal-scope hook into settings.json${NC}\n" >&2
+    _step_ok "Refusal Scope" "hook + .ulk/config.json (mode: log) — ULK-241"
+    return
+  fi
+
+  _backup_config "$settings"
+  python3 - "$hooks_json" "$settings" <<'PY'
+import json, sys, os
+
+hooks_path, settings_path = sys.argv[1], sys.argv[2]
+hooks_data = json.load(open(hooks_path))["hooks"]
+settings = json.load(open(settings_path)) if os.path.exists(settings_path) else {}
+
+existing_hooks = settings.get("hooks", {})
+for event, handlers in hooks_data.items():
+    if event not in existing_hooks:
+        existing_hooks[event] = []
+    for h in handlers:
+        merged = []
+        for hook in h.get("hooks", []):
+            cmd = hook.get("command", "")
+            exists = any(
+                cmd == hk.get("command", "")
+                for existing_h in existing_hooks[event]
+                for hk in existing_h.get("hooks", [])
+            )
+            if not exists:
+                merged.append(hook)
+        if merged:
+            existing_hooks[event].append({
+                "matcher": h.get("matcher", ""),
+                "hooks": merged
+            })
+
+settings["hooks"] = existing_hooks
+json.dump(settings, open(settings_path, "w"), indent=2)
+PY
+  _step_ok "Refusal Scope" "hook installé (mode: log) | config: .ulk/config.json | rapport: ./framework/tools/refusal-report.sh"
+}
+
 _enable_memory_loop() {
   local src="$SCRIPT_DIR/.claude/hooks-examples/memory-loop.json"
   local settings="$CLAUDE_DIR/settings.json"
