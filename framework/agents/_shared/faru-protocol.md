@@ -1,0 +1,326 @@
+# Faru Protocol — mode kanban git-natif pour specs, todos et bases documentaires
+
+> Adopté le 2026-04-29 — alternative à l'Obsidian Kanban plugin pour les projets
+> qui préfèrent le modèle **un fichier = une carte**.
+> Source : https://github.com/fluado/faru (MIT)
+
+## Principe
+
+**faru** est un kanban git-natif agent-first. Contrairement au format Obsidian
+(un fichier `.md` pour tout le board), faru stocke chaque carte comme un dossier
+dans `backlog/` — lisible dans n'importe quel éditeur, versionné atomiquement,
+dispatchable vers un agent Claude.
+
+Avantages clés face à `docs/todo.md` (Obsidian Kanban) :
+
+| Dimension | Obsidian Kanban (`docs/todo.md`) | faru (`backlog/`) |
+|---|---|---|
+| Granularité | Toutes les cartes dans un seul fichier | Un dossier par carte (diff atomique) |
+| Specs liées | Wikilinks vers `docs/spec/*.md` | `CARD.md` + fichiers satellites dans le dossier |
+| Bases documentaires | `.base` Obsidian (requiert app desktop) | Board faru (CLI + live reload, headless) |
+| Agent dispatch | Manuel (copier-coller la carte) | Natif (`faru dispatch` → driver Antigravity/CDP) |
+| Dojo / kata récurrents | Non supporté | Oui (scheduler cron intégré) |
+| Git | Fichier unique, diffs bruités | Commit par carte (`board: <titre>`) |
+| Live reload | Requiert Obsidian ouvert | OUI (`faru` — serveur local) |
+
+## Quand choisir faru vs Obsidian
+
+```
+Obsidian Kanban (docs/todo.md)  →  projet solo, vault Obsidian existant,
+                                   besoin de wikilinks inter-notes
+
+faru (backlog/)                 →  équipe, beaucoup de cartes spec,
+                                   dispatch agent automatisé,
+                                   kata récurrents (dojo),
+                                   CI headless sans Obsidian
+```
+
+Les deux modes sont **compatibles** dans un même projet. Il est possible de
+maintenir `docs/todo.md` (Obsidian) pour les tâches de session et `backlog/`
+(faru) pour les specs long-courrier et les kata.
+
+## Install
+
+```bash
+npm install -g faru          # installation globale
+# ou
+npx faru                     # usage ponctuel sans install global
+```
+
+**Vérification** : `faru --version`
+
+**Dépendance** : Node.js 18+ · `git` initialisé dans le projet.
+
+## Structure de répertoire
+
+```
+backlog/
+├── 2026-04-29-spec-auth-system/
+│   ├── CARD.md              # carte principale (frontmatter + description)
+│   └── SPEC.md              # spec détaillée (optionnel, lié depuis CARD.md)
+├── 2026-04-29-task-setup-ci/
+│   └── CARD.md
+├── 2026-04-29-kata-daily-audit/
+│   ├── CARD.md              # kata récurrent
+│   └── findings/            # rapports de runs dojo
+│       └── 2026-04-29.md
+└── 2026-04-29-milestone-v2/
+    ├── MILESTONE.md         # affiché en progression auto par faru
+    └── CARD.md
+```
+
+> **Convention de nommage** : `YYYY-MM-DD-TYPE-SLUG/` — le préfixe date donne
+> l'ordre chronologique de création. `TYPE` : `spec` · `task` · `kata` · `milestone`.
+
+## Format `CARD.md`
+
+### Carte todo (tâche)
+
+```markdown
+---
+title: Setup CI avec GitHub Actions
+type: task
+status: todo
+assignee: task-runner
+priority: high
+effort: S
+tags: [ci, devops]
+spec: ""
+created: 2026-04-29
+---
+
+# Setup CI avec GitHub Actions
+
+Configurer le pipeline GitHub Actions pour les tests unitaires + lint.
+
+## Critères de done
+
+- [ ] Workflow `.github/workflows/ci.yml` créé
+- [ ] Tests passent en CI
+- [ ] Badge CI dans README
+```
+
+### Carte spec
+
+```markdown
+---
+title: Spec — Authentification JWT
+type: spec
+status: wip
+assignee: shuri
+priority: high
+effort: L
+tags: [spec, auth, security]
+spec: auth-jwt
+created: 2026-04-29
+---
+
+# Spec — Authentification JWT
+
+> Résumé en 2-3 phrases.
+
+Voir [SPEC.md](./SPEC.md) pour la spec détaillée.
+
+## Statut
+
+- [x] Contexte défini
+- [ ] Architecture décidée
+- [ ] Implémentation démarrée
+```
+
+### Carte kata (dojo — tâche récurrente)
+
+```markdown
+---
+title: Audit quotidien des dépendances
+type: kata
+status: todo
+schedule: "0 8 * * 1-5"     # cron — chaque jour ouvrable à 8h
+assignee: ed209
+tags: [security, deps]
+created: 2026-04-29
+---
+
+# Audit quotidien des dépendances
+
+Lancer `npm audit` et consigner les vulnérabilités nouvelles dans `findings/`.
+```
+
+## Champs frontmatter obligatoires et valeurs
+
+| Champ | Obligatoire | Valeurs |
+|---|---|---|
+| `title` | oui | Texte libre |
+| `type` | oui | `task` · `spec` · `kata` · `milestone` |
+| `status` | oui | `todo` · `wip` · `done` |
+| `created` | oui | `YYYY-MM-DD` |
+| `assignee` | recommandé | Nom de l'agent ou de la personne |
+| `priority` | recommandé | `critical` · `high` · `medium` · `low` |
+| `effort` | recommandé | `XS` · `S` · `M` · `L` · `XL` · `XXL` |
+| `tags` | recommandé | Liste de tags kebab-case |
+| `spec` | si type=spec | Slug de la spec (ex : `auth-jwt`) |
+| `schedule` | si type=kata | Expression cron |
+
+## CLI faru — commandes principales
+
+```bash
+faru                              # démarre le board (localhost:3000, live reload)
+faru new task "Titre de la tâche" # crée une carte task dans backlog/
+faru new spec "Titre de la spec"  # crée une carte spec dans backlog/
+faru new kata "Titre du kata"     # crée une carte kata dans backlog/
+faru dispatch <slug>              # dispatche la carte vers un agent (driver CDP)
+faru dojo                         # liste les kata et leur prochain run
+faru dojo run <slug>              # exécute un kata manuellement
+faru status                       # résumé : todo/wip/done par type
+faru archive <slug>               # marque done + déplace vers backlog/_archive/
+```
+
+**Git auto-commit** : faru auto-commit toutes les 5 secondes quand le board
+est actif, avec le préfixe `board: <titre de la carte>`. Ce comportement est
+désactivable avec `--no-watch`.
+
+## Protocole d'utilisation par les agents
+
+```
+si command -v faru && [ -d backlog ] :
+    → utiliser faru CLI (creation, dispatch, status)
+sinon si [ -d backlog ] :
+    → lire/écrire directement les CARD.md (frontmatter + contenu)
+sinon :
+    → fallback Obsidian Kanban (docs/todo.md) — voir obsidian-doc-protocol.md
+```
+
+### Créer une carte (agent)
+
+```bash
+# Via CLI faru
+faru new task "Refactoriser le routeur" --assignee task-runner --priority high --effort M
+
+# Via fichier direct (si CLI absent)
+mkdir -p "backlog/$(date +%Y-%m-%d)-task-refactoriser-routeur"
+cat > "backlog/$(date +%Y-%m-%d)-task-refactoriser-routeur/CARD.md" <<EOF
+---
+title: Refactoriser le routeur
+type: task
+status: todo
+assignee: task-runner
+priority: high
+effort: M
+tags: [refactor, routing]
+created: $(date +%Y-%m-%d)
+---
+
+# Refactoriser le routeur
+
+Description de la tâche.
+EOF
+git add backlog/ && git commit -m "board: Refactoriser le routeur"
+```
+
+### Mettre à jour le statut (agent)
+
+```bash
+# Passage todo → wip
+sed -i 's/^status: todo/status: wip/' backlog/2026-04-29-task-refactoriser-routeur/CARD.md
+git add backlog/2026-04-29-task-refactoriser-routeur/ && git commit -m "board: wip — Refactoriser le routeur"
+
+# Passage wip → done
+sed -i 's/^status: wip/status: done/' backlog/2026-04-29-task-refactoriser-routeur/CARD.md
+git add backlog/2026-04-29-task-refactoriser-routeur/ && git commit -m "board: done — Refactoriser le routeur"
+```
+
+### Lire le board (agent)
+
+```bash
+# Résumé rapide
+faru status
+
+# Lister toutes les cartes wip
+grep -rl "^status: wip" backlog/*/CARD.md
+
+# Lire une carte
+cat backlog/2026-04-29-spec-auth-system/CARD.md
+```
+
+## Bases documentaires en mode faru
+
+En mode faru, la **base documentaire des specs** est le board lui-même, filtré
+par `type: spec`. Plus besoin de `docs/spec.base` (Obsidian Base).
+
+```bash
+# Vue "specs actives"
+grep -rl "^type: spec" backlog/*/CARD.md \
+  | xargs grep -l "^status: wip\|^status: todo" \
+  | sort
+
+# Vue "specs par priorité"
+faru status --type spec --group priority
+```
+
+Pour une vue riche (tableau, cards, groupBy), utiliser `faru` (board web).
+
+### Mapping ulk → faru
+
+| Concept ulk | Format Obsidian | Format faru |
+|---|---|---|
+| Tâche todo | `- [ ] **[ULK-NNN]** Description` dans `docs/todo.md` | `backlog/YYYY-MM-DD-task-slug/CARD.md` |
+| Spec | `docs/spec.md` ou `docs/spec/<slug>.md` | `backlog/YYYY-MM-DD-spec-slug/CARD.md` + `SPEC.md` |
+| Base documentaire | `docs/spec.base` (Obsidian Base) | Board faru filtré `type: spec` |
+| Colonne kanban | `## In progress` dans `docs/todo.md` | Champ `status: wip` |
+| Tâche récurrente | Absent (hors Obsidian) | `backlog/kata-slug/CARD.md` + `schedule:` cron |
+| Mémoire vault | `docs/_memory/` (lovecraft) | Compatible : `backlog/memory-*/CARD.md` optionnel |
+
+## Activation dans un projet ulk
+
+```bash
+# 1. Initialiser la structure
+mkdir -p backlog
+
+# 2. Créer le fichier .faru (config optionnelle)
+cat > .faru <<EOF
+{
+  "backlog": "backlog",
+  "autoCommit": true,
+  "port": 3000
+}
+EOF
+
+# 3. Ajouter backlog/_archive/ au .gitignore (optionnel)
+echo "backlog/_archive/" >> .gitignore
+
+# 4. Lancer le board
+faru
+```
+
+## Agents impactés
+
+- **Shuri (01)** — mode `spec` → créer/mettre à jour `backlog/<slug>/CARD.md` + `SPEC.md`
+- **Task Runner (04)** — lire/écrire les cartes `type: task` dans `backlog/`
+- **2b3 (08)** — checkpoint : passer les cartes terminées à `status: done`
+- **Bruce (25)** — dashboard : agréger `faru status` dans le rapport de session
+- **Godspeed (00)** — diagnostic : détecter la présence de `backlog/` + valider le format
+- **ED-209 (52)** — kata `type: kata` pour les audits récurrents (dojo)
+- **Gandalf (34)** — surveiller le drift entre `docs/todo.md` (Obsidian) et `backlog/` (faru) si les deux coexistent
+
+## Coexistence avec Obsidian Kanban
+
+Les deux formats peuvent coexister dans le même projet :
+
+```
+docs/
+├── todo.md       ← Obsidian Kanban (session, tâches courtes)
+└── spec.md       ← Obsidian spec (legacy ou référence)
+backlog/
+├── 2026-04-29-spec-auth/   ← faru (specs long-courrier)
+└── 2026-04-29-kata-*/      ← faru (dojo récurrents)
+```
+
+**Règle de séparation recommandée** :
+- `docs/todo.md` → tâches de session (durée < 1 jour, gérées par Task Runner)
+- `backlog/` → specs, milestones, kata récurrents (durée > 1 jour ou récurrents)
+
+## Référence
+
+- Source : https://github.com/fluado/faru (MIT)
+- Protocole complémentaire : `_shared/obsidian-doc-protocol.md` (Obsidian mode)
+- CLI registry : `framework/tools/cli-registry.json` (entry `faru`)
