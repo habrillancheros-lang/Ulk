@@ -108,7 +108,12 @@ grep -n "#A001\|#A11Y-001\|#PERF-001" docs/todo.md
 
 ---
 
-## Règle 2b : Mise à jour incrémentale de docs/todo.md (format Monoboard)
+## Règle 2b : Mise à jour incrémentale de docs/todo.md (format Obsidian Kanban plugin)
+
+> Format canonique depuis 2026-04-29 : voir `_shared/obsidian-doc-protocol.md`.
+> Quand `notesmd-cli` est disponible (`command -v notesmd-cli`), privilégier
+> les commandes CLI (`notesmd-cli print` / `notesmd-cli frontmatter` /
+> `notesmd-cli move`) sur la manipulation Read/Edit/Write directe.
 
 ### Détection du format
 
@@ -116,9 +121,10 @@ Si le frontmatter contient `kanban-plugin: board`, utiliser ce protocole à la p
 
 ```bash
 grep -n "kanban-plugin: board" docs/todo.md
+# ou via la CLI : notesmd-cli print name="docs/todo" | head -5
 ```
 
-### Procédure Monoboard
+### Procédure Obsidian Kanban plugin
 
 ```
 1. Lire docs/todo.md entier

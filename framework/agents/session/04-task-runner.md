@@ -12,6 +12,7 @@ extends:
   - _shared/context-protocol.md
   - _shared/cli-tools-protocol.md
   - _shared/memory-protocol.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Agent Task Runner

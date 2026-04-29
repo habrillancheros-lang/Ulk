@@ -664,7 +664,7 @@ Générer `docs/apple-roadmap-YYYYMMDD.md` en instanciant le template `_shared/i
 
 ### 4.3 - Mise à jour docs/todo.md
 
-Ajouter les tâches #SWIFT-XXX dans `docs/todo.md` (format Monoboard Kanban).
+Ajouter les tâches #SWIFT-XXX dans `docs/todo.md` (format Obsidian Kanban plugin — `kanban-plugin: board`, voir `_shared/obsidian-doc-protocol.md`).
 
 ---
 

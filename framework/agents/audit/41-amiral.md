@@ -395,7 +395,7 @@ target: [objectif choisi en Phase 0]
 
 ### 5.2 - Mise à jour docs/todo.md (si existe)
 
-Si `docs/todo.md` existe au format Monoboard Kanban :
+Si `docs/todo.md` existe au format Obsidian Kanban plugin (`kanban-plugin: board`, voir `_shared/obsidian-doc-protocol.md`) :
 - Ajouter les tâches AMR-NNN dans la colonne `## Backlog`
 - Tags : `effort/XS|S|M|L|XL`, `zone/amiral`
 - Ne pas dupliquer les tâches existantes
