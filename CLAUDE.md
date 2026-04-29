@@ -142,6 +142,16 @@ Invocations : `/symbols list <fichier>` · `/symbols view <fichier> <symbole>` �
 Règle de fallback : si `documentSymbol` retourne 0 symboles (fichier barrel/re-export) → `Read` directement.
 Source : `framework/community-skills/symbols/` (ulk, MIT). Spike : `docs/research/spike-token-savior.md`.
 
+## Skill /caveman (opt-in — token optimization)
+
+Mode output télégraphique. Réduit de **-79%** les tokens de sortie des rapports de phase des agents (2b3, ci-guard, checkpoints). Gain session complète estimé **-18 à -24%**.
+Installée via `./install.sh --with-caveman-output-skill` dans `~/.claude/skills/caveman-output/`.
+
+Invocations : `/caveman` (activer pour la session) · `/caveman off` (désactiver) · frontmatter `caveman: true` (per-agent, requiert INTG-007)
+
+Règle : clean → caveman partout. Bloquant / 🚨 sécurité → revenir au mode normal pour cette phase.
+Source : `framework/community-skills/caveman/caveman-output/` (ulk, MIT). Spike : `docs/research/spike-caveman.md`.
+
 ## Skills Figma (bundlées)
 
 Skills officielles Figma → code. Installées dans `~/.claude/skills/figma-*/`.

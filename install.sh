@@ -85,6 +85,7 @@ OPT_OBSIDIAN=true   # base: kepano obsidian skills bundled by default (5 skills)
 OPT_FIGMA_MCP=false
 OPT_STITCH_MCP=false
 OPT_CAVEMAN=false
+OPT_CAVEMAN_OUTPUT=false
 OPT_CLI_TELEMETRY=false
 OPT_ACCOUNTABILITY=false
 OPT_CONTEXT_MODE=false
@@ -116,6 +117,7 @@ while [ $# -gt 0 ]; do
     --with-managed-agents)       OPT_MANAGED_AGENTS=true ;;
     --with-faru)                 OPT_FARU=true ;;
     --with-caveman-skill)        OPT_CAVEMAN=true ;;
+    --with-caveman-output-skill) OPT_CAVEMAN_OUTPUT=true ;;
     --with-cwb-app-icon)         OPT_CWB_APP_ICON=true ;;
     --with-logo-generator-skill) OPT_LOGO_GENERATOR=true ;;
     --with-cli-telemetry)        OPT_CLI_TELEMETRY=true ;;
@@ -253,6 +255,7 @@ cmd_help() {
   printf "    ${C}--with-logo-generator-skill${NC} Install logo generator (op7418 — Gemini API, requires GEMINI_API_KEY)\n"
   printf "    ${C}--with-faru${NC}              Setup faru (git-native kanban) : crée backlog/ + .faru config + npm install -g faru\n"
   printf "    ${C}--with-caveman-skill${NC}     Install caveman-compress skill (token compression, MIT)\n"
+  printf "    ${C}--with-caveman-output-skill${NC} Install caveman-output skill (/caveman — terse output -79%% tokens)\n"
   printf "    ${C}--with-claude-design-skills${NC} Enable Claude Design export support (beta)\n"
   printf "    ${C}--profile${NC} web|ios|mobile|full  Skill profile (default: full)\n"
   printf "        web=figma only · ios=figma+swift · mobile=figma+swift+flutter · full=all\n"
@@ -760,6 +763,12 @@ cmd_install() {
   # Source: community-skills/caveman/ — MIT licence, crédits Julius Brussee
   if [ "$OPT_CAVEMAN" = true ]; then
     _install_caveman_skill
+  fi
+
+  # Caveman output skill — terse output mode (-79% tokens agent reports)
+  # Source: community-skills/caveman/caveman-output/ — ulk, MIT
+  if [ "$OPT_CAVEMAN_OUTPUT" = true ]; then
+    _install_caveman_output_skill
   fi
 
   # Logo generator skill (op7418) — Gemini API, opt-in (coût API)

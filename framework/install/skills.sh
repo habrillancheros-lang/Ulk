@@ -129,6 +129,17 @@ _install_caveman_skill() {
   _step_ok "caveman-compress" "/caveman-compress — compression CLAUDE.md (-46% tokens attendus)"
 }
 
+_install_caveman_output_skill() {
+  local src="$SCRIPT_DIR/framework/community-skills/caveman/caveman-output"
+  if [ ! -f "${src}/SKILL.md" ]; then
+    _step_warn "caveman-output" "community-skills/caveman/caveman-output/SKILL.md not found"
+    return
+  fi
+  run rm -rf "$SKILLS_DIR/caveman-output"
+  run cp -r "$src" "$SKILLS_DIR/caveman-output"
+  _step_ok "caveman-output" "/caveman — terse output mode (-79% tokens agent reports, ADOPT-CONDITIONAL)"
+}
+
 _install_architecture_diagram_skill() {
   local src="$SCRIPT_DIR/framework/community-skills/architecture-diagram"
   if [ ! -f "${src}/SKILL.md" ]; then
