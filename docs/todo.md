@@ -74,7 +74,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 1 — Tooling (générateur + install)
 
-- [ ] #TOOL-MA-006 [P1] Audit-only mode — `ulk install --audit-only --with-managed-agents` simule sans créer ; output JSON dans `.ulk-reports/ma-audit-<ts>.json` #managed-agents #install #audit #effort-M
+- [x] #TOOL-MA-006 [P1] Audit-only mode — `ulk install --audit-only --with-managed-agents` → `.ulk-reports/ma-audit-<ts>.json` (99 agents détectés, ant CLI check) #managed-agents #install #audit #effort-M <!--done:2026-04-30-->
 - [ ] #TOOL-MA-007 [P1] Helper `ulk ma <agent> <prompt>` — CLI thin wrapper qui charge l'AGENT_ID depuis `ids.json`, crée une session, ouvre stream, affiche output text #managed-agents #cli #effort-M
 - [ ] #TOOL-MA-008 [P2] Golden tests pour le générateur — `framework/tests/managed-agents/<agent>.golden.yaml` ; vérifie que `generate-managed-agents.cjs` produit le YAML attendu ; intégré au CI #managed-agents #tests #effort-M
 

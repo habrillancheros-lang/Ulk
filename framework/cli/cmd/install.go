@@ -1,10 +1,13 @@
 package cmd
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/izo/ulk/internal/installer"
@@ -25,7 +28,8 @@ type installFlags struct {
 	withMemoryLoop  bool
 	withXavier      bool
 	withTelemetry   bool
-	withCWBAppIcon  bool
+	withCWBAppIcon      bool
+	withManagedAgents   bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -56,6 +60,7 @@ func init() {
 	f.Bool("with-xavier-hook", false, "Install Xavier context check hook")
 	f.Bool("with-cli-telemetry", false, "Install CLI usage tracking hook")
 	f.Bool("with-cwb-app-icon", false, "Install cwb-app-icon skill (requires OpenAI key)")
+	f.Bool("with-managed-agents", false, "Install Managed Agents support (ant CLI + YAML generator, Anthropic beta)")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("audit-only", false, "Report what would change, write JSON to .ulk-reports/, no install")
@@ -187,6 +192,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-xavier-hook", &flags.withXavier)
 	boolFlag("with-cli-telemetry", &flags.withTelemetry)
 	boolFlag("with-cwb-app-icon", &flags.withCWBAppIcon)
+	boolFlag("with-managed-agents", &flags.withManagedAgents)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("audit-only", &flags.auditOnly)
@@ -216,6 +222,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("xavier-hook", flags.withXavier)
 	set("cli-telemetry", flags.withTelemetry)
 	set("cwb-app-icon", flags.withCWBAppIcon)
+	set("managed-agents", flags.withManagedAgents)
 }
 
 // applyProfile adjusts module defaults based on --profile.
@@ -307,35 +314,44 @@ func printModules(state *installer.State) {
 	}
 }
 
+type auditModuleEntry struct {
+	Key         string `json:"key"`
+	Description string `json:"description"`
+	Enabled     bool   `json:"enabled"`
+}
+
+type auditManagedAgentsInfo struct {
+	AntCLIAvailable  bool     `json:"antCLIAvailable"`
+	AgentsToGenerate []string `json:"agentsToGenerate"`
+	AgentCount       int      `json:"agentCount"`
+}
+
+type auditReport struct {
+	GeneratedAt   string                  `json:"generatedAt"`
+	Version       string                  `json:"version"`
+	SourceDir     string                  `json:"sourceDir"`
+	ClaudeDir     string                  `json:"claudeDir"`
+	IsFirstRun    bool                    `json:"isFirstRun"`
+	Modules       []auditModuleEntry      `json:"modules"`
+	ManagedAgents *auditManagedAgentsInfo `json:"managedAgents,omitempty"`
+}
+
 // runAuditReport writes a pre-installation audit JSON to .ulk-reports/ without
 // touching ~/.claude. Useful for CI dry-runs and governance checks.
+// When managed-agents module is enabled, writes ma-audit-<ts>.json with agent details.
 func runAuditReport(state *installer.State, sourceDir, claudeDir string, isFirstRun bool) error {
-	type moduleEntry struct {
-		Key         string `json:"key"`
-		Description string `json:"description"`
-		Enabled     bool   `json:"enabled"`
-	}
-	type report struct {
-		GeneratedAt string        `json:"generatedAt"`
-		Version     string        `json:"version"`
-		SourceDir   string        `json:"sourceDir"`
-		ClaudeDir   string        `json:"claudeDir"`
-		IsFirstRun  bool          `json:"isFirstRun"`
-		Modules     []moduleEntry `json:"modules"`
-	}
-
-	modules := make([]moduleEntry, 0, len(installer.All))
+	modules := make([]auditModuleEntry, 0, len(installer.All))
 	enabled := 0
 	for _, m := range installer.All {
 		on := state.Modules[m.Key]
 		if on {
 			enabled++
 		}
-		modules = append(modules, moduleEntry{Key: m.Key, Description: m.Description, Enabled: on})
+		modules = append(modules, auditModuleEntry{Key: m.Key, Description: m.Description, Enabled: on})
 	}
 
 	now := time.Now().UTC()
-	r := report{
+	r := auditReport{
 		GeneratedAt: now.Format(time.RFC3339),
 		Version:     state.Version,
 		SourceDir:   sourceDir,
@@ -344,11 +360,18 @@ func runAuditReport(state *installer.State, sourceDir, claudeDir string, isFirst
 		Modules:     modules,
 	}
 
+	stamp := now.Format("2006-01-02T150405Z")
+	prefix := "audit"
+
+	if state.Modules["managed-agents"] {
+		prefix = "ma-audit"
+		r.ManagedAgents = collectManagedAgentsInfo(sourceDir)
+	}
+
 	if err := os.MkdirAll(".ulk-reports", 0o755); err != nil {
 		return fmt.Errorf("create .ulk-reports: %w", err)
 	}
-	stamp := now.Format("2006-01-02T150405Z")
-	outPath := filepath.Join(".ulk-reports", "audit-"+stamp+".json")
+	outPath := filepath.Join(".ulk-reports", prefix+"-"+stamp+".json")
 	data, err := json.MarshalIndent(r, "", "  ")
 	if err != nil {
 		return fmt.Errorf("marshal report: %w", err)
@@ -362,6 +385,40 @@ func runAuditReport(state *installer.State, sourceDir, claudeDir string, isFirst
 	fmt.Printf("  claude   : %s\n", claudeDir)
 	fmt.Printf("  first run: %v\n", isFirstRun)
 	fmt.Printf("  modules  : %d/%d enabled\n", enabled, len(modules))
+	if r.ManagedAgents != nil {
+		fmt.Printf("  ma agents: %d agents would be generated (ant CLI: %v)\n",
+			r.ManagedAgents.AgentCount, r.ManagedAgents.AntCLIAvailable)
+	}
 	return nil
+}
+
+// collectManagedAgentsInfo runs the generator in dry-run and checks ant CLI availability.
+func collectManagedAgentsInfo(sourceDir string) *auditManagedAgentsInfo {
+	info := &auditManagedAgentsInfo{}
+
+	_, err := exec.LookPath("ant")
+	info.AntCLIAvailable = err == nil
+
+	generatorPath := filepath.Join(sourceDir, "framework", "cheatheet", "generate-managed-agents.cjs")
+	if _, err := os.Stat(generatorPath); err == nil {
+		var buf bytes.Buffer
+		cmd := exec.Command("node", generatorPath, "--dry-run")
+		cmd.Stdout = &buf
+		cmd.Stderr = &buf
+		if err := cmd.Run(); err == nil {
+			for _, line := range strings.Split(buf.String(), "\n") {
+				line = strings.TrimSpace(line)
+				if strings.HasPrefix(line, "[dry]") {
+					agent := strings.TrimSpace(strings.TrimPrefix(line, "[dry]"))
+					if agent != "" {
+						info.AgentsToGenerate = append(info.AgentsToGenerate, agent)
+					}
+				}
+			}
+		}
+	}
+	info.AgentCount = len(info.AgentsToGenerate)
+
+	return info
 }
 

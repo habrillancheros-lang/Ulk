@@ -118,6 +118,14 @@ var All = []Module{
 		Description: "AppIcon natif iOS/macOS via SnapAI (~$0.04, requiert clé OpenAI)",
 		RemoveGlobs: []string{"skills/cwb-app-icon"},
 	},
+	{
+		Key:          "managed-agents",
+		Flag:         "--with-managed-agents",
+		Label:        "Managed Agents",
+		Description:  "ant CLI + YAML generator + env templates (Anthropic beta)",
+		Experimental: true,
+		RemoveGlobs:  []string{"managed-agents"},
+	},
 }
 
 // UlkSkillPrefixes returns the directory prefixes under ~/.claude/skills/ that
