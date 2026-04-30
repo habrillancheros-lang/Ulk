@@ -60,7 +60,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [ ] #ULK-244 [P2] Vault curation — Lovecraft (47) gagne `memory curate` — scoring de pertinence + dédup + aging (>N jours sans usage = archive) ; prolonge `lovecraft memory capture/distribute/surface` existants #agents #memory #effort-M
 - [ ] #ULK-245 [P3] Feedback loop — agent meta-analyse — détecte les patterns d'échec récurrents (commits revertés, robocop appelé après tel agent, accountability journal montre Edit→Edit sur même fichier en boucle) et propose des PR de patch sur les prompts agents concernés ; consomme `accountability.jsonl` (livré PR #104) #agents #ai #effort-XL
 - [ ] #ULK-246 [P3] Roadmap accountability v1.1 — protocole d'attribution agent : chaque orchestrateur logge `{"type":"agent_invoke","agent":"<nom>"}` avant délégation ; permet de répondre "qui a fait quoi" ; spec : `framework/accountability/protocol.md` § Limites connues v1 #accountability #agents #effort-M
-- [ ] #ULK-247 [P2] CI Guard — forcer test.yml hors path filters — workflow distinct ou cron weekly qui exécute `test`/`test-shell`/`test-go` même sans changement de fichier qualifiant ; sinon le drift type "PR #104 surface 9/11 bats rouges" se reproduira ; complémentaire au Sentinel (#ULK-243) #ci #quality #effort-S
+- [x] #ULK-247 [P2] CI Guard — forcer test.yml hors path filters — cron weekly lundi 6h UTC ; `test`/`test-shell`/`test-go` tournent même sans changement qualifiant #ci #quality #effort-S <!--done:2026-04-30-->
 
 ### Epic : Managed Agents Anthropic (intégration cloud)
 

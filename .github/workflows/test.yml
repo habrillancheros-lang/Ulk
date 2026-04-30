@@ -18,6 +18,8 @@ on:
       - 'framework/tests/**'
       - 'framework/cli/**'
       - '.github/workflows/**'
+  schedule:
+    - cron: '0 6 * * 1'  # chaque lundi à 6h UTC — détecte les drifts hors path filters
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
