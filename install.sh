@@ -18,6 +18,7 @@
 #   --with-claude-design-skills Enable Claude Design export support (beta)
 #   --with-managed-agents   Install Managed Agents support (ant CLI + generator + env templates)
 #   --with-caveman-skill    Install caveman-compress (token compression, MIT)
+#   --with-code-graph       Install Code Review Graph MCP (opt-in, ADOPT-CONDITIONAL — Python 3.10+, Tree-sitter)
 #   --with-cloud-clis       Register cloud CLI bundle (aws, gcloud, doctl, render, railway, netlify, rclone)
 #   --with-database-clis    Register database CLI bundle (mycli, litecli, usql, mongosh, prisma, redis-cli)
 #   --with-security-clis    Register security CLI bundle (sops, age, bw, doppler)
@@ -101,6 +102,7 @@ OPT_LOGO_GENERATOR=false
 OPT_KAMI=false
 OPT_MANAGED_AGENTS=false
 OPT_FARU=false
+OPT_CODE_GRAPH=false
 OPT_CLOUD_CLIS=false
 OPT_DATABASE_CLIS=false
 OPT_SECURITY_CLIS=false
@@ -146,6 +148,7 @@ while [ $# -gt 0 ]; do
     --with-refusal-scope)        OPT_REFUSAL_SCOPE=true ;;
     --with-sentinel)             OPT_SENTINEL=true ;;
     --with-statusline)           OPT_STATUSLINE=true ;;
+    --with-code-graph)           OPT_CODE_GRAPH=true ;;
     --with-cloud-clis)           OPT_CLOUD_CLIS=true ;;
     --with-database-clis)        OPT_DATABASE_CLIS=true ;;
     --with-security-clis)        OPT_SECURITY_CLIS=true ;;
@@ -290,6 +293,7 @@ cmd_help() {
   printf "    ${C}--with-faru${NC}              Setup faru (git-native kanban) : crée backlog/ + .faru config + npm install -g faru\n"
   printf "    ${C}--with-caveman-skill${NC}     Install caveman-compress skill (token compression, MIT)\n"
   printf "    ${C}--with-caveman-output-skill${NC} Install caveman-output skill (/caveman — terse output -79%% tokens)\n"
+  printf "    ${C}--with-code-graph${NC}        Install Code Review Graph MCP (ADOPT-CONDITIONAL, Python 3.10+, Tree-sitter)\n"
   printf "    ${C}--with-claude-design-skills${NC} Enable Claude Design export support (beta)\n"
     printf "    ${C}--with-cloud-clis${NC}        Register cloud CLI bundle (aws · gcloud · doctl · render · railway · netlify · rclone)\n"
     printf "    ${C}--with-database-clis${NC}     Register database CLI bundle (mycli · litecli · usql · mongosh · prisma · redis-cli)\n"
@@ -900,6 +904,12 @@ cmd_install() {
     _enable_statusline
   fi
 
+  # Code Review Graph MCP (ADOPT-CONDITIONAL — Python 3.10+, Tree-sitter, SQLite — ULK-213/INTG-012)
+  if [ "$OPT_CODE_GRAPH" = true ]; then
+    _step_ok "Code Review Graph MCP" "pip install code-review-graph && code-review-graph index ."
+    printf "  ${WARN}  Requires Python 3.10+ and Tree-sitter. Run: ${D}pip install code-review-graph && code-review-graph index .${NC}\n"
+  fi
+
   # Write version + source
   run sh -c "printf '%s' '$VERSION' > '$ULK_DIR/.version'"
   run sh -c "printf 'https://github.com/%s' '$REPO' > '$ULK_DIR/.source'"
@@ -933,6 +943,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_CONTEXT_MODE" = true ] && echo "✓|Context Mode|hook installé → ~/.claude/state/context-mode.sqlite" || echo "○|Context Mode|--with-context-mode")"
     tbl="$tbl"$'\n'"$([ "$OPT_MANAGED_AGENTS" = true ] && echo "✓|Managed Agents|agent YAMLs générés → framework/managed-agents/" || echo "○|Managed Agents|--with-managed-agents (beta)")"
     tbl="$tbl"$'\n'"$([ "$OPT_FARU" = true ] && echo "✓|faru|backlog/ · .faru · faru CLI installée" || echo "○|faru|--with-faru (kanban git-natif)")"
+    tbl="$tbl"$'\n'"$([ "$OPT_CODE_GRAPH" = true ] && echo "✓|Code Graph MCP|pip install code-review-graph && code-review-graph index ." || echo "○|Code Graph MCP|--with-code-graph (ADOPT-CONDITIONAL, Python 3.10+)")"
     tbl="$tbl"$'\n'"$([ "$OPT_STATUSLINE" = true ] && echo "✓|Statusline|cwd · modèle · ctx% · P0 · git" || echo "○|Statusline|--with-statusline")"
     tbl="$tbl"$'\n'"$([ "$OPT_CWB_APP_ICON" = true ] && echo "✓|cwb-app-icon|SnapAI → native AppIcon (iOS/macOS)" || echo "○|cwb-app-icon|--with-cwb-app-icon")"
     tbl="$tbl"$'\n'"$([ "$OPT_CLOUD_CLIS" = true ] && echo "✓|Cloud CLIs|aws · gcloud · doctl · render · railway · netlify · rclone" || echo "○|Cloud CLIs|--with-cloud-clis")"
@@ -993,6 +1004,7 @@ cmd_install() {
     [ "$OPT_CONTEXT_MODE" = true ] && printf "  ${OK}  Context Mode    hook installé → ~/.claude/state/context-mode.sqlite\n" || printf "  ${WARN}  Context Mode    ${D}--with-context-mode${NC}\n"
     [ "$OPT_MANAGED_AGENTS" = true ] && printf "  ${OK}  Managed Agents  agent YAMLs → framework/managed-agents/\n" || printf "  ${WARN}  Managed Agents  ${D}--with-managed-agents (beta)${NC}\n"
     [ "$OPT_FARU" = true ] && printf "  ${OK}  faru            backlog/ · .faru · faru CLI\n" || printf "  ${WARN}  faru            ${D}--with-faru (kanban git-natif)${NC}\n"
+    [ "$OPT_CODE_GRAPH" = true ] && printf "  ${OK}  Code Graph MCP  pip install code-review-graph && code-review-graph index .\n" || printf "  ${WARN}  Code Graph MCP  ${D}--with-code-graph (ADOPT-CONDITIONAL, Python 3.10+)${NC}\n"
     [ "$OPT_STATUSLINE" = true ] && printf "  ${OK}  Statusline      ulk statusline installée\n" || printf "  ${WARN}  Statusline      ${D}--with-statusline${NC}\n"
     [ "$OPT_CWB_APP_ICON" = true ] && printf "  ${OK}  cwb-app-icon    SnapAI → native AppIcon (iOS/macOS)\n" || printf "  ${WARN}  cwb-app-icon    ${D}--with-cwb-app-icon${NC}\n"
     [ "$OPT_LOGO_GENERATOR" = true ] && printf "  ${OK}  logo-generator  SVG+PNG logos via Gemini API\n" || printf "  ${WARN}  logo-generator  ${D}--with-logo-generator-skill${NC}\n"

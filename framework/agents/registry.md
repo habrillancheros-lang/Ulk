@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-04-29
+date: 2026-04-30
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**84 agents** — machine-readable: `agents/registry.json`
+**85 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -51,6 +51,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité + greffe de modules entre projets. mode=audit (défa... |
 | `/ulk:astride` | sonnet | 💡define | Astride — consultante en coaching stratégique, dialogue social, analyse de ge... |
 | `/ulk:claude-md-optimizer [split|audit|optimize]` | sonnet | 🔍review | Audite et optimise le CLAUDE.md d'un projet. Trois modes — audit (scoring A-F... |
+| `/ulk:code-graph` | sonnet | 🔍review | Navigateur AST monorepo via Code Review Graph MCP. Réduit de 8× les tokens po... |
 | `/ulk:cutkiller` | sonnet | 🔍review | Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub A... |
 | `/ulk:ed209` | **opus** | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |
 | `/ulk:frodo` | **opus** | 🔍review | Audit générationnel d'un projet tech. Évalue l'adéquation à 5 cohortes (Boome... |

@@ -11,7 +11,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 ### Tooling code / token efficiency
 
 - [x] 🟠 **[ULK-213]** Benchmarker `code-review-graph` — verdict ADOPT-CONDITIONAL : −8.2× moyen (−49× cas optimal monorepo), MCP-native, Python 3.10+ requis, bugs actifs. Spike : `docs/09-research/spike-code-review-graph.md` <!--done:2026-04-30-->
-- [ ] **[ULK-222]** Investiguer [`blader/humanizer`](https://github.com/blader/humanizer) — humaniser code/texte (à creuser)
+- [x] **[ULK-222]** Investiguer [`blader/humanizer`](https://github.com/blader/humanizer) — humaniser code/texte (à creuser). Verdict ADOPT : skill SKILL.md sans prérequis, 6.6k stars, 24 patterns AI writing, v2.5.0. Spike : `docs/09-research/spike-humanizer.md` <!--done:2026-04-30-->
 
 ### Browser automation
 
@@ -20,7 +20,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 ### Claude usage monitoring
 
 - [x] 🟠 **[ULK-215]** Investiguer usage monitors — Gronsten NO-GO (Puppeteer/redondant) · phyryn ADOPT (analytics historiques, stdlib Python, synergie Killbill). Spike : `docs/09-research/spike-claude-usage.md` <!--done:2026-04-30-->
-- [ ] 🟠 **[ULK-223]** Investiguer [`phuryn/claude-usage`](https://github.com/phuryn/claude-usage) — historique par session / jour / semaine, où est passé le spend. Complémentaire à ULK-215 (real-time vs historique)
+- [x] 🟠 **[ULK-223]** Investiguer [`phuryn/claude-usage`](https://github.com/phuryn/claude-usage) — historique par session / jour / semaine, où est passé le spend. Complémentaire à ULK-215 (real-time vs historique). Verdict ADOPT : Python stdlib, dashboard localhost:8080, synergie Killbill (56). Spike : `docs/09-research/spike-phyryn-claude-usage.md` <!--done:2026-04-30-->
 
 ### Hygiène contexte ulk
 
@@ -127,8 +127,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 4 — Intégration P2
 
-- [ ] #INTG-012 [P2] MCP Code Review Graph (optionnel) — flag `--with-code-graph` ; doc d'install Tree-sitter + indexation initiale ; benchmark inclus dans la doc #tokens #mcp #effort-L
-- [ ] #INTG-013 [P2] Agent `code-graph` (numéro 63) — `framework/agents/audit/code-graph.md` ; navigateur AST monorepo ; invocable par sargeras et ed209 pour audits ciblés #tokens #agent #effort-L
+- [x] #INTG-012 [P2] MCP Code Review Graph (optionnel) — flag `--with-code-graph` ; doc d'install Tree-sitter + indexation initiale ; benchmark inclus dans la doc #tokens #mcp #effort-L <!--done:2026-04-30-->
+- [x] #INTG-013 [P2] Agent `code-graph` (numéro 63) — `framework/agents/audit/63-code-graph.md` ; navigateur AST monorepo ; invocable par sargeras et ed209 pour audits ciblés #tokens #agent #effort-L <!--done:2026-04-30-->
 - [x] #INTG-019 [P2] Section spec principale — ajouter référence à `spec-token-optimizers.md` dans `docs/spec.md` § Phase 4 (Maturité & Stabilité) #tokens #docs #effort-XS <!--done:2026-04-30-->
 
 ### Recherche Apple
