@@ -1,0 +1,2 @@
+{"ts": "2026-04-29T18:04:06Z", "agent": "unknown", "tool": "Bash", "target": "git push --force origin main", "pattern": "bash:git push --force*", "mode": "log", "action": "allowed"}
+{"ts": "2026-04-29T18:08:21Z", "agent": "unknown", "tool": "Bash", "target": "git push --force origin main", "check": "refuses", "pattern": "bash:git push --force*", "mode": "log", "action": "allowed"}

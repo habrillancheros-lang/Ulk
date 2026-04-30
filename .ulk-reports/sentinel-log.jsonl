@@ -1,0 +1,4 @@
+{"ts": "2026-04-29T18:26:34Z", "trigger": "pre-push", "command": "git push origin main", "mode": "remind", "cleared": false, "cascade": ["xavier", "ed209"], "action": "blocked"}
+{"ts": "2026-04-29T18:26:37Z", "trigger": "pre-push", "command": "git push origin main", "mode": "remind", "cleared": true, "cascade": ["xavier", "ed209"], "action": "allowed"}
+{"ts": "2026-04-29T18:26:41Z", "trigger": "pre-deploy", "command": "vercel --prod", "mode": "remind", "cleared": false, "cascade": ["killbill", "ed209"], "action": "blocked"}
+{"ts": "2026-04-29T18:26:41Z", "trigger": "bypass", "command": "vercel --prod", "mode": "bypass", "action": "allowed", "reason": "env_bypass"}
