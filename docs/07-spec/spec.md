@@ -770,6 +770,10 @@ Réduire les frictions sur projets non-greenfield et améliorer la portabilité 
 | CI matrix Linux/Windows dans `test.yml` | P2 | S |
 | Schémas JSON rapports structurés (sargeras, ed209) + validation ajv | P2 | M |
 
+#### F — Token Optimizers
+
+Réduire la consommation de tokens Claude sans dégrader la qualité des agents. Voir [[spec-token-optimizers|Token Optimizers — spec détaillée]] pour la roadmap d'optimisation des tokens (spikes, décisions ouvertes, matrice des leviers). Spec consolidée dans § 16 de ce document.
+
 ---
 
 ## 12. TODO priorisée

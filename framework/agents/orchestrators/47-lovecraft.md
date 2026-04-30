@@ -3,7 +3,7 @@ name: lovecraft
 type: custom-command
 description: |
   Super agent documentation Obsidian — orchestre l'analyse, la reconstruction et la maintenance de toute la documentation centrée sur Obsidian comme hub.
-  Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), harmonize (détection d'état + migration + complétion intelligente), requirements (liste outils nécessaires), memory (boucle mémoire automatique : capture/distribute/surface/curate).
+  Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), harmonize (détection d'état + migration + complétion intelligente), requirements (liste outils nécessaires), memory (boucle mémoire automatique : capture/distribute/surface/curate/audit/redact).
   Coordonne shuri (01), strange (16), friday (09), obsidian-vault (39).
   Invoquer quand on démarre un projet Obsidian-first, quand la doc est incomplète ou désorganisée, pour migrer une doc legacy vers la nouvelle structure, pour maintenir le vault à jour, ou pour gérer la boucle de mémoire automatique entre sessions.
 tools: Read, Glob, Grep, Bash, Write, MultiEdit, Task, AskUserQuestionTool
@@ -43,7 +43,7 @@ Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconst
 | **init** | Nouveau projet : génère tout depuis zéro + setup vault | "Nouveau projet doc", "Créer vault" |
 | **harmonize** | Détecte l'état (EMPTY/PARTIAL/DRIFTED/HEALTHY), construit plan de migration, demande confirmation, applique avec backup | "harmonize", "ranger doc", "migrer doc" |
 | **requirements** | Liste tous les outils nécessaires (plugins, MCPs, skills, CLIs) | "Requirements Obsidian", "Liste plugins" |
-| **memory** | Boucle mémoire : `capture` (MEMORY.md → vault), `distribute` (vault → CLAUDE.md), `surface` (résumé), `curate` (nettoyage vault : scoring, dédup, archivage) | "lovecraft memory [capture|distribute|surface|curate]" |
+| **memory** | Boucle mémoire : `capture` (MEMORY.md → vault), `distribute` (vault → CLAUDE.md), `surface` (résumé), `curate` (nettoyage vault : scoring, dédup, archivage), `audit` (historique captures archives), `redact` (purge PII/secret dans archive ou vault entry) | "lovecraft memory [capture|distribute|surface|curate|audit|redact]" |
 
 > **Mode harmonize — workflow complet 8 phases** : `agents/_shared/vault-harmonize.md`
 > **Mode memory — capture/distribute/surface/curate** : `agents/_shared/vault-memory.md`
@@ -245,6 +245,8 @@ lovecraft (47) — Orchestrateur central
 | `lovecraft memory distribute` | docs/_memory/ → CLAUDE.md |
 | `lovecraft memory surface` | Résumé vault (lecture seule) |
 | `lovecraft memory curate [--dry-run] [--threshold-days N]` | Nettoyage vault : scoring pertinence, déduplication, archivage entrées obsolètes |
+| `lovecraft memory audit [--since YYYY-MM-DD] [--verbose]` | Historique des captures — liste archives `.claude/memory-archive/` avec méta-data |
+| `lovecraft memory redact <target> [--dry-run] [--reason "..."]` | Purge PII/secret — `archive:YYYY-MM-DD` ou `vault:<slug>` ; `--dry-run` par défaut |
 | `obsidian doc requirements` | Afficher/générer REQUIREMENTS.md |
 
 ---
@@ -308,6 +310,129 @@ Entrées archivées (ou candidates en dry-run) :
 
 ---
 
+## Mode memory audit
+
+> Invocation : `lovecraft memory audit [--since YYYY-MM-DD] [--verbose]`
+>
+> `--since YYYY-MM-DD` : filtrer les archives à partir de cette date (inclusif).
+> `--verbose` : afficher la liste complète des catégories détectées par archive.
+
+### Phase A1 — Scan
+
+```bash
+ls .claude/memory-archive/MEMORY-*.md 2>/dev/null | sort
+```
+
+Lister tous les fichiers `MEMORY-YYYY-MM-DD.md` présents dans `.claude/memory-archive/`. Si le dossier est absent ou vide : afficher `"Aucune archive trouvée dans .claude/memory-archive/"` et s'arrêter.
+
+Si `--since YYYY-MM-DD` fourni : ne conserver que les archives dont le nom est ≥ à la date donnée (comparaison lexicographique sur le suffixe `YYYY-MM-DD`).
+
+### Phase A2 — Parse
+
+Pour chaque archive listée :
+
+1. **Date** — extraire depuis le nom de fichier (`MEMORY-YYYY-MM-DD.md`).
+2. **Nb entrées** — compter les titres de niveau `###` (chaque entrée = un bloc `### Titre`).
+3. **Catégories** — lister les titres de niveau `##` présents (`## Lessons`, `## Patterns`, `## Mistakes`, `## Insights`, `## Rules`, `## Research`…).
+
+En mode `--verbose` : lister aussi les titres `###` de chaque archive.
+
+### Phase A3 — Report
+
+Afficher un tableau Markdown :
+
+```
+╔══════════════════════════════════════════════╗
+║   MEMORY AUDIT — lovecraft                   ║
+╚══════════════════════════════════════════════╝
+
+| Date       | Archive                                  | Nb entrées | Catégories                  |
+|------------|------------------------------------------|------------|-----------------------------|
+| 2026-04-08 | .claude/memory-archive/MEMORY-2026-04-08.md | 5       | Lessons, Patterns, Mistakes |
+| 2026-04-15 | .claude/memory-archive/MEMORY-2026-04-15.md | 3       | Insights, Rules             |
+…
+
+Total : [N] archives · [N] entrées cumulées
+Période couverte : [date min] → [date max]
+```
+
+---
+
+## Mode memory redact
+
+> Invocation : `lovecraft memory redact <target> [--dry-run] [--reason "..."]`
+>
+> `<target>` : `archive:YYYY-MM-DD` (purge une archive) ou `vault:<slug>` (purge une entrée vault).
+> `--dry-run` : simuler sans modifier (comportement par **défaut** — sécurité).
+> `--reason "..."` : raison de la purge (loguée dans `.ulk-reports/redact-log.jsonl`).
+
+### Phase R1 — Locate
+
+Selon le format de `<target>` :
+
+- **`archive:YYYY-MM-DD`** → chercher `.claude/memory-archive/MEMORY-YYYY-MM-DD.md`
+- **`vault:<slug>`** → chercher `docs/_memory/**/<slug>.md` (glob récursif)
+
+Si le fichier n'est pas trouvé : afficher une erreur explicite et s'arrêter.
+
+### Phase R2 — Backup
+
+Avant toute modification, copier le fichier cible dans `.claude/memory-archive/redacted/` :
+
+```bash
+mkdir -p .claude/memory-archive/redacted/
+cp <fichier_cible> .claude/memory-archive/redacted/<nom_original>
+```
+
+En mode `--dry-run` : annoncer la copie sans l'effectuer.
+
+### Phase R3 — Redact
+
+- **Archive** (`archive:YYYY-MM-DD`) : remplacer **tout le contenu** du fichier par :
+  ```
+  [REDACTED — lovecraft memory redact — YYYY-MM-DD]
+  ```
+- **Vault entry** (`vault:<slug>`) : conserver le **frontmatter YAML intact** (pour ne pas casser les wikilinks), remplacer uniquement le corps Markdown par :
+  ```markdown
+  [REDACTED]
+  ```
+
+En mode `--dry-run` : afficher ce qui serait écrit sans modifier le fichier.
+
+### Phase R4 — Log
+
+Appender une ligne JSON dans `.ulk-reports/redact-log.jsonl` :
+
+```json
+{"timestamp":"2026-04-30T14:22:00Z","target":"archive:2026-04-08","operator":"claude","reason":"PII détecté","dry_run":false}
+```
+
+Champs :
+| Champ | Type | Obligatoire | Description |
+|-------|------|-------------|-------------|
+| `timestamp` | ISO 8601 | ✅ | Heure de l'opération |
+| `target` | string | ✅ | `archive:YYYY-MM-DD` ou `vault:<slug>` |
+| `operator` | `"claude"` \| `"human"` | ✅ | Qui a lancé la redaction |
+| `reason` | string | ⚪ | Raison fournie via `--reason` |
+| `dry_run` | boolean | ✅ | `true` si simulation |
+
+En mode `--dry-run` : logguer quand même avec `"dry_run": true`.
+
+### Rapport de synthèse
+
+```
+╔══════════════════════════════════════════════╗
+║   MEMORY REDACT — lovecraft                  ║
+╚══════════════════════════════════════════════╝
+🎯 Cible    : [target]
+📁 Fichier  : [chemin absolu]
+💾 Backup   : .claude/memory-archive/redacted/[nom]
+✅ Statut   : [REDACTÉ | DRY-RUN — aucune modification]
+📋 Log      : .ulk-reports/redact-log.jsonl
+```
+
+---
+
 ## Règles absolues
 
 1. **Audit avant action** — Analyser l'existant avant de créer ou modifier
@@ -334,4 +459,6 @@ Entrées archivées (ou candidates en dry-run) :
 Pour harmonize     : lire _shared/vault-harmonize.md et suivre ses 8 phases.
 Pour memory        : lire _shared/vault-memory.md et suivre ses sous-commandes.
 Pour memory curate : suivre les phases C1-C5 décrites ci-dessus (Section "Mode memory curate").
+Pour memory audit  : suivre les phases A1-A3 décrites ci-dessus (Section "Mode memory audit").
+Pour memory redact : suivre les phases R1-R4 décrites ci-dessus (Section "Mode memory redact").
 ```

@@ -129,7 +129,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [ ] #INTG-012 [P2] MCP Code Review Graph (optionnel) — flag `--with-code-graph` ; doc d'install Tree-sitter + indexation initiale ; benchmark inclus dans la doc #tokens #mcp #effort-L
 - [ ] #INTG-013 [P2] Agent `code-graph` (numéro 63) — `framework/agents/audit/code-graph.md` ; navigateur AST monorepo ; invocable par sargeras et ed209 pour audits ciblés #tokens #agent #effort-L
-- [ ] #INTG-019 [P2] Section spec principale — ajouter référence à `spec-token-optimizers.md` dans `docs/spec.md` § Phase 4 (Maturité & Stabilité) #tokens #docs #effort-XS
+- [x] #INTG-019 [P2] Section spec principale — ajouter référence à `spec-token-optimizers.md` dans `docs/spec.md` § Phase 4 (Maturité & Stabilité) #tokens #docs #effort-XS <!--done:2026-04-30-->
 
 ### Recherche Apple
 
@@ -144,8 +144,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ### Skills Community (Phase G)
 
-- [ ] #ULK-250 [P2] Intégrer kami (tw93) — skill design system pour documents professionnels générés par IA (One-Pager, Long Doc, Letter, Portfolio, Resume, Slides) ; esthétique parcheminée + accents bleu encre, SVG inline (12 types), multilingue EN/ZH/JA, profil marque via `~/.config/kami/brand.md` ; install opt-in `--with-kami-skill` (`npx skills add tw93/kami -a claude-code -g -y`) ; hooks : Shuri (01) docs pipeline, mdr (61) livrables produit, Tony (50) specs/briefs #skills #community #docs #effort-S
-- [ ] #ULK-251 [P2] Intégrer pomodoro (jakedahn) — skill référence du System Skill Pattern : timer Pomodoro + mémoire persistante SQLite (sessions, analytics, patterns) ; insights productivité cumulatifs (meilleurs créneaux, taux de complétion) ; install via marketplace Claude Code (`/plugin marketplace add jakedahn/pomodoro`) ; démo du pattern CLI + SKILL.md + DB pour toute skill stateful dans ulk ; hooks : 2b3 (08) checkpoint fin de session, Gandalf (34) audit durée/contexte #skills #community #productivity #effort-S
+- [x] #ULK-250 [P2] Intégrer kami (tw93) — skill design system pour documents professionnels générés par IA (One-Pager, Long Doc, Letter, Portfolio, Resume, Slides) ; esthétique parcheminée + accents bleu encre, SVG inline (12 types), multilingue EN/ZH/JA, profil marque via `~/.config/kami/brand.md` ; install opt-in `--with-kami-skill` (`npx skills add tw93/kami -a claude-code -g -y`) ; hooks : Shuri (01) docs pipeline, mdr (61) livrables produit, Tony (50) specs/briefs #skills #community #docs #effort-S <!--done:2026-04-30-->
+- [x] #ULK-251 [P2] Intégrer pomodoro (jakedahn) — skill référence du System Skill Pattern : timer Pomodoro + mémoire persistante SQLite (sessions, analytics, patterns) ; insights productivité cumulatifs (meilleurs créneaux, taux de complétion) ; install via marketplace Claude Code (`/plugin marketplace add jakedahn/pomodoro`) ; démo du pattern CLI + SKILL.md + DB pour toute skill stateful dans ulk ; hooks : 2b3 (08) checkpoint fin de session, Gandalf (34) audit durée/contexte #skills #community #productivity #effort-S <!--done:2026-04-30-->
 
 ## Todo
 

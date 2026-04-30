@@ -905,7 +905,8 @@
       },
       "replaces_mcp": null,
       "required_by": [
-        "all agents (formats non-Markdown : docx/pdf/rst/org/epub/tex/odt)"
+        "all agents (formats non-Markdown : docx/pdf/rst/org/epub/tex/odt)",
+        "--with-doc-clis"
       ],
       "priority": "required",
       "category": "docs",
@@ -2165,6 +2166,729 @@
         "pingme telegram --token $TOKEN --receivers $CHAT_ID --msg 'Deploy OK'",
         "pingme slack --token $TOKEN --channels general --msg 'Build failed'",
         "pingme discord --token $TOKEN --server $SERVER --channel $CHANNEL --msg 'Done'"
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker CLI",
+      "command": "docker",
+      "check": "docker --version",
+      "install": {
+        "macos": "brew install --cask docker",
+        "linux": "curl -fsSL https://get.docker.com | sh",
+        "note": "CLI Docker pour la gestion de conteneurs. Source : https://www.docker.com (Apache 2.0). Activation ulk : ./install.sh --with-container-clis."
+      },
+      "required_by": [
+        "--with-container-clis"
+      ],
+      "priority": "recommended",
+      "category": "container",
+      "examples": [
+        "docker build -t my-app .",
+        "docker run -p 3000:3000 my-app",
+        "docker compose up -d",
+        "docker ps -a"
+      ]
+    },
+    {
+      "id": "kubectl",
+      "name": "kubectl (Kubernetes CLI)",
+      "command": "kubectl",
+      "check": "kubectl version --client",
+      "install": {
+        "macos": "brew install kubectl",
+        "linux": "curl -LO https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl",
+        "note": "CLI Kubernetes officielle. Source : https://kubernetes.io (Apache 2.0). Activation ulk : ./install.sh --with-container-clis."
+      },
+      "required_by": [
+        "--with-container-clis"
+      ],
+      "priority": "recommended",
+      "category": "container",
+      "examples": [
+        "kubectl get pods -A",
+        "kubectl apply -f deployment.yaml",
+        "kubectl logs -f my-pod",
+        "kubectl port-forward svc/my-svc 8080:80"
+      ]
+    },
+    {
+      "id": "helm",
+      "name": "Helm (Kubernetes package manager)",
+      "command": "helm",
+      "check": "helm version",
+      "install": {
+        "macos": "brew install helm",
+        "linux": "curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash",
+        "note": "Gestionnaire de packages Kubernetes. Source : https://helm.sh (Apache 2.0). Activation ulk : ./install.sh --with-container-clis."
+      },
+      "required_by": [
+        "--with-container-clis"
+      ],
+      "priority": "recommended",
+      "category": "container",
+      "examples": [
+        "helm repo add bitnami https://charts.bitnami.com/bitnami",
+        "helm install my-release bitnami/nginx",
+        "helm upgrade my-release bitnami/nginx --set replicaCount=2",
+        "helm list -A"
+      ]
+    },
+    {
+      "id": "k9s",
+      "name": "k9s (Kubernetes TUI)",
+      "command": "k9s",
+      "check": "k9s version",
+      "install": {
+        "macos": "brew install k9s",
+        "linux": "brew install k9s",
+        "note": "Interface TUI pour Kubernetes. Source : https://github.com/derailed/k9s (Apache 2.0). Activation ulk : ./install.sh --with-container-clis."
+      },
+      "required_by": [
+        "--with-container-clis"
+      ],
+      "priority": "recommended",
+      "category": "container",
+      "examples": [
+        "k9s",
+        "k9s --namespace my-ns",
+        "k9s --context my-context"
+      ]
+    },
+    {
+      "id": "lazydocker",
+      "name": "lazydocker",
+      "command": "lazydocker",
+      "check": "lazydocker --version",
+      "install": {
+        "macos": "brew install lazydocker",
+        "linux": "brew install lazydocker",
+        "note": "Interface TUI pour Docker. Source : https://github.com/jesseduffield/lazydocker (MIT). Activation ulk : ./install.sh --with-container-clis."
+      },
+      "required_by": [
+        "--with-container-clis"
+      ],
+      "priority": "recommended",
+      "category": "container",
+      "examples": [
+        "lazydocker",
+        "lazydocker --filter my-app"
+      ]
+    },
+    {
+      "id": "vegeta",
+      "name": "vegeta (HTTP load testing)",
+      "command": "vegeta",
+      "check": "vegeta --version",
+      "install": {
+        "macos": "brew install vegeta",
+        "linux": "brew install vegeta",
+        "note": "Outil de test de charge HTTP. Source : https://github.com/tsenart/vegeta (MIT). Activation ulk : ./install.sh --with-monitoring-clis."
+      },
+      "required_by": [
+        "--with-monitoring-clis"
+      ],
+      "priority": "recommended",
+      "category": "monitoring",
+      "examples": [
+        "echo 'GET https://example.com' | vegeta attack -rate=100 -duration=30s | vegeta report",
+        "vegeta attack -targets=targets.txt -rate=50 -duration=60s | vegeta report -type=json",
+        "echo 'GET https://api.example.com/health' | vegeta attack -duration=10s | vegeta plot > plot.html"
+      ]
+    },
+    {
+      "id": "hyperfine",
+      "name": "hyperfine (benchmarking)",
+      "command": "hyperfine",
+      "check": "hyperfine --version",
+      "install": {
+        "macos": "brew install hyperfine",
+        "linux": "brew install hyperfine",
+        "note": "Outil de benchmarking CLI. Source : https://github.com/sharkdp/hyperfine (MIT). Activation ulk : ./install.sh --with-monitoring-clis."
+      },
+      "required_by": [
+        "--with-monitoring-clis"
+      ],
+      "priority": "recommended",
+      "category": "monitoring",
+      "examples": [
+        "hyperfine 'sleep 0.3'",
+        "hyperfine --warmup 3 'grep -r TODO .'",
+        "hyperfine --export-json results.json 'cmd1' 'cmd2'"
+      ]
+    },
+    {
+      "id": "gping",
+      "name": "gping (graphical ping)",
+      "command": "gping",
+      "check": "gping --version",
+      "install": {
+        "macos": "brew install gping",
+        "linux": "brew install gping",
+        "note": "Ping avec graphe temps réel dans le terminal. Source : https://github.com/orf/gping (MIT). Activation ulk : ./install.sh --with-monitoring-clis."
+      },
+      "required_by": [
+        "--with-monitoring-clis"
+      ],
+      "priority": "recommended",
+      "category": "monitoring",
+      "examples": [
+        "gping google.com",
+        "gping google.com cloudflare.com 1.1.1.1",
+        "gping --cmd 'curl -o /dev/null -s google.com'"
+      ]
+    },
+    {
+      "id": "mtr",
+      "name": "mtr (network diagnostic)",
+      "command": "mtr",
+      "check": "mtr --version",
+      "install": {
+        "macos": "brew install mtr",
+        "linux": "apt install mtr",
+        "note": "Diagnostic réseau combinant ping et traceroute. Source : https://www.bitwizard.nl/mtr/ (GPL-2.0, invoqué en sous-processus). Activation ulk : ./install.sh --with-monitoring-clis."
+      },
+      "required_by": [
+        "--with-monitoring-clis"
+      ],
+      "priority": "recommended",
+      "category": "monitoring",
+      "examples": [
+        "mtr google.com",
+        "mtr --report google.com",
+        "mtr --no-dns --report-cycles 10 8.8.8.8"
+      ]
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama (local LLM runner)",
+      "command": "ollama",
+      "check": "ollama --version",
+      "install": {
+        "macos": "brew install ollama",
+        "linux": "curl -fsSL https://ollama.com/install.sh | sh",
+        "note": "Runner de LLM locaux (Llama, Mistral, Gemma…). Source : https://ollama.com (MIT). Activation ulk : ./install.sh --with-ai-clis. Voir local-llm-protocol.md."
+      },
+      "required_by": [
+        "--with-ai-clis"
+      ],
+      "priority": "optional",
+      "category": "ai",
+      "examples": [
+        "ollama pull gemma3:1b",
+        "ollama run gemma3:1b 'Summarize this text: ...'",
+        "ollama list",
+        "ollama serve   # démarrer le serveur API local"
+      ]
+    },
+    {
+      "id": "apfel",
+      "name": "apfel (Apple Silicon local LLM)",
+      "command": "apfel",
+      "check": "apfel --version",
+      "install": {
+        "macos": "brew install Arthur-Ficial/tap/apfel",
+        "note": "LLM local Apple Silicon (macOS 26+). Délègue les micro-tâches (classification, TODO/secrets, commit message) sans coût API. Source : Arthur-Ficial/tap (MIT). Activation ulk : ./install.sh --with-ai-clis. Voir local-llm-protocol.md."
+      },
+      "required_by": [
+        "--with-ai-clis"
+      ],
+      "priority": "optional",
+      "category": "ai",
+      "examples": [
+        "apfel 'Is this a TODO comment? // FIXME: broken'",
+        "apfel 'Generate a commit message for: added user auth'",
+        "apfel --model fast 'Classify: bug|feature|docs'"
+      ]
+    },
+    {
+      "id": "aider",
+      "name": "aider (AI pair programmer)",
+      "command": "aider",
+      "check": "aider --version",
+      "install": {
+        "global": "pip install aider-chat",
+        "note": "Pair programming IA en CLI (OpenAI, Claude, Gemini…). Source : https://github.com/Aider-AI/aider (Apache 2.0). Activation ulk : ./install.sh --with-ai-clis."
+      },
+      "required_by": [
+        "--with-ai-clis"
+      ],
+      "priority": "optional",
+      "category": "ai",
+      "examples": [
+        "aider --model claude-3-5-sonnet-20241022",
+        "aider src/main.py tests/test_main.py",
+        "aider --no-auto-commits --message 'Add unit tests for auth module'"
+      ]
+    },
+    {
+      "id": "llm",
+      "name": "llm (Simon Willison LLM CLI)",
+      "command": "llm",
+      "check": "llm --version",
+      "install": {
+        "macos": "brew install llm",
+        "global": "pip install llm",
+        "note": "CLI LLM universelle (Claude, GPT, Gemini, modèles locaux). Source : https://github.com/simonw/llm (Apache 2.0). Activation ulk : ./install.sh --with-ai-clis."
+      },
+      "required_by": [
+        "--with-ai-clis"
+      ],
+      "priority": "optional",
+      "category": "ai",
+      "examples": [
+        "llm 'Summarize this text' -m claude-3-5-sonnet",
+        "cat file.py | llm 'Review this code'",
+        "llm logs --json | jq '.[-5:]'"
+      ]
+    },
+    {
+      "id": "mdbook",
+      "name": "mdBook (Rust doc generator)",
+      "command": "mdbook",
+      "check": "mdbook --version",
+      "install": {
+        "cargo": "cargo install mdbook",
+        "macos": "brew install mdbook",
+        "note": "Générateur de documentation Markdown → site statique. Source : https://github.com/rust-lang/mdBook (MPL-2.0). Activation ulk : ./install.sh --with-doc-clis."
+      },
+      "required_by": [
+        "--with-doc-clis"
+      ],
+      "priority": "recommended",
+      "category": "docs",
+      "examples": [
+        "mdbook init my-docs",
+        "mdbook build",
+        "mdbook serve --open",
+        "mdbook test   # teste les exemples de code Rust"
+      ]
+    },
+    {
+      "id": "vale",
+      "name": "vale (prose linter)",
+      "command": "vale",
+      "check": "vale --version",
+      "install": {
+        "macos": "brew install vale",
+        "linux": "brew install vale",
+        "note": "Linter de prose configurable (style, grammaire, terminologie). Source : https://github.com/errata-ai/vale (MIT). Activation ulk : ./install.sh --with-doc-clis."
+      },
+      "required_by": [
+        "--with-doc-clis"
+      ],
+      "priority": "recommended",
+      "category": "docs",
+      "examples": [
+        "vale sync",
+        "vale README.md",
+        "vale --config .vale.ini docs/",
+        "vale --output=JSON docs/ | jq '.[]'"
+      ]
+    },
+    {
+      "id": "markdownlint-cli2",
+      "name": "markdownlint-cli2",
+      "command": "markdownlint-cli2",
+      "check": "markdownlint-cli2 --version",
+      "install": {
+        "global": "npm install -g markdownlint-cli2",
+        "note": "Linter Markdown configurable. Source : https://github.com/DavidAnson/markdownlint-cli2 (MIT). Activation ulk : ./install.sh --with-doc-clis."
+      },
+      "required_by": [
+        "--with-doc-clis"
+      ],
+      "priority": "recommended",
+      "category": "docs",
+      "examples": [
+        "markdownlint-cli2 '**/*.md'",
+        "markdownlint-cli2 --fix docs/",
+        "markdownlint-cli2 --config .markdownlint.json README.md"
+      ]
+    },
+    {
+      "id": "jq",
+      "name": "jq (JSON processor)",
+      "command": "jq",
+      "check": "jq --version",
+      "install": {
+        "macos": "brew install jq",
+        "linux": "apt install jq",
+        "note": "Processeur JSON en ligne de commande. Source : https://jqlang.github.io/jq/ (MIT). Activation ulk : ./install.sh --with-data-clis."
+      },
+      "required_by": [
+        "--with-data-clis"
+      ],
+      "priority": "recommended",
+      "category": "data",
+      "examples": [
+        "cat data.json | jq '.users[] | .name'",
+        "jq -r '.[] | [.id, .name] | @csv' data.json",
+        "curl -s https://api.example.com | jq '.data[]'"
+      ]
+    },
+    {
+      "id": "yq",
+      "name": "yq (YAML/JSON/XML processor)",
+      "command": "yq",
+      "check": "yq --version",
+      "install": {
+        "macos": "brew install yq",
+        "linux": "brew install yq",
+        "note": "Processeur YAML/JSON/XML/CSV en ligne de commande. Source : https://github.com/mikefarah/yq (MIT). Activation ulk : ./install.sh --with-data-clis."
+      },
+      "required_by": [
+        "--with-data-clis"
+      ],
+      "priority": "recommended",
+      "category": "data",
+      "examples": [
+        "yq '.metadata.name' deployment.yaml",
+        "yq -i '.spec.replicas = 3' deployment.yaml",
+        "yq eval-all '. as $item ireduce ({}; . * $item)' a.yaml b.yaml"
+      ]
+    },
+    {
+      "id": "csvkit",
+      "name": "csvkit (CSV toolkit)",
+      "command": "csvstat",
+      "check": "csvstat --version",
+      "install": {
+        "global": "pip install csvkit",
+        "note": "Suite d'outils CLI pour manipuler les CSV. Source : https://github.com/wireservice/csvkit (MIT). Activation ulk : ./install.sh --with-data-clis."
+      },
+      "required_by": [
+        "--with-data-clis"
+      ],
+      "priority": "recommended",
+      "category": "data",
+      "examples": [
+        "csvstat data.csv",
+        "csvcut -c name,email data.csv | csvlook",
+        "csvsql --query 'SELECT * FROM data WHERE age > 30' data.csv",
+        "in2csv data.xlsx | csvlook"
+      ]
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB CLI",
+      "command": "duckdb",
+      "check": "duckdb --version",
+      "install": {
+        "macos": "brew install duckdb",
+        "linux": "brew install duckdb",
+        "note": "Base de données analytique embarquée (OLAP). Source : https://duckdb.org (MIT). Activation ulk : ./install.sh --with-data-clis."
+      },
+      "required_by": [
+        "--with-data-clis"
+      ],
+      "priority": "recommended",
+      "category": "data",
+      "examples": [
+        "duckdb my.db",
+        "duckdb -c \"SELECT * FROM read_csv_auto('data.csv') LIMIT 10\"",
+        "duckdb -c \"SELECT * FROM read_parquet('data.parquet')\"",
+        "duckdb -json -c \"SELECT count(*) FROM 'data.csv'\" | jq"
+      ]
+    },
+    {
+      "id": "visidata",
+      "name": "VisiData (TUI data explorer)",
+      "command": "vd",
+      "check": "vd --version",
+      "install": {
+        "global": "pip install visidata",
+        "note": "Explorateur de données tabulaires interactif dans le terminal. Source : https://www.visidata.org (GPL-3.0, invoqué en sous-processus). Activation ulk : ./install.sh --with-data-clis."
+      },
+      "required_by": [
+        "--with-data-clis"
+      ],
+      "priority": "recommended",
+      "category": "data",
+      "examples": [
+        "vd data.csv",
+        "vd data.json",
+        "vd mydb.sqlite",
+        "curl -s https://api.example.com/data.json | vd -f json"
+      ]
+    },
+    {
+      "id": "imagemagick",
+      "name": "ImageMagick",
+      "command": "magick",
+      "check": "magick --version",
+      "install": {
+        "macos": "brew install imagemagick",
+        "linux": "apt install imagemagick",
+        "note": "Suite de manipulation d'images (resize, convert, composite…). Source : https://imagemagick.org (Apache 2.0). Activation ulk : ./install.sh --with-design-clis."
+      },
+      "required_by": [
+        "--with-design-clis"
+      ],
+      "priority": "optional",
+      "category": "design",
+      "examples": [
+        "magick input.png -resize 512x512 output.png",
+        "magick input.jpg -quality 85 output.webp",
+        "magick *.png -append sprite.png",
+        "magick identify -verbose image.png"
+      ]
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "command": "ffmpeg",
+      "check": "ffmpeg -version",
+      "install": {
+        "macos": "brew install ffmpeg",
+        "linux": "apt install ffmpeg",
+        "note": "Convertisseur et éditeur audio/vidéo universel. Source : https://ffmpeg.org (LGPL 2.1+ / GPL). Activation ulk : ./install.sh --with-design-clis."
+      },
+      "required_by": [
+        "--with-design-clis"
+      ],
+      "priority": "optional",
+      "category": "design",
+      "examples": [
+        "ffmpeg -i input.mp4 -vf scale=1280:720 output.mp4",
+        "ffmpeg -i input.mp4 -an -vcodec libx264 output.mp4",
+        "ffmpeg -i input.mov -vf fps=15,scale=800:-1 output.gif",
+        "ffmpeg -i input.mp4 output.mp3"
+      ]
+    },
+    {
+      "id": "svgo",
+      "name": "SVGO (SVG optimizer)",
+      "command": "svgo",
+      "check": "svgo --version",
+      "install": {
+        "global": "npm install -g svgo",
+        "note": "Optimiseur de fichiers SVG. Source : https://github.com/svg/svgo (MIT). Activation ulk : ./install.sh --with-design-clis."
+      },
+      "required_by": [
+        "--with-design-clis"
+      ],
+      "priority": "optional",
+      "category": "design",
+      "examples": [
+        "svgo icon.svg",
+        "svgo --folder icons/",
+        "svgo --config svgo.config.js input.svg -o output.svg",
+        "svgo --multipass icon.svg"
+      ]
+    },
+    {
+      "id": "sharp-cli",
+      "name": "sharp-cli (image processing)",
+      "command": "sharp",
+      "check": "sharp --version",
+      "install": {
+        "global": "npm install -g sharp-cli",
+        "note": "CLI de traitement d'images haute performance (resize, format, optimize). Source : https://github.com/vseventer/sharp-cli (Apache 2.0). Activation ulk : ./install.sh --with-design-clis."
+      },
+      "required_by": [
+        "--with-design-clis"
+      ],
+      "priority": "optional",
+      "category": "design",
+      "examples": [
+        "sharp -i input.jpg -o output.webp resize 800",
+        "sharp -i input.png -o output.avif",
+        "sharp -i '*.jpg' -o dist/ resize 1200 --quality 85"
+      ]
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform (IaC)",
+      "command": "terraform",
+      "check": "terraform --version",
+      "install": {
+        "macos": "brew install terraform",
+        "linux": "brew install terraform",
+        "note": "Infrastructure as Code (HashiCorp). Source : https://www.terraform.io (BSL 1.1 — non-AGPL, OK pour usage). Activation ulk : ./install.sh --with-devops-clis."
+      },
+      "required_by": [
+        "--with-devops-clis"
+      ],
+      "priority": "recommended",
+      "category": "devops",
+      "examples": [
+        "terraform init",
+        "terraform plan -out=tfplan",
+        "terraform apply tfplan",
+        "terraform destroy"
+      ]
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible",
+      "command": "ansible",
+      "check": "ansible --version",
+      "install": {
+        "global": "pip install ansible",
+        "macos": "brew install ansible",
+        "note": "Outil d'automatisation et de configuration de serveurs. Source : https://www.ansible.com (GPL-3.0, invoqué en sous-processus). Activation ulk : ./install.sh --with-devops-clis."
+      },
+      "required_by": [
+        "--with-devops-clis"
+      ],
+      "priority": "recommended",
+      "category": "devops",
+      "examples": [
+        "ansible-playbook playbook.yml -i inventory.ini",
+        "ansible all -i inventory.ini -m ping",
+        "ansible-galaxy install geerlingguy.docker",
+        "ansible-vault encrypt secrets.yml"
+      ]
+    },
+    {
+      "id": "pulumi",
+      "name": "Pulumi (IaC)",
+      "command": "pulumi",
+      "check": "pulumi version",
+      "install": {
+        "macos": "brew install pulumi",
+        "linux": "curl -fsSL https://get.pulumi.com | sh",
+        "note": "Infrastructure as Code en langages natifs (TypeScript, Python, Go…). Source : https://www.pulumi.com (Apache 2.0). Activation ulk : ./install.sh --with-devops-clis."
+      },
+      "required_by": [
+        "--with-devops-clis"
+      ],
+      "priority": "recommended",
+      "category": "devops",
+      "examples": [
+        "pulumi new typescript",
+        "pulumi up",
+        "pulumi preview",
+        "pulumi stack ls"
+      ]
+    },
+    {
+      "id": "act",
+      "name": "act (GitHub Actions local runner)",
+      "command": "act",
+      "check": "act --version",
+      "install": {
+        "macos": "brew install act",
+        "linux": "brew install act",
+        "note": "Exécuter les GitHub Actions localement via Docker. Source : https://github.com/nektos/act (MIT). Activation ulk : ./install.sh --with-devops-clis."
+      },
+      "required_by": [
+        "--with-devops-clis"
+      ],
+      "priority": "recommended",
+      "category": "devops",
+      "examples": [
+        "act",
+        "act push",
+        "act -j test",
+        "act --list   # afficher les workflows disponibles"
+      ]
+    },
+    {
+      "id": "xcrun",
+      "name": "xcrun (Xcode CLI tools)",
+      "command": "xcrun",
+      "check": "xcrun --version",
+      "install": {
+        "macos": "xcode-select --install",
+        "note": "Outils CLI Xcode (xcrun, xcodebuild, simctl…). Source : Apple (propriétaire, bundled Xcode). Activation ulk : ./install.sh --with-mobile-clis."
+      },
+      "required_by": [
+        "--with-mobile-clis"
+      ],
+      "priority": "optional",
+      "category": "mobile",
+      "examples": [
+        "xcrun simctl list devices",
+        "xcrun simctl boot 'iPhone 16'",
+        "xcrun xcodebuild -scheme MyApp -destination 'platform=iOS Simulator,name=iPhone 16' build",
+        "xcrun notarytool submit app.dmg --keychain-profile AC_PASSWORD"
+      ]
+    },
+    {
+      "id": "bundler",
+      "name": "Bundler (Ruby gem manager)",
+      "command": "bundler",
+      "check": "bundler --version",
+      "install": {
+        "global": "gem install bundler",
+        "note": "Gestionnaire de dépendances Ruby. Source : https://bundler.io (MIT). Activation ulk : ./install.sh --with-mobile-clis."
+      },
+      "required_by": [
+        "--with-mobile-clis"
+      ],
+      "priority": "optional",
+      "category": "mobile",
+      "examples": [
+        "bundle install",
+        "bundle exec fastlane",
+        "bundle update fastlane",
+        "bundle exec pod install"
+      ]
+    },
+    {
+      "id": "fastlane",
+      "name": "Fastlane (mobile CI/CD)",
+      "command": "fastlane",
+      "check": "fastlane --version",
+      "install": {
+        "macos": "brew install fastlane",
+        "global": "gem install fastlane",
+        "note": "Automatisation CI/CD pour iOS et Android. Source : https://fastlane.tools (MIT). Activation ulk : ./install.sh --with-mobile-clis."
+      },
+      "required_by": [
+        "--with-mobile-clis"
+      ],
+      "priority": "optional",
+      "category": "mobile",
+      "examples": [
+        "fastlane init",
+        "fastlane beta",
+        "fastlane release",
+        "fastlane deliver   # upload App Store"
+      ]
+    },
+    {
+      "id": "expo-cli",
+      "name": "Expo CLI",
+      "command": "expo",
+      "check": "expo --version",
+      "install": {
+        "global": "npm install -g expo-cli",
+        "note": "CLI Expo pour React Native. Source : https://expo.dev (MIT). Activation ulk : ./install.sh --with-mobile-clis."
+      },
+      "required_by": [
+        "--with-mobile-clis"
+      ],
+      "priority": "optional",
+      "category": "mobile",
+      "examples": [
+        "expo start",
+        "expo build:ios",
+        "expo publish",
+        "expo install expo-camera"
+      ]
+    },
+    {
+      "id": "eas-cli",
+      "name": "EAS CLI (Expo Application Services)",
+      "command": "eas",
+      "check": "eas --version",
+      "install": {
+        "global": "npm install -g eas-cli",
+        "note": "CLI EAS pour builds et soumissions Expo. Source : https://github.com/expo/eas-cli (MIT). Activation ulk : ./install.sh --with-mobile-clis."
+      },
+      "required_by": [
+        "--with-mobile-clis"
+      ],
+      "priority": "optional",
+      "category": "mobile",
+      "examples": [
+        "eas build --platform ios",
+        "eas submit --platform ios",
+        "eas update --branch main",
+        "eas device:create"
       ]
     }
   ]

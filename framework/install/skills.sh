@@ -174,6 +174,23 @@ _install_hue_skill() {
   _step_ok "Hue" "design language generator (/hue — dominikmartn)"
 }
 
+_install_kami_skill() {
+  if ! command -v npx >/dev/null 2>&1; then
+    _step_warn "kami skill" "npx requis — installer Node.js puis relancer avec --with-kami-skill"
+    return
+  fi
+  if [ "$OPT_DRY" = true ]; then
+    printf "  ${D}[dry-run] npx skills add tw93/kami -a claude-code -g -y${NC}\n" >&2
+    _step_ok "kami skill" "One-Pager, Long Doc, Letter, Portfolio, Resume, Slides (dry-run)"
+    return
+  fi
+  if npx skills add tw93/kami -a claude-code -g -y 2>/dev/null; then
+    _step_ok "kami skill" "kami (tw93) — documents pro (One-Pager, Long Doc, Letter, Portfolio, Resume, Slides)"
+  else
+    _step_warn "kami skill" "échec — réessayez manuellement : npx skills add tw93/kami -a claude-code -g -y"
+  fi
+}
+
 _install_nothing_skills() {
   local n=0
   local nothing_src="$SCRIPT_DIR/framework/community-skills/nothing"

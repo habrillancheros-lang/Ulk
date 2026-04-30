@@ -268,6 +268,8 @@ Mode `memory` avec 4 sous-commandes :
 - `lovecraft memory distribute` → lit `docs/_memory/`, filtre, délègue à `shuri (01) mode=sync`
 - `lovecraft memory surface` → lit `docs/_memory/`, retourne un résumé court (10-20 entrées) pour Godspeed/Bruce
 - `lovecraft memory curate [--dry-run] [--threshold-days N]` → scan vault, scoring pertinence, déduplication (similarité ≥ 0.85), archivage entrées obsolètes (score ≤ 0 + date > N jours, défaut 90) vers `docs/_memory/archive/` ; `--dry-run` par défaut (simulation sans écriture)
+- `lovecraft memory audit [--since YYYY-MM-DD] [--verbose]` → liste les archives `.claude/memory-archive/MEMORY-*.md` avec méta-data (date, nb entrées `###`, catégories `##`) ; tableau Markdown + résumé statistique ; `--since` filtre par date ; `--verbose` ajoute les titres des entrées
+- `lovecraft memory redact <target> [--dry-run] [--reason "..."]` → purge le contenu d'une archive (`archive:YYYY-MM-DD`) ou d'une entrée vault (`vault:<slug>`) pour PII/secret leak ; backup dans `.claude/memory-archive/redacted/` avant modification ; log dans `.ulk-reports/redact-log.jsonl` ; `--dry-run` par défaut (sécurité)
 
 ### `08-2b3` (checkpoint fin de session)
 

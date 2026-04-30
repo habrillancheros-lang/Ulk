@@ -32,6 +32,15 @@ paths:
 ./install.sh --with-managed-agents        # + Managed Agents support : ant CLI (beta) + generate-managed-agents.cjs + env templates → framework/managed-agents/ · IDs → .ulk/managed-agents/ids.json
 ./install.sh --with-faru                  # + mode faru : crée backlog/ + .faru config + installe faru CLI (npm install -g faru) → kanban git-natif agent-first pour specs, todos et kata récurrents (dojo)
 ./install.sh --with-sentinel              # + hook Sentinel (cascade xavier+ed209 pre-push, killbill+ed209 pre-deploy, mode remind par défaut) → ~/.claude/hooks/sentinel.sh · log: .ulk-reports/sentinel-log.jsonl · unlock: touch .ulk/sentinel-cleared
+./install.sh --with-kami-skill             # + skill kami (tw93) — documents pro (One-Pager, Long Doc, Letter, Portfolio, Resume, Slides) ; esthétique parcheminée + accents encre
+./install.sh --with-container-clis        # + bundle container (docker · kubectl · helm · k9s · lazydocker)
+./install.sh --with-monitoring-clis       # + bundle monitoring (vegeta · hyperfine · gping · mtr)
+./install.sh --with-ai-clis              # + bundle AI (ollama · apfel · aider · llm)
+./install.sh --with-doc-clis             # + bundle doc (mdbook · vale · markdownlint-cli2 · pandoc déjà required)
+./install.sh --with-data-clis            # + bundle data (jq · yq · csvkit · duckdb · visidata)
+./install.sh --with-design-clis          # + bundle design (imagemagick · ffmpeg · svgo · sharp-cli)
+./install.sh --with-devops-clis          # + bundle devops (terraform · ansible · pulumi · act)
+./install.sh --with-mobile-clis          # + bundle mobile (xcrun · bundler · fastlane · expo · eas-cli)
 ./install.sh --dry-run                    # Simuler sans modifier
 ```
 
@@ -71,5 +80,12 @@ cwb-app-icon (1, opt-in) : `/cwb-app-icon` — génère AppIcon.appiconset natif
 hue (1, opt-in) : `/hue` — génère un design language complet (design-model.yaml + SKILL.md + tokens + composants + previews HTML) à partir d'une marque, URL, screenshots ou codebase · installé sous `~/.claude/skills/hue/` via `--with-hue-skill`
 logo-generator (1, opt-in) : `/logo-generator` — génère logos SVG+PNG via Google Gemini API (~$0.01-0.05/image, requiert `GEMINI_API_KEY`) · pipeline 5 phases (brief → concepts → SVG → PNG → showcase) · installé sous `~/.claude/skills/logo-generator/` via `--with-logo-generator-skill` · hint d'invocation depuis Stark (58)
 caveman-output (1, opt-in) : `/caveman` — mode output télégraphique ; −79% tokens rapports agents (2b3, ci-guard), −18 à −24% session complète ; règle : clean→caveman, bloquant/🚨→normal ; aucun prérequis — installé sous `~/.claude/skills/caveman-output/` via `--with-caveman-output-skill` · spike : `docs/research/spike-caveman.md`
+kami (1, opt-in) : documents pro générés par IA (One-Pager, Long Doc, Letter, Portfolio, Resume, Slides) ; esthétique parcheminée + accents bleu encre, SVG inline (12 types), multilingue EN/ZH/JA, profil marque via `~/.config/kami/brand.md` — installé via `./install.sh --with-kami-skill` (`npx skills add tw93/kami -a claude-code -g -y`) · hooks : Shuri (01) docs pipeline, mdr (61) livrables produit, Tony (50) specs/briefs
+
+## Skills disponibles via marketplace Claude Code
+
+Ces skills s'installent via le marketplace Claude Code intégré, **pas** via `./install.sh` :
+
+pomodoro (jakedahn) — timer Pomodoro + mémoire persistante SQLite (sessions, analytics, patterns) ; insights productivité cumulatifs (meilleurs créneaux, taux de complétion) ; démo du System Skill Pattern (CLI + SKILL.md + DB) pour toute skill stateful dans ulk · Install : `/plugin marketplace add jakedahn/pomodoro` · hooks : 2b3 (08) checkpoint fin de session, Gandalf (34) audit durée/contexte
 
 Sources : `framework/community-skills/figma/` (Figma Inc., Figma Terms) · `framework/community-skills/swift/` (twostraws + communauté) · `framework/community-skills/flutter/` (Harishwarrior) · `framework/community-skills/nothing/` (dominikmartn, MIT) · `framework/community-skills/hue/` (dominikmartn, MIT) · `framework/community-skills/context-audit/` (Vesely/skills) · `framework/community-skills/cwb-app-icon/` (Code with Beto, MIT — adapté natif par ulk) · `framework/community-skills/architecture-diagram/` (Cocoon-AI, MIT) · `framework/community-skills/logo-generator/` (op7418, MIT) · `framework/community-skills/kepano/` (Steph Ango / kepano, MIT — github.com/kepano/obsidian-skills) · `framework/community-skills/caveman/caveman-output/` (ulk, MIT)

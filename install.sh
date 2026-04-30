@@ -98,12 +98,21 @@ OPT_SENTINEL=false
 OPT_STATUSLINE=false
 OPT_CWB_APP_ICON=false
 OPT_LOGO_GENERATOR=false
+OPT_KAMI=false
 OPT_MANAGED_AGENTS=false
 OPT_FARU=false
 OPT_CLOUD_CLIS=false
 OPT_DATABASE_CLIS=false
 OPT_SECURITY_CLIS=false
 OPT_NOTIF_CLIS=false
+OPT_CONTAINER_CLIS=false
+OPT_MONITORING_CLIS=false
+OPT_AI_CLIS=false
+OPT_DOC_CLIS=false
+OPT_DATA_CLIS=false
+OPT_DESIGN_CLIS=false
+OPT_DEVOPS_CLIS=false
+OPT_MOBILE_CLIS=false
 OPT_DRY=false
 OPT_NO_INTERACTIVE=false
 OPT_WIZARD_DONE=false
@@ -130,6 +139,7 @@ while [ $# -gt 0 ]; do
     --with-caveman-output-skill) OPT_CAVEMAN_OUTPUT=true ;;
     --with-cwb-app-icon)         OPT_CWB_APP_ICON=true ;;
     --with-logo-generator-skill) OPT_LOGO_GENERATOR=true ;;
+    --with-kami-skill)           OPT_KAMI=true ;;
     --with-cli-telemetry)        OPT_CLI_TELEMETRY=true ;;
     --with-accountability)       OPT_ACCOUNTABILITY=true ;;
     --with-context-mode)         OPT_CONTEXT_MODE=true ;;
@@ -140,6 +150,14 @@ while [ $# -gt 0 ]; do
     --with-database-clis)        OPT_DATABASE_CLIS=true ;;
     --with-security-clis)        OPT_SECURITY_CLIS=true ;;
     --with-notif-clis)           OPT_NOTIF_CLIS=true ;;
+    --with-container-clis)       OPT_CONTAINER_CLIS=true ;;
+    --with-monitoring-clis)      OPT_MONITORING_CLIS=true ;;
+    --with-ai-clis)              OPT_AI_CLIS=true ;;
+    --with-doc-clis)             OPT_DOC_CLIS=true ;;
+    --with-data-clis)            OPT_DATA_CLIS=true ;;
+    --with-design-clis)          OPT_DESIGN_CLIS=true ;;
+    --with-devops-clis)          OPT_DEVOPS_CLIS=true ;;
+    --with-mobile-clis)          OPT_MOBILE_CLIS=true ;;
     --profile)
       shift
       case "${1:-full}" in
@@ -277,6 +295,14 @@ cmd_help() {
     printf "    ${C}--with-database-clis${NC}     Register database CLI bundle (mycli · litecli · usql · mongosh · prisma · redis-cli)\n"
     printf "    ${C}--with-security-clis${NC}     Register security CLI bundle (sops · age · bw · doppler)\n"
     printf "    ${C}--with-notif-clis${NC}        Register notification CLI bundle (himalaya · ntfy · slack-cli · terminal-notifier · gcalcli · twilio · pingme)\n"
+    printf "    ${C}--with-container-clis${NC}    Register container CLI bundle (docker · kubectl · helm · k9s · lazydocker)\n"
+    printf "    ${C}--with-monitoring-clis${NC}   Register monitoring CLI bundle (vegeta · hyperfine · gping · mtr)\n"
+    printf "    ${C}--with-ai-clis${NC}           Register AI CLI bundle (ollama · apfel · aider · llm)\n"
+    printf "    ${C}--with-doc-clis${NC}          Register doc CLI bundle (mdbook · vale · markdownlint-cli2 + pandoc already required)\n"
+    printf "    ${C}--with-data-clis${NC}         Register data CLI bundle (jq · yq · csvkit · duckdb · visidata)\n"
+    printf "    ${C}--with-design-clis${NC}       Register design CLI bundle (imagemagick · ffmpeg · svgo · sharp-cli)\n"
+    printf "    ${C}--with-devops-clis${NC}       Register devops CLI bundle (terraform · ansible · pulumi · act)\n"
+    printf "    ${C}--with-mobile-clis${NC}       Register mobile CLI bundle (xcrun · bundler · fastlane · expo · eas-cli)\n"
   printf "    ${C}--profile${NC} web|ios|mobile|full  Skill profile (default: full)\n"
   printf "        web=figma only · ios=figma+swift · mobile=figma+swift+flutter · full=all\n"
   printf "    ${C}--no-interactive${NC}         Force non-interactive mode (skip wizard)\n"
@@ -797,6 +823,12 @@ cmd_install() {
     _install_logo_generator_skill
   fi
 
+  # kami skill (tw73/kami) — documents pro via Claude Code marketplace
+  # One-Pager, Long Doc, Letter, Portfolio, Resume, Slides — esthétique parcheminée + accents encre
+  if [ "$OPT_KAMI" = true ]; then
+    _install_kami_skill
+  fi
+
   # cwb-app-icon skill (Code with Beto) — native Apple adaptation
   # Source: community-skills/cwb-app-icon/ — MIT licence, crédits Beto (codewithbeto.dev)
   if [ "$OPT_CWB_APP_ICON" = true ]; then
@@ -907,6 +939,14 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_DATABASE_CLIS" = true ] && echo "✓|Database CLIs|mycli · litecli · usql · mongosh · prisma · redis-cli" || echo "○|Database CLIs|--with-database-clis")"
     tbl="$tbl"$'\n'"$([ "$OPT_SECURITY_CLIS" = true ] && echo "✓|Security CLIs|sops · age · bw · doppler" || echo "○|Security CLIs|--with-security-clis")"
     tbl="$tbl"$'\n'"$([ "$OPT_NOTIF_CLIS" = true ] && echo "✓|Notif CLIs|himalaya · ntfy · slack-cli · terminal-notifier · gcalcli · twilio · pingme" || echo "○|Notif CLIs|--with-notif-clis")"
+    tbl="$tbl"$'\n'"$([ "$OPT_CONTAINER_CLIS" = true ] && echo "✓|Container CLIs|docker · kubectl · helm · k9s · lazydocker" || echo "○|Container CLIs|--with-container-clis")"
+    tbl="$tbl"$'\n'"$([ "$OPT_MONITORING_CLIS" = true ] && echo "✓|Monitoring CLIs|vegeta · hyperfine · gping · mtr" || echo "○|Monitoring CLIs|--with-monitoring-clis")"
+    tbl="$tbl"$'\n'"$([ "$OPT_AI_CLIS" = true ] && echo "✓|AI CLIs|ollama · apfel · aider · llm" || echo "○|AI CLIs|--with-ai-clis")"
+    tbl="$tbl"$'\n'"$([ "$OPT_DOC_CLIS" = true ] && echo "✓|Doc CLIs|mdbook · vale · markdownlint-cli2" || echo "○|Doc CLIs|--with-doc-clis")"
+    tbl="$tbl"$'\n'"$([ "$OPT_DATA_CLIS" = true ] && echo "✓|Data CLIs|jq · yq · csvkit · duckdb · visidata" || echo "○|Data CLIs|--with-data-clis")"
+    tbl="$tbl"$'\n'"$([ "$OPT_DESIGN_CLIS" = true ] && echo "✓|Design CLIs|imagemagick · ffmpeg · svgo · sharp-cli" || echo "○|Design CLIs|--with-design-clis")"
+    tbl="$tbl"$'\n'"$([ "$OPT_DEVOPS_CLIS" = true ] && echo "✓|DevOps CLIs|terraform · ansible · pulumi · act" || echo "○|DevOps CLIs|--with-devops-clis")"
+    tbl="$tbl"$'\n'"$([ "$OPT_MOBILE_CLIS" = true ] && echo "✓|Mobile CLIs|xcrun · bundler · fastlane · expo · eas-cli" || echo "○|Mobile CLIs|--with-mobile-clis")"
     local _apfel_v="" _ollama_v=""
     _apfel_v="$(command -v apfel >/dev/null 2>&1 && apfel --version 2>/dev/null || true)"
     _ollama_v="$(command -v ollama >/dev/null 2>&1 && ollama --version 2>/dev/null | awk '{print $NF}' || true)"
@@ -960,6 +1000,14 @@ cmd_install() {
     [ "$OPT_DATABASE_CLIS" = true ] && printf "  ${OK}  Database CLIs   mycli · litecli · usql · mongosh · prisma · redis-cli\n" || printf "  ${WARN}  Database CLIs   ${D}--with-database-clis${NC}\n"
     [ "$OPT_SECURITY_CLIS" = true ] && printf "  ${OK}  Security CLIs   sops · age · bw · doppler\n" || printf "  ${WARN}  Security CLIs   ${D}--with-security-clis${NC}\n"
     [ "$OPT_NOTIF_CLIS" = true ] && printf "  ${OK}  Notif CLIs      himalaya · ntfy · slack-cli · terminal-notifier · gcalcli · twilio · pingme\n" || printf "  ${WARN}  Notif CLIs      ${D}--with-notif-clis${NC}\n"
+    [ "$OPT_CONTAINER_CLIS" = true ] && printf "  ${OK}  Container CLIs  docker · kubectl · helm · k9s · lazydocker\n" || printf "  ${WARN}  Container CLIs  ${D}--with-container-clis${NC}\n"
+    [ "$OPT_MONITORING_CLIS" = true ] && printf "  ${OK}  Monitoring CLIs vegeta · hyperfine · gping · mtr\n" || printf "  ${WARN}  Monitoring CLIs ${D}--with-monitoring-clis${NC}\n"
+    [ "$OPT_AI_CLIS" = true ] && printf "  ${OK}  AI CLIs         ollama · apfel · aider · llm\n" || printf "  ${WARN}  AI CLIs         ${D}--with-ai-clis${NC}\n"
+    [ "$OPT_DOC_CLIS" = true ] && printf "  ${OK}  Doc CLIs        mdbook · vale · markdownlint-cli2\n" || printf "  ${WARN}  Doc CLIs        ${D}--with-doc-clis${NC}\n"
+    [ "$OPT_DATA_CLIS" = true ] && printf "  ${OK}  Data CLIs       jq · yq · csvkit · duckdb · visidata\n" || printf "  ${WARN}  Data CLIs       ${D}--with-data-clis${NC}\n"
+    [ "$OPT_DESIGN_CLIS" = true ] && printf "  ${OK}  Design CLIs     imagemagick · ffmpeg · svgo · sharp-cli\n" || printf "  ${WARN}  Design CLIs     ${D}--with-design-clis${NC}\n"
+    [ "$OPT_DEVOPS_CLIS" = true ] && printf "  ${OK}  DevOps CLIs     terraform · ansible · pulumi · act\n" || printf "  ${WARN}  DevOps CLIs     ${D}--with-devops-clis${NC}\n"
+    [ "$OPT_MOBILE_CLIS" = true ] && printf "  ${OK}  Mobile CLIs     xcrun · bundler · fastlane · expo · eas-cli\n" || printf "  ${WARN}  Mobile CLIs     ${D}--with-mobile-clis${NC}\n"
     if command -v apfel >/dev/null 2>&1 || command -v ollama >/dev/null 2>&1; then
       printf "  ${OK}  LLM local       micro-tasks, 0 Claude tokens\n"
     else

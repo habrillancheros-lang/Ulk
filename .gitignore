@@ -99,3 +99,6 @@ docs/superpowers/
 .ulk/
 # Exception: config projet versionnable (refusal-scope, etc.)
 !.ulk/config.json
+
+# Managed Agents — YAML générés (output de generate-managed-agents.cjs, non versionnés)
+framework/managed-agents/**/*.agent.yaml
