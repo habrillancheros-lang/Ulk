@@ -84,8 +84,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 3 — Routines
 
-- [ ] #ROUT-MA-001 [P1] Mode `routine` agent 53 — quand l'agent crée une routine, propose Managed Agents si l'agent cible est dans `framework/managed-agents/` ; sinon fallback Claude Code routine #managed-agents #routines #agent-53 #effort-M
-- [ ] #ROUT-MA-002 [P1] Trigger handlers — Lambda/Vercel function templates : `cron-daily.ts` (appelle `sessions.create`), `webhook-github.ts` (parse event, route vers agent) ; doc dans `framework/agents/_shared/routines-protocol.md` #managed-agents #routines #infra #effort-M
+- [x] #ROUT-MA-001 [P1] Mode `routine` agent 53 — Phase 0.5 détection MA ; propose `ulk ma` si agent dans `managed-agents/orchestrators/` ; fallback CC Routine sinon #managed-agents #routines #agent-53 #effort-M <!--done:2026-04-30-->
+- [x] #ROUT-MA-002 [P1] Trigger handlers — `cron-daily.ts` + `webhook-github.ts` dans `framework/managed-agents/triggers/` ; doc dans `routines-protocol.md` #managed-agents #routines #infra #effort-M <!--done:2026-04-30-->
 - [ ] #ROUT-MA-003 [P2] Migration routines existantes — pour chaque agent porté Phase 2 qui a une routine (sargeras weekly, ed209 monthly, lovecraft daily, 2b3 daily) : remplacer la routine cron locale par un trigger Managed Agents ; rétrocompat via flag `routines.local: true` #managed-agents #routines #migration #effort-L
 - [ ] #ROUT-MA-004 [P3] Bascule vers cloud routines Anthropic natives — si/quand Anthropic propose des routines first-class, déprécier les triggers GitHub Actions ; tracker l'évolution #managed-agents #routines #observe #effort-S
 

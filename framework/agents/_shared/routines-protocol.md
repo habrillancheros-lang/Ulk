@@ -216,6 +216,32 @@ Si absent : utiliser les valeurs par défaut.
 
 ---
 
+## Trigger handlers Managed Agents (ROUT-MA-002)
+
+Pour les agents portés sur Managed Agents (`framework/managed-agents/orchestrators/`), utiliser
+les templates de trigger plutôt que les Routines Claude Code :
+
+| Template | Usage | Déploiement |
+|----------|-------|-------------|
+| `framework/managed-agents/triggers/cron-daily.ts` | Schedule récurrent (cron) | Vercel Cron / AWS Lambda + EventBridge |
+| `framework/managed-agents/triggers/webhook-github.ts` | Événement GitHub (check_run, PR…) | Vercel Function / AWS Lambda + API Gateway |
+
+**Prérequis communs :**
+- `ANTHROPIC_API_KEY` en variable d'environnement
+- `ULK_IDS_JSON` — contenu de `.ulk/managed-agents/ids.json` (JSON ou base64)
+- `GITHUB_WEBHOOK_SECRET` — pour `webhook-github.ts` uniquement
+
+**Copier → adapter → déployer :**
+```bash
+cp framework/managed-agents/triggers/cron-daily.ts api/routines/my-routine.ts
+# Modifier AGENT_NAME, PROMPT, CRON_SCHEDULE
+vercel deploy
+```
+
+Voir `_shared/managed-agents-protocol.md` pour la checklist de portage complète.
+
+---
+
 ## Vérification avant déploiement
 
 ```bash
