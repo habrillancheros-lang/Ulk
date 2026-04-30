@@ -337,6 +337,29 @@ Flux principal :
 Coût estimé : ~X€/mois au démarrage, ~Y€/mois à 10K users
 ```
 
+### Phase 4.3 — Détection Managed Agents (DOC-MA-006)
+
+Évaluer si le projet est candidat aux Managed Agents Anthropic. Compter les critères suivants :
+
+| Critère | Détecté ? |
+|---------|----------|
+| Audits récurrents planifiés (sécurité, code quality, A11y) | oui/non |
+| Durée de tâche estimée > 10 min (audit complet, génération doc) | oui/non |
+| Pas d'accès filesystem local requis pour la tâche principale | oui/non |
+| Équipe > 1 personne OU projet ouvert (OSS) | oui/non |
+
+**Si ≥ 2 critères** : ajouter la section "8. Managed Agents" dans le rapport et afficher le bloc suivant dans la sortie finale :
+
+```
+💡 Managed Agents : ce projet est candidat — [raison concise].
+   Activer via ./install.sh --with-managed-agents
+   Agents pertinents : sargeras (audits) · ed209 (sécurité) · 2b3 (checkpoints)
+```
+
+**Si < 2 critères** : omettre silencieusement — ne pas mentionner les MA dans le rapport.
+
+---
+
 ### Phase 5 : Rapport & Handoff
 
 #### 5.1 — Génération du rapport
@@ -396,7 +419,14 @@ mode: from-scratch
 - Hooks : [recommandations]
 - Plugins : [recommandations]
 
-## 8. Prochaine étape
+## 8. Managed Agents (si applicable)
+> Section générée uniquement si ≥ 2 critères MA détectés (Phase 4.3)
+
+💡 Managed Agents : ce projet est candidat — [raison : ex. audits récurrents + tâches > 10 min].
+   Activer via `./install.sh --with-managed-agents`
+   Agents pertinents : sargeras (audits) · ed209 (sécurité) · 2b3 (checkpoints)
+
+## 9. Prochaine étape
 → Handoff vers Shuri (01) mode=spec pour génération de docs/spec.md
 ```
 

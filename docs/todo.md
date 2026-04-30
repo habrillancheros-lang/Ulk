@@ -26,7 +26,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ### Apple frameworks (déférés à Wails)
 
-- [ ] **[ULK-224]** Lors du spike Wails (ULK-177+), noter dans la spec que le layer Swift peut appeler **Apple Vision** (OCR screenshots Figma/a11y, ~100 LOC wrapper Swift) et **FoundationModels** (modèle 3B on-device, latence ~200ms vs 800ms apfel subprocess) — imports conditionnels macOS 26+. Verdict spike : MAYBE / pas d'intégration CGo côté Go CLI. Source : `docs/09-research/apple-frameworks-spike.md` (APPLE-001 + APPLE-002)
+- [x] **[ULK-224]** Lors du spike Wails (ULK-177+), noter dans la spec que le layer Swift peut appeler **Apple Vision** (OCR screenshots Figma/a11y, ~100 LOC wrapper Swift) et **FoundationModels** (modèle 3B on-device, latence ~200ms vs 800ms apfel subprocess) — imports conditionnels macOS 26+. Verdict spike : MAYBE / pas d'intégration CGo côté Go CLI. Source : `docs/09-research/apple-frameworks-spike.md` (APPLE-001 + APPLE-002) <!--done:2026-04-30-->
 
 ### Audit MCP→CLI (analyse 2026-04-29)
 
@@ -87,7 +87,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [x] #ROUT-MA-001 [P1] Mode `routine` agent 53 — Phase 0.5 détection MA ; propose `ulk ma` si agent dans `managed-agents/orchestrators/` ; fallback CC Routine sinon #managed-agents #routines #agent-53 #effort-M <!--done:2026-04-30-->
 - [x] #ROUT-MA-002 [P1] Trigger handlers — `cron-daily.ts` + `webhook-github.ts` dans `framework/managed-agents/triggers/` ; doc dans `routines-protocol.md` #managed-agents #routines #infra #effort-M <!--done:2026-04-30-->
 - [x] #ROUT-MA-003 [P2] Migration routines existantes — pour chaque agent porté Phase 2 qui a une routine (sargeras weekly, ed209 monthly, lovecraft daily, 2b3 daily) : remplacer la routine cron locale par un trigger Managed Agents ; rétrocompat via flag `routines.local: true` #managed-agents #routines #migration #effort-L <!--done:2026-04-30-->
-- [ ] #ROUT-MA-004 [P3] Bascule vers cloud routines Anthropic natives — si/quand Anthropic propose des routines first-class, déprécier les triggers GitHub Actions ; tracker l'évolution #managed-agents #routines #observe #effort-S
+- [ ] #ROUT-MA-004 [P3] [waiting-on-anthropic] Bascule vers cloud routines Anthropic natives — si/quand Anthropic propose des routines first-class, déprécier les triggers GitHub Actions ; tracker l'évolution #managed-agents #routines #observe #effort-S #deferred
 
 #### Phase 4 — Memory bridge (lovecraft ↔ memory_store)
 
@@ -100,7 +100,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [x] #SKILL-MA-001 [P2] Pipeline upload skills locales → `/v1/skills` — script `framework/tools/upload-skills.sh` ; POST vers Skills API (beta `skills-2025-10-02`) ; capture `skill_id` + `version` dans `.ulk/managed-agents/skills.json` #managed-agents #skills #effort-M <!--done:2026-04-30-->
 - [x] #SKILL-MA-002 [P2] Auto-attach skills aux agents portés — générateur (TOOL-MA-002) ajoute les skills figma/hue/swift correspondantes dans `agent.yaml` `skills:` quand l'agent ulk les invoque #managed-agents #skills #generator #effort-M <!--done:2026-04-30-->
-- [ ] #SKILL-MA-003 [P3] Skills officielles Anthropic — proposer `xlsx`, `docx`, `pptx`, `pdf` aux agents doc (shuri 01, agathe 60, mdr 61) si portés #managed-agents #skills #observe #effort-S
+- [ ] #SKILL-MA-003 [P3] [waiting-on-anthropic] Skills officielles Anthropic — proposer `xlsx`, `docx`, `pptx`, `pdf` aux agents doc (shuri 01, agathe 60, mdr 61) si portés #managed-agents #skills #observe #effort-S #deferred
 
 #### Phase 6 — Distribution & docs
 
@@ -109,7 +109,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [x] #DOC-MA-003 [P2] Diagramme architecture — `framework/managed-agents/_shared/architecture.md` (Mermaid flowchart) : Setup (control plane CLI/YAML) vs Runtime (data plane SDK/SSE) #managed-agents #docs #diagram #effort-S <!--done:2026-04-30-->
 - [x] #DOC-MA-004 [P2] Update `CLAUDE.md` (root) — bloc Managed Agents : agents disponibles + `ulk ma` + trigger handlers + protocole #managed-agents #docs #effort-XS <!--done:2026-04-30-->
 - [x] #DOC-MA-005 [P2] Update `cli-registry.json` — `ant` ajouté (category: ai-platform, optional, required_by: managed-agents) #managed-agents #docs #cli #effort-XS <!--done:2026-04-30-->
-- [ ] #DOC-MA-006 [P3] Onboarding interactif via Tony (50) — Tony détecte si projet candidat à Managed Agents (CI lourde, audits réguliers) et propose `--with-managed-agents` dans le brief stack #managed-agents #docs #onboarding #effort-M
+- [x] #DOC-MA-006 [P3] Onboarding interactif via Tony (50) — Tony détecte si projet candidat à Managed Agents (CI lourde, audits réguliers) et propose `--with-managed-agents` dans le brief stack #managed-agents #docs #onboarding #effort-M <!--done:2026-04-30-->
 
 ### Epic : Token Optimizers (analyse 2026-04-26)
 
@@ -123,7 +123,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 #### Phase 1 — Spikes (validation des gains annoncés)
 
 - [ ] #SPIKE-005 [P2] Spike Code Review Graph (2.3) — indexer monorepo ulk avec Tree-sitter ; mesurer tokens sargeras avant/après ; comparer avec Token Savior #tokens #spike #effort-L
-- [ ] #SPIKE-007 [P3] Bench Claude Token Optimizer (2.5) vs claude-md-improver — appliquer aux mêmes 3 CLAUDE.md ; valider décision reject ou réviser #tokens #spike #effort-S
+- [x] #SPIKE-007 [P3] Bench Claude Token Optimizer (2.5) vs claude-md-improver — appliquer aux mêmes 3 CLAUDE.md ; valider décision reject ou réviser #tokens #spike #effort-S <!--done:2026-04-30-->
 
 #### Phase 4 — Intégration P2
 

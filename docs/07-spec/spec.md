@@ -1435,6 +1435,9 @@ Supprimé en v4.4.0 (un cycle après le freeze).
 
 **Stack** : Wails v2 (Go + frontend Svelte dans NSApp). Même module `internal/` que le CLI.
 
+> [!NOTE] Apple frameworks (macOS 26+)
+> Lors du spike Wails, envisager d'intégrer : **Apple Vision** (OCR screenshots Figma/a11y, ~100 LOC Swift wrapper) et **FoundationModels** (modèle 3B on-device, ~200ms vs 800ms apfel subprocess, imports conditionnels macOS 26+). Source : `docs/09-research/apple-frameworks-spike.md`. Verdict actuel : MAYBE.
+
 **Distribution** : Homebrew Cask dans le même tap `izo/homebrew-tap`.
 
 **Vues** :
