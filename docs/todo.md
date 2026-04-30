@@ -69,7 +69,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 0 — Spike (validation avant industrialisation)
 
-- [ ] #SPIKE-MA-003 [P1] Test custom tool host-side (Pattern 9) — POC agent qui appelle `gh pr create` via custom tool côté orchestrateur Node ; valider que le secret reste host-side ; livrable : `docs/research/spike-managed-agents-custom-tool.md` #managed-agents #spike #security #effort-M
+- [x] #SPIKE-MA-003 [P1] Test custom tool host-side (Pattern 9) — verdict ADOPT ; secrets host-side validés, execFileSync sans shell ; `docs/research/spike-managed-agents-custom-tool.md` #managed-agents #spike #security #effort-M <!--done:2026-04-30-->
 - [ ] #SPIKE-MA-004 [P2] Bench coût Sonnet 4.6 vs Opus 4.7 sur `sargeras` — même prompt, même repo, mesurer `usage` SSE ; décider modèle par défaut ; livrable : `docs/research/spike-managed-agents-models.md` #managed-agents #spike #cost #effort-M
 
 #### Phase 1 — Tooling (générateur + install)
