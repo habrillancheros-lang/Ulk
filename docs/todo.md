@@ -44,7 +44,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [x] #ULK-236 [P2] Bundle `--with-database-clis` — `mycli`, `litecli`, `usql`, `mongosh`, `prisma`, `redis-cli` au registry (iredis exclu AGPL) + flag install.sh #cli-first #registry #install #effort-M <!--done:2026-04-30-->
 - [x] #ULK-237 [P2] Bundle `--with-security-clis` — `sops`, `age`, `bw`, `doppler` au registry (trufflehog exclu AGPL) + flag install.sh #cli-first #registry #install #security #effort-M <!--done:2026-04-30-->
 - [x] #ULK-238 [P2] Bundle `--with-notif-clis` — `himalaya`, `gcalcli`, `twilio-cli`, `ntfy`, `pingme`, `slack-cli`, `terminal-notifier` au registry + flag install.sh #cli-first #registry #install #effort-M <!--done:2026-04-30-->
-- [ ] #ULK-239 [P2] Bundles `--with-{container,monitoring,ai,doc,data,design,devops,mobile}-clis` — déclinaisons restantes selon `spec.md` § 5.5.4 ; au total ~40-50 CLIs supplémentaires `recommended` ; chaque bundle doit avoir un agent consommateur identifié dans le `required_by` du registry ; mettre à jour `.claude/rules/install-reference.md` #cli-first #registry #install #effort-L
+- [x] #ULK-239 [P2] 8 bundles CLI restants — container/monitoring/ai/doc/data/design/devops/mobile — 34 CLIs registry + flags install.sh + install-reference.md #cli-first #registry #install #effort-L <!--done:2026-04-30-->
 
 #### Documentation et protocoles
 
@@ -93,20 +93,20 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [ ] #MEM-MA-001 [P1] `lovecraft memory sync` — nouvelle commande qui pousse `docs/_memory/<category>/` vers le memory_store du workspace ; gère conflits via `precondition: content_sha256` ; logs dans `.ulk-reports/memory-sync-<ts>.json` #managed-agents #memory #lovecraft #effort-M
 - [ ] #MEM-MA-002 [P1] `lovecraft memory pull` — symétrique : tire le contenu du memory_store vers `docs/_memory/` ; détecte conflits ; PR auto si écart > N fichiers #managed-agents #memory #effort-M
-- [ ] #MEM-MA-003 [P2] Audit + redact UI — `lovecraft memory audit` liste les memory_versions récentes ; `lovecraft memory redact <version_id>` pour purger contenu d'une version (PII, secret leak) #managed-agents #memory #audit #effort-M
+- [x] #MEM-MA-003 [P2] Lovecraft `memory audit` + `memory redact` — audit archives .claude/memory-archive/, redact avec backup + log JSONL, --dry-run par défaut #managed-agents #memory #audit #effort-M <!--done:2026-04-30-->
 - [x] #MEM-MA-004 [P2] Règles rédaction `memory_store` dans `memory-protocol.md` § 8 — description = prompt pour Claude, patterns + anti-patterns #managed-agents #memory #docs #effort-S <!--done:2026-04-30-->
 
 #### Phase 5 — Skills upload
 
-- [ ] #SKILL-MA-001 [P2] Pipeline upload skills locales → `/v1/skills` — script `framework/tools/upload-skills.sh` ; POST vers Skills API (beta `skills-2025-10-02`) ; capture `skill_id` + `version` dans `.ulk/managed-agents/skills.json` #managed-agents #skills #effort-M
-- [ ] #SKILL-MA-002 [P2] Auto-attach skills aux agents portés — générateur (TOOL-MA-002) ajoute les skills figma/hue/swift correspondantes dans `agent.yaml` `skills:` quand l'agent ulk les invoque #managed-agents #skills #generator #effort-M
+- [x] #SKILL-MA-001 [P2] Pipeline upload skills locales → `/v1/skills` — script `framework/tools/upload-skills.sh` ; POST vers Skills API (beta `skills-2025-10-02`) ; capture `skill_id` + `version` dans `.ulk/managed-agents/skills.json` #managed-agents #skills #effort-M <!--done:2026-04-30-->
+- [x] #SKILL-MA-002 [P2] Auto-attach skills aux agents portés — générateur (TOOL-MA-002) ajoute les skills figma/hue/swift correspondantes dans `agent.yaml` `skills:` quand l'agent ulk les invoque #managed-agents #skills #generator #effort-M <!--done:2026-04-30-->
 - [ ] #SKILL-MA-003 [P3] Skills officielles Anthropic — proposer `xlsx`, `docx`, `pptx`, `pdf` aux agents doc (shuri 01, agathe 60, mdr 61) si portés #managed-agents #skills #observe #effort-S
 
 #### Phase 6 — Distribution & docs
 
 - [ ] #DOC-MA-001 [P1] Guide utilisateur `docs/guides/managed-agents.md` — getting started (install + premier agent), liste des agents disponibles en MA, modèle de coût, FAQ #managed-agents #docs #effort-M
 - [ ] #DOC-MA-002 [P1] Section dans `docs/spec.md` § 4.x — référence vers `spec-managed-agents.md`, statut d'avancement, agents portés #managed-agents #docs #effort-S
-- [ ] #DOC-MA-003 [P2] Diagramme architecture — `framework/managed-agents/_shared/architecture.svg` (via `/architecture-diagram` skill) : Setup (control plane CLI/YAML) vs Runtime (data plane SDK/SSE) #managed-agents #docs #diagram #effort-S
+- [x] #DOC-MA-003 [P2] Diagramme architecture — `framework/managed-agents/_shared/architecture.md` (Mermaid flowchart) : Setup (control plane CLI/YAML) vs Runtime (data plane SDK/SSE) #managed-agents #docs #diagram #effort-S <!--done:2026-04-30-->
 - [x] #DOC-MA-004 [P2] Update `CLAUDE.md` (root) — bloc Managed Agents : agents disponibles + `ulk ma` + trigger handlers + protocole #managed-agents #docs #effort-XS <!--done:2026-04-30-->
 - [x] #DOC-MA-005 [P2] Update `cli-registry.json` — `ant` ajouté (category: ai-platform, optional, required_by: managed-agents) #managed-agents #docs #cli #effort-XS <!--done:2026-04-30-->
 - [ ] #DOC-MA-006 [P3] Onboarding interactif via Tony (50) — Tony détecte si projet candidat à Managed Agents (CI lourde, audits réguliers) et propose `--with-managed-agents` dans le brief stack #managed-agents #docs #onboarding #effort-M

@@ -19,9 +19,10 @@
 const fs   = require('fs');
 const path = require('path');
 
-const AGENTS_DIR = path.join(__dirname, '..', 'agents');
-const OUT_DIR    = path.join(__dirname, '..', 'managed-agents');
-const SKIP_DIRS  = new Set(['_shared', 'blueprints', 'bundles']);
+const AGENTS_DIR  = path.join(__dirname, '..', 'agents');
+const OUT_DIR     = path.join(__dirname, '..', 'managed-agents');
+const SKIP_DIRS   = new Set(['_shared', 'blueprints', 'bundles']);
+const SKILLS_JSON = path.join(__dirname, '..', '..', '.ulk', 'managed-agents', 'skills.json');
 
 const DRY_RUN     = process.argv.includes('--dry-run');
 const AGENT_FILTER = (() => {
@@ -115,7 +116,18 @@ function toYaml(obj, indent = 0) {
   for (const [k, v] of Object.entries(obj)) {
     if (Array.isArray(v)) {
       out += `${pad}${k}:\n`;
-      for (const item of v) out += `${pad}  - ${item}\n`;
+      for (const item of v) {
+        if (item !== null && typeof item === 'object') {
+          // First key gets the list marker, rest are indented under it
+          const entries = Object.entries(item);
+          if (entries.length === 0) continue;
+          const [[fk, fv], ...rest] = entries;
+          out += `${pad}  - ${fk}: ${fv}\n`;
+          for (const [rk, rv] of rest) out += `${pad}    ${rk}: ${rv}\n`;
+        } else {
+          out += `${pad}  - ${item}\n`;
+        }
+      }
     } else if (v !== null && typeof v === 'object') {
       out += `${pad}${k}:\n${toYaml(v, indent + 2)}`;
     } else if (String(v).includes('\n')) {
@@ -126,6 +138,80 @@ function toYaml(obj, indent = 0) {
     }
   }
   return out;
+}
+
+// ─── Skills support ──────────────────────────────────────────────────────────
+
+/**
+ * Load .ulk/managed-agents/skills.json.
+ * Returns {} (empty map) if the file does not exist — skills are optional.
+ * Shape: { "skill-name": { "skill_id": "sk-...", "version": "1.0.0" }, ... }
+ */
+function loadSkillIds() {
+  try {
+    if (fs.existsSync(SKILLS_JSON)) {
+      const raw = JSON.parse(fs.readFileSync(SKILLS_JSON, 'utf8'));
+      return raw.skills ?? {};
+    }
+  } catch (_) { /* ignore — skills are optional */ }
+  return {};
+}
+
+/**
+ * Skill prefix → canonical skill name mapping.
+ * Keys are the slash-command prefixes to detect in agent markdown.
+ */
+const SKILL_PREFIXES = [
+  { prefix: '/figma-implement-design',       skill: 'figma-implement-design' },
+  { prefix: '/figma-create-design-system',   skill: 'figma-create-design-system-rules' },
+  { prefix: '/figma-code-connect',           skill: 'figma-code-connect' },
+  { prefix: '/figma-generate-library',       skill: 'figma-generate-library' },
+  { prefix: '/figma-generate-design',        skill: 'figma-generate-design' },
+  { prefix: '/figma-create-new-file',        skill: 'figma-create-new-file' },
+  { prefix: '/figma-use',                    skill: 'figma-use' },
+  { prefix: '/figma-',                       skill: null },  // generic figma catch-all (no specific skill)
+  { prefix: '/hue',                          skill: 'hue' },
+  { prefix: '/swift-swiftui',                skill: 'swift-swiftui-pro' },
+  { prefix: '/swift-swiftdata',              skill: 'swift-swiftdata-pro' },
+  { prefix: '/swift-concurrency',            skill: 'swift-swift-concurrency-pro' },
+  { prefix: '/swift-testing',                skill: 'swift-swift-testing-pro' },
+  { prefix: '/swift-architecture',           skill: 'swift-swift-architecture' },
+  { prefix: '/swift-security',               skill: 'swift-swift-security' },
+  { prefix: '/swift-',                       skill: null },  // generic swift catch-all
+  { prefix: '/symbols',                      skill: 'symbols' },
+  { prefix: '/caveman',                      skill: 'caveman-output' },
+  { prefix: '/context-audit',                skill: 'context-audit' },
+  { prefix: '/architecture-diagram',         skill: 'architecture-diagram' },
+  { prefix: '/kepano-defuddle',              skill: 'kepano-defuddle' },
+  { prefix: '/kepano-obsidian-bases',        skill: 'kepano-obsidian-bases' },
+  { prefix: '/kepano-obsidian-cli',          skill: 'kepano-obsidian-cli' },
+  { prefix: '/kepano-obsidian-markdown',     skill: 'kepano-obsidian-markdown' },
+  { prefix: '/kepano-json-canvas',           skill: 'kepano-json-canvas' },
+  { prefix: '/kepano-',                      skill: null },  // generic kepano catch-all
+  { prefix: '/defuddle',                     skill: 'kepano-defuddle' },
+];
+
+/**
+ * Parse agent markdown content and return the list of skill names invoked.
+ * Detects patterns like `/figma-implement-design`, `/hue`, `/symbols`, etc.
+ * Returns an array of canonical skill names (deduplicated, no nulls).
+ *
+ * @param {string} content — full agent .md file content
+ * @returns {string[]}
+ */
+function detectSkills(content) {
+  const found = new Set();
+
+  for (const { prefix, skill } of SKILL_PREFIXES) {
+    // Match the prefix at word boundary: slash + prefix word chars, not part of a longer URL
+    // Use a simple includes check — the prefix starts with '/' which is distinctive enough
+    const re = new RegExp(prefix.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&') + '[\\s\\`\\(\\[\\n]', 'g');
+    if (re.test(content) && skill !== null) {
+      found.add(skill);
+    }
+  }
+
+  return [...found];
 }
 
 // ─── File collector ───────────────────────────────────────────────────────────
@@ -146,7 +232,7 @@ function collectAgentFiles(dir, category = '') {
 
 // ─── Generate .agent.yaml for one agent ──────────────────────────────────────
 
-function generateAgentYaml(file) {
+function generateAgentYaml(file, skillIds) {
   const content    = fs.readFileSync(file.full, 'utf8');
   const { fm, body } = parseFrontmatter(content);
 
@@ -181,19 +267,34 @@ function generateAgentYaml(file) {
     yaml.task_budget = { type: 'tokens', total: parseInt(overrides['task_budget'], 10) };
   }
 
+  // Auto-attach skills detected in agent content
+  const detectedSkills = detectSkills(content);
+  if (detectedSkills.length > 0) {
+    yaml.skills = detectedSkills.map(skillName => {
+      const entry = skillIds[skillName];
+      const sid   = entry ? entry.skill_id : `<skill_id:${skillName}>`;
+      return { skill_id: sid, name: skillName };
+    });
+  }
+
   return { name, category: file.category, yaml };
 }
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 function main() {
-  const files  = collectAgentFiles(AGENTS_DIR);
+  const files    = collectAgentFiles(AGENTS_DIR);
+  const skillIds = loadSkillIds();
   let generated = 0;
   let skipped   = 0;
 
+  if (Object.keys(skillIds).length > 0) {
+    console.log(`  skills: ${Object.keys(skillIds).length} skill_id(s) loaded from ${SKILLS_JSON}`);
+  }
+
   for (const file of files) {
     let result;
-    try { result = generateAgentYaml(file); }
+    try { result = generateAgentYaml(file, skillIds); }
     catch (e) { console.error(`  ✗ ${file.name}: ${e.message}`); continue; }
 
     if (!result) { skipped++; continue; }
