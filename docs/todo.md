@@ -122,7 +122,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 1 — Spikes (validation des gains annoncés)
 
-- [ ] #SPIKE-005 [P2] Spike Code Review Graph (2.3) — indexer monorepo ulk avec Tree-sitter ; mesurer tokens sargeras avant/après ; comparer avec Token Savior #tokens #spike #effort-L
+- [x] #SPIKE-005 [P2] Spike Code Review Graph (2.3) — indexer monorepo ulk avec Tree-sitter ; mesurer tokens sargeras avant/après ; comparer avec Token Savior #tokens #spike #effort-L <!--done:2026-04-30-->
 - [x] #SPIKE-007 [P3] Bench Claude Token Optimizer (2.5) vs claude-md-improver — appliquer aux mêmes 3 CLAUDE.md ; valider décision reject ou réviser #tokens #spike #effort-S <!--done:2026-04-30-->
 
 #### Phase 4 — Intégration P2
@@ -155,7 +155,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [?] #SPIKE-MA-001 [P0] POC `ed209` en Managed Agents <!--blocked:TOOL-MA-001 (ant CLI absente)--> <!--blocked-since:2026-04-29-->
 - [?] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents <!--blocked:TOOL-MA-001 (ant CLI absente)--> <!--blocked-since:2026-04-29-->
-- [?] #TOK-001 [P0] Décision Token Savior vs Code Review Graph <!--blocked:SPIKE-005 non fait (SPIKE-003 ✅ ADOPT-CONDITIONAL)--> <!--blocked-since:2026-04-29-->
+- [x] #TOK-001 [P0] Décision Token Savior vs Code Review Graph — verdict : Token Savior ADOPT (couvre 84 % du repo .md) ; code-review-graph opt-in pour projets code-heavy uniquement (`--with-code-graph`) <!--done:2026-04-30-->
 - [?] #INTG-003 [P0] Wrapper MCP cache `framework/tools/mcp-cache/` — proxy MCP léger (TS) avec TTL configurable <!--blocked:SPIKE-002 verdict DEFER — réactiver si audit CLI-first révèle >10% appels MCP résiduels--> <!--blocked-since:2026-04-29-->
 
 ## Done

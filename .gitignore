@@ -102,3 +102,6 @@ docs/superpowers/
 
 # Managed Agents — YAML générés (output de generate-managed-agents.cjs, non versionnés)
 framework/managed-agents/**/*.agent.yaml
+
+# code-review-graph index (local only)
+.code-review-graph/
