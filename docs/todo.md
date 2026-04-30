@@ -10,16 +10,16 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ### Tooling code / token efficiency
 
-- [ ] 🟠 **[ULK-213]** Benchmarker [`tirth8205/code-review-graph`](https://github.com/tirth8205/code-review-graph) — claim **49× fewer tokens** sur le coding quotidien via knowledge graph (vs flat files). 1 session ulk type, comparer avec baseline actuelle
+- [x] 🟠 **[ULK-213]** Benchmarker `code-review-graph` — verdict ADOPT-CONDITIONAL : −8.2× moyen (−49× cas optimal monorepo), MCP-native, Python 3.10+ requis, bugs actifs. Spike : `docs/09-research/spike-code-review-graph.md` <!--done:2026-04-30-->
 - [ ] **[ULK-222]** Investiguer [`blader/humanizer`](https://github.com/blader/humanizer) — humaniser code/texte (à creuser)
 
 ### Browser automation
 
-- [ ] 🟠 **[ULK-214]** Évaluer [`vercel-labs/agent-browser`](https://github.com/vercel-labs/agent-browser) comme alternative à `chrome-devtools-mcp` — accessibility tree au lieu de screenshots, pas de mess HTML. Pertinent : règle CLAUDE.md globale interdit `claude-in-chrome` et Playwright → vérifier compatibilité avec la stack `chrome-devtools-mcp` autorisée
+- [x] 🟠 **[ULK-214]** Évaluer `agent-browser` — verdict ADOPT-CONDITIONAL : CLI Rust CDP, compatible anti-Playwright, pas de MCP server (pas drop-in). Spike : `docs/09-research/spike-agent-browser.md` <!--done:2026-04-30-->
 
 ### Claude usage monitoring
 
-- [ ] 🟠 **[ULK-215]** Investiguer [`Gronsten/claude-usage-monitor`](https://github.com/Gronsten/claude-usage-monitor) — fenêtre 5 h temps réel + active session tokens, affiche le cap inline. Synergie possible : Killbill (56) `api-budget` mode
+- [x] 🟠 **[ULK-215]** Investiguer usage monitors — Gronsten NO-GO (Puppeteer/redondant) · phyryn ADOPT (analytics historiques, stdlib Python, synergie Killbill). Spike : `docs/09-research/spike-claude-usage.md` <!--done:2026-04-30-->
 - [ ] 🟠 **[ULK-223]** Investiguer [`phuryn/claude-usage`](https://github.com/phuryn/claude-usage) — historique par session / jour / semaine, où est passé le spend. Complémentaire à ULK-215 (real-time vs historique)
 
 ### Hygiène contexte ulk
