@@ -336,4 +336,47 @@ gandalf (34) ── audite ──> alerte si vault stale
 
 ---
 
-> Protocole défini le 2026-04-08. Évoluera avec les besoins du knowledge-vault-system.
+---
+
+## 8. Rédaction des descriptions `memory_store` — MEM-MA-004
+
+> Applicable aux agents portés sur Managed Agents qui utilisent `memory_store`.
+
+### Règle fondamentale
+
+La description d'une entrée `memory_store` est **un prompt destiné à Claude**, pas une étiquette pour l'humain.
+
+Claude utilise la description pour décider si une mémoire est pertinente sans lire son contenu entier. Une description vague = mémoire jamais utilisée.
+
+### Structure recommandée
+
+```
+<action que Claude doit faire> quand <condition d'activation>
+```
+
+**Mauvais :**
+```
+"auth_decision" : "Décision d'authentification du projet"
+```
+
+**Bon :**
+```
+"auth_decision" : "Lire avant de modifier tout code lié à l'auth, la session ou les tokens JWT — contient la décision d'architecture (Lucia v3, Redis sessions, pas de JWT stateless)"
+```
+
+### Patterns fréquents
+
+| Pattern | Exemple |
+|---------|---------|
+| Décision architecturale | `"Lire avant de <toucher X> — contient la décision <Y> et les raisons"` |
+| Contexte projet | `"Surface ce contexte à l'orchestrateur au début de chaque session sur <repo>"` |
+| Erreur récurrente | `"Vérifier avant de <faire Z> — évite l'erreur <W> (reproduite 3 fois)"` |
+| Préférence utilisateur | `"Appliquer quand l'utilisateur demande <type de tâche>"` |
+
+### Anti-patterns
+
+- ❌ Noms de fichiers génériques (`"spec_notes"`, `"context"`)
+- ❌ Descriptions qui dupliquent le nom (`"auth_notes" : "Notes sur l'auth"`)
+- ❌ Temps passé (`"utilisé lors du spike JWT"` — caduc après 1 semaine)
+
+> Protocole défini le 2026-04-08. MEM-MA-004 ajouté 2026-04-30.

@@ -48,7 +48,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Documentation et protocoles
 
-- [ ] #ULK-240 [P2] Mettre à jour `_shared/cli-tools-protocol.md` — section nouvelle "MCPs incompressibles" listant les 5 confirmés (Figma, Linear, Pencil/Penpot, Chrome DevTools, shadcn registry) avec justification ; section "Drifts à surveiller" (renvoi vers `gandalf` pour audit régulier) ; ajouter règle d'or "avant de créer un MCP wrapper, vérifier qu'aucune CLI ne couvre 80% du besoin" ; cross-link `cli-registry.json` → `cli-tools-protocol.md` #docs #cli-first #effort-S
+- [x] #ULK-240 [P2] `cli-tools-protocol.md` — MCPs incompressibles (5), Drifts/gandalf, règle d'or avant MCP wrapper, cross-link registry #docs #cli-first #effort-S <!--done:2026-04-30-->
 
 ### Architecture agentique — gaps post-PR #104 (analyse 2026-04-27)
 
@@ -94,7 +94,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [ ] #MEM-MA-001 [P1] `lovecraft memory sync` — nouvelle commande qui pousse `docs/_memory/<category>/` vers le memory_store du workspace ; gère conflits via `precondition: content_sha256` ; logs dans `.ulk-reports/memory-sync-<ts>.json` #managed-agents #memory #lovecraft #effort-M
 - [ ] #MEM-MA-002 [P1] `lovecraft memory pull` — symétrique : tire le contenu du memory_store vers `docs/_memory/` ; détecte conflits ; PR auto si écart > N fichiers #managed-agents #memory #effort-M
 - [ ] #MEM-MA-003 [P2] Audit + redact UI — `lovecraft memory audit` liste les memory_versions récentes ; `lovecraft memory redact <version_id>` pour purger contenu d'une version (PII, secret leak) #managed-agents #memory #audit #effort-M
-- [ ] #MEM-MA-004 [P2] Description memory_store écrite pour le modèle — protocole `_shared/memory-protocol.md` Phase 6 : règles de rédaction (description = prompt destiné à Claude, pas à l'humain) #managed-agents #memory #docs #effort-S
+- [x] #MEM-MA-004 [P2] Règles rédaction `memory_store` dans `memory-protocol.md` § 8 — description = prompt pour Claude, patterns + anti-patterns #managed-agents #memory #docs #effort-S <!--done:2026-04-30-->
 
 #### Phase 5 — Skills upload
 

@@ -60,7 +60,44 @@ gh issue list --json number,title | jq '.[] | select(.title | test("bug"))'
 vercel ls --json | jq '.[0].url'
 ```
 
-## Règle d'or
+## MCPs incompressibles (ULK-240)
+
+Ces 5 MCPs n'ont pas de CLI viable couvrant 80%+ du besoin — les conserver :
+
+| MCP | Raison | Namespace |
+|-----|--------|-----------|
+| **Figma** | Lecture des nodes/tokens/variables Figma impossible sans API | `mcp__plugin_figma_figma__*` |
+| **Linear** | MCP fallback quand `LINEAR_API_KEY` absent ou pour opérations complexes | `mcp__claude_ai_Linear__*` |
+| **Pencil/Penpot** | Design interactif .pen files — aucun équivalent CLI | `mcp__pencil__*` |
+| **Chrome DevTools** | Automation browser — seul MCP autorisé (jamais `claude-in-chrome` ni Playwright) | `mcp__plugin_chrome-devtools-mcp_chrome-devtools__*` |
+| **shadcn registry** | Accès au registre de composants shadcn/ui — pas de CLI équivalent | `mcp__clerk__*` |
+
+## Drifts à surveiller
+
+Les MCPs changent et de nouvelles CLIs émergent. Vérifier régulièrement :
+
+```bash
+# Auditer les MCPs actifs vs CLIs disponibles
+ulk gandalf   # ou : gandalf status
+```
+
+Agent **Gandalf (34)** détecte les drifts (MCP utilisé alors qu'une CLI couvre le besoin).
+Voir `_shared/context-hygiene-protocol.md` § Outils.
+
+## Règle d'or avant de créer un MCP wrapper
+
+> **Avant de créer ou d'activer un MCP, vérifier qu'aucune CLI ne couvre 80% du besoin.**
+
+```bash
+# Chercher dans le registry
+jq '.clis[] | select(.command == "<tool>")' framework/tools/cli-registry.json
+# Vérifier si installé
+command -v <tool>
+```
+
+Référence complète des CLIs : `framework/tools/cli-registry.json`
+
+## Règle d'or (invocation)
 Si `command -v <tool>` retourne un résultat → utiliser le CLI.
 Si non → vérifier si un MCP est configuré via `/mcp`.
 Si aucun des deux → informer l'utilisateur de l'outil manquant.
