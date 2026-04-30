@@ -91,8 +91,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 4 — Memory bridge (lovecraft ↔ memory_store)
 
-- [ ] #MEM-MA-001 [P1] `lovecraft memory sync` — nouvelle commande qui pousse `docs/_memory/<category>/` vers le memory_store du workspace ; gère conflits via `precondition: content_sha256` ; logs dans `.ulk-reports/memory-sync-<ts>.json` #managed-agents #memory #lovecraft #effort-M
-- [ ] #MEM-MA-002 [P1] `lovecraft memory pull` — symétrique : tire le contenu du memory_store vers `docs/_memory/` ; détecte conflits ; PR auto si écart > N fichiers #managed-agents #memory #effort-M
+- [x] #MEM-MA-001 [P1] `lovecraft memory sync` — nouvelle commande qui pousse `docs/_memory/<category>/` vers le memory_store du workspace ; gère conflits via `precondition: content_sha256` ; logs dans `.ulk-reports/memory-sync-<ts>.json` #managed-agents #memory #lovecraft #effort-M <!--done:2026-04-30-->
+- [x] #MEM-MA-002 [P1] `lovecraft memory pull` — symétrique : tire le contenu du memory_store vers `docs/_memory/` ; détecte conflits ; PR auto si écart > N fichiers #managed-agents #memory #effort-M <!--done:2026-04-30-->
 - [x] #MEM-MA-003 [P2] Lovecraft `memory audit` + `memory redact` — audit archives .claude/memory-archive/, redact avec backup + log JSONL, --dry-run par défaut #managed-agents #memory #audit #effort-M <!--done:2026-04-30-->
 - [x] #MEM-MA-004 [P2] Règles rédaction `memory_store` dans `memory-protocol.md` § 8 — description = prompt pour Claude, patterns + anti-patterns #managed-agents #memory #docs #effort-S <!--done:2026-04-30-->
 
@@ -104,8 +104,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Phase 6 — Distribution & docs
 
-- [ ] #DOC-MA-001 [P1] Guide utilisateur `docs/guides/managed-agents.md` — getting started (install + premier agent), liste des agents disponibles en MA, modèle de coût, FAQ #managed-agents #docs #effort-M
-- [ ] #DOC-MA-002 [P1] Section dans `docs/spec.md` § 4.x — référence vers `spec-managed-agents.md`, statut d'avancement, agents portés #managed-agents #docs #effort-S
+- [x] #DOC-MA-001 [P1] Guide utilisateur `docs/guides/managed-agents.md` — getting started (install + premier agent), liste des agents disponibles en MA, modèle de coût, FAQ #managed-agents #docs #effort-M <!--done:2026-04-30-->
+- [x] #DOC-MA-002 [P1] Section dans `docs/spec.md` § 4.x — référence vers `spec-managed-agents.md`, statut d'avancement, agents portés #managed-agents #docs #effort-S <!--done:2026-04-30-->
 - [x] #DOC-MA-003 [P2] Diagramme architecture — `framework/managed-agents/_shared/architecture.md` (Mermaid flowchart) : Setup (control plane CLI/YAML) vs Runtime (data plane SDK/SSE) #managed-agents #docs #diagram #effort-S <!--done:2026-04-30-->
 - [x] #DOC-MA-004 [P2] Update `CLAUDE.md` (root) — bloc Managed Agents : agents disponibles + `ulk ma` + trigger handlers + protocole #managed-agents #docs #effort-XS <!--done:2026-04-30-->
 - [x] #DOC-MA-005 [P2] Update `cli-registry.json` — `ant` ajouté (category: ai-platform, optional, required_by: managed-agents) #managed-agents #docs #cli #effort-XS <!--done:2026-04-30-->

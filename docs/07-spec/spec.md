@@ -178,6 +178,14 @@ Utilisateur: "checkpoint"
 | P3 | packages/apple | App macOS SwiftUI via package |
 | P3 | Nested Agent Teams | Équipes d'agents hiérarchiques |
 
+### 4.4 Managed Agents (cloud sessions)
+
+Les agents ulk sont portables vers [Managed Agents Anthropic](https://anthropic.com) pour exécution cloud sans machine locale. 5 agents prioritaires portés : ed209, sargeras, lovecraft, ci-guard, 2b3.
+
+- Spec détaillée : [[spec-managed-agents|Managed Agents — spec]]
+- Guide démarrage : [[guides/managed-agents|Getting Started]]
+- Protocol de portage : `framework/agents/_shared/managed-agents-protocol.md`
+
 ---
 
 ## 5. Architecture et choix techniques
