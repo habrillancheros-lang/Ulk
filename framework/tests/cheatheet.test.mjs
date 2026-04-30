@@ -179,6 +179,136 @@ describe('generate-commands.cjs', () => {
 
 });
 
+// ── Tests generate-managed-agents.cjs ────────────────────────────────────────
+
+describe('generate-managed-agents.cjs', () => {
+
+  const SCRIPT = path.join(CHEATHEET, 'generate-managed-agents.cjs');
+  const MA_DIR = path.join(ROOT, 'managed-agents');
+
+  /** Lance le générateur depuis framework/ (son cwd naturel) */
+  function runMA(args = []) {
+    return spawnSync(process.execPath, [SCRIPT, ...args], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      timeout: 30_000,
+    });
+  }
+
+  test('le script existe et est lisible', () => {
+    assert.ok(fs.existsSync(SCRIPT), 'generate-managed-agents.cjs doit exister');
+    const content = fs.readFileSync(SCRIPT, 'utf8');
+    assert.ok(content.includes('parseFrontmatter'), 'doit contenir parseFrontmatter');
+    assert.ok(content.includes('generateAgentYaml'), 'doit contenir generateAgentYaml');
+    assert.ok(content.includes('DRY_RUN'), 'doit gérer --dry-run');
+  });
+
+  test('--dry-run sort avec code 0 et produit une sortie non vide', () => {
+    const result = runMA(['--dry-run']);
+    assert.equal(result.status, 0, `--dry-run doit sortir avec code 0\nstderr: ${result.stderr}`);
+    assert.ok(result.stdout.length > 0, 'doit produire une sortie stdout');
+  });
+
+  test('--dry-run affiche "[dry]" pour chaque agent planifié', () => {
+    const result = runMA(['--dry-run']);
+    assert.match(result.stdout, /\[dry\]/, 'doit afficher des lignes "[dry] <fichier>"');
+  });
+
+  test('--dry-run indique le nombre d\'agents générés dans la ligne de résumé', () => {
+    const result = runMA(['--dry-run']);
+    assert.match(
+      result.stdout,
+      /\[dry-run\] Generated: \d+/,
+      'doit afficher "[dry-run] Generated: N"'
+    );
+  });
+
+  test('--dry-run génère plus de 0 agents (tous les agents .md ont un frontmatter)', () => {
+    const result = runMA(['--dry-run']);
+    const m = result.stdout.match(/Generated: (\d+)/);
+    assert.ok(m, 'ligne Generated introuvable');
+    const count = parseInt(m[1], 10);
+    assert.ok(count > 0, `doit générer au moins 1 agent, obtenu: ${count}`);
+  });
+
+  test('managed-agents/ contient des .agent.yaml générés', () => {
+    assert.ok(fs.existsSync(MA_DIR), 'managed-agents/ doit exister');
+    // Chercher récursivement des .agent.yaml
+    function findYamls(dir) {
+      let found = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory() && !entry.name.startsWith('_') && !entry.name.startsWith('.')) {
+          found = found.concat(findYamls(full));
+        } else if (entry.isFile() && entry.name.endsWith('.agent.yaml')) {
+          found.push(full);
+        }
+      }
+      return found;
+    }
+    const yamls = findYamls(MA_DIR);
+    assert.ok(yamls.length > 0, 'managed-agents/ doit contenir des fichiers .agent.yaml');
+  });
+
+  test('les .agent.yaml contiennent les clés YAML obligatoires', () => {
+    // Tester ed209 (agent connu, toujours présent)
+    const ed209 = path.join(MA_DIR, 'audit', 'ed209.agent.yaml');
+    assert.ok(fs.existsSync(ed209), 'audit/ed209.agent.yaml doit exister');
+    const content = fs.readFileSync(ed209, 'utf8');
+    assert.match(content, /^name:/m,        'doit contenir "name:"');
+    assert.match(content, /^description:/m, 'doit contenir "description:"');
+    assert.match(content, /^model:/m,       'doit contenir "model:"');
+    assert.match(content, /^system:/m,      'doit contenir "system:"');
+    assert.match(content, /^tools:/m,       'doit contenir "tools:"');
+  });
+
+  test('--agent bruce --dry-run génère exactement 1 agent', () => {
+    const result = runMA(['--agent', 'bruce', '--dry-run']);
+    assert.equal(result.status, 0, `--agent bruce doit sortir avec code 0\nstderr: ${result.stderr}`);
+    const m = result.stdout.match(/Generated: (\d+)/);
+    assert.ok(m, 'ligne Generated introuvable');
+    assert.equal(parseInt(m[1], 10), 1, '--agent bruce doit générer exactement 1 agent');
+  });
+
+  test('--agent bruce --dry-run mentionne "bruce" dans la sortie', () => {
+    const result = runMA(['--agent', 'bruce', '--dry-run']);
+    assert.match(result.stdout, /bruce/, 'la sortie doit mentionner "bruce"');
+  });
+
+  test('--agent ed209 --dry-run génère exactement 1 agent et mentionne ed209', () => {
+    const result = runMA(['--agent', 'ed209', '--dry-run']);
+    assert.equal(result.status, 0, `--agent ed209 doit sortir avec code 0\nstderr: ${result.stderr}`);
+    assert.match(result.stdout, /ed209/, 'la sortie doit mentionner "ed209"');
+    const m = result.stdout.match(/Generated: (\d+)/);
+    assert.ok(m, 'ligne Generated introuvable');
+    assert.equal(parseInt(m[1], 10), 1, '--agent ed209 doit générer exactement 1 agent');
+  });
+
+  test('--agent sargeras --dry-run génère exactement 1 agent et mentionne sargeras', () => {
+    const result = runMA(['--agent', 'sargeras', '--dry-run']);
+    assert.equal(result.status, 0, `--agent sargeras doit sortir avec code 0\nstderr: ${result.stderr}`);
+    assert.match(result.stdout, /sargeras/, 'la sortie doit mentionner "sargeras"');
+    const m = result.stdout.match(/Generated: (\d+)/);
+    assert.ok(m, 'ligne Generated introuvable');
+    assert.equal(parseInt(m[1], 10), 1, '--agent sargeras doit générer exactement 1 agent');
+  });
+
+  test('--agent inconnu --dry-run sort avec code 0 et génère 0 agents', () => {
+    const result = runMA(['--agent', '__agent_inexistant__', '--dry-run']);
+    assert.equal(result.status, 0, 'sortir avec code 0 même si agent introuvable');
+    const m = result.stdout.match(/Generated: (\d+)/);
+    assert.ok(m, 'ligne Generated introuvable');
+    assert.equal(parseInt(m[1], 10), 0, 'doit générer 0 agents pour un nom inconnu');
+  });
+
+  test('le résumé --dry-run mentionne le répertoire de sortie', () => {
+    const result = runMA(['--dry-run']);
+    assert.match(result.stdout, /Output:/, 'doit afficher "Output: <dir>"');
+    assert.match(result.stdout, /managed-agents/, 'le répertoire de sortie doit contenir "managed-agents"');
+  });
+
+});
+
 // ── Tests transversaux ────────────────────────────────────────────────────────
 
 describe('cohérence agents/ ↔ commands/ ↔ tools/', () => {

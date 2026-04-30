@@ -3,7 +3,7 @@ name: lovecraft
 type: custom-command
 description: |
   Super agent documentation Obsidian — orchestre l'analyse, la reconstruction et la maintenance de toute la documentation centrée sur Obsidian comme hub.
-  Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), harmonize (détection d'état + migration + complétion intelligente), requirements (liste outils nécessaires), memory (boucle mémoire automatique : capture/distribute/surface).
+  Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), harmonize (détection d'état + migration + complétion intelligente), requirements (liste outils nécessaires), memory (boucle mémoire automatique : capture/distribute/surface/curate).
   Coordonne shuri (01), strange (16), friday (09), obsidian-vault (39).
   Invoquer quand on démarre un projet Obsidian-first, quand la doc est incomplète ou désorganisée, pour migrer une doc legacy vers la nouvelle structure, pour maintenir le vault à jour, ou pour gérer la boucle de mémoire automatique entre sessions.
 tools: Read, Glob, Grep, Bash, Write, MultiEdit, Task, AskUserQuestionTool
@@ -43,10 +43,10 @@ Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconst
 | **init** | Nouveau projet : génère tout depuis zéro + setup vault | "Nouveau projet doc", "Créer vault" |
 | **harmonize** | Détecte l'état (EMPTY/PARTIAL/DRIFTED/HEALTHY), construit plan de migration, demande confirmation, applique avec backup | "harmonize", "ranger doc", "migrer doc" |
 | **requirements** | Liste tous les outils nécessaires (plugins, MCPs, skills, CLIs) | "Requirements Obsidian", "Liste plugins" |
-| **memory** | Boucle mémoire : `capture` (MEMORY.md → vault), `distribute` (vault → CLAUDE.md), `surface` (résumé) | "lovecraft memory [capture|distribute|surface]" |
+| **memory** | Boucle mémoire : `capture` (MEMORY.md → vault), `distribute` (vault → CLAUDE.md), `surface` (résumé), `curate` (nettoyage vault : scoring, dédup, archivage) | "lovecraft memory [capture|distribute|surface|curate]" |
 
 > **Mode harmonize — workflow complet 8 phases** : `agents/_shared/vault-harmonize.md`
-> **Mode memory — capture/distribute/surface** : `agents/_shared/vault-memory.md`
+> **Mode memory — capture/distribute/surface/curate** : `agents/_shared/vault-memory.md`
 
 ---
 
@@ -244,7 +244,67 @@ lovecraft (47) — Orchestrateur central
 | `lovecraft memory capture` | MEMORY.md → docs/_memory/ |
 | `lovecraft memory distribute` | docs/_memory/ → CLAUDE.md |
 | `lovecraft memory surface` | Résumé vault (lecture seule) |
+| `lovecraft memory curate [--dry-run] [--threshold-days N]` | Nettoyage vault : scoring pertinence, déduplication, archivage entrées obsolètes |
 | `obsidian doc requirements` | Afficher/générer REQUIREMENTS.md |
+
+---
+
+## Mode memory curate
+
+> Invocation : `lovecraft memory curate [--dry-run] [--threshold-days N]`
+>
+> `--dry-run` : simuler sans archiver (comportement par défaut — sécurisé).
+> `--threshold-days N` : seuil en jours avant candidature à l'archivage (défaut : 90).
+
+### Phase C1 — Scan
+
+```bash
+find docs/_memory/ -name "*.md" -not -path "*/archive/*" | sort
+```
+
+Pour chaque fichier `.md` trouvé : lire le frontmatter YAML (`date`, `category`, `tags`, `status`, `severity`).
+
+### Phase C2 — Scoring de pertinence
+
+Calculer un score entier par entrée :
+
+| Critère | Points |
+|---------|--------|
+| `date` < 30 jours | +3 |
+| `date` entre 30 et 90 jours | +1 |
+| `date` > 90 jours | +0 |
+| `category: rule` OU `severity: critical` | +5 |
+| `status: archived` | -10 |
+
+### Phase C3 — Déduplication
+
+Pour chaque catégorie (`docs/_memory/<cat>/`), comparer les titres normalisés (lowercase, ponctuation supprimée) entre entrées. Si similarité ≥ 0.85 entre deux titres → signaler comme doublon potentiel. **Ne pas supprimer automatiquement** — lister pour review humaine.
+
+### Phase C4 — Archivage des entrées obsolètes
+
+Condition d'archivage : **score ≤ 0 ET date > `threshold-days` jours**.
+
+- Si `--dry-run` (défaut) : lister les candidats sans agir.
+- Sinon : déplacer `docs/_memory/<cat>/<slug>.md` → `docs/_memory/archive/<slug>.md` et ajouter `status: archived` au frontmatter.
+
+### Phase C5 — Rapport de curation
+
+```
+╔══════════════════════════════════════════════╗
+║   MEMORY CURATE — lovecraft                  ║
+╚══════════════════════════════════════════════╝
+📋 Scannées  : [N] entrées
+🗂️  Archivées : [N] (--dry-run → simulation uniquement)
+🔁 Doublons  : [N] paires détectées
+
+Doublons potentiels :
+  • "[Titre A]" ↔ "[Titre B]" — similarité 0.92 (docs/_memory/03-lessons/)
+  …
+
+Entrées archivées (ou candidates en dry-run) :
+  • docs/_memory/08-insights/vieux-truc.md — score -10, 120j
+  …
+```
 
 ---
 
@@ -271,6 +331,7 @@ lovecraft (47) — Orchestrateur central
 6. Phase 5 : Générer/mettre à jour REQUIREMENTS.md
 7. Phase 6 : Rapport final avec score amélioré
 
-Pour harmonize : lire _shared/vault-harmonize.md et suivre ses 8 phases.
-Pour memory    : lire _shared/vault-memory.md et suivre ses sous-commandes.
+Pour harmonize     : lire _shared/vault-harmonize.md et suivre ses 8 phases.
+Pour memory        : lire _shared/vault-memory.md et suivre ses sous-commandes.
+Pour memory curate : suivre les phases C1-C5 décrites ci-dessus (Section "Mode memory curate").
 ```

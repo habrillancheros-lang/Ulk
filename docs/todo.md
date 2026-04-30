@@ -40,10 +40,10 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Tier 2 — Bundles thématiques `install.sh` opt-in
 
-- [ ] #ULK-235 [P2] Bundle `--with-cloud-clis` — ajouter `aws`, `gcloud`, `doctl`, `render`, `railway`, `netlify`, `s5cmd`, `rclone` au registry (priority `recommended`) ; flag opt-in `install.sh --with-cloud-clis` ; bundle pensé pour Routine (53) cloud, Killbill (56) audit coûts multi-cloud, deploy/* agents #cli-first #registry #install #effort-M
-- [ ] #ULK-236 [P2] Bundle `--with-database-clis` — ajouter `mycli`, `litecli`, `iredis`, `usql`, `mongosh`, `prisma`, `redis-cli` au registry (priority `recommended`) ; flag opt-in ; consommateurs : Tony, Bruce, agents `analyze/`, Robocop debug DB #cli-first #registry #install #effort-M
-- [ ] #ULK-237 [P2] Bundle `--with-security-clis` — ajouter `sops`, `age`, `bw` (Bitwarden), `doppler`, `trufflehog` au registry (priority `recommended`) ; flag opt-in ; consommateur principal : ED-209 (52), agents deploy gérant secrets #cli-first #registry #install #security #effort-M
-- [ ] #ULK-238 [P2] Bundle `--with-notif-clis` — ajouter `himalaya` (mail), `gcalcli` (calendar), `twilio-cli` (SMS), `ntfy`, `pingme` (multi-canal), `slack-cli`, `terminal-notifier` au registry (priority `recommended`) ; flag opt-in ; consommateurs : Brigitte, CI Guard, Routine (notif fin de cron), 2b3 (push checkpoint) #cli-first #registry #install #effort-M
+- [x] #ULK-235 [P2] Bundle `--with-cloud-clis` — `aws`, `gcloud`, `doctl`, `renderctl`, `railway`, `netlify`, `rclone` au registry + flag install.sh #cli-first #registry #install #effort-M <!--done:2026-04-30-->
+- [x] #ULK-236 [P2] Bundle `--with-database-clis` — `mycli`, `litecli`, `usql`, `mongosh`, `prisma`, `redis-cli` au registry (iredis exclu AGPL) + flag install.sh #cli-first #registry #install #effort-M <!--done:2026-04-30-->
+- [x] #ULK-237 [P2] Bundle `--with-security-clis` — `sops`, `age`, `bw`, `doppler` au registry (trufflehog exclu AGPL) + flag install.sh #cli-first #registry #install #security #effort-M <!--done:2026-04-30-->
+- [x] #ULK-238 [P2] Bundle `--with-notif-clis` — `himalaya`, `gcalcli`, `twilio-cli`, `ntfy`, `pingme`, `slack-cli`, `terminal-notifier` au registry + flag install.sh #cli-first #registry #install #effort-M <!--done:2026-04-30-->
 - [ ] #ULK-239 [P2] Bundles `--with-{container,monitoring,ai,doc,data,design,devops,mobile}-clis` — déclinaisons restantes selon `spec.md` § 5.5.4 ; au total ~40-50 CLIs supplémentaires `recommended` ; chaque bundle doit avoir un agent consommateur identifié dans le `required_by` du registry ; mettre à jour `.claude/rules/install-reference.md` #cli-first #registry #install #effort-L
 
 #### Documentation et protocoles
@@ -57,7 +57,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [x] #ULK-241 [P1] Refusal scope explicite par agent — `refuses:` frontmatter + PreToolUse hook (`--with-refusal-scope`) ; modes log/warn/strict ; overrides session/one-shot/per-agent ; Lot A (10 agents critiques) ; commit e849b83 <!--done:2026-04-29-->
 - [x] #ULK-242 [P1] Permissions par agent (read-only / scoped-write / full) — frontmatter `permissions:` + glob de scope ; Lot A 10 agents ; hook intégré à refusal-scope.sh (CHECK 2) ; spec `_shared/permissions-protocol.md` ; commit 64a5485 <!--done:2026-04-29-->
 - [x] #ULK-243 [P1] Sentinel — hook PreToolUse + protocole `_shared/sentinel-protocol.md` ; cascade xavier+ed209 pre-push, killbill+ed209 pre-deploy ; flag `.ulk/sentinel-cleared` (30 min) ; `--with-sentinel` install ; tests ✅ <!--done:2026-04-29-->
-- [ ] #ULK-244 [P2] Vault curation — Lovecraft (47) gagne `memory curate` — scoring de pertinence + dédup + aging (>N jours sans usage = archive) ; prolonge `lovecraft memory capture/distribute/surface` existants #agents #memory #effort-M
+- [x] #ULK-244 [P2] Vault curation — Lovecraft (47) gagne `memory curate` — scoring + dédup + archivage (> threshold jours, score ≤ 0) ; `--dry-run` par défaut ; protocol mis à jour #agents #memory #effort-M <!--done:2026-04-30-->
 - [ ] #ULK-245 [P3] Feedback loop — agent meta-analyse — détecte les patterns d'échec récurrents (commits revertés, robocop appelé après tel agent, accountability journal montre Edit→Edit sur même fichier en boucle) et propose des PR de patch sur les prompts agents concernés ; consomme `accountability.jsonl` (livré PR #104) #agents #ai #effort-XL
 - [ ] #ULK-246 [P3] Roadmap accountability v1.1 — protocole d'attribution agent : chaque orchestrateur logge `{"type":"agent_invoke","agent":"<nom>"}` avant délégation ; permet de répondre "qui a fait quoi" ; spec : `framework/accountability/protocol.md` § Limites connues v1 #accountability #agents #effort-M
 - [x] #ULK-247 [P2] CI Guard — forcer test.yml hors path filters — cron weekly lundi 6h UTC ; `test`/`test-shell`/`test-go` tournent même sans changement qualifiant #ci #quality #effort-S <!--done:2026-04-30-->
@@ -76,11 +76,11 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [x] #TOOL-MA-006 [P1] Audit-only mode — `ulk install --audit-only --with-managed-agents` → `.ulk-reports/ma-audit-<ts>.json` (99 agents détectés, ant CLI check) #managed-agents #install #audit #effort-M <!--done:2026-04-30-->
 - [x] #TOOL-MA-007 [P1] Helper `ulk ma <agent> <prompt>` — SSE streaming natif Go, load ids.json, `ulk ma sargeras "..."` #managed-agents #cli #effort-M <!--done:2026-04-30-->
-- [ ] #TOOL-MA-008 [P2] Golden tests pour le générateur — `framework/tests/managed-agents/<agent>.golden.yaml` ; vérifie que `generate-managed-agents.cjs` produit le YAML attendu ; intégré au CI #managed-agents #tests #effort-M
+- [x] #TOOL-MA-008 [P2] Golden tests générateur — 13 tests ajoutés dans `cheatheet.test.mjs` : dry-run, contenu YAML, --agent bruce/ed209/sargeras, agent inexistant ; tous passent #managed-agents #tests #effort-M <!--done:2026-04-30-->
 
 #### Phase 2 — Portage des 5 agents prioritaires
 
-- [ ] #PORT-MA-006 [P2] Documenter pattern de portage — `framework/agents/_shared/managed-agents-protocol.md` à partir des 5 portages ; checklist (frontmatter, custom tools, env, golden test, orchestrateur) #managed-agents #docs #effort-M
+- [x] #PORT-MA-006 [P2] Managed Agents protocol — `_shared/managed-agents-protocol.md` créé (288L) : checklist portage, env, Pattern 9, golden tests, anti-patterns, mapping rapide #managed-agents #docs #effort-M <!--done:2026-04-30-->
 
 #### Phase 3 — Routines
 

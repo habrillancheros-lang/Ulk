@@ -18,6 +18,10 @@
 #   --with-claude-design-skills Enable Claude Design export support (beta)
 #   --with-managed-agents   Install Managed Agents support (ant CLI + generator + env templates)
 #   --with-caveman-skill    Install caveman-compress (token compression, MIT)
+#   --with-cloud-clis       Register cloud CLI bundle (aws, gcloud, doctl, render, railway, netlify, rclone)
+#   --with-database-clis    Register database CLI bundle (mycli, litecli, usql, mongosh, prisma, redis-cli)
+#   --with-security-clis    Register security CLI bundle (sops, age, bw, doppler)
+#   --with-notif-clis       Register notification CLI bundle (himalaya, ntfy, slack-cli, terminal-notifier, gcalcli, twilio, pingme)
 #   --profile <name>    Skill profile: web|ios|mobile|full (default: full)
 #                         web    = figma only (no swift, no flutter)
 #                         ios    = figma + swift (no flutter)
@@ -96,6 +100,10 @@ OPT_CWB_APP_ICON=false
 OPT_LOGO_GENERATOR=false
 OPT_MANAGED_AGENTS=false
 OPT_FARU=false
+OPT_CLOUD_CLIS=false
+OPT_DATABASE_CLIS=false
+OPT_SECURITY_CLIS=false
+OPT_NOTIF_CLIS=false
 OPT_DRY=false
 OPT_NO_INTERACTIVE=false
 OPT_WIZARD_DONE=false
@@ -128,6 +136,10 @@ while [ $# -gt 0 ]; do
     --with-refusal-scope)        OPT_REFUSAL_SCOPE=true ;;
     --with-sentinel)             OPT_SENTINEL=true ;;
     --with-statusline)           OPT_STATUSLINE=true ;;
+    --with-cloud-clis)           OPT_CLOUD_CLIS=true ;;
+    --with-database-clis)        OPT_DATABASE_CLIS=true ;;
+    --with-security-clis)        OPT_SECURITY_CLIS=true ;;
+    --with-notif-clis)           OPT_NOTIF_CLIS=true ;;
     --profile)
       shift
       case "${1:-full}" in
@@ -261,6 +273,10 @@ cmd_help() {
   printf "    ${C}--with-caveman-skill${NC}     Install caveman-compress skill (token compression, MIT)\n"
   printf "    ${C}--with-caveman-output-skill${NC} Install caveman-output skill (/caveman — terse output -79%% tokens)\n"
   printf "    ${C}--with-claude-design-skills${NC} Enable Claude Design export support (beta)\n"
+    printf "    ${C}--with-cloud-clis${NC}        Register cloud CLI bundle (aws · gcloud · doctl · render · railway · netlify · rclone)\n"
+    printf "    ${C}--with-database-clis${NC}     Register database CLI bundle (mycli · litecli · usql · mongosh · prisma · redis-cli)\n"
+    printf "    ${C}--with-security-clis${NC}     Register security CLI bundle (sops · age · bw · doppler)\n"
+    printf "    ${C}--with-notif-clis${NC}        Register notification CLI bundle (himalaya · ntfy · slack-cli · terminal-notifier · gcalcli · twilio · pingme)\n"
   printf "    ${C}--profile${NC} web|ios|mobile|full  Skill profile (default: full)\n"
   printf "        web=figma only · ios=figma+swift · mobile=figma+swift+flutter · full=all\n"
   printf "    ${C}--no-interactive${NC}         Force non-interactive mode (skip wizard)\n"
@@ -887,6 +903,10 @@ cmd_install() {
     tbl="$tbl"$'\n'"$([ "$OPT_FARU" = true ] && echo "✓|faru|backlog/ · .faru · faru CLI installée" || echo "○|faru|--with-faru (kanban git-natif)")"
     tbl="$tbl"$'\n'"$([ "$OPT_STATUSLINE" = true ] && echo "✓|Statusline|cwd · modèle · ctx% · P0 · git" || echo "○|Statusline|--with-statusline")"
     tbl="$tbl"$'\n'"$([ "$OPT_CWB_APP_ICON" = true ] && echo "✓|cwb-app-icon|SnapAI → native AppIcon (iOS/macOS)" || echo "○|cwb-app-icon|--with-cwb-app-icon")"
+    tbl="$tbl"$'\n'"$([ "$OPT_CLOUD_CLIS" = true ] && echo "✓|Cloud CLIs|aws · gcloud · doctl · render · railway · netlify · rclone" || echo "○|Cloud CLIs|--with-cloud-clis")"
+    tbl="$tbl"$'\n'"$([ "$OPT_DATABASE_CLIS" = true ] && echo "✓|Database CLIs|mycli · litecli · usql · mongosh · prisma · redis-cli" || echo "○|Database CLIs|--with-database-clis")"
+    tbl="$tbl"$'\n'"$([ "$OPT_SECURITY_CLIS" = true ] && echo "✓|Security CLIs|sops · age · bw · doppler" || echo "○|Security CLIs|--with-security-clis")"
+    tbl="$tbl"$'\n'"$([ "$OPT_NOTIF_CLIS" = true ] && echo "✓|Notif CLIs|himalaya · ntfy · slack-cli · terminal-notifier · gcalcli · twilio · pingme" || echo "○|Notif CLIs|--with-notif-clis")"
     local _apfel_v="" _ollama_v=""
     _apfel_v="$(command -v apfel >/dev/null 2>&1 && apfel --version 2>/dev/null || true)"
     _ollama_v="$(command -v ollama >/dev/null 2>&1 && ollama --version 2>/dev/null | awk '{print $NF}' || true)"
@@ -936,6 +956,10 @@ cmd_install() {
     [ "$OPT_STATUSLINE" = true ] && printf "  ${OK}  Statusline      ulk statusline installée\n" || printf "  ${WARN}  Statusline      ${D}--with-statusline${NC}\n"
     [ "$OPT_CWB_APP_ICON" = true ] && printf "  ${OK}  cwb-app-icon    SnapAI → native AppIcon (iOS/macOS)\n" || printf "  ${WARN}  cwb-app-icon    ${D}--with-cwb-app-icon${NC}\n"
     [ "$OPT_LOGO_GENERATOR" = true ] && printf "  ${OK}  logo-generator  SVG+PNG logos via Gemini API\n" || printf "  ${WARN}  logo-generator  ${D}--with-logo-generator-skill${NC}\n"
+    [ "$OPT_CLOUD_CLIS" = true ] && printf "  ${OK}  Cloud CLIs      aws · gcloud · doctl · render · railway · netlify · rclone\n" || printf "  ${WARN}  Cloud CLIs      ${D}--with-cloud-clis${NC}\n"
+    [ "$OPT_DATABASE_CLIS" = true ] && printf "  ${OK}  Database CLIs   mycli · litecli · usql · mongosh · prisma · redis-cli\n" || printf "  ${WARN}  Database CLIs   ${D}--with-database-clis${NC}\n"
+    [ "$OPT_SECURITY_CLIS" = true ] && printf "  ${OK}  Security CLIs   sops · age · bw · doppler\n" || printf "  ${WARN}  Security CLIs   ${D}--with-security-clis${NC}\n"
+    [ "$OPT_NOTIF_CLIS" = true ] && printf "  ${OK}  Notif CLIs      himalaya · ntfy · slack-cli · terminal-notifier · gcalcli · twilio · pingme\n" || printf "  ${WARN}  Notif CLIs      ${D}--with-notif-clis${NC}\n"
     if command -v apfel >/dev/null 2>&1 || command -v ollama >/dev/null 2>&1; then
       printf "  ${OK}  LLM local       micro-tasks, 0 Claude tokens\n"
     else

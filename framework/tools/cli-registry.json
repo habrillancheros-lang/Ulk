@@ -1654,6 +1654,518 @@
         "faru archive <slug>                    # marque done + archive",
         "grep -rl \"^status: wip\" backlog/*/CARD.md  # lister les cartes en cours (sans CLI)"
       ]
+    },
+    {
+      "id": "aws",
+      "name": "AWS CLI",
+      "command": "aws",
+      "check": "aws --version",
+      "install": {
+        "macos": "brew install awscli",
+        "linux": "pip install awscli",
+        "note": "CLI officielle Amazon Web Services. Requiert AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY (ou profil ~/.aws/credentials). Activation ulk : ./install.sh --with-cloud-clis."
+      },
+      "required_by": [
+        "--with-cloud-clis"
+      ],
+      "priority": "recommended",
+      "category": "cloud",
+      "examples": [
+        "aws s3 ls s3://my-bucket",
+        "aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,State.Name]'",
+        "aws lambda invoke --function-name my-fn output.json",
+        "aws sts get-caller-identity   # vérifier le compte actif"
+      ]
+    },
+    {
+      "id": "gcloud",
+      "name": "Google Cloud SDK (gcloud)",
+      "command": "gcloud",
+      "check": "gcloud --version",
+      "install": {
+        "macos": "brew install --cask google-cloud-sdk",
+        "linux": "curl https://sdk.cloud.google.com | bash",
+        "note": "CLI Google Cloud Platform. Source : https://cloud.google.com/sdk (Apache 2.0). Activation ulk : ./install.sh --with-cloud-clis."
+      },
+      "required_by": [
+        "--with-cloud-clis"
+      ],
+      "priority": "recommended",
+      "category": "cloud",
+      "examples": [
+        "gcloud auth login",
+        "gcloud projects list",
+        "gcloud run deploy my-service --image gcr.io/my-project/my-image",
+        "gcloud storage ls gs://my-bucket"
+      ]
+    },
+    {
+      "id": "doctl",
+      "name": "DigitalOcean CLI (doctl)",
+      "command": "doctl",
+      "check": "doctl version",
+      "install": {
+        "macos": "brew install doctl",
+        "linux": "snap install doctl",
+        "note": "CLI DigitalOcean. Source : https://github.com/digitalocean/doctl (Apache 2.0). Requiert DIGITALOCEAN_ACCESS_TOKEN. Activation ulk : ./install.sh --with-cloud-clis."
+      },
+      "required_by": [
+        "--with-cloud-clis"
+      ],
+      "priority": "recommended",
+      "category": "cloud",
+      "examples": [
+        "doctl auth init",
+        "doctl compute droplet list",
+        "doctl apps list",
+        "doctl kubernetes cluster kubeconfig save my-cluster"
+      ]
+    },
+    {
+      "id": "renderctl",
+      "name": "Render CLI (renderctl)",
+      "command": "renderctl",
+      "check": "renderctl --version",
+      "install": {
+        "macos": "brew tap render-oss/render && brew install renderctl",
+        "note": "CLI Render.com. Source : https://render.com/docs/cli (propriétaire/free). Requiert RENDER_API_KEY. Activation ulk : ./install.sh --with-cloud-clis."
+      },
+      "required_by": [
+        "--with-cloud-clis"
+      ],
+      "priority": "recommended",
+      "category": "cloud",
+      "examples": [
+        "renderctl services list",
+        "renderctl deploys create --service-id srv-xxxx",
+        "renderctl logs --service-id srv-xxxx --tail"
+      ]
+    },
+    {
+      "id": "railway",
+      "name": "Railway CLI",
+      "command": "railway",
+      "check": "railway --version",
+      "install": {
+        "global": "npm install -g @railway/cli",
+        "macos": "brew install railway",
+        "note": "CLI Railway.app. Source : https://github.com/railwayapp/cli (MIT). Requiert connexion via `railway login`. Activation ulk : ./install.sh --with-cloud-clis."
+      },
+      "required_by": [
+        "--with-cloud-clis"
+      ],
+      "priority": "recommended",
+      "category": "cloud",
+      "examples": [
+        "railway login",
+        "railway up",
+        "railway logs",
+        "railway run <cmd>   # env vars injectées automatiquement"
+      ]
+    },
+    {
+      "id": "netlify",
+      "name": "Netlify CLI",
+      "command": "netlify",
+      "check": "netlify --version",
+      "install": {
+        "global": "npm install -g netlify-cli",
+        "note": "CLI Netlify. Source : https://github.com/netlify/cli (MIT). Activation ulk : ./install.sh --with-cloud-clis. Voir aussi skill ulk:deploy:deploy-netlify."
+      },
+      "required_by": [
+        "--with-cloud-clis",
+        "ulk:deploy:deploy-netlify"
+      ],
+      "priority": "recommended",
+      "category": "cloud",
+      "examples": [
+        "netlify login",
+        "netlify deploy --prod --dir=dist",
+        "netlify env:list",
+        "netlify functions:invoke my-fn"
+      ]
+    },
+    {
+      "id": "rclone",
+      "name": "rclone",
+      "command": "rclone",
+      "check": "rclone --version",
+      "install": {
+        "macos": "brew install rclone",
+        "linux": "curl https://rclone.org/install.sh | sudo bash",
+        "note": "Sync/transfer fichiers multi-cloud (S3, GCS, Drive, Backblaze…). Source : https://github.com/rclone/rclone (MIT). Activation ulk : ./install.sh --with-cloud-clis."
+      },
+      "required_by": [
+        "--with-cloud-clis"
+      ],
+      "priority": "recommended",
+      "category": "cloud",
+      "examples": [
+        "rclone config                          # configurer un remote",
+        "rclone ls s3:my-bucket",
+        "rclone sync ./dist s3:my-bucket/prod  # sync local → S3",
+        "rclone copy gdrive:backups s3:backups  # copie inter-cloud"
+      ]
+    },
+    {
+      "id": "mycli",
+      "name": "mycli",
+      "command": "mycli",
+      "check": "mycli --version",
+      "install": {
+        "macos": "brew install mycli",
+        "linux": "pip install mycli",
+        "note": "Client MySQL/MariaDB avec autocomplétion et syntax highlighting. Source : https://github.com/dbcli/mycli (BSD). Activation ulk : ./install.sh --with-database-clis."
+      },
+      "required_by": [
+        "--with-database-clis"
+      ],
+      "priority": "recommended",
+      "category": "database",
+      "examples": [
+        "mycli -u root -p mypassword mydb",
+        "mycli mysql://user:pass@host:3306/db"
+      ]
+    },
+    {
+      "id": "litecli",
+      "name": "litecli",
+      "command": "litecli",
+      "check": "litecli --version",
+      "install": {
+        "macos": "brew install litecli",
+        "linux": "pip install litecli",
+        "note": "Client SQLite avec autocomplétion. Source : https://github.com/dbcli/litecli (BSD). Activation ulk : ./install.sh --with-database-clis."
+      },
+      "required_by": [
+        "--with-database-clis"
+      ],
+      "priority": "recommended",
+      "category": "database",
+      "examples": [
+        "litecli mydb.sqlite",
+        "litecli :memory:"
+      ]
+    },
+    {
+      "id": "usql",
+      "name": "usql (Universal SQL CLI)",
+      "command": "usql",
+      "check": "usql --version",
+      "install": {
+        "macos": "brew install xo/xo/usql",
+        "linux": "go install github.com/xo/usql@latest",
+        "note": "Client SQL universel (PostgreSQL, MySQL, SQLite, Oracle, MSSQL…). Source : https://github.com/xo/usql (MIT). Activation ulk : ./install.sh --with-database-clis."
+      },
+      "required_by": [
+        "--with-database-clis"
+      ],
+      "priority": "recommended",
+      "category": "database",
+      "examples": [
+        "usql pg://user:pass@host/db",
+        "usql mysql://user:pass@host/db",
+        "usql sqlite:./mydb.sqlite"
+      ]
+    },
+    {
+      "id": "mongosh",
+      "name": "MongoDB Shell (mongosh)",
+      "command": "mongosh",
+      "check": "mongosh --version",
+      "install": {
+        "macos": "brew install mongosh",
+        "linux": "apt-get install -y mongodb-mongosh",
+        "note": "Shell officiel MongoDB. Source : https://github.com/mongodb-js/mongosh (Apache 2.0). Activation ulk : ./install.sh --with-database-clis."
+      },
+      "required_by": [
+        "--with-database-clis"
+      ],
+      "priority": "recommended",
+      "category": "database",
+      "examples": [
+        "mongosh 'mongodb://localhost:27017/mydb'",
+        "mongosh --eval 'db.collection.find({}).limit(5)'",
+        "mongosh 'mongodb+srv://user:pass@cluster.mongodb.net/db'"
+      ]
+    },
+    {
+      "id": "prisma",
+      "name": "Prisma CLI",
+      "command": "prisma",
+      "check": "prisma --version",
+      "install": {
+        "global": "npm install -g prisma",
+        "local": "npm install prisma",
+        "note": "ORM/migration CLI pour PostgreSQL, MySQL, SQLite, MongoDB. Source : https://github.com/prisma/prisma (Apache 2.0). Activation ulk : ./install.sh --with-database-clis."
+      },
+      "required_by": [
+        "--with-database-clis"
+      ],
+      "priority": "recommended",
+      "category": "database",
+      "examples": [
+        "prisma migrate dev --name init",
+        "prisma db push",
+        "prisma studio                  # UI web pour explorer la DB",
+        "prisma generate                # regénérer le client Prisma"
+      ]
+    },
+    {
+      "id": "redis-cli",
+      "name": "redis-cli",
+      "command": "redis-cli",
+      "check": "redis-cli --version",
+      "install": {
+        "macos": "brew install redis",
+        "linux": "apt-get install -y redis-tools",
+        "note": "Client Redis en ligne de commande. Inclus dans le package redis. Source : https://redis.io (BSD-3-Clause). Activation ulk : ./install.sh --with-database-clis."
+      },
+      "required_by": [
+        "--with-database-clis"
+      ],
+      "priority": "recommended",
+      "category": "database",
+      "examples": [
+        "redis-cli ping",
+        "redis-cli -h host -p 6379 -a password",
+        "redis-cli keys '*'",
+        "redis-cli monitor   # stream temps réel des commandes"
+      ]
+    },
+    {
+      "id": "sops",
+      "name": "SOPS (Secrets OPerationS)",
+      "command": "sops",
+      "check": "sops --version",
+      "install": {
+        "macos": "brew install sops",
+        "linux": "curl -LO https://github.com/getsops/sops/releases/latest/download/sops-linux-amd64 && chmod +x sops-linux-amd64 && mv sops-linux-amd64 /usr/local/bin/sops",
+        "note": "Chiffrement de fichiers secrets (YAML, JSON, ENV) via AWS KMS, GCP KMS, Azure Key Vault ou age. Source : https://github.com/getsops/sops (Mozilla Public License 2.0). Activation ulk : ./install.sh --with-security-clis."
+      },
+      "required_by": [
+        "--with-security-clis"
+      ],
+      "priority": "recommended",
+      "category": "security",
+      "examples": [
+        "sops --encrypt --age $(cat ~/.config/sops/age/keys.txt | grep 'public key' | awk '{print $NF}') secrets.yaml > secrets.enc.yaml",
+        "sops --decrypt secrets.enc.yaml",
+        "sops secrets.enc.yaml    # édite en clair, rechiffre à la fermeture"
+      ]
+    },
+    {
+      "id": "age",
+      "name": "age (encryption tool)",
+      "command": "age",
+      "check": "age --version",
+      "install": {
+        "macos": "brew install age",
+        "linux": "apt-get install age",
+        "note": "Outil de chiffrement moderne simple (remplace GPG pour les secrets). Source : https://github.com/FiloSottile/age (BSD-3-Clause). Activation ulk : ./install.sh --with-security-clis."
+      },
+      "required_by": [
+        "--with-security-clis"
+      ],
+      "priority": "recommended",
+      "category": "security",
+      "examples": [
+        "age-keygen -o key.txt                          # générer une clé",
+        "age -r age1xxx... -o secret.enc secret.txt     # chiffrer",
+        "age -d -i key.txt secret.enc > secret.txt      # déchiffrer"
+      ]
+    },
+    {
+      "id": "bw",
+      "name": "Bitwarden CLI (bw)",
+      "command": "bw",
+      "check": "bw --version",
+      "install": {
+        "macos": "brew install bitwarden-cli",
+        "linux": "npm install -g @bitwarden/cli",
+        "note": "CLI Bitwarden pour accéder au coffre de mots de passe depuis le terminal ou en CI. Source : https://github.com/bitwarden/clients (GPL-3.0, invoqué en sous-processus — OK politique TOK-005). Activation ulk : ./install.sh --with-security-clis."
+      },
+      "required_by": [
+        "--with-security-clis"
+      ],
+      "priority": "recommended",
+      "category": "security",
+      "examples": [
+        "bw login",
+        "bw unlock",
+        "bw get password my-service",
+        "bw list items --search github | jq '.[].name'"
+      ]
+    },
+    {
+      "id": "doppler",
+      "name": "Doppler CLI",
+      "command": "doppler",
+      "check": "doppler --version",
+      "install": {
+        "macos": "brew install dopplerhq/cli/doppler",
+        "linux": "curl -Ls https://cli.doppler.com/install.sh | sudo sh",
+        "note": "Gestionnaire de secrets centralisé (dev/staging/prod). Source : https://github.com/DopplerHQ/cli (Apache 2.0). Activation ulk : ./install.sh --with-security-clis."
+      },
+      "required_by": [
+        "--with-security-clis"
+      ],
+      "priority": "recommended",
+      "category": "security",
+      "examples": [
+        "doppler login",
+        "doppler setup",
+        "doppler run -- npm start     # injecte les secrets dans l'env",
+        "doppler secrets list",
+        "doppler secrets set API_KEY=xxx"
+      ]
+    },
+    {
+      "id": "himalaya",
+      "name": "Himalaya (email CLI)",
+      "command": "himalaya",
+      "check": "himalaya --version",
+      "install": {
+        "macos": "brew install himalaya",
+        "cargo": "cargo install himalaya",
+        "note": "Client email en ligne de commande (IMAP/SMTP). Source : https://github.com/pimalaya/himalaya (MIT). Activation ulk : ./install.sh --with-notif-clis."
+      },
+      "required_by": [
+        "--with-notif-clis"
+      ],
+      "priority": "optional",
+      "category": "notifications",
+      "examples": [
+        "himalaya list",
+        "himalaya read <id>",
+        "himalaya write                  # composer un email",
+        "himalaya send < email.eml"
+      ]
+    },
+    {
+      "id": "ntfy",
+      "name": "ntfy (push notifications)",
+      "command": "ntfy",
+      "check": "ntfy --version",
+      "install": {
+        "macos": "brew install ntfy",
+        "linux": "curl -fsSL https://ntfy.sh/install.sh | sh",
+        "note": "Serveur/client push notifications sans inscription. Source : https://github.com/binwiederhier/ntfy (Apache 2.0). Activation ulk : ./install.sh --with-notif-clis."
+      },
+      "required_by": [
+        "--with-notif-clis"
+      ],
+      "priority": "optional",
+      "category": "notifications",
+      "examples": [
+        "ntfy publish my-topic 'Build terminé'",
+        "ntfy subscribe my-topic",
+        "curl -d 'Deploy OK' ntfy.sh/my-topic   # sans CLI"
+      ]
+    },
+    {
+      "id": "slack-cli",
+      "name": "Slack CLI",
+      "command": "slack",
+      "check": "slack --version",
+      "install": {
+        "macos": "brew install slack-cli",
+        "note": "CLI officielle Slack (Bolt apps, workflows, déploiement). Source : https://api.slack.com/automation/cli (propriétaire/free). Activation ulk : ./install.sh --with-notif-clis."
+      },
+      "required_by": [
+        "--with-notif-clis"
+      ],
+      "priority": "optional",
+      "category": "notifications",
+      "examples": [
+        "slack login",
+        "slack create my-app",
+        "slack deploy",
+        "slack run   # mode dev local avec hot-reload"
+      ]
+    },
+    {
+      "id": "terminal-notifier",
+      "name": "terminal-notifier (macOS)",
+      "command": "terminal-notifier",
+      "check": "terminal-notifier -help 2>&1 | head -1",
+      "install": {
+        "macos": "brew install terminal-notifier",
+        "note": "Envoie des notifications macOS depuis le terminal ou des scripts. macOS uniquement. Source : https://github.com/julienXX/terminal-notifier (MIT). Activation ulk : ./install.sh --with-notif-clis."
+      },
+      "required_by": [
+        "--with-notif-clis"
+      ],
+      "priority": "optional",
+      "category": "notifications",
+      "examples": [
+        "terminal-notifier -message 'Build terminé' -title 'CI'",
+        "terminal-notifier -message 'Erreur' -sound Glass -open 'https://github.com'",
+        "terminal-notifier -group my-group -message 'Update' -remove my-group"
+      ]
+    },
+    {
+      "id": "gcalcli",
+      "name": "gcalcli (Google Calendar CLI)",
+      "command": "gcalcli",
+      "check": "gcalcli --version",
+      "install": {
+        "macos": "pip install gcalcli",
+        "linux": "pip install gcalcli",
+        "note": "CLI Google Calendar. Source : https://github.com/insanum/gcalcli (MIT). Requiert OAuth Google. Activation ulk : ./install.sh --with-notif-clis."
+      },
+      "required_by": [
+        "--with-notif-clis"
+      ],
+      "priority": "optional",
+      "category": "notifications",
+      "examples": [
+        "gcalcli agenda",
+        "gcalcli quick 'Réunion demain à 10h'",
+        "gcalcli calw   # vue hebdomadaire dans le terminal"
+      ]
+    },
+    {
+      "id": "twilio-cli",
+      "name": "Twilio CLI",
+      "command": "twilio",
+      "check": "twilio --version",
+      "install": {
+        "global": "npm install -g twilio-cli",
+        "macos": "brew tap twilio/brew && brew install twilio",
+        "note": "CLI Twilio (SMS, appels, WhatsApp, email via SendGrid). Source : https://github.com/twilio/twilio-cli (MIT). Requiert TWILIO_ACCOUNT_SID + TWILIO_AUTH_TOKEN. Activation ulk : ./install.sh --with-notif-clis."
+      },
+      "required_by": [
+        "--with-notif-clis"
+      ],
+      "priority": "optional",
+      "category": "notifications",
+      "examples": [
+        "twilio login",
+        "twilio api:core:messages:create --from +1xxx --to +1yyy --body 'Hello'",
+        "twilio phone-numbers:list"
+      ]
+    },
+    {
+      "id": "pingme",
+      "name": "pingme",
+      "command": "pingme",
+      "check": "pingme --version",
+      "install": {
+        "macos": "brew install kha7iq/tap/pingme",
+        "cargo": "cargo install pingme",
+        "note": "Outil de notifications multi-canaux (Slack, Telegram, Discord, email, Teams…) depuis le terminal. Source : https://github.com/kha7iq/pingme (MIT). Activation ulk : ./install.sh --with-notif-clis."
+      },
+      "required_by": [
+        "--with-notif-clis"
+      ],
+      "priority": "optional",
+      "category": "notifications",
+      "examples": [
+        "pingme telegram --token $TOKEN --receivers $CHAT_ID --msg 'Deploy OK'",
+        "pingme slack --token $TOKEN --channels general --msg 'Build failed'",
+        "pingme discord --token $TOKEN --server $SERVER --channel $CHANNEL --msg 'Done'"
+      ]
     }
   ]
 }

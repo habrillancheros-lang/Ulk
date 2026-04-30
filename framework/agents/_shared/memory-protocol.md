@@ -263,10 +263,11 @@ Lovecraft `memory distribute` injecte un bloc dans `CLAUDE.md` projet, **toujour
 
 ### `47-lovecraft` (orchestrateur)
 
-Mode `memory` avec 3 sous-commandes :
+Mode `memory` avec 4 sous-commandes :
 - `lovecraft memory capture` → lit MEMORY.md, délègue à `obsidian-vault (39)`, archive MEMORY.md
 - `lovecraft memory distribute` → lit `docs/_memory/`, filtre, délègue à `shuri (01) mode=sync`
 - `lovecraft memory surface` → lit `docs/_memory/`, retourne un résumé court (10-20 entrées) pour Godspeed/Bruce
+- `lovecraft memory curate [--dry-run] [--threshold-days N]` → scan vault, scoring pertinence, déduplication (similarité ≥ 0.85), archivage entrées obsolètes (score ≤ 0 + date > N jours, défaut 90) vers `docs/_memory/archive/` ; `--dry-run` par défaut (simulation sans écriture)
 
 ### `08-2b3` (checkpoint fin de session)
 
