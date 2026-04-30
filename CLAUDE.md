@@ -60,6 +60,25 @@ Agent numbering: numéros globaux préservés, prochain: **63**. Registry: `fram
 
 Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `framework/agents/_shared/phase-grid.md`.
 
+## Managed Agents (Anthropic beta)
+
+Sessions Claude Code cloud sans machine locale. Activation : `./install.sh --with-managed-agents`.
+
+**Agents disponibles** (portés dans `framework/managed-agents/orchestrators/`) :
+`ed209` · `sargeras` · `2b3` · `ci-guard` · `lovecraft-memory-capture`
+
+**Invocation CLI** : `ulk ma <agent> "<prompt>"` — charge l'AGENT_ID depuis `.ulk/managed-agents/ids.json`, crée une session SSE, streame la sortie.
+
+```bash
+ulk ma sargeras "Audit le repo ulk — 10 axes, rapport dans docs/audits/"
+ulk ma ed209 "Audit sécurité framework/agents/ — OWASP top 10"
+ulk install --audit-only --with-managed-agents   # → .ulk-reports/ma-audit-<ts>.json
+```
+
+**Trigger handlers** : `framework/managed-agents/triggers/cron-daily.ts` (Vercel/Lambda schedule) · `webhook-github.ts` (check_run GitHub event).
+
+Protocole complet : `framework/agents/_shared/managed-agents-protocol.md`
+
 ## Accountability (Audit Trail)
 
 Audit trail unifié des mutations agents (Edit · Write · MultiEdit · NotebookEdit · Bash) → `<projet>/.ulk-reports/accountability.jsonl`. Activation : `./install.sh --with-accountability` (PostToolUse hook, opt-in, gitignored).

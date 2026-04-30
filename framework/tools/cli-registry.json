@@ -1603,6 +1603,28 @@
     },
     {
       "id": "faru",
+      "name": "ant (Anthropic Managed Agents CLI)",
+      "command": "ant",
+      "check": "ant --version",
+      "install": {
+        "global": "npm install -g @anthropic-ai/ant",
+        "note": "CLI beta Anthropic pour provisionner les agents Managed Agents (API agents). Crée les agents YAML dans le cloud, retourne des AGENT_IDs. Requiert ANTHROPIC_API_KEY. Activation ulk : ./install.sh --with-managed-agents. IDs → .ulk/managed-agents/ids.json. Source : Anthropic (beta). Voir framework/agents/_shared/managed-agents-protocol.md."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "ulk install --with-managed-agents",
+        "framework/managed-agents/orchestrators/*",
+        "ulk ma <agent> <prompt>"
+      ],
+      "priority": "optional",
+      "category": "ai-platform",
+      "examples": [
+        "ant agents create --file agent.yaml    # provisionner un agent cloud",
+        "ant agents list                        # lister les agents provisionnés",
+        "ant agents delete <agent_id>           # supprimer un agent"
+      ]
+    },
+    {
       "name": "faru (kanban git-natif, agent-first)",
       "command": "faru",
       "check": "faru --version",

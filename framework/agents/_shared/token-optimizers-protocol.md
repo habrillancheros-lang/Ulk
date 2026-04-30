@@ -63,7 +63,23 @@ Tracées dans `docs/todo.md` (Epic Token Optimizers) :
 | Token Savior vs Code Review Graph | TOK-001 (P0) | SPIKE-003 + SPIKE-005 |
 | TTL par défaut cache MCP | TOK-002 (P0) | SPIKE-002 |
 | Caveman : flag, skill, ou les deux ? | TOK-003 (P1) | SPIKE-004 |
-| Politique licences (exclure AGPL ?) | TOK-005 (P2) | — |
+| Politique licences (exclure AGPL ?) | TOK-005 (P2) | ✅ décidé 2026-04-30 : AGPL exclu |
+
+### Politique licences — TOK-005 (décision 2026-04-30)
+
+**Règle : exclure les outils sous licence AGPL des intégrations ulk.**
+
+Raison : AGPL impose que tout code lié à un outil AGPL soit lui-même publié sous AGPL.
+Ulk est MIT — une dépendance AGPL forcerait un changement de licence ou une infrastructure de sandboxing.
+
+| Licence | Intégration ulk |
+|---------|-----------------|
+| MIT · Apache 2.0 · BSD · ISC | ✅ Adopt librement |
+| GPL-2.0 / GPL-3.0 (CLI externe) | ⚠️ OK si invoqué en sous-processus (ex: pandoc GPL-2+) |
+| AGPL-3.0 | ❌ Exclure — contamination virale même via réseau |
+| Commerciale / propriétaire | ✅ OK si usage libre autorisé (ex: Figma, Linear) |
+
+Application : lors de l'évaluation d'un nouvel outil (spikes, registry), vérifier la licence avant adoption.
 
 ---
 

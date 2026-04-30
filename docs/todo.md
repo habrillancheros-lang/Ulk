@@ -107,8 +107,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [ ] #DOC-MA-001 [P1] Guide utilisateur `docs/guides/managed-agents.md` — getting started (install + premier agent), liste des agents disponibles en MA, modèle de coût, FAQ #managed-agents #docs #effort-M
 - [ ] #DOC-MA-002 [P1] Section dans `docs/spec.md` § 4.x — référence vers `spec-managed-agents.md`, statut d'avancement, agents portés #managed-agents #docs #effort-S
 - [ ] #DOC-MA-003 [P2] Diagramme architecture — `framework/managed-agents/_shared/architecture.svg` (via `/architecture-diagram` skill) : Setup (control plane CLI/YAML) vs Runtime (data plane SDK/SSE) #managed-agents #docs #diagram #effort-S
-- [ ] #DOC-MA-004 [P2] Update `CLAUDE.md` (root) — bloc "Managed Agents" listant les agents disponibles + invocation `ulk ma <agent>` + lien vers guide #managed-agents #docs #effort-XS
-- [ ] #DOC-MA-005 [P2] Update `framework/tools/cli-registry.json` — ajouter `ant` dans la liste des CLIs ulk-aware ; protocole CLI-first applicable #managed-agents #docs #cli #effort-XS
+- [x] #DOC-MA-004 [P2] Update `CLAUDE.md` (root) — bloc Managed Agents : agents disponibles + `ulk ma` + trigger handlers + protocole #managed-agents #docs #effort-XS <!--done:2026-04-30-->
+- [x] #DOC-MA-005 [P2] Update `cli-registry.json` — `ant` ajouté (category: ai-platform, optional, required_by: managed-agents) #managed-agents #docs #cli #effort-XS <!--done:2026-04-30-->
 - [ ] #DOC-MA-006 [P3] Onboarding interactif via Tony (50) — Tony détecte si projet candidat à Managed Agents (CI lourde, audits réguliers) et propose `--with-managed-agents` dans le brief stack #managed-agents #docs #onboarding #effort-M
 
 ### Epic : Token Optimizers (analyse 2026-04-26)
@@ -118,7 +118,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 #### Décisions ouvertes (à trancher avant Phase 1)
 
-- [ ] #TOK-005 [P2] Décision : politique licences — exclure AGPL ; documenter dans `framework/agents/_shared/token-optimizers-protocol.md` #tokens #decision #effort-XS
+- [x] #TOK-005 [P2] Décision licences — AGPL exclu ; tableau MIT/GPL/AGPL/commercial dans `token-optimizers-protocol.md` #tokens #decision #effort-XS <!--done:2026-04-30-->
 
 #### Phase 1 — Spikes (validation des gains annoncés)
 
