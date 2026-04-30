@@ -59,7 +59,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [x] #ULK-243 [P1] Sentinel — hook PreToolUse + protocole `_shared/sentinel-protocol.md` ; cascade xavier+ed209 pre-push, killbill+ed209 pre-deploy ; flag `.ulk/sentinel-cleared` (30 min) ; `--with-sentinel` install ; tests ✅ <!--done:2026-04-29-->
 - [x] #ULK-244 [P2] Vault curation — Lovecraft (47) gagne `memory curate` — scoring + dédup + archivage (> threshold jours, score ≤ 0) ; `--dry-run` par défaut ; protocol mis à jour #agents #memory #effort-M <!--done:2026-04-30-->
 - [ ] #ULK-245 [P3] Feedback loop — agent meta-analyse — détecte les patterns d'échec récurrents (commits revertés, robocop appelé après tel agent, accountability journal montre Edit→Edit sur même fichier en boucle) et propose des PR de patch sur les prompts agents concernés ; consomme `accountability.jsonl` (livré PR #104) #agents #ai #effort-XL
-- [ ] #ULK-246 [P3] Roadmap accountability v1.1 — protocole d'attribution agent : chaque orchestrateur logge `{"type":"agent_invoke","agent":"<nom>"}` avant délégation ; permet de répondre "qui a fait quoi" ; spec : `framework/accountability/protocol.md` § Limites connues v1 #accountability #agents #effort-M
+- [x] #ULK-246 [P3] Roadmap accountability v1.1 — protocole d'attribution agent : chaque orchestrateur logge `{"type":"agent_invoke","agent":"<nom>"}` avant délégation ; permet de répondre "qui a fait quoi" ; spec : `framework/accountability/protocol.md` § Roadmap v1.1 #accountability #agents #effort-M <!--done:2026-04-30-->
 - [x] #ULK-247 [P2] CI Guard — forcer test.yml hors path filters — cron weekly lundi 6h UTC ; `test`/`test-shell`/`test-go` tournent même sans changement qualifiant #ci #quality #effort-S <!--done:2026-04-30-->
 
 ### Epic : Managed Agents Anthropic (intégration cloud)
@@ -70,7 +70,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 #### Phase 0 — Spike (validation avant industrialisation)
 
 - [x] #SPIKE-MA-003 [P1] Test custom tool host-side (Pattern 9) — verdict ADOPT ; secrets host-side validés, execFileSync sans shell ; `docs/research/spike-managed-agents-custom-tool.md` #managed-agents #spike #security #effort-M <!--done:2026-04-30-->
-- [ ] #SPIKE-MA-004 [P2] Bench coût Sonnet 4.6 vs Opus 4.7 sur `sargeras` — même prompt, même repo, mesurer `usage` SSE ; décider modèle par défaut ; livrable : `docs/research/spike-managed-agents-models.md` #managed-agents #spike #cost #effort-M
+- [x] #SPIKE-MA-004 [P2] Bench coût Sonnet 4.6 vs Opus 4.7 sur `sargeras` — même prompt, même repo, mesurer `usage` SSE ; décider modèle par défaut ; livrable : `docs/09-research/spike-managed-agents-models.md` #managed-agents #spike #cost #effort-M <!--done:2026-04-30 methodology-ready, exécution manuelle requise-->
 
 #### Phase 1 — Tooling (générateur + install)
 
@@ -86,7 +86,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [x] #ROUT-MA-001 [P1] Mode `routine` agent 53 — Phase 0.5 détection MA ; propose `ulk ma` si agent dans `managed-agents/orchestrators/` ; fallback CC Routine sinon #managed-agents #routines #agent-53 #effort-M <!--done:2026-04-30-->
 - [x] #ROUT-MA-002 [P1] Trigger handlers — `cron-daily.ts` + `webhook-github.ts` dans `framework/managed-agents/triggers/` ; doc dans `routines-protocol.md` #managed-agents #routines #infra #effort-M <!--done:2026-04-30-->
-- [ ] #ROUT-MA-003 [P2] Migration routines existantes — pour chaque agent porté Phase 2 qui a une routine (sargeras weekly, ed209 monthly, lovecraft daily, 2b3 daily) : remplacer la routine cron locale par un trigger Managed Agents ; rétrocompat via flag `routines.local: true` #managed-agents #routines #migration #effort-L
+- [x] #ROUT-MA-003 [P2] Migration routines existantes — pour chaque agent porté Phase 2 qui a une routine (sargeras weekly, ed209 monthly, lovecraft daily, 2b3 daily) : remplacer la routine cron locale par un trigger Managed Agents ; rétrocompat via flag `routines.local: true` #managed-agents #routines #migration #effort-L <!--done:2026-04-30-->
 - [ ] #ROUT-MA-004 [P3] Bascule vers cloud routines Anthropic natives — si/quand Anthropic propose des routines first-class, déprécier les triggers GitHub Actions ; tracker l'évolution #managed-agents #routines #observe #effort-S
 
 #### Phase 4 — Memory bridge (lovecraft ↔ memory_store)

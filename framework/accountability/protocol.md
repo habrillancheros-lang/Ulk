@@ -88,6 +88,44 @@ Les agents suivants peuvent lire `accountability.jsonl` pour leurs audits :
 - **Pas de signature** : les entrées ne sont pas signées cryptographiquement. Suffit pour de l'audit interne, pas pour de la conformité externe.
 - **Rotation manuelle** : à >10k entrées, archiver à la main (`mv accountability.jsonl accountability-YYYY-MM.jsonl`).
 
+## Roadmap v1.1 — Attribution Agent
+
+### Objectif
+
+Répondre à la question "quel agent a fait quoi ?" en traçant les invocations d'agents dans le journal d'audit.
+
+### Format de l'événement d'invocation
+
+Chaque orchestrateur qui délègue à un sous-agent doit logger :
+
+```json
+{"type":"agent_invoke","agent":"<nom>","invoked_by":"<orchestrateur>","timestamp":"<ISO8601>","session_id":"<id>","phase":"<phase-courante>"}
+```
+
+### Orchestrateurs concernés
+
+- **bruce (25)** — orchestrateur principal, délègue vers tous les agents
+- **blackemperor (18)** — multi-mode, délègue selon le mode détecté
+- **lovecraft (47)** — délègue vers obsidian-vault (39) pour les opérations mémoire
+- **frontend-orchestrateur** — dispatche vers brique, stark, ranma, etc.
+- Tout agent utilisant le `Task` tool pour sous-déléguer
+
+### Implémentation (Phase v1.1)
+
+- Ajouter un hook `PostAgentInvoke` dans les orchestrateurs qui utilisent Task tool
+- Logger dans `.ulk-reports/accountability.jsonl` (même fichier que les mutations Edit/Write)
+- Rapport enrichi : `accountability-report.sh` affiche la chaîne d'invocations
+
+### Requêtes utiles
+
+```bash
+# Qui a modifié X ?
+grep '"file_path":"<X>"' .ulk-reports/accountability.jsonl | jq '.agent // .invoked_by'
+
+# Chaîne d'appels pour une session
+jq 'select(.session_id=="<id>") | [.type, .agent // .tool]' .ulk-reports/accountability.jsonl
+```
+
 ## Roadmap
 
 - v1.1 : protocole d'attribution agent (`agent_invoke` / `agent_return`)

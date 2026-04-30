@@ -242,6 +242,98 @@ Voir `_shared/managed-agents-protocol.md` pour la checklist de portage complète
 
 ---
 
+## Migration vers Managed Agents (ROUT-MA-003)
+
+Les routines Claude Code locales (CC Routine, `/schedule`) des agents portés en Managed Agents
+sont remplacées par des triggers spécialisés dans `framework/managed-agents/triggers/routines/`.
+
+### Flag `routines.local: true` (rétrocompatibilité)
+
+Pour les agents qui doivent conserver leur routine CC locale en parallèle du trigger MA,
+ajouter `routines.local: true` dans `.ulk/config.json` :
+
+```json
+{
+  "managed-agents": {
+    "agents": {
+      "sargeras": { "routines.local": false },
+      "ed209":    { "routines.local": false },
+      "lovecraft": { "routines.local": false },
+      "2b3":      { "routines.local": false },
+      "ci-guard": { "routines.local": false }
+    }
+  }
+}
+```
+
+`routines.local: false` (défaut) — la routine CC locale est désactivée, le trigger MA prend le relai.
+`routines.local: true` — les deux coexistent (CC Routine locale + trigger MA).
+
+### Tableau de mapping — Agent → Trigger → Schedule → Env vars
+
+| Agent | Trigger file | Schedule (cron UTC) | Env vars spécifiques |
+|-------|-------------|---------------------|----------------------|
+| `sargeras` (45) | `triggers/routines/sargeras-weekly.ts` | `0 9 * * 1` (lundi 9h) | `SARGERAS_REPO`, `SARGERAS_BRANCH` |
+| `ed209` (52) | `triggers/routines/ed209-monthly.ts` | `0 3 1 * *` (1er du mois 3h) | `ED209_REPO`, `ED209_BRANCH`, `ED209_SCOPE` |
+| `lovecraft` (47) | `triggers/routines/lovecraft-daily.ts` | `0 8 * * *` (quotidien 8h) | `MEMORY_STORE_ID`, `LOVECRAFT_MEMORY_MD` |
+| `2b3` (08) | `triggers/routines/2b3-daily.ts` | `0 18 * * *` (quotidien 18h) | `GH_TOKEN`, `CHECKPOINT_BRANCH`, `CHECKPOINT_REPO` |
+| `ci-guard` (54) | `triggers/routines/ci-guard-on-failure.ts` | webhook `check_suite.completed` | `GITHUB_WEBHOOK_SECRET`, `GH_TOKEN`, `CI_GUARD_BASE_BRANCH` |
+
+Env vars communes à tous : `ANTHROPIC_API_KEY` + `ULK_IDS_JSON`.
+
+### Instructions de déploiement
+
+**Vercel (recommandé pour sargeras, ed209, lovecraft, 2b3) :**
+
+```bash
+# 1. Copier le trigger dans votre projet
+cp framework/managed-agents/triggers/routines/sargeras-weekly.ts api/routines/sargeras-weekly.ts
+
+# 2. Set les env vars
+vercel env add ANTHROPIC_API_KEY
+vercel env add ULK_IDS_JSON          # contenu de .ulk/managed-agents/ids.json
+vercel env add SARGERAS_REPO         # ex: https://github.com/org/repo
+
+# 3. Ajouter dans vercel.json
+# { "crons": [{ "path": "/api/routines/sargeras-weekly", "schedule": "0 9 * * 1" }] }
+
+# 4. Déployer
+vercel deploy
+```
+
+**Vercel + GitHub Webhook (ci-guard) :**
+
+```bash
+# 1. Copier le trigger
+cp framework/managed-agents/triggers/routines/ci-guard-on-failure.ts api/routines/ci-guard-on-failure.ts
+
+# 2. Set les env vars
+vercel env add ANTHROPIC_API_KEY
+vercel env add ULK_IDS_JSON
+vercel env add GITHUB_WEBHOOK_SECRET  # générer avec: openssl rand -hex 32
+vercel env add GH_TOKEN               # token GitHub avec scope repo
+
+# 3. Déployer
+vercel deploy
+
+# 4. Configurer le webhook GitHub
+# → Settings → Webhooks → Add webhook
+#   URL     : https://<your-domain>/api/routines/ci-guard-on-failure
+#   Content : application/json
+#   Secret  : valeur de GITHUB_WEBHOOK_SECRET
+#   Events  : "Check suites"
+```
+
+**AWS Lambda + EventBridge (alternative) :**
+
+```bash
+# Déployer avec le handler lambdaHandler exporté
+# Schedule EventBridge : cron(0 9 ? * MON *) pour sargeras-weekly
+# API Gateway pour ci-guard-on-failure (webhook)
+```
+
+---
+
 ## Vérification avant déploiement
 
 ```bash
@@ -249,5 +341,5 @@ Voir `_shared/managed-agents-protocol.md` pour la checklist de portage complète
 # 1. Ouvrir une session Claude Code
 # 2. Coller le prompt exact
 # 3. Vérifier le comportement sur un repo test
-# 4. Uniquement si OK → créer la routine via /schedule ou web UI
+# 4. Uniquement si OK → déployer le trigger
 ```
