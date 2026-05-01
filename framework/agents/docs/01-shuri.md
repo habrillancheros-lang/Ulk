@@ -206,6 +206,24 @@ SLUG=$(echo "<titre>" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9
 CARD_DIR="docs/backlog/$(date +%Y-%m-%d)-spec-${SLUG}"
 mkdir -p "$CARD_DIR"
 
+# Extraire tags + effort via LLM local (voir _shared/local-llm-protocol.md)
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+OLLAMA=$(ollama list 2>/dev/null | grep -q "gemma3:1b" && echo "yes" || echo "no")
+BRIEF_TEXT="<résumé du brief collecté en phase S2>"
+META_PROMPT="From this spec description, extract:
+1. tags: 2-4 lowercase kebab-case keywords (YAML list)
+2. effort: one of XS S M L XL XXL
+Reply in this exact format:
+tags: [tag1, tag2]
+effort: M"
+if [ "$APFEL" = "yes" ] && [ "${#BRIEF_TEXT}" -lt 4000 ]; then
+  CARD_META=$(echo "$BRIEF_TEXT" | apfel -q "$META_PROMPT" 2>/dev/null)
+elif [ "$OLLAMA" = "yes" ]; then
+  CARD_META=$(echo "$BRIEF_TEXT" | ollama run gemma3:1b "$META_PROMPT" 2>/dev/null)
+fi
+CARD_TAGS=$(echo "$CARD_META" | grep '^tags:' | sed 's/tags: //' || echo "[spec]")
+CARD_EFFORT=$(echo "$CARD_META" | grep '^effort:' | sed 's/effort: //' || echo "M")
+
 # CARD.md (carte kanban)
 cat > "$CARD_DIR/CARD.md" <<EOF
 ---
@@ -214,7 +232,8 @@ type: spec
 status: wip
 assignee: shuri
 priority: high
-tags: [spec]
+tags: ${CARD_TAGS}
+effort: ${CARD_EFFORT}
 spec: $SLUG
 created: $(date +%Y-%m-%d)
 ---

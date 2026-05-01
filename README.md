@@ -124,7 +124,13 @@ brew install Arthur-Ficial/tap/apfel   # installer
 ./install.sh --check                   # verifier la detection
 ```
 
-10 agents l'utilisent automatiquement si present : godspeed, 2b3, vision, robocop, shuri, friday, strange, lovecraft, sargeras, ed209. Chaque invocation est tracee dans `docs/apfel-report.md` (stats cumulatives). Sans apfel, tout fonctionne normalement (fallback Claude).
+2 agents l'utilisent actuellement (godspeed, 2b3) — fallback Claude si absent. Protocole unifié : `framework/agents/_shared/local-llm-protocol.md`. Roadmap : task-runner (commit msg), ci-guard (classification erreur CI), shuri (frontmatter YAML).
+
+Multiplateforme : `ollama gemma3:1b` couvre les mêmes micro-tâches sur Linux/Windows (128K ctx, diffs longs) :
+
+```bash
+brew install ollama && ollama pull gemma3:1b   # multiplateforme
+```
 
 ## Community Skills (bundlés)
 

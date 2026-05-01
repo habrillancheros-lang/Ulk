@@ -50,8 +50,10 @@ pandoc -f docx -t markdown brief.docx | notesmd-cli create name="docs/spec/from-
 defuddle parse https://example.com/article --markdown | notesmd-cli create name="docs/research/source" content=-
 ```
 
-## LLM local (macOS uniquement)
-- **apfel** : CLI Apple Intelligence — deleguer les micro-taches (extraction, classification, resume) a Apple Intelligence au lieu de consommer des tokens Claude. Gratuit, local, ~1-3s. Voir `_shared/apfel-protocol.md`. Install : `brew install Arthur-Ficial/tap/apfel`
+## LLM local
+- **apfel** (macOS 26+ Apple Silicon) : micro-tâches courtes (<4K tokens). `brew install Arthur-Ficial/tap/apfel`
+- **ollama gemma3:1b** (multiplateforme) : diffs longs (128K ctx). `brew install ollama && ollama pull gemma3:1b`
+- Protocole unifié : `_shared/local-llm-protocol.md` · Helpers : `framework/tools/llm-local.sh`
 
 ## Composition
 Utiliser les pipes Unix pour chaîner :

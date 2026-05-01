@@ -120,7 +120,25 @@ Si les logs ne sont pas accessibles via CLI :
 
 ### 3.1 — Identifier le type d'échec
 
-Classifier l'échec dans une des catégories :
+**Via LLM local** (rapide, 0 tokens Claude) :
+
+```bash
+# Détection (voir _shared/local-llm-protocol.md · helpers : framework/tools/llm-local.sh)
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+OLLAMA=$(ollama list 2>/dev/null | grep -q "gemma3:1b" && echo "yes" || echo "no")
+
+LOG_SNIPPET="<100 premières lignes d'erreur du log CI>"
+if [ "$APFEL" = "yes" ] && [ "${#LOG_SNIPPET}" -lt 4000 ]; then
+  CATEGORY=$(echo "$LOG_SNIPPET" | apfel -q \
+    "Classify this CI error as exactly one of: Build, Tests, Lint, Deps, Config, Infra. Reply with the word only." 2>/dev/null)
+elif [ "$OLLAMA" = "yes" ]; then
+  CATEGORY=$(echo "$LOG_SNIPPET" | ollama run gemma3:1b \
+    "Classify this CI error as exactly one of: Build, Tests, Lint, Deps, Config, Infra. Reply with the word only." 2>/dev/null)
+fi
+echo "▸ Catégorie détectée : ${CATEGORY:-à classer manuellement}"
+```
+
+**Fallback — classification par patterns** :
 
 | Catégorie | Signaux | Fichiers suspects |
 |-----------|---------|-------------------|

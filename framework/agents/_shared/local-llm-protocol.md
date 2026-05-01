@@ -63,7 +63,9 @@ fi
 | TODOs/secrets sur diff | apfel > ollama | 2b3 (08) Phase 1.4 |
 | Nommage camelCase | apfel > ollama | 2b3 (08) Phase 1.5 |
 | Scan secrets (diff) | apfel > ollama | 2b3 (08) Phase 4.6 |
-| **Commit message** | **ollama > apfel** | 2b3 (08) Phase 5 |
+| **Commit message** | **ollama > apfel** | 2b3 (08) Phase 5 · task-runner (04) |
+| **Classification erreur CI** | **apfel > ollama** | ci-guard (54) Phase 3.1 |
+| **Extraction tags/effort spec** | **apfel > ollama** | shuri (01) CARD.md faru |
 
 ## Contraintes
 
