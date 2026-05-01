@@ -59,8 +59,8 @@ echo "▸ Mode documentaire : $DOC_MODE"
 | Mode | Spec | Todo |
 |---|---|---|
 | `obsidian` | `docs/spec.md` (Obsidian frontmatter) | `docs/todo.md` (Kanban plugin) |
-| `coexist` | `backlog/YYYY-MM-DD-spec-<slug>/` (faru) | `docs/todo.md` (Kanban plugin) |
-| `faru` | `backlog/YYYY-MM-DD-spec-<slug>/` (faru) | `backlog/YYYY-MM-DD-task-<slug>/` (faru) |
+| `coexist` | `docs/backlog/YYYY-MM-DD-spec-<slug>/` (faru) | `docs/todo.md` (Kanban plugin) |
+| `faru` | `docs/backlog/YYYY-MM-DD-spec-<slug>/` (faru) | `docs/backlog/YYYY-MM-DD-task-<slug>/` (faru) |
 
 ---
 
@@ -203,7 +203,7 @@ Si `docs/spec.md` existe déjà :
 
 ```bash
 SLUG=$(echo "<titre>" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-')
-CARD_DIR="backlog/$(date +%Y-%m-%d)-spec-${SLUG}"
+CARD_DIR="docs/backlog/$(date +%Y-%m-%d)-spec-${SLUG}"
 mkdir -p "$CARD_DIR"
 
 # CARD.md (carte kanban)
@@ -336,12 +336,12 @@ fi
 
 Génère `docs/todo.md` au format Obsidian Kanban plugin (voir structure ci-dessous).
 
-**Mode `faru`** → une carte `backlog/` par tâche :
+**Mode `faru`** → une carte `docs/backlog/` par tâche :
 
 ```bash
 for TASK in "<tâche-1>" "<tâche-2>"; do
   SLUG=$(echo "$TASK" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-')
-  CARD_DIR="backlog/$(date +%Y-%m-%d)-task-${SLUG}"
+  CARD_DIR="docs/backlog/$(date +%Y-%m-%d)-task-${SLUG}"
   mkdir -p "$CARD_DIR"
   cat > "$CARD_DIR/CARD.md" <<EOF
 ---

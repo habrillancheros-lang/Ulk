@@ -312,7 +312,7 @@ Note : la migration des agents est progressive. Tant qu'un agent n'est pas mis �
 **faru** (https://github.com/fluado/faru, MIT) est une alternative à ce protocole
 Obsidian pour les projets qui préfèrent le modèle **un dossier = une carte** :
 
-- Chaque spec / tâche / kata est un dossier `backlog/YYYY-MM-DD-TYPE-SLUG/CARD.md`
+- Chaque spec / tâche / kata est un dossier `docs/backlog/YYYY-MM-DD-TYPE-SLUG/CARD.md`
 - Board web live (`faru`, localhost:3000) sans Obsidian
 - Auto-commit git atomique par carte
 - Dispatch natif vers agents Claude (`faru dispatch <slug>`)
@@ -322,7 +322,7 @@ Référence complète : `_shared/faru-protocol.md` · CLI registry entry : `faru
 
 **Coexistence recommandée dans un même projet** :
 - `docs/todo.md` (Obsidian Kanban) → tâches de session (< 1 jour)
-- `backlog/` (faru) → specs long-courrier, milestones, kata récurrents
+- `docs/backlog/` (faru) → specs long-courrier, milestones, kata récurrents
 
 ## Migration des projets existants
 

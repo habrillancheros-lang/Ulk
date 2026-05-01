@@ -66,8 +66,8 @@ echo "▸ Mode documentaire : $DOC_MODE"
 | `DOC_MODE` | Source des tâches | Mise à jour statut |
 |---|---|---|
 | `obsidian` | `docs/todo.md` (Kanban) | Déplacer la ligne dans `## Done` |
-| `coexist` | `docs/todo.md` (Kanban) | Idem — `backlog/` réservé aux specs/kata |
-| `faru` | `backlog/*/CARD.md` (`type: task`) | `sed` frontmatter `status: wip/done` |
+| `coexist` | `docs/todo.md` (Kanban) | Idem — `docs/backlog/` réservé aux specs/kata |
+| `faru` | `docs/backlog/*/CARD.md` (`type: task`) | `sed` frontmatter `status: wip/done` |
 
 ---
 
@@ -83,11 +83,11 @@ cat docs/todo.md
 **Mode `faru`** :
 ```bash
 # Tâches todo
-grep -rl "^status: todo" backlog/*/CARD.md 2>/dev/null | sort
+grep -rl "^status: todo" docs/backlog/*/CARD.md 2>/dev/null | sort
 # Tâches en cours
-grep -rl "^status: wip" backlog/*/CARD.md 2>/dev/null | sort
+grep -rl "^status: wip" docs/backlog/*/CARD.md 2>/dev/null | sort
 # Lire une carte
-cat backlog/<slug>/CARD.md
+cat docs/backlog/<slug>/CARD.md
 ```
 
 Extraire :
@@ -277,7 +277,7 @@ Critère atteint ? [Oui/Non]
 
 **Mode `faru`** — mettre à jour le frontmatter de la carte :
 ```bash
-CARD="backlog/<slug>/CARD.md"
+CARD="docs/backlog/<slug>/CARD.md"
 sed -i 's/^status: wip/status: done/' "$CARD"
 # Ajouter la date de complétion
 sed -i "/^status: done/a completed: $(date +%Y-%m-%d)" "$CARD"

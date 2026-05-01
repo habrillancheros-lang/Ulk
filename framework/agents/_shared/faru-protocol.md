@@ -8,12 +8,12 @@
 
 **faru** est un kanban git-natif agent-first. Contrairement au format Obsidian
 (un fichier `.md` pour tout le board), faru stocke chaque carte comme un dossier
-dans `backlog/` — lisible dans n'importe quel éditeur, versionné atomiquement,
+dans `docs/backlog/` — lisible dans n'importe quel éditeur, versionné atomiquement,
 dispatchable vers un agent Claude.
 
 Avantages clés face à `docs/todo.md` (Obsidian Kanban) :
 
-| Dimension | Obsidian Kanban (`docs/todo.md`) | faru (`backlog/`) |
+| Dimension | Obsidian Kanban (`docs/todo.md`) | faru (`docs/backlog/`) |
 |---|---|---|
 | Granularité | Toutes les cartes dans un seul fichier | Un dossier par carte (diff atomique) |
 | Specs liées | Wikilinks vers `docs/spec/*.md` | `CARD.md` + fichiers satellites dans le dossier |
@@ -30,8 +30,8 @@ Avantages clés face à `docs/todo.md` (Obsidian Kanban) :
 | Mode | Valeur `doc-mode:` | Comportement |
 |---|---|---|
 | **obsidian** | `obsidian` | Tout dans `docs/todo.md` + `docs/spec.md` (mode historique) |
-| **coexist** | `coexist` ou absent + `backlog/` présent | `docs/todo.md` pour les tasks session · `backlog/` pour specs, kata, milestones |
-| **faru** | `faru` | `backlog/` pour tout (tasks + specs + kata) |
+| **coexist** | `coexist` ou absent + `docs/backlog/` présent | `docs/todo.md` pour les tasks session · `docs/backlog/` pour specs, kata, milestones |
+| **faru** | `faru` | `docs/backlog/` pour tout (tasks + specs + kata) |
 
 ### Déclarer le mode dans `CLAUDE.md`
 
@@ -62,9 +62,9 @@ fi
 | Type de contenu | Durée/Nature | Outil |
 |---|---|---|
 | Tâche de session | < 1 jour, atomique | `docs/todo.md` (Obsidian Kanban) |
-| Epic / milestone | Multi-jours, structuré | `backlog/YYYY-MM-DD-milestone-*/` (faru) |
-| Spec | Documentaire long-courrier | `backlog/YYYY-MM-DD-spec-*/` (faru) |
-| Kata récurrent | Cron, dojo | `backlog/YYYY-MM-DD-kata-*/` (faru) |
+| Epic / milestone | Multi-jours, structuré | `docs/backlog/YYYY-MM-DD-milestone-*/` (faru) |
+| Spec | Documentaire long-courrier | `docs/backlog/YYYY-MM-DD-spec-*/` (faru) |
+| Kata récurrent | Cron, dojo | `docs/backlog/YYYY-MM-DD-kata-*/` (faru) |
 
 Les deux modes sont **compatibles** dans un même projet grâce à `coexist`.
 
@@ -83,7 +83,7 @@ npx faru                     # usage ponctuel sans install global
 ## Structure de répertoire
 
 ```
-backlog/
+docs/backlog/
 ├── 2026-04-29-spec-auth-system/
 │   ├── CARD.md              # carte principale (frontmatter + description)
 │   └── SPEC.md              # spec détaillée (optionnel, lié depuis CARD.md)
@@ -194,14 +194,14 @@ Lancer `npm audit` et consigner les vulnérabilités nouvelles dans `findings/`.
 
 ```bash
 faru                              # démarre le board (localhost:3000, live reload)
-faru new task "Titre de la tâche" # crée une carte task dans backlog/
-faru new spec "Titre de la spec"  # crée une carte spec dans backlog/
-faru new kata "Titre du kata"     # crée une carte kata dans backlog/
+faru new task "Titre de la tâche" # crée une carte task dans docs/backlog/
+faru new spec "Titre de la spec"  # crée une carte spec dans docs/backlog/
+faru new kata "Titre du kata"     # crée une carte kata dans docs/backlog/
 faru dispatch <slug>              # dispatche la carte vers un agent (driver CDP)
 faru dojo                         # liste les kata et leur prochain run
 faru dojo run <slug>              # exécute un kata manuellement
 faru status                       # résumé : todo/wip/done par type
-faru archive <slug>               # marque done + déplace vers backlog/_archive/
+faru archive <slug>               # marque done + déplace vers docs/backlog/_archive/
 ```
 
 **Git auto-commit** : faru auto-commit toutes les 5 secondes quand le board
@@ -226,8 +226,8 @@ sinon :
 faru new task "Refactoriser le routeur" --assignee task-runner --priority high --effort M
 
 # Via fichier direct (si CLI absent)
-mkdir -p "backlog/$(date +%Y-%m-%d)-task-refactoriser-routeur"
-cat > "backlog/$(date +%Y-%m-%d)-task-refactoriser-routeur/CARD.md" <<EOF
+mkdir -p "docs/backlog/$(date +%Y-%m-%d)-task-refactoriser-routeur"
+cat > "docs/backlog/$(date +%Y-%m-%d)-task-refactoriser-routeur/CARD.md" <<EOF
 ---
 title: Refactoriser le routeur
 type: task
@@ -243,19 +243,19 @@ created: $(date +%Y-%m-%d)
 
 Description de la tâche.
 EOF
-git add backlog/ && git commit -m "board: Refactoriser le routeur"
+git add docs/backlog/ && git commit -m "board: Refactoriser le routeur"
 ```
 
 ### Mettre à jour le statut (agent)
 
 ```bash
 # Passage todo → wip
-sed -i 's/^status: todo/status: wip/' backlog/2026-04-29-task-refactoriser-routeur/CARD.md
-git add backlog/2026-04-29-task-refactoriser-routeur/ && git commit -m "board: wip — Refactoriser le routeur"
+sed -i 's/^status: todo/status: wip/' docs/backlog/2026-04-29-task-refactoriser-routeur/CARD.md
+git add docs/backlog/2026-04-29-task-refactoriser-routeur/ && git commit -m "board: wip — Refactoriser le routeur"
 
 # Passage wip → done
-sed -i 's/^status: wip/status: done/' backlog/2026-04-29-task-refactoriser-routeur/CARD.md
-git add backlog/2026-04-29-task-refactoriser-routeur/ && git commit -m "board: done — Refactoriser le routeur"
+sed -i 's/^status: wip/status: done/' docs/backlog/2026-04-29-task-refactoriser-routeur/CARD.md
+git add docs/backlog/2026-04-29-task-refactoriser-routeur/ && git commit -m "board: done — Refactoriser le routeur"
 ```
 
 ### Lire le board (agent)
@@ -265,10 +265,10 @@ git add backlog/2026-04-29-task-refactoriser-routeur/ && git commit -m "board: d
 faru status
 
 # Lister toutes les cartes wip
-grep -rl "^status: wip" backlog/*/CARD.md
+grep -rl "^status: wip" docs/backlog/*/CARD.md
 
 # Lire une carte
-cat backlog/2026-04-29-spec-auth-system/CARD.md
+cat docs/backlog/2026-04-29-spec-auth-system/CARD.md
 ```
 
 ## Bases documentaires en mode faru
@@ -278,7 +278,7 @@ par `type: spec`. Plus besoin de `docs/spec.base` (Obsidian Base).
 
 ```bash
 # Vue "specs actives"
-grep -rl "^type: spec" backlog/*/CARD.md \
+grep -rl "^type: spec" docs/backlog/*/CARD.md \
   | xargs grep -l "^status: wip\|^status: todo" \
   | sort
 
@@ -292,12 +292,12 @@ Pour une vue riche (tableau, cards, groupBy), utiliser `faru` (board web).
 
 | Concept ulk | Format Obsidian | Format faru |
 |---|---|---|
-| Tâche todo | `- [ ] **[ULK-NNN]** Description` dans `docs/todo.md` | `backlog/YYYY-MM-DD-task-slug/CARD.md` |
-| Spec | `docs/spec.md` ou `docs/spec/<slug>.md` | `backlog/YYYY-MM-DD-spec-slug/CARD.md` + `SPEC.md` |
+| Tâche todo | `- [ ] **[ULK-NNN]** Description` dans `docs/todo.md` | `docs/backlog/YYYY-MM-DD-task-slug/CARD.md` |
+| Spec | `docs/spec.md` ou `docs/spec/<slug>.md` | `docs/backlog/YYYY-MM-DD-spec-slug/CARD.md` + `SPEC.md` |
 | Base documentaire | `docs/spec.base` (Obsidian Base) | Board faru filtré `type: spec` |
 | Colonne kanban | `## In progress` dans `docs/todo.md` | Champ `status: wip` |
-| Tâche récurrente | Absent (hors Obsidian) | `backlog/kata-slug/CARD.md` + `schedule:` cron |
-| Mémoire vault | `docs/_memory/` (lovecraft) | Compatible : `backlog/memory-*/CARD.md` optionnel |
+| Tâche récurrente | Absent (hors Obsidian) | `docs/backlog/kata-slug/CARD.md` + `schedule:` cron |
+| Mémoire vault | `docs/_memory/` (lovecraft) | Compatible : `docs/backlog/memory-*/CARD.md` optionnel |
 
 ## Activation dans un projet ulk
 
@@ -308,14 +308,14 @@ mkdir -p backlog
 # 2. Créer le fichier .faru (config optionnelle)
 cat > .faru <<EOF
 {
-  "backlog": "backlog",
+  "backlog": "docs/backlog",
   "autoCommit": true,
   "port": 3000
 }
 EOF
 
-# 3. Ajouter backlog/_archive/ au .gitignore (optionnel)
-echo "backlog/_archive/" >> .gitignore
+# 3. Ajouter docs/backlog/_archive/ au .gitignore (optionnel)
+echo "docs/backlog/_archive/" >> .gitignore
 
 # 4. Lancer le board
 faru
@@ -323,13 +323,13 @@ faru
 
 ## Agents impactés
 
-- **Shuri (01)** — mode `spec` → créer/mettre à jour `backlog/<slug>/CARD.md` + `SPEC.md`
-- **Task Runner (04)** — lire/écrire les cartes `type: task` dans `backlog/`
+- **Shuri (01)** — mode `spec` → créer/mettre à jour `docs/backlog/<slug>/CARD.md` + `SPEC.md`
+- **Task Runner (04)** — lire/écrire les cartes `type: task` dans `docs/backlog/`
 - **2b3 (08)** — checkpoint : passer les cartes terminées à `status: done`
 - **Bruce (25)** — dashboard : agréger `faru status` dans le rapport de session
-- **Godspeed (00)** — diagnostic : détecter la présence de `backlog/` + valider le format
+- **Godspeed (00)** — diagnostic : détecter la présence de `docs/backlog/` + valider le format
 - **ED-209 (52)** — kata `type: kata` pour les audits récurrents (dojo)
-- **Gandalf (34)** — surveiller le drift entre `docs/todo.md` (Obsidian) et `backlog/` (faru) si les deux coexistent
+- **Gandalf (34)** — surveiller le drift entre `docs/todo.md` (Obsidian) et `docs/backlog/` (faru) si les deux coexistent
 
 ## Coexistence avec Obsidian Kanban
 
@@ -339,14 +339,14 @@ Les deux formats peuvent coexister dans le même projet :
 docs/
 ├── todo.md       ← Obsidian Kanban (session, tâches courtes)
 └── spec.md       ← Obsidian spec (legacy ou référence)
-backlog/
+docs/backlog/
 ├── 2026-04-29-spec-auth/   ← faru (specs long-courrier)
 └── 2026-04-29-kata-*/      ← faru (dojo récurrents)
 ```
 
 **Règle de séparation recommandée** :
 - `docs/todo.md` → tâches de session (durée < 1 jour, gérées par Task Runner)
-- `backlog/` → specs, milestones, kata récurrents (durée > 1 jour ou récurrents)
+- `docs/backlog/` → specs, milestones, kata récurrents (durée > 1 jour ou récurrents)
 
 ## Référence
 
