@@ -52,7 +52,7 @@ Si le champ est absent, les agents appliquent la détection automatique.
 DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null \
   | sed 's/doc-mode:[[:space:]]*//' | tr -d '[:space:]"'"'"')
 if [ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ]; then
-  [ -d backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
+  [ -d docs/backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
 fi
 # DOC_MODE = obsidian | coexist | faru
 ```
@@ -211,9 +211,9 @@ désactivable avec `--no-watch`.
 ## Protocole d'utilisation par les agents
 
 ```
-si command -v faru && [ -d backlog ] :
+si command -v faru && [ -d docs/backlog ] :
     → utiliser faru CLI (creation, dispatch, status)
-sinon si [ -d backlog ] :
+sinon si [ -d docs/backlog ] :
     → lire/écrire directement les CARD.md (frontmatter + contenu)
 sinon :
     → fallback Obsidian Kanban (docs/todo.md) — voir obsidian-doc-protocol.md

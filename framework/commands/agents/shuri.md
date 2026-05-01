@@ -51,7 +51,7 @@ Avant toute écriture de spec ou de todo, détecter le mode actif :
 DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null \
   | sed 's/doc-mode:[[:space:]]*//' | tr -d '[:space:]"'"'"')
 [ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ] && {
-  [ -d backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
+  [ -d docs/backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
 }
 echo "▸ Mode documentaire : $DOC_MODE"
 ```
