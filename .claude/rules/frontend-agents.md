@@ -32,6 +32,12 @@ The **brique** agent (`15-frontend/01-brique.md`) uses design rules for pixel-pe
 | Pencil | `06-pencil-generator.md` | Next.js to .pen files |
 | Shadcn Migrator | `07-shadcn-migrator.md` | Migration plan to pure shadcn/ui |
 
+## Plugin Marketplace
+
+| Plugin | Install | Usage |
+|--------|---------|-------|
+| `ui-ux-pro-max-skill` | `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill` | Lookup palettes (161), font pairings (57), UX guidelines (99), chart types (25) par industrie/stack — complémentaire à `/hue` (génération) |
+
 ## Checklists
 
 Reference checklists in `15-frontend/checklists/`:

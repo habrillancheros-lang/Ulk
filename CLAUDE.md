@@ -219,6 +219,11 @@ Format canonique de la doc projet :
 
 Opt-out : `./install.sh --without-obsidian-skills`
 
+## Plugins Marketplace (opt-in, Claude Code marketplace)
+
+Ces plugins s'installent via le marketplace Claude Code (pas via install.sh) :
+- `ui-ux-pro-max-skill` (nextlevelbuilder, 72.8k stars) — lookup design contextuel : 161 palettes industry-specific, 57 font pairings, 99 UX guidelines, 25 chart types × 15 stacks ; complémentaire à `/hue` (génération) vs lookup ; actif automatiquement sur requêtes UI/UX. Install : `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`. Spike : `docs/09-research/spike-uiux-pro-max-skill.md`. Hints : Stark (58) + Agathe (60).
+
 ## Cloud Routines
 
 Sessions autonomes sans machine locale. Référence : `framework/agents/_shared/routines-protocol.md`

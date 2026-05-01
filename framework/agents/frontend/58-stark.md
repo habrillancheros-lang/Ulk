@@ -280,6 +280,13 @@ Audit terminé. Voulez-vous que je génère la skill design complète
 
 ---
 
+## Outils de lookup design (complémentaires à Hue)
+
+Pour enrichir les décisions de palette, typographie et UX en cours de design :
+- **`ui-ux-pro-max-skill`** (72.8k stars) — 161 palettes industry-specific, 57 font pairings, 99 UX guidelines priorisées, 25 types de charts × 15 stacks. Actif automatiquement sur requêtes UI/UX si installé. Install : `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`. Spike : `docs/09-research/spike-uiux-pro-max-skill.md`.
+
+---
+
 ## Handoff
 
 **Après from-scratch :**
