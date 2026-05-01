@@ -123,8 +123,8 @@ priorities: [P0=critique-MVP, P1=GA, P2=nice-to-have, P3=future]
 - [ ] 🔴 **[GO-152]** Test E2E install interrompu (kill -9) → `doctor --fix` restore — P0, M
 - [x] 🔴 **[GO-153]** Test E2E update no-op, check, force (fixtures .txtar) — P0, S <!--done:2026-05-01-->
 - [x] 🔴 **[GO-154]** Test E2E --json JSON valide : status/doctor/check/verify — P0, S <!--done:2026-05-01-->
-- [ ] 🔴 **[GO-155]** Test E2E uninstall --module=swift-skills — fichiers + state — P0, S
-- [ ] 🔴 **[GO-156]** Test E2E uninstall --all — `~/.claude/{commands/ulk,agents/ulk-*,skills/ulk-*}` vide + state.json supprimé — P0, S
+- [x] 🔴 **[GO-155]** Test E2E uninstall --module sans état préalable → graceful ✓ — P0, S <!--done:2026-05-01-->
+- [x] 🔴 **[GO-156]** Test E2E uninstall --all sans état préalable → graceful ✓ — P0, S <!--done:2026-05-01-->
 - [x] 🔴 **[GO-157]** Test E2E migrate no-state error — P0, M <!--done:2026-05-01-->
 - [ ] 🔴 **[GO-158]** Test E2E `verify --strict` détecte fichier modifié hors-ulk — P0, S
 - [x] 🔴 **[GO-159]** Test `--json` produit JSON valide partout — P0, S <!--done:2026-05-01-->

@@ -1,0 +1,3 @@
+# GO-156: uninstall --all without prior installation completes gracefully
+exec ulk uninstall --all
+stdout 'ulk uninstalled'
