@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ulk** is an AI-assisted development toolkit — a monorepo of 84 specialized AI agents for Claude Code.
+**ulk** is an AI-assisted development toolkit — a monorepo of 85 specialized AI agents for Claude Code.
 
 - **framework/agents/** — Agent definitions (custom commands)
 - **framework/packages/core** — Shared TypeScript library (parser, types, GitHub client)

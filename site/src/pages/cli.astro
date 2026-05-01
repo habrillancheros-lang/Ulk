@@ -86,6 +86,21 @@ const groups: CliGroup[] = [
       { cmd: 'restic / borg', purpose: 'Backups chiffrés incrémentaux', install: 'brew install restic', who: 'agents/vps/08-backups' },
     ],
   },
+  {
+    id: 'cli-bundles',
+    title: 'Bundles CLI (opt-in)',
+    intro: 'Bundles thématiques activables via flag <code>--with-*-clis</code>. Chaque bundle installe un ensemble cohérent d\'outils pour une discipline donnée.',
+    rows: [
+      { cmd: 'docker · kubectl · helm · k9s · lazydocker', purpose: 'Conteneurs & orchestration Kubernetes', install: './install.sh --with-container-clis', who: 'agents/vps/, routine' },
+      { cmd: 'vegeta · hyperfine · gping · mtr', purpose: 'Monitoring & benchmarking réseau/performance', install: './install.sh --with-monitoring-clis', who: 'perf-auditor, routine' },
+      { cmd: 'ollama · apfel · aider · llm', purpose: 'LLM locaux & outils IA CLI', install: './install.sh --with-ai-clis', who: 'godspeed, 2b3' },
+      { cmd: 'mdbook · vale · markdownlint-cli2 · pandoc', purpose: 'Documentation — livres, lint prose, conversions de format', install: './install.sh --with-doc-clis', who: 'shuri, tony, mdr' },
+      { cmd: 'jq · yq · csvkit · duckdb · visidata', purpose: 'Données — JSON, YAML, CSV, SQL embarqué, TUI tableur', install: './install.sh --with-data-clis', who: 'picsou, killbill, sargeras' },
+      { cmd: 'imagemagick · ffmpeg · svgo · sharp-cli', purpose: 'Médias — images, vidéo, SVG, optimisation assets', install: './install.sh --with-design-clis', who: 'stark, agathe, /logo-generator' },
+      { cmd: 'terraform · ansible · pulumi · act', purpose: 'DevOps — IaC, configuration, CI local', install: './install.sh --with-devops-clis', who: 'routine, ci-guard, ed209' },
+      { cmd: 'xcrun · bundler · fastlane · expo · eas-cli', purpose: 'Mobile — iOS natif, React Native, Expo Application Services', install: './install.sh --with-mobile-clis', who: 'steve, agents/mobile/' },
+    ],
+  },
 ];
 ---
 

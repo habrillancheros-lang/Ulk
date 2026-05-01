@@ -74,12 +74,13 @@ const groups: SkillGroup[] = [
   {
     id: 'context',
     title: 'Contexte & qualité — analyse de session',
-    intro: 'Audits du contexte de la session Claude Code. Score de santé, détection du token waste, diagrammes d\'architecture.',
+    intro: 'Audits du contexte de la session Claude Code. Score de santé, détection du token waste, navigation symboles, diagrammes d\'architecture.',
     install: 'Bundlée par défaut',
     optIn: false,
-    count: 2,
+    count: 3,
     rows: [
       { name: 'context-audit', invocation: '/context-audit', desc: 'Health score 0-100 — détecte MCP inutiles, CLAUDE.md bloaté, skills surdimensionnées' },
+      { name: 'symbols', invocation: '/symbols list|view|refs', desc: 'Navigation LSP TS/JS — économie -40 à -74% tokens sur fichiers > 150L (prereq: typescript-language-server)' },
       { name: 'architecture-diagram', invocation: '/architecture-diagram', desc: 'Diagrammes HTML+SVG self-contained, $0, 100% local (Cocoon-AI, MIT)' },
     ],
   },
@@ -112,15 +113,18 @@ const groups: SkillGroup[] = [
     ],
   },
   {
-    id: 'obsidian-opt',
-    title: 'Obsidian (opt-in)',
-    intro: 'Skills Obsidian — kepano, vault knowledge management.',
-    install: '--with-obsidian-skills',
-    optIn: true,
-    count: 2,
+    id: 'obsidian',
+    title: 'Obsidian / kepano (bundlées)',
+    intro: 'Base canonique pour la doc ulk — specs, todo, vault knowledge. Bundlées par défaut depuis 2026-04-29.',
+    install: 'Bundlée par défaut · opt-out via --without-obsidian-skills',
+    optIn: false,
+    count: 5,
     rows: [
-      { name: 'kepano-defuddle', desc: 'Outil de capture web vers Obsidian (kepano)' },
-      { name: 'kepano-obsidian-markdown', desc: 'Markdown discipline Obsidian-compatible' },
+      { name: 'kepano-obsidian-markdown', desc: 'Frontmatter YAML, wikilinks [[Note]], callouts > [!NOTE], MOC files' },
+      { name: 'kepano-obsidian-bases', desc: 'Fichiers .base (vues table/cards/list/map, filtres, formules, summaries)' },
+      { name: 'kepano-obsidian-cli', desc: 'Interaction vault en ligne de commande (lecture/écriture/recherche)' },
+      { name: 'kepano-json-canvas', desc: 'Fichiers .canvas (mind maps, flowcharts, JSON Canvas Spec 1.0)' },
+      { name: 'kepano-defuddle', desc: 'Extraction Markdown propre depuis le web (token optimization)' },
     ],
   },
   {
@@ -132,6 +136,18 @@ const groups: SkillGroup[] = [
     count: 0,
     rows: [
       { name: 'addy-skills', desc: 'Voir le contenu sur le repo upstream' },
+    ],
+  },
+  {
+    id: 'productivity-opt',
+    title: 'Productivité (opt-in)',
+    intro: 'Skills d\'optimisation du flux de travail agent — réduction tokens, génération de documents pro.',
+    install: '--with-caveman-output-skill · --with-kami-skill',
+    optIn: true,
+    count: 2,
+    rows: [
+      { name: 'caveman-output', invocation: '/caveman', desc: 'Mode output télégraphique — −79% tokens rapports agents (2b3, ci-guard) ; règle : clean → caveman, bloquant/sécurité → normal' },
+      { name: 'kami', desc: 'Documents pro IA (One-Pager, Long Doc, Letter, Portfolio, Resume, Slides) — esthétique parcheminée, SVG inline, multilingue EN/ZH/JA' },
     ],
   },
 ];

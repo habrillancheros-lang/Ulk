@@ -67,13 +67,16 @@ import Divider from '~/components/srcl/Divider.astro';
       <p class="u-muted">
         <a href="https://github.com/kepano/obsidian-skills">
           github.com/kepano/obsidian-skills
-        </a> · by Steph Ango · pending integration (ULK-047 backlog)
+        </a> · by Steph Ango · vendored 2026-04-29
       </p>
       <p>
-        Planned integration via
-        <code>install.sh --with-obsidian-skills</code>. Will power
-        <code>39-obsidian-vault</code>, <code>47-lovecraft</code>, and
-        <code>16-strange</code> for wiki/frontmatter formatting.
+        5 skills bundled by default since 2026-04-29 (<code>obsidian-markdown</code>,
+        <code>obsidian-bases</code>, <code>obsidian-cli</code>, <code>json-canvas</code>,
+        <code>defuddle</code>). Power the canonical doc format ulk:
+        <code>docs/spec.md</code> (frontmatter + wikilinks + callouts), <code>docs/spec.base</code>
+        (filtered views), <code>docs/todo.md</code> (Obsidian Kanban). Used by
+        <code>39-obsidian-vault</code>, <code>47-lovecraft</code>, <code>16-strange</code>.
+        Opt-out via <code>install.sh --without-obsidian-skills</code>.
       </p>
     </Card>
 

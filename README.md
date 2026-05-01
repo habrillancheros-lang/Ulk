@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-4.2.0-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-4.3.0-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -23,27 +23,53 @@ curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | ba
 Ou depuis le dépôt cloné :
 
 ```bash
-./install.sh                          # Installation de base (inclut Figma + Swift + Flutter skills)
-./install.sh --with-figma-mcp         # + configurer le serveur MCP Figma
-./install.sh --with-vps               # + agents VPS
-./install.sh --with-teams             # + Agent Teams
-./install.sh --with-addy-skills       # + skills addyosmani
-./install.sh --with-a11y-skills       # + skills accessibilité (RAWeb/RAAM)
-./install.sh --with-obsidian-skills   # + skills Obsidian (kepano)
-./install.sh --with-nothing-design    # + skill Nothing design system (dominikmartn)
-./install.sh --with-memory-loop           # + hooks memory loop
-./install.sh --with-xavier-hook           # + hook SessionStart Xavier (carte contexte, 0 tokens Claude)
-./install.sh --with-cli-telemetry         # + suivi usage CLI → ./tools/cli-report.sh
-./install.sh --with-cwb-app-icon          # + skill cwb-app-icon (SnapAI → AppIcon natif iOS/macOS, requiert OpenAI key)
-./install.sh --with-hue-skill             # + Hue design language generator (dominikmartn, MIT)
-./install.sh --with-logo-generator-skill  # + logo generator (SVG+PNG, Gemini API, requiert GEMINI_API_KEY)
-./install.sh --with-caveman-skill         # + /caveman-compress — compression CLAUDE.md (-46% tokens)
-./install.sh --install-deps               # Installer les CLIs manquants (sélecteur interactif)
-./install.sh --check                  # Diagnostic CLI + Skills
-./install.sh --verify                 # Vérifier l'installation
+./install.sh                          # Installation de base (Figma + Swift + Flutter + 5 skills Obsidian/kepano)
+
+# Skills additionnelles (opt-in)
+./install.sh --with-figma-mcp                # + configurer le serveur MCP Figma
+./install.sh --with-addy-skills              # + skills addyosmani
+./install.sh --with-a11y-skills              # + skills accessibilité (RAWeb/RAAM)
+./install.sh --with-nothing-design           # + Nothing design system (dominikmartn)
+./install.sh --with-hue-skill                # + Hue design language generator (dominikmartn, MIT)
+./install.sh --with-logo-generator-skill     # + logo generator (SVG+PNG, Gemini API)
+./install.sh --with-cwb-app-icon             # + AppIcon natif iOS/macOS (SnapAI, OpenAI key)
+./install.sh --with-caveman-skill            # + /caveman-compress (compression CLAUDE.md, -46%)
+./install.sh --with-caveman-output-skill     # + /caveman output mode (-79% tokens rapports agents)
+./install.sh --with-kami-skill               # + kami (documents pro IA — One-Pager, Letter, Slides…)
+./install.sh --without-obsidian-skills       # opt-out 5 skills kepano (bundlées par défaut)
+
+# Hooks et modes
+./install.sh --with-vps                      # + agents VPS
+./install.sh --with-teams                    # + Agent Teams (expérimental)
+./install.sh --with-memory-loop              # + hooks Knowledge Vault Loop
+./install.sh --with-xavier-hook              # + SessionStart Xavier (carte contexte, 0 tokens)
+./install.sh --with-cli-telemetry            # + suivi usage CLI → ./tools/cli-report.sh
+./install.sh --with-accountability           # + audit trail mutations → .ulk-reports/accountability.jsonl
+./install.sh --with-context-mode             # + Context Mode (économie -$8 à -$24/mois output tokens)
+./install.sh --with-statusline               # + statusline ulk (cwd · modèle · ctx% · P0 · git hash)
+./install.sh --with-managed-agents           # + Managed Agents Anthropic (sessions cloud, 5 agents portés)
+./install.sh --with-faru                     # + mode faru (kanban git-natif agent-first)
+./install.sh --with-sentinel                 # + hook Sentinel (cascade pre-push/pre-deploy)
+./install.sh --with-code-graph               # + Code Review Graph MCP (gain -8.2× audits monorepo)
+
+# Bundles CLIs (opt-in)
+./install.sh --with-container-clis           # docker · kubectl · helm · k9s · lazydocker
+./install.sh --with-monitoring-clis          # vegeta · hyperfine · gping · mtr
+./install.sh --with-ai-clis                  # ollama · apfel · aider · llm
+./install.sh --with-doc-clis                 # mdbook · vale · markdownlint-cli2
+./install.sh --with-data-clis                # jq · yq · csvkit · duckdb · visidata
+./install.sh --with-design-clis              # imagemagick · ffmpeg · svgo · sharp-cli
+./install.sh --with-devops-clis              # terraform · ansible · pulumi · act
+./install.sh --with-mobile-clis              # xcrun · bundler · fastlane · expo · eas-cli
+
+# Diagnostic
+./install.sh --install-deps                  # Installer les CLIs manquants (sélecteur interactif)
+./install.sh --check                         # Diagnostic CLI + Skills
+./install.sh --verify                        # Vérifier l'installation
+./install.sh --dry-run                       # Simuler sans modifier
 
 # Optionnel (macOS 26+ Apple Silicon)
-brew install Arthur-Ficial/tap/apfel  # LLM local Apple Intelligence
+brew install Arthur-Ficial/tap/apfel         # LLM local Apple Intelligence
 ```
 
 Mise à jour : `git pull && ./install.sh` — Désinstallation : `./install.sh --uninstall`
@@ -107,12 +133,34 @@ brew install Arthur-Ficial/tap/apfel   # installer
 | Figma (7) | figma-use, figma-implement-design, figma-code-connect, figma-generate-library, figma-generate-design, figma-create-design-system-rules, figma-create-new-file | Figma Inc. |
 | Swift (7) | SwiftUI Pro, SwiftData Pro, Concurrency, Testing, A11y, Architecture, Security | twostraws + communauté |
 | Flutter (2) | Flutter Tester, OWASP Mobile Security | Harishwarrior |
-| Nothing design (1) | nothing-design — design system minimaliste (Swiss typography, Braun/Teenage Engineering) | dominikmartn |
+| Obsidian / kepano (5) | obsidian-markdown, obsidian-bases, obsidian-cli, json-canvas, defuddle | Steph Ango (kepano), MIT |
 | context-audit (1) | `/context-audit` — health score 0-100 : MCP servers, CLAUDE.md bloat, skills, settings | Vesely/skills |
+| symbols (1) | `/symbols list\|view\|refs` — navigation LSP TS/JS, -40 à -74% tokens sur fichiers > 150L | ulk, MIT |
+| architecture-diagram (1) | diagrammes HTML+SVG self-contained, 100% local | Cocoon-AI, MIT |
 
-Installés automatiquement par `./install.sh` : Figma, Swift, Flutter, context-audit.  
-Config MCP Figma : `./install.sh --with-figma-mcp`  
-Optionnels : `--with-nothing-design` (dominikmartn) · `--with-a11y-skills` (RAWeb/RAAM) · `--with-obsidian-skills` (kepano).
+Bundlés par défaut : Figma, Swift, Flutter, Obsidian/kepano, context-audit, symbols, architecture-diagram.  
+Config MCP Figma : `./install.sh --with-figma-mcp` · Opt-out kepano : `--without-obsidian-skills`  
+Opt-in : `--with-nothing-design` · `--with-a11y-skills` · `--with-hue-skill` · `--with-logo-generator-skill` · `--with-cwb-app-icon` · `--with-caveman-output-skill` · `--with-kami-skill`.
+
+## Plugins Marketplace
+
+Skills installées via le marketplace Claude Code intégré (pas via `install.sh`) :
+
+- **`ui-ux-pro-max-skill`** (nextlevelbuilder, 72.8k★) — lookup design contextuel : 161 palettes industry-specific, 57 font pairings, 99 UX guidelines, 25 chart types × 15 stacks. Complémentaire à `/hue` (génération vs lookup).
+  Install : `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`
+- **`pomodoro`** (jakedahn) — timer + mémoire SQLite (sessions, analytics, patterns).
+  Install : `/plugin marketplace add jakedahn/pomodoro`
+
+## Managed Agents (Anthropic beta)
+
+Sessions Claude Code cloud — pas besoin de machine locale. Activation : `./install.sh --with-managed-agents`.
+
+5 agents portés : `ed209` · `sargeras` · `2b3` · `ci-guard` · `lovecraft-memory-capture`.
+Invocation : `ulk ma <agent> "<prompt>"`.
+
+## Accountability (Audit Trail)
+
+`./install.sh --with-accountability` active un PostToolUse hook qui trace toutes les mutations Edit/Write/MultiEdit/NotebookEdit/Bash dans `<projet>/.ulk-reports/accountability.jsonl` (gitignored). Lecture : `./framework/tools/accountability-report.sh`.
 
 ## Prérequis
 
@@ -137,11 +185,13 @@ ulk tire parti des features récentes de Claude Code :
 | Subagent forké | 2.1.117 | `CLAUDE_CODE_FORK_SUBAGENT=1` réduit la pollution contexte des orchestrateurs |
 | Sonnet 4.6 / Opus 4.6 | 2.1.45, 2.1.68 | Modèles par défaut ; agents critiques pinned sur Opus |
 
-## Agents (84)
+## Agents (85)
 
-Liste complète par catégorie : **[agents/registry.md](agents/registry.md)**
+Liste complète par catégorie : **[framework/agents/registry.md](framework/agents/registry.md)**
 
 Catégories : `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` · `frontend/` · `analyze/` · `deploy/` · `test/` · `vps/`
+
+Derniers ajouts (56-62) : Killbill (cost killer + killswitch) · Xavier (vérif contexte) · Stark (designer en chef) · Alex (musitech) · Agathe (DA garante du goût) · mdr (Senior Product Strategist) · Frodo (audit générationnel).
 
 ## Documentation
 

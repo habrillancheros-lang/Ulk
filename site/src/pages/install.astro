@@ -49,26 +49,47 @@ cd ulk`}</CodeBlock>
       </p>
       <CodeBlock language="bash">./install.sh</CodeBlock>
       <p class="u-muted">
-        Figma (7), Swift (7), Flutter (2), context-audit and architecture-diagram community skills are included by default.
+        Figma (7), Swift (7), Flutter (2), Obsidian/kepano (5), context-audit, symbols and architecture-diagram community skills are bundled by default.
       </p>
       <p class="u-muted">Optional flags:</p>
-      <CodeBlock language="bash">{`./install.sh --with-figma-mcp       # configure Figma MCP server
-./install.sh --with-vps             # + VPS agents
-./install.sh --with-teams           # + Agent Teams (experimental)
-./install.sh --with-addy-skills     # + addyosmani community skills
-./install.sh --with-a11y-skills     # + accessibility skills (RAWeb/RAAM)
-./install.sh --with-obsidian-skills # + Obsidian skills (kepano)
-./install.sh --with-nothing-design  # + Nothing design system (dominikmartn)
-./install.sh --with-hue-skill       # + Hue design language generator (dominikmartn)
-./install.sh --with-memory-loop     # + Obsidian memory loop hooks
-./install.sh --with-xavier-hook     # + SessionStart context check (project/account guard)
-./install.sh --with-cli-telemetry   # + CLI usage tracking → ./tools/cli-report.sh
-./install.sh --with-cwb-app-icon    # + AI app icon generator (SnapAI → native AppIcon iOS/macOS, requires OpenAI key)
-./install.sh --with-logo-generator-skill # + logo generator (op7418, Gemini API, requires GEMINI_API_KEY)
-./install.sh --with-stitch-mcp      # + configure Stitch MCP server
-./install.sh --with-caveman-skill   # + caveman-compress (token compression, MIT)
-./install.sh --with-faru            # + faru mode: backlog/ + .faru config + faru CLI (npm i -g faru)
-./install.sh --dry-run              # simulate without writing`}</CodeBlock>
+      <CodeBlock language="bash">{`# Skills (opt-in)
+./install.sh --with-figma-mcp                # configure Figma MCP server
+./install.sh --with-addy-skills              # + addyosmani community skills
+./install.sh --with-a11y-skills              # + accessibility skills (RAWeb/RAAM)
+./install.sh --with-nothing-design           # + Nothing design system (dominikmartn)
+./install.sh --with-hue-skill                # + Hue design language generator
+./install.sh --with-cwb-app-icon             # + AppIcon iOS/macOS (SnapAI, requires OpenAI key)
+./install.sh --with-logo-generator-skill     # + logo generator (Gemini API)
+./install.sh --with-caveman-skill            # + caveman-compress (CLAUDE.md, -46% tokens)
+./install.sh --with-caveman-output-skill     # + caveman output mode (-79% tokens agent reports)
+./install.sh --with-kami-skill               # + kami (pro docs: One-Pager, Letter, Slides…)
+./install.sh --without-obsidian-skills       # opt-out 5 kepano skills (bundled by default)
+
+# Hooks and modes
+./install.sh --with-vps                      # + VPS agents
+./install.sh --with-teams                    # + Agent Teams (experimental)
+./install.sh --with-memory-loop              # + Knowledge Vault Loop hooks
+./install.sh --with-xavier-hook              # + SessionStart context check (project/account guard)
+./install.sh --with-cli-telemetry            # + CLI usage tracking
+./install.sh --with-accountability           # + audit trail of agent mutations → .ulk-reports/
+./install.sh --with-context-mode             # + Context Mode (saves $8-$24/month on output tokens)
+./install.sh --with-statusline               # + ulk statusline (cwd · model · ctx% · P0 · git hash)
+./install.sh --with-managed-agents           # + Managed Agents (Anthropic beta, cloud sessions)
+./install.sh --with-faru                     # + faru mode (git-native agent-first kanban)
+./install.sh --with-sentinel                 # + Sentinel hook (cascade pre-push/pre-deploy)
+./install.sh --with-code-graph               # + Code Review Graph MCP (-8.2× tokens on monorepo audits)
+
+# CLI bundles (opt-in)
+./install.sh --with-container-clis           # docker · kubectl · helm · k9s · lazydocker
+./install.sh --with-monitoring-clis          # vegeta · hyperfine · gping · mtr
+./install.sh --with-ai-clis                  # ollama · apfel · aider · llm
+./install.sh --with-doc-clis                 # mdbook · vale · markdownlint-cli2
+./install.sh --with-data-clis                # jq · yq · csvkit · duckdb · visidata
+./install.sh --with-design-clis              # imagemagick · ffmpeg · svgo · sharp-cli
+./install.sh --with-devops-clis              # terraform · ansible · pulumi · act
+./install.sh --with-mobile-clis              # xcrun · bundler · fastlane · expo · eas-cli
+
+./install.sh --dry-run                       # simulate without writing`}</CodeBlock>
       <p class="u-muted" style="margin-top: var(--uz-space-md);">
         A <strong>shellcheck</strong> pre-commit hook is installed automatically — it lints staged
         <code>.sh</code> files before every commit. Install shellcheck to activate it:
