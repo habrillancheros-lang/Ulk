@@ -105,3 +105,6 @@ framework/managed-agents/**/*.agent.yaml
 
 # code-review-graph index (local only)
 .code-review-graph/
+
+# Accountability journal + rapports ulk (local only, gitignored par protocole)
+.ulk-reports/accountability.jsonl
