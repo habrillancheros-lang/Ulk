@@ -150,6 +150,14 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Todo
 
+- [ ] #ULK-253 [P2] Intégrer `ksimback/tech-debt-skill` — skill `/tech-debt-audit` : rapport dette technique structuré avec citations `file:line` obligatoires, 9 dimensions, outils stack-natifs (`knip`/`cargo audit`/`govulncheck`…), section "looks bad but is actually fine" ; copier `SKILL.md` → `framework/community-skills/tech-debt/SKILL.md` + flag `--with-tech-debt-skill` dans `install.sh` + doc `install-reference.md` + CLAUDE.md ; 317⭐ MIT ; complémentaire à Sargeras (45) (stratégique) — tech-debt-skill = opérationnel codebase-first #skills #community #audit #effort-S
+
+- [ ] #ULK-254 [P2] Intégrer `ciembor/agent-rules-books` — 13 livres fondamentaux (Clean Code, Clean Architecture, DDD Distilled, DDIA, Pragmatic Programmer…) en règles MUST/SHOULD/MUST NOT ; installer les variantes `mini` dans `.claude/rules/books/` (Clean Architecture, DDD Distilled, Pragmatic Programmer en priorité) ; flag `--with-engineering-rules` dans `install.sh` + doc `install-reference.md` ; scoping path : actif dans `framework/agents/` + `framework/packages/` ; 765⭐ MIT #rules #community #quality #effort-S
+
+- [ ] #ULK-255 [P3] Ajouter `obscura` au registry en statut WATCH — navigateur headless Rust CDP-compatible (Puppeteer/Playwright), 70 MB, ~85 ms, Apache 2.0, 9 100⭐ ; entrée `cli-registry.json` : `category: browser`, `priority: watch`, `note: "v0.1.1 trop jeune + stealth mode dual-use — réévaluer à v0.3+ ou si un agent scraping/e2e est ajouté"` ; no install.sh flag pour l'instant #registry #browser #watch #effort-XS
+
+- [ ] #ULK-256 [P2] Sub-agent model routing + décision tree — extraire les 2 patterns clés de l'article Maxime Colin (elao.com) : (1) sélection modèle par sous-tâche : ajouter règle dans `base-rules.md` § Sub-agents ("tâche mécanique → `model: haiku`, raisonnement → Sonnet/Opus") + injecter dans les agents orchestrateurs qui spawnent des sub-agents (Bruce 25, Task Runner 04, 2b3 08, CI Guard 54) ; (2) arbre de décision "quand utiliser un sub-agent" dans `context-hygiene-protocol.md` (sortie volumineuse → sub-agent ; tâche triviale → agent principal ; tâches indépendantes → sub-agents parallèles ; rôle spécialisé → sub-agent avec prompt ciblé) ; source : https://www.elao.com/blog/ia/sub-agents-claude-code #agents #protocol #cost #effort-M
+
 ## In Progress
 
 ## Blocked
