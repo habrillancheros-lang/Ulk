@@ -925,7 +925,7 @@ cmd_install() {
     tbl="$tbl"$'\n'"✓|Swift skills|SwiftUI · SwiftData · Concurrency · Testing · A11y…"
     tbl="$tbl"$'\n'"✓|Flutter skills|Flutter Tester · OWASP Security"
     tbl="$tbl"$'\n'"✓|context-audit|/context-audit — health score 0-100"
-    tbl="$tbl"$'\n'"✓|symbols|/symbols list|view|refs — LSP navigation, -40 à -74% tokens"
+    tbl="$tbl"$'\n'"✓|symbols|/symbols list · view · refs — LSP navigation, -40 à -74% tokens"
     tbl="$tbl"$'\n'"✓|arch-diagram|/architecture-diagram — HTML+SVG, \$0, no API"
     tbl="$tbl"$'\n'"$([ "$OPT_FIGMA_MCP" = true ]  && echo "✓|Figma MCP|configuré"   || echo "○|Figma MCP|--with-figma-mcp")"
     tbl="$tbl"$'\n'"$([ "$OPT_STITCH_MCP" = true ] && echo "✓|Stitch MCP|configuré"  || echo "○|Stitch MCP|--with-stitch-mcp")"

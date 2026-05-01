@@ -2,9 +2,9 @@ package installer
 
 import "testing"
 
-func TestAllHas14Modules(t *testing.T) {
-	if len(All) != 14 {
-		t.Errorf("expected 14 modules, got %d", len(All))
+func TestAllHas15Modules(t *testing.T) {
+	if len(All) != 15 {
+		t.Errorf("expected 15 modules, got %d", len(All))
 	}
 }
 
