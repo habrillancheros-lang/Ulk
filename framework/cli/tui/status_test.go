@@ -10,9 +10,9 @@ import (
 
 func makeTestState() *installer.State {
 	s := installer.NewState("5.0.0", "/home/user/.claude")
-	s.Modules["figma-skills"] = true
-	s.Modules["swift-skills"] = true
-	s.Modules["vps"] = false
+	s.SetEnabled("figma-skills", true)
+	s.SetEnabled("swift-skills", true)
+	s.SetEnabled("vps", false)
 	return s
 }
 
@@ -40,7 +40,7 @@ func TestRenderModuleTableEnabledDisabledCount(t *testing.T) {
 	s := installer.NewState("5.0.0", "/tmp/.claude")
 	// Enable exactly 3 modules
 	for i, m := range installer.All {
-		s.Modules[m.Key] = i < 3
+		s.SetEnabled(m.Key, i < 3)
 	}
 	out := RenderModuleTable(s)
 	if !strings.Contains(out, "3 enabled") {

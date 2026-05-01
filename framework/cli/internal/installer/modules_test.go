@@ -2,9 +2,9 @@ package installer
 
 import "testing"
 
-func TestAllHas15Modules(t *testing.T) {
-	if len(All) != 15 {
-		t.Errorf("expected 15 modules, got %d", len(All))
+func TestAllHas44Modules(t *testing.T) {
+	if len(All) != 44 {
+		t.Errorf("expected 44 modules, got %d", len(All))
 	}
 }
 
@@ -53,6 +53,26 @@ func TestDefaultModules(t *testing.T) {
 	}
 }
 
+func TestDefaultModuleStates(t *testing.T) {
+	states := DefaultModuleStates()
+	if len(states) != len(All) {
+		t.Errorf("DefaultModuleStates len: got %d, want %d", len(states), len(All))
+	}
+	// enabled by default
+	for _, key := range []string{"figma-skills", "swift-skills", "flutter-skills", "context-audit",
+		"obsidian-skills", "symbols", "architecture-diagram"} {
+		if !states[key].Enabled {
+			t.Errorf("%s should be enabled by default in ModuleState", key)
+		}
+	}
+	// disabled by default
+	for _, key := range []string{"vps", "agent-teams", "memory-loop", "accountability", "cloud-clis"} {
+		if states[key].Enabled {
+			t.Errorf("%s should be disabled by default in ModuleState", key)
+		}
+	}
+}
+
 func TestAllKeysUnique(t *testing.T) {
 	seen := make(map[string]bool, len(All))
 	for _, m := range All {
@@ -70,6 +90,17 @@ func TestAllFlagsUnique(t *testing.T) {
 			t.Errorf("duplicate flag: %q", m.Flag)
 		}
 		seen[m.Flag] = true
+	}
+}
+
+func TestCLIBundlesHaveEntries(t *testing.T) {
+	for _, m := range All {
+		if m.IsCLIBundle() && len(m.CLIBundle) == 0 {
+			t.Errorf("module %q is a CLI bundle but has no entries", m.Key)
+		}
+		if !m.IsCLIBundle() && len(m.CLIBundle) > 0 {
+			t.Errorf("module %q has CLIBundle entries but IsCLIBundle() returns false", m.Key)
+		}
 	}
 }
 

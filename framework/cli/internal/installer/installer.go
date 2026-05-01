@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 
@@ -12,9 +13,9 @@ import (
 
 // Options configures an installation run.
 type Options struct {
-	SourceDir string          // ulk repo root
-	ClaudeDir string          // ~/.claude (target)
-	Modules   map[string]bool // which modules to install
+	SourceDir string                   // ulk repo root
+	ClaudeDir string                   // ~/.claude (target)
+	Modules   map[string]ModuleState   // which modules to install
 	DryRun    bool
 	Progress  func(step, detail string) // optional UI callback
 }
@@ -28,7 +29,7 @@ type Result struct {
 
 // Installer orchestrates the installation.
 type Installer struct {
-	opts       Options
+	opts        Options
 	commandsDir string
 	agentsDir   string
 	skillsDir   string
@@ -76,7 +77,7 @@ func (i *Installer) progress(step, detail string) {
 }
 
 func (i *Installer) enabled(key string) bool {
-	return i.opts.Modules[key]
+	return i.opts.Modules[key].Enabled
 }
 
 // createDirs ensures ~/.claude/{commands,agents,skills} exist.
@@ -168,6 +169,13 @@ func (i *Installer) copyCommunitySkills() error {
 		{"obsidian-skills", "kepano", "kepano-", "Obsidian skills"},
 		{"nothing-design", "nothing", "nothing-", "Nothing design"},
 		{"cwb-app-icon", "cwb-app-icon", "cwb-app-icon", "cwb-app-icon"},
+		{"hue-skill", "hue", "hue", "Hue skill"},
+		{"logo-generator-skill", "logo-generator", "logo-generator", "Logo generator"},
+		{"kami-skill", "kami", "kami", "Kami skill"},
+		{"caveman-skill", "caveman/caveman-compress", "caveman-compress", "Caveman compress"},
+		{"caveman-output-skill", "caveman/caveman-output", "caveman-output", "Caveman output"},
+		{"symbols", "symbols", "symbols", "Symbols (LSP)"},
+		{"architecture-diagram", "architecture-diagram", "architecture-diagram", "Architecture diagram"},
 	}
 
 	for _, s := range steps {
@@ -192,7 +200,34 @@ func (i *Installer) copyCommunitySkills() error {
 			}
 		}
 	}
+
+	// CLI bundles: check binary availability, report missing (no file copy)
+	for _, m := range All {
+		if m.IsCLIBundle() {
+			i.registerCLIBundle(m)
+		}
+	}
+
 	return nil
+}
+
+// registerCLIBundle checks which CLIs of a bundle are present and reports the result.
+func (i *Installer) registerCLIBundle(m Module) {
+	if !i.enabled(m.Key) {
+		return
+	}
+	var missing []string
+	for _, cli := range m.CLIBundle {
+		if _, err := exec.LookPath(cli.Binary); err != nil {
+			missing = append(missing, cli.Binary)
+		}
+	}
+	if len(missing) == 0 {
+		i.progress(m.Label, fmt.Sprintf("all %d CLIs present", len(m.CLIBundle)))
+	} else {
+		i.progress(m.Label, fmt.Sprintf("%d/%d missing: %s",
+			len(missing), len(m.CLIBundle), strings.Join(missing, ", ")))
+	}
 }
 
 // mergeHooks merges hook JSON files for enabled hook modules.
@@ -205,6 +240,10 @@ func (i *Installer) mergeHooks() error {
 		{"memory-loop", "memory-loop.json", "Memory loop"},
 		{"xavier-hook", "xavier-session-check.json", "Xavier hook"},
 		{"cli-telemetry", "cli-telemetry.json", "CLI telemetry"},
+		{"accountability", "accountability.json", "Accountability"},
+		{"context-mode", "context-mode.json", "Context Mode"},
+		{"refusal-scope", "refusal-scope.json", "Refusal scope"},
+		{"sentinel", "sentinel.json", "Sentinel"},
 	}
 	settings := filepath.Join(i.opts.ClaudeDir, "settings.json")
 	hooksDir := filepath.Join(i.opts.SourceDir, ".claude", "hooks-examples")

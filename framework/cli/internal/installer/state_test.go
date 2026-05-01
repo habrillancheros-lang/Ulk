@@ -36,7 +36,7 @@ func TestSaveAndLoad(t *testing.T) {
 	defer cleanup()
 
 	s := NewState("5.0.0", "/home/user/.claude")
-	s.Modules["figma-skills"] = true
+	s.SetEnabled("figma-skills", true)
 	s.Checksums["agents/"] = "sha256:abc123"
 
 	if err := Save(s); err != nil {
@@ -50,7 +50,7 @@ func TestSaveAndLoad(t *testing.T) {
 	if loaded.Version != s.Version {
 		t.Errorf("version mismatch: got %q, want %q", loaded.Version, s.Version)
 	}
-	if !loaded.Modules["figma-skills"] {
+	if !loaded.IsEnabled("figma-skills") {
 		t.Error("figma-skills should be true after save/load")
 	}
 	if loaded.Checksums["agents/"] != "sha256:abc123" {

@@ -16,7 +16,7 @@ func TestApplyFlagsEnablesModules(t *testing.T) {
 	applyFlags(flags, state)
 
 	for _, key := range []string{"vps", "memory-loop", "xavier-hook"} {
-		if !state.Modules[key] {
+		if !state.IsEnabled(key) {
 			t.Errorf("%s should be enabled after applyFlags", key)
 		}
 	}
@@ -25,9 +25,9 @@ func TestApplyFlagsEnablesModules(t *testing.T) {
 func TestApplyFlagsIsAdditive(t *testing.T) {
 	state := newTestState()
 	// figma-skills is enabled by default — applyFlags should not disable it
-	state.Modules["figma-skills"] = true
+	state.SetEnabled("figma-skills", true)
 	applyFlags(installFlags{}, state) // no flags set
-	if !state.Modules["figma-skills"] {
+	if !state.IsEnabled("figma-skills") {
 		t.Error("applyFlags should not disable already-enabled modules")
 	}
 }
@@ -35,10 +35,10 @@ func TestApplyFlagsIsAdditive(t *testing.T) {
 func TestApplyProfileWeb(t *testing.T) {
 	state := newTestState()
 	applyProfile("web", state)
-	if state.Modules["swift-skills"] {
+	if state.IsEnabled("swift-skills") {
 		t.Error("swift-skills should be disabled for profile=web")
 	}
-	if state.Modules["flutter-skills"] {
+	if state.IsEnabled("flutter-skills") {
 		t.Error("flutter-skills should be disabled for profile=web")
 	}
 }
@@ -47,7 +47,7 @@ func TestApplyProfileFull(t *testing.T) {
 	state := newTestState()
 	applyProfile("full", state)
 	for _, key := range []string{"figma-skills", "swift-skills", "flutter-skills"} {
-		if !state.Modules[key] {
+		if !state.IsEnabled(key) {
 			t.Errorf("%s should be enabled for profile=full", key)
 		}
 	}
@@ -56,10 +56,10 @@ func TestApplyProfileFull(t *testing.T) {
 func TestApplyProfileIOS(t *testing.T) {
 	state := newTestState()
 	applyProfile("ios", state)
-	if !state.Modules["swift-skills"] {
+	if !state.IsEnabled("swift-skills") {
 		t.Error("swift-skills should be enabled for profile=ios")
 	}
-	if state.Modules["flutter-skills"] {
+	if state.IsEnabled("flutter-skills") {
 		t.Error("flutter-skills should be disabled for profile=ios")
 	}
 }
@@ -67,10 +67,10 @@ func TestApplyProfileIOS(t *testing.T) {
 func TestApplyProfileMobile(t *testing.T) {
 	state := newTestState()
 	applyProfile("mobile", state)
-	if !state.Modules["swift-skills"] {
+	if !state.IsEnabled("swift-skills") {
 		t.Error("swift-skills should be enabled for profile=mobile")
 	}
-	if !state.Modules["flutter-skills"] {
+	if !state.IsEnabled("flutter-skills") {
 		t.Error("flutter-skills should be enabled for profile=mobile")
 	}
 }

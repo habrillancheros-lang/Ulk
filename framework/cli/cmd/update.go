@@ -49,7 +49,7 @@ func runUpdate(cmd *cobra.Command, _ []string) error {
 	}
 
 	// Compute fresh checksums for active modules
-	fresh, err := registry.ComputeChecksums(sourceDir, state.Modules)
+	fresh, err := registry.ComputeChecksums(sourceDir, state.EnabledMap())
 	if err != nil {
 		return fmt.Errorf("compute checksums: %w", err)
 	}

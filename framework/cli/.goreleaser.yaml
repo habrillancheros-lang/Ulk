@@ -1,0 +1,58 @@
+version: 2
+
+project_name: ulk
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: ulk
+    main: .
+    binary: ulk
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X github.com/izo/ulk/cmd.version={{.Version}}
+
+archives:
+  - id: default
+    format: tar.gz
+    name_template: "ulk_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - none*
+
+checksum:
+  name_template: "checksums.txt"
+  algorithm: sha256
+
+release:
+  github:
+    owner: izo
+    name: ulk
+  draft: false
+  prerelease: auto
+  name_template: "{{.Tag}}"
+
+brews:
+  - name: ulk
+    repository:
+      owner: izo
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    commit_author:
+      name: goreleaserbot
+      email: bot@goreleaser.com
+    homepage: "https://ulk.regrets.app"
+    description: "AI development toolkit — 85 specialized agents for Claude Code"
+    license: MIT
+    install: |
+      bin.install "ulk"
+    test: |
+      system "#{bin}/ulk", "--version"

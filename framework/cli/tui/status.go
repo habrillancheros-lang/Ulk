@@ -37,7 +37,7 @@ func RenderModuleTable(state *installer.State) string {
 
 	enabled, disabled := 0, 0
 	for _, m := range installer.All {
-		on := state.Modules[m.Key]
+		on := state.Modules[m.Key].Enabled
 		symbol := styleDisabled.Render("○")
 		keyStyle := styleDisabled
 		if on {

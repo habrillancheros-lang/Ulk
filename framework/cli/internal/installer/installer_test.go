@@ -45,7 +45,7 @@ func defaultOpts(t *testing.T, src, claude string) Options {
 	return Options{
 		SourceDir: src,
 		ClaudeDir: claude,
-		Modules:   DefaultModules(),
+		Modules:   DefaultModuleStates(),
 	}
 }
 
@@ -71,7 +71,7 @@ func TestInstallerVPSRemovedWhenDisabled(t *testing.T) {
 	claude := t.TempDir()
 
 	opts := defaultOpts(t, src, claude)
-	opts.Modules["vps"] = false
+	opts.Modules["vps"] = ModuleState{Enabled: false}
 	New(opts).Run()
 
 	vpsDir := filepath.Join(claude, "commands", "ulk", "vps")
@@ -85,7 +85,7 @@ func TestInstallerVPSKeptWhenEnabled(t *testing.T) {
 	claude := t.TempDir()
 
 	opts := defaultOpts(t, src, claude)
-	opts.Modules["vps"] = true
+	opts.Modules["vps"] = ModuleState{Enabled: true}
 	New(opts).Run()
 
 	vpsDir := filepath.Join(claude, "commands", "ulk", "vps")
@@ -131,7 +131,7 @@ func TestInstallerCommunitySkillFigma(t *testing.T) {
 	claude := t.TempDir()
 
 	opts := defaultOpts(t, src, claude)
-	opts.Modules["figma-skills"] = true
+	opts.Modules["figma-skills"] = ModuleState{Enabled: true}
 	New(opts).Run()
 
 	if _, err := os.Stat(filepath.Join(claude, "skills", "figma-figma-use", "SKILL.md")); err != nil {
@@ -144,7 +144,7 @@ func TestInstallerCommunitySkillSkippedWhenDisabled(t *testing.T) {
 	claude := t.TempDir()
 
 	opts := defaultOpts(t, src, claude)
-	opts.Modules["figma-skills"] = false
+	opts.Modules["figma-skills"] = ModuleState{Enabled: false}
 	New(opts).Run()
 
 	entries, _ := os.ReadDir(filepath.Join(claude, "skills"))

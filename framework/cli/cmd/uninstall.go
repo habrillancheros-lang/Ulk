@@ -112,7 +112,7 @@ func uninstallModule(key, claudeDir string) error {
 		fmt.Printf("\n✓ %s uninstalled\n", key)
 		return nil
 	}
-	state.Modules[key] = false
+	state.SetEnabled(key, false)
 	if err := installer.Save(state); err != nil {
 		return fmt.Errorf("save state: %w", err)
 	}

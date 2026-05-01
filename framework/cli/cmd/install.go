@@ -17,19 +17,47 @@ import (
 
 // installFlags holds all parsed flags for `ulk install`.
 type installFlags struct {
-	// module toggles
-	withVPS         bool
-	withTeams       bool
-	withFigmaMCP    bool
-	withAddy        bool
-	withA11y        bool
-	withObsidian    bool
-	withNothing     bool
-	withMemoryLoop  bool
-	withXavier      bool
-	withTelemetry   bool
-	withCWBAppIcon      bool
-	withManagedAgents   bool
+	// module toggles — skills
+	withVPS              bool
+	withTeams            bool
+	withAddy             bool
+	withA11y             bool
+	withNothing          bool
+	withCWBAppIcon       bool
+	withHueSkill         bool
+	withLogoGenerator    bool
+	withKami             bool
+	withCavemanSkill     bool
+	withCavemanOutput    bool
+	withManagedAgents    bool
+	// module toggles — hooks
+	withMemoryLoop    bool
+	withXavier        bool
+	withTelemetry     bool
+	withAccountability bool
+	withContextMode   bool
+	withRefusalScope  bool
+	withSentinel      bool
+	withStatusline    bool
+	// module toggles — MCP
+	withFigmaMCP  bool
+	withStitchMCP bool
+	// module toggles — tools
+	withFaru      bool
+	withCodeGraph bool
+	// module toggles — CLI bundles
+	withCloudCLIs      bool
+	withDatabaseCLIs   bool
+	withSecurityCLIs   bool
+	withNotifCLIs      bool
+	withContainerCLIs  bool
+	withMonitoringCLIs bool
+	withAICLIs         bool
+	withDocCLIs        bool
+	withDataCLIs       bool
+	withDesignCLIs     bool
+	withDevOpsCLIs     bool
+	withMobileCLIs     bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -49,18 +77,48 @@ Use --with-* flags to enable optional modules.`,
 
 func init() {
 	f := installCmd.Flags()
+	// skills
 	f.Bool("with-vps", false, "Include VPS agents")
 	f.Bool("with-teams", false, "Enable Agent Teams (experimental)")
-	f.Bool("with-figma-mcp", false, "Configure Figma MCP server")
 	f.Bool("with-addy-skills", false, "Install addyosmani community skills")
 	f.Bool("with-a11y-skills", false, "Install accessibility skills (RAWeb/RAAM)")
-	f.Bool("with-obsidian-skills", false, "Install Obsidian skills (kepano)")
 	f.Bool("with-nothing-design", false, "Install Nothing design system skill")
+	f.Bool("with-cwb-app-icon", false, "Install cwb-app-icon skill (requires OpenAI key)")
+	f.Bool("with-hue-skill", false, "Install Hue design language skill")
+	f.Bool("with-logo-generator-skill", false, "Install logo generator skill (requires GEMINI_API_KEY)")
+	f.Bool("with-kami-skill", false, "Install Kami documents skill")
+	f.Bool("with-caveman-skill", false, "Install Caveman compress skill (CLAUDE.md −46% tokens)")
+	f.Bool("with-caveman-output-skill", false, "Install Caveman output skill (−79% tokens rapports)")
+	f.Bool("with-managed-agents", false, "Install Managed Agents support (ant CLI + YAML generator, Anthropic beta)")
+	// hooks
 	f.Bool("with-memory-loop", false, "Install memory loop hooks")
 	f.Bool("with-xavier-hook", false, "Install Xavier context check hook")
 	f.Bool("with-cli-telemetry", false, "Install CLI usage tracking hook")
-	f.Bool("with-cwb-app-icon", false, "Install cwb-app-icon skill (requires OpenAI key)")
-	f.Bool("with-managed-agents", false, "Install Managed Agents support (ant CLI + YAML generator, Anthropic beta)")
+	f.Bool("with-accountability", false, "Install accountability audit trail hook")
+	f.Bool("with-context-mode", false, "Install Context Mode hook (−$8 à −$24/mois)")
+	f.Bool("with-refusal-scope", false, "Install refusal-scope hook (refuses: blocklist)")
+	f.Bool("with-sentinel", false, "Install Sentinel pre-push/pre-deploy cascade")
+	f.Bool("with-statusline", false, "Install statusline ulk (cwd · modèle · ctx% · P0 · git hash)")
+	// MCP
+	f.Bool("with-figma-mcp", false, "Configure Figma MCP server")
+	f.Bool("with-stitch-mcp", false, "Configure Google Stitch MCP")
+	// tools
+	f.Bool("with-faru", false, "Install Faru kanban git-natif (docs/backlog/)")
+	f.Bool("with-code-graph", false, "Install Code Review Graph MCP (Python 3.10+, experimental)")
+	// CLI bundles
+	f.Bool("with-cloud-clis", false, "Check cloud CLIs (aws · gcloud · doctl · render · railway · netlify · rclone)")
+	f.Bool("with-database-clis", false, "Check database CLIs (mycli · litecli · usql · mongosh · prisma · redis-cli)")
+	f.Bool("with-security-clis", false, "Check security CLIs (sops · age · bw · doppler)")
+	f.Bool("with-notif-clis", false, "Check notification CLIs (himalaya · ntfy · slack-cli · gcalcli · twilio · pingme)")
+	f.Bool("with-container-clis", false, "Check container CLIs (docker · kubectl · helm · k9s · lazydocker)")
+	f.Bool("with-monitoring-clis", false, "Check monitoring CLIs (vegeta · hyperfine · gping · mtr)")
+	f.Bool("with-ai-clis", false, "Check AI CLIs (ollama · apfel · aider · llm)")
+	f.Bool("with-doc-clis", false, "Check doc CLIs (mdbook · vale · markdownlint-cli2)")
+	f.Bool("with-data-clis", false, "Check data CLIs (jq · yq · csvkit · duckdb · visidata)")
+	f.Bool("with-design-clis", false, "Check design CLIs (imagemagick · ffmpeg · svgo · sharp-cli)")
+	f.Bool("with-devops-clis", false, "Check devops CLIs (terraform · ansible · pulumi · act)")
+	f.Bool("with-mobile-clis", false, "Check mobile CLIs (xcrun · bundler · fastlane · expo · eas-cli)")
+	// behaviour
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("audit-only", false, "Report what would change, write JSON to .ulk-reports/, no install")
@@ -94,14 +152,16 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 
 	// Launch interactive wizard on first run unless --no-tui or --dry-run
 	if isFirstRun && !flags.noTUI && !flags.dryRun {
-		result, err := tui.RunWizard(state.Modules)
+		result, err := tui.RunWizard(state.EnabledMap())
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "TUI unavailable, continuing with defaults: %v\n", err)
 		} else if result.Canceled {
 			fmt.Println("Installation canceled.")
 			return nil
 		} else {
-			state.Modules = result.Modules
+			for k, v := range result.Modules {
+				state.SetEnabled(k, v)
+			}
 		}
 	}
 
@@ -181,18 +241,48 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 		}
 		*dest, err = f.GetBool(name)
 	}
+	// skills
 	boolFlag("with-vps", &flags.withVPS)
 	boolFlag("with-teams", &flags.withTeams)
-	boolFlag("with-figma-mcp", &flags.withFigmaMCP)
 	boolFlag("with-addy-skills", &flags.withAddy)
 	boolFlag("with-a11y-skills", &flags.withA11y)
-	boolFlag("with-obsidian-skills", &flags.withObsidian)
 	boolFlag("with-nothing-design", &flags.withNothing)
+	boolFlag("with-cwb-app-icon", &flags.withCWBAppIcon)
+	boolFlag("with-hue-skill", &flags.withHueSkill)
+	boolFlag("with-logo-generator-skill", &flags.withLogoGenerator)
+	boolFlag("with-kami-skill", &flags.withKami)
+	boolFlag("with-caveman-skill", &flags.withCavemanSkill)
+	boolFlag("with-caveman-output-skill", &flags.withCavemanOutput)
+	boolFlag("with-managed-agents", &flags.withManagedAgents)
+	// hooks
 	boolFlag("with-memory-loop", &flags.withMemoryLoop)
 	boolFlag("with-xavier-hook", &flags.withXavier)
 	boolFlag("with-cli-telemetry", &flags.withTelemetry)
-	boolFlag("with-cwb-app-icon", &flags.withCWBAppIcon)
-	boolFlag("with-managed-agents", &flags.withManagedAgents)
+	boolFlag("with-accountability", &flags.withAccountability)
+	boolFlag("with-context-mode", &flags.withContextMode)
+	boolFlag("with-refusal-scope", &flags.withRefusalScope)
+	boolFlag("with-sentinel", &flags.withSentinel)
+	boolFlag("with-statusline", &flags.withStatusline)
+	// MCP
+	boolFlag("with-figma-mcp", &flags.withFigmaMCP)
+	boolFlag("with-stitch-mcp", &flags.withStitchMCP)
+	// tools
+	boolFlag("with-faru", &flags.withFaru)
+	boolFlag("with-code-graph", &flags.withCodeGraph)
+	// CLI bundles
+	boolFlag("with-cloud-clis", &flags.withCloudCLIs)
+	boolFlag("with-database-clis", &flags.withDatabaseCLIs)
+	boolFlag("with-security-clis", &flags.withSecurityCLIs)
+	boolFlag("with-notif-clis", &flags.withNotifCLIs)
+	boolFlag("with-container-clis", &flags.withContainerCLIs)
+	boolFlag("with-monitoring-clis", &flags.withMonitoringCLIs)
+	boolFlag("with-ai-clis", &flags.withAICLIs)
+	boolFlag("with-doc-clis", &flags.withDocCLIs)
+	boolFlag("with-data-clis", &flags.withDataCLIs)
+	boolFlag("with-design-clis", &flags.withDesignCLIs)
+	boolFlag("with-devops-clis", &flags.withDevOpsCLIs)
+	boolFlag("with-mobile-clis", &flags.withMobileCLIs)
+	// behaviour
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("audit-only", &flags.auditOnly)
@@ -208,39 +298,68 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 func applyFlags(flags installFlags, state *installer.State) {
 	set := func(key string, v bool) {
 		if v {
-			state.Modules[key] = true
+			state.SetEnabled(key, true)
 		}
 	}
+	// skills
 	set("vps", flags.withVPS)
 	set("agent-teams", flags.withTeams)
-	set("figma-mcp", flags.withFigmaMCP)
 	set("addy-skills", flags.withAddy)
 	set("a11y-skills", flags.withA11y)
-	set("obsidian-skills", flags.withObsidian)
 	set("nothing-design", flags.withNothing)
+	set("cwb-app-icon", flags.withCWBAppIcon)
+	set("hue-skill", flags.withHueSkill)
+	set("logo-generator-skill", flags.withLogoGenerator)
+	set("kami-skill", flags.withKami)
+	set("caveman-skill", flags.withCavemanSkill)
+	set("caveman-output-skill", flags.withCavemanOutput)
+	set("managed-agents", flags.withManagedAgents)
+	// hooks
 	set("memory-loop", flags.withMemoryLoop)
 	set("xavier-hook", flags.withXavier)
 	set("cli-telemetry", flags.withTelemetry)
-	set("cwb-app-icon", flags.withCWBAppIcon)
-	set("managed-agents", flags.withManagedAgents)
+	set("accountability", flags.withAccountability)
+	set("context-mode", flags.withContextMode)
+	set("refusal-scope", flags.withRefusalScope)
+	set("sentinel", flags.withSentinel)
+	set("statusline", flags.withStatusline)
+	// MCP
+	set("figma-mcp", flags.withFigmaMCP)
+	set("stitch-mcp", flags.withStitchMCP)
+	// tools
+	set("faru", flags.withFaru)
+	set("code-graph", flags.withCodeGraph)
+	// CLI bundles
+	set("cloud-clis", flags.withCloudCLIs)
+	set("database-clis", flags.withDatabaseCLIs)
+	set("security-clis", flags.withSecurityCLIs)
+	set("notif-clis", flags.withNotifCLIs)
+	set("container-clis", flags.withContainerCLIs)
+	set("monitoring-clis", flags.withMonitoringCLIs)
+	set("ai-clis", flags.withAICLIs)
+	set("doc-clis", flags.withDocCLIs)
+	set("data-clis", flags.withDataCLIs)
+	set("design-clis", flags.withDesignCLIs)
+	set("devops-clis", flags.withDevOpsCLIs)
+	set("mobile-clis", flags.withMobileCLIs)
 }
 
 // applyProfile adjusts module defaults based on --profile.
 func applyProfile(profile string, state *installer.State) {
 	switch profile {
 	case "web":
-		state.Modules["swift-skills"] = false
-		state.Modules["flutter-skills"] = false
+		state.SetEnabled("swift-skills", false)
+		state.SetEnabled("flutter-skills", false)
 	case "ios":
-		state.Modules["swift-skills"] = true
-		state.Modules["flutter-skills"] = false
+		state.SetEnabled("swift-skills", true)
+		state.SetEnabled("flutter-skills", false)
 	case "mobile":
-		state.Modules["swift-skills"] = true
-		state.Modules["flutter-skills"] = true
+		state.SetEnabled("swift-skills", true)
+		state.SetEnabled("flutter-skills", true)
 	case "full":
-		state.Modules["figma-skills"] = true
-		state.Modules["swift-skills"] = true
-		state.Modules["flutter-skills"] = true
+		state.SetEnabled("figma-skills", true)
+		state.SetEnabled("swift-skills", true)
+		state.SetEnabled("flutter-skills", true)
 	}
 }
 
@@ -307,7 +426,7 @@ func printModules(state *installer.State) {
 	fmt.Println("\nModules:")
 	for _, m := range installer.All {
 		status := "○"
-		if state.Modules[m.Key] {
+		if state.IsEnabled(m.Key) {
 			status = "✓"
 		}
 		fmt.Printf("  %s  %-20s %s\n", status, m.Key, m.Description)
@@ -343,7 +462,7 @@ func runAuditReport(state *installer.State, sourceDir, claudeDir string, isFirst
 	modules := make([]auditModuleEntry, 0, len(installer.All))
 	enabled := 0
 	for _, m := range installer.All {
-		on := state.Modules[m.Key]
+		on := state.IsEnabled(m.Key)
 		if on {
 			enabled++
 		}
@@ -363,7 +482,7 @@ func runAuditReport(state *installer.State, sourceDir, claudeDir string, isFirst
 	stamp := now.Format("2006-01-02T150405Z")
 	prefix := "audit"
 
-	if state.Modules["managed-agents"] {
+	if state.IsEnabled("managed-agents") {
 		prefix = "ma-audit"
 		r.ManagedAgents = collectManagedAgentsInfo(sourceDir)
 	}
@@ -421,4 +540,3 @@ func collectManagedAgentsInfo(sourceDir string) *auditManagedAgentsInfo {
 
 	return info
 }
-
