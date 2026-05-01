@@ -126,6 +126,23 @@ func TestSaveFailsWhenUlkDirIsFile(t *testing.T) {
 	}
 }
 
+func TestEnabledMap(t *testing.T) {
+	s := NewState("5.0.0", "/tmp/.claude")
+	s.SetEnabled("figma-skills", true)
+	s.SetEnabled("vps", false)
+
+	m := s.EnabledMap()
+	if !m["figma-skills"] {
+		t.Error("EnabledMap: figma-skills should be true")
+	}
+	if m["vps"] {
+		t.Error("EnabledMap: vps should be false")
+	}
+	if len(m) != len(All) {
+		t.Errorf("EnabledMap len: got %d, want %d", len(m), len(All))
+	}
+}
+
 func TestStateWithBackup(t *testing.T) {
 	_, cleanup := withTempHome(t)
 	defer cleanup()

@@ -1,0 +1,3 @@
+# GO-158: verify without installation: fails gracefully, exit non-zero
+! exec ulk verify
+stdout 'Verifying installation'

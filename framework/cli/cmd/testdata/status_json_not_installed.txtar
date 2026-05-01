@@ -1,0 +1,3 @@
+# GO-159: --json outputs valid JSON even when not installed
+exec ulk status --json
+stdout '"error"'

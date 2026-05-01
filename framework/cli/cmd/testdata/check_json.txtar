@@ -1,0 +1,5 @@
+# GO-159: check --json outputs valid JSON with tools/skills arrays
+exec ulk check --json
+stdout '"tools"'
+stdout '"skills"'
+stdout '"tools_found"'

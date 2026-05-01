@@ -1,0 +1,3 @@
+# GO-153: check runs without crash and shows tools section
+exec ulk check
+stdout 'CLI Tools'

@@ -1,0 +1,5 @@
+# GO-159: verify --json outputs valid JSON with checks/passed/failed
+exec ulk verify --json
+stdout '"checks"'
+stdout '"passed"'
+stdout '"failed"'

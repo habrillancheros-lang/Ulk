@@ -1,0 +1,3 @@
+# GO-151: basic: ulk --version returns something
+exec ulk --version
+stdout 'ulk'

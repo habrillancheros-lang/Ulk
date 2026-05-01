@@ -1,0 +1,9 @@
+# GO-151: completion outputs valid shell script
+exec ulk completion bash
+stdout 'bash'
+
+exec ulk completion zsh
+stdout 'compdef'
+
+exec ulk completion fish
+stdout 'fish'

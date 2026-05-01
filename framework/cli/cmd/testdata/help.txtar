@@ -1,0 +1,10 @@
+# GO-151: help shows available commands
+exec ulk --help
+stdout 'install'
+stdout 'status'
+stdout 'verify'
+stdout 'check'
+stdout 'doctor'
+stdout 'update'
+stdout 'uninstall'
+stdout 'migrate'

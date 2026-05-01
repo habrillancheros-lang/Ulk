@@ -1,0 +1,4 @@
+# GO-159: doctor --json outputs valid JSON with pass/fail fields (exit 0, scripts check JSON)
+exec ulk doctor --json
+stdout '"pass"'
+stdout '"fail"'

@@ -1,0 +1,3 @@
+# GO-157: migrate without existing state exits with clear error
+! exec ulk migrate
+stderr 'state.json not found'
