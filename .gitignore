@@ -106,5 +106,11 @@ framework/managed-agents/**/*.agent.yaml
 # code-review-graph index (local only)
 .code-review-graph/
 
+# Evaluation test repos (sous-repos git, local only)
+evaluate/test_repos/
+
+# Reports locaux du site (local only)
+site/.ulk-reports/
+
 # Accountability journal + rapports ulk (local only, gitignored par protocole)
 .ulk-reports/accountability.jsonl
