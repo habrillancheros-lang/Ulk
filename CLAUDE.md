@@ -56,7 +56,7 @@ Key agents: Bruce (25) orchestrator · Godspeed (00) diagnostic · Shuri (01) do
 
 Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/` · `specials/` (quarantaine, vide)
 
-Agent numbering: numéros globaux préservés, prochain: **63**. Registry: `framework/agents/registry.json` (auto-généré via `node framework/cheatheet/generate-registry.cjs`).
+Agent numbering: numéros globaux préservés, prochain: **64**. Registry: `framework/agents/registry.json` (auto-généré via `node framework/cheatheet/generate-registry.cjs`).
 
 Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `framework/agents/_shared/phase-grid.md`.
 
