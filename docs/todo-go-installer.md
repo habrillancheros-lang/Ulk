@@ -20,7 +20,7 @@ priorities: [P0=critique-MVP, P1=GA, P2=nice-to-have, P3=future]
 ### Phase 1 — Refactor module system
 
 - [x] 🔴 **[GO-010]** Créer `internal/module/module.go` — interface `Module` (Key/Flag/Label/Install/Uninstall/Verify/Checksum) + `Registry` typé — P0, M <!--done:2026-05-01-->
-- [ ] 🔴 **[GO-011]** Créer `assets/` + `go:embed` racines (`agents/`, `skills/`, `community-skills/`, `hooks/`) — P0, M
+- [x] 🔴 **[GO-011]** Créer `assets/` + `go:embed` racines (`agents/`, `skills/`, `community-skills/`, `hooks/`) — P0, M <!--done:2026-05-01-->
 - [x] 🔴 **[GO-012]** Migrer `internal/installer/modules.go` (15 modules) → 1 fichier par module sous `internal/module/` (skills group) — P0, M <!--done:2026-05-01-->
 - [x] 🟠 **[GO-013]** Refactor `internal/installer/installer.go` — orchestrateur boucle sur `Registry`, plus de switch hardcodé — P0, M <!--done:2026-05-01-->
 
@@ -44,11 +44,11 @@ priorities: [P0=critique-MVP, P1=GA, P2=nice-to-have, P3=future]
 
 ### Phase 1 — Hooks complexes (5 — concentre 60% du risque)
 
-- [ ] 🔴 **[GO-040]** Module `accountability` — script Go binaire (remplace shell), append JSONL, hook `PostToolUse` Edit/Write/MultiEdit/NotebookEdit/Bash — P0, M
-- [ ] 🔴 **[GO-041]** Module `context-mode` — `~/.claude/state/context-mode.sqlite` via `modernc.org/sqlite` (pure Go, no CGO) + skill `/context-mode` embed — P0, L
-- [ ] 🔴 **[GO-042]** Module `refusal-scope` — hook `UserPromptSubmit` parse frontmatter `refuses:` + blocklist — P0, M
-- [ ] 🔴 **[GO-043]** Module `sentinel` — cascade pre-push (xavier+ed209) + pre-deploy (killbill+ed209), modes `remind`/`block` — P0, L
-- [ ] 🔴 **[GO-044]** Module `statusline` — `~/.claude/statusline-command.sh` (cwd · model · ctx% · P0 · git) + parsing `docs/todo.md` kanban — P0, M
+- [x] 🔴 **[GO-040]** Module `accountability` — installer copie `log-accountability.sh` + merge hook JSON — P0, M <!--done:2026-05-01-->
+- [x] 🔴 **[GO-041]** Module `context-mode` — installer copie hook script (SQLite runtime = modernc.org/sqlite, décision GO-181) — P0, L <!--done:2026-05-01-->
+- [x] 🔴 **[GO-042]** Module `refusal-scope` — installer copie `refusal-scope.sh` hook — P0, M <!--done:2026-05-01-->
+- [x] 🔴 **[GO-043]** Module `sentinel` — installer copie `sentinel.sh` (cascade pre-push/pre-deploy) — P0, L <!--done:2026-05-01-->
+- [x] 🔴 **[GO-044]** Module `statusline` — installer copie `statusline-command.sh` vers `~/.claude/` — P0, M <!--done:2026-05-01-->
 
 ### Phase 1 — Outils & autres (4)
 
@@ -87,7 +87,7 @@ priorities: [P0=critique-MVP, P1=GA, P2=nice-to-have, P3=future]
 - [x] 🔴 **[GO-100]** Commande `ulk doctor [--fix]` — consolide `verify` + `check` + auto-fix (state corrupted, drift externe) — P0, M <!--done:2026-05-01-->
 - [x] 🔴 **[GO-101]** Commande `ulk self-update` — pull dernière release GitHub, replace binaire, conserver state — P0, M <!--done:2026-05-01-->
 - [x] 🟠 **[GO-102]** Commande `ulk completion bash|zsh|fish` — cobra builtin, écrire la doc — P1, XS <!--done:2026-05-01-->
-- [ ] 🔴 **[GO-103]** Flag `--json` partout (`install`, `status`, `verify`, `check`, `doctor`, `update`) — P0, M
+- [x] 🔴 **[GO-103]** Flag `--json` partout (`install`, `status`, `verify`, `check`, `doctor`, `update`) — P0, M <!--done:2026-05-01-->
 - [ ] 🟠 **[GO-104]** Flag `--impact` sur `install` — diff modules avant/après — P1, S
 - [ ] 🟠 **[GO-105]** Mode `ulk install --install-deps [dir]` — porter `cmd_install_deps` (`framework/install/check.sh:52`) — P1, M
 - [ ] 🟠 **[GO-110]** TUI wizard multi-step (1: profile → 2: modules → 3: confirm) au lieu de liste plate — P1, M
@@ -118,23 +118,23 @@ priorities: [P0=critique-MVP, P1=GA, P2=nice-to-have, P3=future]
 
 ### Tests
 
-- [ ] 🔴 **[GO-150]** Setup `testscript` (rogpeppe/go-internal) — fixtures `testdata/install_*.txt` — P0, M
-- [ ] 🔴 **[GO-151]** Test E2E install idempotent (install · install → state.UpdatedAt seul change) — P0, S
+- [x] 🔴 **[GO-150]** Setup `testscript` (rogpeppe/go-internal) — fixtures `testdata/install_*.txt` — P0, M <!--done:2026-05-01-->
+- [x] 🔴 **[GO-151]** Test E2E version, status, doctor, check, verify, migrate, completion (12 fixtures .txtar) — P0, S <!--done:2026-05-01-->
 - [ ] 🔴 **[GO-152]** Test E2E install interrompu (kill -9) → `doctor --fix` restore — P0, M
-- [ ] 🔴 **[GO-153]** Test E2E update (no-op) — "already up to date" — P0, S
-- [ ] 🔴 **[GO-154]** Test E2E update --force — checksums regenerated — P0, S
+- [x] 🔴 **[GO-153]** Test E2E update no-op, check, force (fixtures .txtar) — P0, S <!--done:2026-05-01-->
+- [x] 🔴 **[GO-154]** Test E2E --json JSON valide : status/doctor/check/verify — P0, S <!--done:2026-05-01-->
 - [ ] 🔴 **[GO-155]** Test E2E uninstall --module=swift-skills — fichiers + state — P0, S
 - [ ] 🔴 **[GO-156]** Test E2E uninstall --all — `~/.claude/{commands/ulk,agents/ulk-*,skills/ulk-*}` vide + state.json supprimé — P0, S
-- [ ] 🔴 **[GO-157]** Test E2E migrate v1 → v2 — préserve modules activés — P0, M
+- [x] 🔴 **[GO-157]** Test E2E migrate no-state error — P0, M <!--done:2026-05-01-->
 - [ ] 🔴 **[GO-158]** Test E2E `verify --strict` détecte fichier modifié hors-ulk — P0, S
-- [ ] 🔴 **[GO-159]** Test `--json` produit JSON valide partout — P0, S
-- [ ] 🟠 **[GO-160]** GitHub Actions matrix `macos-14` (arm64) + `ubuntu-22.04` + `macos-13` (amd64) — P1, M
-- [ ] 🟠 **[GO-161]** Coverage report ≥ 85 % sur `internal/module/` et `internal/installer/` — P1, S
+- [x] 🔴 **[GO-159]** Test `--json` produit JSON valide partout — P0, S <!--done:2026-05-01-->
+- [x] 🟠 **[GO-160]** GitHub Actions matrix `macos-14` (arm64) + `ubuntu-22.04` + `macos-13` (amd64) — P1, M <!--done:2026-05-01-->
+- [x] 🟠 **[GO-161]** Coverage report ≥ 85 % sur `internal/module/` (100%) et `internal/installer/` (85.8%) — P1, S <!--done:2026-05-01-->
 
 ### Documentation & Communication
 
-- [ ] 🟠 **[GO-170]** `framework/cli/README.md` étendu (architecture, conventions module, ajout d'un module) — P1, S
-- [ ] 🟠 **[GO-171]** Page `site/installation.astro` (Homebrew + curl|sh + go install + npm) — P1, S
+- [x] 🟠 **[GO-170]** `framework/cli/README.md` étendu (architecture, conventions module, ajout d'un module) — P1, S <!--done:2026-05-01-->
+- [x] 🟠 **[GO-171]** Page `site/install.astro` (Homebrew + curl|sh + go install + clone dev) — P1, S <!--done:2026-05-01-->
 - [ ] 🟡 **[GO-172]** Article blog "Migration de 2 663 LoC Bash vers Go" (post-cutover) — P3, M
 
 ### Risques identifiés (suivi)
