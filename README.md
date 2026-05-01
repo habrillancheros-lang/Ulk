@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-4.3.0-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-5.0.0-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -17,10 +17,21 @@ Comme son ancêtre qui accompagnait les drakkars à travers les mers nordiques, 
 ## Installation
 
 ```bash
+# Option A — binaire (recommandé, v5+)
 curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash
+
+# Option B — Homebrew
+brew install izo/tap/ulk
+ulk install
+
+# Option C — go install
+go install github.com/izo/ulk@latest
+ulk install
 ```
 
-Ou depuis le dépôt cloné :
+macOS : si Gatekeeper bloque le binaire, exécutez `xattr -dr com.apple.quarantine /usr/local/bin/ulk`.
+
+Ou depuis le dépôt cloné (dev / contributeurs) :
 
 ```bash
 ./install.sh                          # Installation de base (Figma + Swift + Flutter + 5 skills Obsidian/kepano)

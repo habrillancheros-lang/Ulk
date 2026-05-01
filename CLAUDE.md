@@ -12,22 +12,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **framework/schemas/** — JSON Schemas shared between JS/TS packages (todo, spec, project, dashboard, recettage)
 - **site/** — Documentation (GitHub Pages, Astro)
 - **framework/cheatheet/** — Doc generator (Node.js, no dependencies)
-- **install.sh** — Installateur (install / uninstall / check / verify)
+- **install.sh** — Installateur (thin wrapper → `ulk install`, v5+)
+- **framework/cli/** — CLI Go v5 (`ulk` binary, cobra+bubbletea+lipgloss)
 
 ## Essential Commands
 
 ```bash
 node framework/cheatheet/generate-registry.cjs     # Regenerate framework/agents/registry.json + registry.md
 node framework/cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (auto-run by install.sh)
-./install.sh                              # Install agents (compile + run ulk install)
-./install.sh --with-vps --with-teams     # With VPS + Agent Teams
-./uninstall.sh                            # Remove installation
-./framework/tools/check-tools.sh                   # CLI + Skills diagnostic
-./install.sh --check                      # idem
-./install.sh --verify                     # Vérifier l'installation
-./install.sh --uninstall                  # Désinstaller
+ulk install                               # Install agents (v5+ binary)
+ulk install --with-vps --with-teams      # With VPS + Agent Teams
+ulk uninstall --all                       # Remove installation
+ulk status                                # Version + module table
+ulk verify                                # Paths + prereqs + local LLMs
+ulk doctor --fix                          # Diagnose + auto-fix issues
+ulk update --check                        # Diff checksums (no write)
+ulk self-update                           # Update ulk binary itself
 ulk install --audit-only                  # Audit pré-install → .ulk-reports/audit-<ts>.json (sans écrire dans ~/.claude)
-./install.sh --with-statusline            # Statusline ulk (cwd · modèle · ctx% · P0 Kanban · git hash)
+./install.sh                              # Legacy (thin wrapper → ulk install)
+./uninstall.sh                            # Legacy wrapper
+./framework/tools/check-tools.sh         # CLI + Skills diagnostic
 ```
 
 Options et community skills : @.claude/rules/install-reference.md

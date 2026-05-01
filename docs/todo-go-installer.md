@@ -100,14 +100,14 @@ priorities: [P0=critique-MVP, P1=GA, P2=nice-to-have, P3=future]
 - [ ] 🔴 **[GO-121]** Repo Homebrew tap (`izo/homebrew-tap` ou décision GO-003) + GitHub Actions push auto — P0, M
 - [x] 🔴 **[GO-122]** Réécrire `install-remote.sh` — détecte OS/arch, télécharge binaire goreleaser, vérifie SHA256, place dans `/usr/local/bin/ulk` (~30 LoC) — P0, S <!--done:2026-05-01-->
 - [ ] 🟠 **[GO-123]** Apple notarization (Developer ID + xcrun notarytool) — éviter quarantine sur macOS — P1, M
-- [ ] 🟠 **[GO-124]** Mettre à jour `README.md` + `site/cli.astro` + `CLAUDE.md` (commandes `brew install …` au lieu de `./install.sh`) — P1, S
+- [x] 🟠 **[GO-124]** Mettre à jour `README.md` + `site/cli.astro` + `CLAUDE.md` (commandes `brew install …` au lieu de `./install.sh`) — P1, S <!--done:2026-05-01-->
 
 ### Phase 4 — Soak & cutover
 
 - [ ] 🔴 **[GO-130]** v5.0.0-rc.1 — release tag, dogfood sur 3 projets internes (ulk, regrets-app, BobVHS) — P0, M
 - [x] 🔴 **[GO-131]** `install.sh` réduit à thin wrapper avec deprecation warning explicite (au-delà du `exec ulk install`) — P0, S <!--done:2026-05-01-->
 - [x] 🔴 **[GO-132]** Document `MIGRATION.md` v4 → v5 (utilisateurs existants) — P0, S <!--done:2026-05-01-->
-- [ ] 🟠 **[GO-133]** CHANGELOG entry exhaustive (modules portés, modes nouveaux, breaking changes) — P1, S
+- [x] 🟠 **[GO-133]** CHANGELOG entry exhaustive (modules portés, modes nouveaux, breaking changes) — P1, S <!--done:2026-05-01-->
 
 ### Phase 5 — Suppression Bash (v5.1, +1 mois)
 
@@ -139,9 +139,9 @@ priorities: [P0=critique-MVP, P1=GA, P2=nice-to-have, P3=future]
 
 ### Risques identifiés (suivi)
 
-- [ ] 🟠 **[GO-180]** Vérifier taille binaire embed final ; si > 50 MB envisager UPX ou hybride community-skills — P1, S
-- [ ] 🔴 **[GO-181]** Décider stratégie SQLite : `modernc.org/sqlite` (pure Go) vs `mattn/go-sqlite3` (CGO) — context-mode dépend de ce choix — P0, S
-- [ ] 🟠 **[GO-182]** Vérifier coût Apple Developer ID ($99/an) vs alternative `xattr -dr com.apple.quarantine` documentée — P1, XS
+- [x] 🟠 **[GO-180]** Vérifier taille binaire embed final ; si > 50 MB envisager UPX ou hybride community-skills — P1, S <!--done:2026-05-01-->
+- [x] 🔴 **[GO-181]** Décider stratégie SQLite : `modernc.org/sqlite` (pure Go) vs `mattn/go-sqlite3` (CGO) — context-mode dépend de ce choix — P0, S <!--done:2026-05-01-->
+- [x] 🟠 **[GO-182]** Vérifier coût Apple Developer ID ($99/an) vs alternative `xattr -dr com.apple.quarantine` documentée — P1, XS <!--done:2026-05-01-->
 
 ## Todo
 

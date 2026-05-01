@@ -5,6 +5,50 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.0] - 2026-05-01
+
+### Breaking Changes
+
+- **CLI Go v5** remplace `install.sh` comme point d'entrée principal. Le script reste en tant que thin wrapper pour la compatibilité ascendante.
+- **`state.json` schema v2** : `modules` passe de `map[string]bool` à `map[string]ModuleState` (`{enabled, version}`). Migration automatique en mémoire ; `ulk migrate` pour persister.
+
+### Added
+
+- **`ulk` binary Go** — binaire autonome multiplateforme (darwin/linux × arm64/amd64) :
+  - Commandes complètes : `install`, `update`, `uninstall`, `status`, `verify`, `check`, `doctor`, `migrate`, `self-update`, `ma`, `completion`
+  - Flags `--json` sur `status`, `verify`, `check`, `doctor`, `update`
+  - TUI bubbletea wizard sélecteur de modules au premier `ulk install`
+  - **44 modules** : base + hooks (accountability, context-mode, refusal-scope, sentinel, cli-telemetry, statusline, memory-loop, xavier, managed-agents) + 9 bundles CLI + MCP + VPS + Teams + faru + code-graph
+  - **`go:embed`** assets (agents/skills/community-skills/hooks/commands) — binaire autosuffisant à la release
+  - **`ulk self-update`** — mise à jour du binaire lui-même (vérifie GitHub Releases)
+  - **`ulk ma <agent> "<prompt>"`** — invocation Managed Agents cloud (SSE streaming)
+  - **`ulk doctor [--fix]`** — diagnostic + auto-fix : chemins, prérequis, state, CLIs
+  - **`ulk migrate [--dry-run]`** — upgrade state.json v1→v2
+  - **`ulk completion bash|zsh|fish|powershell`** — complétion shell
+- **Distribution** :
+  - `install-remote.sh` réécrit — détecte OS/arch, télécharge binaire goreleaser, vérifie SHA256
+  - Homebrew tap `izo/tap/ulk` — `brew install izo/tap/ulk`
+  - `go install github.com/izo/ulk@latest`
+  - goreleaser v2 + GitHub Actions release workflow
+  - macOS Gatekeeper workaround documenté (`xattr -dr com.apple.quarantine /usr/local/bin/ulk`)
+- **Tests** :
+  - 85.8% coverage `internal/installer`, 100% `internal/module`
+  - 12 fixtures E2E testscript (`.txtar`) — CI matrix ubuntu-22.04 + macos-13 + macos-14
+- **ADRs** : GO-180 (taille binaire ~10 MB, pas d'UPX), GO-181 (modernc.org/sqlite pure Go), GO-182 (xattr workaround vs Developer ID $99/an)
+
+### Changed
+
+- `install.sh` réduit à un thin wrapper `exec ulk install "$@"` avec deprecation warning
+- README.md + CLAUDE.md + site/cli.astro : commandes `ulk install --with-*` en remplacement de `./install.sh --with-*`
+- Badge version 4.3.0 → 5.0.0
+
+### Deprecated
+
+- `./install.sh` — continuera de fonctionner mais sera supprimé en v5.1. Migrer vers `ulk install`.
+- `./uninstall.sh` — migrer vers `ulk uninstall --all`.
+
+---
+
 ## [4.2.0] - 2026-04-27
 
 ### Added
