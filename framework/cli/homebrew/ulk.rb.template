@@ -1,8 +1,8 @@
 # Formula template — updated automatically by goreleaser-homebrew-action on each release
 # Do NOT edit manually; edit .goreleaser.yml instead.
 class Ulk < Formula
-  desc "AI-assisted development toolkit — 80 specialized agents for Claude Code"
-  homepage "https://izo.github.io/ulk/"
+  desc "AI development toolkit — 85 specialized agents for Claude Code"
+  homepage "https://ulk.regrets.app"
   version "GORELEASER_FILLS_THIS"
   license "MIT"
 
