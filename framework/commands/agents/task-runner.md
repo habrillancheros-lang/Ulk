@@ -294,11 +294,28 @@ Utiliser le plugin `/commit` (commit-commands) pour un commit adapté au style d
 
 Le plugin analyse automatiquement `git status`, `git diff HEAD`, et le style des commits récents pour générer un message cohérent.
 
-**Fallback** (si plugin absent) :
+**Fallback LLM local** (si plugin absent) :
 
 ```bash
+# Détection (voir _shared/local-llm-protocol.md · helpers : framework/tools/llm-local.sh)
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+OLLAMA=$(ollama list 2>/dev/null | grep -q "gemma3:1b" && echo "yes" || echo "no")
+
+# Générer le message de commit via LLM local (ollama prioritaire — 128K ctx pour le diff)
+if [ "$OLLAMA" = "yes" ]; then
+  MSG=$(git diff HEAD | ollama run gemma3:1b \
+    "write a conventional commit message (type(scope): description) for this diff. One line only." 2>/dev/null)
+elif [ "$APFEL" = "yes" ]; then
+  MSG=$(apfel -q "conventional commit message (type(scope): description) for: $(git diff --stat HEAD). One line only." 2>/dev/null)
+fi
+
+# Si LLM local absent ou résultat vide → fallback manuel
+if [ -z "$MSG" ]; then
+  MSG="[catégorie]: [description] (#ID)"
+fi
+
 git add [fichiers modifiés]
-git commit -m "[catégorie]: [description] (#ID)"
+git commit -m "$MSG"
 ```
 
 Catégories de commit :
