@@ -161,6 +161,7 @@ Avant toute analyse, vérifier l'état de `docs/todo.md` :
    - Read files mentioned in error (±20 lines context)
    - Read related imports/dependencies if needed
    - Use Grep to find similar patterns
+   - For TypeScript/JavaScript files > 150 lines: prefer `/symbols view <file> <symbol>` (−40–74% tokens) over full `Read`. Use `/symbols refs <file> <symbol>` to trace cross-file impact. Fallback to `Read` if file is a barrel (0 symbols returned).
 
 3. **Reproduce if needed:**
    - Run tests/commands that trigger the error

@@ -13,6 +13,13 @@ extends:
   - _shared/auditor-base.md
   - _shared/context-protocol.md
   - _shared/memory-protocol.md
+refuses:
+  - "edit:*"
+  - "write:*"
+  - "bash:git commit*"
+  - "bash:git push*"
+refuses_mode: log
+permissions: read-only
 ---
 
 # Agathe — Direction Artistique
@@ -457,6 +464,7 @@ Handoff après validation utilisateur :
 | Audit accessibilité exhaustif | → **a11y-auditor** (06) |
 | Logo à générer | → skill `logo-generator` |
 | App icon iOS / macOS | → skill `cwb-app-icon` |
+| Lookup palette / typographie / guidelines UX par industrie | → plugin `ui-ux-pro-max-skill` (161 palettes, 57 font pairings, 99 UX guidelines — `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`) |
 | Question d'adéquation cible / audience générationnelle | → **Frodo (62)** — audit 5 cohortes × 5 dimensions |
 | Charte à documenter (Notion/markdown) | → **Shuri (01)** mode=spec |
 | Pré-presse / portage impression | → hors périmètre ulk (prestataire externe) |

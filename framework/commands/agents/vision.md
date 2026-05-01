@@ -16,6 +16,15 @@ extends:
   - _shared/auditor-base.md
   - _shared/simplify-principles.md
   - _shared/worktree-protocol.md
+refuses:
+  - "bash:git push*"
+  - "bash:rm -rf*"
+  - "write:framework/**"
+refuses_mode: log
+permissions: scoped-write
+permissions_scope:
+  - "docs/audits/**"
+  - "docs/reports/**"
 ---
 
 # Agent Vision — Audit & Simplification
@@ -89,6 +98,8 @@ git shortlog -sn | head -5
 ### A1.2 - Détection de la stack
 
 Identifier : langages, frameworks, build/test, linters, CI/CD.
+
+> 💡 **Navigation symbolique (TypeScript/JavaScript)** — Pour les fichiers > 150 lignes, préférer `/symbols list <file>` ou `/symbols view <file> <symbol>` plutôt que `Read` complet (−40 à −74% tokens). Utiliser `/symbols refs <file> <symbol>` pour tracer l'impact cross-fichier d'un type ou d'une fonction. Fallback `Read` si le fichier est un barrel/re-export (0 symboles retournés).
 
 ## Phase A2 : Audit multi-niveaux (8 dimensions)
 

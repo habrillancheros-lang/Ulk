@@ -14,6 +14,13 @@ extends:
   - _shared/memory-protocol.md
   - _shared/local-llm-protocol.md
   - _shared/obsidian-doc-protocol.md
+refuses:
+  - "edit:*"
+  - "write:*"
+  - "bash:git commit*"
+  - "bash:git push*"
+refuses_mode: log
+permissions: read-only
 ---
 
 # Godspeed - Diagnostic Projet

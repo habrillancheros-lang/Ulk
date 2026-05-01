@@ -3,7 +3,7 @@ name: lovecraft
 type: custom-command
 description: |
   Super agent documentation Obsidian — orchestre l'analyse, la reconstruction et la maintenance de toute la documentation centrée sur Obsidian comme hub.
-  Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), harmonize (détection d'état + migration + complétion intelligente), requirements (liste outils nécessaires), memory (boucle mémoire automatique : capture/distribute/surface).
+  Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), harmonize (détection d'état + migration + complétion intelligente), requirements (liste outils nécessaires), memory (boucle mémoire automatique : capture/distribute/surface/curate/audit/redact/sync/pull).
   Coordonne shuri (01), strange (16), friday (09), obsidian-vault (39).
   Invoquer quand on démarre un projet Obsidian-first, quand la doc est incomplète ou désorganisée, pour migrer une doc legacy vers la nouvelle structure, pour maintenir le vault à jour, ou pour gérer la boucle de mémoire automatique entre sessions.
 tools: Read, Glob, Grep, Bash, Write, MultiEdit, Task, AskUserQuestionTool
@@ -16,6 +16,13 @@ extends:
   - _shared/context-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/cli-tools-protocol.md
+managed-agents:
+  model: claude-sonnet-4-6
+  environment: ulk-dev
+  mode: memory-capture
+  memory_store: true
+  output_path: /mnt/memory/{store}/
+  sync_target: docs/_memory/
 ---
 
 # Agent Lovecraft — Hub Documentation Obsidian
@@ -36,10 +43,10 @@ Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconst
 | **init** | Nouveau projet : génère tout depuis zéro + setup vault | "Nouveau projet doc", "Créer vault" |
 | **harmonize** | Détecte l'état (EMPTY/PARTIAL/DRIFTED/HEALTHY), construit plan de migration, demande confirmation, applique avec backup | "harmonize", "ranger doc", "migrer doc" |
 | **requirements** | Liste tous les outils nécessaires (plugins, MCPs, skills, CLIs) | "Requirements Obsidian", "Liste plugins" |
-| **memory** | Boucle mémoire : `capture` (MEMORY.md → vault), `distribute` (vault → CLAUDE.md), `surface` (résumé) | "lovecraft memory [capture|distribute|surface]" |
+| **memory** | Boucle mémoire : `capture` (MEMORY.md → vault), `distribute` (vault → CLAUDE.md), `surface` (résumé), `curate` (nettoyage vault : scoring, dédup, archivage), `audit` (historique captures archives), `redact` (purge PII/secret dans archive ou vault entry), `sync` (push docs/_memory/ → memory_store workspace), `pull` (tire memory_store → docs/_memory/ local) | "lovecraft memory [capture|distribute|surface|curate|audit|redact|sync|pull]" |
 
 > **Mode harmonize — workflow complet 8 phases** : `agents/_shared/vault-harmonize.md`
-> **Mode memory — capture/distribute/surface** : `agents/_shared/vault-memory.md`
+> **Mode memory — capture/distribute/surface/curate** : `agents/_shared/vault-memory.md`
 
 ---
 
@@ -237,7 +244,376 @@ lovecraft (47) — Orchestrateur central
 | `lovecraft memory capture` | MEMORY.md → docs/_memory/ |
 | `lovecraft memory distribute` | docs/_memory/ → CLAUDE.md |
 | `lovecraft memory surface` | Résumé vault (lecture seule) |
+| `lovecraft memory curate [--dry-run] [--threshold-days N]` | Nettoyage vault : scoring pertinence, déduplication, archivage entrées obsolètes |
+| `lovecraft memory audit [--since YYYY-MM-DD] [--verbose]` | Historique des captures — liste archives `.claude/memory-archive/` avec méta-data |
+| `lovecraft memory redact <target> [--dry-run] [--reason "..."]` | Purge PII/secret — `archive:YYYY-MM-DD` ou `vault:<slug>` ; `--dry-run` par défaut |
+| `lovecraft memory sync [--dry-run] [--category <cat>] [--force]` | Push `docs/_memory/` → memory_store workspace (MEM-MA-001) |
+| `lovecraft memory pull [--dry-run] [--resolve-conflicts overwrite\|skip\|prompt] [--threshold N]` | Tire memory_store workspace → `docs/_memory/` local (MEM-MA-002) |
 | `obsidian doc requirements` | Afficher/générer REQUIREMENTS.md |
+
+---
+
+## Mode memory curate
+
+> Invocation : `lovecraft memory curate [--dry-run] [--threshold-days N]`
+>
+> `--dry-run` : simuler sans archiver (comportement par défaut — sécurisé).
+> `--threshold-days N` : seuil en jours avant candidature à l'archivage (défaut : 90).
+
+### Phase C1 — Scan
+
+```bash
+find docs/_memory/ -name "*.md" -not -path "*/archive/*" | sort
+```
+
+Pour chaque fichier `.md` trouvé : lire le frontmatter YAML (`date`, `category`, `tags`, `status`, `severity`).
+
+### Phase C2 — Scoring de pertinence
+
+Calculer un score entier par entrée :
+
+| Critère | Points |
+|---------|--------|
+| `date` < 30 jours | +3 |
+| `date` entre 30 et 90 jours | +1 |
+| `date` > 90 jours | +0 |
+| `category: rule` OU `severity: critical` | +5 |
+| `status: archived` | -10 |
+
+### Phase C3 — Déduplication
+
+Pour chaque catégorie (`docs/_memory/<cat>/`), comparer les titres normalisés (lowercase, ponctuation supprimée) entre entrées. Si similarité ≥ 0.85 entre deux titres → signaler comme doublon potentiel. **Ne pas supprimer automatiquement** — lister pour review humaine.
+
+### Phase C4 — Archivage des entrées obsolètes
+
+Condition d'archivage : **score ≤ 0 ET date > `threshold-days` jours**.
+
+- Si `--dry-run` (défaut) : lister les candidats sans agir.
+- Sinon : déplacer `docs/_memory/<cat>/<slug>.md` → `docs/_memory/archive/<slug>.md` et ajouter `status: archived` au frontmatter.
+
+### Phase C5 — Rapport de curation
+
+```
+╔══════════════════════════════════════════════╗
+║   MEMORY CURATE — lovecraft                  ║
+╚══════════════════════════════════════════════╝
+📋 Scannées  : [N] entrées
+🗂️  Archivées : [N] (--dry-run → simulation uniquement)
+🔁 Doublons  : [N] paires détectées
+
+Doublons potentiels :
+  • "[Titre A]" ↔ "[Titre B]" — similarité 0.92 (docs/_memory/03-lessons/)
+  …
+
+Entrées archivées (ou candidates en dry-run) :
+  • docs/_memory/08-insights/vieux-truc.md — score -10, 120j
+  …
+```
+
+---
+
+## Mode memory audit
+
+> Invocation : `lovecraft memory audit [--since YYYY-MM-DD] [--verbose]`
+>
+> `--since YYYY-MM-DD` : filtrer les archives à partir de cette date (inclusif).
+> `--verbose` : afficher la liste complète des catégories détectées par archive.
+
+### Phase A1 — Scan
+
+```bash
+ls .claude/memory-archive/MEMORY-*.md 2>/dev/null | sort
+```
+
+Lister tous les fichiers `MEMORY-YYYY-MM-DD.md` présents dans `.claude/memory-archive/`. Si le dossier est absent ou vide : afficher `"Aucune archive trouvée dans .claude/memory-archive/"` et s'arrêter.
+
+Si `--since YYYY-MM-DD` fourni : ne conserver que les archives dont le nom est ≥ à la date donnée (comparaison lexicographique sur le suffixe `YYYY-MM-DD`).
+
+### Phase A2 — Parse
+
+Pour chaque archive listée :
+
+1. **Date** — extraire depuis le nom de fichier (`MEMORY-YYYY-MM-DD.md`).
+2. **Nb entrées** — compter les titres de niveau `###` (chaque entrée = un bloc `### Titre`).
+3. **Catégories** — lister les titres de niveau `##` présents (`## Lessons`, `## Patterns`, `## Mistakes`, `## Insights`, `## Rules`, `## Research`…).
+
+En mode `--verbose` : lister aussi les titres `###` de chaque archive.
+
+### Phase A3 — Report
+
+Afficher un tableau Markdown :
+
+```
+╔══════════════════════════════════════════════╗
+║   MEMORY AUDIT — lovecraft                   ║
+╚══════════════════════════════════════════════╝
+
+| Date       | Archive                                  | Nb entrées | Catégories                  |
+|------------|------------------------------------------|------------|-----------------------------|
+| 2026-04-08 | .claude/memory-archive/MEMORY-2026-04-08.md | 5       | Lessons, Patterns, Mistakes |
+| 2026-04-15 | .claude/memory-archive/MEMORY-2026-04-15.md | 3       | Insights, Rules             |
+…
+
+Total : [N] archives · [N] entrées cumulées
+Période couverte : [date min] → [date max]
+```
+
+---
+
+## Mode memory redact
+
+> Invocation : `lovecraft memory redact <target> [--dry-run] [--reason "..."]`
+>
+> `<target>` : `archive:YYYY-MM-DD` (purge une archive) ou `vault:<slug>` (purge une entrée vault).
+> `--dry-run` : simuler sans modifier (comportement par **défaut** — sécurité).
+> `--reason "..."` : raison de la purge (loguée dans `.ulk-reports/redact-log.jsonl`).
+
+### Phase R1 — Locate
+
+Selon le format de `<target>` :
+
+- **`archive:YYYY-MM-DD`** → chercher `.claude/memory-archive/MEMORY-YYYY-MM-DD.md`
+- **`vault:<slug>`** → chercher `docs/_memory/**/<slug>.md` (glob récursif)
+
+Si le fichier n'est pas trouvé : afficher une erreur explicite et s'arrêter.
+
+### Phase R2 — Backup
+
+Avant toute modification, copier le fichier cible dans `.claude/memory-archive/redacted/` :
+
+```bash
+mkdir -p .claude/memory-archive/redacted/
+cp <fichier_cible> .claude/memory-archive/redacted/<nom_original>
+```
+
+En mode `--dry-run` : annoncer la copie sans l'effectuer.
+
+### Phase R3 — Redact
+
+- **Archive** (`archive:YYYY-MM-DD`) : remplacer **tout le contenu** du fichier par :
+  ```
+  [REDACTED — lovecraft memory redact — YYYY-MM-DD]
+  ```
+- **Vault entry** (`vault:<slug>`) : conserver le **frontmatter YAML intact** (pour ne pas casser les wikilinks), remplacer uniquement le corps Markdown par :
+  ```markdown
+  [REDACTED]
+  ```
+
+En mode `--dry-run` : afficher ce qui serait écrit sans modifier le fichier.
+
+### Phase R4 — Log
+
+Appender une ligne JSON dans `.ulk-reports/redact-log.jsonl` :
+
+```json
+{"timestamp":"2026-04-30T14:22:00Z","target":"archive:2026-04-08","operator":"claude","reason":"PII détecté","dry_run":false}
+```
+
+Champs :
+| Champ | Type | Obligatoire | Description |
+|-------|------|-------------|-------------|
+| `timestamp` | ISO 8601 | ✅ | Heure de l'opération |
+| `target` | string | ✅ | `archive:YYYY-MM-DD` ou `vault:<slug>` |
+| `operator` | `"claude"` \| `"human"` | ✅ | Qui a lancé la redaction |
+| `reason` | string | ⚪ | Raison fournie via `--reason` |
+| `dry_run` | boolean | ✅ | `true` si simulation |
+
+En mode `--dry-run` : logguer quand même avec `"dry_run": true`.
+
+### Rapport de synthèse
+
+```
+╔══════════════════════════════════════════════╗
+║   MEMORY REDACT — lovecraft                  ║
+╚══════════════════════════════════════════════╝
+🎯 Cible    : [target]
+📁 Fichier  : [chemin absolu]
+💾 Backup   : .claude/memory-archive/redacted/[nom]
+✅ Statut   : [REDACTÉ | DRY-RUN — aucune modification]
+📋 Log      : .ulk-reports/redact-log.jsonl
+```
+
+---
+
+## Mode memory sync (MEM-MA-001)
+
+> Invocation : `lovecraft memory sync [--dry-run] [--category <cat>] [--force]`
+>
+> `--dry-run` : afficher le diff sans pousser.
+> `--category <cat>` : limiter à une catégorie (`lesson`, `pattern`, `mistake`, `insight`, `rule`, `research`).
+> `--force` : ignorer `precondition` (pas de vérification de conflit).
+
+### Phase S1 — Scan
+
+```bash
+find docs/_memory/ -name "*.md" -not -path "*/archive/*" | sort
+```
+
+Pour chaque fichier : noter la date de modification et calculer le sha256 :
+
+```bash
+sha256sum docs/_memory/**/*.md   # Linux
+shasum -a 256 docs/_memory/**/*.md   # macOS
+```
+
+Si `--category` fourni : filtrer uniquement les fichiers sous `docs/_memory/*<cat>*/`.
+
+### Phase S2 — Fetch
+
+GET `https://api.anthropic.com/v1/workspaces/current/memory` avec en-tête :
+
+```
+anthropic-beta: managed-agents-2026-04-01
+x-api-key: $ANTHROPIC_API_KEY
+```
+
+Récupérer la liste des entrées existantes du workspace : clé, sha256, timestamp.
+
+### Phase S3 — Diff
+
+Comparer sha256 locaux vs workspace :
+
+| État | Critère | Action S4 |
+|------|---------|-----------|
+| Nouvelle | Clé absente du workspace | Push |
+| Modifiée | sha256 local ≠ sha256 workspace | Push avec `precondition` |
+| Identique | sha256 identiques | Skip |
+
+En mode `--dry-run` : afficher le tableau diff et s'arrêter ici.
+
+### Phase S4 — Push
+
+Pour chaque entrée nouvelle ou modifiée :
+
+```
+PUT https://api.anthropic.com/v1/workspaces/current/memory/<key>
+Content-Type: application/json
+
+{
+  "content": "<contenu du fichier>",
+  "precondition": {"content_sha256": "<sha256 ancienne version>"}
+}
+```
+
+Si `--force` : omettre le champ `precondition`.
+
+**Gestion des conflits** : si la réponse est `409 Conflict` → logger l'entrée conflictuelle dans le rapport S5 et continuer (ne pas bloquer).
+
+La clé (`<key>`) est dérivée du chemin relatif : `docs/_memory/03-lessons/mon-lesson.md` → `lessons/mon-lesson`.
+
+### Phase S5 — Log
+
+Écrire `.ulk-reports/memory-sync-<ts>.json` :
+
+```json
+{
+  "timestamp": "2026-04-30T14:00:00Z",
+  "mode": "sync",
+  "pushed": 5,
+  "skipped": 12,
+  "conflicts": 1,
+  "conflict_keys": ["lessons/vieux-truc"],
+  "errors": [],
+  "dry_run": false
+}
+```
+
+Rapport de synthèse :
+
+```
+╔══════════════════════════════════════════════╗
+║   MEMORY SYNC — lovecraft                    ║
+╚══════════════════════════════════════════════╝
+📤 Pushées  : [N] entrées
+⏭️  Skippées : [N] (sha256 identique)
+⚠️  Conflits : [N] — voir .ulk-reports/memory-sync-<ts>.json
+📋 Log      : .ulk-reports/memory-sync-<ts>.json
+```
+
+---
+
+## Mode memory pull (MEM-MA-002)
+
+> Invocation : `lovecraft memory pull [--dry-run] [--resolve-conflicts overwrite|skip|prompt] [--threshold N]`
+>
+> `--dry-run` : afficher ce qui serait écrit sans écrire.
+> `--resolve-conflicts` : stratégie de résolution — `overwrite` (écraser local), `skip` (garder local, défaut), `prompt` (demander via `AskUserQuestionTool`).
+> `--threshold N` : seuil de fichiers modifiés avant de proposer une auto-PR (défaut : 10).
+
+### Phase P1 — Fetch
+
+GET toutes les entrées du workspace avec pagination :
+
+```
+GET https://api.anthropic.com/v1/workspaces/current/memory?limit=100&after=<cursor>
+anthropic-beta: managed-agents-2026-04-01
+```
+
+Itérer sur `next_cursor` jusqu'à épuisement. Construire un index `{key → {content, sha256, updated_at}}`.
+
+### Phase P2 — Compare
+
+Pour chaque entrée workspace, résoudre le chemin local correspondant :
+
+```
+<key> = "lessons/mon-lesson"
+→ docs/_memory/03-lessons/mon-lesson.md
+```
+
+Catégoriser :
+
+| État | Critère |
+|------|---------|
+| Nouvelle (workspace only) | Fichier absent localement |
+| Modifiée | Fichier présent, sha256 différent |
+| Identique | sha256 identiques |
+
+### Phase P3 — Conflict detection
+
+Si un fichier local existe ET sha256 différent du workspace : **conflit** — ne pas écraser silencieusement.
+
+Selon `--resolve-conflicts` :
+- `skip` (défaut) : conserver le fichier local, logger le conflit
+- `overwrite` : écraser le fichier local par la version workspace
+- `prompt` : invoquer `AskUserQuestionTool` pour chaque conflit avec les deux sha256
+
+En mode `--dry-run` : lister tous les conflits sans écrire.
+
+### Phase P4 — Write
+
+Pour chaque entrée non-conflictuelle (nouvelles + modifiées résolues) :
+
+1. Reconstruire le chemin local depuis la clé workspace
+2. Créer les dossiers intermédiaires si nécessaire
+3. Écrire le fichier `.md` avec le contenu reçu du workspace
+4. Si le frontmatter YAML est absent : l'ajouter à partir de la clé et de la catégorie
+
+### Phase P5 — Auto-PR
+
+Compter le nombre total de fichiers nouveaux ou modifiés écrits (N_changes).
+
+Si `N_changes > --threshold` (défaut 10) : **proposer** (ne pas créer automatiquement) :
+
+```bash
+gh pr create \
+  --title "chore(memory): sync vault from workspace" \
+  --body "Auto-suggéré par lovecraft memory pull — [N_changes] fichiers modifiés depuis le workspace."
+```
+
+Afficher la commande complète pour que l'opérateur la lance manuellement.
+
+Rapport de synthèse :
+
+```
+╔══════════════════════════════════════════════╗
+║   MEMORY PULL — lovecraft                    ║
+╚══════════════════════════════════════════════╝
+📥 Reçues   : [N] entrées depuis le workspace
+✅ Écrites  : [N] fichiers (nouvelles + modifiées)
+⏭️  Skippées : [N] (identiques)
+⚠️  Conflits : [N] — stratégie: [skip|overwrite|prompt]
+🔀 Auto-PR suggérée : [oui (N > seuil) | non]
+```
 
 ---
 
@@ -264,6 +640,11 @@ lovecraft (47) — Orchestrateur central
 6. Phase 5 : Générer/mettre à jour REQUIREMENTS.md
 7. Phase 6 : Rapport final avec score amélioré
 
-Pour harmonize : lire _shared/vault-harmonize.md et suivre ses 8 phases.
-Pour memory    : lire _shared/vault-memory.md et suivre ses sous-commandes.
+Pour harmonize     : lire _shared/vault-harmonize.md et suivre ses 8 phases.
+Pour memory        : lire _shared/vault-memory.md et suivre ses sous-commandes.
+Pour memory curate : suivre les phases C1-C5 décrites ci-dessus (Section "Mode memory curate").
+Pour memory audit  : suivre les phases A1-A3 décrites ci-dessus (Section "Mode memory audit").
+Pour memory redact : suivre les phases R1-R4 décrites ci-dessus (Section "Mode memory redact").
+Pour memory sync   : suivre les phases S1-S5 décrites ci-dessus (Section "Mode memory sync").
+Pour memory pull   : suivre les phases P1-P5 décrites ci-dessus (Section "Mode memory pull").
 ```

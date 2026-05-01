@@ -41,6 +41,57 @@ Si un **CONTEXTE PROJET** est fourni par l'orchestrateur parent, sauter la recon
 
 ---
 
+## Phase 0.5 : Détection Managed Agents
+
+Avant le questionnaire, détecter si l'agent cible dispose d'un orchestrateur Managed Agents :
+
+```bash
+# Lister les agents portés sur Managed Agents
+ls framework/managed-agents/orchestrators/*.ts 2>/dev/null | sed 's|.*/||; s|\.ts$||'
+```
+
+**Règle de routage :**
+
+| Condition | Recommandation |
+|-----------|----------------|
+| Agent cible dans `framework/managed-agents/orchestrators/` | **Proposer Managed Agents** (voir section dédiée ci-dessous) |
+| Agent cible absent de `managed-agents/` | **Fallback Claude Code Routine** (comportement standard) |
+
+Si Managed Agents est disponible pour l'agent cible, annoncer :
+
+```
+✦ Managed Agents disponible pour <agent>
+  → Option A : Managed Agents (cloud Anthropic, `ulk ma <agent> "<prompt>"`, sans machine locale)
+  → Option B : Claude Code Routine (via /schedule ou claude.ai/routines)
+  
+  Quelle option préfères-tu ?
+```
+
+### Livraison via Managed Agents
+
+Si l'utilisateur choisit Managed Agents :
+
+1. **Vérifier les prérequis** :
+   ```bash
+   # ids.json existe ?
+   ls .ulk/managed-agents/ids.json 2>/dev/null || echo "⚠️ Lancer ./install.sh --with-managed-agents d'abord"
+   # ANTHROPIC_API_KEY définie ?
+   [ -n "$ANTHROPIC_API_KEY" ] && echo "✓ API key ok" || echo "⚠️ ANTHROPIC_API_KEY manquante"
+   ```
+
+2. **Générer la commande `ulk ma`** avec le prompt self-contained (Phase 3) :
+   ```bash
+   ulk ma <agent> "<prompt self-contained>"
+   ```
+
+3. **Proposer un trigger handler** depuis `framework/managed-agents/triggers/` :
+   - Schedule récurrent → `cron-daily.ts` (adapter le cron)
+   - GitHub event → `webhook-github.ts` (adapter l'event)
+
+4. **Ne pas générer de config `/schedule`** — remplacée par le trigger handler.
+
+---
+
 ## Phase 1 : Questionnaire (max 5 questions)
 
 Utiliser `AskUserQuestionTool` pour collecter les informations nécessaires en **deux lots**.
