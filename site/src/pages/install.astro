@@ -27,7 +27,7 @@ import Badge from '~/components/srcl/Badge.astro';
       </p>
       <div class="u-cluster">
         <Badge tone="success">MIT</Badge>
-        <Badge tone="brand">v4.2.0</Badge>
+        <Badge tone="brand">v5.0.0</Badge>
         <Badge tone="muted">macOS · Linux · WSL</Badge>
       </div>
     </header>
@@ -36,16 +36,43 @@ import Badge from '~/components/srcl/Badge.astro';
   <Divider />
 
   <section class="u-container u-stack-lg">
-    <Card title="1. CLONE">
+    <Card title="OPTION A — Binary (recommended)">
+      <p>
+        Download the pre-built binary. No Git clone, no Node.js, no dependencies.
+        Works on macOS (Apple Silicon + Intel) and Linux (amd64 / arm64).
+      </p>
+      <CodeBlock language="bash">{`curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash`}</CodeBlock>
+      <p class="u-muted">Optional flags forwarded to <code>ulk install</code>:</p>
+      <CodeBlock language="bash">{`# with optional modules
+curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash -s -- --with-vps --with-teams
+# pin a specific version
+curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash -s -- --version 5.0.0`}</CodeBlock>
+      <p class="u-muted">
+        macOS: if Gatekeeper blocks the binary, run{' '}
+        <code>xattr -dr com.apple.quarantine /usr/local/bin/ulk</code>{' '}
+        (free alternative to Apple Developer ID).
+      </p>
+    </Card>
+
+    <Card title="OPTION B — Homebrew">
+      <CodeBlock language="bash">{`brew install izo/tap/ulk
+ulk install`}</CodeBlock>
+    </Card>
+
+    <Card title="OPTION C — go install">
+      <CodeBlock language="bash">{`go install github.com/izo/ulk@latest
+ulk install`}</CodeBlock>
+    </Card>
+
+    <Card title="OPTION D — Clone (dev / contributors)">
       <p>Grab the repo anywhere on your machine.</p>
       <CodeBlock language="bash">{`git clone https://github.com/izo/ulk
 cd ulk`}</CodeBlock>
     </Card>
 
-    <Card title="2. INSTALL">
+    <Card title="2. INSTALL (after clone)">
       <p>
-        The installer compiles agents into the shapes Claude Code expects
-        and copies them into your user config.
+        From inside the cloned repo, run the installer directly.
       </p>
       <CodeBlock language="bash">./install.sh</CodeBlock>
       <p class="u-muted">
