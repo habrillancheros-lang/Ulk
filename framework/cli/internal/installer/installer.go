@@ -64,6 +64,9 @@ func (i *Installer) Run() (*Result, error) {
 	if err := i.copyCommunitySkills(); err != nil {
 		return nil, fmt.Errorf("community skills: %w", err)
 	}
+	if err := i.copyHookScripts(); err != nil {
+		return nil, fmt.Errorf("hook scripts: %w", err)
+	}
 	if err := i.mergeHooks(); err != nil {
 		return nil, fmt.Errorf("hooks: %w", err)
 	}
@@ -230,6 +233,48 @@ func (i *Installer) registerCLIBundle(m Module) {
 	}
 }
 
+// copyHookScripts copies shell hook scripts and the statusline script to ~/.claude/hooks/.
+func (i *Installer) copyHookScripts() error {
+	hooksDir := filepath.Join(i.opts.ClaudeDir, "hooks")
+	toolsHooks := filepath.Join(i.opts.SourceDir, "framework", "tools", "hooks")
+
+	type scriptEntry struct {
+		key string
+		src string // relative to SourceDir
+		dst string // relative to ClaudeDir
+	}
+	scripts := []scriptEntry{
+		{"accountability", filepath.Join(toolsHooks, "log-accountability.sh"), filepath.Join(hooksDir, "log-accountability.sh")},
+		{"context-mode", filepath.Join(toolsHooks, "context-mode.sh"), filepath.Join(hooksDir, "context-mode.sh")},
+		{"refusal-scope", filepath.Join(toolsHooks, "refusal-scope.sh"), filepath.Join(hooksDir, "refusal-scope.sh")},
+		{"sentinel", filepath.Join(toolsHooks, "sentinel.sh"), filepath.Join(hooksDir, "sentinel.sh")},
+		{"cli-telemetry", filepath.Join(toolsHooks, "log-cli-usage.sh"), filepath.Join(hooksDir, "log-cli-usage.sh")},
+		{"statusline", filepath.Join(i.opts.SourceDir, "framework", "tools", "statusline.sh"), filepath.Join(i.opts.ClaudeDir, "statusline-command.sh")},
+	}
+
+	for _, s := range scripts {
+		if !i.enabled(s.key) {
+			continue
+		}
+		if _, err := os.Stat(s.src); os.IsNotExist(err) {
+			i.progress(s.key, "script introuvable — ignoré")
+			continue
+		}
+		if i.opts.DryRun {
+			i.progress(s.key, "[dry-run] copy script")
+			continue
+		}
+		if err := i.mkdir(filepath.Dir(s.dst)); err != nil {
+			return fmt.Errorf("mkdir hooks: %w", err)
+		}
+		if err := copyFileExecutable(s.src, s.dst); err != nil {
+			return fmt.Errorf("copy %s: %w", filepath.Base(s.src), err)
+		}
+		i.progress(s.key, "script installé → "+s.dst)
+	}
+	return nil
+}
+
 // mergeHooks merges hook JSON files for enabled hook modules.
 func (i *Installer) mergeHooks() error {
 	hookModules := []struct {
@@ -359,6 +404,24 @@ func copyDirFS(src, dst string) error {
 		}
 		return copyFileFS(path, target)
 	})
+}
+
+func copyFileExecutable(src, dst string) error {
+	if err := os.MkdirAll(filepath.Dir(dst), 0755); err != nil {
+		return err
+	}
+	in, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+	out, err := os.OpenFile(dst, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0755)
+	if err != nil {
+		return err
+	}
+	defer out.Close()
+	_, err = io.Copy(out, in)
+	return err
 }
 
 func copyFileFS(src, dst string) error {

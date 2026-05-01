@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"time"
@@ -23,13 +24,24 @@ func init() {
 	f := updateCmd.Flags()
 	f.Bool("check", false, "Check for updates without applying them")
 	f.Bool("force", false, "Re-copy all buckets even if checksums are identical")
+	f.Bool("json", false, "Output result as JSON")
 	f.String("source", "", "Override source directory")
 	rootCmd.AddCommand(updateCmd)
+}
+
+type updateReport struct {
+	UpToDate bool     `json:"up_to_date"`
+	Changed  []string `json:"changed"`
+	Applied  bool     `json:"applied"`
+	Commands int      `json:"commands,omitempty"`
+	Skills   int      `json:"skills,omitempty"`
+	Agents   int      `json:"agents,omitempty"`
 }
 
 func runUpdate(cmd *cobra.Command, _ []string) error {
 	checkOnly, _ := cmd.Flags().GetBool("check")
 	force, _ := cmd.Flags().GetBool("force")
+	jsonOut, _ := cmd.Flags().GetBool("json")
 	sourceOverride, _ := cmd.Flags().GetString("source")
 
 	// Require an existing installation
@@ -61,17 +73,34 @@ func runUpdate(cmd *cobra.Command, _ []string) error {
 		changed = allKeys(fresh)
 	}
 
+	rep := &updateReport{
+		UpToDate: len(changed) == 0,
+		Changed:  changed,
+	}
+
 	if len(changed) == 0 {
+		if jsonOut {
+			enc := json.NewEncoder(os.Stdout)
+			enc.SetIndent("", "  ")
+			return enc.Encode(rep)
+		}
 		fmt.Println("✓ Already up to date.")
 		return nil
 	}
 
-	fmt.Printf("%d bucket(s) changed:\n", len(changed))
-	for _, key := range changed {
-		fmt.Printf("  ~ %s\n", key)
+	if !jsonOut {
+		fmt.Printf("%d bucket(s) changed:\n", len(changed))
+		for _, key := range changed {
+			fmt.Printf("  ~ %s\n", key)
+		}
 	}
 
 	if checkOnly {
+		if jsonOut {
+			enc := json.NewEncoder(os.Stdout)
+			enc.SetIndent("", "  ")
+			return enc.Encode(rep)
+		}
 		fmt.Println("\nRun `ulk update` to apply.")
 		return nil
 	}
@@ -115,6 +144,16 @@ func runUpdate(cmd *cobra.Command, _ []string) error {
 	}
 	rb.Cleanup(backup)
 
+	rep.Applied = true
+	rep.Commands = result.Commands
+	rep.Skills = result.Skills
+	rep.Agents = result.Agents
+
+	if jsonOut {
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		return enc.Encode(rep)
+	}
 	fmt.Printf("\n✓ Updated — %d agents · %d skills · %d subagents\n",
 		result.Commands, result.Skills, result.Agents)
 	return nil

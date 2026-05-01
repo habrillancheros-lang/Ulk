@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -13,6 +14,9 @@ import (
 )
 
 func init() {
+	statusCmd.Flags().Bool("json", false, "Output as JSON")
+	verifyCmd.Flags().Bool("json", false, "Output as JSON")
+	checkCmd.Flags().Bool("json", false, "Output as JSON")
 	rootCmd.AddCommand(statusCmd)
 	rootCmd.AddCommand(verifyCmd)
 	rootCmd.AddCommand(checkCmd)
@@ -26,24 +30,66 @@ var statusCmd = &cobra.Command{
 	RunE:  runStatus,
 }
 
-func runStatus(_ *cobra.Command, _ []string) error {
+type statusReport struct {
+	Version         string          `json:"version"`
+	InstalledAt     string          `json:"installed_at"`
+	UpdatedAt       string          `json:"updated_at"`
+	ClaudeDir       string          `json:"claude_dir"`
+	Commands        int             `json:"commands"`
+	Subagents       int             `json:"subagents"`
+	Skills          int             `json:"skills"`
+	ModulesEnabled  int             `json:"modules_enabled"`
+	ModulesDisabled int             `json:"modules_disabled"`
+	Modules         map[string]bool `json:"modules"`
+}
+
+func runStatus(cmd *cobra.Command, _ []string) error {
+	jsonOut, _ := cmd.Flags().GetBool("json")
+
 	state, err := installer.Load()
 	if err != nil {
+		if jsonOut {
+			return json.NewEncoder(os.Stdout).Encode(map[string]string{"error": "not installed"})
+		}
 		fmt.Println("ulk is not installed. Run `ulk install` to get started.")
 		return nil
 	}
 
 	claudeDir, _ := resolveClaudeDir()
-
-	// Counts
 	nCmds, _ := countFiles(filepath.Join(claudeDir, "commands", "ulk"), ".md")
 	nAgents := countGlob(filepath.Join(claudeDir, "agents"), "ulk-*.md")
 	nSkills := countSkills(claudeDir)
+
+	if jsonOut {
+		enabled, disabled := 0, 0
+		for _, m := range installer.All {
+			if state.IsEnabled(m.Key) {
+				enabled++
+			} else {
+				disabled++
+			}
+		}
+		rep := statusReport{
+			Version:         state.Version,
+			InstalledAt:     state.InstalledAt.Format("2006-01-02T15:04:05Z"),
+			UpdatedAt:       state.UpdatedAt.Format("2006-01-02T15:04:05Z"),
+			ClaudeDir:       state.ClaudeDir,
+			Commands:        nCmds,
+			Subagents:       nAgents,
+			Skills:          nSkills,
+			ModulesEnabled:  enabled,
+			ModulesDisabled: disabled,
+			Modules:         state.EnabledMap(),
+		}
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		return enc.Encode(rep)
+	}
+
 	fmt.Printf("  Commands : %d\n", nCmds)
 	fmt.Printf("  Subagents: %d\n", nAgents)
 	fmt.Printf("  Skills   : %d\n", nSkills)
 	fmt.Println()
-
 	fmt.Print(tui.RenderModuleTable(state))
 	return nil
 }
@@ -56,30 +102,50 @@ var verifyCmd = &cobra.Command{
 	RunE:  runVerify,
 }
 
-func runVerify(_ *cobra.Command, _ []string) error {
+type verifyCheck struct {
+	Label  string `json:"label"`
+	OK     bool   `json:"ok"`
+	Detail string `json:"detail,omitempty"`
+}
+
+type verifyReport struct {
+	Checks []verifyCheck `json:"checks"`
+	Passed int           `json:"passed"`
+	Failed int           `json:"failed"`
+}
+
+func runVerify(cmd *cobra.Command, _ []string) error {
+	jsonOut, _ := cmd.Flags().GetBool("json")
 	claudeDir, _ := resolveClaudeDir()
 	ulkDir := filepath.Join(claudeDir, "commands", "ulk")
 
-	pass, fail := 0, 0
+	rep := &verifyReport{}
+
 	check := func(label string, ok bool, detail string) {
-		symbol := "✓"
+		rep.Checks = append(rep.Checks, verifyCheck{Label: label, OK: ok, Detail: detail})
 		if ok {
-			pass++
+			rep.Passed++
 		} else {
-			fail++
-			symbol = "✗"
+			rep.Failed++
 		}
-		if detail == "" {
-			fmt.Printf("  %s  %s\n", symbol, label)
-		} else {
-			fmt.Printf("  %s  %-24s %s\n", symbol, label, detail)
+		if !jsonOut {
+			sym := "✓"
+			if !ok {
+				sym = "✗"
+			}
+			if detail == "" {
+				fmt.Printf("  %s  %s\n", sym, label)
+			} else {
+				fmt.Printf("  %s  %-24s %s\n", sym, label, detail)
+			}
 		}
 	}
 
-	fmt.Println("Verifying installation…")
-	fmt.Println()
+	if !jsonOut {
+		fmt.Println("Verifying installation…")
+		fmt.Println()
+	}
 
-	// Paths
 	check("Commands dir", dirExists(ulkDir), ulkDir)
 	check("bruce.md", fileExists(filepath.Join(ulkDir, "agents", "bruce.md")) ||
 		fileExists(filepath.Join(ulkDir, "bruce.md")), "")
@@ -95,18 +161,21 @@ func runVerify(_ *cobra.Command, _ []string) error {
 	nCommunity := countCommunitySkills(claudeDir)
 	check("Skills (community)", nCommunity > 0, fmt.Sprintf("%d skills", nCommunity))
 
-	// State file
 	check("state.json", installer.Exists(), "~/.ulk/state.json")
 
-	// Prerequisites
-	fmt.Println()
 	nodeVer := cmdOutput("node", "--version")
 	check("Node.js", nodeVer != "", nodeVer)
 
 	claudeVer := cmdOutput("claude", "--version")
 	check("Claude CLI", claudeVer != "", claudeVer)
 
-	// LLM local (optional — does not affect pass/fail count)
+	if jsonOut {
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		return enc.Encode(rep)
+	}
+
+	// Optional LLM section (human output only)
 	fmt.Println("\nLLM local (optional — 0 Claude tokens):")
 	if cmdOK("apfel", "-q", "ok") {
 		fmt.Println("  ✓  apfel           Apple Intelligence")
@@ -119,9 +188,9 @@ func runVerify(_ *cobra.Command, _ []string) error {
 		fmt.Println("  ○  ollama gemma3:1b  brew install ollama && ollama pull gemma3:1b")
 	}
 
-	fmt.Printf("\n%d passed · %d failed\n", pass, fail)
-	if fail > 0 {
-		return fmt.Errorf("%d check(s) failed — run `ulk install` to fix", fail)
+	fmt.Printf("\n%d passed · %d failed\n", rep.Passed, rep.Failed)
+	if rep.Failed > 0 {
+		return fmt.Errorf("%d check(s) failed — run `ulk install` to fix", rep.Failed)
 	}
 	return nil
 }
@@ -134,7 +203,6 @@ var checkCmd = &cobra.Command{
 	RunE:  runCheck,
 }
 
-// keyTools lists the CLIs shown by `ulk check` in priority order.
 var keyTools = []struct {
 	name string
 	hint string
@@ -154,45 +222,81 @@ var keyTools = []struct {
 	{"ollama", "Ollama LLM"},
 }
 
-func runCheck(_ *cobra.Command, _ []string) error {
+type checkTool struct {
+	Name  string `json:"name"`
+	Found bool   `json:"found"`
+	Path  string `json:"path,omitempty"`
+	Hint  string `json:"hint,omitempty"`
+}
+
+type checkReport struct {
+	Tools       []checkTool `json:"tools"`
+	ToolsFound  int         `json:"tools_found"`
+	ToolsTotal  int         `json:"tools_total"`
+	Skills      []string    `json:"skills"`
+	SkillsCount int         `json:"skills_count"`
+}
+
+func runCheck(cmd *cobra.Command, _ []string) error {
+	jsonOut, _ := cmd.Flags().GetBool("json")
 	claudeDir, _ := resolveClaudeDir()
 
-	fmt.Println("CLI Tools:")
-	fmt.Println()
-	found, total := 0, 0
+	rep := &checkReport{}
+
+	if !jsonOut {
+		fmt.Println("CLI Tools:")
+		fmt.Println()
+	}
+
 	for _, t := range keyTools {
-		total++
+		rep.ToolsTotal++
+		entry := checkTool{Name: t.name, Hint: t.hint}
 		if path, err := exec.LookPath(t.name); err == nil {
-			fmt.Printf("  ✓  %-14s %s\n", t.name, path)
-			found++
-		} else {
+			entry.Found = true
+			entry.Path = path
+			rep.ToolsFound++
+			if !jsonOut {
+				fmt.Printf("  ✓  %-14s %s\n", t.name, path)
+			}
+		} else if !jsonOut {
 			fmt.Printf("  ○  %-14s %s — not found\n", t.name, t.hint)
 		}
+		rep.Tools = append(rep.Tools, entry)
 	}
-	fmt.Printf("\n%d/%d tools found\n", found, total)
 
-	// Installed skills
-	fmt.Println()
-	fmt.Println("Installed skills:")
-	fmt.Println()
+	if !jsonOut {
+		fmt.Printf("\n%d/%d tools found\n\n", rep.ToolsFound, rep.ToolsTotal)
+		fmt.Println("Installed skills:")
+		fmt.Println()
+	}
+
 	skillsDir := filepath.Join(claudeDir, "skills")
-	n := 0
 	for _, prefix := range installer.UlkSkillPrefixes() {
-		pattern := filepath.Join(skillsDir, prefix+"*")
-		matches, _ := filepath.Glob(pattern)
+		matches, _ := filepath.Glob(filepath.Join(skillsDir, prefix+"*"))
 		for _, m := range matches {
 			info, err := os.Stat(m)
 			if err != nil || !info.IsDir() {
 				continue
 			}
-			fmt.Printf("  ✓  %s\n", filepath.Base(m))
-			n++
+			name := filepath.Base(m)
+			rep.Skills = append(rep.Skills, name)
+			rep.SkillsCount++
+			if !jsonOut {
+				fmt.Printf("  ✓  %s\n", name)
+			}
 		}
 	}
-	if n == 0 {
+
+	if jsonOut {
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		return enc.Encode(rep)
+	}
+
+	if rep.SkillsCount == 0 {
 		fmt.Println("  No ulk skills found — run `ulk install`")
 	} else {
-		fmt.Printf("\n%d skill(s) installed\n", n)
+		fmt.Printf("\n%d skill(s) installed\n", rep.SkillsCount)
 	}
 	return nil
 }

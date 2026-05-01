@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/izo/ulk/internal/assets"
 	"github.com/izo/ulk/internal/installer"
 	"github.com/izo/ulk/tui"
 	"github.com/spf13/cobra"
@@ -382,7 +383,7 @@ func resolveClaudeDir() (string, error) {
 }
 
 // resolveSourceDir finds the ulk repo root containing framework/.
-// Priority: explicit flag > ULK_SOURCE env > binary-adjacent > cwd.
+// Priority: explicit flag > ULK_SOURCE env > binary-adjacent > cwd > embedded assets.
 func resolveSourceDir(explicit string) (string, error) {
 	if explicit != "" {
 		return validateSourceDir(explicit)
@@ -398,12 +399,26 @@ func resolveSourceDir(explicit string) (string, error) {
 			}
 		}
 	}
-	// Fallback: cwd (dev usage)
-	cwd, err := os.Getwd()
-	if err != nil {
-		return "", err
+	// Try cwd (dev usage)
+	if cwd, err := os.Getwd(); err == nil {
+		if isSourceDir(cwd) {
+			return cwd, nil
+		}
 	}
-	return validateSourceDir(cwd)
+	// Last resort: extract embedded assets to a temp dir
+	if assets.IsPopulated() {
+		tmp, err := os.MkdirTemp("", "ulk-assets-*")
+		if err != nil {
+			return "", fmt.Errorf("create temp dir: %w", err)
+		}
+		// Wrap in framework/ structure that isSourceDir expects
+		fw := filepath.Join(tmp, "framework")
+		if err := assets.ExtractTo(fw); err != nil {
+			return "", fmt.Errorf("extract embedded assets: %w", err)
+		}
+		return tmp, nil
+	}
+	return "", fmt.Errorf("ulk source not found — set ULK_SOURCE or run from the ulk repo root")
 }
 
 func validateSourceDir(dir string) (string, error) {
