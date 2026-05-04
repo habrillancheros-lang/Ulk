@@ -160,21 +160,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [ ] #ULK-257 [P2] Étudier [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills) — skill marketing communautaire à évaluer : contenu, cas d'usage, synergie potentielle avec mdr (61) et Tony (50) ; verdict ADOPT / ADOPT-CONDITIONAL / NO-GO + spike si pertinent #skills #community #marketing #effort-S
 
-### Epic : Installateur Go — Migration big-bang (plan : .claude/plans/atomic-nibbling-tulip.md)
-
-- [ ] #ULK-265 [P1] **Phase 0 — Refactor `modules.go` vers interface typée** — Créer `framework/cli/internal/installer/{module,base,skill,hook,noop,catalog,helpers}.go` ; interface `Installable` + 3 types concrets (SkillModule, HookModule, NoopModule) ; migrer les 15 modules existants ; `installer.Run()` boucle sur `All []Installable` ; supprimer `modules.go` ; tests mis à jour ; `go test ./framework/cli/...` vert ; zéro changement fonctionnel #cli-go #install #refactor #effort-M
-
-- [ ] #ULK-266 [P1] **Phase 1 — 6 skills manquantes + fix default obsidian** — Ajouter `symbols`, `architecture-diagram`, `hue`, `caveman`, `caveman-output`, `logo-generator` comme `SkillModule` dans `catalog.go` + flags dans `cmd/install.go` ; corriger `obsidian-skills` `EnabledByDefault: true` (régression ligne 57) ; `TestAllHas21Modules` mis à jour #cli-go #install #skills #effort-S
-
-- [ ] #ULK-267 [P1] **Phase 2 — 5 hooks unifiés + RTK base** — `HookModule{ScriptSrc, ConfigSrc, ulkConfigSeed}` copie `.sh` (chmod 755) + merge `.json` ; ajouter `rtk-hook` (base, `EnabledByDefault: true`), `accountability`, `context-mode`, `refusal-scope`, `sentinel` ; helper `seedUlkConfig()` pour `.ulk/config.json` ; fix régression `cli-telemetry` (.sh oublié) #cli-go #install #hooks #effort-M
-
-- [ ] #ULK-268 [P1] **Phase 3 — 7 modules complexes** — `ConfigModule` (statusline, agent-teams) · `MCPModule` (figma-mcp, stitch-mcp) · `ExternalModule` exec.Command (faru/npm, kami/npx, code-graph/message-only) ; helpers `InjectStatusLine()`, `SetEnvVar()`, `CheckDep()` dans `internal/config` et `internal/external` #cli-go #install #effort-M
-
-- [ ] #ULK-269 [P1] **Phase 4 — 12 bundles CLI fonctionnels** — `BundleModule{Category, RegistryPath}` lit `cli-registry.json`, filtre par catégorie, exécute `install.macos`/`install.linux` via `exec.Command` selon `runtime.GOOS` ; `internal/registry/registry.go` wrapper typé ; 12 modules (cloud, database, security, notif, container, monitoring, ai, doc, data, design, devops, mobile) #cli-go #install #bundles #effort-L
-
-- [ ] #ULK-270 [P1] **Phase 5+6+7 — compilation agents + `ulk install-deps` + `ulk check --impact`** — `compileAgents()` dans `installer.go` avant `copyCommands()` (node check fail-soft) ; `cmd/install_deps.go` TUI Bubbletea sélecteur CLIs manquants depuis registry (flags `--all/--required/--recommended`) ; `--impact` sur `ulk check` (croise CLIs absents × `required_by[]`) ; `internal/registry` partagé #cli-go #install #tui #effort-L
-
-- [ ] #ULK-271 [P0] **Phase 8 — Suppression `install.sh` + wrapper minimal** — Remplacer `install.sh` (825L) par wrapper 5L qui build+exec le binaire Go ; supprimer `framework/install/skills.sh` (826L) + `check.sh` ; mettre à jour `uninstall.sh`, `CLAUDE.md` § Essential Commands, `install-reference.md` (refonte), `README.md`, `.github/workflows/*.yml` ; test golden checksums avant/après #cli-go #install #migration #effort-M
 
 ### Epic : Évolutions agents — Mai 2026 (source : docs/000-Inbox/Todo mai.txt)
 
@@ -223,6 +208,13 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 - [x] #ULK-230 [P1] `sentry-cli` ajouté au registry — priority `recommended`, `replaces_mcp: sentry-mcp`, category `monitoring` ; consommateurs : Killbill (56), CI Guard (54), Robocop (11) <!--done:2026-04-29-->
 - [x] #ULK-229 [P1] `jc` + `yq` ajoutés au registry — priority `recommended`, category `data` ; `jc` convertit 80+ commandes Unix en JSON, `yq` parse YAML <!--done:2026-04-29-->
 - [x] #ULK-228 [P1] `mise` ajouté au registry — priority `recommended`, category `runtime` ; remplace asdf/nvm/rbenv/pyenv <!--done:2026-04-29-->
+- [x] #ULK-265 [P1] Phase 0 — Refactor `modules.go` → interface `Installable` + 7 types concrets (SkillModule, HookModule, NoopModule, ConfigModule, MCPModule, ExternalModule, BundleModule) ; 43 modules dans `catalog.go` ; 98 tests verts <!--done:2026-05-04-->
+- [x] #ULK-266 [P1] Phase 1 — 6 skills manquantes (symbols, architecture-diagram, hue, caveman, caveman-output, logo-generator) ; fix `obsidian-skills` `EnabledByDefault: true` <!--done:2026-05-04-->
+- [x] #ULK-267 [P1] Phase 2 — 5 hooks unifiés + RTK base (rtk-hook enabled par défaut) ; fix régression cli-telemetry (.sh oublié) <!--done:2026-05-04-->
+- [x] #ULK-268 [P1] Phase 3 — ConfigModule (statusline, agent-teams) · MCPModule (figma-mcp) · ExternalModule (faru, kami, code-graph/message-only) ; `InjectStatusLine()`, `SetEnvVar()` <!--done:2026-05-04-->
+- [x] #ULK-269 [P1] Phase 4 — 12 BundleModule lit `cli-registry.json`, installe vraiment via `sh -c install.macos|linux` ; `internal/registry/cli_tools.go` wrapper typé <!--done:2026-05-04-->
+- [x] #ULK-270 [P1] Phase 5 — `compileAgents()` fail-soft dans `installer.go` ; `ulk install-deps` (--required/recommended/all/yes) ; `ulk check --impact` (agents dégradés par CLI absent) <!--done:2026-05-04-->
+- [x] #ULK-271 [P0] Phase 6 — `install.sh` → wrapper 7L build+exec ; `uninstall.sh` → `ulk uninstall --all` ; supprimé `framework/install/{skills,check,uninstall}.sh` (1449L) ; CLAUDE.md + install-reference.md mis à jour <!--done:2026-05-04-->
 - [x] #ULK-227 [P1] `ripgrep` (`rg`) + `fd` ajoutés au registry — priority `essential`, category `search` ; 10× plus rapide que grep/find ; `cli-tools-protocol.md` à mettre à jour pour recommander `rg` <!--done:2026-04-29-->
 - [x] #INTG-010 [P1] Skill `/symbols` — `framework/community-skills/symbols/SKILL.md` ; commandes `list|view|refs` (documentSymbol+hover+findReferences) ; règle fallback : 0 symboles → Read ; prérequis `typescript-language-server` ; bundlée par défaut dans `install.sh` ; doc dans `CLAUDE.md` + `install-reference.md` <!--done:2026-04-29-->
 - [x] #SPIKE-003 [P1] Spike Token Savior — LSP `documentSymbol + hover` vs `Read` fichier sur `framework/packages/core/` (917L, 5 fichiers TS) ; verdict **ADOPT-CONDITIONAL** (−53% tokens moyenne sur 3 tâches : T1 −74%, T2 −43%, T3 0% fallback barrel) ; débloque INTG-010 ; prérequis `typescript-language-server` ; livrable : `docs/research/spike-token-savior.md` <!--done:2026-04-29-->

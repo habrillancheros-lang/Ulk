@@ -3,6 +3,7 @@ package installer
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 )
@@ -47,6 +48,7 @@ func New(opts Options) *Installer {
 // Run executes the full installation and returns a summary.
 // state.json is NOT written here — caller is responsible (write last, on success).
 func (i *Installer) Run() (*Result, error) {
+	i.compileAgents()
 	if err := i.createDirs(); err != nil {
 		return nil, fmt.Errorf("create dirs: %w", err)
 	}
@@ -154,6 +156,27 @@ func (i *Installer) copySubagents() error {
 	i.result.Agents = n
 	i.progress("Subagents", fmt.Sprintf("%d memory agents", n))
 	return nil
+}
+
+// compileAgents regenerates ~/.claude/commands/ulk/ from framework/agents/ via
+// generate-commands.cjs. Fail-soft: missing node or missing script → warning only.
+func (i *Installer) compileAgents() {
+	node, err := exec.LookPath("node")
+	if err != nil {
+		i.progress("Agents", "node introuvable — génération skippée")
+		return
+	}
+	script := filepath.Join(i.opts.SourceDir, "framework", "cheatheet", "generate-commands.cjs")
+	if !fileExists(script) {
+		return
+	}
+	cmd := exec.Command(node, script)
+	cmd.Dir = i.opts.SourceDir
+	if out, err := cmd.CombinedOutput(); err != nil {
+		i.progress("Agents", "génération échouée: "+strings.TrimSpace(string(out)))
+	} else {
+		i.progress("Agents", "commandes régénérées")
+	}
 }
 
 // copyUlkSkills copies framework/skills/*/ → ~/.claude/skills/ulk-*/.

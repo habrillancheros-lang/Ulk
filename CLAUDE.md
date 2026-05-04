@@ -12,7 +12,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **framework/schemas/** — JSON Schemas shared between JS/TS packages (todo, spec, project, dashboard, recettage)
 - **site/** — Documentation (GitHub Pages, Astro)
 - **framework/cheatheet/** — Doc generator (Node.js, no dependencies)
-- **install.sh** — Installateur (install / uninstall / check / verify)
+- **install.sh** — Wrapper 6 lignes → `ulk install` (Go CLI, `framework/cli/`)
+- **framework/cli/** — CLI Go : installateur, modules typés, bundles CLI, `ulk install-deps`, `ulk check --impact`
 
 ## Essential Commands
 

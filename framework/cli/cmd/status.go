@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/izo/ulk/internal/installer"
+	"github.com/izo/ulk/internal/registry"
 	"github.com/izo/ulk/tui"
 	"github.com/spf13/cobra"
 )
@@ -134,6 +135,11 @@ var checkCmd = &cobra.Command{
 	RunE:  runCheck,
 }
 
+func init() {
+	checkCmd.Flags().Bool("impact", false, "Show which agents are degraded by missing CLIs")
+	checkCmd.Flags().String("source", "", "Override source directory (for --impact)")
+}
+
 // keyTools lists the CLIs shown by `ulk check` in priority order.
 var keyTools = []struct {
 	name string
@@ -154,8 +160,20 @@ var keyTools = []struct {
 	{"ollama", "Ollama LLM"},
 }
 
-func runCheck(_ *cobra.Command, _ []string) error {
+func runCheck(cmd *cobra.Command, _ []string) error {
 	claudeDir, _ := resolveClaudeDir()
+	showImpact, _ := cmd.Flags().GetBool("impact")
+	sourceOverride, _ := cmd.Flags().GetString("source")
+
+	// Optional: load registry once for --impact
+	var reg *registry.CLIRegistry
+	if showImpact {
+		sourceDir, err := resolveSourceDir(sourceOverride)
+		if err == nil {
+			regPath := filepath.Join(sourceDir, "framework", "tools", "cli-registry.json")
+			reg, _ = registry.LoadCLIRegistry(regPath)
+		}
+	}
 
 	fmt.Println("CLI Tools:")
 	fmt.Println()
@@ -166,10 +184,22 @@ func runCheck(_ *cobra.Command, _ []string) error {
 			fmt.Printf("  ✓  %-14s %s\n", t.name, path)
 			found++
 		} else {
-			fmt.Printf("  ○  %-14s %s — not found\n", t.name, t.hint)
+			line := fmt.Sprintf("  ○  %-14s %s — not found", t.name, t.hint)
+			if reg != nil {
+				if agents := impactedAgents(reg, t.name); len(agents) > 0 {
+					line += fmt.Sprintf("  [%d agent(s) dégradé(s): %s]",
+						len(agents), strings.Join(agents, ", "))
+				}
+			}
+			fmt.Println(line)
 		}
 	}
 	fmt.Printf("\n%d/%d tools found\n", found, total)
+
+	// --impact: show registry tools not covered by keyTools
+	if reg != nil {
+		printRegistryImpact(reg)
+	}
 
 	// Installed skills
 	fmt.Println()
@@ -195,6 +225,64 @@ func runCheck(_ *cobra.Command, _ []string) error {
 		fmt.Printf("\n%d skill(s) installed\n", n)
 	}
 	return nil
+}
+
+// impactedAgents returns the list of agents degraded when a CLI is missing.
+// It filters out install.sh flag entries (start with "--").
+func impactedAgents(reg *registry.CLIRegistry, command string) []string {
+	for _, t := range reg.Tools {
+		if t.Command != command {
+			continue
+		}
+		var agents []string
+		for _, a := range t.RequiredBy {
+			if !strings.HasPrefix(a, "--") {
+				agents = append(agents, a)
+			}
+		}
+		return agents
+	}
+	return nil
+}
+
+// printRegistryImpact reports missing tools from the full registry that have
+// impacted agents, for tools not already shown in the keyTools list.
+func printRegistryImpact(reg *registry.CLIRegistry) {
+	// build set of already-shown commands
+	shown := make(map[string]bool, len(keyTools))
+	for _, t := range keyTools {
+		shown[t.name] = true
+	}
+
+	var lines []string
+	for _, t := range reg.Tools {
+		if shown[t.Command] {
+			continue
+		}
+		if _, err := exec.LookPath(t.Command); err == nil {
+			continue
+		}
+		var agents []string
+		for _, a := range t.RequiredBy {
+			if !strings.HasPrefix(a, "--") {
+				agents = append(agents, a)
+			}
+		}
+		if len(agents) == 0 {
+			continue
+		}
+		lines = append(lines, fmt.Sprintf("  ❌  %-18s — %d agent(s) dégradé(s): %s",
+			t.Command, len(agents), strings.Join(agents, ", ")))
+	}
+
+	if len(lines) > 0 {
+		fmt.Println()
+		fmt.Println("Outils manquants avec impact agent:")
+		fmt.Println()
+		for _, l := range lines {
+			fmt.Println(l)
+		}
+	}
 }
 
 // ── helpers ─────────────────────────────────────────────────────────────────

@@ -1,13 +1,15 @@
 ---
 paths:
   - "install.sh"
-  - "framework/install/**"
+  - "framework/cli/**"
   - "framework/community-skills/**"
 ---
 
 # Options install.sh et Community Skills
 
-## Options install.sh
+> **Architecture (v6.x)** : `install.sh` est désormais un wrapper de 6 lignes qui compile et délègue à `ulk install`. Source de vérité : `framework/cli/` (Go). Référence complète : `ulk install --help`.
+
+## Options install.sh (= ulk install)
 
 ```bash
 ./install.sh                              # Installation de base (Figma + Swift + Flutter skills + RTK CLI recommandée)
