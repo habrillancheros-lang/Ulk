@@ -141,6 +141,13 @@ cmd_uninstall() {
     removed=$((removed + 1))
   fi
 
+  # Hue meta design-system skill (no prefix — installed as hue/)
+  if [ -d "$SKILLS_DIR/hue" ]; then
+    run rm -rf "$SKILLS_DIR/hue"
+    printf "  ${OK}  Removed  ${D}hue skill${NC}\n"
+    removed=$((removed + 1))
+  fi
+
   # Memory loop hooks
   if [ -f "$CLAUDE_DIR/hooks/memory-loop.json" ]; then
     run rm -f "$CLAUDE_DIR/hooks/memory-loop.json"

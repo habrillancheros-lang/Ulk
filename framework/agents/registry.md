@@ -28,6 +28,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:lovecraft` | **opus** | 🎭orchestrator | Super agent documentation Obsidian — orchestre l'analyse, la reconstruction e... |
 | `/ulk:mdr` | **opus** | 🎭orchestrator | mdr — Senior Product Strategist. 10+ ans en SaaS B2B, IoT, mobile et santé nu... |
 | `/ulk:project-decomposer` | sonnet | 📋plan | Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdo... |
+| `/ulk:starck` | **opus** | 💡define | Starck — Designer en chef. Analyse une marque (URL, nom, screenshot) ou un br... |
 | `/ulk:tony` | **opus** | 💡define | Tony — Ingénieur en chef. Analyse un brief/intention et propose via questionn... |
 
 ## Documentation
