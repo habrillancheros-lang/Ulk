@@ -42,6 +42,18 @@ type installFlags struct {
 	withFaru            bool
 	withKami            bool
 	withCodeGraph       bool
+	withCloudCLIs       bool
+	withDatabaseCLIs    bool
+	withSecurityCLIs    bool
+	withNotifCLIs       bool
+	withContainerCLIs   bool
+	withMonitoringCLIs  bool
+	withAICLIs          bool
+	withDocCLIs         bool
+	withDataCLIs        bool
+	withDesignCLIs      bool
+	withDevOpsCLIs      bool
+	withMobileCLIs      bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -85,6 +97,18 @@ func init() {
 	f.Bool("with-faru", false, "Install faru kanban CLI (npm install -g faru)")
 	f.Bool("with-kami-skill", false, "Install kami documents skill (npx skills add tw96/kami)")
 	f.Bool("with-code-graph", false, "Print Code Review Graph install instructions (Python 3.10+ required)")
+	f.Bool("with-cloud-clis", false, "Install cloud CLIs (aws, gcloud, doctl, railway, fly…)")
+	f.Bool("with-database-clis", false, "Install database CLIs (neonctl, supabase, psql…)")
+	f.Bool("with-security-clis", false, "Install security CLIs (trivy, snyk, semgrep…)")
+	f.Bool("with-notif-clis", false, "Install notification CLIs (resend, twilio, ntfy…)")
+	f.Bool("with-container-clis", false, "Install container CLIs (docker, kubectl, helm, k9s…)")
+	f.Bool("with-monitoring-clis", false, "Install monitoring CLIs (vegeta, hyperfine, gping, mtr…)")
+	f.Bool("with-ai-clis", false, "Install AI CLIs (ollama, apfel, aider, llm…)")
+	f.Bool("with-doc-clis", false, "Install documentation CLIs (mdbook, vale, markdownlint…)")
+	f.Bool("with-data-clis", false, "Install data CLIs (jq, yq, csvkit, duckdb…)")
+	f.Bool("with-design-clis", false, "Install design CLIs (imagemagick, ffmpeg, svgo…)")
+	f.Bool("with-devops-clis", false, "Install DevOps CLIs (terraform, ansible, pulumi, act…)")
+	f.Bool("with-mobile-clis", false, "Install mobile CLIs (fastlane, expo, eas-cli…)")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("audit-only", false, "Report what would change, write JSON to .ulk-reports/, no install")
@@ -229,6 +253,18 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-faru", &flags.withFaru)
 	boolFlag("with-kami-skill", &flags.withKami)
 	boolFlag("with-code-graph", &flags.withCodeGraph)
+	boolFlag("with-cloud-clis", &flags.withCloudCLIs)
+	boolFlag("with-database-clis", &flags.withDatabaseCLIs)
+	boolFlag("with-security-clis", &flags.withSecurityCLIs)
+	boolFlag("with-notif-clis", &flags.withNotifCLIs)
+	boolFlag("with-container-clis", &flags.withContainerCLIs)
+	boolFlag("with-monitoring-clis", &flags.withMonitoringCLIs)
+	boolFlag("with-ai-clis", &flags.withAICLIs)
+	boolFlag("with-doc-clis", &flags.withDocCLIs)
+	boolFlag("with-data-clis", &flags.withDataCLIs)
+	boolFlag("with-design-clis", &flags.withDesignCLIs)
+	boolFlag("with-devops-clis", &flags.withDevOpsCLIs)
+	boolFlag("with-mobile-clis", &flags.withMobileCLIs)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("audit-only", &flags.auditOnly)
@@ -271,6 +307,18 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("faru", flags.withFaru)
 	set("kami", flags.withKami)
 	set("code-graph", flags.withCodeGraph)
+	set("cloud-clis", flags.withCloudCLIs)
+	set("database-clis", flags.withDatabaseCLIs)
+	set("security-clis", flags.withSecurityCLIs)
+	set("notif-clis", flags.withNotifCLIs)
+	set("container-clis", flags.withContainerCLIs)
+	set("monitoring-clis", flags.withMonitoringCLIs)
+	set("ai-clis", flags.withAICLIs)
+	set("doc-clis", flags.withDocCLIs)
+	set("data-clis", flags.withDataCLIs)
+	set("design-clis", flags.withDesignCLIs)
+	set("devops-clis", flags.withDevOpsCLIs)
+	set("mobile-clis", flags.withMobileCLIs)
 }
 
 // applyProfile adjusts module defaults based on --profile.

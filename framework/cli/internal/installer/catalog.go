@@ -166,6 +166,56 @@ var All = []Installable{
 		message: "pip install code-review-graph && code-review-graph index .",
 	},
 
+	// --- CLI bundles (install from cli-registry.json) ---
+	&BundleModule{
+		base:       base{key: "cloud-clis", flag: "--with-cloud-clis", label: "Cloud CLIs", description: "aws · gcloud · doctl · railway · fly…"},
+		categories: []string{"cloud"},
+	},
+	&BundleModule{
+		base:       base{key: "database-clis", flag: "--with-database-clis", label: "Database CLIs", description: "neonctl · supabase · planetscale · redis-cli · psql…"},
+		categories: []string{"database"},
+	},
+	&BundleModule{
+		base:       base{key: "security-clis", flag: "--with-security-clis", label: "Security CLIs", description: "trivy · snyk · semgrep · gitleaks · trufflehog…"},
+		categories: []string{"security"},
+	},
+	&BundleModule{
+		base:       base{key: "notif-clis", flag: "--with-notif-clis", label: "Notification CLIs", description: "resend · twilio · ntfy · slack-cli…"},
+		categories: []string{"notifications"},
+	},
+	&BundleModule{
+		base:       base{key: "container-clis", flag: "--with-container-clis", label: "Container CLIs", description: "docker · kubectl · helm · k9s · lazydocker"},
+		categories: []string{"container"},
+	},
+	&BundleModule{
+		base:       base{key: "monitoring-clis", flag: "--with-monitoring-clis", label: "Monitoring CLIs", description: "vegeta · hyperfine · gping · mtr · sentry-cli"},
+		categories: []string{"monitoring"},
+	},
+	&BundleModule{
+		base:       base{key: "ai-clis", flag: "--with-ai-clis", label: "AI CLIs", description: "ollama · apfel · aider · llm · claude-code"},
+		categories: []string{"ai", "ai-agent", "llm-local"},
+	},
+	&BundleModule{
+		base:       base{key: "doc-clis", flag: "--with-doc-clis", label: "Doc CLIs", description: "mdbook · vale · markdownlint-cli2 · pandoc"},
+		categories: []string{"doc", "docs"},
+	},
+	&BundleModule{
+		base:       base{key: "data-clis", flag: "--with-data-clis", label: "Data CLIs", description: "jq · yq · csvkit · duckdb · visidata"},
+		categories: []string{"data"},
+	},
+	&BundleModule{
+		base:       base{key: "design-clis", flag: "--with-design-clis", label: "Design CLIs", description: "imagemagick · ffmpeg · svgo · sharp-cli"},
+		categories: []string{"design", "media"},
+	},
+	&BundleModule{
+		base:       base{key: "devops-clis", flag: "--with-devops-clis", label: "DevOps CLIs", description: "terraform · ansible · pulumi · act · vercel · fly"},
+		categories: []string{"devops", "infra", "deploy"},
+	},
+	&BundleModule{
+		base:       base{key: "mobile-clis", flag: "--with-mobile-clis", label: "Mobile CLIs", description: "xcrun · bundler · fastlane · expo · eas-cli"},
+		categories: []string{"mobile"},
+	},
+
 	// --- Managed agents (install logic in cmd/install.go) ---
 	&NoopModule{
 		base: base{key: "managed-agents", flag: "--with-managed-agents", label: "Managed Agents", description: "ant CLI + YAML generator + env templates (Anthropic beta)", experimental: true, removeGlobs: []string{"managed-agents"}},

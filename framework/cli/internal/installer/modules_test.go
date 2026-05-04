@@ -2,9 +2,9 @@ package installer
 
 import "testing"
 
-func TestAllHas31Modules(t *testing.T) {
-	if len(All) != 31 {
-		t.Errorf("expected 31 modules, got %d", len(All))
+func TestAllHas43Modules(t *testing.T) {
+	if len(All) != 43 {
+		t.Errorf("expected 43 modules, got %d", len(All))
 	}
 }
 
@@ -46,7 +46,7 @@ func TestDefaultModules(t *testing.T) {
 		}
 	}
 	// modules disabled by default
-	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "logo-generator", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "faru", "kami", "code-graph"} {
+	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "logo-generator", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "faru", "kami", "code-graph", "cloud-clis", "database-clis", "security-clis", "notif-clis", "container-clis", "monitoring-clis", "ai-clis", "doc-clis", "data-clis", "design-clis", "devops-clis", "mobile-clis"} {
 		if defaults[key] {
 			t.Errorf("%s should be disabled by default", key)
 		}
