@@ -291,17 +291,44 @@ Crée la spec (`docs/spec.md` ou `$CARD_DIR/SPEC.md` selon le mode) avec la stru
 
 ## Phase T0 : Santé du todo existant
 
-> Exécuter avant toute écriture. Si `docs/todo.md` absent → passer T1 directement.
+> Exécuter avant toute écriture.
 
 ```bash
-if [ ! -f docs/todo.md ]; then echo "ℹ️ Pas de todo.md — création from scratch."; exit 0; fi
+FARU_OK=$(command -v faru >/dev/null 2>&1 && echo "yes" || echo "no")
+DOC_MODE_SET=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null | grep -c ".")
+```
 
-DONE_COUNT=$(grep -c "^- \[x\]" docs/todo.md 2>/dev/null || echo 0)
-IN_PROGRESS=$(grep -c "^- \[~\]\|^- \[>\]" docs/todo.md 2>/dev/null || echo 0)
-TODO_LINES=$(wc -l < docs/todo.md)
-ACTIVE=$(grep -c "^- \[ \]" docs/todo.md 2>/dev/null || echo 0)
+**Si `docs/todo.md` absent (nouveau projet)** :
 
-echo "▸ Santé todo.md : ${TODO_LINES}L · ${DONE_COUNT} Done · ${IN_PROGRESS} In Progress · ${ACTIVE} actives"
+Si `$FARU_OK = "yes"` ET `$DOC_MODE_SET = "0"` → proposer via `AskUserQuestionTool` :
+
+```
+Aucun todo.md détecté — nouveau projet.
+faru est disponible sur cette machine.
+
+Mode recommandé : coexist
+  → docs/todo.md pour les tâches courantes
+  → docs/backlog/ pour les specs, epics et milestones (faru)
+  Avantage : pas de fichier todo monolithique, archivage automatique, board web live.
+
+Activer le mode coexist ? (o/n — défaut : o)
+```
+
+Si oui → `mkdir -p docs/backlog` + ajouter `doc-mode: coexist` dans CLAUDE.md, puis continuer.
+Si non ou faru absent → continuer en mode obsidian.
+
+Si `docs/todo.md` absent ET faru non disponible → `ℹ️ Pas de todo.md — création from scratch (mode obsidian).` → passer T1.
+
+```bash
+if [ ! -f docs/todo.md ] && [ "$FARU_OK" = "no" ]; then
+  echo "ℹ️ Création from scratch — mode obsidian."
+elif [ -f docs/todo.md ]; then
+  DONE_COUNT=$(grep -c "^- \[x\]" docs/todo.md 2>/dev/null || echo 0)
+  IN_PROGRESS=$(grep -c "^- \[~\]\|^- \[>\]" docs/todo.md 2>/dev/null || echo 0)
+  TODO_LINES=$(wc -l < docs/todo.md)
+  ACTIVE=$(grep -c "^- \[ \]" docs/todo.md 2>/dev/null || echo 0)
+  echo "▸ Santé todo.md : ${TODO_LINES}L · ${DONE_COUNT} Done · ${IN_PROGRESS} In Progress · ${ACTIVE} actives"
+fi
 ```
 
 **Garde anti-overwrite** : si `$IN_PROGRESS > 0` → mode **incrémental uniquement**. Ne jamais régénérer le fichier entier. Signaler :
