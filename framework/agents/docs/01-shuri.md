@@ -50,9 +50,26 @@ Avant toute écriture de spec ou de todo, détecter le mode actif :
 ```bash
 DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null \
   | sed 's/doc-mode:[[:space:]]*//' | tr -d '[:space:]"'"'"')
-[ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ] && {
-  [ -d docs/backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
-}
+
+if [ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ]; then
+  if [ -d docs/backlog ]; then
+    DOC_MODE="coexist"
+  elif command -v faru >/dev/null 2>&1 && [ -f docs/todo.md ]; then
+    # Trigger automatique coexist si todo.md saturé (Done > 30 ou > 100 lignes)
+    DONE_COUNT=$(grep -c "^- \[x\]" docs/todo.md 2>/dev/null || echo 0)
+    TODO_LINES=$(wc -l < docs/todo.md 2>/dev/null || echo 0)
+    if [ "$DONE_COUNT" -gt 30 ] || [ "$TODO_LINES" -gt 100 ]; then
+      DOC_MODE="coexist"
+      mkdir -p docs/backlog
+      echo "⚠️ todo.md saturé (${DONE_COUNT} Done, ${TODO_LINES}L) → basculement automatique coexist"
+      echo "   Conseil : ajouter 'doc-mode: coexist' dans CLAUDE.md pour pérenniser."
+    else
+      DOC_MODE="obsidian"
+    fi
+  else
+    DOC_MODE="obsidian"
+  fi
+fi
 echo "▸ Mode documentaire : $DOC_MODE"
 ```
 
@@ -272,6 +289,40 @@ Crée la spec (`docs/spec.md` ou `$CARD_DIR/SPEC.md` selon le mode) avec la stru
 
 # PIPELINE 2 : TODO
 
+## Phase T0 : Santé du todo existant
+
+> Exécuter avant toute écriture. Si `docs/todo.md` absent → passer T1 directement.
+
+```bash
+if [ ! -f docs/todo.md ]; then echo "ℹ️ Pas de todo.md — création from scratch."; exit 0; fi
+
+DONE_COUNT=$(grep -c "^- \[x\]" docs/todo.md 2>/dev/null || echo 0)
+IN_PROGRESS=$(grep -c "^- \[~\]\|^- \[>\]" docs/todo.md 2>/dev/null || echo 0)
+TODO_LINES=$(wc -l < docs/todo.md)
+ACTIVE=$(grep -c "^- \[ \]" docs/todo.md 2>/dev/null || echo 0)
+
+echo "▸ Santé todo.md : ${TODO_LINES}L · ${DONE_COUNT} Done · ${IN_PROGRESS} In Progress · ${ACTIVE} actives"
+```
+
+**Garde anti-overwrite** : si `$IN_PROGRESS > 0` → mode **incrémental uniquement**. Ne jamais régénérer le fichier entier. Signaler :
+`⚠️ ${IN_PROGRESS} tâches In Progress → mise à jour incrémentale uniquement (pas de régénération).`
+
+**Auto-archive** : si `$DONE_COUNT > 30` → déplacer les items Done (sauf les 10 derniers) dans `## Archive` :
+
+```bash
+if [ "$DONE_COUNT" -gt 30 ]; then
+  echo "📦 ${DONE_COUNT} items Done → archivage (garde les 10 derniers en ## Done)"
+  # Lire le fichier, extraire les [x] de ## Done, garder les 10 derniers, déplacer le reste dans ## Archive
+  # Mettre à jour docs/todo.md via notesmd-cli ou Write
+  notesmd-cli frontmatter set name="docs/todo" key=updated value="$(date -u +%Y-%m-%d)" 2>/dev/null || true
+fi
+```
+
+**Trigger coexist** : si `$TODO_LINES > 100` ET faru disponible ET `doc-mode:` absent de CLAUDE.md :
+`💡 todo.md > 100 lignes. Recommandation : ajouter 'doc-mode: coexist' dans CLAUDE.md pour gérer les specs/epics dans docs/backlog/ (faru).`
+
+---
+
 ## Phase T1 : Lecture de la spec
 
 ### T1.1 - Localiser la spec
@@ -343,7 +394,8 @@ Si aucune spec trouvée, proposer de lancer Pipeline 1 (Spec) d'abord.
 > Format canonique : `_shared/obsidian-doc-protocol.md` (mgmeyers/obsidian-kanban).
 
 Si `docs/todo.md` existe déjà :
-- Si `kanban-plugin: board` : suivre Règle 2b de `update-protocol.md`
+- Si `kanban-plugin: board` ET `$IN_PROGRESS > 0` (Phase T0) : **mise à jour incrémentale uniquement** — ne jamais réécrire
+- Si `kanban-plugin: board` ET pas de tâches In Progress : mise à jour selon Règle 2b de `update-protocol.md`
 - Si ancien format (P0/P1...) : proposer la conversion Kanban (mode convert)
 
 ```bash
@@ -438,12 +490,12 @@ prefixes:
 
 ### Format des cartes
 
-**Variante A** (≤ 2h, sans sous-tâches) :
+**Variante A** (≤ 2h, sans sous-tâches) — **à privilégier** :
 ```markdown
 - [ ] #PREFIX-NNN [PX] Titre court #zone-path #effort-size
 ```
 
-**Variante B** (> 2h, avec sous-tâches) :
+**Variante B** (> 2h, avec sous-tâches) — **max 1 checklist de 5 items** :
 ```markdown
 - [ ] #PREFIX-NNN [PX] Titre court #zone-path #effort-size
 
@@ -454,6 +506,20 @@ prefixes:
   **Checklist** :
   - [ ] Sous-tâche 1
   - [ ] Sous-tâche 2
+```
+
+> **Règle token** : Variante B uniquement si effort > L. Au-delà de 5 sous-tâches ou si la description dépasse 3 lignes → créer une carte faru `docs/backlog/` (spec ou milestone) et remplacer la carte Variante B par une Variante A avec lien : `#PREFIX-NNN [PX] Titre ← voir docs/backlog/YYYY-MM-DD-spec-slug/ #effort-XL`
+
+### Validation format après écriture
+
+```bash
+# Vérifier les colonnes obligatoires
+for col in "## Backlog" "## Todo" "## In Progress" "## Done"; do
+  grep -q "^${col}$" docs/todo.md || echo "⚠️ Colonne manquante ou mal nommée : ${col}"
+done
+# Vérifier le frontmatter
+grep -q "^kanban-plugin: board" docs/todo.md || echo "❌ Frontmatter kanban-plugin manquant"
+echo "✅ Format validé"
 ```
 
 ---
