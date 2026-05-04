@@ -92,6 +92,7 @@ Selon le mode demandé, exécuter tout ou partie du pipeline documentaire :
 | **todo** | Todo uniquement | "Génère le todo", "Crée le backlog" |
 | **sync** | Sync locale | "Synchronise la doc", "Mets à jour CLAUDE.md" |
 | **convert** | Conversion Kanban | "Convertir todo", "Monoboard", "Kanban" |
+| **refactor** | Audit → Optimise ou Rewrite | "La doc est trop grosse", "Optimise la doc", "Reprends de zéro", "Doc health", `shuri mode=refactor` |
 
 ---
 
@@ -655,6 +656,233 @@ Parser le format détecté, extraire : id, titre, statut, priorité, estimation,
 
 ---
 
+---
+
+# PIPELINE 5 : REFACTOR
+
+> Deux chemins : **optimisation chirurgicale** (nettoyage sans réécriture) ou **reprise de zéro** (Strange → Shuri full).
+> Toujours commencer par l'audit (Phase R0) — ne jamais modifier sans mesurer d'abord.
+
+## Phase R0 : Audit de santé documentaire
+
+```bash
+# Mesurer chaque fichier doc
+for f in docs/spec.md docs/todo.md CLAUDE.md README.md; do
+  [ -f "$f" ] || continue
+  lines=$(wc -l < "$f")
+  chars=$(wc -c < "$f")
+  tokens=$((chars / 4))
+  echo "$f : ${lines}L · ~${tokens} tokens"
+done
+
+# todo.md : compter par statut
+DONE_COUNT=$(grep -c "^- \[x\]" docs/todo.md 2>/dev/null || echo 0)
+ACTIVE=$(grep -c "^- \[ \]" docs/todo.md 2>/dev/null || echo 0)
+WIP=$(grep -c "^- \[~\]\|^- \[>\]" docs/todo.md 2>/dev/null || echo 0)
+
+# spec.md : détecter sections vides et date de dernière mise à jour
+EMPTY_SECTIONS=$(awk '/^## /{h=$0; empty=1} /^[^#]/{empty=0} /^## / && empty{print h}' docs/spec.md 2>/dev/null | wc -l)
+SPEC_DATE=$(grep -m1 "^updated:\|^date:" docs/spec.md 2>/dev/null | head -1)
+
+# CLAUDE.md : taille totale
+CLAUDE_TOKENS=$(($(wc -c < CLAUDE.md 2>/dev/null || echo 0) / 4))
+```
+
+Produire un rapport de santé :
+
+```
+📊 Audit doc — [projet]
+
+  docs/spec.md    : [N]L · ~[T] tokens · [N] sections vides · màj [date]
+  docs/todo.md    : [N]L · [DONE] Done · [ACTIVE] actives · [WIP] In Progress
+  CLAUDE.md       : [N]L · ~[T] tokens
+  README.md       : [N]L · màj [date]
+
+  Score de santé : [0-100]/100
+    spec   [score] — [raisons si < 80]
+    todo   [score] — [raisons si < 80]
+    CLAUDE [score] — [raisons si < 80]
+
+  ⚠️ Problèmes détectés :
+    • [liste des problèmes : sections vides, Done accumulés, taille excessive, duplication…]
+```
+
+**Scoring :**
+
+| Critère | Pénalité |
+|---------|---------|
+| spec.md > 500 lignes | −20 |
+| spec.md > 1 section vide | −10/section |
+| spec.md non mise à jour depuis > 30j | −15 |
+| todo.md Done > 30 items | −20 |
+| todo.md > 100 lignes | −15 |
+| CLAUDE.md > 300 lignes | −15 |
+| README.md non mise à jour depuis > 60j | −10 |
+
+---
+
+## Phase R1 : Choix du mode
+
+Présenter le rapport R0, puis via `AskUserQuestionTool` :
+
+```
+Que souhaitez-vous faire ?
+
+  1. Optimiser (chirurgical)
+     → Nettoyage sans réécriture : archivage Done, compression sections,
+       suppression redondances, migration cartes Variante B → faru.
+     → Rapide · Non destructif · Backup automatique.
+
+  2. Reprendre de zéro
+     → Strange analyse le code source → reconstruit toute la doc.
+       Puis Shuri régénère spec.md + todo.md from scratch.
+     → Long · Destructif (backup obligatoire) · Résultat net + à jour.
+
+  3. Audit seulement
+     → Rapport docs/audits/doc-health-YYYY-MM-DD.md sans modification.
+
+Votre choix (1 / 2 / 3) ?
+```
+
+---
+
+## Phase R2A : Optimisation chirurgicale
+
+> **Backup d'abord** :
+> ```bash
+> DATE=$(date +%Y%m%d)
+> [ -f docs/spec.md ] && cp docs/spec.md "docs/spec.md.bak-${DATE}"
+> [ -f docs/todo.md ] && cp docs/todo.md "docs/todo.md.bak-${DATE}"
+> cp CLAUDE.md "CLAUDE.md.bak-${DATE}"
+> ```
+
+### R2A.1 — todo.md
+
+- **Auto-archive Done** : garder les 10 derniers dans `## Done`, déplacer le reste dans `## Archive`
+- **Cartes Variante B > 5 sous-tâches** : si `$DOC_MODE = coexist` ou `faru` → créer carte faru `docs/backlog/YYYY-MM-DD-task-<slug>/CARD.md`, remplacer par Variante A avec lien
+- **Validation format** : vérifier colonnes obligatoires + `kanban-plugin: board`
+
+### R2A.2 — docs/spec.md
+
+- **Sections vides** : supprimer les `## Titre\n\n## ` successifs
+- **Sections surdimensionnées** (> 200 lignes) : résumer en conservant les décisions clés, déplacer le détail vers une annexe `docs/spec-[section]-detail.md`
+- **Frontmatter** : mettre à jour `updated:` à la date du jour
+- **Références mortes** : détecter les `[[wikilinks]]` ou chemins de fichiers qui n'existent plus
+
+### R2A.3 — CLAUDE.md
+
+- **Duplication** : détecter les paragraphes similaires (> 60% identiques) et fusionner
+- **Sections obsolètes** : supprimer les sections référençant des outils/patterns abandonnés (grep sur les noms dans le codebase)
+- **Exemples trop longs** : blocs de code > 20 lignes dans CLAUDE.md → extraire vers `docs/examples/` si pertinent
+
+### R2A.4 — README.md
+
+- Mettre à jour les badges de version (lire `package.json` / `go.mod` / `Cargo.toml`)
+- Mettre à jour la date de dernière mise à jour si présente
+- Supprimer les sections "Coming soon" ou "WIP" résolus (vérifier avec le todo.md)
+
+### R2A.5 — Rapport final
+
+```
+✅ Optimisation terminée
+
+  todo.md    : [N] Done archivés · [N] cartes Variante B → faru · format validé
+  spec.md    : [N] sections vides supprimées · [N] sections compressées · frontmatter màj
+  CLAUDE.md  : [N] duplications fusionnées · [N] sections obsolètes retirées
+  README.md  : version mise à jour · [N] sections nettoyées
+
+  Sauvegardes : *.bak-YYYYMMDD
+  Tokens avant / après : ~[T_avant] → ~[T_après] (−[%]%)
+```
+
+---
+
+## Phase R2B : Reprise de zéro
+
+> ⚠️ **Destructif** — backup obligatoire avant de continuer.
+
+```bash
+DATE=$(date +%Y%m%d)
+mkdir -p docs/doc-backup-${DATE}
+[ -f docs/spec.md ] && cp docs/spec.md "docs/doc-backup-${DATE}/"
+[ -f docs/todo.md ] && cp docs/todo.md "docs/doc-backup-${DATE}/"
+cp CLAUDE.md "docs/doc-backup-${DATE}/"
+[ -f README.md ] && cp README.md "docs/doc-backup-${DATE}/"
+echo "📦 Backup → docs/doc-backup-${DATE}/"
+```
+
+### R2B.1 — Reverse doc via Strange
+
+```
+Task → subagent_type: "general-purpose"
+Prompt: "Read agents/docs/16-strange.md then follow its instructions.
+Mode: default (reverse documentation)
+Analyse le codebase, génère docs/rewrite/ complet.
+En fin de mission, retourne un résumé des sections clés détectées."
+```
+
+### R2B.2 — Régénération via Shuri full
+
+Une fois Strange terminé, Shuri reprend en mode `full` en utilisant le rapport Strange comme base :
+
+- **spec.md** : régénérer depuis `docs/rewrite/` Strange — adapter les décisions manuelles conservées dans le backup
+- **todo.md** : régénérer depuis la spec fraîche
+- **CLAUDE.md** : mettre à jour les sections architecture et commandes
+
+### R2B.3 — Réconciliation
+
+Comparer backup vs nouveau pour les éléments à préserver manuellement :
+
+```bash
+diff docs/doc-backup-${DATE}/spec.md docs/spec.md | grep "^<" | head -20
+```
+
+Signaler toute section présente dans le backup mais absente du nouveau → demander confirmation avant suppression définitive.
+
+### R2B.4 — Rapport final
+
+```
+✅ Reprise de zéro terminée
+
+  Backup         : docs/doc-backup-YYYYMMDD/
+  Strange output : docs/rewrite/
+  spec.md        : régénéré · [N] lignes
+  todo.md        : régénéré · [N] tâches
+  CLAUDE.md      : mis à jour
+
+  ⚠️ Sections du backup non retrouvées : [liste ou "aucune"]
+  → Vérifier docs/doc-backup-YYYYMMDD/ avant suppression.
+```
+
+---
+
+## Phase R3 : Audit seul
+
+> Si choix 3 en Phase R1.
+
+Écrire `docs/audits/doc-health-YYYY-MM-DD.md` avec le rapport R0 complet + recommandations priorisées :
+
+```markdown
+---
+title: Doc Health Audit
+date: YYYY-MM-DD
+score: [0-100]
+---
+
+## Score de santé : [score]/100
+
+## Problèmes par fichier
+[rapport R0 complet]
+
+## Recommandations
+| Priorité | Action | Gain estimé |
+|----------|--------|-------------|
+| P0 | Archiver [N] Done items | −[N] lignes todo |
+| P1 | ... | ... |
+```
+
+---
+
 ## Règles absolues
 
 1. **Adaptation** : Vocabulaire et structure adaptés au pattern détecté
@@ -687,6 +915,7 @@ Mode spec : Phases S1 → S3
 Mode todo : Phases T1 → T4
 Mode sync : Phases Y1 → Y5
 Mode convert : Phases K1 → K4
+Mode refactor : Phases R0 → R3 (audit → optimise ou rewrite)
 ```
 
 ### Handoff post-full (obligatoire)
