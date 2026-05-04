@@ -122,6 +122,45 @@ func mergeEntry(existing map[string][]HookEntry, event string, src HookEntry) {
 	})
 }
 
+// InjectStatusLine sets settings["statusLine"] to a Claude Code command object
+// pointing to the given script path. Idempotent: overwrites any previous value.
+func InjectStatusLine(settingsPath, scriptPath string) error {
+	settings, err := loadSettings(settingsPath)
+	if err != nil {
+		return err
+	}
+	type statusLineObj struct {
+		Type    string `json:"type"`
+		Command string `json:"command"`
+	}
+	data, err := json.Marshal(statusLineObj{Type: "command", Command: "bash " + scriptPath})
+	if err != nil {
+		return err
+	}
+	settings["statusLine"] = json.RawMessage(data)
+	return saveSettings(settingsPath, settings)
+}
+
+// SetEnvVar injects key=value into settings["env"] in the given settings file
+// (typically settings.local.json). Creates the file and the "env" key if absent.
+func SetEnvVar(settingsPath, key, value string) error {
+	settings, err := loadSettings(settingsPath)
+	if err != nil {
+		return err
+	}
+	env := make(map[string]string)
+	if raw, ok := settings["env"]; ok {
+		_ = json.Unmarshal(raw, &env)
+	}
+	env[key] = value
+	data, err := json.Marshal(env)
+	if err != nil {
+		return err
+	}
+	settings["env"] = json.RawMessage(data)
+	return saveSettings(settingsPath, settings)
+}
+
 func saveSettings(path string, settings map[string]json.RawMessage) error {
 	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
 		return err

@@ -38,6 +38,10 @@ type installFlags struct {
 	withContextMode     bool
 	withRefusalScope    bool
 	withSentinel        bool
+	withStatusline      bool
+	withFaru            bool
+	withKami            bool
+	withCodeGraph       bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -77,6 +81,10 @@ func init() {
 	f.Bool("with-context-mode", false, "Install context-mode SQLite hook (saves -$8 to -$24/month)")
 	f.Bool("with-refusal-scope", false, "Install refusal-scope PreToolUse enforcer hook")
 	f.Bool("with-sentinel", false, "Install Sentinel cascade hook (pre-push + pre-deploy gates)")
+	f.Bool("with-statusline", false, "Install ulk statusline (cwd · model · ctx% · P0 Kanban · git hash)")
+	f.Bool("with-faru", false, "Install faru kanban CLI (npm install -g faru)")
+	f.Bool("with-kami-skill", false, "Install kami documents skill (npx skills add tw96/kami)")
+	f.Bool("with-code-graph", false, "Print Code Review Graph install instructions (Python 3.10+ required)")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("audit-only", false, "Report what would change, write JSON to .ulk-reports/, no install")
@@ -217,6 +225,10 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-context-mode", &flags.withContextMode)
 	boolFlag("with-refusal-scope", &flags.withRefusalScope)
 	boolFlag("with-sentinel", &flags.withSentinel)
+	boolFlag("with-statusline", &flags.withStatusline)
+	boolFlag("with-faru", &flags.withFaru)
+	boolFlag("with-kami-skill", &flags.withKami)
+	boolFlag("with-code-graph", &flags.withCodeGraph)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("audit-only", &flags.auditOnly)
@@ -255,6 +267,10 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("context-mode", flags.withContextMode)
 	set("refusal-scope", flags.withRefusalScope)
 	set("sentinel", flags.withSentinel)
+	set("statusline", flags.withStatusline)
+	set("faru", flags.withFaru)
+	set("kami", flags.withKami)
+	set("code-graph", flags.withCodeGraph)
 }
 
 // applyProfile adjusts module defaults based on --profile.

@@ -35,12 +35,26 @@ var All = []Installable{
 		skillPrefix:     "architecture-diagram",
 	},
 
-	// --- Infrastructure modules (no-op at install time) ---
+	// --- Infrastructure modules ---
 	&NoopModule{
 		base: base{key: "vps", flag: "--with-vps", label: "VPS agents", description: "agents serveur : audit, sécurité, déploiement, monitoring", removeGlobs: []string{"commands/ulk/vps"}},
 	},
-	&NoopModule{
-		base: base{key: "agent-teams", flag: "--with-teams", label: "Agent Teams", description: "travail parallèle coordonné (expérimental)", experimental: true},
+	&ConfigModule{
+		base:   base{key: "agent-teams", flag: "--with-teams", label: "Agent Teams", description: "travail parallèle coordonné — injecte CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1", experimental: true},
+		envKey: "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS",
+		envVal: "1",
+	},
+	&ConfigModule{
+		base:             base{key: "statusline", flag: "--with-statusline", label: "Statusline", description: "ulk statusline (cwd · modèle · ctx% · P0 Kanban · git hash)"},
+		scriptSrc:        "statusline.sh",
+		scriptDst:        "statusline-command.sh",
+		injectStatusLine: true,
+	},
+	&MCPModule{
+		base:      base{key: "figma-mcp", flag: "--with-figma-mcp", label: "Figma MCP", description: "serveur MCP officiel Figma (transport HTTP)"},
+		mcpName:   "figma",
+		transport: "http",
+		mcpURL:    "https://mcp.figma.com/mcp",
 	},
 
 	// --- Optional skills ---
@@ -131,6 +145,25 @@ var All = []Installable{
 		base:            base{key: "logo-generator", flag: "--with-logo-generator-skill", label: "logo-generator", description: "génère logos SVG+PNG via Gemini API (~$0.01-0.05, requiert GEMINI_API_KEY)", removeGlobs: []string{"skills/logo-generator"}},
 		communitySubdir: "logo-generator",
 		skillPrefix:     "logo-generator",
+	},
+
+	// --- External tools ---
+	&ExternalModule{
+		base:    base{key: "faru", flag: "--with-faru", label: "faru", description: "kanban git-natif agent-first pour specs et kata (npm install -g faru)"},
+		dep:     "npm",
+		runCmd:  []string{"npm", "install", "-g", "faru"},
+		message: "npm requis : brew install node",
+	},
+	&ExternalModule{
+		base:    base{key: "kami", flag: "--with-kami-skill", label: "kami", description: "documents pro (One-Pager, Long Doc, Slides…) via npx skills"},
+		dep:     "npx",
+		runCmd:  []string{"npx", "skills", "add", "tw96/kami", "-a", "claude-code", "-g", "-y"},
+		message: "npx requis : brew install node",
+	},
+	&ExternalModule{
+		base:    base{key: "code-graph", flag: "--with-code-graph", label: "Code Review Graph", description: "MCP code review graph (Python 3.10+, Tree-sitter, SQLite)", experimental: true},
+		msgOnly: true,
+		message: "pip install code-review-graph && code-review-graph index .",
 	},
 
 	// --- Managed agents (install logic in cmd/install.go) ---

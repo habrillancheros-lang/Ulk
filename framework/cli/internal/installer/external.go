@@ -1,0 +1,50 @@
+package installer
+
+import (
+	"fmt"
+	"os/exec"
+	"strings"
+)
+
+// ExternalModule installs a tool via an external CLI (npm, npx, pip…).
+// If msgOnly is true, it only prints installation instructions without running anything.
+// If dep is set and the required CLI is missing, it prints a hint and skips.
+type ExternalModule struct {
+	base
+	dep     string   // required CLI dependency (checked via exec.LookPath)
+	runCmd  []string // command to execute when dep is found
+	msgOnly bool     // skip execution, print message instead
+	message string   // informational message (used when msgOnly or on dep-miss)
+}
+
+func (m *ExternalModule) Install(ctx *Context) error {
+	if m.msgOnly {
+		ctx.progress(m.label, m.message)
+		return nil
+	}
+
+	if m.dep != "" {
+		if _, err := exec.LookPath(m.dep); err != nil {
+			hint := m.message
+			if hint == "" {
+				hint = fmt.Sprintf("%s requis (introuvable)", m.dep)
+			}
+			ctx.progress(m.label, hint)
+			return nil
+		}
+	}
+
+	if ctx.DryRun {
+		ctx.progress(m.label, "[dry-run] "+strings.Join(m.runCmd, " "))
+		return nil
+	}
+
+	cmd := exec.Command(m.runCmd[0], m.runCmd[1:]...)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		return fmt.Errorf("%s: %w\n%s", m.label, err, string(out))
+	}
+	ctx.progress(m.label, "installé")
+	return nil
+}
+
+func (m *ExternalModule) Uninstall(_ *Context) error { return nil }
