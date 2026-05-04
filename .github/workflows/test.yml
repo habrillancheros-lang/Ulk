@@ -61,6 +61,9 @@ jobs:
         working-directory: framework/packages/core
         run: npx tsc --noEmit
 
+      - name: Generate managed-agents YAML (prereq for cheatheet tests)
+        run: node framework/cheatheet/generate-managed-agents.cjs
+
       - name: Test cheatheet generators (node:test)
         run: node --test framework/tests/cheatheet.test.mjs
 
