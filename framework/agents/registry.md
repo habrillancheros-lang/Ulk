@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-04-30
+date: 2026-05-04
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**85 agents** — machine-readable: `agents/registry.json`
+**86 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -71,6 +71,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:context-audit` | sonnet | 🔍review | Audite le setup Claude Code pour détecter le token waste et le context bloat.... |
 | `/ulk:gandalf` | sonnet | 🔍review | Context guardian - monitors context usage, enforces session discipline, and p... |
 | `/ulk:godspeed` | sonnet | 🔍review | Sous-agent diagnostic - scanne un projet, détecte la stack, classifie l'état,... |
+| `/ulk:jean-claude` | sonnet | 🔍review | "Agent support virtuel généraliste — triage et réponse aux issues depuis Clau... |
 | `/ulk:robocop` | **opus** | 🔍review | Detective and fixer for all types of errors - runtime, compilation, tests, li... |
 | `/ulk:rodin` | **opus** | 💡define | Interlocuteur socratique pour discussions sociétales profondes — anti-chambre... |
 | `/ulk:sensei` | sonnet | 💡define | Mode apprentissage - explique le code, génère des visualisations, enseigne le... |

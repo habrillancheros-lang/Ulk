@@ -210,7 +210,7 @@ header() {
       "$(gum style --bold --foreground "#FFFDF5" "AI Development Toolkit")" \
       "" \
       "$(gum style --foreground "#AF5FFF" "v${VERSION}  ·  github.com/${REPO}")" \
-      "$(gum style --foreground "#626880" "84 agents  ·  skills  ·  orchestration")")"
+      "$(gum style --foreground "#626880" "86 agents  ·  skills  ·  orchestration")")"
     gum join --horizontal --align center "$_logo" "   " "$_info"
   else
     printf "  ${C}${B}██╗   ██╗██╗     ██╗  ██╗${NC}\n"
@@ -253,7 +253,10 @@ cmd_help() {
   printf "    Obsidian (5)      obsidian-markdown · obsidian-bases · obsidian-cli · json-canvas · defuddle\n"
   printf "                      Base canonique pour spec/todo — voir agents/_shared/obsidian-doc-protocol.md\n"
   echo
-  printf "  ${B}What's new in v4.2.0:${NC}\n"
+  printf "  ${B}What's new in v4.3.0:${NC}\n"
+  printf "    + 2 new agents : Jean-Claude (63) support virtuel (gh issues + Linear)\n"
+  printf "                     Bruce (25) Banner Masterpiece — couverture 86/86 agents\n"
+  printf "  ${B}v4.2.0:${NC}\n"
   printf "    + 5 new agents : Stark (58) design system · Alex (59) musitech audit\n"
   printf "                     Agathe (60) DA · mdr (61) product strategy · Frodo (62) generational audit\n"
   printf "    + LLM local    : apfel + ollama gemma3:1b — micro-tasks, 0 Claude tokens\n"
@@ -402,7 +405,7 @@ cmd_wizard() {
     "$(gum style --bold --foreground "#FFFDF5" "AI Development Toolkit")" \
     "" \
     "$(gum style --foreground "#AF5FFF" "v${VERSION}  ·  github.com/${REPO}")" \
-    "$(gum style --foreground "#626880" "84 agents  ·  skills  ·  orchestration")" \
+    "$(gum style --foreground "#626880" "86 agents  ·  skills  ·  orchestration")" \
     "" \
     "$(gum style --italic --foreground "#626880" "Charmant, non ?")")"
   gum join --horizontal --align center "$_wolf" "   " "$_logo" "$_info"
@@ -517,7 +520,7 @@ cmd_wizard() {
 
   local summary_tbl
   summary_tbl="Composant|Contenu"
-  summary_tbl="$summary_tbl"$'\n'"Agents|84 commandes · 8 subagents"
+  summary_tbl="$summary_tbl"$'\n'"Agents|86 commandes · 8 subagents"
   summary_tbl="$summary_tbl"$'\n'"Skills|${skills_v}"
   summary_tbl="$summary_tbl"$'\n'"Modules optionnels|${opts_v}"
 
