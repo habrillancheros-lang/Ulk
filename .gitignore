@@ -17,16 +17,9 @@ Icon\r
 Network\ Trash\ Folder/
 Temporary\ Items/
 
-# iCloud duplicate files (conflits de sync)
-* 2.md
-* 2.json
-* 2.txt
-* 2.sh
-* 2.yaml
-* 2.yml
-* [0-9].md
-* [0-9].json
-* [0-9].sh
+# iCloud duplicate files (conflits de sync — catch-all)
+* [0-9]
+* [0-9].*
 
 # Node
 node_modules/
@@ -132,4 +125,4 @@ evaluate/test_repos/
 site/.ulk-reports/
 
 # Accountability journal + rapports ulk (local only, gitignored par protocole)
-.ulk-reports/accountability.jsonl
+.ulk-reports/
