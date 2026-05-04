@@ -26,7 +26,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 
 > Auto-generated — do not edit manually.
 
-- **Machine-readable**: `registry.json` — 84 agents, full frontmatter
+- **Machine-readable**: `registry.json` — 86 agents, full frontmatter
 - **Human-readable**: `registry.md` — table by category
 - **Regenerate**: `node framework/cheatheet/generate-registry.cjs`
 
