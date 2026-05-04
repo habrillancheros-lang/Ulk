@@ -1,8 +1,8 @@
 {
-  "generated": "2026-04-30",
+  "generated": "2026-05-04",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 85,
+  "count": 86,
   "agents": [
     {
       "name": "blackemperor",
@@ -779,6 +779,27 @@
         "Bash"
       ],
       "invocation": "Utilisé comme sous-agent par Bruce (25). Peut être invoqué seul pour un diagnostic rapide.",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
+      "name": "jean-claude",
+      "file": "agents/session/63-jean-claude.md",
+      "category": "session",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "\"Agent support virtuel généraliste — triage et réponse aux issues depuis Claude Code. Supporte GitHub Issues (gh CLI) et Linear (linear.sh / MCP). Workflow 4 étapes : lister → contexte → réponse → valider+envoyer.\"",
+      "tools": [
+        "Bash",
+        "Read",
+        "Grep",
+        "Glob",
+        "Write"
+      ],
+      "invocation": "/ulk:jean-claude or \"jean-claude\" or \"/jean-claude\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

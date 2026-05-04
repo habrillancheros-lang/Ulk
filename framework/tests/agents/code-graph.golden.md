@@ -13,9 +13,9 @@ required_sections:
   - "Phase 1 — Query AST"
   - "Phase 2 — Ciblage et filtrage"
   - "Phase 3 — Rapport compact"
-  - "Phase 3B — Fallback"
+  - "Phase 3B — Fallback (MCP absent ou en erreur)"
   - "Limites connues"
-  - "Installation"
+  - "Installation (prérequis)"
   - "Intégration"
   - "Règles impératives"
 

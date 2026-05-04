@@ -131,6 +131,7 @@ const byKey: Record<string, string> = {
   agathe: 'text-creation',                    // DA — typo, mise en page, design system
   mdr: 'strategy-play',                       // Senior Product Strategist
   frodo: 'group',                             // 5 cohortes générationnelles × 5 dimensions
+  'jean-claude': 'chat-bot',                  // agent support virtuel — triage issues gh/Linear
 };
 
 /** Lifecycle-phase fallback icons. */
