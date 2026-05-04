@@ -37,7 +37,7 @@ func RenderModuleTable(state *installer.State) string {
 
 	enabled, disabled := 0, 0
 	for _, m := range installer.All {
-		on := state.Modules[m.Key]
+		on := state.Modules[m.Key()]
 		symbol := styleDisabled.Render("○")
 		keyStyle := styleDisabled
 		if on {
@@ -49,10 +49,10 @@ func RenderModuleTable(state *installer.State) string {
 		}
 		row := fmt.Sprintf("  %s  %s  %s",
 			symbol,
-			keyStyle.Render(m.Key),
-			styleDesc.Render(m.Description),
+			keyStyle.Render(m.Key()),
+			styleDesc.Render(m.Description()),
 		)
-		if m.Experimental {
+		if m.Experimental() {
 			row += styleExperimental.Render(" (exp)")
 		}
 		b.WriteString(row + "\n")

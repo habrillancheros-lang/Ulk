@@ -30,7 +30,7 @@ type WizardResult struct {
 }
 
 type wizardModel struct {
-	modules  []installer.Module
+	modules  []installer.Installable
 	selected map[string]bool
 	cursor   int
 	done     bool
@@ -39,16 +39,16 @@ type wizardModel struct {
 
 func newWizardModel(defaults map[string]bool) wizardModel {
 	// Show only modules that have a UI-meaningful description (skip hook-only)
-	var mods []installer.Module
+	var mods []installer.Installable
 	for _, m := range installer.All {
 		mods = append(mods, m)
 	}
 	sel := make(map[string]bool, len(mods))
 	for _, m := range mods {
-		if v, ok := defaults[m.Key]; ok {
-			sel[m.Key] = v
+		if v, ok := defaults[m.Key()]; ok {
+			sel[m.Key()] = v
 		} else {
-			sel[m.Key] = m.EnabledByDefault
+			sel[m.Key()] = m.EnabledByDefault()
 		}
 	}
 	return wizardModel{modules: mods, selected: sel}
@@ -75,19 +75,19 @@ func (m wizardModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				m.cursor++
 			}
 		case " ":
-			key := m.modules[m.cursor].Key
+			key := m.modules[m.cursor].Key()
 			m.selected[key] = !m.selected[key]
 		case "a":
 			// Toggle all
 			anyOff := false
 			for _, mod := range m.modules {
-				if !m.selected[mod.Key] {
+				if !m.selected[mod.Key()] {
 					anyOff = true
 					break
 				}
 			}
 			for _, mod := range m.modules {
-				m.selected[mod.Key] = anyOff
+				m.selected[mod.Key()] = anyOff
 			}
 		}
 	}
@@ -106,19 +106,19 @@ func (m wizardModel) View() string {
 		}
 
 		checkbox := styleUnchecked.Render("○")
-		if m.selected[mod.Key] {
+		if m.selected[mod.Key()] {
 			checkbox = styleChecked.Render("●")
 		}
 
-		label := mod.Label
-		if mod.Experimental {
+		label := mod.Label()
+		if mod.Experimental() {
 			label += styleExperimental.Render(" (exp)")
 		}
 
 		b.WriteString(fmt.Sprintf("%s%s  %s\n", cursor, checkbox, label))
 
 		if i == m.cursor {
-			b.WriteString(stylePreview.Render(mod.Description) + "\n")
+			b.WriteString(stylePreview.Render(mod.Description()) + "\n")
 		}
 	}
 

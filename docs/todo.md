@@ -160,6 +160,22 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [ ] #ULK-257 [P2] Étudier [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills) — skill marketing communautaire à évaluer : contenu, cas d'usage, synergie potentielle avec mdr (61) et Tony (50) ; verdict ADOPT / ADOPT-CONDITIONAL / NO-GO + spike si pertinent #skills #community #marketing #effort-S
 
+### Epic : Installateur Go — Migration big-bang (plan : .claude/plans/atomic-nibbling-tulip.md)
+
+- [ ] #ULK-265 [P1] **Phase 0 — Refactor `modules.go` vers interface typée** — Créer `framework/cli/internal/installer/{module,base,skill,hook,noop,catalog,helpers}.go` ; interface `Installable` + 3 types concrets (SkillModule, HookModule, NoopModule) ; migrer les 15 modules existants ; `installer.Run()` boucle sur `All []Installable` ; supprimer `modules.go` ; tests mis à jour ; `go test ./framework/cli/...` vert ; zéro changement fonctionnel #cli-go #install #refactor #effort-M
+
+- [ ] #ULK-266 [P1] **Phase 1 — 6 skills manquantes + fix default obsidian** — Ajouter `symbols`, `architecture-diagram`, `hue`, `caveman`, `caveman-output`, `logo-generator` comme `SkillModule` dans `catalog.go` + flags dans `cmd/install.go` ; corriger `obsidian-skills` `EnabledByDefault: true` (régression ligne 57) ; `TestAllHas21Modules` mis à jour #cli-go #install #skills #effort-S
+
+- [ ] #ULK-267 [P1] **Phase 2 — 5 hooks unifiés + RTK base** — `HookModule{ScriptSrc, ConfigSrc, ulkConfigSeed}` copie `.sh` (chmod 755) + merge `.json` ; ajouter `rtk-hook` (base, `EnabledByDefault: true`), `accountability`, `context-mode`, `refusal-scope`, `sentinel` ; helper `seedUlkConfig()` pour `.ulk/config.json` ; fix régression `cli-telemetry` (.sh oublié) #cli-go #install #hooks #effort-M
+
+- [ ] #ULK-268 [P1] **Phase 3 — 7 modules complexes** — `ConfigModule` (statusline, agent-teams) · `MCPModule` (figma-mcp, stitch-mcp) · `ExternalModule` exec.Command (faru/npm, kami/npx, code-graph/message-only) ; helpers `InjectStatusLine()`, `SetEnvVar()`, `CheckDep()` dans `internal/config` et `internal/external` #cli-go #install #effort-M
+
+- [ ] #ULK-269 [P1] **Phase 4 — 12 bundles CLI fonctionnels** — `BundleModule{Category, RegistryPath}` lit `cli-registry.json`, filtre par catégorie, exécute `install.macos`/`install.linux` via `exec.Command` selon `runtime.GOOS` ; `internal/registry/registry.go` wrapper typé ; 12 modules (cloud, database, security, notif, container, monitoring, ai, doc, data, design, devops, mobile) #cli-go #install #bundles #effort-L
+
+- [ ] #ULK-270 [P1] **Phase 5+6+7 — compilation agents + `ulk install-deps` + `ulk check --impact`** — `compileAgents()` dans `installer.go` avant `copyCommands()` (node check fail-soft) ; `cmd/install_deps.go` TUI Bubbletea sélecteur CLIs manquants depuis registry (flags `--all/--required/--recommended`) ; `--impact` sur `ulk check` (croise CLIs absents × `required_by[]`) ; `internal/registry` partagé #cli-go #install #tui #effort-L
+
+- [ ] #ULK-271 [P0] **Phase 8 — Suppression `install.sh` + wrapper minimal** — Remplacer `install.sh` (825L) par wrapper 5L qui build+exec le binaire Go ; supprimer `framework/install/skills.sh` (826L) + `check.sh` ; mettre à jour `uninstall.sh`, `CLAUDE.md` § Essential Commands, `install-reference.md` (refonte), `README.md`, `.github/workflows/*.yml` ; test golden checksums avant/après #cli-go #install #migration #effort-M
+
 ### Epic : Évolutions agents — Mai 2026 (source : docs/000-Inbox/Todo mai.txt)
 
 - [ ] #ULK-258 [P1] **Bruce (25) — Refonte "Bruce Banner Masterpiece"** — Réécrire le prompt complet de l'agent orchestrateur principal pour lui donner l'intensité et la profondeur de Bruce Banner : génie scientifique reconverti en super project manager, raisonnement analytique en plusieurs étapes (décompose le problème avant d'agir), capacité à tenir toute la complexité d'un projet en tête, exigence sur la qualité des livrables de chaque sous-agent. Conserver les phases existantes ; enrichir chaque phase avec un niveau de questionnement plus poussé (pourquoi cette tâche, quels risques, quel impact sur le reste). Ajouter une section "Banner Mode" : quand la situation est critique ou bloquée, Bruce sort du mode orchestrateur poli et entre en mode résolution directe. Fichiers : `framework/agents/orchestrators/25-bruce.md` + mise à jour registry + mention dans `CLAUDE.md` § Agent System #agents #orchestrator #bruce #effort-L

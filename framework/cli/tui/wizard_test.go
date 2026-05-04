@@ -68,7 +68,7 @@ func TestWizardCursorClamp(t *testing.T) {
 
 func TestWizardToggleSpace(t *testing.T) {
 	m := newWizardModel(defaultModules())
-	key := m.modules[0].Key
+	key := m.modules[0].Key()
 	before := m.selected[key]
 
 	updated, _ := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune(" ")})
@@ -91,16 +91,16 @@ func TestWizardToggleAll(t *testing.T) {
 	updated, _ := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("a")})
 	m2 := updated.(wizardModel)
 	for _, mod := range m2.modules {
-		if !m2.selected[mod.Key] {
-			t.Errorf("after toggle-all, %s should be selected", mod.Key)
+		if !m2.selected[mod.Key()] {
+			t.Errorf("after toggle-all, %s should be selected", mod.Key())
 		}
 	}
 	// Press 'a' again — should disable all
 	updated2, _ := m2.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("a")})
 	m3 := updated2.(wizardModel)
 	for _, mod := range m3.modules {
-		if m3.selected[mod.Key] {
-			t.Errorf("after second toggle-all, %s should be deselected", mod.Key)
+		if m3.selected[mod.Key()] {
+			t.Errorf("after second toggle-all, %s should be deselected", mod.Key())
 		}
 	}
 }

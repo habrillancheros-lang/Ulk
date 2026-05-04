@@ -44,7 +44,7 @@ func (r *Rollback) Backup(claudeDir, version string) (*BackupInfo, error) {
 	// commands/ulk/
 	cmdSrc := filepath.Join(claudeDir, "commands", "ulk")
 	if _, err := os.Stat(cmdSrc); err == nil {
-		if err := copyDirFS(cmdSrc, filepath.Join(dest, "commands", "ulk")); err != nil {
+		if err := fsCopyDir(cmdSrc, filepath.Join(dest, "commands", "ulk"), false); err != nil {
 			return nil, fmt.Errorf("backup commands: %w", err)
 		}
 		copied++
@@ -59,7 +59,7 @@ func (r *Rollback) Backup(claudeDir, version string) (*BackupInfo, error) {
 			}
 			src := filepath.Join(agentsDir, e.Name())
 			dst := filepath.Join(dest, "agents", e.Name())
-			if err := copyFileFS(src, dst); err != nil {
+			if err := fsCopyFile(src, dst); err != nil {
 				return nil, fmt.Errorf("backup agent %s: %w", e.Name(), err)
 			}
 			copied++
@@ -75,7 +75,7 @@ func (r *Rollback) Backup(claudeDir, version string) (*BackupInfo, error) {
 			}
 			src := filepath.Join(skillsDir, e.Name())
 			dst := filepath.Join(dest, "skills", e.Name())
-			if err := copyDirFS(src, dst); err != nil {
+			if err := fsCopyDir(src, dst, false); err != nil {
 				return nil, fmt.Errorf("backup skill %s: %w", e.Name(), err)
 			}
 			copied++
@@ -111,7 +111,7 @@ func (r *Rollback) Restore(info *BackupInfo, claudeDir string) error {
 	if _, err := os.Stat(cmdBackup); err == nil {
 		dst := filepath.Join(claudeDir, "commands", "ulk")
 		os.RemoveAll(dst)
-		if err := copyDirFS(cmdBackup, dst); err != nil {
+		if err := fsCopyDir(cmdBackup, dst, false); err != nil {
 			return fmt.Errorf("restore commands: %w", err)
 		}
 	}
@@ -125,7 +125,7 @@ func (r *Rollback) Restore(info *BackupInfo, claudeDir string) error {
 			}
 			src := filepath.Join(agentsBackup, e.Name())
 			dst := filepath.Join(claudeDir, "agents", e.Name())
-			if err := copyFileFS(src, dst); err != nil {
+			if err := fsCopyFile(src, dst); err != nil {
 				return fmt.Errorf("restore agent %s: %w", e.Name(), err)
 			}
 		}
@@ -141,7 +141,7 @@ func (r *Rollback) Restore(info *BackupInfo, claudeDir string) error {
 			src := filepath.Join(skillsBackup, e.Name())
 			dst := filepath.Join(claudeDir, "skills", e.Name())
 			os.RemoveAll(dst)
-			if err := copyDirFS(src, dst); err != nil {
+			if err := fsCopyDir(src, dst, false); err != nil {
 				return fmt.Errorf("restore skill %s: %w", e.Name(), err)
 			}
 		}

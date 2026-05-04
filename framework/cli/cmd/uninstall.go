@@ -63,7 +63,7 @@ func uninstallAll(claudeDir string) error {
 
 	// All ulk-managed skills
 	for _, m := range installer.All {
-		for _, glob := range m.RemoveGlobs {
+		for _, glob := range m.RemoveGlobs() {
 			matches, _ := filepath.Glob(filepath.Join(claudeDir, glob))
 			paths = append(paths, matches...)
 		}
@@ -91,10 +91,10 @@ func uninstallModule(key, claudeDir string) error {
 		return fmt.Errorf("unknown module %q — run `ulk status` to see available modules", key)
 	}
 
-	if len(mod.RemoveGlobs) == 0 {
+	if len(mod.RemoveGlobs()) == 0 {
 		fmt.Printf("Module %q has no files to remove (e.g. hook-only modules).\n", key)
 	} else {
-		for _, glob := range mod.RemoveGlobs {
+		for _, glob := range mod.RemoveGlobs() {
 			matches, _ := filepath.Glob(filepath.Join(claudeDir, glob))
 			for _, match := range matches {
 				if err := os.RemoveAll(match); err != nil && !os.IsNotExist(err) {

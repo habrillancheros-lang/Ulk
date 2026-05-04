@@ -13,7 +13,7 @@ func TestByKey(t *testing.T) {
 	if !ok {
 		t.Fatal("figma-skills not found")
 	}
-	if !m.EnabledByDefault {
+	if !m.EnabledByDefault() {
 		t.Error("figma-skills should be enabled by default")
 	}
 	if _, ok := ByKey("nonexistent"); ok {
@@ -26,8 +26,8 @@ func TestByFlag(t *testing.T) {
 	if !ok {
 		t.Fatal("--with-vps not found")
 	}
-	if m.Key != "vps" {
-		t.Errorf("expected key vps, got %q", m.Key)
+	if m.Key() != "vps" {
+		t.Errorf("expected key vps, got %q", m.Key())
 	}
 	if _, ok := ByFlag("--unknown"); ok {
 		t.Error("unknown flag should return false")
@@ -40,7 +40,7 @@ func TestDefaultModules(t *testing.T) {
 		t.Errorf("DefaultModules len: got %d, want %d", len(defaults), len(All))
 	}
 	// modules enabled by default
-	for _, key := range []string{"figma-skills", "swift-skills", "flutter-skills", "context-audit"} {
+	for _, key := range []string{"figma-skills", "swift-skills", "flutter-skills", "context-audit", "obsidian-skills"} {
 		if !defaults[key] {
 			t.Errorf("%s should be enabled by default", key)
 		}
@@ -56,20 +56,20 @@ func TestDefaultModules(t *testing.T) {
 func TestAllKeysUnique(t *testing.T) {
 	seen := make(map[string]bool, len(All))
 	for _, m := range All {
-		if seen[m.Key] {
-			t.Errorf("duplicate key: %q", m.Key)
+		if seen[m.Key()] {
+			t.Errorf("duplicate key: %q", m.Key())
 		}
-		seen[m.Key] = true
+		seen[m.Key()] = true
 	}
 }
 
 func TestAllFlagsUnique(t *testing.T) {
 	seen := make(map[string]bool, len(All))
 	for _, m := range All {
-		if seen[m.Flag] {
-			t.Errorf("duplicate flag: %q", m.Flag)
+		if seen[m.Flag()] {
+			t.Errorf("duplicate flag: %q", m.Flag())
 		}
-		seen[m.Flag] = true
+		seen[m.Flag()] = true
 	}
 }
 

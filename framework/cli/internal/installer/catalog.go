@@ -1,0 +1,136 @@
+package installer
+
+// All is the ordered list of installable modules.
+// Order is preserved for TUI display (ulk status, wizard).
+var All = []Installable{
+	// --- Skills (enabled by default) ---
+	&SkillModule{
+		base:            base{key: "figma-skills", flag: "--with-figma-skills", label: "Figma skills (7)", description: "figma-use · implement-design · code-connect · generate-library…", enabledByDefault: true, removeGlobs: []string{"skills/figma-*"}},
+		communitySubdir: "figma",
+		skillPrefix:     "figma-",
+	},
+	&SkillModule{
+		base:            base{key: "swift-skills", flag: "--with-swift-skills", label: "Swift skills (7)", description: "SwiftUI Pro · SwiftData · Concurrency · Testing · iOS A11y…", enabledByDefault: true, removeGlobs: []string{"skills/swift-*"}},
+		communitySubdir: "swift",
+		skillPrefix:     "swift-",
+	},
+	&SkillModule{
+		base:            base{key: "flutter-skills", flag: "--with-flutter-skills", label: "Flutter skills (2)", description: "Flutter Tester · OWASP Mobile Security", enabledByDefault: true, removeGlobs: []string{"skills/flutter-*"}},
+		communitySubdir: "flutter",
+		skillPrefix:     "flutter-",
+	},
+	&SkillModule{
+		base:            base{key: "context-audit", flag: "--with-context-audit", label: "context-audit", description: "/context-audit — health score 0-100, détecte token waste", enabledByDefault: true, removeGlobs: []string{"skills/context-audit"}},
+		communitySubdir: "context-audit",
+		skillPrefix:     "context-audit",
+	},
+
+	// --- Infrastructure modules (no-op at install time) ---
+	&NoopModule{
+		base: base{key: "vps", flag: "--with-vps", label: "VPS agents", description: "agents serveur : audit, sécurité, déploiement, monitoring", removeGlobs: []string{"commands/ulk/vps"}},
+	},
+	&NoopModule{
+		base: base{key: "agent-teams", flag: "--with-teams", label: "Agent Teams", description: "travail parallèle coordonné (expérimental)", experimental: true},
+	},
+
+	// --- Optional skills ---
+	&SkillModule{
+		base:            base{key: "addy-skills", flag: "--with-addy-skills", label: "Addy Osmani skills", description: "skills communautaires addyosmani", removeGlobs: []string{"skills/addy-*"}},
+		communitySubdir: "addy",
+		skillPrefix:     "addy-",
+	},
+	&SkillModule{
+		base:            base{key: "a11y-skills", flag: "--with-a11y-skills", label: "A11y skills", description: "accessibilité Luxembourg RAWeb/RAAM", removeGlobs: []string{"skills/a11y-*", "skills/references", "skills/scripts"}},
+		communitySubdir: "a11y",
+		skillPrefix:     "a11y-",
+		extras:          []string{"references", "scripts"},
+	},
+	&SkillModule{
+		base:            base{key: "obsidian-skills", flag: "--with-obsidian-skills", label: "Obsidian skills", description: "skills Obsidian (kepano)", enabledByDefault: true, removeGlobs: []string{"skills/kepano-*"}},
+		communitySubdir: "kepano",
+		skillPrefix:     "kepano-",
+	},
+	&SkillModule{
+		base:            base{key: "nothing-design", flag: "--with-nothing-design", label: "Nothing design system", description: "skill Nothing design system (dominikmartn, MIT)", removeGlobs: []string{"skills/nothing-*"}},
+		communitySubdir: "nothing",
+		skillPrefix:     "nothing-",
+	},
+
+	// --- Hook modules ---
+	&HookModule{
+		base:      base{key: "memory-loop", flag: "--with-memory-loop", label: "Memory loop", description: "hooks mémoire inter-sessions (godspeed · 2b3 · lovecraft)"},
+		configSrc: "memory-loop.json",
+	},
+	&HookModule{
+		base:      base{key: "xavier-hook", flag: "--with-xavier-hook", label: "Xavier hook", description: "vérification contexte SessionStart, 0 tokens Claude"},
+		configSrc: "xavier-session-check.json",
+	},
+	&HookModule{
+		base:      base{key: "cli-telemetry", flag: "--with-cli-telemetry", label: "CLI telemetry", description: "hook analytics usage CLI → ./tools/cli-report.sh"},
+		configSrc: "cli-telemetry.json",
+	},
+
+	// --- Optional skills (continued) ---
+	&SkillModule{
+		base:            base{key: "cwb-app-icon", flag: "--with-cwb-app-icon", label: "cwb-app-icon", description: "AppIcon natif iOS/macOS via SnapAI (~$0.04, requiert clé OpenAI)", removeGlobs: []string{"skills/cwb-app-icon"}},
+		communitySubdir: "cwb-app-icon",
+		skillPrefix:     "cwb-app-icon",
+	},
+
+	// --- Managed agents (install logic in cmd/install.go) ---
+	&NoopModule{
+		base: base{key: "managed-agents", flag: "--with-managed-agents", label: "Managed Agents", description: "ant CLI + YAML generator + env templates (Anthropic beta)", experimental: true, removeGlobs: []string{"managed-agents"}},
+	},
+}
+
+// ByKey returns the module with the given key, or (nil, false) if not found.
+func ByKey(key string) (Installable, bool) {
+	for _, m := range All {
+		if m.Key() == key {
+			return m, true
+		}
+	}
+	return nil, false
+}
+
+// ByFlag returns the module matching the CLI flag, or (nil, false) if not found.
+func ByFlag(flag string) (Installable, bool) {
+	for _, m := range All {
+		if m.Flag() == flag {
+			return m, true
+		}
+	}
+	return nil, false
+}
+
+// DefaultModules returns a map of key→enabled initialised to per-module defaults.
+func DefaultModules() map[string]bool {
+	m := make(map[string]bool, len(All))
+	for _, mod := range All {
+		m[mod.Key()] = mod.EnabledByDefault()
+	}
+	return m
+}
+
+// UlkSkillPrefixes returns the directory prefixes under ~/.claude/skills/
+// that are managed by ulk (used by `ulk check` to list installed skills).
+func UlkSkillPrefixes() []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, m := range All {
+		for _, g := range m.RemoveGlobs() {
+			if len(g) < 7 || g[:7] != "skills/" {
+				continue
+			}
+			prefix := g[7:]
+			if idx := len(prefix) - 1; idx >= 0 && prefix[idx] == '*' {
+				prefix = prefix[:idx]
+			}
+			if prefix != "" && !seen[prefix] {
+				seen[prefix] = true
+				out = append(out, prefix)
+			}
+		}
+	}
+	return out
+}

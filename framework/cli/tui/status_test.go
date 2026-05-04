@@ -30,8 +30,8 @@ func TestRenderModuleTableContainsAllKeys(t *testing.T) {
 	out := RenderModuleTable(s)
 	// Strip ANSI by checking plain text presence
 	for _, m := range installer.All {
-		if !strings.Contains(out, m.Key) {
-			t.Errorf("output should contain module key %q", m.Key)
+		if !strings.Contains(out, m.Key()) {
+			t.Errorf("output should contain module key %q", m.Key())
 		}
 	}
 }
@@ -40,7 +40,7 @@ func TestRenderModuleTableEnabledDisabledCount(t *testing.T) {
 	s := installer.NewState("5.0.0", "/tmp/.claude")
 	// Enable exactly 3 modules
 	for i, m := range installer.All {
-		s.Modules[m.Key] = i < 3
+		s.Modules[m.Key()] = i < 3
 	}
 	out := RenderModuleTable(s)
 	if !strings.Contains(out, "3 enabled") {

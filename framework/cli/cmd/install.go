@@ -307,10 +307,10 @@ func printModules(state *installer.State) {
 	fmt.Println("\nModules:")
 	for _, m := range installer.All {
 		status := "○"
-		if state.Modules[m.Key] {
+		if state.Modules[m.Key()] {
 			status = "✓"
 		}
-		fmt.Printf("  %s  %-20s %s\n", status, m.Key, m.Description)
+		fmt.Printf("  %s  %-20s %s\n", status, m.Key(), m.Description())
 	}
 }
 
@@ -343,11 +343,11 @@ func runAuditReport(state *installer.State, sourceDir, claudeDir string, isFirst
 	modules := make([]auditModuleEntry, 0, len(installer.All))
 	enabled := 0
 	for _, m := range installer.All {
-		on := state.Modules[m.Key]
+		on := state.Modules[m.Key()]
 		if on {
 			enabled++
 		}
-		modules = append(modules, auditModuleEntry{Key: m.Key, Description: m.Description, Enabled: on})
+		modules = append(modules, auditModuleEntry{Key: m.Key(), Description: m.Description(), Enabled: on})
 	}
 
 	now := time.Now().UTC()
