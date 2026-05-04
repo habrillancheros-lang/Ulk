@@ -158,6 +158,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [ ] #ULK-256 [P2] Sub-agent model routing + arbre de décision (source: elao.com/blog/ia/sub-agents-claude-code, Maxime Colin, 2026-04-24) — 2 apports actionnables absents d'Ulk : (1) **Model routing** : modifier `framework/agents/_shared/context-hygiene-protocol.md` § Règle 3 — ajouter tableau "Quel modèle pour quel sub-agent ?" (tâche mécanique/collecte → `model: haiku` ; analyse/décision → `model: sonnet` ; orchestration complexe → `model: opus`) + note sur l'impact coût (Haiku ~10× moins cher qu'Opus par token) ; puis propager dans les prompts de Bruce (25), Task Runner (04), 2b3 (08) qui spawnen des sub-agents via `subagent_type: "general-purpose"` sans préciser de modèle ; (2) **Arbre de décision** : ajouter dans `context-hygiene-protocol.md` § Règle 3 une section "Quand spawner un sub-agent ?" (sortie volumineuse → sub-agent pour protéger contexte principal ; tâche triviale + courte → rester dans l'agent principal ; tâches indépendantes multiples → sub-agents en parallèle avec formulation explicite "in parallel using separate subagents" ; rôle spécialisé → sub-agent + prompt ciblé). **NB**: `run_in_background: true` ≠ parallélisation — c'est pour continuer l'orchestrateur sans attendre ; clarifier dans le protocol #agents #protocol #cost #effort-M
 
+- [ ] #ULK-257 [P2] Étudier [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills) — skill marketing communautaire à évaluer : contenu, cas d'usage, synergie potentielle avec mdr (61) et Tony (50) ; verdict ADOPT / ADOPT-CONDITIONAL / NO-GO + spike si pertinent #skills #community #marketing #effort-S
+
 ## In Progress
 
 ## Blocked
