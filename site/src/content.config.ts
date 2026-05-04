@@ -54,4 +54,23 @@ const docs = defineCollection({
     .passthrough(),
 });
 
-export const collections = { agents, docs };
+// ——— Blog ——————————————————————————————————————————————————
+const blog = defineCollection({
+  loader: glob({
+    pattern: '[0-9][0-9]-*.md',
+    base: '../presentation/blog',
+  }),
+  schema: z
+    .object({
+      titre: z.string().optional(),
+      slug: z.string().optional(),
+      ordre: z.number().optional(),
+      date: z.union([z.string(), z.date()]).optional(),
+      auteur: z.string().optional(),
+      tags: z.array(z.string()).optional(),
+      duree_lecture: z.string().optional(),
+    })
+    .passthrough(),
+});
+
+export const collections = { agents, docs, blog };

@@ -4,7 +4,7 @@ id: ULK-252
 status: done
 date: 2026-05-01
 tags: [design, skills, community, frontend, ux]
-verdict: ADOPT-CONDITIONAL — contenu massif vérifié (161 palettes, 57 fonts, 99 UX guidelines), 72.8k stars, maintenance active, complémentaire à /hue ; conditions : tester l'activation auto Claude Code + documenter dépendance python3
+verdict: "ADOPT-CONDITIONAL — contenu massif vérifié (161 palettes, 57 fonts, 99 UX guidelines), 72.8k stars, maintenance active, complémentaire à /hue ; conditions : tester l'activation auto Claude Code + documenter dépendance python3"
 ---
 
 # ULK-252 — nextlevelbuilder/ui-ux-pro-max-skill

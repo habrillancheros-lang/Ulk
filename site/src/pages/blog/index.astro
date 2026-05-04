@@ -1,0 +1,157 @@
+---
+/**
+ * /blog — liste des articles de présentation ulk.
+ * Source : presentation/blog/ (content collection 'blog').
+ */
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Divider from '~/components/srcl/Divider.astro';
+import Badge from '~/components/srcl/Badge.astro';
+
+const entries = (await getCollection('blog')).sort((a, b) => {
+  const ao = (a.data.ordre as number | undefined) ?? 99;
+  const bo = (b.data.ordre as number | undefined) ?? 99;
+  return ao - bo;
+});
+---
+
+<BaseLayout
+  title="blog — ulk"
+  description="Articles de présentation du framework ulk : architecture, agents majeurs, use cases, avantages."
+>
+  <section class="u-container-wide">
+    <header class="u-stack">
+      <p class="u-label">PUBLICATION</p>
+      <h1 class="u-h1">Blog</h1>
+      <p class="u-muted">
+        Série de {entries.length} articles sur ulk — comment ça marche, les agents clés, les use cases, les avantages et les limites.
+      </p>
+    </header>
+  </section>
+
+  <Divider />
+
+  <section class="u-container-wide blog-list">
+    {entries.map((entry) => {
+      const titre = (entry.data.titre as string | undefined) ?? entry.id;
+      const tags = (entry.data.tags as string[] | undefined) ?? [];
+      const duree = entry.data.duree_lecture as string | undefined;
+      const ordre = (entry.data.ordre as number | undefined)?.toString().padStart(2, '0') ?? '—';
+      const date = entry.data.date
+        ? new Date(entry.data.date as string).toLocaleDateString('fr-FR', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          })
+        : '';
+
+      return (
+        <a href={`/blog/${entry.id}`} class="blog-card">
+          <div class="blog-card__top">
+            <span class="blog-card__num">{ordre}</span>
+            {duree && <span class="blog-card__duration">{duree}</span>}
+          </div>
+          <h2 class="blog-card__title">{titre}</h2>
+          {date && <p class="blog-card__date u-muted">{date}</p>}
+          {tags.length > 0 && (
+            <div class="blog-card__tags">
+              {tags.map((tag: string) => (
+                <Badge tone="muted">{tag}</Badge>
+              ))}
+            </div>
+          )}
+        </a>
+      );
+    })}
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border: 1px solid var(--uz-border);
+    border-top: 2px solid var(--uz-accent);
+    margin-block: var(--uz-space-xl);
+  }
+
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uz-space-sm);
+    padding: var(--uz-space-xl);
+    border-bottom: 1px solid var(--uz-border);
+    text-decoration: none;
+    color: inherit;
+    transition: background var(--uz-motion-fast);
+  }
+
+  .blog-card:last-child {
+    border-bottom: none;
+  }
+
+  .blog-card:hover {
+    background: var(--uz-surface-1);
+  }
+
+  .blog-card:hover .blog-card__title {
+    color: var(--uz-accent);
+  }
+
+  .blog-card__top {
+    display: flex;
+    align-items: center;
+    gap: var(--uz-space-md);
+  }
+
+  .blog-card__num {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-accent);
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+
+  .blog-card__duration {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    color: var(--uz-text-4);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .blog-card__title {
+    font-family: var(--uz-font-sans);
+    font-size: var(--uz-heading);
+    font-weight: 600;
+    line-height: var(--uz-lh-heading);
+    color: var(--uz-text-1);
+    margin: 0;
+    transition: color var(--uz-motion-fast);
+  }
+
+  .blog-card__date {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    margin: 0;
+  }
+
+  .blog-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uz-space-xs);
+    margin-top: var(--uz-space-xs);
+  }
+
+  @media (max-width: 640px) {
+    .blog-card {
+      padding: var(--uz-space-lg);
+    }
+
+    .blog-card__title {
+      font-size: var(--uz-body);
+    }
+  }
+</style>

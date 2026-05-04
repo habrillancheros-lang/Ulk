@@ -21,7 +21,7 @@ ulk est un **monorepo** organisé autour d'un répertoire d'agents markdown, de 
 ```
 ulk/
 ├─ framework/
-│  ├─ agents/                # 80 agents (un fichier .md par agent)
+│  ├─ agents/                # 86 agents (un fichier .md par agent)
 │  ├─ packages/
 │  │  ├─ core/               # lib TS partagée (parser, types, GitHub client)
 │  │  └─ status-board/       # dashboard de suivi de projet
@@ -40,7 +40,7 @@ Source : `CLAUDE.md` section "Project Overview".
 
 ## `framework/agents/` — le cœur
 
-C'est ici que vivent les 80 agents. Chaque agent est un fichier markdown autonome, sans dépendance.
+C'est ici que vivent les 86 agents. Chaque agent est un fichier markdown autonome, sans dépendance.
 
 ### Organisation par catégorie
 
@@ -129,7 +129,7 @@ Générateur de doc Node.js, zéro dépendance externe :
 Tests de régression. Ajouté en avril 2026 (Epic ULK-181→183).
 
 - `agents-golden.test.mjs` — runner Node natif (`node --test`).
-- `agents/<agent>.golden.md` — 80 fixtures golden, une par agent. Chaque golden valide : frontmatter requis, sections H2 critiques, patterns d'invocation.
+- `agents/<agent>.golden.md` — fixtures golden, une par agent. Chaque golden valide : frontmatter requis, sections H2 critiques, patterns d'invocation.
 - `generate-golden-files.cjs` — auto-génération calibrée (sections H2, `min_table_rows` à 50 %).
 - `cheatheet.test.mjs` — tests du générateur de doc.
 - `install.bats` — tests bats pour `install.sh`.
@@ -190,21 +190,29 @@ Règles spécifiques par dossier (path-specific) :
 - `native-features.md` — `/batch`, auto memory, `/schedule`.
 - `session-practices.md` — les 4 règles d'hygiène.
 
-## Évolution à venir : refonte CLI en Go
+## CLI Go — en cours depuis v4.3
 
-Une refonte majeure est planifiée (Epic ULK-160 → ULK-180, 21 tickets dans `docs/todo.md`) : `install.sh` bash → CLI Go natif distribué via Homebrew.
+La CLI native `ulk` est en développement actif dans `framework/cli/`. Les phases 0-2 sont livrées (ULK-265-267) :
 
-Phases prévues :
+- **Phase 0** — interface `Installable` + 6 types de modules typés (refactoring `modules.go`, ULK-265).
+- **Phase 1** — 6 skills manquantes intégrées au catalogue (ULK-266).
+- **Phase 2** — 5 hooks unifiés + base RTK + fix cli-telemetry (ULK-267).
 
-1. **Phase 1 — fondations** : spike `goreleaser` (ULK-160), init module `framework/cli/` avec cobra + Makefile (ULK-161).
-2. **Phase 2 — feature parity** : `internal/installer/state.go` (state.json), `internal/config/hooks.go` (merge JSON, remplace heredoc Python), `internal/installer/modules.go` (14 modules au lieu de 109 `OPT_*` bash), `internal/installer/installer.go` (parity avec `cmd_install()` bash), `internal/installer/rollback.go` (backup + restore auto), commandes `ulk install/update/uninstall/status/verify/check`.
-3. **Phase 3 — TUI** : sélecteur de modules en `bubbletea`, barre de progression `lipgloss`, dashboard status.
-4. **Phase 4 — release & distribution** : `.goreleaser.yml` (darwin arm64/amd64 + linux amd64/arm64), Homebrew tap `izo/homebrew-tap`, `brew install izo/tap/ulk`.
-5. **Phase 5 — app macOS Wails** (P3) : scaffold `.app`, vues Dashboard + Modules, signing Developer ID + notarisation.
+Phases suivantes prévues :
 
-`install.sh` deviendra un wrapper mince (`exec ulk install "$@"`) puis sera supprimé en v5.1.
+- **Phase 3 — TUI** : sélecteur de modules bubbletea, barre de progression lipgloss.
+- **Phase 4 — distribution** : `brew install izo/tap/ulk`.
+- **Phase 5 — app macOS Wails** (P3) : `.app` + Dashboard.
 
-**Conséquence pour les billets/vidéo** : la commande `./install.sh` reste valide aujourd'hui ; à terme, `brew install izo/tap/ulk` deviendra l'entrée canonique. À mettre à jour quand la phase 4 sera livrée.
+`install.sh` reste valide et deviendra un wrapper mince une fois la phase 4 livrée.
+
+Construire localement :
+
+```bash
+cd framework/cli
+make build    # → ./bin/ulk
+make test     # 75+ tests unitaires
+```
 
 ## Comment lire le repo en 5 minutes
 

@@ -25,7 +25,7 @@ note_references: |
 
 # Les 10 agents majeurs d'ulk
 
-ulk compte 80 agents. Pour démarrer, **10 suffisent**. Cet article les détaille un par un : rôle, invocation, ce qu'ils produisent, quand les utiliser, **et la référence culturelle derrière le nom**.
+ulk compte 86 agents. Pour démarrer, **10 suffisent**. Cet article les détaille un par un : rôle, invocation, ce qu'ils produisent, quand les utiliser, **et la référence culturelle derrière le nom**.
 
 ## Tableau récapitulatif
 
@@ -413,6 +413,12 @@ Plan    : pause projet acme-old, supprimer runner-debug, suppr db neon-staging-2
 - **Stark (58)** — ajouté en avril 2026. Designer-en-chef. Transforme un brief de marque, une URL, des screenshots ou une codebase en système de design complet via la skill Hue. Modes : `from-scratch` (nouveau design system) et `audit` (extraction du langage visuel implicite). Produit `design-model.yaml`, `tokens.css`, composants prévisualisés en HTML statique. Handoff vers **Brique (01 frontend)** pour l'implémentation.
 
   Référence culturelle : le fichier source cite *« Sometimes you gotta run before you can walk. »* — la phrase est attribuée à Tony Stark dans le film *Iron Man* (2008). Le rôle (designer-en-chef qui prototype, itère, livre vite) colle au personnage. Note importante : malgré la citation dans le fichier source, l'auteur a indiqué que **Tony (50, engineer-in-chief)** ne doit PAS être associé à Stark/Iron Man — Stark (58) est l'agent qui occupe ce namespace. Pour Tony (50), l'origine reste à confirmer.
+
+- **mdr (61)** — Senior Product Strategist. Audit produit/business/UX, intégration LLM, roadmap. Complémentaire à Tony (technique) et Stark (design). Invocation : `mdr`, `product strategy`, `audit produit`.
+
+- **frodo (62)** — Auditeur générationnel. 5 cohortes (Boomers → Gen Alpha) × 5 dimensions UX. Audit code + rendu. Invocation : `audit gen`, `audit generational`, `frodo`. Référence : *Frodon Sacquet* (*Le Seigneur des Anneaux*) — petit mais déterminé, il traverse tout le spectre pour livrer son rapport.
+
+- **jean-claude (63)** — Agent support virtuel. Triage et réponse aux issues depuis Claude Code (GitHub Issues via `gh` + Linear via `linear.sh`/MCP). Invocation : `support`, `jean-claude`, `triage tickets`. Référence : *Jean-Claude Van Damme* — il répond aux coups (issues) avec précision et sans faille.
 
 ## Ordre d'apprentissage recommandé
 

@@ -86,11 +86,11 @@ Instagram interdit le scraping non autorisé (cf. Terms). Pour la démo, utilise
 
 **Voix off** :
 
-> « Un seul prompt. Aucun brief écrit. Aucune préparation. Je tape une phrase à Claude Code, ulk s'occupe du reste, et à la fin de la vidéo on a un blog Astro déployé en prod qui transforme un compte Instagram en site statique. 80 agents enchaînés, design system généré automatiquement, audit sécu, contrôle des coûts, vérification de contexte, mémoire qui survit à la prochaine session. Démonstration. »
+> « Un seul prompt. Aucun brief écrit. Aucune préparation. Je tape une phrase à Claude Code, ulk s'occupe du reste, et à la fin de la vidéo on a un blog Astro déployé en prod qui transforme un compte Instagram en site statique. 86 agents disponibles, design system généré automatiquement, audit sécu, contrôle des coûts, vérification de contexte, mémoire qui survit à la prochaine session. Démonstration. »
 
-**Capture d'écran** : `framework/agents/registry.json` ouvert, scrollable. Surligner `count: 80`.
+**Capture d'écran** : `framework/agents/registry.json` ouvert, scrollable. Surligner `count: 86`.
 
-**Texte à l'écran** : `ulk · 80 agents · 1 seul prompt · Instagram → Astro blog en prod`.
+**Texte à l'écran** : `ulk · 86 agents · 1 seul prompt · Instagram → Astro blog en prod`.
 
 ---
 
@@ -106,11 +106,11 @@ cd ~/projets/ulk
 
 **Voix off** :
 
-> « `--check` vérifie ce qui est déjà en place. `./install.sh` copie les agents dans `~/.claude/agents/`, les commandes dans `~/.claude/commands/`, et les skills tierces dans `~/.claude/skills/`. À terme, ce sera `brew install izo/tap/ulk` — la refonte CLI Go est en cours, Epic ULK-160 à 180. Pour l'instant, bash. »
+> « `--check` vérifie ce qui est déjà en place. `./install.sh` copie les agents dans `~/.claude/agents/`, les commandes dans `~/.claude/commands/`, et les skills tierces dans `~/.claude/skills/`. La CLI Go native est en beta dans `framework/cli/` (phases 0-2 livrées). À terme, ce sera `brew install izo/tap/ulk`. Pour l'instant, bash. »
 
 **Capture** : sortie de `./install.sh` jusqu'à `✓ ulk installé`.
 
-**Insert texte** : `~/.claude/agents/ — 80 fichiers .md`.
+**Insert texte** : `~/.claude/agents/ — 86 agents disponibles`.
 
 ---
 
@@ -135,7 +135,7 @@ du compte, code, audit, déploiement Vercel. Tu pilotes tout.
 
 > « Une phrase. Bruce reçoit, Bruce répartit. Pas de questionnaire de cadrage en amont — c'est ulk qui me posera les bonnes questions au bon moment, agent par agent. »
 
-**Insert texte** : `1 prompt → 80 agents disponibles`.
+**Insert texte** : `1 prompt → 86 agents disponibles`.
 
 ---
 
@@ -633,7 +633,7 @@ Lovecraft (47)         — mémoire J+1
 
 ### Captures à préparer en avance
 
-- `framework/agents/registry.json` (scrollable, surligner `count: 80`).
+- `framework/agents/registry.json` (scrollable, surligner `count: 86`).
 - `framework/agents/frontend/58-stark.md` (l'agent Stark, ouvrir au moins 30 sec).
 - Sortie type de chaque agent (peut être triché si une vraie exécution est trop longue à filmer).
 - Schéma d'archi visuel : Bruce → Godspeed → Tony → Stark → Shuri → project-decomposer → 2b3 → Sargeras → Killbill → Xavier → deploy.

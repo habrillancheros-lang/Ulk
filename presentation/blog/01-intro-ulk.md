@@ -1,5 +1,5 @@
 ---
-titre: "ulk : 80 agents IA spécialisés pour Claude Code"
+titre: "ulk : 86 agents IA spécialisés pour Claude Code"
 slug: intro-ulk
 type: blog
 ordre: 1
@@ -12,11 +12,11 @@ sources:
   - /Users/izo/Dev/Docs/Ulk/framework/agents/registry.json
 ---
 
-# ulk : 80 agents IA spécialisés pour Claude Code
+# ulk : 86 agents IA spécialisés pour Claude Code
 
 ## Résumé
 
-ulk est un monorepo qui ajoute à Claude Code 80 agents pré-configurés. Chaque agent a un rôle (orchestrateur, audit, doc, déploiement, sécurité, etc.) et un protocole d'invocation. Source : `framework/agents/registry.json` (compteur `count: 80`).
+ulk est un monorepo qui ajoute à Claude Code 86 agents pré-configurés. Chaque agent a un rôle (orchestrateur, audit, doc, déploiement, sécurité, etc.) et un protocole d'invocation. Source : `framework/agents/registry.json` (compteur `count: 86`).
 
 ## Le problème
 
@@ -73,7 +73,7 @@ cd ulk
 
 Variantes : `--with-vps`, `--with-teams`, `--with-figma-mcp`, `--with-memory-loop`, `--with-caveman-skill` (token compression, MIT — Julius Brussee), `--install-deps` (installe les CLIs recommandés manquants), `--dry-run` (cf. `CLAUDE.md` section "Options install.sh").
 
-**À venir** : refonte du CLI en Go avec distribution Homebrew (`brew install izo/tap/ulk`). Epic ULK-160 → ULK-180 dans `docs/todo.md`. `install.sh` restera disponible en wrapper transitoire.
+**CLI Go (beta)** : la CLI native `ulk` est disponible dans `framework/cli/`. Les phases 0-2 (ULK-265-267) sont livrées : interface `Installable`, 6 types de modules typés, 5 hooks unifiés, base RTK. Distribution Homebrew prévue avec la phase finale. `install.sh` reste disponible en wrapper.
 
 ## Pour qui
 

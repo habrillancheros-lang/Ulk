@@ -67,13 +67,17 @@ Vue d'ensemble des supports à produire pour présenter le framework ulk (80 age
 
 ## 7. Veille — état du repo
 
-Dernière vérification : 2026-04-25 (HEAD `47c441f`).
+Dernière vérification : 2026-05-04 (HEAD `48f7434`).
 
-À surveiller pour mise à jour des supports :
+Mises à jour effectuées :
 
-- **Epic ULK-160 → ULK-180** : refonte CLI en Go + Homebrew tap. Quand la phase 4 est livrée, remplacer `git clone + ./install.sh` par `brew install izo/tap/ulk` dans le billet #1, le script vidéo (scène 2), et les slides.
-- **ULK-184/185/186** : extension Killbill pour suivre les coûts API Claude. Quand livré, mettre à jour le billet #6 (inconvénient #5) et le billet #4 (description Killbill).
-- **Tests golden files** (Epic ULK-181 → ULK-183, livré) : déjà reflété dans le billet #3 (`framework/tests/`) et le billet #6 (inconvénient #6).
-- **Nouvelles options install.sh** : `--with-caveman-skill`, `--install-deps` (déjà reflétés dans le billet #1).
-- **Compteur d'agents** : **80 actuellement** (Stark 58 ajouté en avril 2026). Si ça change, mettre à jour les 8 fichiers de présentation.
-- **Stark (58)** intégré : référencé dans le billet #4 (premier nouvel agent dans la section hors top 10), billet #5 (use case #1 Insta → Astro), slides (slide dédiée + ajout dans la table top agents), script vidéo (scène 7).
+- **Compteur d'agents** : **86 actuellement** (registry.json `count: 86`, 2026-05-04). Mis à jour dans billets #1-#6, slides, script vidéo.
+- **CLI Go Phases 0-2 livrées** (ULK-265-267) : `modules.go` refactorisé, interface `Installable`, 5 hooks unifiés, RTK base. Billets #1 et #3 mis à jour. La commande `./install.sh` reste valide.
+- **ULK-186 livré** : alerte coût pré-audit dans Bruce Phase 5.1. Billet #6 mis à jour. ULK-184/185 en cours.
+- **jean-claude (63), mdr (61), frodo (62)** : ajoutés dans le billet #4 (hors top 10).
+- **Tests golden files** (Epic ULK-181 → ULK-183, livré) : déjà reflété dans le billet #3.
+
+À surveiller pour la suite :
+
+- **CLI Go Phase 3-4** : quand la phase 4 (Homebrew tap) sera livrée, remplacer `./install.sh` par `brew install izo/tap/ulk` dans les billets, slides, script vidéo.
+- **ULK-184/185** : hook killbill + skill `/killbill api-budget` → mettre à jour billet #6 inconvénient #5 quand livrés.

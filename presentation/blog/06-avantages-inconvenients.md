@@ -73,7 +73,7 @@ C'est rare : peu de frameworks Claude Code formalisent l'hygiène à ce niveau.
 
 ### 9. Extensible
 
-Numérotation globale préservée (prochain : 59). Convention d'authoring documentée (`.claude/rules/agents-authoring.md`). Le générateur `framework/cheatheet/generate-registry.cjs` met à jour le registre automatiquement.
+Numérotation globale préservée (prochain : 64). Convention d'authoring documentée (`.claude/rules/agents-authoring.md`). Le générateur `framework/cheatheet/generate-registry.cjs` met à jour le registre automatiquement.
 
 Ajouter son propre agent prend une dizaine de minutes.
 
@@ -89,7 +89,7 @@ Skills bundlées par défaut : Figma (7), Swift (7), Flutter (2), context-audit,
 
 ### 1. Courbe d'apprentissage
 
-80 agents, 12 catégories, 7 phases, une vingtaine de protocoles partagés (`_shared/`), des dizaines de slash-commands. Même si « 10 agents suffisent pour démarrer », la lecture initiale du repo est dense.
+86 agents, 12 catégories, 7 phases, une vingtaine de protocoles partagés (`_shared/`), des dizaines de slash-commands. Même si « 10 agents suffisent pour démarrer », la lecture initiale du repo est dense.
 
 **Mitigation** : `CLAUDE.md` racine donne un raccourci, et l'agent `Bruce (25)` est le seul nom à mémoriser pour démarrer.
 
@@ -104,7 +104,7 @@ Les noms d'agents reposent sur de la pop culture (Sargeras = Warcraft, 2b3 = boy
 
 ### 3. Surface d'attaque cognitive
 
-Quand on a 80 agents, il y a une tentation à toujours en chercher un. *« Lequel utiliser pour ça ? »* peut devenir une procrastination. Bruce (25) est censé arbitrer, mais on peut quand même tomber dans le travers.
+Quand on a 86 agents, il y a une tentation à toujours en chercher un. *« Lequel utiliser pour ça ? »* peut devenir une procrastination. Bruce (25) est censé arbitrer, mais on peut quand même tomber dans le travers.
 
 **Mitigation** : se limiter au top 10 (cf. billet #4) tant qu'on ne maîtrise pas.
 
@@ -118,17 +118,11 @@ ulk **ne fonctionne qu'avec Claude Code** (CLI Anthropic). Si Anthropic change l
 
 ulk économise du contexte (sub-agents, CLI > MCP, LLM locaux pour les micro-tâches), mais reste un usage intensif de Claude Opus/Sonnet. Sur un gros audit Sargeras, plusieurs centaines de milliers de tokens peuvent passer.
 
-**Mitigation** : Killbill (56) audite les coûts cloud (Vercel, GitHub, Neon), mais **pas les coûts API Claude** directement aujourd'hui. Une extension est planifiée (tickets ULK-184/185/186, P1 backlog) :
-
-- ULK-184 — hook `PreToolUse` qui intercepte les appels `Task` et logge l'estimation de tokens dans `~/.claude/agent-memory-local/killbill/api-usage.jsonl`.
-- ULK-185 — skill `/killbill api-budget` : rapport mensuel total tokens + top 5 agents les plus coûteux.
-- ULK-186 — alerte coût pré-audit dans Bruce (« ≈ Xk tokens, ≈ $Y avant `sargeras` »).
-
-En attendant : suivre les usages côté console Anthropic.
+**Mitigation** : Killbill (56) audite les coûts cloud (Vercel, GitHub, Neon). Sur les coûts API Claude, **ULK-186 est livré** : Bruce Phase 5.1 lit `api-usage.jsonl` et affiche une alerte coût avant chaque audit (« ≈ Xk tokens, ≈ $Y »). ULK-184 (hook PreToolUse) et ULK-185 (skill `/killbill api-budget`) sont en cours. En attendant : suivre les usages côté console Anthropic.
 
 ### 6. Tests structurels, pas comportementaux
 
-Depuis avril 2026 (Epic ULK-181→183), un système de **golden file tests** valide la structure de 80 agents : présence du frontmatter requis, sections H2 critiques, patterns d'invocation. Code : `framework/tests/agents-golden.test.mjs` + fixtures dans `framework/tests/agents/<agent>.golden.md`. Source du commit : `feat(tests): couverture golden files étendue à 81 agents (ULK-183 complet)`.
+Depuis avril 2026 (Epic ULK-181→183), un système de **golden file tests** valide la structure des agents : présence du frontmatter requis, sections H2 critiques, patterns d'invocation. Code : `framework/tests/agents-golden.test.mjs` + fixtures dans `framework/tests/agents/<agent>.golden.md`. Source du commit : `feat(tests): couverture golden files étendue à 81 agents (ULK-183 complet)`.
 
 **Limite** : ces tests sont **structurels et déterministes** (gratuits, rapides, sans appel API). Ils ne testent pas le **comportement à l'exécution** d'un agent — donc une modif sémantique d'un prompt qui change la qualité de la sortie LLM peut passer sans alerte. Pour valider le comportement, il faut toujours exécuter manuellement.
 
