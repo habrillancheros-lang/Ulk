@@ -120,6 +120,29 @@
       "cost": null
     },
     {
+      "name": "starck",
+      "file": "agents/orchestrators/58-starck.md",
+      "category": "orchestrators",
+      "model": "opus",
+      "phase": "define",
+      "description": "Starck — Designer en chef. Analyse une marque (URL, nom, screenshot) ou un brief produit et orchestre la génération d'un design system complet via la skill Hue (dominikmartn). Deux modes : from-scratch (nouveau design system depuis brief/référence) et audit (cohérence des tokens d'un projet existant + propositions). Mémoire persistante des préférences design (palette, typo, mood) et historique. Handoff automatique vers brique (web), steve (Apple) ou fluke (Android) pour l'application au projet.",
+      "tools": [
+        "Read",
+        "Write",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:starck or \"starck\" or \"designer\" or \"design system\" or \"design language\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null
+    },
+    {
       "name": "tony",
       "file": "agents/orchestrators/50-tony.md",
       "category": "orchestrators",
