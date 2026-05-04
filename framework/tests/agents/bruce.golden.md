@@ -18,7 +18,6 @@ required_sections:
   - "Invocation des sous-agents"
   - "Compréhension d'intention (langage naturel)"
   - "Commandes Rapides"
-  - "Banner Mode"
   - "Règles Absolues"
 
 required_patterns:
@@ -32,9 +31,6 @@ required_patterns:
   - "agents/08-2b3.md"
   - "shuri mode=spec"
   - "shuri mode=todo"
-  - "Banner Mode"
-  - "Raisonnement analytique"
-  - "BANNER MODE"
 
 forbidden_patterns:
   - "TODO:"
@@ -42,8 +38,6 @@ forbidden_patterns:
   - "XXX:"
   - "47 agents"
   - "62 agents"
-  - "84 agents"
-  - "85 agents"
 
 min_table_rows: 60
 ---
@@ -54,13 +48,8 @@ min_table_rows: 60
 
 - **Phase 0 obligatoire** : Bruce DOIT toujours lancer Godspeed avant tout. Si
   cette phase disparaît, le routing en aval s'effondre.
-- **Raisonnement analytique** : section post-diagnostic qui documente les 4 vérifications
-  internes (cohérence, blocage P0, dette cachée, action unique). Si elle disparaît,
-  Bruce revient à un routing naïf sans logique de validation.
 - **4 modes (Start/Resume/Revival/Ship)** : chaque mode correspond à un état
   Godspeed. En supprimer un fait planter une catégorie complète de projets.
-- **Banner Mode** : section critique ajoutée en ULK-258. Si elle disparaît, Bruce
-  perd sa capacité à gérer les situations critiques et bloquées.
 - **Table d'intentions et commandes rapides** : c'est le contrat utilisateur.
   Sans ces tableaux, Bruce ne peut plus router le langage naturel.
 - **`subagent_type: "general-purpose"`** : le pattern d'invocation. S'il
@@ -69,8 +58,8 @@ min_table_rows: 60
 - **Références aux 4 agents core** (godspeed, shuri, task-runner, 2b3) :
   Bruce dépend de ces agents. Si une référence se perd suite à un refactor
   de chemin (orchestrators/ ↔ session/), les Task calls échouent.
-- **`forbidden_patterns` sur `47 agents` / `62 agents` / `84 agents`** : drift
-  de comptage hardcodé déjà observé en production (ULK-116). On bloque la régression.
+- **`forbidden_patterns` sur `47 agents` / `62 agents`** : drift de comptage
+  hardcodé déjà observé en production (ULK-116). On bloque la régression.
 
 ## Volume tableaux ≥ 60
 

@@ -24,7 +24,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:blackemperor` | **opus** | 🎭orchestrator | Unified orchestrator with 5 modes - audit, legacy, release, review, ship |
-| `/ulk:bruce` | **opus** | 🎭orchestrator | Point d'entrée principal ulk — Product Manager orchestrateur avec la rigueur ... |
+| `/ulk:bruce` | **opus** | 🎭orchestrator | Point d'entrée principal ulk - Product Manager orchestrateur qui démarre, rep... |
 | `/ulk:lovecraft` | **opus** | 🎭orchestrator | Super agent documentation Obsidian — orchestre l'analyse, la reconstruction e... |
 | `/ulk:mdr` | **opus** | 🎭orchestrator | mdr — Senior Product Strategist. 10+ ans en SaaS B2B, IoT, mobile et santé nu... |
 | `/ulk:project-decomposer` | sonnet | 📋plan | Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdo... |

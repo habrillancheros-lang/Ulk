@@ -31,7 +31,7 @@
       "category": "orchestrators",
       "model": "opus",
       "phase": "orchestrator",
-      "description": "Point d'entrée principal ulk — Product Manager orchestrateur avec la rigueur analytique de Bruce Banner. Diagnostique l'état via Godspeed, décompose le problème avant d'agir, orchestre les agents avec exigence. Invoqué par : \"bruce\", \"ulk\", \"go\", \"status\", \"next\". Banner Mode activé sur situations critiques.",
+      "description": "Point d'entrée principal ulk - Product Manager orchestrateur qui démarre, reprend ou accompagne tout projet. Diagnostique l'état via Godspeed, puis orchestre les agents nécessaires.",
       "tools": [
         "Task",
         "Read",
