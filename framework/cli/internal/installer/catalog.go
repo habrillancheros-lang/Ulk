@@ -68,6 +68,11 @@ var All = []Installable{
 
 	// --- Hook modules ---
 	&HookModule{
+		base:      base{key: "rtk-hook", flag: "--with-rtk-hook", label: "RTK hook", description: "compression outputs verbose via rtk-compress.sh (base install)", enabledByDefault: true},
+		scriptSrc: "rtk-compress.sh",
+		configSrc: "rtk.json",
+	},
+	&HookModule{
 		base:      base{key: "memory-loop", flag: "--with-memory-loop", label: "Memory loop", description: "hooks mémoire inter-sessions (godspeed · 2b3 · lovecraft)"},
 		configSrc: "memory-loop.json",
 	},
@@ -77,7 +82,28 @@ var All = []Installable{
 	},
 	&HookModule{
 		base:      base{key: "cli-telemetry", flag: "--with-cli-telemetry", label: "CLI telemetry", description: "hook analytics usage CLI → ./tools/cli-report.sh"},
+		scriptSrc: "log-cli-usage.sh",
 		configSrc: "cli-telemetry.json",
+	},
+	&HookModule{
+		base:      base{key: "accountability", flag: "--with-accountability", label: "Accountability", description: "audit trail mutations agents (Edit/Write/Bash) → .ulk-reports/accountability.jsonl"},
+		scriptSrc: "log-accountability.sh",
+		configSrc: "accountability.json",
+	},
+	&HookModule{
+		base:      base{key: "context-mode", flag: "--with-context-mode", label: "Context Mode", description: "stocke outputs >2000 tokens dans SQLite, retourne un pointeur compact (économie -$8 à -$24/mois)"},
+		scriptSrc: "context-mode.sh",
+		configSrc: "context-mode.json",
+	},
+	&HookModule{
+		base:      base{key: "refusal-scope", flag: "--with-refusal-scope", label: "Refusal scope", description: "hook PreToolUse : refuses: + permissions: frontmatter enforcer"},
+		scriptSrc: "refusal-scope.sh",
+		configSrc: "refusal-scope.json",
+	},
+	&HookModule{
+		base:      base{key: "sentinel", flag: "--with-sentinel", label: "Sentinel", description: "cascade xavier+ed209 pre-push, killbill+ed209 pre-deploy"},
+		scriptSrc: "sentinel.sh",
+		configSrc: "sentinel.json",
 	},
 
 	// --- Optional skills (continued) ---

@@ -2,9 +2,9 @@ package installer
 
 import "testing"
 
-func TestAllHas21Modules(t *testing.T) {
-	if len(All) != 21 {
-		t.Errorf("expected 21 modules, got %d", len(All))
+func TestAllHas26Modules(t *testing.T) {
+	if len(All) != 26 {
+		t.Errorf("expected 26 modules, got %d", len(All))
 	}
 }
 
@@ -40,13 +40,13 @@ func TestDefaultModules(t *testing.T) {
 		t.Errorf("DefaultModules len: got %d, want %d", len(defaults), len(All))
 	}
 	// modules enabled by default
-	for _, key := range []string{"figma-skills", "swift-skills", "flutter-skills", "context-audit", "obsidian-skills", "symbols", "architecture-diagram"} {
+	for _, key := range []string{"figma-skills", "swift-skills", "flutter-skills", "context-audit", "obsidian-skills", "symbols", "architecture-diagram", "rtk-hook"} {
 		if !defaults[key] {
 			t.Errorf("%s should be enabled by default", key)
 		}
 	}
 	// modules disabled by default
-	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "logo-generator"} {
+	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "logo-generator", "accountability", "context-mode", "refusal-scope", "sentinel"} {
 		if defaults[key] {
 			t.Errorf("%s should be disabled by default", key)
 		}

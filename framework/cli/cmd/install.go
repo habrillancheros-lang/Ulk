@@ -34,6 +34,10 @@ type installFlags struct {
 	withCaveman         bool
 	withCavemanOutput   bool
 	withLogoGenerator   bool
+	withAccountability  bool
+	withContextMode     bool
+	withRefusalScope    bool
+	withSentinel        bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -69,6 +73,10 @@ func init() {
 	f.Bool("with-caveman-skill", false, "Install caveman token compression skill")
 	f.Bool("with-caveman-output-skill", false, "Install /caveman output mode skill (-79% tokens)")
 	f.Bool("with-logo-generator-skill", false, "Install logo generator skill (requires GEMINI_API_KEY)")
+	f.Bool("with-accountability", false, "Install accountability audit trail hook")
+	f.Bool("with-context-mode", false, "Install context-mode SQLite hook (saves -$8 to -$24/month)")
+	f.Bool("with-refusal-scope", false, "Install refusal-scope PreToolUse enforcer hook")
+	f.Bool("with-sentinel", false, "Install Sentinel cascade hook (pre-push + pre-deploy gates)")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("audit-only", false, "Report what would change, write JSON to .ulk-reports/, no install")
@@ -205,6 +213,10 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-caveman-skill", &flags.withCaveman)
 	boolFlag("with-caveman-output-skill", &flags.withCavemanOutput)
 	boolFlag("with-logo-generator-skill", &flags.withLogoGenerator)
+	boolFlag("with-accountability", &flags.withAccountability)
+	boolFlag("with-context-mode", &flags.withContextMode)
+	boolFlag("with-refusal-scope", &flags.withRefusalScope)
+	boolFlag("with-sentinel", &flags.withSentinel)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("audit-only", &flags.auditOnly)
@@ -239,6 +251,10 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("caveman", flags.withCaveman)
 	set("caveman-output", flags.withCavemanOutput)
 	set("logo-generator", flags.withLogoGenerator)
+	set("accountability", flags.withAccountability)
+	set("context-mode", flags.withContextMode)
+	set("refusal-scope", flags.withRefusalScope)
+	set("sentinel", flags.withSentinel)
 }
 
 // applyProfile adjusts module defaults based on --profile.
