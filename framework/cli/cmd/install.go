@@ -30,6 +30,10 @@ type installFlags struct {
 	withTelemetry   bool
 	withCWBAppIcon      bool
 	withManagedAgents   bool
+	withHue             bool
+	withCaveman         bool
+	withCavemanOutput   bool
+	withLogoGenerator   bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -61,6 +65,10 @@ func init() {
 	f.Bool("with-cli-telemetry", false, "Install CLI usage tracking hook")
 	f.Bool("with-cwb-app-icon", false, "Install cwb-app-icon skill (requires OpenAI key)")
 	f.Bool("with-managed-agents", false, "Install Managed Agents support (ant CLI + YAML generator, Anthropic beta)")
+	f.Bool("with-hue-skill", false, "Install Hue design language generator skill")
+	f.Bool("with-caveman-skill", false, "Install caveman token compression skill")
+	f.Bool("with-caveman-output-skill", false, "Install /caveman output mode skill (-79% tokens)")
+	f.Bool("with-logo-generator-skill", false, "Install logo generator skill (requires GEMINI_API_KEY)")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("audit-only", false, "Report what would change, write JSON to .ulk-reports/, no install")
@@ -193,6 +201,10 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-cli-telemetry", &flags.withTelemetry)
 	boolFlag("with-cwb-app-icon", &flags.withCWBAppIcon)
 	boolFlag("with-managed-agents", &flags.withManagedAgents)
+	boolFlag("with-hue-skill", &flags.withHue)
+	boolFlag("with-caveman-skill", &flags.withCaveman)
+	boolFlag("with-caveman-output-skill", &flags.withCavemanOutput)
+	boolFlag("with-logo-generator-skill", &flags.withLogoGenerator)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("audit-only", &flags.auditOnly)
@@ -223,6 +235,10 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("cli-telemetry", flags.withTelemetry)
 	set("cwb-app-icon", flags.withCWBAppIcon)
 	set("managed-agents", flags.withManagedAgents)
+	set("hue", flags.withHue)
+	set("caveman", flags.withCaveman)
+	set("caveman-output", flags.withCavemanOutput)
+	set("logo-generator", flags.withLogoGenerator)
 }
 
 // applyProfile adjusts module defaults based on --profile.

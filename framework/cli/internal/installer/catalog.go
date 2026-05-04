@@ -24,6 +24,16 @@ var All = []Installable{
 		communitySubdir: "context-audit",
 		skillPrefix:     "context-audit",
 	},
+	&SkillModule{
+		base:            base{key: "symbols", flag: "--with-symbols", label: "symbols", description: "/symbols list|view|refs — navigation LSP TypeScript/JavaScript, économie -40 à -74%", enabledByDefault: true, removeGlobs: []string{"skills/symbols"}},
+		communitySubdir: "symbols",
+		skillPrefix:     "symbols",
+	},
+	&SkillModule{
+		base:            base{key: "architecture-diagram", flag: "--with-architecture-diagram", label: "architecture-diagram", description: "/architecture-diagram — diagrammes HTML+SVG self-contained, $0, 100% local", enabledByDefault: true, removeGlobs: []string{"skills/architecture-diagram"}},
+		communitySubdir: "architecture-diagram",
+		skillPrefix:     "architecture-diagram",
+	},
 
 	// --- Infrastructure modules (no-op at install time) ---
 	&NoopModule{
@@ -75,6 +85,26 @@ var All = []Installable{
 		base:            base{key: "cwb-app-icon", flag: "--with-cwb-app-icon", label: "cwb-app-icon", description: "AppIcon natif iOS/macOS via SnapAI (~$0.04, requiert clé OpenAI)", removeGlobs: []string{"skills/cwb-app-icon"}},
 		communitySubdir: "cwb-app-icon",
 		skillPrefix:     "cwb-app-icon",
+	},
+	&SkillModule{
+		base:            base{key: "hue", flag: "--with-hue-skill", label: "Hue design language", description: "génère un design system complet à partir d'une marque, URL ou codebase", removeGlobs: []string{"skills/hue"}},
+		communitySubdir: "hue",
+		skillPrefix:     "hue",
+	},
+	&SkillModule{
+		base:            base{key: "caveman", flag: "--with-caveman-skill", label: "caveman-compress", description: "compression CLAUDE.md -46% tokens (MIT)", removeGlobs: []string{"skills/caveman-compress"}},
+		communitySubdir: "caveman/caveman-compress",
+		skillPrefix:     "caveman-compress",
+	},
+	&SkillModule{
+		base:            base{key: "caveman-output", flag: "--with-caveman-output-skill", label: "caveman output", description: "/caveman mode output télégraphique, -79% tokens rapports agents", removeGlobs: []string{"skills/caveman-output"}},
+		communitySubdir: "caveman/caveman-output",
+		skillPrefix:     "caveman-output",
+	},
+	&SkillModule{
+		base:            base{key: "logo-generator", flag: "--with-logo-generator-skill", label: "logo-generator", description: "génère logos SVG+PNG via Gemini API (~$0.01-0.05, requiert GEMINI_API_KEY)", removeGlobs: []string{"skills/logo-generator"}},
+		communitySubdir: "logo-generator",
+		skillPrefix:     "logo-generator",
 	},
 
 	// --- Managed agents (install logic in cmd/install.go) ---
