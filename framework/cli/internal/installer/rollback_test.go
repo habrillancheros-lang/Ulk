@@ -85,6 +85,29 @@ func TestBackupCreatesSnapshot(t *testing.T) {
 	}
 }
 
+func TestBackupSkipsBrokenSymlink(t *testing.T) {
+	claude := buildFakeClaude(t)
+	// Add a broken symlink in agents/ — simulates iCloud-evicted file or stale entry
+	broken := filepath.Join(claude, "agents", "ulk-ghost.md")
+	if err := os.Symlink("/nonexistent/target.md", broken); err != nil {
+		t.Skipf("symlink not supported on this fs: %v", err)
+	}
+	rb := newTestRollback(t)
+
+	info, err := rb.Backup(claude, "4.1.0")
+	if err != nil {
+		t.Fatalf("Backup should not fail on broken symlink, got: %v", err)
+	}
+	// Other files still backed up
+	if _, err := os.Stat(filepath.Join(info.Path, "agents", "ulk-bruce.md")); err != nil {
+		t.Errorf("ulk-bruce.md should still be in backup: %v", err)
+	}
+	// Broken symlink skipped
+	if _, err := os.Stat(filepath.Join(info.Path, "agents", "ulk-ghost.md")); !os.IsNotExist(err) {
+		t.Error("broken symlink should NOT be in backup")
+	}
+}
+
 func TestBackupEmptyWhenNothingInstalled(t *testing.T) {
 	claude := t.TempDir()
 	rb := newTestRollback(t)

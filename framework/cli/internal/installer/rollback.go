@@ -50,7 +50,7 @@ func (r *Rollback) Backup(claudeDir, version string) (*BackupInfo, error) {
 		copied++
 	}
 
-	// agents/ulk-*.md
+	// agents/ulk-*.md — best-effort, skip unreadable files (broken symlinks, iCloud placeholders)
 	agentsDir := filepath.Join(claudeDir, "agents")
 	if entries, err := os.ReadDir(agentsDir); err == nil {
 		for _, e := range entries {
@@ -58,15 +58,20 @@ func (r *Rollback) Backup(claudeDir, version string) (*BackupInfo, error) {
 				continue
 			}
 			src := filepath.Join(agentsDir, e.Name())
+			if _, err := os.Stat(src); err != nil {
+				fmt.Fprintf(os.Stderr, "⚠ skip backup agent %s (%v)\n", e.Name(), err)
+				continue
+			}
 			dst := filepath.Join(dest, "agents", e.Name())
 			if err := fsCopyFile(src, dst); err != nil {
-				return nil, fmt.Errorf("backup agent %s: %w", e.Name(), err)
+				fmt.Fprintf(os.Stderr, "⚠ skip backup agent %s (%v)\n", e.Name(), err)
+				continue
 			}
 			copied++
 		}
 	}
 
-	// skills/ — ulk-managed prefixes only
+	// skills/ — ulk-managed prefixes only, best-effort
 	skillsDir := filepath.Join(claudeDir, "skills")
 	if entries, err := os.ReadDir(skillsDir); err == nil {
 		for _, e := range entries {
@@ -76,7 +81,8 @@ func (r *Rollback) Backup(claudeDir, version string) (*BackupInfo, error) {
 			src := filepath.Join(skillsDir, e.Name())
 			dst := filepath.Join(dest, "skills", e.Name())
 			if err := fsCopyDir(src, dst, false); err != nil {
-				return nil, fmt.Errorf("backup skill %s: %w", e.Name(), err)
+				fmt.Fprintf(os.Stderr, "⚠ skip backup skill %s (%v)\n", e.Name(), err)
+				continue
 			}
 			copied++
 		}
@@ -116,7 +122,7 @@ func (r *Rollback) Restore(info *BackupInfo, claudeDir string) error {
 		}
 	}
 
-	// Restore agents/ulk-*.md
+	// Restore agents/ulk-*.md — best-effort
 	agentsBackup := filepath.Join(info.Path, "agents")
 	if entries, err := os.ReadDir(agentsBackup); err == nil {
 		for _, e := range entries {
@@ -126,12 +132,13 @@ func (r *Rollback) Restore(info *BackupInfo, claudeDir string) error {
 			src := filepath.Join(agentsBackup, e.Name())
 			dst := filepath.Join(claudeDir, "agents", e.Name())
 			if err := fsCopyFile(src, dst); err != nil {
-				return fmt.Errorf("restore agent %s: %w", e.Name(), err)
+				fmt.Fprintf(os.Stderr, "⚠ skip restore agent %s (%v)\n", e.Name(), err)
+				continue
 			}
 		}
 	}
 
-	// Restore skills/
+	// Restore skills/ — best-effort
 	skillsBackup := filepath.Join(info.Path, "skills")
 	if entries, err := os.ReadDir(skillsBackup); err == nil {
 		for _, e := range entries {
@@ -142,7 +149,8 @@ func (r *Rollback) Restore(info *BackupInfo, claudeDir string) error {
 			dst := filepath.Join(claudeDir, "skills", e.Name())
 			os.RemoveAll(dst)
 			if err := fsCopyDir(src, dst, false); err != nil {
-				return fmt.Errorf("restore skill %s: %w", e.Name(), err)
+				fmt.Fprintf(os.Stderr, "⚠ skip restore skill %s (%v)\n", e.Name(), err)
+				continue
 			}
 		}
 	}
