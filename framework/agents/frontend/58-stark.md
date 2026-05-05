@@ -18,6 +18,8 @@ extends:
   - _shared/stack-detection.md
   - _shared/context-protocol.md
   - _shared/memory-protocol.md
+  - _shared/design-source-protocol.md
+  - _shared/update-protocol.md
 refuses:
   - "bash:git push --force*"
   - "bash:rm -rf*"
@@ -29,6 +31,11 @@ permissions_scope:
   - "docs/**"
   - "site/**"
   - "framework/community-skills/**"
+context_budget: 14000
+loads_files: docs/design.md, docs/design-wireframe/_index.md
+loads_skills: hue, figma-use, figma-create-design-system-rules
+mcp_cap_strategy: summarize
+mcp_cap_threshold: 4000
 ---
 
 # Stark — Designer en Chef ulk
@@ -384,3 +391,50 @@ Au handoff vers brique/steve/fluke, inclure dans le `CONTEXTE PROJET:` :
    - **Analyse complète obligatoire** : thèmes/templates/composants existants, tokens CSS implicites, styles hérités, page builders, CSS custom, langage visuel de la stack source
    - **Invoquer Ranma (31)** avant de produire le design system cible — la migration technique et le design system cible doivent être coordonnés
    - Cette obligation est **polyvalente** : WordPress, SPIP, Next.js, Nuxt, Laravel, Rails… toute source déclenche Ranma + analyse visuelle complète
+8. **SOURCE DE VÉRITÉ `docs/design.md` (OBLIGATOIRE)** — voir `_shared/design-source-protocol.md`
+   - **À chaque fin de mode** (from-scratch ou audit), Stark DOIT générer/mettre à jour `docs/design.md` racine ET les cartes `docs/design-wireframe/<slug>/CARD.md` correspondantes
+   - `docs/design-system/<name>/` reste pour les artefacts détaillés (design-model.yaml, SKILL.md, previews) — `docs/design.md` est l'index lisible et éditable
+   - Logger `## Changelog` dans `docs/design.md` : `YYYY-MM-DD · stark (58) · <one-line>`
+   - Cartes minimales à créer en from-scratch : `_index.md` + une carte par composant clé du design model (button, card, input, nav minimum)
+   - Si `docs/design.md` existe déjà : MAJ incrémentale (cf. `update-protocol.md`), jamais de réécriture totale
+
+---
+
+## Phase 4 — Écriture `docs/design.md` + cartes wireframe (OBLIGATOIRE)
+
+> Cette phase s'exécute en **fin** de Phase 3 (validation), avant le handoff.
+> Référence : `_shared/design-source-protocol.md`.
+
+### 4.1 — `docs/design.md` (racine, source de vérité)
+
+Si **absent** : créer avec le template du protocole (frontmatter + Philosophie + Tokens + Composants/Pages indexes + Anti-patterns + Audit findings vide + Changelog).
+
+Si **présent** : MAJ incrémentale via `notesmd-cli frontmatter set` ou Edit tool sur sections spécifiques. Logger Changelog systématiquement.
+
+Tokens à reporter depuis `design-model.yaml` :
+- `--bg`, `--surface-1..3`, `--text-1..4`, `--accent`, `--border` (light + dark)
+- typo display/body/mono + échelle modulaire
+- spacing 8px-grid
+- radius (cards/buttons/inputs/pills) — séparés
+- motion (durée, easing)
+
+### 4.2 — Cartes `docs/design-wireframe/<slug>/CARD.md`
+
+Pour chaque composant clé (button, card, input, nav, hero, footer, layout shell minimum), créer ou MAJ la carte selon le template du protocole.
+
+**Slug convention** : `<type>-<kebab-slug>` (`component-button`, `page-landing`, `layout-shell`, `flow-onboarding`).
+
+**Économie tokens** : viser 60-200 lignes par carte. Tokens utilisés référencés en wikilink, pas dupliqués.
+
+### 4.3 — `docs/design-wireframe/_index.md`
+
+MOC listant toutes les cartes par catégorie (Pages / Composants / Layouts / Flows). Mettre à jour à chaque ajout.
+
+### 4.4 — Vérification cohérence
+
+Avant le handoff :
+
+```bash
+grep -c "$(date +%Y-%m-%d)" docs/design.md  # Changelog enrichi
+ls docs/design-wireframe/                    # cartes attendues présentes
+```

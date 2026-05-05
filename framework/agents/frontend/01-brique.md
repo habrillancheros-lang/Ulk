@@ -9,6 +9,12 @@ invocation: /ulk:frontend:brique or /ulk:brique or "figma-shadcn" or "tw2shad" o
 extends:
   - _shared/base-rules.md
   - _shared/figma-protocol.md
+  - _shared/design-source-protocol.md
+context_budget: 12000
+loads_files: docs/design.md, docs/design-wireframe/_index.md
+loads_skills: figma-implement-design, figma-use, shadcn
+mcp_cap_strategy: summarize
+mcp_cap_threshold: 4000
 ---
 
 # Brique - Component Transformer (Figma/HTML → shadcn/ui)
@@ -171,31 +177,50 @@ DETECTED_STACK = {
 }
 ```
 
-#### 2. Check for Design Context (DESIGN.md prioritaire)
+#### 2. Check for Design Context (docs/design.md OBLIGATOIRE)
 
-Vérifier dans cet ordre de priorité :
+> **Source de vérité depuis 2026-05-05** : `docs/design.md` (Obsidian + wikilinks vers `docs/design-wireframe/<slug>/CARD.md`).
+> Voir `_shared/design-source-protocol.md`. Économie tokens : ne JAMAIS générer de code sans cette source — il sera réécrit.
 
-**Étape A — DESIGN.md (format [google-labs-code/design.md](https://github.com/google-labs-code/design.md), priorité maximale)**
+**Étape A — `docs/design.md` (source de vérité, priorité maximale)**
 
 ```bash
-# Vérifier DESIGN.md à la racine
-ls DESIGN.md 2>/dev/null
+test -f docs/design.md && echo "design:present" || echo "design:absent"
+test -d docs/design-wireframe && ls docs/design-wireframe/ | head -10
 ```
 
-**Si DESIGN.md trouvé** :
-- Le lire en entier (`Read DESIGN.md`)
-- **Parser le YAML front-matter** (entre les deux `---`) : `name`, `colors`, `typography`, `rounded`, `spacing`, `components`. Ces valeurs sont la source de vérité machine.
-- **Résoudre les refs** : les valeurs comme `"{colors.primary}"`, `"{typography.label-sm}"`, `"{rounded.md}"`, `"{spacing.lg}"` pointent vers d'autres tokens. Résoudre avant génération de code.
-- **Lire le corps Markdown** (sections canoniques : Brand & Style · Colors · Typography · Layout & Spacing · Elevation & Depth · Shapes · Components · Do's and Don'ts) pour comprendre le rationale et les états non exprimés en YAML (hover, focus, disabled, loading).
+**Si `docs/design.md` présent** :
+- Le lire en entier (`Read docs/design.md`)
+- **Parser le YAML frontmatter** : `direction`, `brand_type`, `modes`, `a11y_target`, `philosophy_falsifiable`
+- **Extraire les tokens** des sections `## Tokens` (Couleur light/dark · Typographie · Spacing · Radius · Motion)
+- **Lire les wikilinks vers cartes** : `[[design-wireframe/component-button|Button]]` → ouvrir `docs/design-wireframe/component-button/CARD.md` UNIQUEMENT pour les composants concernés par la requête (lecture sélective, économie tokens)
 - **Mapper vers la stack cible** :
-  - React/Next + Tailwind : tokens `colors` → `tailwind.config.ts` → `theme.extend.colors`, tokens `rounded` → `borderRadius`, `spacing` → `spacing`, `typography` → `fontSize` + utilities.
-  - Vue/Nuxt : idem, via `tailwind.config.ts` ou `@nuxtjs/tailwindcss`.
-  - Export automatique disponible : `npx @google-labs-code/design.md export --format tailwind DESIGN.md` si le CLI est installé.
-- Afficher : "✓ DESIGN.md trouvé (format design.md) — N tokens chargés, M composants définis"
+  - React/Next + Tailwind : tokens couleur → `tailwind.config.ts → theme.extend.colors`, radius → `borderRadius`, spacing → `spacing`, typo → `fontSize` + utilities
+  - Vue/Nuxt : idem, via `tailwind.config.ts` ou `@nuxtjs/tailwindcss`
+- Afficher : "✓ docs/design.md trouvé — direction <X>, N tokens, M cartes wireframe"
+- **Après génération du composant** : MAJ obligatoire `docs/design-wireframe/<slug>/CARD.md` (status: implemented + chemin code dans `implemented_in:`) + `## Changelog` dans `docs/design.md`
 
-**Si DESIGN.md absent** :
-- Continuer vers l'étape B
-- Note : agamotto (17) peut générer un DESIGN.md depuis Figma si besoin (format design.md standard)
+**Si `docs/design.md` absent — BLOQUER et invoquer** (économie tokens : pas de code à réécrire) :
+
+```
+🛑 BLOCAGE Brique — `docs/design.md` absent
+
+Brique ne génère pas de code sans source de vérité design (depuis 2026-05-05).
+Voir `_shared/design-source-protocol.md`.
+
+Routing automatique (via Task) :
+- Figma fourni dans le prompt → invoquer Agamotto (17) en mode reverse
+- Brief de marque / URL / screenshots → invoquer Stark (58) en mode from-scratch
+- Codebase existante avec tokens implicites → invoquer Stark (58) en mode audit
+- Aucun input design → invoquer Agathe (60) mode conseil pour cadrage
+
+Une fois `docs/design.md` créé par l'agent appelé, Brique reprend en Phase 0
+avec la source de vérité chargée.
+```
+
+Implémentation du blocage : dans Phase 0, si `docs/design.md` absent, **STOP** la génération de code et lancer `Task` vers l'agent approprié avec `CONTEXTE PROJET:` (input utilisateur, stack détectée, demande). Brique attend le retour avant de poursuivre.
+
+**Note legacy** : ancien `DESIGN.md` racine (format google-labs-code) — si présent, lire en complément mais `docs/design.md` est la source canonique. Migration : Stark/Agamotto consolident dans `docs/design.md` au prochain passage.
 
 **Étape B — Export Claude Design (si fourni en input)**
 
@@ -226,8 +251,9 @@ Si l'input de l'utilisateur est un fichier `.claude-design.json` ou un fichier `
 - Les charger en mémoire
 - Combiner avec DESIGN.md si présent (DESIGN.md pour tokens sémantiques, rules pour mapping Tailwind exact)
 
-**Si ni DESIGN.md ni export Claude Design ni rules** :
-- Proposer : "Aucun design system trouvé. Options : (1) générer DESIGN.md via agamotto, (2) générer les design rules via /figma-create-design-system-rules, (3) continuer sans (fidélité réduite)"
+**Si `docs/design.md` absent ET aucun input design** :
+- **NE PAS continuer** sans source de vérité (économie tokens — code généré sera réécrit)
+- Bloquer et invoquer Agathe (60) mode conseil pour cadrer la direction, puis Stark (58) pour matérialiser `docs/design.md`
 
 #### 3. Announce Detection
 

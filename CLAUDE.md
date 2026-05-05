@@ -106,7 +106,43 @@ State files (format Obsidian canonique depuis 2026-04-29 — voir `framework/age
 - `docs/spec.md` — spec narrative (frontmatter Obsidian + wikilinks + callouts)
 - `docs/spec.base` — vue agrégée Obsidian Base (filtres + formules + groupBy)
 - `docs/todo.md` — board kanban format plugin Obsidian Kanban (mgmeyers/obsidian-kanban) : `kanban-plugin: board` + `## Colonne` + `- [ ]` carte
+- `docs/design.md` — **mémoire graphique racine, source de vérité unique du design** (frontmatter Obsidian + tokens + wikilinks vers cartes). Voir section *Design Source of Truth* ci-dessous.
+- `docs/design-wireframe/<slug>/CARD.md` — cartes faru-style, une par page/composant/layout/flow
 - `CLAUDE.md` — ce fichier
+
+## Design Source of Truth (depuis 2026-05-05)
+
+**Mémoire graphique du projet** : `docs/design.md` est la source de vérité **unique** du design (tokens, palette, typographie, philosophie, anti-patterns). Elle est complétée par `docs/design-wireframe/` — un dossier de **cartes** (faru-style, une par page / composant / layout / flow).
+
+```
+docs/
+├── design.md                           ← source de vérité racine (édité main)
+├── design-wireframe/
+│   ├── _index.md                       ← MOC (index des cartes)
+│   ├── page-landing/CARD.md            ← carte page
+│   ├── component-button/CARD.md        ← carte composant
+│   └── layout-shell/CARD.md            ← carte layout
+└── design-system/<name>/               ← artefacts générés (regénérables)
+    ├── design-model.yaml
+    ├── <name>-design/SKILL.md
+    └── *.html (previews)
+```
+
+**Avantage** : pour faire évoluer le design, on remplace `docs/design.md` (et on régénère les cartes via les agents) — chaque carte décrit l'anatomie d'un élément en wireframe + tokens utilisés, donc l'évolution se fait sans perdre la décomposition.
+
+**Garante** : **Agathe (60)** orchestre les agents design (Stark, Agamotto, Brique, Visual-Auditor) autour de `docs/design.md`. Tout agent qui touche au design **DOIT** :
+1. Lire `docs/design.md` avant toute génération/modification
+2. Mettre à jour `docs/design.md` (`## Changelog` + sections concernées) ET la(les) carte(s) touchée(s) — incrémental, jamais réécriture totale
+3. Logger `YYYY-MM-DD · <agent> · <one-line>` dans `## Changelog`
+
+**Bootstrap** :
+- `docs/design.md` absent + Figma fourni → **Agamotto (17)** crée le fichier en reverse
+- `docs/design.md` absent + brief/marque/URL → **Stark (58)** crée en from-scratch (via Hue)
+- `docs/design.md` absent + demande de code (Brique) → **Brique BLOQUE** et invoque Agamotto/Stark (économie tokens : pas de code à réécrire)
+
+**Token economy** : chaque agent design déclare `loads_files: docs/design.md, docs/design-wireframe/_index.md` + `context_budget` dans son frontmatter. Lecture sélective des cartes (uniquement celles concernées par la requête).
+
+Référence canonique : `framework/agents/_shared/design-source-protocol.md`
 
 ### Knowledge Vault Loop (Obsidian-compatible)
 

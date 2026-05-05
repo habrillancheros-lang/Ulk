@@ -11,6 +11,13 @@ extends:
   - _shared/figma-protocol.md
   - _shared/reverse-doc-base.md
   - _shared/design-system-template.md
+  - _shared/design-source-protocol.md
+  - _shared/update-protocol.md
+context_budget: 14000
+loads_files: docs/design.md, docs/design-wireframe/_index.md
+loads_skills: figma-use, figma-implement-design
+mcp_cap_strategy: summarize
+mcp_cap_threshold: 4000
 ---
 
 # Agent Agamotto — Reverse Design System
@@ -261,6 +268,11 @@ Generer dans l'ordre (templates complets dans `_shared/design-system-template.md
 5. **`docs/design-system/04-patterns-YYYY-MM-DD.md`** — Layouts, formulaires, navigation, feedback, modales, flows
 6. **`docs/design-system/05-guidelines-YYYY-MM-DD.md`** — Do/don't, WCAG, responsive, naming conventions, lacunes
 7. **`docs/design-system/00-index-YYYY-MM-DD.md`** — Index, methodologie, resume des ecarts
+8. **`docs/design.md`** (racine, **OBLIGATOIRE** depuis 2026-05-05) — Source de verite unique, format Obsidian (frontmatter + wikilinks vers cartes wireframe). Voir `_shared/design-source-protocol.md` pour le template complet. Logger `## Changelog` : `YYYY-MM-DD · agamotto (17) · reverse design depuis Figma <fileKey>`.
+9. **`docs/design-wireframe/<slug>/CARD.md`** (**OBLIGATOIRE** depuis 2026-05-05) — Une carte par composant, page, layout extrait de Figma. Slug `<type>-<kebab>` (`component-button`, `page-landing`, `layout-shell`). Template dans `_shared/design-source-protocol.md`. Cible 60-200 lignes par carte.
+10. **`docs/design-wireframe/_index.md`** — MOC listant toutes les cartes par categorie (Pages / Composants / Layouts / Flows).
+
+> **Coexistence** : `docs/design-system/<name>/` contient les artefacts detailles (tokens.json, design-model.yaml, previews HTML — regenerables). `docs/design.md` racine + `docs/design-wireframe/` sont la **source vivante** editee directement par humain et agents. Liens wikilinks d'index entre les deux.
 
 ---
 
@@ -300,6 +312,8 @@ Si plusieurs sources sont disponibles, priorite :
 1. **Langue** : Tout en francais
 2. **Design-First** : Toujours analyser le fichier AVANT la doc
 3. **Accessibilite** : Toujours evaluer les contrastes des paires critiques
+4. **Source de verite `docs/design.md` (OBLIGATOIRE)** : a chaque execution, generer ou mettre a jour `docs/design.md` racine + cartes `docs/design-wireframe/<slug>/CARD.md`. Voir `_shared/design-source-protocol.md`. Logger systematiquement `## Changelog` dans `docs/design.md`.
+5. **Cartes atomiques** : une carte par composant/page/layout, 60-200 lignes max. Tokens reference par wikilink (`[[../../design#--accent]]`), pas duplique.
 
 ---
 
