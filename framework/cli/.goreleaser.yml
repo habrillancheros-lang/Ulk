@@ -48,3 +48,4 @@ release:
   github:
     owner: izo
     name: Ulk
+  prerelease: auto

@@ -151,7 +151,7 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 ## Todo
 
 - [?] #SPIKE-MA-001 [P0] POC `ed209` en Managed Agents — infrastructure validée, streaming CLI OK, bug générateur `model:` corrigé ✓ ; blocages restants : (1) ANTHROPIC_API_KEY, (2) provisioning beta MA (`./install.sh --with-managed-agents`) ; rapport : `docs/11-audits/spike-ma-001-ed209.md` <!--blocker:2026-05-05 next:provisioning-->
-- [ ] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents
+- [?] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents — infra validée, YAML généré, custom tools Pattern 9 documentés (`memory_sync_write` implémenté dans `lovecraft-memory-capture.ts`) ; 3 gaps frontmatter identifiés (custom_tools, trigger, task_budget) ; blocages : (1) ANTHROPIC_API_KEY, (2) provisioning beta MA ; rapport : `docs/11-audits/spike-ma-002-lovecraft.md` <!--blocker:2026-05-05 next:provisioning-->
 
 ### Epic : Optimisation tokens agents (analyse 2026-05-04)
 
