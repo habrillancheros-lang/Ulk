@@ -1,6 +1,10 @@
 package cmd
 
 import (
+	"bufio"
+	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -31,7 +35,6 @@ func init() {
 }
 
 const ulkReleasesAPI = "https://api.github.com/repos/izo/ulk/releases/latest"
-const ulkDownloadBase = "https://github.com/izo/ulk/releases/download"
 
 type ghRelease struct {
 	TagName string `json:"tag_name"`
@@ -69,10 +72,26 @@ func runSelfUpdate(cmd *cobra.Command, _ []string) error {
 		return fmt.Errorf("no binary found for %s/%s in release %s", runtime.GOOS, runtime.GOARCH, release.TagName)
 	}
 
+	// Download checksums.txt and extract expected hash before fetching binary
+	expectedHash, err := fetchExpectedHash(release, assetName)
+	if err != nil {
+		return fmt.Errorf("fetch checksums: %w", err)
+	}
+
 	fmt.Printf("Downloading %s…\n", assetName)
 	data, err := httpGet(url)
 	if err != nil {
 		return fmt.Errorf("download: %w", err)
+	}
+
+	// Verify SHA256 before replacing the binary
+	if expectedHash != "" {
+		sum := sha256.Sum256(data)
+		actualHash := hex.EncodeToString(sum[:])
+		if actualHash != expectedHash {
+			return fmt.Errorf("SHA256 mismatch — expected %s, got %s", expectedHash, actualHash)
+		}
+		fmt.Println("✓ Checksum verified")
 	}
 
 	self, err := os.Executable()
@@ -98,6 +117,29 @@ func runSelfUpdate(cmd *cobra.Command, _ []string) error {
 	return nil
 }
 
+// fetchExpectedHash downloads checksums.txt from the release and returns
+// the expected SHA256 for assetName. Returns "" if not found (non-fatal).
+func fetchExpectedHash(release *ghRelease, assetName string) (string, error) {
+	url := assetURL(release, "checksums.txt")
+	if url == "" {
+		return "", nil // checksums.txt not published — skip verification
+	}
+	data, err := httpGet(url)
+	if err != nil {
+		return "", err
+	}
+	// goreleaser format: "<hex>  <filename>"
+	scanner := bufio.NewScanner(bytes.NewReader(data))
+	for scanner.Scan() {
+		line := scanner.Text()
+		parts := strings.Fields(line)
+		if len(parts) == 2 && parts[1] == assetName {
+			return parts[0], nil
+		}
+	}
+	return "", nil // asset not listed — skip verification
+}
+
 func fetchLatestRelease(specificVersion string) (*ghRelease, error) {
 	url := ulkReleasesAPI
 	if specificVersion != "" {
@@ -115,21 +157,18 @@ func fetchLatestRelease(specificVersion string) (*ghRelease, error) {
 }
 
 func binaryAssetName(tag string) string {
-	goos := runtime.GOOS
 	goarch := runtime.GOARCH
 	if goarch == "amd64" {
 		goarch = "x86_64"
-	} else if goarch == "arm64" {
-		goarch = "arm64"
 	}
-	osName := goos
-	if goos == "darwin" {
+	osName := runtime.GOOS
+	if osName == "darwin" {
 		osName = "Darwin"
-	} else if goos == "linux" {
+	} else if osName == "linux" {
 		osName = "Linux"
 	}
 	ext := ".tar.gz"
-	if goos == "windows" {
+	if runtime.GOOS == "windows" {
 		ext = ".zip"
 	}
 	return fmt.Sprintf("ulk_%s_%s_%s%s", strings.TrimPrefix(tag, "v"), osName, goarch, ext)
