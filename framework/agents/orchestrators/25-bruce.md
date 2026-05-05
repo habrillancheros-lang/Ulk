@@ -885,7 +885,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "audit ui" / "migration shadcn" / "convertir en shadcn" | **Audit UI** | Lancer shadcn-migrator (frontend) — audit + plan migration |
 | "reverse design system" / "agamotto" / "design depuis figma" | **Reverse Design** | Lancer agamotto — extraction design system depuis Figma/Pencil |
 | "design system" / "design language" / "stark" / "marque" | **Design System** | Lancer stark (58) — design system complet via Hue |
-| "stratégie produit" / "audit produit" / "product strategy" / "mdr" | **Product Strategy** | Lancer mdr (61) — audit/advise/roadmap produit |
+| "stratégie produit" / "audit produit" / "product strategy" / "mathieu" | **Product Strategy** | Lancer mathieu (61) — audit/advise/roadmap produit |
 | "context check" / "professeur xavier" / "check contexte" / "vérif comptes" | **Context Check** | Lancer xavier (57) — vérification comptes/machine/restrictions |
 | "memory" / "vault" / "doc hub" / "lovecraft" / "harmonize" | **Memory/Vault** | Lancer lovecraft (47) — orchestrateur documentation/mémoire |
 | "obsidian vault" / "kanban obsidian" / "docs obsidian" | **Vault Setup** | Lancer obsidian-vault — transforme /docs en vault Obsidian |
@@ -987,7 +987,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `xavier` / `context check` | xavier (57) | Vérif comptes/machine/restrictions |
 | `stark` / `design system` / `design language` | stark (58) | Design system complet (via Hue) |
 | `agathe` / `DA` / `audit visuel` | agathe (60) | Direction artistique + audit graphique |
-| `mdr` / `product strategy` / `audit produit` | mdr (61) | Senior Product Strategist |
+| `mathieu` / `product strategy` / `audit produit` | mathieu (61) | Senior Product Strategist |
 | `rodin` / `débat` / `sparring` | rodin (46) | Socratic challenger |
 | `strange` / `reverse doc` / `reverse prompt` | strange (16) | Reverse doc + reverse prompt engineering |
 | `happy` / `API design` / `API mobile` | happy (49) | Design d'API mobile |

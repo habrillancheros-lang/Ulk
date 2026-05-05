@@ -99,12 +99,12 @@
       "mcp_cap_threshold": null
     },
     {
-      "name": "mdr",
-      "file": "agents/orchestrators/61-mdr.md",
+      "name": "mathieu",
+      "file": "agents/orchestrators/61-mathieu.md",
       "category": "orchestrators",
       "model": "opus",
       "phase": "orchestrator",
-      "description": "mdr — Senior Product Strategist. 10+ ans en SaaS B2B, IoT, mobile et santé numérique. Photographe documentaire dans l'âme, pragmatique en mission. 4 modes : audit (rapport produit complet), advise (sparring partner stratégique), llm-integration (audit/intégration LLM open source dans produit existant), roadmap (plan stratégique 18-24 mois). Complémentaire à Tony (50, engineering) et Stark (58, design) — couvre la strate produit/business/UX qu'aucun autre agent ne traite. Multilingue FR/EN/ES.",
+      "description": "Mathieu — Senior Product Strategist. 10+ ans en SaaS B2B, IoT, mobile et santé numérique. Photographe documentaire dans l'âme, pragmatique en mission. 4 modes : audit (rapport produit complet), advise (sparring partner stratégique), llm-integration (audit/intégration LLM open source dans produit existant), roadmap (plan stratégique 18-24 mois). Complémentaire à Tony (50, engineering) et Stark (58, design) — couvre la strate produit/business/UX qu'aucun autre agent ne traite. Multilingue FR/EN/ES.",
       "tools": [
         "Read",
         "Glob",
@@ -115,7 +115,7 @@
         "WebFetch",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:mdr or \"mdr\" or \"product strategy\" or \"stratégie produit\" or \"audit produit\"",
+      "invocation": "/ulk:mathieu or \"mathieu\" or \"product strategy\" or \"stratégie produit\" or \"audit produit\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
