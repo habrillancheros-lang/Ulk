@@ -161,6 +161,14 @@ func (m wizardModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			if m.cursor < len(m.modules)-1 {
 				m.cursor++
 			}
+		case "tab":
+			m.cursor = m.nextSectionStart(m.cursor)
+		case "shift+tab":
+			m.cursor = m.prevSectionStart(m.cursor)
+		case "g", "home":
+			m.cursor = 0
+		case "G", "end":
+			m.cursor = len(m.modules) - 1
 		case " ":
 			key := m.modules[m.cursor].Key()
 			m.selected[key] = !m.selected[key]
@@ -201,7 +209,8 @@ func (m wizardModel) View() string {
 		gap = 1
 	}
 	b.WriteString(title + strings.Repeat(" ", gap) + counter + "\n")
-	b.WriteString(styleSubtext.Render("Activés par défaut · personnalisez avant d'installer") + "\n")
+	secName := styleSubtext.Render(m.currentSectionName())
+	b.WriteString(styleSubtext.Render("Activés par défaut · ") + secName + "\n")
 
 	// ── Grouped module list ─────────────────────────────────────────────────
 	flatIdx := 0
@@ -299,9 +308,51 @@ func (m wizardModel) renderDetail(mod installer.Installable, width int) string {
 	return styleDetailPanel.Width(width - 6).Render(content)
 }
 
+func (m wizardModel) sectionStarts() []int {
+	starts := make([]int, 0, len(m.groups))
+	idx := 0
+	for _, grp := range m.groups {
+		starts = append(starts, idx)
+		idx += len(grp.modules)
+	}
+	return starts
+}
+
+func (m wizardModel) nextSectionStart(cursor int) int {
+	for _, s := range m.sectionStarts() {
+		if s > cursor {
+			return s
+		}
+	}
+	return 0 // wrap to first section
+}
+
+func (m wizardModel) prevSectionStart(cursor int) int {
+	starts := m.sectionStarts()
+	for i := len(starts) - 1; i >= 0; i-- {
+		if starts[i] < cursor {
+			return starts[i]
+		}
+	}
+	return starts[len(starts)-1] // wrap to last section
+}
+
+func (m wizardModel) currentSectionName() string {
+	idx := 0
+	for _, grp := range m.groups {
+		if m.cursor >= idx && m.cursor < idx+len(grp.modules) {
+			return grp.title
+		}
+		idx += len(grp.modules)
+	}
+	return ""
+}
+
 func (m wizardModel) helpBar() string {
 	items := []struct{ key, desc string }{
 		{"↑↓", "naviguer"},
+		{"tab", "section"},
+		{"g/G", "haut/bas"},
 		{"space", "toggle"},
 		{"a", "tout"},
 		{"enter", "confirmer"},

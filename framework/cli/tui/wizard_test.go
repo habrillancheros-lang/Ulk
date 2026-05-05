@@ -147,3 +147,91 @@ func TestWizardInit(t *testing.T) {
 		t.Error("Init should return nil cmd")
 	}
 }
+
+func TestWizardTabNavigation(t *testing.T) {
+	m := newWizardModel(defaultModules())
+	starts := m.sectionStarts()
+	if len(starts) < 2 {
+		t.Skip("not enough sections")
+	}
+	updated, _ := m.Update(tea.KeyMsg{Type: tea.KeyTab})
+	m2 := updated.(wizardModel)
+	if m2.cursor != starts[1] {
+		t.Errorf("Tab from section 0: got %d, want %d", m2.cursor, starts[1])
+	}
+}
+
+func TestWizardTabWrap(t *testing.T) {
+	m := newWizardModel(defaultModules())
+	starts := m.sectionStarts()
+	m.cursor = starts[len(starts)-1]
+	updated, _ := m.Update(tea.KeyMsg{Type: tea.KeyTab})
+	m2 := updated.(wizardModel)
+	if m2.cursor != 0 {
+		t.Errorf("Tab from last section: got %d, want 0 (wrap)", m2.cursor)
+	}
+}
+
+func TestWizardShiftTabNavigation(t *testing.T) {
+	m := newWizardModel(defaultModules())
+	starts := m.sectionStarts()
+	if len(starts) < 2 {
+		t.Skip("not enough sections")
+	}
+	m.cursor = starts[1]
+	updated, _ := m.Update(tea.KeyMsg{Type: tea.KeyShiftTab})
+	m2 := updated.(wizardModel)
+	if m2.cursor != starts[0] {
+		t.Errorf("Shift+Tab from section 1: got %d, want %d", m2.cursor, starts[0])
+	}
+}
+
+func TestWizardHomeEnd(t *testing.T) {
+	m := newWizardModel(defaultModules())
+	updated, _ := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("G")})
+	m2 := updated.(wizardModel)
+	if m2.cursor != len(m.modules)-1 {
+		t.Errorf("G: got %d, want %d", m2.cursor, len(m.modules)-1)
+	}
+	updated2, _ := m2.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("g")})
+	m3 := updated2.(wizardModel)
+	if m3.cursor != 0 {
+		t.Errorf("g: got %d, want 0", m3.cursor)
+	}
+}
+
+func TestBuildGroupsCount(t *testing.T) {
+	groups := buildGroups()
+	if len(groups) == 0 {
+		t.Error("buildGroups should return at least one group")
+	}
+	total := 0
+	for _, grp := range groups {
+		if len(grp.modules) == 0 {
+			t.Errorf("group %q has no modules", grp.title)
+		}
+		total += len(grp.modules)
+	}
+	if total != len(installer.All) {
+		t.Errorf("groups total %d modules, want %d", total, len(installer.All))
+	}
+}
+
+func TestAllModulesHaveCategory(t *testing.T) {
+	for _, mod := range installer.All {
+		if mod.Category() == "" {
+			t.Errorf("module %q has no category", mod.Key())
+		}
+	}
+}
+
+func TestWizardCurrentSectionName(t *testing.T) {
+	m := newWizardModel(defaultModules())
+	name := m.currentSectionName()
+	if name == "" {
+		t.Error("currentSectionName should not be empty at cursor 0")
+	}
+	if len(m.groups) > 0 && name != m.groups[0].title {
+		t.Errorf("currentSectionName at cursor 0: got %q, want %q", name, m.groups[0].title)
+	}
+}
