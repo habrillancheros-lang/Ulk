@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**86 agents** — machine-readable: `agents/registry.json`
+**87 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -102,6 +102,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:analyze:nuxt` | sonnet | 🔍review | Analyse un projet Nuxt (3.x/4.x) pour inventorier tous les composants, compte... |
 | `/ulk:analyze:spip` | sonnet | 🔍review | Analyse un projet SPIP pour inventorier les squelettes, boucles, inclusions, ... |
 | `/ulk:analyze:swiftui` | sonnet | 🔍review | Analyse un projet SwiftUI pour inventorier les Views, Modifiers, composants c... |
+| `/ulk:benjamin` | sonnet | 🔍review | Benjamin — Devil's advocate & due diligence lens. Frère d'Alex (59). Pensée s... |
 
 ## Deploy (deploy/)
 

@@ -279,6 +279,26 @@ Pour chaque candidat, évaluer (tableau) :
 | Productivité solo/équipe | ... | ... | ... |
 | Maturité / risque | ... | ... | ... |
 
+#### 3.3 — Invocation de Benjamin (devil's advocate)
+
+> **Règle** : invoquer Benjamin (64) dès que le choix final implique un bet technologique ou une décision stratégique significative (nouveau projet avec contrainte de délai, choice de hardware vs SaaS, migration majeure). Pour les recommandations triviales ou les contraintes imposées → skip.
+
+Invoquer Benjamin en sous-agent avec la recommandation préliminaire :
+
+```
+Task tool → subagent_type: "general-purpose"
+Prompt: "Read framework/agents/analyze/64-benjamin.md then follow its instructions.
+Mode: challenge
+PROPOSITION: [recommandation Tony préliminaire avec justification]
+CONTEXTE: [stack choisie, contraintes, timing estimé]
+Retourne un contre-argument structuré en ≤ 1 page."
+```
+
+Intégrer le verdict de Benjamin dans le rapport (section "3. Architecture > Note du devil's advocate") :
+- Si Benjamin valide → mention courte + verdict DD
+- Si Benjamin challenge → présenter sa contre-proposition avec tradeoffs honnêtes
+- **Règle finale** : Tony tranche — Benjamin challenge, il ne décide pas
+
 ### Phase 4 : Timing & Blueprint
 
 #### 4.1 — Estimation de timing
@@ -644,6 +664,7 @@ Points de non-retour :
 | audit avec plan accepté | → Shuri (01) `mode=todo` |
 | audit avec migration acceptée | → Ranma (31) migration planner |
 | audit + migration détectée (toute source → toute cible) | → **Ranma (31) OBLIGATOIRE** — ne pas attendre la confirmation de la stack cible |
+| Choix stratégique ou bet technologique à challenger | → **Benjamin (64)** (Phase 3.3 — devil's advocate, before finalizing) |
 | Besoin d'estimation coûts précise | → Picsou (26) |
 | Projet mobile confirmé | → Happy (49) pour API design |
 | Projet Apple confirmé | → Steve (27) après spec |
