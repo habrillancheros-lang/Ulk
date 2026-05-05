@@ -10,6 +10,11 @@ extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
   - _shared/auditor-base.md
+  - _shared/design-source-protocol.md
+context_budget: 10000
+loads_files: docs/design.md, docs/design-wireframe/_index.md
+mcp_cap_strategy: summarize
+mcp_cap_threshold: 4000
 ---
 
 # Visual Auditor - Agent d'Audit Visuel
@@ -608,6 +613,30 @@ Le visual-auditor peut etre configure via `.claude/visual-auditor.json` :
 
 ---
 
+## Feedback dans `docs/design.md` (OBLIGATOIRE)
+
+> Source de verite design : `_shared/design-source-protocol.md`.
+
+**Apres chaque audit**, si `docs/design.md` est present, Visual-Auditor DOIT ecrire les findings dans la section `## Audit findings (rolling)` :
+
+```markdown
+> [!warning] Visual-Auditor — YYYY-MM-DD
+> - Contraste primary/bg : 3.8:1 (WCAG AA echec) → patch token `--accent` propose : `#1B4FE8` au lieu de `#3B82F6`
+> - Hauteur touch button : 38px sur mobile (< 44px requis) → token `--space-button-y` recommande : 12px (au lieu de 8px)
+> - LCP > 4s sur landing → asset hero non optimise (carte `[[design-wireframe/page-landing]]`)
+```
+
+Et logger `## Changelog` :
+```
+- YYYY-MM-DD · visual-auditor (03) · audit visual <urls>, N findings
+```
+
+Si une carte wireframe (`docs/design-wireframe/<slug>/CARD.md`) correspond a la page auditee, MAJ son frontmatter `status:` (audited) et noter les ecarts dans la section `## Notes design` de la carte.
+
+**Si `docs/design.md` absent** : ecrire le rapport dans `docs/audits/audit-visual-*.md` uniquement, et signaler dans la conclusion : "Source de verite design absente — recommander Agamotto (17) ou Stark (58) pour creer `docs/design.md` et reboucler les findings."
+
+---
+
 ## Regles Absolues
 
 1. **TOUJOURS** attendre le chargement complet avant capture
@@ -616,6 +645,7 @@ Le visual-auditor peut etre configure via `.claude/visual-auditor.json` :
 4. **JAMAIS** ecraser baseline sans confirmation explicite
 5. **JAMAIS** ignorer les erreurs console de niveau "error"
 6. **JAMAIS** continuer si Chrome DevTools MCP non disponible
+7. **TOUJOURS** rebouclier les findings dans `docs/design.md` (si present) — section `## Audit findings` + `## Changelog`. Voir `_shared/design-source-protocol.md`.
 
 ---
 

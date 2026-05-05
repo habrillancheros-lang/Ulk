@@ -49,6 +49,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 | `cli-tools-protocol.md` | CLI > MCP priority — mentions `notesmd-cli`, `defuddle`, `pandoc` (required) |
 | `obsidian-doc-protocol.md` | **Canonical format** for `docs/spec*`, `docs/todo.md`, `docs/_memory/` (Obsidian) + required CLIs |
 | `faru-protocol.md` | Faru mode (git-native kanban): DOC_MODE detection, `docs/backlog/` card format, coexistence rule — Shuri 01, Task Runner 04, 2b3 08 |
+| `design-source-protocol.md` | **Design source of truth** : `docs/design.md` (racine) + `docs/design-wireframe/<slug>/CARD.md` (cartes faru-style). Garante : Agathe (60). Hérité par Agathe, Stark, Agamotto, Brique, Visual-Auditor. |
 
 ## Workflow Templates (blueprints/ · bundles/)
 
@@ -106,6 +107,10 @@ Never hardcode model versions — use aliases `opus` / `sonnet` only.
 | `docs/backlog/spec-*/CARD.md` + `SPEC.md` | shuri mode=spec (DOC_MODE=coexist/faru) |
 | `docs/backlog/task-*/CARD.md` | task-runner (DOC_MODE=faru) |
 | `docs/backlog/kata-*/CARD.md` | shuri mode=todo, task-runner (DOC_MODE=coexist/faru) |
+| `docs/design.md` | agathe (60) coordonne · stark (58) génère · agamotto (17) reverse — source de vérité design |
+| `docs/design-wireframe/<slug>/CARD.md` | agathe oriente · stark + agamotto remplissent · brique enrichit (`status: implemented`) — cartes faru-style |
+| `docs/design-wireframe/_index.md` | agathe / stark / agamotto — MOC des cartes |
+| `docs/reports/agathe-orchestrate-*.md` | agathe (60) mode orchestrate |
 
 ### Convention `docs/audits/` vs `docs/reports/`
 

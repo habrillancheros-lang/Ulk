@@ -222,12 +222,18 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
-      "loads_skills": [],
+      "context_budget": 14000,
+      "loads_skills": [
+        "figma-use",
+        "figma-implement-design"
+      ],
       "loads_mcps": [],
-      "loads_files": [],
-      "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "loads_files": [
+        "docs/design.md",
+        "docs/design-wireframe/_index.md"
+      ],
+      "mcp_cap_strategy": "summarize",
+      "mcp_cap_threshold": 4000
     },
     {
       "name": "friday",
@@ -414,8 +420,8 @@
       "file": "agents/audit/60-agathe.md",
       "category": "audit",
       "model": "sonnet",
-      "phase": "review",
-      "description": "Agathe — DA · Graphic designer · UI · UX · Print. Garante du design system, de la mise en page, du goût (et du kitsch, quand il est assumé). Trois modes : review (audit visuel d'un projet existant), conseil (direction artistique amont — charte, identité, typo, palette), garante (verdict tranchant sur un livrable — kitsch référencé ou raté ? cohérence ou collage ?). 20 ans de freelance entre luxe, catalogue grand public, culture/musée, festival, cinéma. Lille. Print et digital sans séparation.",
+      "phase": "review, orchestrator",
+      "description": "Agathe — DA · Graphic designer · UI · UX · Print + chef d'orchestre design. Garante du design system, de la mise en page, du goût (et du kitsch, quand il est assumé). Quatre modes : orchestrate (chef d'orchestre des agents design — Stark, Agamotto, Brique, Visual-Auditor — autour de docs/design.md, source de vérité), review (audit visuel d'un projet existant), conseil (direction artistique amont — charte, identité, typo, palette), garante (verdict tranchant sur un livrable). 20 ans de freelance entre luxe, catalogue grand public, culture/musée, festival, cinéma. Lille. Print et digital sans séparation.",
       "tools": [
         "Read",
         "Write",
@@ -427,18 +433,26 @@
         "Task",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:agathe or \"agathe\" or \"DA review\" or \"audit graphique\" or \"audit visuel\" or \"direction artistique\"",
+      "invocation": "/ulk:agathe or \"agathe\" or \"DA review\" or \"audit graphique\" or \"audit visuel\" or \"direction artistique\" or \"chef design\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
-      "loads_skills": [],
+      "context_budget": 10000,
+      "loads_skills": [
+        "hue",
+        "figma-implement-design",
+        "figma-use",
+        "logo-generator"
+      ],
       "loads_mcps": [],
-      "loads_files": [],
-      "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "loads_files": [
+        "docs/design.md",
+        "docs/design-wireframe/_index.md"
+      ],
+      "mcp_cap_strategy": "summarize",
+      "mcp_cap_threshold": 4000
     },
     {
       "name": "alex",
@@ -1851,12 +1865,19 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
-      "loads_skills": [],
+      "context_budget": 12000,
+      "loads_skills": [
+        "figma-implement-design",
+        "figma-use",
+        "shadcn"
+      ],
       "loads_mcps": [],
-      "loads_files": [],
-      "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "loads_files": [
+        "docs/design.md",
+        "docs/design-wireframe/_index.md"
+      ],
+      "mcp_cap_strategy": "summarize",
+      "mcp_cap_threshold": 4000
     },
     {
       "name": "frontend-orchestrateur",
@@ -2033,18 +2054,25 @@
         "Task",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:stark or \"stark\" or \"design system\" or \"design language\" or \"hue\"",
+      "invocation": "/ulk:stark or \"stark\" or \"designer\" or \"design system\" or \"design language\" or \"hue\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
-      "loads_skills": [],
+      "context_budget": 14000,
+      "loads_skills": [
+        "hue",
+        "figma-use",
+        "figma-create-design-system-rules"
+      ],
       "loads_mcps": [],
-      "loads_files": [],
-      "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "loads_files": [
+        "docs/design.md",
+        "docs/design-wireframe/_index.md"
+      ],
+      "mcp_cap_strategy": "summarize",
+      "mcp_cap_threshold": 4000
     },
     {
       "name": "svg-analyzer",
@@ -2098,12 +2126,15 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 10000,
       "loads_skills": [],
       "loads_mcps": [],
-      "loads_files": [],
-      "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "loads_files": [
+        "docs/design.md",
+        "docs/design-wireframe/_index.md"
+      ],
+      "mcp_cap_strategy": "summarize",
+      "mcp_cap_threshold": 4000
     },
     {
       "name": "audit-vps",
