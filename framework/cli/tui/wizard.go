@@ -9,19 +9,98 @@ import (
 	"github.com/izo/ulk/internal/installer"
 )
 
-// ── Styles ──────────────────────────────────────────────────────────────────
+// ── Catppuccin Mocha palette ──────────────────────────────────────────────────
 
 var (
-	styleTitle    = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("205"))
-	styleChecked  = lipgloss.NewStyle().Foreground(lipgloss.Color("42"))
-	styleUnchecked = lipgloss.NewStyle().Foreground(lipgloss.Color("240"))
-	styleCursor   = lipgloss.NewStyle().Foreground(lipgloss.Color("212")).Bold(true)
-	stylePreview  = lipgloss.NewStyle().Foreground(lipgloss.Color("250")).Italic(true).PaddingLeft(4)
-	styleHelp     = lipgloss.NewStyle().Foreground(lipgloss.Color("238"))
-	styleExperimental = lipgloss.NewStyle().Foreground(lipgloss.Color("214"))
+	cMauve    = lipgloss.Color("#cba6f7")
+	cGreen    = lipgloss.Color("#a6e3a1")
+	cYellow   = lipgloss.Color("#f9e2af")
+	cPeach    = lipgloss.Color("#fab387")
+	cBlue     = lipgloss.Color("#89b4fa")
+	cText     = lipgloss.Color("#cdd6f4")
+	cSubtext0 = lipgloss.Color("#a6adc8")
+	cOverlay0 = lipgloss.Color("#6c7086")
+	cSurface2 = lipgloss.Color("#585b70")
+	cSurface1 = lipgloss.Color("#45475a")
+	cSurface0 = lipgloss.Color("#313244")
+	cBase     = lipgloss.Color("#1e1e2e")
+	cMantle   = lipgloss.Color("#181825")
 )
 
-// ── Model ────────────────────────────────────────────────────────────────────
+// ── Styles ────────────────────────────────────────────────────────────────────
+
+var (
+	styleWizTitle   = lipgloss.NewStyle().Bold(true).Foreground(cMauve)
+	styleCount      = lipgloss.NewStyle().Foreground(cOverlay0)
+	styleCountVal   = lipgloss.NewStyle().Foreground(cGreen)
+	styleSectHdr    = lipgloss.NewStyle().Foreground(cSurface2).Bold(false)
+	styleCursorArrow = lipgloss.NewStyle().Foreground(cMauve).Bold(true)
+	styleCheckOn    = lipgloss.NewStyle().Foreground(cGreen)
+	styleCheckOff   = lipgloss.NewStyle().Foreground(cSurface1)
+	styleLabel      = lipgloss.NewStyle().Foreground(cText)
+	styleLabelDim   = lipgloss.NewStyle().Foreground(cOverlay0)
+	styleTagDefault = lipgloss.NewStyle().Foreground(cGreen).Background(lipgloss.Color("#1e2e1e")).PaddingLeft(1).PaddingRight(1)
+	styleTagOpt     = lipgloss.NewStyle().Foreground(cBlue).Background(lipgloss.Color("#1e1e2e")).PaddingLeft(1).PaddingRight(1)
+	styleTagExp     = lipgloss.NewStyle().Foreground(cPeach).Background(lipgloss.Color("#2e1e1e")).PaddingLeft(1).PaddingRight(1)
+	styleDetailPanel = lipgloss.NewStyle().
+				BorderLeft(true).
+				BorderStyle(lipgloss.NormalBorder()).
+				BorderForeground(cMauve).
+				Foreground(cSubtext0).
+				PaddingLeft(2).
+				MarginTop(1).
+				MarginBottom(1)
+	styleDetailLabel = lipgloss.NewStyle().Foreground(cOverlay0).Italic(true)
+	styleHelpKey    = lipgloss.NewStyle().Foreground(cSurface0).Background(cSurface2).PaddingLeft(1).PaddingRight(1).Bold(true)
+	styleHelpDesc   = lipgloss.NewStyle().Foreground(cSurface2)
+	styleSubtext    = lipgloss.NewStyle().Foreground(cOverlay0)
+)
+
+// ── Category ordering ─────────────────────────────────────────────────────────
+
+var categoryOrder = []string{"skills", "infra", "skills-opt", "hooks", "tools", "clis"}
+
+var categoryLabels = map[string]string{
+	"skills":     "Skills — activées par défaut",
+	"infra":      "Infrastructure",
+	"skills-opt": "Skills — opt-in",
+	"hooks":      "Hooks",
+	"tools":      "Outils externes",
+	"clis":       "Bundles CLI",
+}
+
+// moduleGroup holds a display section.
+type moduleGroup struct {
+	title   string
+	modules []installer.Installable
+}
+
+// buildGroups organises installer.All into ordered display sections.
+func buildGroups() []moduleGroup {
+	byCategory := map[string][]installer.Installable{}
+	for _, m := range installer.All {
+		cat := m.Category()
+		if cat == "" {
+			cat = "tools"
+		}
+		byCategory[cat] = append(byCategory[cat], m)
+	}
+	var groups []moduleGroup
+	for _, cat := range categoryOrder {
+		mods := byCategory[cat]
+		if len(mods) == 0 {
+			continue
+		}
+		label, ok := categoryLabels[cat]
+		if !ok {
+			label = cat
+		}
+		groups = append(groups, moduleGroup{title: label, modules: mods})
+	}
+	return groups
+}
+
+// ── Model ─────────────────────────────────────────────────────────────────────
 
 // WizardResult is returned when the user confirms the wizard selection.
 type WizardResult struct {
@@ -30,34 +109,42 @@ type WizardResult struct {
 }
 
 type wizardModel struct {
-	modules  []installer.Installable
+	modules  []installer.Installable // flat list — used by tests + navigation
+	groups   []moduleGroup
 	selected map[string]bool
 	cursor   int
+	width    int
 	done     bool
 	canceled bool
 }
 
 func newWizardModel(defaults map[string]bool) wizardModel {
-	// Show only modules that have a UI-meaningful description (skip hook-only)
-	var mods []installer.Installable
+	var flat []installer.Installable
 	for _, m := range installer.All {
-		mods = append(mods, m)
+		flat = append(flat, m)
 	}
-	sel := make(map[string]bool, len(mods))
-	for _, m := range mods {
+	sel := make(map[string]bool, len(flat))
+	for _, m := range flat {
 		if v, ok := defaults[m.Key()]; ok {
 			sel[m.Key()] = v
 		} else {
 			sel[m.Key()] = m.EnabledByDefault()
 		}
 	}
-	return wizardModel{modules: mods, selected: sel}
+	return wizardModel{
+		modules:  flat,
+		groups:   buildGroups(),
+		selected: sel,
+		width:    80,
+	}
 }
 
 func (m wizardModel) Init() tea.Cmd { return nil }
 
 func (m wizardModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
+	case tea.WindowSizeMsg:
+		m.width = msg.Width
 	case tea.KeyMsg:
 		switch msg.String() {
 		case "ctrl+c", "q":
@@ -78,7 +165,6 @@ func (m wizardModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			key := m.modules[m.cursor].Key()
 			m.selected[key] = !m.selected[key]
 		case "a":
-			// Toggle all
 			anyOff := false
 			for _, mod := range m.modules {
 				if !m.selected[mod.Key()] {
@@ -95,41 +181,140 @@ func (m wizardModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (m wizardModel) View() string {
+	w := m.width
+	if w < 60 {
+		w = 60
+	}
+
 	var b strings.Builder
 
-	b.WriteString(styleTitle.Render("ulk — Select modules to install") + "\n\n")
+	// ── Header ─────────────────────────────────────────────────────────────
+	selected := m.countSelected()
+	title := styleWizTitle.Render("ulk — Sélectionner les modules")
+	counter := styleCount.Render(fmt.Sprintf(
+		"%s / %d sélectionnés",
+		styleCountVal.Render(fmt.Sprintf("%d", selected)),
+		len(m.modules),
+	))
+	gap := w - lipgloss.Width(title) - lipgloss.Width(counter) - 2
+	if gap < 1 {
+		gap = 1
+	}
+	b.WriteString(title + strings.Repeat(" ", gap) + counter + "\n")
+	b.WriteString(styleSubtext.Render("Activés par défaut · personnalisez avant d'installer") + "\n")
 
-	for i, mod := range m.modules {
-		cursor := "  "
-		if i == m.cursor {
-			cursor = styleCursor.Render("▶ ")
-		}
+	// ── Grouped module list ─────────────────────────────────────────────────
+	flatIdx := 0
+	cur := m.modules[m.cursor]
 
-		checkbox := styleUnchecked.Render("○")
-		if m.selected[mod.Key()] {
-			checkbox = styleChecked.Render("●")
-		}
+	for _, grp := range m.groups {
+		b.WriteString("\n")
+		b.WriteString(m.sectionHeader(grp.title, w) + "\n")
 
-		label := mod.Label()
-		if mod.Experimental() {
-			label += styleExperimental.Render(" (exp)")
-		}
-
-		b.WriteString(fmt.Sprintf("%s%s  %s\n", cursor, checkbox, label))
-
-		if i == m.cursor {
-			b.WriteString(stylePreview.Render(mod.Description()) + "\n")
+		for _, mod := range grp.modules {
+			isCursor := mod.Key() == cur.Key()
+			b.WriteString(m.renderRow(mod, isCursor) + "\n")
+			flatIdx++
 		}
 	}
 
+	// ── Detail panel ───────────────────────────────────────────────────────
+	b.WriteString(m.renderDetail(cur, w))
+
+	// ── Help bar ────────────────────────────────────────────────────────────
 	b.WriteString("\n")
-	b.WriteString(styleHelp.Render("↑/↓  navigate   space  toggle   a  toggle all   enter  confirm   q  cancel"))
+	b.WriteString(m.helpBar())
 	b.WriteString("\n")
 
 	return b.String()
 }
 
-// ── Public API ───────────────────────────────────────────────────────────────
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+func (m wizardModel) countSelected() int {
+	n := 0
+	for _, v := range m.selected {
+		if v {
+			n++
+		}
+	}
+	return n
+}
+
+func (m wizardModel) sectionHeader(title string, width int) string {
+	label := "  " + title + "  "
+	dashLen := width - len(label) - 2
+	if dashLen < 1 {
+		dashLen = 1
+	}
+	left := styleSectHdr.Render("──")
+	mid := styleSectHdr.Render(label)
+	right := styleSectHdr.Render(strings.Repeat("─", dashLen))
+	return left + mid + right
+}
+
+func (m wizardModel) renderRow(mod installer.Installable, isCursor bool) string {
+	// Cursor arrow
+	arrow := "  "
+	if isCursor {
+		arrow = styleCursorArrow.Render("▶ ")
+	}
+
+	// Checkbox
+	var checkbox string
+	if m.selected[mod.Key()] {
+		checkbox = styleCheckOn.Render("●")
+	} else {
+		checkbox = styleCheckOff.Render("○")
+	}
+
+	// Label
+	var label string
+	if isCursor {
+		label = styleLabel.Render(mod.Label())
+	} else {
+		label = styleLabelDim.Render(mod.Label())
+	}
+
+	// Tags
+	tags := ""
+	if mod.EnabledByDefault() {
+		tags += " " + styleTagDefault.Render("défaut")
+	} else if mod.Experimental() {
+		tags += " " + styleTagExp.Render("exp")
+	} else {
+		tags += " " + styleTagOpt.Render("opt-in")
+	}
+
+	return fmt.Sprintf("%s%s  %s%s", arrow, checkbox, label, tags)
+}
+
+func (m wizardModel) renderDetail(mod installer.Installable, width int) string {
+	if mod == nil {
+		return ""
+	}
+	name := styleDetailLabel.Render(mod.Label())
+	desc := mod.Description()
+	content := name + "\n" + desc
+	return styleDetailPanel.Width(width - 6).Render(content)
+}
+
+func (m wizardModel) helpBar() string {
+	items := []struct{ key, desc string }{
+		{"↑↓", "naviguer"},
+		{"space", "toggle"},
+		{"a", "tout"},
+		{"enter", "confirmer"},
+		{"q", "annuler"},
+	}
+	var parts []string
+	for _, it := range items {
+		parts = append(parts, styleHelpKey.Render(it.key)+" "+styleHelpDesc.Render(it.desc))
+	}
+	return strings.Join(parts, "  ")
+}
+
+// ── Public API ────────────────────────────────────────────────────────────────
 
 // RunWizard launches the interactive module selector TUI.
 // Returns the user's selection, or Canceled=true if the user quit.

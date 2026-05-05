@@ -95,7 +95,7 @@ func init() {
 	f.Bool("with-sentinel", false, "Install Sentinel cascade hook (pre-push + pre-deploy gates)")
 	f.Bool("with-statusline", false, "Install ulk statusline (cwd · model · ctx% · P0 Kanban · git hash)")
 	f.Bool("with-faru", false, "Install faru kanban CLI (npm install -g faru)")
-	f.Bool("with-kami-skill", false, "Install kami documents skill (npx skills add tw96/kami)")
+	f.Bool("with-kami-skill", false, "Install kami documents skill (npx skills add tw93/kami)")
 	f.Bool("with-code-graph", false, "Print Code Review Graph install instructions (Python 3.10+ required)")
 	f.Bool("with-cloud-clis", false, "Install cloud CLIs (aws, gcloud, doctl, railway, fly…)")
 	f.Bool("with-database-clis", false, "Install database CLIs (neonctl, supabase, psql…)")
@@ -142,6 +142,7 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 
 	// Launch interactive wizard on first run unless --no-tui or --dry-run
 	if isFirstRun && !flags.noTUI && !flags.dryRun {
+		tui.PrintSplash(state.Version, len(installer.All))
 		result, err := tui.RunWizard(state.Modules)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "TUI unavailable, continuing with defaults: %v\n", err)
@@ -213,8 +214,20 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 	// Clean up backup now that state is persisted
 	rb.Cleanup(backup)
 
-	fmt.Printf("\n✓ ulk installed — %d agents · %d skills · %d subagents\n",
-		result.Commands, result.Skills, result.Agents)
+	// Count enabled modules
+	enabled := 0
+	for _, v := range state.Modules {
+		if v {
+			enabled++
+		}
+	}
+	tui.PrintDone(tui.DoneResult{
+		Commands: result.Commands,
+		Agents:   result.Agents,
+		Skills:   result.Skills,
+		Modules:  enabled,
+		Version:  state.Version,
+	})
 	return nil
 }
 

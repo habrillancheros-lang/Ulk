@@ -4,23 +4,25 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/charmbracelet/bubbles/progress"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 )
 
-// ── Styles ───────────────────────────��──────────────────────────��────────────
+// ── Styles ────────────────────────────────────────────────────────────────────
 
 var (
-	styleStep    = lipgloss.NewStyle().Foreground(lipgloss.Color("212"))
-	styleDetail  = lipgloss.NewStyle().Foreground(lipgloss.Color("245"))
-	styleDone    = lipgloss.NewStyle().Foreground(lipgloss.Color("42")).Bold(true)
-	styleBar     = lipgloss.NewStyle().Foreground(lipgloss.Color("205"))
-	styleBarBg   = lipgloss.NewStyle().Foreground(lipgloss.Color("238"))
+	styleStep      = lipgloss.NewStyle().Foreground(cMauve)
+	styleStepDone  = lipgloss.NewStyle().Foreground(cGreen)
+	styleStepPend  = lipgloss.NewStyle().Foreground(cSurface1)
+	styleStepDetail = lipgloss.NewStyle().Foreground(cOverlay0)
+	styleDoneBig   = lipgloss.NewStyle().Bold(true).Foreground(cGreen)
+	styleBarLabel  = lipgloss.NewStyle().Foreground(cOverlay0)
 )
 
-const barWidth = 30
+const barWidth = 40
 
-// ── Messages ─────────────────────────────────────────────────────────────────
+// ── Messages ──────────────────────────────────────────────────────────────────
 
 // StepMsg advances the progress display to a new step.
 type StepMsg struct {
@@ -31,20 +33,34 @@ type StepMsg struct {
 // DoneMsg signals that all steps are complete.
 type DoneMsg struct{ Summary string }
 
+// ── Completed step record ─────────────────────────────────────────────────────
+
+type completedStep struct {
+	name   string
+	detail string
+}
+
 // ── Model ─────────────────────────────────────────────────────────────────────
 
 type progressModel struct {
+	bar     progress.Model
 	total   int
 	current int
 	step    string
 	detail  string
 	done    bool
 	summary string
+	history []completedStep
 }
 
 // NewProgressModel creates a progress model with a known total step count.
 func NewProgressModel(total int) progressModel {
-	return progressModel{total: total}
+	bar := progress.New(
+		progress.WithGradient(string(cMauve), string(cGreen)),
+		progress.WithWidth(barWidth),
+		progress.WithoutPercentage(),
+	)
+	return progressModel{total: total, bar: bar}
 }
 
 func (m progressModel) Init() tea.Cmd { return nil }
@@ -52,49 +68,70 @@ func (m progressModel) Init() tea.Cmd { return nil }
 func (m progressModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case StepMsg:
+		if m.step != "" {
+			m.history = append(m.history, completedStep{name: m.step, detail: m.detail})
+		}
 		m.current++
 		m.step = msg.Step
 		m.detail = msg.Detail
 	case DoneMsg:
+		if m.step != "" {
+			m.history = append(m.history, completedStep{name: m.step, detail: m.detail})
+			m.step = ""
+		}
 		m.done = true
 		m.summary = msg.Summary
 	case tea.KeyMsg:
 		if msg.String() == "ctrl+c" {
 			return m, tea.Quit
 		}
+	case progress.FrameMsg:
+		pm, cmd := m.bar.Update(msg)
+		m.bar = pm.(progress.Model)
+		return m, cmd
 	}
 	return m, nil
 }
 
 func (m progressModel) View() string {
 	if m.done {
-		return styleDone.Render("✓ "+m.summary) + "\n"
+		return "\n" + styleDoneBig.Render("✓  "+m.summary) + "\n"
 	}
 
 	var b strings.Builder
 
-	// Progress bar
+	// ── Progress bar ────────────────────────────────────────────────────────
 	pct := 0.0
 	if m.total > 0 {
 		pct = float64(m.current) / float64(m.total)
 	}
-	filled := int(pct * barWidth)
-	bar := styleBar.Render(strings.Repeat("█", filled)) +
-		styleBarBg.Render(strings.Repeat("░", barWidth-filled))
-	b.WriteString(fmt.Sprintf("  %s  %d/%d\n", bar, m.current, m.total))
+	b.WriteString("\n")
+	b.WriteString("  " + m.bar.ViewAs(pct))
+	b.WriteString("  " + styleBarLabel.Render(fmt.Sprintf("%d / %d", m.current, m.total)))
+	b.WriteString("\n\n")
 
-	// Current step
-	if m.step != "" {
-		b.WriteString(styleStep.Render("  "+m.step) + "\n")
+	// ── Completed steps ─────────────────────────────────────────────────────
+	for _, s := range m.history {
+		line := styleStepDone.Render("  ✓  "+s.name)
+		if s.detail != "" {
+			line += styleStepDetail.Render("  " + s.detail)
+		}
+		b.WriteString(line + "\n")
 	}
-	if m.detail != "" {
-		b.WriteString(styleDetail.Render("    "+m.detail) + "\n")
+
+	// ── Current step ────────────────────────────────────────────────────────
+	if m.step != "" {
+		b.WriteString(styleStep.Render("  ◐  "+m.step))
+		if m.detail != "" {
+			b.WriteString(styleStepDetail.Render("  " + m.detail))
+		}
+		b.WriteString("\n")
 	}
 
 	return b.String()
 }
 
-// ── Printer (non-interactive fallback) ───────────────────────────────────────
+// ── Printer (non-interactive fallback) ────────────────────────────────────────
 
 // ProgressPrinter is a simple stdout progress reporter used when TUI is
 // disabled (--no-tui) or when the terminal is not interactive.
@@ -115,9 +152,28 @@ func (p *ProgressPrinter) Step(step, detail string) {
 	if p.total > 0 {
 		pct = p.current * 100 / p.total
 	}
+	bar := buildTextBar(pct, 20)
 	if detail != "" {
-		fmt.Printf("  [%3d%%] %s — %s\n", pct, step, detail)
+		fmt.Printf("  %s  %s — %s\n", bar, step, detail)
 	} else {
-		fmt.Printf("  [%3d%%] %s\n", pct, step)
+		fmt.Printf("  %s  %s\n", bar, step)
 	}
 }
+
+func buildTextBar(pct, width int) string {
+	filled := pct * width / 100
+	if filled > width {
+		filled = width
+	}
+	return strings.Repeat("█", filled) + strings.Repeat("░", width-filled)
+}
+
+// ── Styled print helpers (non-TUI) ────────────────────────────────────────────
+
+var (
+	sprintGreen  = lipgloss.NewStyle().Foreground(cGreen).Render
+	sprintMauve  = lipgloss.NewStyle().Foreground(cMauve).Render
+	sprintDim    = lipgloss.NewStyle().Foreground(cOverlay0).Render
+	sprintPeach  = lipgloss.NewStyle().Foreground(cPeach).Render
+	sprintYellow = lipgloss.NewStyle().Foreground(cYellow).Render
+)

@@ -10,6 +10,7 @@ type Installable interface {
 	Experimental() bool
 	DependsOn() []string
 	RemoveGlobs() []string
+	Category() string // TUI grouping
 	Install(ctx *Context) error
 	Uninstall(ctx *Context) error
 }

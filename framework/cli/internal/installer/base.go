@@ -12,6 +12,7 @@ type base struct {
 	experimental     bool
 	dependsOn        []string
 	removeGlobs      []string
+	category         string // TUI grouping: skills|infra|skills-opt|hooks|tools|clis
 }
 
 func (b base) Key() string            { return b.key }
@@ -22,3 +23,4 @@ func (b base) EnabledByDefault() bool { return b.enabledByDefault }
 func (b base) Experimental() bool     { return b.experimental }
 func (b base) DependsOn() []string    { return b.dependsOn }
 func (b base) RemoveGlobs() []string  { return b.removeGlobs }
+func (b base) Category() string       { return b.category }

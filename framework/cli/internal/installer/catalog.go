@@ -5,53 +5,53 @@ package installer
 var All = []Installable{
 	// --- Skills (enabled by default) ---
 	&SkillModule{
-		base:            base{key: "figma-skills", flag: "--with-figma-skills", label: "Figma skills (7)", description: "figma-use · implement-design · code-connect · generate-library…", enabledByDefault: true, removeGlobs: []string{"skills/figma-*"}},
+		base:            base{key: "figma-skills", flag: "--with-figma-skills", label: "figma-skills", description: "figma-use · implement-design · code-connect · generate-library…", enabledByDefault: true, removeGlobs: []string{"skills/figma-*"}, category: "skills"},
 		communitySubdir: "figma",
 		skillPrefix:     "figma-",
 	},
 	&SkillModule{
-		base:            base{key: "swift-skills", flag: "--with-swift-skills", label: "Swift skills (7)", description: "SwiftUI Pro · SwiftData · Concurrency · Testing · iOS A11y…", enabledByDefault: true, removeGlobs: []string{"skills/swift-*"}},
+		base:            base{key: "swift-skills", flag: "--with-swift-skills", label: "swift-skills", description: "SwiftUI Pro · SwiftData · Concurrency · Testing · iOS A11y…", enabledByDefault: true, removeGlobs: []string{"skills/swift-*"}, category: "skills"},
 		communitySubdir: "swift",
 		skillPrefix:     "swift-",
 	},
 	&SkillModule{
-		base:            base{key: "flutter-skills", flag: "--with-flutter-skills", label: "Flutter skills (2)", description: "Flutter Tester · OWASP Mobile Security", enabledByDefault: true, removeGlobs: []string{"skills/flutter-*"}},
+		base:            base{key: "flutter-skills", flag: "--with-flutter-skills", label: "flutter-skills", description: "Flutter Tester · OWASP Mobile Security", enabledByDefault: true, removeGlobs: []string{"skills/flutter-*"}, category: "skills"},
 		communitySubdir: "flutter",
 		skillPrefix:     "flutter-",
 	},
 	&SkillModule{
-		base:            base{key: "context-audit", flag: "--with-context-audit", label: "context-audit", description: "/context-audit — health score 0-100, détecte token waste", enabledByDefault: true, removeGlobs: []string{"skills/context-audit"}},
+		base:            base{key: "context-audit", flag: "--with-context-audit", label: "context-audit", description: "/context-audit — health score 0-100, détecte token waste", enabledByDefault: true, removeGlobs: []string{"skills/context-audit"}, category: "skills"},
 		communitySubdir: "context-audit",
 		skillPrefix:     "context-audit",
 	},
 	&SkillModule{
-		base:            base{key: "symbols", flag: "--with-symbols", label: "symbols", description: "/symbols list|view|refs — navigation LSP TypeScript/JavaScript, économie -40 à -74%", enabledByDefault: true, removeGlobs: []string{"skills/symbols"}},
+		base:            base{key: "symbols", flag: "--with-symbols", label: "symbols", description: "/symbols list|view|refs — navigation LSP TypeScript/JavaScript, économie -40 à -74%", enabledByDefault: true, removeGlobs: []string{"skills/symbols"}, category: "skills"},
 		communitySubdir: "symbols",
 		skillPrefix:     "symbols",
 	},
 	&SkillModule{
-		base:            base{key: "architecture-diagram", flag: "--with-architecture-diagram", label: "architecture-diagram", description: "/architecture-diagram — diagrammes HTML+SVG self-contained, $0, 100% local", enabledByDefault: true, removeGlobs: []string{"skills/architecture-diagram"}},
+		base:            base{key: "architecture-diagram", flag: "--with-architecture-diagram", label: "architecture-diagram", description: "/architecture-diagram — diagrammes HTML+SVG self-contained, $0, 100% local", enabledByDefault: true, removeGlobs: []string{"skills/architecture-diagram"}, category: "skills"},
 		communitySubdir: "architecture-diagram",
 		skillPrefix:     "architecture-diagram",
 	},
 
 	// --- Infrastructure modules ---
 	&NoopModule{
-		base: base{key: "vps", flag: "--with-vps", label: "VPS agents", description: "agents serveur : audit, sécurité, déploiement, monitoring", removeGlobs: []string{"commands/ulk/vps"}},
+		base: base{key: "vps", flag: "--with-vps", label: "vps", description: "agents serveur : audit, sécurité, déploiement, monitoring", removeGlobs: []string{"commands/ulk/vps"}, category: "infra"},
 	},
 	&ConfigModule{
-		base:   base{key: "agent-teams", flag: "--with-teams", label: "Agent Teams", description: "travail parallèle coordonné — injecte CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1", experimental: true},
+		base:   base{key: "agent-teams", flag: "--with-teams", label: "agent-teams", description: "travail parallèle coordonné — injecte CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1", experimental: true, category: "infra"},
 		envKey: "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS",
 		envVal: "1",
 	},
 	&ConfigModule{
-		base:             base{key: "statusline", flag: "--with-statusline", label: "Statusline", description: "ulk statusline (cwd · modèle · ctx% · P0 Kanban · git hash)"},
+		base:             base{key: "statusline", flag: "--with-statusline", label: "statusline", description: "ulk statusline (cwd · modèle · ctx% · P0 Kanban · git hash)", category: "infra"},
 		scriptSrc:        "statusline.sh",
 		scriptDst:        "statusline-command.sh",
 		injectStatusLine: true,
 	},
 	&MCPModule{
-		base:      base{key: "figma-mcp", flag: "--with-figma-mcp", label: "Figma MCP", description: "serveur MCP officiel Figma (transport HTTP)"},
+		base:      base{key: "figma-mcp", flag: "--with-figma-mcp", label: "figma-mcp", description: "serveur MCP officiel Figma (transport HTTP)", category: "infra"},
 		mcpName:   "figma",
 		transport: "http",
 		mcpURL:    "https://mcp.figma.com/mcp",
@@ -59,163 +59,163 @@ var All = []Installable{
 
 	// --- Optional skills ---
 	&SkillModule{
-		base:            base{key: "addy-skills", flag: "--with-addy-skills", label: "Addy Osmani skills", description: "skills communautaires addyosmani", removeGlobs: []string{"skills/addy-*"}},
+		base:            base{key: "addy-skills", flag: "--with-addy-skills", label: "addy-skills", description: "skills communautaires addyosmani", removeGlobs: []string{"skills/addy-*"}, category: "skills-opt"},
 		communitySubdir: "addy",
 		skillPrefix:     "addy-",
 	},
 	&SkillModule{
-		base:            base{key: "a11y-skills", flag: "--with-a11y-skills", label: "A11y skills", description: "accessibilité Luxembourg RAWeb/RAAM", removeGlobs: []string{"skills/a11y-*", "skills/references", "skills/scripts"}},
+		base:            base{key: "a11y-skills", flag: "--with-a11y-skills", label: "a11y-skills", description: "accessibilité Luxembourg RAWeb/RAAM", removeGlobs: []string{"skills/a11y-*", "skills/references", "skills/scripts"}, category: "skills-opt"},
 		communitySubdir: "a11y",
 		skillPrefix:     "a11y-",
 		extras:          []string{"references", "scripts"},
 	},
 	&SkillModule{
-		base:            base{key: "obsidian-skills", flag: "--with-obsidian-skills", label: "Obsidian skills", description: "skills Obsidian (kepano)", enabledByDefault: true, removeGlobs: []string{"skills/kepano-*"}},
+		base:            base{key: "obsidian-skills", flag: "--with-obsidian-skills", label: "obsidian-skills", description: "obsidian-markdown · bases · cli · json-canvas · defuddle (kepano)", enabledByDefault: true, removeGlobs: []string{"skills/kepano-*"}, category: "skills"},
 		communitySubdir: "kepano",
 		skillPrefix:     "kepano-",
 	},
 	&SkillModule{
-		base:            base{key: "nothing-design", flag: "--with-nothing-design", label: "Nothing design system", description: "skill Nothing design system (dominikmartn, MIT)", removeGlobs: []string{"skills/nothing-*"}},
+		base:            base{key: "nothing-design", flag: "--with-nothing-design", label: "nothing-design", description: "skill Nothing design system (dominikmartn, MIT)", removeGlobs: []string{"skills/nothing-*"}, category: "skills-opt"},
 		communitySubdir: "nothing",
 		skillPrefix:     "nothing-",
 	},
 
 	// --- Hook modules ---
 	&HookModule{
-		base:      base{key: "rtk-hook", flag: "--with-rtk-hook", label: "RTK hook", description: "compression outputs verbose via rtk-compress.sh (base install)", enabledByDefault: true},
+		base:      base{key: "rtk-hook", flag: "--with-rtk-hook", label: "rtk-hook", description: "compression outputs verbose via rtk-compress.sh — −60 à −90% tokens", enabledByDefault: true, category: "hooks"},
 		scriptSrc: "rtk-compress.sh",
 		configSrc: "rtk.json",
 	},
 	&HookModule{
-		base:      base{key: "memory-loop", flag: "--with-memory-loop", label: "Memory loop", description: "hooks mémoire inter-sessions (godspeed · 2b3 · lovecraft)"},
+		base:      base{key: "memory-loop", flag: "--with-memory-loop", label: "memory-loop", description: "hooks mémoire inter-sessions (godspeed · 2b3 · lovecraft)", category: "hooks"},
 		configSrc: "memory-loop.json",
 	},
 	&HookModule{
-		base:      base{key: "xavier-hook", flag: "--with-xavier-hook", label: "Xavier hook", description: "vérification contexte SessionStart, 0 tokens Claude"},
+		base:      base{key: "xavier-hook", flag: "--with-xavier-hook", label: "xavier-hook", description: "vérification contexte SessionStart, 0 tokens Claude", category: "hooks"},
 		configSrc: "xavier-session-check.json",
 	},
 	&HookModule{
-		base:      base{key: "cli-telemetry", flag: "--with-cli-telemetry", label: "CLI telemetry", description: "hook analytics usage CLI → ./tools/cli-report.sh"},
+		base:      base{key: "cli-telemetry", flag: "--with-cli-telemetry", label: "cli-telemetry", description: "hook analytics usage CLI → ./tools/cli-report.sh", category: "hooks"},
 		scriptSrc: "log-cli-usage.sh",
 		configSrc: "cli-telemetry.json",
 	},
 	&HookModule{
-		base:      base{key: "accountability", flag: "--with-accountability", label: "Accountability", description: "audit trail mutations agents (Edit/Write/Bash) → .ulk-reports/accountability.jsonl"},
+		base:      base{key: "accountability", flag: "--with-accountability", label: "accountability", description: "audit trail mutations agents (Edit/Write/Bash) → .ulk-reports/accountability.jsonl", category: "hooks"},
 		scriptSrc: "log-accountability.sh",
 		configSrc: "accountability.json",
 	},
 	&HookModule{
-		base:      base{key: "context-mode", flag: "--with-context-mode", label: "Context Mode", description: "stocke outputs >2000 tokens dans SQLite, retourne un pointeur compact (économie -$8 à -$24/mois)"},
+		base:      base{key: "context-mode", flag: "--with-context-mode", label: "context-mode", description: "stocke outputs >2000 tokens dans SQLite, retourne un pointeur compact (économie -$8 à -$24/mois)", category: "hooks"},
 		scriptSrc: "context-mode.sh",
 		configSrc: "context-mode.json",
 	},
 	&HookModule{
-		base:      base{key: "refusal-scope", flag: "--with-refusal-scope", label: "Refusal scope", description: "hook PreToolUse : refuses: + permissions: frontmatter enforcer"},
+		base:      base{key: "refusal-scope", flag: "--with-refusal-scope", label: "refusal-scope", description: "hook PreToolUse : refuses: + permissions: frontmatter enforcer", category: "hooks"},
 		scriptSrc: "refusal-scope.sh",
 		configSrc: "refusal-scope.json",
 	},
 	&HookModule{
-		base:      base{key: "sentinel", flag: "--with-sentinel", label: "Sentinel", description: "cascade xavier+ed209 pre-push, killbill+ed209 pre-deploy"},
+		base:      base{key: "sentinel", flag: "--with-sentinel", label: "sentinel", description: "cascade xavier+ed209 pre-push, killbill+ed209 pre-deploy", category: "hooks"},
 		scriptSrc: "sentinel.sh",
 		configSrc: "sentinel.json",
 	},
 
 	// --- Optional skills (continued) ---
 	&SkillModule{
-		base:            base{key: "cwb-app-icon", flag: "--with-cwb-app-icon", label: "cwb-app-icon", description: "AppIcon natif iOS/macOS via SnapAI (~$0.04, requiert clé OpenAI)", removeGlobs: []string{"skills/cwb-app-icon"}},
+		base:            base{key: "cwb-app-icon", flag: "--with-cwb-app-icon", label: "cwb-app-icon", description: "AppIcon natif iOS/macOS via SnapAI (~$0.04, requiert clé OpenAI)", removeGlobs: []string{"skills/cwb-app-icon"}, category: "skills-opt"},
 		communitySubdir: "cwb-app-icon",
 		skillPrefix:     "cwb-app-icon",
 	},
 	&SkillModule{
-		base:            base{key: "hue", flag: "--with-hue-skill", label: "Hue design language", description: "génère un design system complet à partir d'une marque, URL ou codebase", removeGlobs: []string{"skills/hue"}},
+		base:            base{key: "hue", flag: "--with-hue-skill", label: "hue", description: "génère un design system complet à partir d'une marque, URL ou codebase", removeGlobs: []string{"skills/hue"}, category: "skills-opt"},
 		communitySubdir: "hue",
 		skillPrefix:     "hue",
 	},
 	&SkillModule{
-		base:            base{key: "caveman", flag: "--with-caveman-skill", label: "caveman-compress", description: "compression CLAUDE.md -46% tokens (MIT)", removeGlobs: []string{"skills/caveman-compress"}},
+		base:            base{key: "caveman", flag: "--with-caveman-skill", label: "caveman-compress", description: "compression CLAUDE.md -46% tokens (MIT)", removeGlobs: []string{"skills/caveman-compress"}, category: "skills-opt"},
 		communitySubdir: "caveman/caveman-compress",
 		skillPrefix:     "caveman-compress",
 	},
 	&SkillModule{
-		base:            base{key: "caveman-output", flag: "--with-caveman-output-skill", label: "caveman output", description: "/caveman mode output télégraphique, -79% tokens rapports agents", removeGlobs: []string{"skills/caveman-output"}},
+		base:            base{key: "caveman-output", flag: "--with-caveman-output-skill", label: "caveman-output", description: "/caveman mode output télégraphique, -79% tokens rapports agents", removeGlobs: []string{"skills/caveman-output"}, category: "skills-opt"},
 		communitySubdir: "caveman/caveman-output",
 		skillPrefix:     "caveman-output",
 	},
 	&SkillModule{
-		base:            base{key: "logo-generator", flag: "--with-logo-generator-skill", label: "logo-generator", description: "génère logos SVG+PNG via Gemini API (~$0.01-0.05, requiert GEMINI_API_KEY)", removeGlobs: []string{"skills/logo-generator"}},
+		base:            base{key: "logo-generator", flag: "--with-logo-generator-skill", label: "logo-generator", description: "génère logos SVG+PNG via Gemini API (~$0.01-0.05, requiert GEMINI_API_KEY)", removeGlobs: []string{"skills/logo-generator"}, category: "skills-opt"},
 		communitySubdir: "logo-generator",
 		skillPrefix:     "logo-generator",
 	},
 
 	// --- External tools ---
 	&NoopModule{
-		base: base{key: "faru", flag: "--with-faru", label: "faru", description: "kanban git-natif agent-first — crée docs/backlog/ (installe faru manuellement : npm install -g faru)"},
+		base: base{key: "faru", flag: "--with-faru", label: "faru", description: "kanban git-natif agent-first — crée docs/backlog/ (installe faru manuellement : npm install -g faru)", category: "tools"},
 	},
 	&ExternalModule{
-		base:    base{key: "kami", flag: "--with-kami-skill", label: "kami", description: "documents pro (One-Pager, Long Doc, Slides…) via npx skills"},
+		base:    base{key: "kami", flag: "--with-kami-skill", label: "kami", description: "documents pro (One-Pager, Long Doc, Slides…) via npx skills", category: "skills-opt"},
 		dep:     "npx",
 		runCmd:  []string{"npx", "skills", "add", "tw93/kami", "-a", "claude-code", "-g", "-y"},
 		message: "npx requis : brew install node",
 	},
 	&ExternalModule{
-		base:    base{key: "code-graph", flag: "--with-code-graph", label: "Code Review Graph", description: "MCP code review graph (Python 3.10+, Tree-sitter, SQLite)", experimental: true},
+		base:    base{key: "code-graph", flag: "--with-code-graph", label: "code-graph", description: "Code Review Graph MCP (Python 3.10+, Tree-sitter, SQLite)", experimental: true, category: "tools"},
 		msgOnly: true,
 		message: "pip install code-review-graph && code-review-graph index .",
 	},
 
 	// --- CLI bundles (install from cli-registry.json) ---
 	&BundleModule{
-		base:       base{key: "cloud-clis", flag: "--with-cloud-clis", label: "Cloud CLIs", description: "aws · gcloud · doctl · railway · fly…"},
+		base:       base{key: "cloud-clis", flag: "--with-cloud-clis", label: "cloud-clis", description: "aws · gcloud · doctl · railway · fly…", category: "clis"},
 		categories: []string{"cloud"},
 	},
 	&BundleModule{
-		base:       base{key: "database-clis", flag: "--with-database-clis", label: "Database CLIs", description: "neonctl · supabase · planetscale · redis-cli · psql…"},
+		base:       base{key: "database-clis", flag: "--with-database-clis", label: "database-clis", description: "neonctl · supabase · planetscale · redis-cli · psql…", category: "clis"},
 		categories: []string{"database"},
 	},
 	&BundleModule{
-		base:       base{key: "security-clis", flag: "--with-security-clis", label: "Security CLIs", description: "trivy · snyk · semgrep · gitleaks · trufflehog…"},
+		base:       base{key: "security-clis", flag: "--with-security-clis", label: "security-clis", description: "trivy · snyk · semgrep · gitleaks · trufflehog…", category: "clis"},
 		categories: []string{"security"},
 	},
 	&BundleModule{
-		base:       base{key: "notif-clis", flag: "--with-notif-clis", label: "Notification CLIs", description: "resend · twilio · ntfy · slack-cli…"},
+		base:       base{key: "notif-clis", flag: "--with-notif-clis", label: "notif-clis", description: "resend · twilio · ntfy · slack-cli…", category: "clis"},
 		categories: []string{"notifications"},
 	},
 	&BundleModule{
-		base:       base{key: "container-clis", flag: "--with-container-clis", label: "Container CLIs", description: "docker · kubectl · helm · k9s · lazydocker"},
+		base:       base{key: "container-clis", flag: "--with-container-clis", label: "container-clis", description: "docker · kubectl · helm · k9s · lazydocker", category: "clis"},
 		categories: []string{"container"},
 	},
 	&BundleModule{
-		base:       base{key: "monitoring-clis", flag: "--with-monitoring-clis", label: "Monitoring CLIs", description: "vegeta · hyperfine · gping · mtr · sentry-cli"},
+		base:       base{key: "monitoring-clis", flag: "--with-monitoring-clis", label: "monitoring-clis", description: "vegeta · hyperfine · gping · mtr · sentry-cli", category: "clis"},
 		categories: []string{"monitoring"},
 	},
 	&BundleModule{
-		base:       base{key: "ai-clis", flag: "--with-ai-clis", label: "AI CLIs", description: "ollama · apfel · aider · llm · claude-code"},
+		base:       base{key: "ai-clis", flag: "--with-ai-clis", label: "ai-clis", description: "ollama · apfel · aider · llm · claude-code", category: "clis"},
 		categories: []string{"ai", "ai-agent", "llm-local"},
 	},
 	&BundleModule{
-		base:       base{key: "doc-clis", flag: "--with-doc-clis", label: "Doc CLIs", description: "mdbook · vale · markdownlint-cli2 · pandoc"},
+		base:       base{key: "doc-clis", flag: "--with-doc-clis", label: "doc-clis", description: "mdbook · vale · markdownlint-cli2 · pandoc", category: "clis"},
 		categories: []string{"doc", "docs"},
 	},
 	&BundleModule{
-		base:       base{key: "data-clis", flag: "--with-data-clis", label: "Data CLIs", description: "jq · yq · csvkit · duckdb · visidata"},
+		base:       base{key: "data-clis", flag: "--with-data-clis", label: "data-clis", description: "jq · yq · csvkit · duckdb · visidata", category: "clis"},
 		categories: []string{"data"},
 	},
 	&BundleModule{
-		base:       base{key: "design-clis", flag: "--with-design-clis", label: "Design CLIs", description: "imagemagick · ffmpeg · svgo · sharp-cli"},
+		base:       base{key: "design-clis", flag: "--with-design-clis", label: "design-clis", description: "imagemagick · ffmpeg · svgo · sharp-cli", category: "clis"},
 		categories: []string{"design", "media"},
 	},
 	&BundleModule{
-		base:       base{key: "devops-clis", flag: "--with-devops-clis", label: "DevOps CLIs", description: "terraform · ansible · pulumi · act · vercel · fly"},
+		base:       base{key: "devops-clis", flag: "--with-devops-clis", label: "devops-clis", description: "terraform · ansible · pulumi · act · vercel · fly", category: "clis"},
 		categories: []string{"devops", "infra", "deploy"},
 	},
 	&BundleModule{
-		base:       base{key: "mobile-clis", flag: "--with-mobile-clis", label: "Mobile CLIs", description: "xcrun · bundler · fastlane · expo · eas-cli"},
+		base:       base{key: "mobile-clis", flag: "--with-mobile-clis", label: "mobile-clis", description: "xcrun · bundler · fastlane · expo · eas-cli", category: "clis"},
 		categories: []string{"mobile"},
 	},
 
 	// --- Managed agents (install logic in cmd/install.go) ---
 	&NoopModule{
-		base: base{key: "managed-agents", flag: "--with-managed-agents", label: "Managed Agents", description: "ant CLI + YAML generator + env templates (Anthropic beta)", experimental: true, removeGlobs: []string{"managed-agents"}},
+		base: base{key: "managed-agents", flag: "--with-managed-agents", label: "managed-agents", description: "ant CLI + YAML generator + env templates (Anthropic beta)", experimental: true, removeGlobs: []string{"managed-agents"}, category: "tools"},
 	},
 }
 
