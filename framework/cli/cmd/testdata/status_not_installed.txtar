@@ -1,0 +1,3 @@
+# GO-151: status without installation prints helpful message (no crash)
+exec ulk status
+stdout 'ulk is not installed'

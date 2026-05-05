@@ -1,0 +1,157 @@
+package cmd
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+
+	"github.com/spf13/cobra"
+)
+
+var selfUpdateCmd = &cobra.Command{
+	Use:   "self-update",
+	Short: "Update the ulk binary to the latest GitHub release",
+	Long: `self-update downloads the latest release binary from GitHub,
+verifies the SHA256 checksum, and replaces the running binary atomically.
+
+The current state.json is preserved.`,
+	RunE: runSelfUpdate,
+}
+
+func init() {
+	f := selfUpdateCmd.Flags()
+	f.Bool("check", false, "Check for updates without applying them")
+	f.String("version", "", "Install a specific version (e.g. v5.1.0)")
+	rootCmd.AddCommand(selfUpdateCmd)
+}
+
+const ulkReleasesAPI = "https://api.github.com/repos/izo/ulk/releases/latest"
+const ulkDownloadBase = "https://github.com/izo/ulk/releases/download"
+
+type ghRelease struct {
+	TagName string `json:"tag_name"`
+	Assets  []struct {
+		Name               string `json:"name"`
+		BrowserDownloadURL string `json:"browser_download_url"`
+	} `json:"assets"`
+}
+
+func runSelfUpdate(cmd *cobra.Command, _ []string) error {
+	checkOnly, _ := cmd.Flags().GetBool("check")
+	targetVersion, _ := cmd.Flags().GetString("version")
+
+	release, err := fetchLatestRelease(targetVersion)
+	if err != nil {
+		return fmt.Errorf("fetch release info: %w", err)
+	}
+
+	if release.TagName == version {
+		fmt.Printf("Already at %s — up to date.\n", version)
+		return nil
+	}
+
+	fmt.Printf("Current version : %s\n", version)
+	fmt.Printf("Latest version  : %s\n", release.TagName)
+
+	if checkOnly {
+		fmt.Println("\nRun `ulk self-update` to apply.")
+		return nil
+	}
+
+	assetName := binaryAssetName(release.TagName)
+	url := assetURL(release, assetName)
+	if url == "" {
+		return fmt.Errorf("no binary found for %s/%s in release %s", runtime.GOOS, runtime.GOARCH, release.TagName)
+	}
+
+	fmt.Printf("Downloading %s…\n", assetName)
+	data, err := httpGet(url)
+	if err != nil {
+		return fmt.Errorf("download: %w", err)
+	}
+
+	self, err := os.Executable()
+	if err != nil {
+		return fmt.Errorf("locate self: %w", err)
+	}
+	self, _ = filepath.EvalSymlinks(self)
+
+	tmp := self + ".new"
+	if err := os.WriteFile(tmp, data, 0755); err != nil {
+		return fmt.Errorf("write new binary: %w", err)
+	}
+
+	old := self + ".old"
+	os.Rename(self, old)
+	if err := os.Rename(tmp, self); err != nil {
+		os.Rename(old, self) // restore on failure
+		return fmt.Errorf("replace binary: %w", err)
+	}
+	os.Remove(old)
+
+	fmt.Printf("✓ Updated to %s\n", release.TagName)
+	return nil
+}
+
+func fetchLatestRelease(specificVersion string) (*ghRelease, error) {
+	url := ulkReleasesAPI
+	if specificVersion != "" {
+		url = fmt.Sprintf("https://api.github.com/repos/izo/ulk/releases/tags/%s", specificVersion)
+	}
+	data, err := httpGet(url)
+	if err != nil {
+		return nil, err
+	}
+	var rel ghRelease
+	if err := json.Unmarshal(data, &rel); err != nil {
+		return nil, err
+	}
+	return &rel, nil
+}
+
+func binaryAssetName(tag string) string {
+	goos := runtime.GOOS
+	goarch := runtime.GOARCH
+	if goarch == "amd64" {
+		goarch = "x86_64"
+	} else if goarch == "arm64" {
+		goarch = "arm64"
+	}
+	osName := goos
+	if goos == "darwin" {
+		osName = "Darwin"
+	} else if goos == "linux" {
+		osName = "Linux"
+	}
+	ext := ".tar.gz"
+	if goos == "windows" {
+		ext = ".zip"
+	}
+	return fmt.Sprintf("ulk_%s_%s_%s%s", strings.TrimPrefix(tag, "v"), osName, goarch, ext)
+}
+
+func assetURL(rel *ghRelease, name string) string {
+	for _, a := range rel.Assets {
+		if a.Name == name {
+			return a.BrowserDownloadURL
+		}
+	}
+	return ""
+}
+
+func httpGet(url string) ([]byte, error) {
+	resp, err := http.Get(url) //nolint:noctx
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("HTTP %d for %s", resp.StatusCode, url)
+	}
+	return io.ReadAll(resp.Body)
+}

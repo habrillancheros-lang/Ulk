@@ -13,15 +13,18 @@ type BackupInfo struct {
 	CreatedAt time.Time `json:"createdAt"`
 }
 
+const SchemaVersion = 1
+
 type State struct {
-	Version     string            `json:"version"`
-	Source      string            `json:"source"`
-	InstalledAt time.Time         `json:"installedAt"`
-	UpdatedAt   time.Time         `json:"updatedAt"`
-	Modules     map[string]bool   `json:"modules"`
-	Checksums   map[string]string `json:"checksums"`
-	ClaudeDir   string            `json:"claudeDir"`
-	Backup      *BackupInfo       `json:"backup,omitempty"`
+	Version       string            `json:"version"`
+	Source        string            `json:"source"`
+	InstalledAt   time.Time         `json:"installedAt"`
+	UpdatedAt     time.Time         `json:"updatedAt"`
+	Modules       map[string]bool   `json:"modules"`
+	Checksums     map[string]string `json:"checksums"`
+	ClaudeDir     string            `json:"claudeDir"`
+	Backup        *BackupInfo       `json:"backup,omitempty"`
+	SchemaVersion int               `json:"schemaVersion"`
 }
 
 
@@ -73,13 +76,14 @@ func Save(s *State) error {
 func NewState(version, claudeDir string) *State {
 	now := time.Now().UTC()
 	return &State{
-		Version:     version,
-		Source:      "github.com/izo/ulk",
-		InstalledAt: now,
-		UpdatedAt:   now,
-		Modules:     DefaultModules(),
-		Checksums:   make(map[string]string),
-		ClaudeDir:   claudeDir,
+		Version:       version,
+		Source:        "github.com/izo/ulk",
+		InstalledAt:   now,
+		UpdatedAt:     now,
+		Modules:       DefaultModules(),
+		Checksums:     make(map[string]string),
+		ClaudeDir:     claudeDir,
+		SchemaVersion: SchemaVersion,
 	}
 }
 
