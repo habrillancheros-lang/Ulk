@@ -148,11 +148,8 @@ var All = []Installable{
 	},
 
 	// --- External tools ---
-	&ExternalModule{
-		base:    base{key: "faru", flag: "--with-faru", label: "faru", description: "kanban git-natif agent-first pour specs et kata (npm install -g faru)"},
-		dep:     "npm",
-		runCmd:  []string{"npm", "install", "-g", "faru"},
-		message: "npm requis : brew install node",
+	&NoopModule{
+		base: base{key: "faru", flag: "--with-faru", label: "faru", description: "kanban git-natif agent-first — crée docs/backlog/ (installe faru manuellement : npm install -g faru)"},
 	},
 	&ExternalModule{
 		base:    base{key: "kami", flag: "--with-kami-skill", label: "kami", description: "documents pro (One-Pager, Long Doc, Slides…) via npx skills"},

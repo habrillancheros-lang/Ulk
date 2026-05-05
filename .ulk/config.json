@@ -1,4 +1,7 @@
 {
+  "sentinel": {
+    "mode": "off"
+  },
   "refusal_scope": {
     "mode": "log",
     "bypass_env": "ULK_REFUSAL_BYPASS",
