@@ -49,8 +49,8 @@ function parseFrontmatter(content) {
       if (inMulti && currentKey) { fm[currentKey] = multilines.join('\n').trim(); multilines = []; inMulti = false; }
       const [, key, val] = keyMatch;
       currentKey = key;
-      if (val.trim() === '|')        { inMulti = true; }
-      else if (val.trim() !== '')    { fm[key] = val.trim(); }
+      if (val.trim() === '|' || val.trim() === '') { inMulti = true; }
+      else                                         { fm[key] = val.trim(); }
     } else if (inMulti && /^\s+\S/.test(line)) {
       multilines.push(line.trim());
     }

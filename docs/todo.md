@@ -150,6 +150,9 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Todo
 
+- [?] #SPIKE-MA-001 [P0] POC `ed209` en Managed Agents — infrastructure validée, streaming CLI OK, bug générateur `model:` corrigé ✓ ; blocages restants : (1) ANTHROPIC_API_KEY, (2) provisioning beta MA (`./install.sh --with-managed-agents`) ; rapport : `docs/11-audits/spike-ma-001-ed209.md` <!--blocker:2026-05-05 next:provisioning-->
+- [ ] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents
+
 ### Epic : Optimisation tokens agents (analyse 2026-05-04)
 
 > Diagnostic : ~393K tokens agents + ~88K tokens `_shared/` = ~480K tokens théoriques. Vrais leviers : taille des system prompts (input tokens) >> micro-tâches locales (output tokens).
@@ -193,8 +196,6 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 ## Blocked
 
-- [?] #SPIKE-MA-001 [P0] POC `ed209` en Managed Agents <!--blocked:TOOL-MA-001 (ant CLI absente)--> <!--blocked-since:2026-04-29-->
-- [?] #SPIKE-MA-002 [P0] POC `lovecraft memory capture` en Managed Agents <!--blocked:TOOL-MA-001 (ant CLI absente)--> <!--blocked-since:2026-04-29-->
 - [x] #TOK-001 [P0] Décision Token Savior vs Code Review Graph — verdict : Token Savior ADOPT (couvre 84 % du repo .md) ; code-review-graph opt-in pour projets code-heavy uniquement (`--with-code-graph`) <!--done:2026-04-30-->
 - [?] #INTG-003 [P0] Wrapper MCP cache `framework/tools/mcp-cache/` — proxy MCP léger (TS) avec TTL configurable <!--blocked:SPIKE-002 verdict DEFER — réactiver si audit CLI-first révèle >10% appels MCP résiduels--> <!--blocked-since:2026-04-29-->
 
