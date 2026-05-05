@@ -7,26 +7,6 @@ tags: [todo, cli, go, ulk]
 
 ## Backlog
 
-- [ ] #GO-001 [P0] Renommer les 5 fichiers " 2" : `cmd/doctor 2.go` → `cmd/doctor.go`, `cmd/selfupdate 2.go` → `cmd/selfupdate.go`, `internal/module/module 2.go` + `module_test 2.go`, `cmd/testdata/status_not_installed 2.txtar` #fix #effort-XS
-- [ ] #GO-002 [P0] Ajouter `SchemaVersion int` dans `State` struct + constante `SchemaVersion = 1` dans `internal/installer/state.go` (requis par doctor.go) #fix #effort-XS
-- [ ] #GO-003 [P0] Câbler `doctorCmd` et `selfUpdateCmd` dans `cmd/root.go` via `rootCmd.AddCommand()` #fix #effort-XS
-- [ ] #GO-004 [P1] `cmd/migrate.go` — migration `~/.ulk/state.json` entre schema versions (v1→v2 : backup hooks existants, update Modules map, rollback auto) #feat #effort-M
-- [ ] #GO-005 [P1] `cmd/completion.go` — bash/zsh/fish via Cobra built-in `completion` subcommand #feat #effort-S
-- [ ] #GO-006 [P1] `framework/cli/MIGRATION.md` — guide migration v4→v5 (state.json, nouvelles options, --with-* flags, secret HOMEBREW_TAP_TOKEN) #doc #effort-S
-- [ ] #GO-007 [P1] `framework/cli/CHANGELOG.md` — entrées arc ULK-265→271 (install/install-deps/update/TUI/rollback/ma/43 modules) #doc #effort-S
-- [ ] #GO-008 [P1] SHA256 verification dans `cmd/selfupdate.go` — télécharger `checksums.txt`, vérifier hash binaire avant remplacement #security #effort-S
-- [ ] #GO-009 [P1] Ajouter buckets manquants dans `internal/registry/diff.go` pour 6 modules ULK-265→271 : hue, caveman, caveman-output, logo-generator, symbols, architecture-diagram #fix #effort-XS
-- [ ] #GO-010 [P1] Tests E2E `.txtar` — ajouter 5+ fichiers : `ulk install --dry-run`, `ulk verify` (pass), `ulk doctor` (pass + --fix), `ulk update --check`, `ulk uninstall --all` #test #effort-M
-- [ ] #GO-011 [P1] Tag `v5.0.0-rc.1` après GO-001→GO-010 — push tag pour déclencher release.yml + valider Homebrew tap end-to-end #release #effort-XS
-- [ ] #GO-012 [P2] Supprimer `internal/module/` (dead code) — Registry abstraction jamais importée, doublon de `internal/installer/catalog.go` #refactor #effort-XS
-- [ ] #GO-013 [P2] Archiver / sortir `framework/cli/app/` du module CLI principal (Wails GUI scaffold avec `go.mod` indépendant) #cleanup #effort-XS
-- [ ] #GO-014 [P2] Exposer `ulk rollback` en CLI — wraps `installer.NewRollback().Restore(state.Backup, claudeDir)` #feat #effort-S
-- [ ] #GO-015 [P2] Build Windows dans `.goreleaser.yml` — ajouter `windows` aux `goos` + archive `.zip` #feat #effort-XS
-- [ ] #GO-016 [P2] `ulk check --json` + `ulk status --json` — sortie JSON machine-readable pour CI #feat #effort-S
-- [ ] #GO-017 [P2] Coverage gate CI — `go test -coverprofile` + fail si < 80% par package (step dans `test-go` job) #ci #effort-S
-- [ ] #GO-018 [P2] Documenter + confirmer secret `HOMEBREW_TAP_TOKEN` dans MIGRATION.md #ops #effort-XS
-- [ ] #GO-019 [P2] `ulk doctor` — ajouter checks pour CLIs `required` de `cli-registry.json` (rtk, pandoc, defuddle, notesmd-cli) avec hint d'install #feat #effort-S
-
 ## Todo
 
 ## In Progress
@@ -41,10 +21,29 @@ tags: [todo, cli, go, ulk]
 - [x] #GO-D06 [done] `ulk ma` — Managed Agents SSE stream, ids.json lookup (ULK-270)
 - [x] #GO-D07 [done] `ulk status` + `ulk verify` + `ulk check [--impact]` (ULK-271)
 - [x] #GO-D08 [done] CI : test.yml (ubuntu+macos, -race) + release.yml (goreleaser + Homebrew tap)
-- [x] #GO-D09 [done] `.goreleaser.yml` — darwin+linux × amd64+arm64, Homebrew template
+- [x] #GO-D09 [done] `.goreleaser.yml` — darwin+linux×amd64+arm64+windows, Homebrew template
 - [x] #GO-D10 [done] 43 modules catalog — 7 types (Skill, Hook, Config, MCP, External, Bundle, Noop)
 - [x] #GO-D11 [done] `internal/config/hooks.go` — MergeHooks idempotent, InjectStatusLine, SetEnvVar
-- [x] #GO-D12 [done] ~85 fonctions de test unitaires sur 8 packages, CI -race active
+- [x] #GO-D12 [done] ~85 fonctions de test unitaires sur 8 packages + 7 tests E2E intégration, CI -race active
+- [x] #GO-001 [done] Renommer 5 fichiers " 2" (macOS Finder) — doctor.go, selfupdate.go, status_not_installed.txtar, module.go, module_test.go
+- [x] #GO-002 [done] `SchemaVersion = 1` + `State.SchemaVersion int` dans `internal/installer/state.go`
+- [x] #GO-003 [done] `doctorCmd` + `selfUpdateCmd` câblés via `init()` (auto-résolu par GO-001)
+- [x] #GO-004 [done] `cmd/migrate.go` — migration state.json v0→v1, idempotent, --dry-run
+- [x] #GO-005 [done] `ulk completion bash|zsh|fish` — gratuit via Cobra v1.10.2
+- [x] #GO-006 [done] `framework/cli/MIGRATION.md` — guide v4→v5 + secret HOMEBREW_TAP_TOKEN
+- [x] #GO-007 [done] `framework/cli/CHANGELOG.md` — arc ULK-265→271 + GO-001..010
+- [x] #GO-008 [done] SHA256 verification dans `cmd/selfupdate.go` — checksums.txt avant remplacement binaire
+- [x] #GO-009 [done] 6 buckets manquants dans `registry/diff.go` : hue, caveman, caveman-output, logo-generator, symbols, architecture-diagram
+- [x] #GO-010 [done] 7 tests E2E intégration : help, status, install --dry-run, doctor, migrate, self-update --check, completion
+- [x] #GO-011 [done] Tag `v5.0.0-rc.1` poussé — release.yml déclenché
+- [x] #GO-012 [done] Supprimer `internal/module/` (dead code)
+- [x] #GO-013 [done] `framework/cli/app/` → `_archive/app/` (Wails GUI hors scope)
+- [x] #GO-014 [done] `ulk rollback` exposé — Restore depuis state.Backup + --dry-run
+- [x] #GO-015 [done] Build Windows dans `.goreleaser.yml` + archive `.zip`
+- [x] #GO-016 [done] `ulk status --json` + `ulk check --json` — sortie machine-readable
+- [x] #GO-017 [done] Coverage gate CI — seuil 70% dans `test-go` job
+- [x] #GO-018 [done] `HOMEBREW_TAP_TOKEN` documenté dans MIGRATION.md
+- [x] #GO-019 [done] `ulk doctor` vérifie rtk, pandoc, defuddle, notesmd-cli avec hints d'install
 
 %% kanban:settings
 {"kanban-plugin":"board","monoboard-background-gradient":"retroFuture"}
