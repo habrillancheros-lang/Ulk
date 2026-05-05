@@ -154,7 +154,7 @@ var All = []Installable{
 	&ExternalModule{
 		base:    base{key: "kami", flag: "--with-kami-skill", label: "kami", description: "documents pro (One-Pager, Long Doc, Slides…) via npx skills"},
 		dep:     "npx",
-		runCmd:  []string{"npx", "skills", "add", "tw96/kami", "-a", "claude-code", "-g", "-y"},
+		runCmd:  []string{"npx", "skills", "add", "tw93/kami", "-a", "claude-code", "-g", "-y"},
 		message: "npx requis : brew install node",
 	},
 	&ExternalModule{
