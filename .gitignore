@@ -126,3 +126,6 @@ site/.ulk-reports/
 
 # Accountability journal + rapports ulk (local only, gitignored par protocole)
 .ulk-reports/
+
+# Binaires compilés (build artifacts)
+bin/
