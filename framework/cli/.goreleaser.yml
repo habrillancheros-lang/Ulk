@@ -38,7 +38,7 @@ brews:
     homepage: "https://ulk.regrets.app"
     description: "ulk — AI-assisted development toolkit (85 agents for Claude Code)"
     license: "MIT"
-    skip_upload: true  # TODO: réactiver auto quand HOMEBREW_TAP_TOKEN est configuré
+    skip_upload: auto  # skip pre-releases (rc, beta) automatically
     install: |
       bin.install "ulk"
     test: |
