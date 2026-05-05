@@ -14,6 +14,7 @@ extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
   - _shared/routines-protocol.md
+caveman: true
 managed-agents:
   model: claude-sonnet-4-6
   environment: ulk-ci

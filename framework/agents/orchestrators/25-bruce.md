@@ -352,6 +352,41 @@ Prochaine étape : génération du todo.md (plan d'implémentation).
 Puis-je continuer ?
 ```
 
+#### Proposition faru (avant génération du todo)
+
+Avant de lancer Shuri en mode todo, vérifier si faru est disponible et proposer le mode documentaire :
+
+```bash
+FARU_OK=$(command -v faru >/dev/null 2>&1 && echo "yes" || echo "no")
+DOC_MODE_SET=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null | wc -c)
+```
+
+Si `$FARU_OK = "yes"` ET `$DOC_MODE_SET = "0"` (pas encore défini) → poser la question via `AskUserQuestionTool` :
+
+```
+Quel mode de gestion des tâches préférez-vous ?
+
+  1. faru (recommandé) — kanban git-natif, une carte = un dossier.
+     Avantages : pas de fichier todo.md monolithique, archivage automatique,
+     specs longues dans docs/backlog/, board web live (localhost:3000).
+     → Activé via 'doc-mode: coexist' dans CLAUDE.md
+
+  2. Obsidian Kanban — fichier docs/todo.md unique.
+     Avantages : simple, compatible Obsidian, un seul fichier à lire.
+     → Mode par défaut si non choisi.
+
+Votre choix (1 ou 2) ?
+```
+
+**Si choix 1 (faru/coexist)** :
+```bash
+mkdir -p docs/backlog
+# Ajouter 'doc-mode: coexist' dans le frontmatter CLAUDE.md
+```
+→ Confirmer : `✅ Mode coexist activé — specs et epics dans docs/backlog/, tâches courtes dans docs/todo.md.`
+
+**Si choix 2 ou faru non installé** → continuer en mode obsidian sans modification.
+
 ---
 
 ## Mode Resume (Projet Existant)
