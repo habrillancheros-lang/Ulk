@@ -38,21 +38,4 @@ jobs:
           workdir: framework/cli
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  homebrew:
-    needs: goreleaser
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v6
-
-      - uses: goreleaser/goreleaser-homebrew-action@v1
-        with:
-          # Personal Access Token with write access to izo/homebrew-tap
-          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-          owner: izo
-          name: Ulk
-          tap: izo/homebrew-tap
-          formula_name: ulk
-          tag: ${{ needs.goreleaser.outputs.tag }}
-          goreleaser_config: framework/cli/.goreleaser.yml
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}

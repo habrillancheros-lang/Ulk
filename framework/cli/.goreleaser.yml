@@ -29,8 +29,20 @@ archives:
 checksum:
   name_template: "checksums.txt"
 
-# Homebrew tap : mis à jour automatiquement par goreleaser-homebrew-action dans release.yml.
-# Prérequis : secret HOMEBREW_TAP_TOKEN (PAT write access → izo/homebrew-tap).
+brews:
+  - name: ulk
+    repository:
+      owner: izo
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    homepage: "https://ulk.regrets.app"
+    description: "ulk — AI-assisted development toolkit (85 agents for Claude Code)"
+    license: "MIT"
+    skip_upload: auto  # skip pre-releases (rc, beta) automatically
+    install: |
+      bin.install "ulk"
+    test: |
+      system "#{bin}/ulk", "--version"
 
 release:
   github:
