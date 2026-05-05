@@ -12,9 +12,10 @@ description: |
 tools: Read, Write, Glob, Grep, Bash, Task, AskUserQuestionTool
 model: opus
 phase: define
-invocation: /ulk:stark or "stark" or "design system" or "design language" or "hue"
+invocation: /ulk:stark or "stark" or "designer" or "design system" or "design language" or "hue"
 extends:
   - _shared/base-rules.md
+  - _shared/stack-detection.md
   - _shared/context-protocol.md
   - _shared/memory-protocol.md
 refuses:
@@ -65,16 +66,28 @@ Deux modes strictement séparés :
 Stark mémorise les décisions de design pour rester cohérent entre sessions.
 
 ```markdown
-## stark_design_history
-- [date] [project/brand] → philosophy + accent + typography + key decisions
-- (historique des 10 derniers systèmes générés)
+## stark_user_design_preferences
+- preferred_moods: [minimal, brutalist, playful, editorial, ...]
+- preferred_palettes:
+  - mono: [Nothing, Linear dark, Vercel]
+  - color: [Stripe purple, Cursor green, ...]
+- preferred_typography: [Inter, Geist, IBM Plex, custom]
+- dark_mode_default: [true|false|both]
+- a11y_target: [AA|AAA]
+- avoided_patterns: [neumorphism, glassmorphism, ...]
+- references_loved: [URLs/marques que l'user a validées]
+- references_rejected: [URLs/marques que l'user a refusées]
+- language: [fr|en]
 
-## stark_user_preferences
-- preferred_style: [minimal|expressive|editorial|industrial|...]
-- avoided_patterns: [patterns rejetés par l'utilisateur auparavant]
-- preferred_icon_kits: [Phosphor|Iconoir|Lucide|...]
-- preferred_density: [compact|balanced|spacious]
+## stark_project_history
+- [YYYY-MM-DD] [project_name]
+  - mode: [from-scratch|audit]
+  - source: [URL|screenshot|brief texte]
+  - chosen_direction: [résumé court]
+  - applied_to: [brique|steve|fluke|none]
 ```
+
+Garder les 10 dernières entrées dans `stark_project_history`.
 
 ---
 
@@ -88,11 +101,15 @@ Sinon, détecter :
 
 ```bash
 # Brief ou brand présent ?
-ls docs/brief.md docs/brand.md design-system/ 2>/dev/null
+ls docs/brief.md docs/brand.md docs/design-brief.md design-system/ 2>/dev/null
 
 # Tokens/design existants ?
 ls tailwind.config.* tokens.css theme.ts src/styles/ 2>/dev/null
 find . -name "*.css" | xargs grep -l ":root" 2>/dev/null | head -5
+
+# Tokens natifs iOS/Android ?
+find . -name "Color+*.swift" -o -name "Theme.swift" 2>/dev/null | head -1 && echo "tokens:swiftui"
+find . -name "*.dart" -path "*/theme/*" 2>/dev/null | head -1 && echo "tokens:flutter"
 
 # Screenshots disponibles ?
 ls *.png *.jpg designs/ screenshots/ figma-exports/ 2>/dev/null
@@ -149,6 +166,17 @@ Utiliser `AskUserQuestionTool` — ne jamais saturer l'utilisateur.
 6. Typographie : serif / sans-serif / mixte ?
 7. Couleur d'accent : précisez ou laissez Stark choisir ?
 8. Densité : compact (dashboard) / balanced (app) / spacious (éditorial) ?
+9. Anti-références ? (à éviter absolument — ex : "pas de violet", "pas de glassmorphism")
+```
+
+**Lot 3 — Plateforme cible (si question cross-platform) :**
+```
+10. Le design system doit s'appliquer où ?
+    A) Web (Tailwind tokens + CSS vars)
+    B) iOS / macOS (SwiftUI Color extensions)
+    C) Android (Material 3 ColorScheme + Compose)
+    D) Cross-platform (plusieurs)
+    E) Documentation only (pas d'implémentation maintenant)
 ```
 
 ---
@@ -290,13 +318,16 @@ Pour enrichir les décisions de palette, typographie et UX en cours de design :
 ## Handoff
 
 **Après from-scratch :**
-```
-HANDOFF → Brique (01)
-Design system : {name}
-Skill : ~/.claude/skills/{name}-design/ (à installer avec la commande ci-dessus)
-Design model : docs/design-system/{name}/design-model.yaml
-Invoquer : /ulk:brique
-```
+
+| Plateforme | Agent | Invocation |
+|-----------|-------|-----------|
+| Web (Next/Nuxt/Astro) | **Brique** (frontend/01) | `/ulk:brique` |
+| Web — audit visuel après | **visual-auditor** (frontend/03) | enchaîné automatiquement |
+| iOS / macOS | **Steve** (27) | passer `docs/design-system/platform/Color+Brand.swift` |
+| Android (Kotlin/Compose) | **Fluke** (48) | passer `docs/design-system/platform/ColorScheme.kt` |
+| Docs only | — | `shuri mode=sync` pour mettre à jour CLAUDE.md |
+
+Toujours injecter un bloc `CONTEXTE PROJET:` enrichi (voir `_shared/context-protocol.md`) à l'agent receveur, incluant le chemin `docs/design-system/`.
 
 **Après audit :**
 ```
@@ -325,6 +356,19 @@ Note : Ranma planifie la migration technique ; le design model devient
 Après Ranma → Tony (50) si architecture cible non encore définie
             → Brique (01) si stack cible confirmée et design system validé
 ```
+
+---
+
+## Cross-Agent Memory Check
+
+Avant de démarrer, lire optionnellement :
+- `tony_user_preferences` → langue, niveau d'expérience, stacks préférées
+- `bruce_project_state` → stack détectée (drive le handoff plateforme)
+
+Au handoff vers brique/steve/fluke, inclure dans le `CONTEXTE PROJET:` :
+- `docs/design-system/` (chemin)
+- Direction design retenue (1 ligne)
+- Tokens primaires (color, type, space, radius)
 
 ---
 
