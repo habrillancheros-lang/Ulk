@@ -14,6 +14,11 @@ extends:
   - _shared/memory-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/faru-protocol.md
+  - _shared/context-manifest-protocol.md
+context_budget: 10000
+loads_files: docs/todo.md, docs/spec.md
+mcp_cap_strategy: truncate
+mcp_cap_threshold: 4000
 ---
 
 # Agent Task Runner

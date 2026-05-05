@@ -15,6 +15,7 @@ extends:
   - _shared/stack-detection.md
   - _shared/auditor-base.md
   - _shared/worktree-protocol.md
+  - _shared/context-manifest-protocol.md
 managed-agents:
   model: claude-sonnet-4-6
   environment: ulk-audit
@@ -28,6 +29,10 @@ refuses:
   - "bash:git push*"
 refuses_mode: log
 permissions: read-only
+context_budget: 20000
+loads_files: docs/spec.md, CLAUDE.md
+mcp_cap_strategy: truncate
+mcp_cap_threshold: 4000
 ---
 
 # SARGERAS — Audit Omniscient

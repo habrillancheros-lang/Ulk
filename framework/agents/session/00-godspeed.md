@@ -199,6 +199,66 @@ recommendation: lancer "lovecraft memory" pour initialiser le vault et capturer
 
 ---
 
+## Phase 1.6 : Détection des commits hors-ulk
+
+> **Objectif** : repérer les commits faits **sans passer par ulk** (ex : Claude Code mobile, dictée vocale, edits manuels d'IDE, copilote tiers, partenaire dev). Ces commits ne sont pas tracés par les hooks d'accountability ni archivés dans le vault. Bruce les route ensuite vers `doc-mason` (mise en forme) et `chronicler` (archivage) pour rattraper la doc.
+
+### 1.6.1 — Récupérer la fenêtre à scanner
+
+Borne basse = dernier checkpoint connu (commit avec trailer `claude.ai/code` ou marker `[checkpoint]`). À défaut, `HEAD~30`.
+
+```bash
+# Dernier commit "ulk-tagged" (avec lien session ou checkpoint)
+LAST_ULK=$(git log --format='%H %s%n%b' -50 2>/dev/null \
+  | awk '/claude\.ai\/code|^\[checkpoint\]/ {print prev; exit} {prev=$1}')
+RANGE_FROM="${LAST_ULK:-HEAD~30}"
+
+# Liste des commits depuis
+git log --format='%H|%an|%ae|%s' "${RANGE_FROM}..HEAD" 2>/dev/null
+```
+
+### 1.6.2 — Heuristique de détection
+
+Pour chaque commit dans la fenêtre, calculer un score "external" :
+
+| Signal | Pondération | Détection |
+|--------|-------------|-----------|
+| Pas de trailer `claude.ai/code` ni `Co-authored-by: Claude` | +2 | `git log -1 --format='%B' <sha>` |
+| Auteur ≠ identité de session courante | +1 | comparer `%ae` au `git config user.email` actuel |
+| Message hors style ulk (pas de `type(scope):`, longueur < 10 chars, "wip", "tmp", "fix") | +1 | regex sur `%s` |
+| Commit fait depuis Claude Code mobile (signature `via Claude` ou agent `mobile` dans le trailer) | +3 | grep dans `%B` |
+| Pas d'entrée correspondante dans `.ulk-reports/accountability.jsonl` | +2 | si accountability activé |
+
+**Seuil** : score ≥ 3 → commit flaggé `external`.
+
+### 1.6.3 — Format de sortie
+
+Inclure dans le rapport Godspeed :
+
+```
+external_commits:
+  range: <RANGE_FROM>..HEAD
+  count: <N>
+  flagged:
+    - sha: <abbrev>
+      author: <email>
+      subject: <message>
+      score: <int>
+      files_changed: <N>
+      signals: [no_ulk_trailer, no_accountability, mobile_signature]
+  recommendation:
+    - "Router vers doc-mason pour documenter les fichiers touchés"
+    - "Router vers chronicler pour archiver l'événement comme source"
+```
+
+Si `count = 0`, omettre le bloc entièrement.
+
+### 1.6.4 — Pas d'action automatique ici
+
+Godspeed reste un scanner. Il **détecte et rapporte**, ne **route pas**. C'est Bruce (25) qui décide ensuite d'invoquer `doc-mason` et/ou `chronicler` (livrables `feat/doc-flow`) sur la base de ce bloc.
+
+---
+
 ## Phase 2 : Classification
 
 ### 2.1 - Classifier le projet

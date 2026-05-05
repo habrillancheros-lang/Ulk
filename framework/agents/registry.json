@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-04",
+  "generated": "2026-05-05",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 86,
@@ -23,7 +23,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "bruce",
@@ -46,7 +52,21 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": 16000,
+      "loads_skills": [],
+      "loads_mcps": [
+        "linear",
+        "notion",
+        "figma"
+      ],
+      "loads_files": [
+        "docs/spec.md",
+        "docs/todo.md",
+        "CLAUDE.md"
+      ],
+      "mcp_cap_strategy": "summarize",
+      "mcp_cap_threshold": 4000
     },
     {
       "name": "lovecraft",
@@ -70,7 +90,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "mdr",
@@ -94,7 +120,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "project-decomposer",
@@ -117,7 +149,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "tony",
@@ -140,7 +178,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "agamotto",
@@ -177,7 +221,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "friday",
@@ -201,7 +251,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "marketing-maestro",
@@ -225,7 +281,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "obsidian-vault",
@@ -248,7 +310,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "shuri",
@@ -272,7 +340,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "strange",
@@ -297,7 +371,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "a11y-auditor",
@@ -321,7 +401,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "agathe",
@@ -346,7 +432,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "alex",
@@ -371,7 +463,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "amiral",
@@ -396,7 +494,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "astride",
@@ -416,7 +520,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "claude-md-optimizer",
@@ -440,7 +550,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "code-graph",
@@ -460,7 +576,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "cutkiller",
@@ -483,7 +605,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "ed209",
@@ -506,7 +634,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "frodo",
@@ -530,7 +664,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "killbill",
@@ -554,7 +694,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "perf-auditor",
@@ -578,7 +724,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "picsou",
@@ -602,7 +754,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "sargeras",
@@ -625,7 +783,16 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": 20000,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [
+        "docs/spec.md",
+        "CLAUDE.md"
+      ],
+      "mcp_cap_strategy": "truncate",
+      "mcp_cap_threshold": 4000
     },
     {
       "name": "seo-auditor",
@@ -658,7 +825,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "tools-checker",
@@ -676,7 +849,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "vision",
@@ -700,7 +879,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "2b3",
@@ -723,7 +908,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "context-audit",
@@ -744,7 +935,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "gandalf",
@@ -763,7 +960,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "godspeed",
@@ -783,7 +986,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "jean-claude",
@@ -804,7 +1013,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "robocop",
@@ -830,7 +1045,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "rodin",
@@ -850,7 +1071,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "sensei",
@@ -873,7 +1100,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "task-runner",
@@ -898,7 +1131,16 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": 10000,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [
+        "docs/todo.md",
+        "docs/spec.md"
+      ],
+      "mcp_cap_strategy": "truncate",
+      "mcp_cap_threshold": 4000
     },
     {
       "name": "xavier",
@@ -919,7 +1161,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "fluke",
@@ -943,7 +1191,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "happy",
@@ -967,7 +1221,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "steve",
@@ -991,7 +1251,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "bifrost",
@@ -1014,7 +1280,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "brigitte",
@@ -1038,7 +1310,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "analyze-astro",
@@ -1062,7 +1340,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "analyze-next",
@@ -1086,7 +1370,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "analyze-nuxt",
@@ -1110,7 +1400,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "analyze-spip",
@@ -1134,7 +1430,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "analyze-swiftui",
@@ -1158,7 +1460,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "deploy-aws",
@@ -1181,7 +1489,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "deploy-cloudflare",
@@ -1204,7 +1518,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "deploy-docker",
@@ -1227,7 +1547,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "deploy-fly",
@@ -1250,7 +1576,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "deploy-netlify",
@@ -1273,7 +1605,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "deploy-vercel",
@@ -1296,7 +1634,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "ci-guard",
@@ -1318,7 +1662,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "routine",
@@ -1341,7 +1691,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "test-e2e",
@@ -1365,7 +1721,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "test-unit",
@@ -1389,7 +1751,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "backoffice-auditor",
@@ -1414,7 +1782,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "brique",
@@ -1445,7 +1819,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "frontend-orchestrateur",
@@ -1464,7 +1844,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "frontend-qa",
@@ -1497,7 +1883,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "pencil-generator",
@@ -1521,7 +1913,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "ranma",
@@ -1546,7 +1944,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "shadcn-migrator",
@@ -1574,7 +1978,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "stark",
@@ -1597,7 +2007,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "svg-analyzer",
@@ -1621,7 +2037,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "visual-auditor",
@@ -1644,7 +2066,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "audit-vps",
@@ -1667,7 +2095,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "backups-vps",
@@ -1690,7 +2124,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "cicd-vps",
@@ -1713,7 +2153,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "cleanup-vps",
@@ -1736,7 +2182,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "compliance-vps",
@@ -1759,7 +2211,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "couts-ressources-vps",
@@ -1782,7 +2240,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "deploiement-vps",
@@ -1805,7 +2269,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "docker-vps",
@@ -1828,7 +2298,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "documentation-vps",
@@ -1851,7 +2327,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "environnements-vps",
@@ -1874,7 +2356,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "incidents-vps",
@@ -1897,7 +2385,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "installateur-vps",
@@ -1920,7 +2414,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "migration-vps",
@@ -1943,7 +2443,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "monitoring-vps",
@@ -1966,7 +2472,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "orchestrateur-vps",
@@ -1990,7 +2502,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "reseau-vps",
@@ -2013,7 +2531,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     },
     {
       "name": "securite-vps",
@@ -2036,7 +2560,13 @@
       "inputs": null,
       "outputs": null,
       "stack": null,
-      "cost": null
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null
     }
   ]
 }
