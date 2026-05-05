@@ -102,13 +102,29 @@ func runDoctor(cmd *cobra.Command, _ []string) error {
 		})
 	}
 
-	// Prerequisites
+	// Core prerequisites
 	for _, name := range []string{"node", "claude"} {
 		v := cmdOutput(name, "--version")
 		checks = append(checks, checkFn{
 			label: name + " present",
 			ok:    v != "",
 			hint:  "install " + name,
+		})
+	}
+
+	// Required CLIs from cli-registry.json
+	requiredCLIs := []struct{ cmd, hint string }{
+		{"rtk", "brew install rtk  OR  curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/master/install.sh | sh"},
+		{"pandoc", "brew install pandoc"},
+		{"defuddle", "npm install -g defuddle"},
+		{"notesmd-cli", "brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli"},
+	}
+	for _, r := range requiredCLIs {
+		name, hint := r.cmd, r.hint
+		checks = append(checks, checkFn{
+			label: name + " (required CLI)",
+			ok:    cmdOutput(name, "--version") != "",
+			hint:  hint,
 		})
 	}
 

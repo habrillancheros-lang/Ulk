@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -14,6 +15,7 @@ import (
 )
 
 func init() {
+	statusCmd.Flags().Bool("json", false, "Output as JSON")
 	rootCmd.AddCommand(statusCmd)
 	rootCmd.AddCommand(verifyCmd)
 	rootCmd.AddCommand(checkCmd)
@@ -27,24 +29,42 @@ var statusCmd = &cobra.Command{
 	RunE:  runStatus,
 }
 
-func runStatus(_ *cobra.Command, _ []string) error {
+func runStatus(cmd *cobra.Command, _ []string) error {
+	jsonOut, _ := cmd.Flags().GetBool("json")
+
 	state, err := installer.Load()
 	if err != nil {
+		if jsonOut {
+			fmt.Println(`{"installed":false}`)
+			return nil
+		}
 		fmt.Println("ulk is not installed. Run `ulk install` to get started.")
 		return nil
 	}
 
 	claudeDir, _ := resolveClaudeDir()
-
-	// Counts
 	nCmds, _ := countFiles(filepath.Join(claudeDir, "commands", "ulk"), ".md")
 	nAgents := countGlob(filepath.Join(claudeDir, "agents"), "ulk-*.md")
 	nSkills := countSkills(claudeDir)
+
+	if jsonOut {
+		out := map[string]any{
+			"installed": true,
+			"version":   state.Version,
+			"commands":  nCmds,
+			"agents":    nAgents,
+			"skills":    nSkills,
+			"modules":   state.Modules,
+		}
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		return enc.Encode(out)
+	}
+
 	fmt.Printf("  Commands : %d\n", nCmds)
 	fmt.Printf("  Subagents: %d\n", nAgents)
 	fmt.Printf("  Skills   : %d\n", nSkills)
 	fmt.Println()
-
 	fmt.Print(tui.RenderModuleTable(state))
 	return nil
 }
@@ -138,6 +158,7 @@ var checkCmd = &cobra.Command{
 func init() {
 	checkCmd.Flags().Bool("impact", false, "Show which agents are degraded by missing CLIs")
 	checkCmd.Flags().String("source", "", "Override source directory (for --impact)")
+	checkCmd.Flags().Bool("json", false, "Output as JSON")
 }
 
 // keyTools lists the CLIs shown by `ulk check` in priority order.
@@ -160,12 +181,18 @@ var keyTools = []struct {
 	{"ollama", "Ollama LLM"},
 }
 
+type checkToolResult struct {
+	Name  string `json:"name"`
+	Path  string `json:"path,omitempty"`
+	Found bool   `json:"found"`
+}
+
 func runCheck(cmd *cobra.Command, _ []string) error {
 	claudeDir, _ := resolveClaudeDir()
 	showImpact, _ := cmd.Flags().GetBool("impact")
+	jsonOut, _ := cmd.Flags().GetBool("json")
 	sourceOverride, _ := cmd.Flags().GetString("source")
 
-	// Optional: load registry once for --impact
 	var reg *registry.CLIRegistry
 	if showImpact {
 		sourceDir, err := resolveSourceDir(sourceOverride)
@@ -175,14 +202,36 @@ func runCheck(cmd *cobra.Command, _ []string) error {
 		}
 	}
 
-	fmt.Println("CLI Tools:")
-	fmt.Println()
+	var results []checkToolResult
 	found, total := 0, 0
 	for _, t := range keyTools {
 		total++
-		if path, err := exec.LookPath(t.name); err == nil {
-			fmt.Printf("  ✓  %-14s %s\n", t.name, path)
+		r := checkToolResult{Name: t.name}
+		if p, err := exec.LookPath(t.name); err == nil {
+			r.Found = true
+			r.Path = p
 			found++
+		}
+		results = append(results, r)
+	}
+
+	if jsonOut {
+		out := map[string]any{
+			"found": found,
+			"total": total,
+			"tools": results,
+		}
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		return enc.Encode(out)
+	}
+
+	fmt.Println("CLI Tools:")
+	fmt.Println()
+	for i, t := range keyTools {
+		r := results[i]
+		if r.Found {
+			fmt.Printf("  ✓  %-14s %s\n", t.name, r.Path)
 		} else {
 			line := fmt.Sprintf("  ○  %-14s %s — not found", t.name, t.hint)
 			if reg != nil {
@@ -196,12 +245,10 @@ func runCheck(cmd *cobra.Command, _ []string) error {
 	}
 	fmt.Printf("\n%d/%d tools found\n", found, total)
 
-	// --impact: show registry tools not covered by keyTools
 	if reg != nil {
 		printRegistryImpact(reg)
 	}
 
-	// Installed skills
 	fmt.Println()
 	fmt.Println("Installed skills:")
 	fmt.Println()
