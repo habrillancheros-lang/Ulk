@@ -76,22 +76,28 @@ brew install Arthur-Ficial/tap/apfel         # LLM local Apple Intelligence
 
 Mise à jour : `git pull && ./install.sh` — Désinstallation : `./install.sh --uninstall`
 
-## CLI Go (v5+)
+## CLI Go (v5)
 
-À partir de v5, ulk est distribué comme un binaire Go unique (`ulk`) qui remplace progressivement `install.sh`. Le bash reste en wrapper de compatibilité.
+Binaire Go unique distribué via Homebrew. `install.sh` reste un wrapper de compatibilité.
 
 ```bash
-ulk install [--with-*]    # installation avec TUI wizard au premier run
-ulk update [--check]      # diff checksums + rollback auto sur erreur
-ulk uninstall [--module]  # désinstalle un module ou tout (--all)
-ulk status                # modules ✓/○ + version
-ulk verify                # chemins + prérequis + LLM locaux
-ulk check                 # CLIs + skills installés
+ulk install [--with-*]        # TUI wizard au premier run — 43 modules typés
+ulk update [--check]          # diff SHA256 checksums, rollback auto sur erreur
+ulk rollback                  # restaure le backup précédent (~/.ulk/backups/)
+ulk status [--json]           # modules ✓/○ + version
+ulk verify                    # chemins + prérequis + LLM locaux
+ulk check [--impact] [--json] # CLIs + skills installés
+ulk doctor [--fix]            # diagnostic + auto-fix (state, schema, prérequis)
+ulk migrate                   # migration state.json v0→v1
+ulk self-update [--check]     # mise à jour binaire avec vérification SHA256
+ulk install-deps              # installer les CLIs manquants (sélecteur interactif)
+ulk ma <agent> "<prompt>"     # Managed Agents — session cloud SSE
+ulk completion bash|zsh|fish  # autocomplétion shell
 ```
 
-État persistant dans `~/.ulk/state.json` (écriture atomique). Backup/rollback automatique. 14 modules opt-in (Figma, Swift, Flutter, VPS, Agent Teams…).
+État persistant dans `~/.ulk/state.json` (écriture atomique, SchemaVersion 1). Backup/rollback automatique dans `~/.ulk/backups/`. 43 modules typés (Skill, Hook, Config, MCP, External, Bundle).
 
-Architecture, flux et build local : **[docs/guides/cli-go.md](docs/guides/cli-go.md)**
+Présentation des écrans : **[docs/installateur-go-ecrans.md](docs/installateur-go-ecrans.md)**
 
 ## Par où commencer
 
