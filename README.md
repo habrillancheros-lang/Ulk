@@ -17,7 +17,9 @@ Comme son ancêtre qui accompagnait les drakkars à travers les mers nordiques, 
 ## Installation
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/izo/ulk/main/install-remote.sh | bash
+# Homebrew (recommandé)
+brew install izo/tap/ulk
+ulk install
 ```
 
 Ou depuis le dépôt cloné :
