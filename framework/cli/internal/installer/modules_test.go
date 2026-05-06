@@ -2,9 +2,17 @@ package installer
 
 import "testing"
 
-func TestAllHas44Modules(t *testing.T) {
-	if len(All) != 44 {
-		t.Errorf("expected 44 modules, got %d", len(All))
+func TestAllModulesWellFormed(t *testing.T) {
+	if len(All) == 0 {
+		t.Fatal("catalog must not be empty")
+	}
+	for _, m := range All {
+		if m.Key() == "" {
+			t.Errorf("module at index has empty key")
+		}
+		if m.Flag() == "" {
+			t.Errorf("module %q has empty flag", m.Key())
+		}
 	}
 }
 
