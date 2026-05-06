@@ -12,7 +12,8 @@ merged: 2026-04-29 # fusion docs/todo.md + docs/08-todos/todo.md — ULK-241..24
 
 - [x] 🟠 **[ULK-213]** Benchmarker `code-review-graph` — verdict ADOPT-CONDITIONAL : −8.2× moyen (−49× cas optimal monorepo), MCP-native, Python 3.10+ requis, bugs actifs. Spike : `docs/09-research/spike-code-review-graph.md` <!--done:2026-04-30-->
 - [x] **[ULK-222]** Investiguer [`blader/humanizer`](https://github.com/blader/humanizer) — humaniser code/texte (à creuser). Verdict ADOPT : skill SKILL.md sans prérequis, 6.6k stars, 24 patterns AI writing, v2.5.0. Spike : `docs/09-research/spike-humanizer.md` <!--done:2026-04-30-->
-- [ ] **[ULK-278]** Investiguer [`wevm/curl.md`](https://github.com/wevm/curl.md) — convertit des sites web en Markdown optimisé pour LLMs (réduction tokens) ; CLI `curl` + SDK + interface browser ; complémentaire à `defuddle` (même niche, angles différents — évaluer overlap et cas d'usage distincts) #token-efficiency #cli #effort-S
+- [ ] **[ULK-278]** Investiguer [`wevm/curl.md`](https://github.com/wevm/curl.md)
+- [ ] **[ULK-279]** Investiguer [`getskillify.dev`](https://getskillify.dev) — outil browser statique qui génère un `SKILL.md` complet (frontmatter + patterns + pitfalls) depuis une URL via Jina AI + provider API key in-browser ; aucun backend, aucun log ; synergie directe avec le pipeline skill authoring ulk (peut accélérer la création des 85+ skills communautaires) #skills #authoring #effort-S — convertit des sites web en Markdown optimisé pour LLMs (réduction tokens) ; CLI `curl` + SDK + interface browser ; complémentaire à `defuddle` (même niche, angles différents — évaluer overlap et cas d'usage distincts) #token-efficiency #cli #effort-S
 
 ### Browser automation
 
