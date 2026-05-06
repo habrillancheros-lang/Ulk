@@ -1584,7 +1584,8 @@
       "command": "shot-scraper",
       "check": "shot-scraper --version",
       "install": {
-        "global": "pip install shot-scraper && shot-scraper install",
+        "macos": "pip install shot-scraper && shot-scraper install",
+        "linux": "pip install shot-scraper && shot-scraper install",
         "note": "CLI Python/Playwright pour screenshots headless, JS execution, arbre d'accessibilité. Remplace mcp__chrome-devtools__* pour tous les agents ulk depuis 2026-05-06. Télécharge Chromium via Playwright (shot-scraper install). Source : https://github.com/simonw/shot-scraper (Simon Willison, MIT). Protocole : framework/agents/_shared/shot-scraper-protocol.md."
       },
       "replaces_mcp": "chrome-devtools-mcp",
