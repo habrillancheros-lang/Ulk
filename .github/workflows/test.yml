@@ -89,7 +89,8 @@ jobs:
           cache-dependency-path: framework/cli/go.sum
 
       - name: Build ulk binary
-        run: go build -o bin/ulk ./framework/cli
+        working-directory: framework/cli
+        run: go build -o ../../bin/ulk .
 
       - name: Cache bats-core
         uses: actions/cache@v5
