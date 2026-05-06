@@ -58,6 +58,7 @@ type installFlags struct {
 	dryRun    bool
 	noTUI     bool
 	auditOnly bool
+	wizard    bool
 	profile   string
 	source    string // override source dir
 }
@@ -111,6 +112,7 @@ func init() {
 	f.Bool("with-mobile-clis", false, "Install mobile CLIs (fastlane, expo, eas-cli…)")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
+	f.Bool("wizard", false, "Force interactive wizard even on reinstall")
 	f.Bool("audit-only", false, "Report what would change, write JSON to .ulk-reports/, no install")
 	f.String("profile", "full", "Skill profile: web|ios|mobile|full")
 	f.String("source", "", "Override source directory (default: auto-detect)")
@@ -141,7 +143,7 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 	applyProfile(flags.profile, state)
 
 	// Launch interactive wizard on first run unless --no-tui or --dry-run
-	if isFirstRun && !flags.noTUI && !flags.dryRun {
+	if (isFirstRun || flags.wizard) && !flags.noTUI && !flags.dryRun {
 		tui.PrintSplash(state.Version, len(installer.All))
 		result, err := tui.RunWizard(state.Modules)
 		if err != nil {
@@ -280,6 +282,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-mobile-clis", &flags.withMobileCLIs)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
+	boolFlag("wizard", &flags.wizard)
 	boolFlag("audit-only", &flags.auditOnly)
 	if err != nil {
 		return flags, err

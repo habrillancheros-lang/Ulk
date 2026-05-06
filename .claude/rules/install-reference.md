@@ -45,6 +45,7 @@ paths:
 ./install.sh --with-devops-clis          # + bundle devops (terraform · ansible · pulumi · act)
 ./install.sh --with-mobile-clis          # + bundle mobile (xcrun · bundler · fastlane · expo · eas-cli)
 ./install.sh --dry-run                    # Simuler sans modifier
+./install.sh --wizard                     # Forcer le wizard interactif même sur reinstall
 ```
 
 ## CLIs requises en base
