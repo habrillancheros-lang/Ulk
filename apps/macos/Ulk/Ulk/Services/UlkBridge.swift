@@ -72,6 +72,7 @@ actor UlkBridge {
         }
 
         snap.skillsInstalled = scanSkills(claudeHome: claudeHome)
+        snap.mcpsConfigured = await listMCPs()
         snap.lastChecked = Date()
         return snap
     }
@@ -119,6 +120,128 @@ actor UlkBridge {
     /// Streaming `ulk doctor` (text output). Use `doctorReport()` for typed access.
     func doctor() -> AsyncThrowingStream<String, Error> {
         stream(args: ["doctor"])
+    }
+
+    // MARK: - MCP servers (claude CLI)
+
+    /// `claude mcp list` parses the human output of the official Claude CLI.
+    /// Each non-empty line is a server entry: "<name>: <command-or-url>".
+    /// Returns an empty list if `claude` is not installed or no MCPs configured.
+    func listMCPs() async -> [InstalledMCP] {
+        guard let claude = claudeBinary() else { return [] }
+        let proc = Process()
+        proc.executableURL = URL(fileURLWithPath: claude)
+        proc.arguments = ["mcp", "list"]
+        let out = Pipe()
+        proc.standardOutput = out
+        proc.standardError = Pipe()
+        do { try proc.run() } catch { return [] }
+        proc.waitUntilExit()
+        guard proc.terminationStatus == 0,
+              let raw = String(data: out.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8)
+        else { return [] }
+
+        var servers: [InstalledMCP] = []
+        for line in raw.split(whereSeparator: \.isNewline) {
+            let s = String(line).trimmingCharacters(in: .whitespaces)
+            guard !s.isEmpty, !s.hasPrefix("Configured MCP"), !s.hasPrefix("No MCP") else { continue }
+            let parts = s.split(separator: ":", maxSplits: 1)
+            let name = String(parts[0]).trimmingCharacters(in: .whitespaces)
+            let detail = parts.count > 1 ? String(parts[1]).trimmingCharacters(in: .whitespaces) : ""
+            servers.append(InstalledMCP(
+                name: name,
+                scope: "user",
+                transport: detail.hasPrefix("http") ? "http" : "stdio",
+                enabled: true
+            ))
+        }
+        return servers
+    }
+
+    /// `claude mcp remove <name> --scope user`. Returns true on success.
+    func removeMCP(named name: String) async throws {
+        guard let claude = claudeBinary() else {
+            throw BridgeError.binaryNotFound
+        }
+        let proc = Process()
+        proc.executableURL = URL(fileURLWithPath: claude)
+        proc.arguments = ["mcp", "remove", name, "--scope", "user"]
+        let err = Pipe()
+        proc.standardOutput = Pipe()
+        proc.standardError = err
+        try proc.run()
+        proc.waitUntilExit()
+        if proc.terminationStatus != 0 {
+            let stderr = String(data: err.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            throw BridgeError.nonZeroExit(code: proc.terminationStatus, stderr: stderr)
+        }
+    }
+
+    // MARK: - CLI install (homebrew / npm / pip dispatch)
+
+    /// Installs a CLI via the appropriate package manager based on a hint
+    /// (e.g. "brew install rtk" → spawns brew). Streams package manager logs.
+    func installCLI(command: String) -> AsyncThrowingStream<String, Error> {
+        AsyncThrowingStream { continuation in
+            let parts = command.split(separator: " ").map(String.init)
+            guard let head = parts.first,
+                  let exe = self.whichBinary(head)
+            else {
+                continuation.finish(throwing: BridgeError.binaryNotFound)
+                return
+            }
+            let args = Array(parts.dropFirst())
+            Task.detached {
+                let proc = Process()
+                proc.executableURL = URL(fileURLWithPath: exe)
+                proc.arguments = args
+                let pipe = Pipe()
+                proc.standardOutput = pipe
+                proc.standardError = pipe
+                pipe.fileHandleForReading.readabilityHandler = { handle in
+                    guard let text = String(data: handle.availableData, encoding: .utf8),
+                          !text.isEmpty else { return }
+                    text.split(whereSeparator: \.isNewline).forEach {
+                        continuation.yield(String($0))
+                    }
+                }
+                do {
+                    try proc.run()
+                    proc.waitUntilExit()
+                    pipe.fileHandleForReading.readabilityHandler = nil
+                    if proc.terminationStatus == 0 {
+                        continuation.finish()
+                    } else {
+                        continuation.finish(throwing: BridgeError.nonZeroExit(
+                            code: proc.terminationStatus, stderr: ""))
+                    }
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+        }
+    }
+
+    private nonisolated func claudeBinary() -> String? {
+        let candidates = [
+            "/usr/local/bin/claude",
+            "/opt/homebrew/bin/claude",
+            NSString(string: "~/.claude/local/bin/claude").expandingTildeInPath,
+        ]
+        for path in candidates where FileManager.default.isExecutableFile(atPath: path) {
+            return path
+        }
+        return which("claude")
+    }
+
+    private nonisolated func whichBinary(_ name: String) -> String? {
+        if FileManager.default.isExecutableFile(atPath: "/opt/homebrew/bin/\(name)") {
+            return "/opt/homebrew/bin/\(name)"
+        }
+        if FileManager.default.isExecutableFile(atPath: "/usr/local/bin/\(name)") {
+            return "/usr/local/bin/\(name)"
+        }
+        return which(name)
     }
 
     // MARK: - Filesystem actions (no CLI needed)

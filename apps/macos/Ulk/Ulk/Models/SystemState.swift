@@ -34,7 +34,37 @@ final class SystemState: ObservableObject {
     func removeSkill(_ skill: InstalledSkill) async throws -> Bool {
         let removed = try await bridge.removeSkill(named: skill.name)
         await refresh()
+        if removed {
+            await AppNotifications.notify(
+                title: "Skill removed",
+                body: "\(skill.name) was deleted from ~/.claude/skills/."
+            )
+        }
         return removed
+    }
+
+    /// Removes an MCP server via `claude mcp remove`.
+    func removeMCP(_ mcp: InstalledMCP) async throws {
+        try await bridge.removeMCP(named: mcp.name)
+        await refresh()
+        await AppNotifications.notify(
+            title: "MCP server removed",
+            body: "\(mcp.name) was removed from your Claude config."
+        )
+    }
+
+    /// Installs a CLI tool via its registered package-manager command.
+    /// Streams logs back via the closure so callers can show them.
+    func installCLI(named name: String, command: String,
+                    onLog: @escaping (String) -> Void) async throws {
+        for try await line in await bridge.installCLI(command: command) {
+            onLog(line)
+        }
+        await refresh()
+        await AppNotifications.notify(
+            title: "CLI installed",
+            body: "\(name) is now available."
+        )
     }
 }
 
