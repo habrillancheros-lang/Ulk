@@ -7,7 +7,7 @@ assigned: izo
 created: 2026-05-06
 edited: 2026-05-06
 source: conversation 2026-05-06 (demande utilisateur)
-related: framework/cli/, install.sh, framework/agents/_shared/managed-agents-protocol.md
+related: framework/cli/, install.sh, framework/agents/_shared/managed-agents-protocol.md, framework/cli/cmd/json_contract_test.go
 description: App SwiftUI macOS qui fournit (1) un installateur GUI au premier lancement et (2) un dashboard quatre-onglets pour gérer skills, MCPs, CLIs et settings. Bridge sur le CLI Go ulk via Process. Auto-update via Sparkle.
 ---
 
@@ -97,19 +97,28 @@ Sources de vérité **lues** par `RegistryLoader` (zero duplication) :
 
 ## Roadmap
 
-### v0.1 — squelette (cette branche)
+### v0.1 — squelette ✅ mergée (PR #143, 2026-05-06)
 - [x] Carte spec
 - [x] Branche `claude/macos-ulk-companion-app-BCKPe`
-- [ ] Squelette `apps/macos/Ulk/` (Xcode project + sources Swift compilables)
-- [ ] `UlkBridge` skeleton (install/status, sans parsing complet)
-- [ ] Welcome + Options + InstallProgress scenes (UI seule, exec réelle)
-- [ ] Dashboard 4 tabs (UI seule, données mockées via fallback)
-- [ ] README build/sign/notarize
-- [ ] PR draft
+- [x] Squelette `apps/macos/Ulk/` (Package.swift + sources Swift compilables)
+- [x] `UlkBridge` skeleton (install/status streaming, sans parsing complet)
+- [x] Welcome + Options + InstallProgress scenes (UI + exec réelle)
+- [x] Dashboard 4 tabs (UI seule, scan filesystem)
+- [x] README build/sign/notarize
+- [x] PR draft
 
-### v0.2 — wiring complet
-- Parsing JSON `ulk status --json`, `ulk doctor --json` (à ajouter côté CLI Go si manque)
-- Toggle skills/MCPs/CLIs réels avec confirmation + dry-run
+### v0.2 — Xcode + parsing JSON typé + premier toggle (cette branche)
+- [x] **Projet Xcode** via XcodeGen (`project.yml`, généré, gitignored)
+- [x] **Contrat JSON Go ↔ Swift** : 3 tests Go (`json_contract_test.go`) verrouillent le shape de `ulk status/doctor/check --json` ; modèles Swift miroir (`UlkReports.swift`)
+- [x] **UlkBridge typé** : `status() → StatusReport`, `doctorReport() → DoctorReport`, `check() → CheckReport` (parsing JSON, plus de regex)
+- [x] **SystemSnapshot** consomme directement `StatusReport` (modules, version, installed)
+- [x] **1er toggle fonctionnel** : suppression skill community/opt-in via FileManager + alert SwiftUI de confirmation
+- [x] **CI macOS-app.yml** : 2 jobs (SPM build/test + XcodeGen+xcodebuild)
+- [x] **Tests Swift** : 5 tests `UlkReportsTests` (shapes installed/non-installed, doctor sain/avec issues, check found/missing)
+
+### v0.2.1 — toggles complets (suite)
+- Toggle MCPs : `claude mcp add/remove` via UlkBridge
+- Toggle CLIs required : `ulk install-deps --only <tool>`
 - Recherche globale (cmd+F) avec highlight
 - Notifications natives macOS sur fin d'install/update
 
@@ -143,3 +152,5 @@ Sources de vérité **lues** par `RegistryLoader` (zero duplication) :
 ## Changelog
 
 - 2026-05-06 · scaffold · création carte + branche + squelette SwiftUI v0.1
+- 2026-05-06 · v0.1 mergée (PR #143)
+- 2026-05-06 · v0.2 · XcodeGen + contrat JSON typé Go↔Swift + 1er toggle fonctionnel (skill remove)

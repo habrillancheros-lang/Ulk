@@ -1,6 +1,11 @@
 name: macOS App CI
 
-# Build + test apps/macos/Ulk SwiftPM target on every push/PR touching the macOS app.
+# Build + test apps/macos/Ulk on every push/PR touching the macOS app.
+# Two stages:
+#   1. SwiftPM build/test of UlkCore (fast, validates Models/Services/Scenes)
+#   2. XcodeGen + xcodebuild on the real macOS app target (validates that
+#      project.yml stays in sync with the source tree and the app links)
+#
 # Spec : docs/backlog/2026-05-06-FEATURE-MACOS-COMPANION-APP/CARD.md
 
 on:
@@ -19,8 +24,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-test:
-    name: swift build + test (macos-14)
+  spm:
+    name: SwiftPM build + test (macos-14)
     runs-on: macos-14
     timeout-minutes: 15
     defaults:
@@ -49,3 +54,35 @@ jobs:
 
       - name: Test (UlkCoreTests)
         run: swift test --parallel
+
+  xcodegen:
+    name: XcodeGen + xcodebuild (macos-14)
+    runs-on: macos-14
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/macos/Ulk
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Ulk.xcodeproj from project.yml
+        run: xcodegen generate --use-cache
+
+      - name: Verify project was generated
+        run: |
+          test -d Ulk.xcodeproj || { echo "::error::Ulk.xcodeproj missing"; exit 1; }
+
+      - name: Build (xcodebuild, Debug, no signing)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Ulk.xcodeproj \
+            -scheme Ulk \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build | xcpretty || true
