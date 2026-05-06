@@ -1,0 +1,156 @@
+name: macOS App Release
+
+# Triggered by pushing a `macos-v*` tag (e.g. macos-v0.3.0). Builds, signs,
+# notarizes and publishes Ulk.app as a DMG, attached to a GitHub Release.
+# The matching appcast.xml entry is generated and uploaded as a release asset
+# (Sparkle reads from https://github.com/izo/Ulk/releases/latest/download/appcast.xml
+# OR from https://ulk.regrets.app/appcast.xml — see Info.plist SUFeedURL).
+#
+# Required GitHub repository secrets:
+#   APPLE_TEAM_ID                        10-char team ID (e.g. ABCD123456)
+#   APPLE_SIGNING_IDENTITY               Exact name from `security find-identity`
+#                                        (e.g. "Developer ID Application: Mathieu Drouet (ABCD123456)")
+#   APPLE_CERTIFICATE_BASE64             base64 of the .p12 signing cert export
+#   APPLE_CERTIFICATE_PASSWORD           password for the .p12
+#   APPLE_NOTARY_APPLE_ID                Apple ID email for notarytool
+#   APPLE_NOTARY_APP_SPECIFIC_PASSWORD   app-specific password (appleid.apple.com)
+#   SPARKLE_PRIVATE_KEY                  base64 of the EdDSA private key file
+#
+# To cut a release locally:
+#   git tag macos-v0.3.0 && git push origin macos-v0.3.0
+
+on:
+  push:
+    tags:
+      - 'macos-v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (without leading v, e.g. 0.3.0)'
+        required: true
+
+permissions:
+  contents: write   # publish releases
+
+concurrency:
+  group: macos-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, sign, notarize, publish (macos-14)
+    runs-on: macos-14
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apps/macos/Ulk
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: version
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#macos-v}"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=macos-v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Releasing version=$VERSION"
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+
+      - name: Install build tools
+        run: |
+          brew install xcodegen create-dmg
+          brew install --cask xcpretty || true
+
+      - name: Import signing certificate
+        env:
+          CERT_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ulk-temporary-keychain-pwd
+        run: |
+          [ -n "$CERT_BASE64" ] || { echo "::error::APPLE_CERTIFICATE_BASE64 secret missing"; exit 1; }
+          CERT_PATH="$RUNNER_TEMP/cert.p12"
+          KC_PATH="$RUNNER_TEMP/build.keychain-db"
+          echo "$CERT_BASE64" | base64 --decode > "$CERT_PATH"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KC_PATH"
+          security set-keychain-settings -lut 21600 "$KC_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KC_PATH"
+          security import "$CERT_PATH" -P "$CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KC_PATH"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KC_PATH"
+          security list-keychains -d user -s "$KC_PATH" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v -p codesigning "$KC_PATH"
+
+      - name: Store notary credentials
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_NOTARY_APPLE_ID: ${{ secrets.APPLE_NOTARY_APPLE_ID }}
+          APPLE_NOTARY_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_NOTARY_APP_SPECIFIC_PASSWORD }}
+        run: |
+          xcrun notarytool store-credentials "ulk-notarize" \
+            --apple-id "$APPLE_NOTARY_APPLE_ID" \
+            --team-id "$APPLE_TEAM_ID" \
+            --password "$APPLE_NOTARY_APP_SPECIFIC_PASSWORD"
+
+      - name: Write Sparkle private key
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          [ -n "$SPARKLE_PRIVATE_KEY" ] || { echo "::error::SPARKLE_PRIVATE_KEY secret missing"; exit 1; }
+          KEY_PATH="$RUNNER_TEMP/sparkle_priv.pem"
+          echo "$SPARKLE_PRIVATE_KEY" | base64 --decode > "$KEY_PATH"
+          chmod 600 "$KEY_PATH"
+          echo "SPARKLE_PRIVATE_KEY_FILE=$KEY_PATH" >> "$GITHUB_ENV"
+
+      - name: Run sign + notarize pipeline
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_NOTARY_PROFILE: ulk-notarize
+        run: ./scripts/sign-and-notarize.sh ${{ steps.version.outputs.version }}
+
+      - name: Generate appcast entry
+        run: |
+          ./scripts/generate-appcast.sh \
+            ${{ steps.version.outputs.version }} \
+            build/Ulk-${{ steps.version.outputs.version }}.dmg
+          # Snapshot the current appcast for upload as a release asset.
+          cp ../../../site/public/appcast.xml build/appcast.xml
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: Ulk.app ${{ steps.version.outputs.version }}
+          generate_release_notes: true
+          files: |
+            apps/macos/Ulk/build/Ulk-${{ steps.version.outputs.version }}.dmg
+            apps/macos/Ulk/build/Ulk-${{ steps.version.outputs.version }}.dmg.eddsa
+            apps/macos/Ulk/build/appcast.xml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Open PR with updated appcast.xml (so site/ deploys it)
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: chore/appcast-${{ steps.version.outputs.version }}
+          base: main
+          title: "chore(site): publish appcast for Ulk.app ${{ steps.version.outputs.version }}"
+          body: |
+            Automated PR generated by `.github/workflows/macos-release.yml`
+            for tag `${{ steps.version.outputs.tag }}`.
+
+            Adds the new Sparkle <item> to `site/public/appcast.xml`.
+            Merging deploys the updated appcast to https://ulk.regrets.app/appcast.xml.
+          commit-message: "chore(site): publish appcast for Ulk.app ${{ steps.version.outputs.version }}"
+          add-paths: site/public/appcast.xml

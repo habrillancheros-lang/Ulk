@@ -116,16 +116,37 @@ Sources de vérité **lues** par `RegistryLoader` (zero duplication) :
 - [x] **CI macOS-app.yml** : 2 jobs (SPM build/test + XcodeGen+xcodebuild)
 - [x] **Tests Swift** : 5 tests `UlkReportsTests` (shapes installed/non-installed, doctor sain/avec issues, check found/missing)
 
-### v0.2.1 — toggles complets (suite)
+### v0.2.1 — toggles complets (suite, déprio par v0.3)
 - Toggle MCPs : `claude mcp add/remove` via UlkBridge
 - Toggle CLIs required : `ulk install-deps --only <tool>`
 - Recherche globale (cmd+F) avec highlight
 - Notifications natives macOS sur fin d'install/update
 
-### v0.3 — Sparkle + release pipeline
-- Intégration Sparkle (HMAC EdDSA signing key)
-- GitHub Action : build → sign → notarize → publish DMG → update appcast.xml
-- Release `v0.3.0`
+### v0.3 — Sparkle 2.x + release pipeline (cette branche)
+- [x] **Sparkle 2.6+** ajouté en SPM dep dans `project.yml`
+- [x] **`UpdateChecker`** réécrit comme façade SwiftUI au-dessus de
+      `SPUStandardUpdaterController` + `SPUUpdaterDelegate` (nouvelles cases
+      `downloading(progress)` / `readyToInstall(version)`)
+- [x] **`DashboardShell`** sidebar : nouveaux états Sparkle visibles (download
+      progress + restart-to-install)
+- [x] **`scripts/sign-and-notarize.sh`** : pipeline locale complète (xcodebuild
+      archive → export → DMG → notarytool wait → stapler → sign Sparkle)
+- [x] **`scripts/generate-appcast.sh`** : append d'un `<item>` à
+      `site/public/appcast.xml` (Python pour parsing XML safe)
+- [x] **`.github/workflows/macos-release.yml`** : trigger sur tag `macos-v*`,
+      import certif depuis secret base64, store notary credentials, run pipeline,
+      publish GitHub release (DMG + signature + appcast snapshot), ouvre une PR
+      automatique pour le site avec le nouvel appcast
+- [x] **`site/public/appcast.xml`** : feed initial, hosté sur ulk.regrets.app
+      (Astro static)
+- [x] **README** : runbook complet avec les 7 GitHub Secrets requis et les
+      étapes de génération de la paire EdDSA Sparkle
+
+### v0.4+ — extras (post-MVP, ex-v1.0)
+- Éditeur `settings.json` avec validation JSON Schema (réutiliser `framework/schemas/`)
+- Viewer `.ulk-reports/accountability.jsonl` (timeline)
+- Onglet Cloud Routines + Managed Agents (statut sessions)
+- Toggles MCPs/CLIs (cf v0.2.1)
 
 ### v1.0 — extras (post-MVP)
 - Éditeur `settings.json` avec validation JSON Schema (réutiliser `framework/schemas/`)
@@ -153,4 +174,5 @@ Sources de vérité **lues** par `RegistryLoader` (zero duplication) :
 
 - 2026-05-06 · scaffold · création carte + branche + squelette SwiftUI v0.1
 - 2026-05-06 · v0.1 mergée (PR #143)
-- 2026-05-06 · v0.2 · XcodeGen + contrat JSON typé Go↔Swift + 1er toggle fonctionnel (skill remove)
+- 2026-05-06 · v0.2 · XcodeGen + contrat JSON typé Go↔Swift + 1er toggle fonctionnel (skill remove) · mergée (PR #147)
+- 2026-05-06 · v0.3 · Sparkle 2.x + pipeline release CI signé+notarié + appcast hosté sur ulk.regrets.app

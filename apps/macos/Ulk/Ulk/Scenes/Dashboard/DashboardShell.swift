@@ -73,11 +73,23 @@ struct DashboardShell: View {
     @ViewBuilder
     private var updateBadge: some View {
         switch updateChecker.status {
-        case .updateAvailable(_, let latest, let url):
-            Link(destination: url) {
+        case .updateAvailable(_, let latest):
+            Button {
+                Task { await updateChecker.checkNow() }
+            } label: {
                 Label("Update available: \(latest)", systemImage: "arrow.down.circle.fill")
                     .foregroundStyle(.orange)
             }
+            .buttonStyle(.borderless)
+        case .downloading(let progress):
+            HStack {
+                ProgressView(value: progress).controlSize(.small).frame(width: 80)
+                Text("Downloading \(Int(progress * 100))%").font(.caption)
+            }
+            .foregroundStyle(.secondary)
+        case .readyToInstall(let v):
+            Label("Restart to install \(v)", systemImage: "arrow.triangle.2.circlepath")
+                .foregroundStyle(.green)
         case .upToDate(let v):
             Label("Up to date (\(v))", systemImage: "checkmark.seal")
                 .foregroundStyle(.secondary)
