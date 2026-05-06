@@ -1551,7 +1551,7 @@
       "command": null,
       "check": "ls ~/.claude/plugins/chrome-devtools-mcp 2>/dev/null && echo INSTALLED || echo ABSENT",
       "install": {
-        "note": "Plugin MCP officiel. Install via le marketplace Claude Code : Extensions → chrome-devtools-mcp. Règle globale CLAUDE.md : UNIQUEMENT mcp__chrome-devtools__* pour tests navigateur — jamais Playwright MCP ni claude-in-chrome. Cloudflare Browser Rendering couvrable via wrangler (Workers) + @cloudflare/puppeteer."
+        "note": "Plugin MCP officiel. Install via le marketplace Claude Code : Extensions → chrome-devtools-mcp. ⚠️ Remplacé par shot-scraper (CLI, priority required) pour tous les agents ulk depuis 2026-05-06 — voir framework/agents/_shared/shot-scraper-protocol.md. Cloudflare Browser Rendering couvrable via wrangler (Workers) + @cloudflare/puppeteer."
       },
       "replaces_mcp": "browser-mcp",
       "required_by": [
@@ -1576,6 +1576,33 @@
         "mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_screenshot {}",
         "mcp__plugin_chrome-devtools-mcp_chrome-devtools__lighthouse_audit {url: 'https://...'}",
         "mcp__plugin_chrome-devtools-mcp_chrome-devtools__emulate {device: 'iPhone 14'}"
+      ]
+    },
+    {
+      "id": "shot-scraper",
+      "name": "shot-scraper",
+      "command": "shot-scraper",
+      "check": "shot-scraper --version",
+      "install": {
+        "macos": "pip install shot-scraper && shot-scraper install",
+        "linux": "pip install shot-scraper && shot-scraper install",
+        "note": "CLI Python/Playwright pour screenshots headless, JS execution, arbre d'accessibilité. Remplace mcp__chrome-devtools__* pour tous les agents ulk depuis 2026-05-06. Télécharge Chromium via Playwright (shot-scraper install). Source : https://github.com/simonw/shot-scraper (Simon Willison, MIT). Protocole : framework/agents/_shared/shot-scraper-protocol.md."
+      },
+      "replaces_mcp": "chrome-devtools-mcp",
+      "required_by": [
+        "visual-auditor",
+        "frontend-qa",
+        "seo-auditor",
+        "agamotto"
+      ],
+      "priority": "required",
+      "category": "browser",
+      "examples": [
+        "shot-scraper https://example.com -o screenshot.png --full-page",
+        "shot-scraper https://example.com -o mobile.png --width 375 --height 812",
+        "shot-scraper javascript https://example.com \"document.title\"",
+        "shot-scraper accessibility https://example.com",
+        "shot-scraper multi shots.yml"
       ]
     },
     {

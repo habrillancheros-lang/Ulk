@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-05",
+  "generated": "2026-05-06",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 87,
@@ -199,6 +199,7 @@
         "Grep",
         "Glob",
         "Write",
+        "Bash",
         "AskUserQuestionTool",
         "mcp__plugin_figma_figma__get_design_context",
         "mcp__plugin_figma_figma__get_variable_defs",
@@ -211,10 +212,7 @@
         "mcp__pencil__get_style_guide_tags",
         "mcp__pencil__get_editor_state",
         "mcp__pencil__get_screenshot",
-        "mcp__pencil__snapshot_layout",
-        "mcp__chrome-devtools__take_screenshot",
-        "mcp__chrome-devtools__navigate_page",
-        "mcp__chrome-devtools__evaluate_script"
+        "mcp__pencil__snapshot_layout"
       ],
       "invocation": "/ulk:agamotto or \"agamotto\" or \"reverse design system\"",
       "triggers": null,
@@ -824,15 +822,7 @@
         "Write",
         "MultiEdit",
         "Task",
-        "WebFetch",
-        "mcp__chrome-devtools__list_pages",
-        "mcp__chrome-devtools__new_page",
-        "mcp__chrome-devtools__select_page",
-        "mcp__chrome-devtools__navigate_page",
-        "mcp__chrome-devtools__take_snapshot",
-        "mcp__chrome-devtools__take_screenshot",
-        "mcp__chrome-devtools__evaluate_script",
-        "mcp__chrome-devtools__list_network_requests"
+        "WebFetch"
       ],
       "invocation": "/ulk:seo-auditor or \"seo-auditor\"",
       "triggers": null,
@@ -1918,17 +1908,7 @@
         "Glob",
         "Bash",
         "Write",
-        "AskUserQuestionTool",
-        "mcp__chrome-devtools__list_pages",
-        "mcp__chrome-devtools__new_page",
-        "mcp__chrome-devtools__select_page",
-        "mcp__chrome-devtools__navigate_page",
-        "mcp__chrome-devtools__take_snapshot",
-        "mcp__chrome-devtools__take_screenshot",
-        "mcp__chrome-devtools__resize_page",
-        "mcp__chrome-devtools__evaluate_script",
-        "mcp__chrome-devtools__list_console_messages",
-        "mcp__chrome-devtools__list_network_requests"
+        "AskUserQuestionTool"
       ],
       "invocation": "/ulk:frontend:frontend-qa or /ulk:frontend-qa or \"frontend-qa\" or \"audit frontend\" or \"audit landing\" or \"audit shadcn\"",
       "triggers": null,
@@ -2110,15 +2090,14 @@
       "category": "frontend",
       "model": "sonnet",
       "phase": "verify",
-      "description": "Audit visuel complet utilisant Chrome DevTools MCP - screenshots comparatifs, analyse DOM/CSS, performance visuelle (LCP/CLS/FCP), erreurs console/network. Supporte URL unique, liste URLs, ou projet local.",
+      "description": "Audit visuel complet via shot-scraper CLI - screenshots multi-viewport comparatifs, analyse DOM/CSS, arbre d'accessibilité, performance visuelle (LCP/CLS/FCP). Supporte URL unique, liste URLs, ou projet local.",
       "tools": [
         "Task",
         "Read",
         "Write",
         "Bash",
         "Glob",
-        "AskUserQuestionTool",
-        "mcp__chrome-devtools__*"
+        "AskUserQuestionTool"
       ],
       "invocation": "/ulk:frontend:visual-auditor or /ulk:visual-auditor or \"visual-auditor\"",
       "triggers": null,

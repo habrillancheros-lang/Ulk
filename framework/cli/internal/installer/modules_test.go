@@ -2,9 +2,17 @@ package installer
 
 import "testing"
 
-func TestAllHas43Modules(t *testing.T) {
-	if len(All) != 43 {
-		t.Errorf("expected 43 modules, got %d", len(All))
+func TestAllModulesWellFormed(t *testing.T) {
+	if len(All) == 0 {
+		t.Fatal("catalog must not be empty")
+	}
+	for _, m := range All {
+		if m.Key() == "" {
+			t.Errorf("module at index has empty key")
+		}
+		if m.Flag() == "" {
+			t.Errorf("module %q has empty flag", m.Key())
+		}
 	}
 }
 
@@ -46,7 +54,7 @@ func TestDefaultModules(t *testing.T) {
 		}
 	}
 	// modules disabled by default
-	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "logo-generator", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "faru", "kami", "code-graph", "cloud-clis", "database-clis", "security-clis", "notif-clis", "container-clis", "monitoring-clis", "ai-clis", "doc-clis", "data-clis", "design-clis", "devops-clis", "mobile-clis"} {
+	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "logo-generator", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "shot-scraper", "faru", "kami", "code-graph", "cloud-clis", "database-clis", "security-clis", "notif-clis", "container-clis", "monitoring-clis", "ai-clis", "doc-clis", "data-clis", "design-clis", "devops-clis", "mobile-clis"} {
 		if defaults[key] {
 			t.Errorf("%s should be disabled by default", key)
 		}

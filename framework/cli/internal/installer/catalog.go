@@ -148,6 +148,12 @@ var All = []Installable{
 	},
 
 	// --- External tools ---
+	&ExternalModule{
+		base:    base{key: "shot-scraper", flag: "--with-shot-scraper", label: "shot-scraper", description: "captures web headless (screenshots, JS, accessibilité) — remplace mcp__chrome-devtools__* (required)", category: "tools"},
+		dep:     "pip3",
+		runCmd:  []string{"sh", "-c", "pip3 install shot-scraper && shot-scraper install"},
+		message: "pip3 requis : brew install python3 (macOS) · apt install python3-pip (Linux)",
+	},
 	&NoopModule{
 		base: base{key: "faru", flag: "--with-faru", label: "faru", description: "kanban git-natif agent-first — crée docs/backlog/ (installe faru manuellement : npm install -g faru)", category: "tools"},
 	},

@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-05-05
+date: 2026-05-06
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -142,7 +142,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:frontend:shadcn-migrator` | sonnet | 🔍review | Audit et plan de migration shadcn/ui. Analyse le code source (composants, pag... |
 | `/ulk:stark` | **opus** | 💡define | Stark — Designer en chef. Transforme un brief de marque, une URL, des screens... |
 | `/ulk:frontend:svg-analyzer` | sonnet | 🔨build | Analyse exhaustive d'un projet React/Next.js - identifie pages, layouts et co... |
-| `/ulk:frontend:visual-auditor` | sonnet | ✅verify | Audit visuel complet utilisant Chrome DevTools MCP - screenshots comparatifs,... |
+| `/ulk:frontend:visual-auditor` | sonnet | ✅verify | Audit visuel complet via shot-scraper CLI - screenshots multi-viewport compar... |
 
 ## VPS (vps/)
 
