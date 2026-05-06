@@ -168,11 +168,17 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 		return nil
 	}
 
-	if isFirstRun {
-		fmt.Printf("First installation — source: %s\n", sourceDir)
-	} else {
-		fmt.Printf("Reinstalling ulk %s\n", state.Version)
+	// Fast mode: compact header (no wizard); no-tui: plain header
+	if flags.fast && !flags.noTUI {
+		tui.PrintFastHeader(state.Version, len(installer.All))
+	} else if flags.noTUI {
+		if isFirstRun {
+			fmt.Printf("First installation — source: %s\n", sourceDir)
+		} else {
+			fmt.Printf("Reinstalling ulk %s\n", state.Version)
+		}
 	}
+	// default (wizard) mode: header already shown via PrintSplash above
 
 	// Backup current installation before touching anything
 	rb, err := installer.NewRollback()
@@ -185,15 +191,27 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 	}
 	state.Backup = backup
 
-	// Run installer
+	// Run installer — animated TUI progress for all interactive modes, plain for --no-tui
 	opts := installer.Options{
 		SourceDir: sourceDir,
 		ClaudeDir: claudeDir,
 		Modules:   state.Modules,
 		DryRun:    false,
-		Progress:  printProgress,
 	}
-	result, installErr := installer.New(opts).Run()
+	var result *installer.Result
+	var installErr error
+	if !flags.noTUI {
+		total := countEnabledModules(state) + 2
+		installErr = tui.RunInstallProgress(total, func(progressFn func(string, string)) error {
+			opts.Progress = progressFn
+			var err error
+			result, err = installer.New(opts).Run()
+			return err
+		})
+	} else {
+		opts.Progress = printProgress
+		result, installErr = installer.New(opts).Run()
+	}
 
 	if installErr != nil {
 		fmt.Fprintf(os.Stderr, "\n✗ Installation failed: %v\n", installErr)
@@ -416,6 +434,16 @@ func isSourceDir(dir string) bool {
 
 func printProgress(step, detail string) {
 	fmt.Printf("  %-20s %s\n", step, detail)
+}
+
+func countEnabledModules(state *installer.State) int {
+	n := 0
+	for _, v := range state.Modules {
+		if v {
+			n++
+		}
+	}
+	return n
 }
 
 func printModules(state *installer.State) {

@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"strings"
 	"testing"
 
 	tea "github.com/charmbracelet/bubbletea"
@@ -42,9 +41,9 @@ func TestProgressModelDone(t *testing.T) {
 	if m2.summary != "3 agents installed" {
 		t.Errorf("summary: got %q", m2.summary)
 	}
-	view := m2.View()
-	if !strings.Contains(view, "3 agents installed") {
-		t.Errorf("done view should contain summary, got %q", view)
+	// done view shows full bar + history; summary is stored in model, not in view
+	if m2.summary != "3 agents installed" {
+		t.Errorf("summary: got %q, want %q", m2.summary, "3 agents installed")
 	}
 }
 

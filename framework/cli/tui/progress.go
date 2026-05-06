@@ -104,7 +104,18 @@ func (m progressModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m progressModel) View() string {
 	if m.done {
-		return "\n" + styleDoneBig.Render("✓  "+m.summary) + "\n"
+		var b strings.Builder
+		b.WriteString("\n")
+		b.WriteString("  " + m.bar.ViewAs(1.0) + "\n\n")
+		for _, s := range m.history {
+			line := styleStepDone.Render("  ✓  " + s.name)
+			if s.detail != "" {
+				line += styleStepDetail.Render("  " + s.detail)
+			}
+			b.WriteString(line + "\n")
+		}
+		b.WriteString("\n")
+		return b.String()
 	}
 
 	var b strings.Builder
