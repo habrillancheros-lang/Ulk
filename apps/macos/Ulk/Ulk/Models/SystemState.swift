@@ -28,6 +28,14 @@ final class SystemState: ObservableObject {
     }
 
     func reload() async { await refresh() }
+
+    /// Removes a skill via UlkBridge and reloads the snapshot.
+    /// Returns true if removed, false if absent (no-op).
+    func removeSkill(_ skill: InstalledSkill) async throws -> Bool {
+        let removed = try await bridge.removeSkill(named: skill.name)
+        await refresh()
+        return removed
+    }
 }
 
 struct SystemSnapshot: Codable, Equatable {
@@ -38,7 +46,8 @@ struct SystemSnapshot: Codable, Equatable {
     var skillsInstalled: [InstalledSkill]
     var mcpsConfigured: [InstalledMCP]
     var clisDetected: [DetectedCLI]
-    var configFlags: [String: Bool]        // --with-* flags inferred from settings
+    var configFlags: [String: Bool]        // --with-* flags from state.json modules map
+    var statusReport: StatusReport?        // raw `ulk status --json` payload
     var lastChecked: Date
 
     static let empty = SystemSnapshot(
@@ -50,6 +59,7 @@ struct SystemSnapshot: Codable, Equatable {
         mcpsConfigured: [],
         clisDetected: [],
         configFlags: [:],
+        statusReport: nil,
         lastChecked: Date()
     )
 }
