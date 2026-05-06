@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/bubbles/progress"
+	"github.com/charmbracelet/bubbles/spinner"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 )
@@ -44,6 +45,7 @@ type completedStep struct {
 
 type progressModel struct {
 	bar     progress.Model
+	spin    spinner.Model
 	total   int
 	current int
 	step    string
@@ -60,10 +62,13 @@ func NewProgressModel(total int) progressModel {
 		progress.WithWidth(barWidth),
 		progress.WithoutPercentage(),
 	)
-	return progressModel{total: total, bar: bar}
+	spin := spinner.New()
+	spin.Spinner = spinner.Dot
+	spin.Style = lipgloss.NewStyle().Foreground(cMauve)
+	return progressModel{total: total, bar: bar, spin: spin}
 }
 
-func (m progressModel) Init() tea.Cmd { return nil }
+func (m progressModel) Init() tea.Cmd { return m.spin.Tick }
 
 func (m progressModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
@@ -88,6 +93,10 @@ func (m progressModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case progress.FrameMsg:
 		pm, cmd := m.bar.Update(msg)
 		m.bar = pm.(progress.Model)
+		return m, cmd
+	case spinner.TickMsg:
+		var cmd tea.Cmd
+		m.spin, cmd = m.spin.Update(msg)
 		return m, cmd
 	}
 	return m, nil
@@ -121,7 +130,7 @@ func (m progressModel) View() string {
 
 	// ── Current step ────────────────────────────────────────────────────────
 	if m.step != "" {
-		b.WriteString(styleStep.Render("  ◐  "+m.step))
+		b.WriteString("  " + m.spin.View() + " " + styleStep.Render(m.step))
 		if m.detail != "" {
 			b.WriteString(styleStepDetail.Render("  " + m.detail))
 		}

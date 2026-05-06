@@ -12,8 +12,8 @@ func TestProgressModelInit(t *testing.T) {
 	if m.total != 5 {
 		t.Errorf("total: got %d, want 5", m.total)
 	}
-	if m.Init() != nil {
-		t.Error("Init should return nil")
+	if m.Init() == nil {
+		t.Error("Init should return a spinner tick cmd")
 	}
 }
 

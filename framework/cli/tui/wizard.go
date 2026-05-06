@@ -36,23 +36,26 @@ var (
 	styleSectHdr    = lipgloss.NewStyle().Foreground(cSurface2).Bold(false)
 	styleCursorArrow = lipgloss.NewStyle().Foreground(cMauve).Bold(true)
 	styleCheckOn    = lipgloss.NewStyle().Foreground(cGreen)
-	styleCheckOff   = lipgloss.NewStyle().Foreground(cSurface1)
+	styleCheckOff   = lipgloss.NewStyle().Foreground(cSubtext0)
 	styleLabel      = lipgloss.NewStyle().Foreground(cText)
 	styleLabelDim   = lipgloss.NewStyle().Foreground(cOverlay0)
-	styleTagDefault = lipgloss.NewStyle().Foreground(cGreen).Background(lipgloss.Color("#1e2e1e")).PaddingLeft(1).PaddingRight(1)
-	styleTagOpt     = lipgloss.NewStyle().Foreground(cBlue).Background(lipgloss.Color("#1e1e2e")).PaddingLeft(1).PaddingRight(1)
-	styleTagExp     = lipgloss.NewStyle().Foreground(cPeach).Background(lipgloss.Color("#2e1e1e")).PaddingLeft(1).PaddingRight(1)
+	styleTagDefault = lipgloss.NewStyle().Foreground(cGreen).Background(cSurface1).PaddingLeft(1).PaddingRight(1)
+	styleTagOpt     = lipgloss.NewStyle().Foreground(cBlue).Background(cSurface0).PaddingLeft(1).PaddingRight(1)
+	styleTagExp     = lipgloss.NewStyle().Foreground(cPeach).Background(cSurface0).PaddingLeft(1).PaddingRight(1)
 	styleDetailPanel = lipgloss.NewStyle().
+				Background(cSurface0).
 				BorderLeft(true).
 				BorderStyle(lipgloss.NormalBorder()).
 				BorderForeground(cMauve).
 				Foreground(cSubtext0).
 				PaddingLeft(2).
+				PaddingRight(2).
 				MarginTop(1).
 				MarginBottom(1)
-	styleDetailLabel = lipgloss.NewStyle().Foreground(cOverlay0).Italic(true)
-	styleHelpKey    = lipgloss.NewStyle().Foreground(cSurface0).Background(cSurface2).PaddingLeft(1).PaddingRight(1).Bold(true)
-	styleHelpDesc   = lipgloss.NewStyle().Foreground(cSurface2)
+	styleDetailLabel  = lipgloss.NewStyle().Foreground(cMauve).Background(cSurface0).Bold(true)
+	styleDetailHeader = lipgloss.NewStyle().Foreground(cOverlay0)
+	styleHelpKey      = lipgloss.NewStyle().Foreground(cText).Background(cSurface1).PaddingLeft(1).PaddingRight(1).Bold(true)
+	styleHelpDesc     = lipgloss.NewStyle().Foreground(cSubtext0)
 	styleSubtext    = lipgloss.NewStyle().Foreground(cOverlay0)
 )
 
@@ -305,7 +308,8 @@ func (m wizardModel) renderDetail(mod installer.Installable, width int) string {
 	name := styleDetailLabel.Render(mod.Label())
 	desc := mod.Description()
 	content := name + "\n" + desc
-	return styleDetailPanel.Width(width - 6).Render(content)
+	header := styleDetailHeader.Render("  détail")
+	return "\n" + header + "\n" + styleDetailPanel.Width(width-6).Render(content)
 }
 
 func (m wizardModel) sectionStarts() []int {
