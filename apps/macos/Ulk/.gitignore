@@ -1,3 +1,6 @@
+# Generated Xcode project (source of truth = project.yml via XcodeGen)
+Ulk.xcodeproj/
+
 # Xcode / SwiftPM build artifacts
 .build/
 .swiftpm/

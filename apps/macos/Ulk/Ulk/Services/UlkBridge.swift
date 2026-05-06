@@ -54,16 +54,50 @@ actor UlkBridge {
         var snap = SystemSnapshot.empty
         let claudeHome = NSString(string: "~/.claude").expandingTildeInPath
         snap.claudeHome = claudeHome
-        snap.installed = FileManager.default.fileExists(atPath: "\(claudeHome)/agents")
 
+        // Prefer typed status report when CLI is available — falls back to a
+        // plain filesystem check if ulk binary isn't on disk yet (first run).
         if let path = try? resolveBinary() {
             snap.ulkBinaryPath = path
-            snap.version = (try? await runCapturing(args: ["--version"]))?
-                .trimmingCharacters(in: .whitespacesAndNewlines)
+            if let report = try? await self.status() {
+                snap.installed = report.installed
+                snap.version = report.version
+                snap.statusReport = report
+                snap.configFlags = report.modules ?? [:]
+            } else {
+                snap.installed = FileManager.default.fileExists(atPath: "\(claudeHome)/agents")
+            }
+        } else {
+            snap.installed = FileManager.default.fileExists(atPath: "\(claudeHome)/agents")
         }
+
         snap.skillsInstalled = scanSkills(claudeHome: claudeHome)
         snap.lastChecked = Date()
         return snap
+    }
+
+    // MARK: - Typed JSON queries
+    //
+    // Contract enforced by framework/cli/cmd/json_contract_test.go.
+
+    /// `ulk status --json` → typed `StatusReport`.
+    func status() async throws -> StatusReport {
+        let raw = try await runCapturing(args: ["status", "--json"])
+        return try decodeJSON(raw, as: StatusReport.self, source: "status --json")
+    }
+
+    /// `ulk doctor --json` → typed `DoctorReport`. Note: doctor exits non-zero
+    /// when issues exist, but stdout JSON is still emitted — we treat that as
+    /// a *valid* result, not an error.
+    func doctorReport() async throws -> DoctorReport {
+        let raw = try await runCapturing(args: ["doctor", "--json"], allowNonZeroExit: true)
+        return try decodeJSON(raw, as: DoctorReport.self, source: "doctor --json")
+    }
+
+    /// `ulk check --json` → typed `CheckReport`.
+    func check() async throws -> CheckReport {
+        let raw = try await runCapturing(args: ["check", "--json"])
+        return try decodeJSON(raw, as: CheckReport.self, source: "check --json")
     }
 
     // MARK: - Streaming commands
@@ -82,8 +116,28 @@ actor UlkBridge {
         stream(args: ["uninstall"])
     }
 
+    /// Streaming `ulk doctor` (text output). Use `doctorReport()` for typed access.
     func doctor() -> AsyncThrowingStream<String, Error> {
         stream(args: ["doctor"])
+    }
+
+    // MARK: - Filesystem actions (no CLI needed)
+
+    /// Removes a skill directory under `~/.claude/skills/<name>`.
+    /// Returns true if the directory existed and was removed; false if absent.
+    /// Throws on permission / IO failure.
+    func removeSkill(named name: String) throws -> Bool {
+        let safe = name.replacingOccurrences(of: "/", with: "")
+        guard !safe.isEmpty, safe == name else {
+            throw BridgeError.decodingFailed("invalid skill name: \(name)")
+        }
+        let path = NSString(string: "~/.claude/skills/\(safe)").expandingTildeInPath
+        var isDir: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else {
+            return false
+        }
+        try FileManager.default.removeItem(atPath: path)
+        return true
     }
 
     // MARK: - Internal
@@ -132,7 +186,7 @@ actor UlkBridge {
         }
     }
 
-    private func runCapturing(args: [String]) async throws -> String {
+    private func runCapturing(args: [String], allowNonZeroExit: Bool = false) async throws -> String {
         let binary = try resolveBinary()
         let proc = Process()
         proc.executableURL = URL(fileURLWithPath: binary)
@@ -145,10 +199,21 @@ actor UlkBridge {
         proc.waitUntilExit()
         let data = out.fileHandleForReading.readDataToEndOfFile()
         let stderr = String(data: err.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-        if proc.terminationStatus != 0 {
+        if proc.terminationStatus != 0 && !allowNonZeroExit {
             throw BridgeError.nonZeroExit(code: proc.terminationStatus, stderr: stderr)
         }
         return String(data: data, encoding: .utf8) ?? ""
+    }
+
+    private func decodeJSON<T: Decodable>(_ raw: String, as type: T.Type, source: String) throws -> T {
+        guard let data = raw.data(using: .utf8) else {
+            throw BridgeError.decodingFailed("\(source): empty stdout")
+        }
+        do {
+            return try JSONDecoder().decode(T.self, from: data)
+        } catch {
+            throw BridgeError.decodingFailed("\(source): \(error.localizedDescription)")
+        }
     }
 
     // MARK: - Filesystem scans (no CLI needed)
