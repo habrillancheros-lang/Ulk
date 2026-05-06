@@ -9,20 +9,20 @@ import (
 	"github.com/izo/ulk/internal/installer"
 )
 
-// ── Catppuccin Mocha palette ──────────────────────────────────────────────────
+// ── ulk Design System palette (docs/DESIGN.md — dark terminal adaptation) ────
 
 var (
-	cMauve    = lipgloss.Color("#cba6f7")
-	cGreen    = lipgloss.Color("#a6e3a1")
-	cYellow   = lipgloss.Color("#f9e2af")
-	cPeach    = lipgloss.Color("#fab387") //nolint:unused
-	cBlue     = lipgloss.Color("#89b4fa") //nolint:unused
-	cText     = lipgloss.Color("#cdd6f4")
-	cSubtext0 = lipgloss.Color("#a6adc8")
-	cOverlay0 = lipgloss.Color("#6c7086")
-	cSurface2 = lipgloss.Color("#585b70")
-	cSurface1 = lipgloss.Color("#45475a")
-	cSurface0 = lipgloss.Color("#313244")
+	cMauve    = lipgloss.Color("#74ADE8") // Primary Blue — brand accent
+	cGreen    = lipgloss.Color("#A1C181") // Syntax Green — on/success
+	cYellow   = lipgloss.Color("#DEC184") // Syntax Yellow — partial/warning
+	cPeach    = lipgloss.Color("#BF956A") //nolint:unused // Syntax Brown
+	cBlue     = lipgloss.Color("#3B5FA8") //nolint:unused // Primary Interactive
+	cText     = lipgloss.Color("#DADDE2") // Neutral 80 — primary text
+	cSubtext0 = lipgloss.Color("#ACB2BE") // Neutral 60 — secondary text
+	cOverlay0 = lipgloss.Color("#A9AFBC") // Neutral 40 — muted/inactive
+	cSurface2 = lipgloss.Color("#A9AFBC") // Neutral 40 — counts, divider text
+	cSurface1 = lipgloss.Color("#464B57") // Interactive Secondary — kbd bg
+	cSurface0 = lipgloss.Color("#2F343E") // Interactive Foreground — cmd bg
 	cBase     = lipgloss.Color("#1e1e2e") //nolint:unused
 	cMantle   = lipgloss.Color("#181825") //nolint:unused
 )
@@ -53,7 +53,7 @@ var (
 	styleProfDesc  = lipgloss.NewStyle().Foreground(cOverlay0)
 
 	// Sections step
-	styleSecLabel    = lipgloss.NewStyle().Foreground(cText)
+	styleSecLabel    = lipgloss.NewStyle().Foreground(cText).Bold(true)
 	styleSecLabelDim = lipgloss.NewStyle().Foreground(cOverlay0)
 	styleSecCount    = lipgloss.NewStyle().Foreground(cSurface2)
 
@@ -439,7 +439,11 @@ func (m wizardModel) viewSections() string {
 			label = styleSecLabelDim.Render(sec.group.title)
 		}
 
-		count := styleSecCount.Render(fmt.Sprintf("%d/%d", sec.countOn, sec.total))
+		countStyle := styleSecCount
+		if isCursor {
+			countStyle = lipgloss.NewStyle().Foreground(cSubtext0)
+		}
+		count := countStyle.Render(fmt.Sprintf("%d/%d", sec.countOn, sec.total))
 
 		prefix := arrow + check + "  " + label
 		prefixW := lipgloss.Width(prefix)
