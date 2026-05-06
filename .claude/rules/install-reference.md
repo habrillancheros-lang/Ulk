@@ -63,6 +63,10 @@ Pandoc — Convertisseur universel de documents. Promu en base ulk depuis 2026-0
 Install : `brew install pandoc` · `apt install pandoc` · `winget install pandoc`. Vérifier : `pandoc --version`.
 Règle : à invoquer dès qu'un agent lit/produit un format non-Markdown (`.docx`, `.pdf`, `.rst`, `.org`, `.epub`, `.tex`, `.odt`, HTML riche). Ne JAMAIS réécrire un parser ad-hoc. Voir protocole `framework/agents/_shared/obsidian-doc-protocol.md` (section *CLI Pandoc*).
 
+Shot-Scraper (simonw) — Capture web headless : screenshots, JS execution, arbre d'accessibilité. **Adopté en base ulk depuis 2026-05-06** (priority `required` dans `framework/tools/cli-registry.json`). **Remplace `mcp__chrome-devtools__*` pour tous les agents.** Source : https://github.com/simonw/shot-scraper (MIT).
+Install : `pip install shot-scraper && shot-scraper install` (télécharge Chromium via Playwright). Vérifier : `shot-scraper --version`.
+Usage : `shot-scraper <url> -o file.png [--width W --height H --full-page]` · `shot-scraper javascript <url> "js"` · `shot-scraper accessibility <url>` · `shot-scraper multi shots.yml` · `shot-scraper auth <url> auth.json`. Protocole : `framework/agents/_shared/shot-scraper-protocol.md`. Agents : visual-auditor (03), frontend-qa (02), seo-auditor (32), agamotto (17).
+
 RTK (Rust Token Killer) — proxy CLI qui compresse la sortie des commandes verbose (-60 à -90% tokens). Adopté en base ulk depuis 2026-04-27 (priority `required` dans `framework/tools/cli-registry.json`).
 
 Install : `brew install rtk` (macOS) · `curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh` (Linux/macOS) · `cargo install --git https://github.com/rtk-ai/rtk` · binaires : github.com/rtk-ai/rtk/releases.

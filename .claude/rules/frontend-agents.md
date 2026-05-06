@@ -26,7 +26,7 @@ The **brique** agent (`15-frontend/01-brique.md`) uses design rules for pixel-pe
 | Orchestrateur | `00-orchestrateur.md` | Coordinates all frontend agents |
 | Brique | `01-brique.md` | Figma/HTML to shadcn/ui (adaptive) |
 | Frontend QA | `02-frontend-qa.md` | 3 modes: full, landing, shadcn |
-| Visual Auditor | `03-visual-auditor.md` | Chrome DevTools screenshots/analysis |
+| Visual Auditor | `03-visual-auditor.md` | shot-scraper screenshots/accessibility/JS analysis |
 | Backoffice | `04-backoffice-auditor.md` | Next.js + Shadcn consistency |
 | SVG Analyzer | `05-svg-analyzer.md` | Component inventory + SVG |
 | Pencil | `06-pencil-generator.md` | Next.js to .pen files |
