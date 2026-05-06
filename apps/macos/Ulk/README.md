@@ -7,8 +7,8 @@ Wrappe le CLI Go (`framework/cli/`) via `Process`. Auto-update via Sparkle.
 
 ## Statut
 
-**v0.2 — projet Xcode + parsing JSON typé + premier toggle fonctionnel.**
-Pas encore signé/notarié (cible v0.3).
+**v0.3 — Sparkle 2.x intégré + pipeline de release CI signé+notarié.**
+Première release publique possible dès que les 7 secrets GitHub sont en place.
 
 ## Structure
 
@@ -94,20 +94,77 @@ Au lancement, `UlkBridge` cherche `bin/ulk` dans cet ordre :
 
 Si aucun trouvé : Installer démarre en mode **bootstrap** (clone repo + premier build Go).
 
-## Sign + notarize (release v0.3)
+## Auto-update (Sparkle 2.x)
+
+L'app embarque [Sparkle 2.6+](https://sparkle-project.org) (SPM dep dans `project.yml`).
+`UpdateChecker` est une façade SwiftUI au-dessus de `SPUStandardUpdaterController` —
+le badge dans la sidebar montre l'état (idle / checking / update available /
+downloading / ready to install / failed).
+
+L'appcast vit à **https://ulk.regrets.app/appcast.xml** (déployé depuis `site/public/appcast.xml`).
+Le workflow CI ouvre une PR automatique pour le mettre à jour à chaque release.
+
+## Release pipeline
+
+Tag `macos-v*` (ex `macos-v0.3.0`) → `.github/workflows/macos-release.yml` fait tout :
+build Release → sign → DMG → notarize → staple → sign Sparkle → publish GitHub
+release → ouvre une PR avec le nouvel appcast pour le site.
+
+### Secrets GitHub à configurer une fois (Settings → Secrets and variables → Actions)
+
+| Secret | Comment l'obtenir |
+|--------|-------------------|
+| `APPLE_TEAM_ID` | Apple Developer Portal → Membership (10 chars, ex `ABCD123456`) |
+| `APPLE_SIGNING_IDENTITY` | `security find-identity -v -p codesigning` → copier la ligne complète : `"Developer ID Application: Prénom Nom (TeamID)"` |
+| `APPLE_CERTIFICATE_BASE64` | Exporter le certif Developer ID (Keychain Access → clic-droit → Export en `.p12`), puis : `base64 -i cert.p12 \| pbcopy` |
+| `APPLE_CERTIFICATE_PASSWORD` | Mot de passe choisi à l'export du `.p12` |
+| `APPLE_NOTARY_APPLE_ID` | Email Apple ID utilisé pour le compte développeur |
+| `APPLE_NOTARY_APP_SPECIFIC_PASSWORD` | Créer sur https://appleid.apple.com → "App-Specific Passwords" |
+| `SPARKLE_PRIVATE_KEY` | Générer une fois (voir ci-dessous), puis : `base64 -i ed25519_priv.pem \| pbcopy` |
+
+### Générer la paire EdDSA Sparkle (une fois)
+
+Sparkle inclut un outil `generate_keys` (téléchargeable depuis sparkle-project.org) :
 
 ```bash
-# 1. signer
-codesign --deep --force --options runtime \
-  --sign "Developer ID Application: <Team>" \
-  --entitlements Ulk/Resources/Ulk.entitlements \
-  build/Release/Ulk.app
+# Une fois le SPM résolu, l'outil est dans DerivedData :
+SPARKLE_BIN=$(find ~/Library/Developer/Xcode/DerivedData -name generate_keys -type f | head -1)
+"$SPARKLE_BIN"
+# Output : "A Sparkle ed25519 private key was generated and stored in your keychain.
+#  Public key (paste this into your Info.plist SUPublicEDKey):
+#  Y2hpY2tlbi1raWV2LWltLW5vdC1yZWFsLW9idnk=..."
+```
 
-# 2. notariser
-xcrun notarytool submit Ulk.dmg --keychain-profile "AC_PASSWORD" --wait
-xcrun stapler staple Ulk.dmg
+1. Copier la clé publique dans `apps/macos/Ulk/Ulk/Resources/Info.plist` à la place
+   du placeholder `REPLACE_WITH_REAL_PUBLIC_KEY_BEFORE_RELEASE`
+2. Exporter la clé privée du keychain (Keychain Access → "Sparkle Private Key" →
+   File → Export Items → `.pem`)
+3. Sauver la clé privée dans 1Password ET dans le secret GitHub `SPARKLE_PRIVATE_KEY`
+   (jamais commitée — `ed25519_priv.pem` est dans `.gitignore`)
 
-# 3. publier (CI : .github/workflows/macos-release.yml — TODO v0.3)
+### Couper une release
+
+```bash
+git checkout main && git pull
+git tag macos-v0.3.0
+git push origin macos-v0.3.0
+# Le workflow démarre automatiquement (~10 minutes pour la notarisation).
+```
+
+### Release locale (sans CI)
+
+Pour cas exceptionnel (CI down, debug release pipeline) :
+
+```bash
+export APPLE_TEAM_ID="ABCD123456"
+export APPLE_SIGNING_IDENTITY="Developer ID Application: Prénom Nom (ABCD123456)"
+export APPLE_NOTARY_PROFILE="ulk-notarize"  # créé une fois via notarytool store-credentials
+export SPARKLE_PRIVATE_KEY_FILE="$HOME/.config/ulk/sparkle_priv.pem"
+
+cd apps/macos/Ulk
+./scripts/sign-and-notarize.sh 0.3.0
+./scripts/generate-appcast.sh 0.3.0 build/Ulk-0.3.0.dmg
+# Upload DMG manuellement, commit appcast.xml
 ```
 
 ## Roadmap
