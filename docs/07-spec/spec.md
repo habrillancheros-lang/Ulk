@@ -183,7 +183,7 @@ Utilisateur: "checkpoint"
 Les agents ulk sont portables vers [Managed Agents Anthropic](https://anthropic.com) pour exécution cloud sans machine locale. 5 agents prioritaires portés : ed209, sargeras, lovecraft, ci-guard, 2b3.
 
 - Spec détaillée : [[spec-managed-agents|Managed Agents — spec]]
-- Guide démarrage : [[guides/managed-agents|Getting Started]]
+- Guide démarrage : [[13-guides/managed-agents|Getting Started]]
 - Protocol de portage : `framework/agents/_shared/managed-agents-protocol.md`
 
 ---
