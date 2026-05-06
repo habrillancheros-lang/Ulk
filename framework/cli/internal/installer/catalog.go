@@ -166,10 +166,11 @@ var All = []Installable{
 		message: "curl requis (préinstallé sur macOS/Linux). Alternatives : npm install -g curl.md · bun add -g curl.md. Service gratuit sans API key — voir _shared/curl-md-protocol.md.",
 	},
 	&ExternalModule{
-		base:    base{key: "shot-scraper", flag: "--with-shot-scraper", label: "shot-scraper", description: "captures web headless (screenshots, JS, accessibilité) — remplace mcp__chrome-devtools__* (required)", category: "tools"},
-		dep:     "pip3",
-		runCmd:  []string{"sh", "-c", "pip3 install shot-scraper && shot-scraper install"},
-		message: "pip3 requis : brew install python3 (macOS) · apt install python3-pip (Linux)",
+		base:            base{key: "shot-scraper", flag: "--with-shot-scraper", label: "shot-scraper", description: "captures web headless (screenshots, JS, accessibilité) — remplace mcp__chrome-devtools__* (required)", enabledByDefault: true, category: "tools"},
+		dep:             "pip3",
+		runCmd:          []string{"sh", "-c", "pip3 install shot-scraper && shot-scraper install"},
+		message:         "pip3 requis : brew install python3 (macOS) · apt install python3-pip (Linux)",
+		skipIfInstalled: "shot-scraper",
 	},
 	&ExternalModule{
 		base:    base{key: "obscura", flag: "--with-obscura", label: "obscura", description: "headless browser Rust — scraping JS, multi-URL parallèle, CDP (required, coexiste avec shot-scraper)", category: "tools"},
