@@ -116,11 +116,17 @@ Sources de vérité **lues** par `RegistryLoader` (zero duplication) :
 - [x] **CI macOS-app.yml** : 2 jobs (SPM build/test + XcodeGen+xcodebuild)
 - [x] **Tests Swift** : 5 tests `UlkReportsTests` (shapes installed/non-installed, doctor sain/avec issues, check found/missing)
 
-### v0.2.1 — toggles complets (suite, déprio par v0.3)
-- Toggle MCPs : `claude mcp add/remove` via UlkBridge
-- Toggle CLIs required : `ulk install-deps --only <tool>`
-- Recherche globale (cmd+F) avec highlight
-- Notifications natives macOS sur fin d'install/update
+### v0.4 — feature complete (cette branche)
+- [x] **Toggle MCPs** : `claude mcp list/remove` via UlkBridge ; `MCPsTab` corbeille fonctionnelle + alert SwiftUI + reload auto + notification
+- [x] **CLIs install** : bouton `arrow.down.circle` sur les outils manquants → dispatch `brew/npm/pip` depuis `cli-registry.json` (clé `install.macos`) ; panneau de logs streaming en bas de l'onglet ; notification fin d'install
+- [x] **Accountability viewer** : sous-section "Activity" dans l'onglet Config (segmented picker Settings / Activity) ; lit `.ulk-reports/accountability.jsonl`, parse JSONL avec `AccountabilityEntry` Codable, affiche timeline (200 plus récents)
+- [x] **Native notifications** : `AppNotifications.notify(title:body:)` au-dessus de UNUserNotificationCenter ; auth lazy ; déclenchée sur fin d'install (succès + échec), suppression skill/MCP, install CLI réussi
+- [x] **Settings tab** amélioré : bouton "Open in editor" (NSWorkspace), bouton Reload, badge `valid/invalid JSON` (validation `JSONSerialization.jsonObject`)
+
+### v0.5+ — extras restants
+- Recherche globale (cmd+F) avec highlight des matches
+- Onglet Cloud Routines + Managed Agents (lecture `.ulk/managed-agents/ids.json`)
+- Édition `settings.json` directe avec validation JSON Schema (`framework/schemas/`)
 
 ### v0.3 — Sparkle 2.x + release pipeline (cette branche)
 - [x] **Sparkle 2.6+** ajouté en SPM dep dans `project.yml`
@@ -175,4 +181,5 @@ Sources de vérité **lues** par `RegistryLoader` (zero duplication) :
 - 2026-05-06 · scaffold · création carte + branche + squelette SwiftUI v0.1
 - 2026-05-06 · v0.1 mergée (PR #143)
 - 2026-05-06 · v0.2 · XcodeGen + contrat JSON typé Go↔Swift + 1er toggle fonctionnel (skill remove) · mergée (PR #147)
-- 2026-05-06 · v0.3 · Sparkle 2.x + pipeline release CI signé+notarié + appcast hosté sur ulk.regrets.app
+- 2026-05-06 · v0.3 · Sparkle 2.x + pipeline release CI signé+notarié + appcast hosté sur ulk.regrets.app · mergée (PR #148)
+- 2026-05-06 · v0.4 · feature complete : MCPs toggle + CLIs install + accountability viewer + notifications natives + settings JSON validation
