@@ -5,7 +5,7 @@ description: Régression structurelle de gandalf
 
 expect_name: gandalf
 expect_type: custom-command
-expect_model: sonnet
+expect_model: haiku
 
 required_sections:
   - "Personnalite"

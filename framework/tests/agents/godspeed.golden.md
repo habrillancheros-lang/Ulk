@@ -5,7 +5,7 @@ description: Régression structurelle du diagnostic — appelé par tous les orc
 
 expect_name: godspeed
 expect_type: custom-command
-expect_model: sonnet
+expect_model: haiku
 
 required_sections:
   - "Mission"
