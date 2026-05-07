@@ -5,7 +5,7 @@ description: Régression structurelle de frontend-orchestrateur
 
 expect_name: frontend-orchestrateur
 expect_type: custom-command
-expect_model: sonnet
+expect_model: opus
 
 required_sections:
   - "Bundle Frontend (mode=bundle)"

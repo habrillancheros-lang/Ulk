@@ -5,7 +5,7 @@ description: Régression structurelle de l'agent devil's advocate
 
 expect_name: benjamin
 expect_type: custom-command
-expect_model: sonnet
+expect_model: opus
 
 required_sections:
   - "Personnalité"

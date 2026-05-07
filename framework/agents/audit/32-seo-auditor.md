@@ -12,6 +12,7 @@ extends:
   - _shared/auditor-base.md
   - _shared/checklists/seo-report-template.md
   - _shared/shot-scraper-protocol.md
+  - _shared/obscura-protocol.md
 ---
 
 # Agent SEO & GEO Auditor
@@ -250,10 +251,10 @@ find . -path "*/locales/*" -o -path "*/i18n/*" -o -path "*/translations/*" 2>/de
 
 ### 3.1 - ANALYSE DU CONTENU
 
-Si URL de production disponible, utiliser shot-scraper javascript :
+Si URL de production disponible, utiliser **Obscura** (extraction donnée — démarrage 4-6× plus rapide que shot-scraper, idéal pour multi-URL via `obscura scrape`) :
 
 ```bash
-shot-scraper javascript "$URL" "JSON.stringify(
+obscura fetch "$URL" --eval "JSON.stringify(
   (function() {
     const h1 = document.querySelectorAll('h1');
     const title = document.title;

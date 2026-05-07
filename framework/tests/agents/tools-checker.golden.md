@@ -5,7 +5,7 @@ description: Régression structurelle de tools-checker
 
 expect_name: tools-checker
 expect_type: custom-command
-expect_model: sonnet
+expect_model: haiku
 
 required_sections:
   - "Mission"

@@ -5,7 +5,7 @@ description: Régression structurelle du conseiller-auditeur musitech ulk
 
 expect_name: alex
 expect_type: custom-command
-expect_model: opus
+expect_model: sonnet
 
 required_sections:
   - "Personnalité"

@@ -5,7 +5,7 @@ description: Régression structurelle de la DA garante du design system ulk
 
 expect_name: agathe
 expect_type: custom-command
-expect_model: sonnet
+expect_model: opus
 
 required_sections:
   - "Personnalité"

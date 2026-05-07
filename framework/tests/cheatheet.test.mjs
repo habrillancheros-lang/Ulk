@@ -67,15 +67,15 @@ describe('generate-registry.cjs', () => {
     }
   });
 
-  test('les modèles sont uniquement opus ou sonnet', () => {
+  test('les modèles sont uniquement opus, sonnet ou haiku', () => {
     const registryPath = path.join(ROOT, 'agents', 'registry.json');
     const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
-    const validModels = new Set(['opus', 'sonnet']);
+    const validModels = new Set(['opus', 'sonnet', 'haiku']);
 
     for (const agent of registry.agents) {
       assert.ok(
         validModels.has(agent.model),
-        `model invalide "${agent.model}" pour ${agent.name} (attendu: opus ou sonnet)`
+        `model invalide "${agent.model}" pour ${agent.name} (attendu: opus, sonnet ou haiku)`
       );
     }
   });
