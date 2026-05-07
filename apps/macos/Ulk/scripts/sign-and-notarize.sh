@@ -6,16 +6,12 @@
 # releases.
 #
 # Required environment variables:
-#   APPLE_TEAM_ID            10-character team ID, e.g. ABCD123456
-#   APPLE_SIGNING_IDENTITY   Exact name from `security find-identity -v -p codesigning`
-#                            e.g. "Developer ID Application: Mathieu Drouet (ABCD123456)"
-#   APPLE_NOTARY_PROFILE     Keychain profile name created via:
-#                              xcrun notarytool store-credentials \
-#                                "$APPLE_NOTARY_PROFILE" \
-#                                --apple-id "you@example.com" \
-#                                --team-id "$APPLE_TEAM_ID" \
-#                                --password <app-specific-password>
-#   SPARKLE_PRIVATE_KEY_FILE Path to the Sparkle EdDSA private key (NEVER committed)
+#   APPLE_TEAM_ID                      10-character team ID, e.g. ABCD123456
+#   APPLE_SIGNING_IDENTITY             Exact name from `security find-identity -v -p codesigning`
+#                                      e.g. "Developer ID Application: Mathieu Drouet (ABCD123456)"
+#   APPLE_NOTARY_APPLE_ID              Apple ID email used for notarytool
+#   APPLE_NOTARY_APP_SPECIFIC_PASSWORD App-specific password from appleid.apple.com
+#   SPARKLE_PRIVATE_KEY_FILE           Path to the Sparkle EdDSA private key (NEVER committed)
 #                            Generate once with:
 #                              ./bin/generate_keys
 #                              # outputs the public key — paste it into Info.plist
@@ -34,6 +30,7 @@ cd "$(dirname "$0")/.."
 
 VERSION="${1:-$(grep -m1 'MARKETING_VERSION:' project.yml | awk -F'"' '{print $2}')}"
 APP_NAME="Ulk"
+# shellcheck disable=SC2034
 BUNDLE_ID="app.regrets.ulk"
 BUILD_DIR="build"
 ARCHIVE="$BUILD_DIR/$APP_NAME.xcarchive"
@@ -43,7 +40,8 @@ DMG_PATH="$BUILD_DIR/$APP_NAME-$VERSION.dmg"
 
 : "${APPLE_TEAM_ID:?must be set}"
 : "${APPLE_SIGNING_IDENTITY:?must be set}"
-: "${APPLE_NOTARY_PROFILE:?must be set}"
+: "${APPLE_NOTARY_APPLE_ID:?must be set}"
+: "${APPLE_NOTARY_APP_SPECIFIC_PASSWORD:?must be set}"
 : "${SPARKLE_PRIVATE_KEY_FILE:?must be set}"
 
 [ -f "$SPARKLE_PRIVATE_KEY_FILE" ] || {
@@ -111,7 +109,9 @@ codesign --sign "$APPLE_SIGNING_IDENTITY" "$DMG_PATH"
 
 echo "→ Submitting DMG to notary service (this can take several minutes)"
 xcrun notarytool submit "$DMG_PATH" \
-    --keychain-profile "$APPLE_NOTARY_PROFILE" \
+    --apple-id "$APPLE_NOTARY_APPLE_ID" \
+    --team-id "$APPLE_TEAM_ID" \
+    --password "$APPLE_NOTARY_APP_SPECIFIC_PASSWORD" \
     --wait
 
 echo "→ Stapling notary ticket"
