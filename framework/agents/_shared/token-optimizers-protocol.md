@@ -38,7 +38,8 @@ Les **4 règles d'hygiène de contexte** (`_shared/context-hygiene-protocol.md`)
 | **Context Mode hook** | Output Bash/MCP > 8KB | ✅ Livré (INTG-001) | `--with-context-mode` | -$8 à -$24/mois |
 | **Skill `/context-mode`** | Query/list/stats/purge DB | ✅ Livré (INTG-002) | `--with-context-mode` | (UX) |
 | **RTK proxy** | Output verbose Bash | ✅ Base ulk (2026-04-27) | `rtk proxy <cmd>` | -60 à -90% sur la commande |
-| **defuddle** | Web fetch propre | ✅ Required (2026-04-29) | `defuddle parse <url>` | -50 à -80% vs `WebFetch` brut |
+| **curl.md** | URL → Markdown agents | ✅ Required (2026-05-07) | `curl.md <url>` | -50 à -90% vs `WebFetch` brut |
+| **defuddle** | HTML local / fallback URL | ✅ Recommended (2026-05-07, demoted) | `defuddle parse page.html` | (fallback de curl.md) |
 | **CLI > MCP** | Cache write/read MCP | ✅ Continu | `gh`, `vercel`, `wrangler`, `gws`, `notion`, `linear.sh` | -10 à -20K tokens/turn par MCP retiré |
 | **`extends:` modulaire** | Cache write agents | ✅ Sargeras sprint | Frontmatter `extends:` | Variable (extraction god-files) |
 | **Apfel / Ollama local** | Délégation micro-tâches | ✅ Optionnel | godspeed (00), 2b3 (08) | $0 sur les tâches déléguées |
@@ -100,9 +101,17 @@ rtk proxy gh pr list --json number,title,labels,reviewDecision --limit 50
 ### Pour les agents qui fetchent le web
 
 ```bash
-# Au lieu de WebFetch brut → réutilisation problématique
+# Premier réflexe : curl.md (URL → Markdown optimisé pour agents)
+curl.md "https://example.com/article" > /tmp/article.md
+
+# Sans CLI installée (CI / hooks) :
+curl -fsSL "https://curl.md/https://example.com/article" > /tmp/article.md
+
+# Fallback (curl.md down ou fichier HTML local) :
 defuddle parse "https://example.com/article" --markdown > /tmp/article.md
 ```
+
+Voir `_shared/curl-md-protocol.md` pour la chaîne complète (sécurité, fallback, plugin Claude).
 
 ### Pour les agents qui touchent docs/spec*/todo
 

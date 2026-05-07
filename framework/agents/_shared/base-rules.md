@@ -67,6 +67,24 @@ Tous les agents et skills doivent appliquer ces 4 règles :
 
 ---
 
+## Consultation web — premier réflexe `curl.md`
+
+> Détails complets : `_shared/curl-md-protocol.md` (depuis 2026-05-07).
+
+Pour **toute** consultation, citation, extraction ou indexation du contenu textuel d'une URL, l'agent passe par **`curl.md`** (wevm/curl.md, MIT, gratuit) :
+
+```bash
+curl.md https://example.com/article                # CLI installée
+curl https://curl.md/https://example.com/article   # 1-shot sans install (CI/hooks)
+```
+
+**Remplace** : `WebFetch` et `defuddle parse <url>`.
+**Coexiste avec** : `shot-scraper` (visuel), `obscura` (JS-rendered, scraping multi-URL, CDP).
+**Fallback ordonné** : `curl.md` → `defuddle` (HTML local ou curl.md down) → `WebFetch` (qualité moindre).
+**⚠️ Sécurité** : ne **jamais** passer à curl.md une URL avec un secret en query string ou une page d'admin/intranet (le service est distant) — utiliser `defuddle` local.
+
+---
+
 ## Conventions de nommage des fichiers
 
 | Type | Pattern | Emplacement |

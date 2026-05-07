@@ -255,7 +255,7 @@ mcp_cap_threshold: 4000
   - `notesmd-cli print name="docs/design"` · `notesmd-cli search-content query="--accent"`
   - Création carte : `notesmd-cli create name="docs/design-wireframe/component-foo/CARD" content=-`
   - Front-matter atomique : `notesmd-cli frontmatter set path=… key=status value=implemented`
-- Audit / web → `defuddle parse <url> --markdown` puis `notesmd-cli create`
+- Audit / web → `curl.md <url>` puis `notesmd-cli create` (fallback : `defuddle parse <url> --markdown`)
 - Conversion .docx/.pdf → `pandoc -f <fmt> -t markdown`
 
 ## 5. Orchestration — Agathe (60) chef d'orchestre

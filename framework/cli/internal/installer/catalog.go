@@ -154,6 +154,12 @@ var All = []Installable{
 
 	// --- External tools ---
 	&ExternalModule{
+		base:    base{key: "curl-md", flag: "--with-curl-md", label: "curl.md", description: "URL → Markdown pour agents (wevm, MIT) — premier réflexe consultation/extraction web, remplace WebFetch + defuddle (required)", enabledByDefault: true, category: "tools"},
+		dep:     "curl",
+		runCmd:  []string{"sh", "-c", "if command -v curl.md >/dev/null 2>&1; then echo \"curl.md déjà présent : $(curl.md --version 2>/dev/null || echo installed)\"; exit 0; fi; curl -fsSL https://curl.md/install.sh | bash"},
+		message: "curl requis (préinstallé sur macOS/Linux). Alternatives : npm install -g curl.md · bun add -g curl.md. Service gratuit sans API key — voir _shared/curl-md-protocol.md.",
+	},
+	&ExternalModule{
 		base:    base{key: "shot-scraper", flag: "--with-shot-scraper", label: "shot-scraper", description: "captures web headless (screenshots, JS, accessibilité) — remplace mcp__chrome-devtools__* (required)", category: "tools"},
 		dep:     "pip3",
 		runCmd:  []string{"sh", "-c", "pip3 install shot-scraper && shot-scraper install"},

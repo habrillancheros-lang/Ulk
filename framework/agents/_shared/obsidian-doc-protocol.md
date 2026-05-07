@@ -71,26 +71,47 @@ sinon :
 Elle reste disponible à titre informatif, mais ulk privilégie NotesMD CLI
 pour son indépendance vis-à-vis de l'app desktop.
 
-## CLI Defuddle — **obligatoire** (web → Markdown)
+## CLI curl.md — **obligatoire** (URL → Markdown, premier réflexe)
 
-`defuddle` (https://github.com/kepano/defuddle, MIT) est en priorité `required`
-dans le registre ulk depuis 2026-04-29. À privilégier systématiquement sur
-`WebFetch` quand le résultat doit être réutilisé (note, spec, mémoire, citation).
+`curl.md` (https://github.com/wevm/curl.md, MIT) est en priorité `required`
+dans le registre ulk depuis **2026-05-07**. **Premier réflexe** dès qu'un agent
+consulte, cite, extrait ou indexe le contenu textuel d'une URL.
+
+**Remplace** : `WebFetch` et `defuddle parse <url>` (qui devient fallback HTML local).
+
+- **Install** : `curl -fsSL https://curl.md/install.sh | bash` (ou `npm install -g curl.md` · `bun add -g curl.md`)
+- **Vérifier** : `curl.md --version`
+- **Sans install (1-shot)** : `curl https://curl.md/<URL>` — pratique en CI / hooks
+
+```bash
+curl.md https://example.com/article                       # → stdout Markdown
+curl.md https://example.com/article > /tmp/article.md     # → fichier
+curl.md https://example.com/article \
+  | notesmd-cli create name="docs/research/source" content=-
+```
+
+**Service public gratuit**, pas d'API key obligatoire. Connexion offerte pour
+quotas plus élevés. Voir `_shared/curl-md-protocol.md` pour le détail
+(coexistence avec shot-scraper / obscura, fallback, sécurité, plugin Claude).
+
+## CLI Defuddle — **fallback** (HTML local, curl.md down)
+
+`defuddle` (https://github.com/kepano/defuddle, MIT) est passé du rôle
+"obligatoire URL→MD" (2026-04-29) au rôle de **fallback** (2026-05-07) — voir
+section précédente. Reste `recommended` dans le registre.
+
+À utiliser dans **deux** cas seulement :
+
+1. **Fichier HTML local** : `defuddle parse page.html --markdown`
+2. **curl.md indisponible** (réseau coupé, host down, URL privée non réseau-réachable) → fallback explicite avec warning
 
 - **Install** : `npm install -g defuddle` · vérifier `defuddle --version`
 - **Note** : le package historique `defuddle-cli` est fusionné dans `defuddle`.
 
 ```bash
-defuddle parse https://example.com/article --markdown   # → stdout Markdown propre
-defuddle parse page.html --json                          # → JSON avec metadata
-defuddle parse https://example.com --property title --property byline
-```
-
-Workflow type (chaîné avec NotesMD CLI) :
-
-```bash
-md=$(defuddle parse https://example.com/article --markdown)
-notesmd-cli create name="docs/research/source-X" content="$md"
+defuddle parse page.html --markdown                       # fichier local
+defuddle parse https://example.com --markdown             # fallback si curl.md HS
+defuddle parse page.html --json                           # JSON + metadata
 ```
 
 ### Exemples canoniques (NotesMD CLI)
@@ -143,12 +164,16 @@ pandoc -f pdf -t markdown spec-recue.pdf -o docs/spec-imported.md  # pdf → md 
 pandoc --from gfm --to commonmark docs/todo.md -o docs/todo-cm.md  # normalisation Markdown
 ```
 
-### Chaînage type avec defuddle / notesmd-cli
+### Chaînage type avec curl.md / notesmd-cli
 
 ```bash
 # Brief Word client → spec Obsidian
 pandoc -f docx -t markdown brief.docx \
   | notesmd-cli create name="docs/spec/from-brief" content=-
+
+# Article web → note de recherche Obsidian (curl.md = premier réflexe)
+curl.md https://example.com/article \
+  | notesmd-cli create name="docs/research/source" content=-
 
 # Spec Obsidian → PDF livrable
 pandoc -f markdown -t pdf "$(notesmd-cli print name=docs/spec/auth)" \
