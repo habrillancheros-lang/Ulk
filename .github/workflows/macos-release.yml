@@ -127,7 +127,7 @@ jobs:
           cp ../../../site/public/appcast.xml build/appcast.xml
 
       - name: Publish GitHub release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: Ulk.app ${{ steps.version.outputs.version }}
