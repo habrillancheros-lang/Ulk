@@ -19,6 +19,20 @@ var (
 	styleStepDetail = lipgloss.NewStyle().Foreground(cOverlay0)
 	styleDoneBig   = lipgloss.NewStyle().Bold(true).Foreground(cGreen)
 	styleBarLabel  = lipgloss.NewStyle().Foreground(cOverlay0)
+
+	styleChildOK    = lipgloss.NewStyle().Foreground(cGreen)
+	styleChildSkip  = lipgloss.NewStyle().Foreground(cOverlay0)
+	styleChildFail  = lipgloss.NewStyle().Foreground(cPeach)
+	styleChildLive  = lipgloss.NewStyle().Foreground(cMauve)
+	styleChildLabel = lipgloss.NewStyle().Foreground(cSurface1)
+)
+
+// Sub-step statuses emitted by modules per-item (e.g. one tool inside a bundle).
+const (
+	SubStatusInstalling = "installing"
+	SubStatusInstalled  = "installed"
+	SubStatusSkipped    = "skipped"
+	SubStatusFailed     = "failed"
 )
 
 const barWidth = 40
@@ -31,28 +45,45 @@ type StepMsg struct {
 	Detail string
 }
 
+// SubStepMsg reports a per-item event inside the current step (e.g. one tool
+// in a bundle). It does NOT advance the global step counter — it appends or
+// updates a child entry rendered indented under the active step.
+type SubStepMsg struct {
+	Tool   string // unique name within the current step
+	Status string // installing, installed, skipped, failed
+	Detail string // optional reason (timeout, "already present", …)
+}
+
 // DoneMsg signals that all steps are complete.
 type DoneMsg struct{ Summary string }
 
 // ── Completed step record ─────────────────────────────────────────────────────
 
-type completedStep struct {
+type toolStatus struct {
 	name   string
+	status string
 	detail string
+}
+
+type completedStep struct {
+	name     string
+	detail   string
+	children []toolStatus
 }
 
 // ── Model ─────────────────────────────────────────────────────────────────────
 
 type progressModel struct {
-	bar     progress.Model
-	spin    spinner.Model
-	total   int
-	current int
-	step    string
-	detail  string
-	done    bool
-	summary string
-	history []completedStep
+	bar      progress.Model
+	spin     spinner.Model
+	total    int
+	current  int
+	step     string
+	detail   string
+	children []toolStatus
+	done     bool
+	summary  string
+	history  []completedStep
 }
 
 // NewProgressModel creates a progress model with a known total step count.
@@ -74,15 +105,33 @@ func (m progressModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case StepMsg:
 		if m.step != "" {
-			m.history = append(m.history, completedStep{name: m.step, detail: m.detail})
+			m.history = append(m.history, completedStep{name: m.step, detail: m.detail, children: m.children})
 		}
 		m.current++
 		m.step = msg.Step
 		m.detail = msg.Detail
+		m.children = nil
+	case SubStepMsg:
+		// Update in place if the tool already has an entry (e.g. installing → installed),
+		// otherwise append. This lets a bundle stream live transitions without growing
+		// the list past one entry per tool.
+		updated := false
+		for i := range m.children {
+			if m.children[i].name == msg.Tool {
+				m.children[i].status = msg.Status
+				m.children[i].detail = msg.Detail
+				updated = true
+				break
+			}
+		}
+		if !updated {
+			m.children = append(m.children, toolStatus{name: msg.Tool, status: msg.Status, detail: msg.Detail})
+		}
 	case DoneMsg:
 		if m.step != "" {
-			m.history = append(m.history, completedStep{name: m.step, detail: m.detail})
+			m.history = append(m.history, completedStep{name: m.step, detail: m.detail, children: m.children})
 			m.step = ""
+			m.children = nil
 		}
 		m.done = true
 		m.summary = msg.Summary
@@ -113,6 +162,7 @@ func (m progressModel) View() string {
 				line += styleStepDetail.Render("  " + s.detail)
 			}
 			b.WriteString(line + "\n")
+			b.WriteString(renderChildren(s.children))
 		}
 		b.WriteString("\n")
 		return b.String()
@@ -137,6 +187,7 @@ func (m progressModel) View() string {
 			line += styleStepDetail.Render("  " + s.detail)
 		}
 		b.WriteString(line + "\n")
+		b.WriteString(renderChildren(s.children))
 	}
 
 	// ── Current step ────────────────────────────────────────────────────────
@@ -146,8 +197,45 @@ func (m progressModel) View() string {
 			b.WriteString(styleStepDetail.Render("  " + m.detail))
 		}
 		b.WriteString("\n")
+		b.WriteString(renderChildren(m.children))
 	}
 
+	return b.String()
+}
+
+// renderChildren prints sub-tools indented under their parent step.
+// Live entries (status=installing) get a dim arrow; final states get a
+// colored glyph matching their outcome.
+func renderChildren(children []toolStatus) string {
+	if len(children) == 0 {
+		return ""
+	}
+	var b strings.Builder
+	for _, c := range children {
+		var glyph, name string
+		switch c.status {
+		case SubStatusInstalled:
+			glyph = styleChildOK.Render("✓")
+			name = styleChildLabel.Render(c.name)
+		case SubStatusSkipped:
+			glyph = styleChildSkip.Render("⊘")
+			name = styleChildSkip.Render(c.name)
+		case SubStatusFailed:
+			glyph = styleChildFail.Render("✗")
+			name = styleChildLabel.Render(c.name)
+		case SubStatusInstalling:
+			glyph = styleChildLive.Render("→")
+			name = styleChildLive.Render(c.name)
+		default:
+			glyph = styleChildLabel.Render("·")
+			name = styleChildLabel.Render(c.name)
+		}
+		line := "         " + glyph + " " + name
+		if c.detail != "" {
+			line += styleStepDetail.Render(" — " + c.detail)
+		}
+		b.WriteString(line + "\n")
+	}
 	return b.String()
 }
 
@@ -177,6 +265,31 @@ func (p *ProgressPrinter) Step(step, detail string) {
 		fmt.Printf("  %s  %s — %s\n", bar, step, detail)
 	} else {
 		fmt.Printf("  %s  %s\n", bar, step)
+	}
+}
+
+// SubStep prints a per-tool line indented under the current step.
+// In non-TUI mode we skip "installing" lines (they would be replaced by the
+// final state and add noise on a flat stdout) and only print final outcomes.
+func (p *ProgressPrinter) SubStep(tool, status, detail string) {
+	if status == SubStatusInstalling {
+		return
+	}
+	var glyph string
+	switch status {
+	case SubStatusInstalled:
+		glyph = "✓"
+	case SubStatusSkipped:
+		glyph = "⊘"
+	case SubStatusFailed:
+		glyph = "✗"
+	default:
+		glyph = "·"
+	}
+	if detail != "" {
+		fmt.Printf("         %s %s — %s\n", glyph, tool, detail)
+	} else {
+		fmt.Printf("         %s %s\n", glyph, tool)
 	}
 }
 

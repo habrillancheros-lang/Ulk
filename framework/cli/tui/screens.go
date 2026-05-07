@@ -75,6 +75,17 @@ type DoneResult struct {
 	Skills   int
 	Modules  int
 	Version  string
+	Tools    []ToolOutcome // optional per-tool recap (empty when no bundle ran)
+}
+
+// ToolOutcome mirrors installer.ToolOutcome at the TUI layer so screens.go
+// stays decoupled from the installer package. Caller (cmd/install.go) maps
+// the two when constructing DoneResult.
+type ToolOutcome struct {
+	Bundle string
+	Tool   string
+	Status string // "installed", "skipped", "failed"
+	Detail string
 }
 
 // PrintDone prints the success screen after installation.
@@ -86,6 +97,10 @@ func PrintDone(r DoneResult) {
 			r.Modules, r.Agents, r.Skills, r.Commands),
 	))
 	fmt.Println()
+	if recap := buildToolRecap(r.Tools); recap != "" {
+		fmt.Print(recap)
+		fmt.Println()
+	}
 	fmt.Println(styleDivider.Render("  " + strings.Repeat("─", 54)))
 	fmt.Println()
 
@@ -113,4 +128,59 @@ func PrintDone(r DoneResult) {
 		styleDoneCmd.Render("ulk rollback"),
 	)
 	fmt.Println()
+}
+
+// buildToolRecap groups every per-tool outcome by status and renders a
+// compact recap block. Returns "" when no bundle ran (Tools is empty), so
+// PrintDone can skip the section without an empty divider.
+//
+// Layout:
+//
+//	Outils CLI :
+//	  ✓ installed (3) : docker, kubectl, helm
+//	  ⊘ skipped   (2) : ranger, jq
+//	  ✗ failed    (1) :
+//	      lazydocker — timeout after 5m0s
+func buildToolRecap(tools []ToolOutcome) string {
+	if len(tools) == 0 {
+		return ""
+	}
+	var installed, skipped []string
+	type fail struct{ tool, detail string }
+	var failed []fail
+	for _, t := range tools {
+		switch t.Status {
+		case "installed":
+			installed = append(installed, t.Tool)
+		case "skipped":
+			skipped = append(skipped, t.Tool)
+		case "failed":
+			failed = append(failed, fail{tool: t.Tool, detail: t.Detail})
+		}
+	}
+
+	var b strings.Builder
+	fmt.Fprintln(&b, "  "+styleDoneItem.Render("Outils CLI :"))
+
+	if len(installed) > 0 {
+		line := fmt.Sprintf("    %s installed (%d) : %s",
+			sprintGreen("✓"), len(installed), strings.Join(installed, ", "))
+		fmt.Fprintln(&b, line)
+	}
+	if len(skipped) > 0 {
+		line := fmt.Sprintf("    %s skipped   (%d) : %s",
+			sprintDim("⊘"), len(skipped), sprintDim(strings.Join(skipped, ", ")))
+		fmt.Fprintln(&b, line)
+	}
+	if len(failed) > 0 {
+		fmt.Fprintf(&b, "    %s failed    (%d) :\n", sprintPeach("✗"), len(failed))
+		for _, f := range failed {
+			detail := f.detail
+			if detail == "" {
+				detail = "no error message"
+			}
+			fmt.Fprintf(&b, "        %s — %s\n", sprintPeach(f.tool), styleDoneItemDim.Render(detail))
+		}
+	}
+	return b.String()
 }

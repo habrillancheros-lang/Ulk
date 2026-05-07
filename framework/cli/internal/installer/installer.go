@@ -10,11 +10,12 @@ import (
 
 // Options configures an installation run.
 type Options struct {
-	SourceDir string          // ulk repo root
-	ClaudeDir string          // ~/.claude (target)
-	Modules   map[string]bool // which modules to install
-	DryRun    bool
-	Progress  func(step, detail string) // optional UI callback
+	SourceDir    string          // ulk repo root
+	ClaudeDir    string          // ~/.claude (target)
+	Modules      map[string]bool // which modules to install
+	DryRun       bool
+	Progress     func(step, detail string)         // optional UI callback (one line per module)
+	ProgressTool func(tool, status, detail string) // optional per-item callback (e.g. each tool in a bundle)
 }
 
 // Result summarises what was installed.
@@ -22,6 +23,17 @@ type Result struct {
 	Commands int
 	Agents   int
 	Skills   int
+	Tools    []ToolOutcome // per-tool outcome from bundle modules; empty if no bundle ran
+}
+
+// ToolOutcome records what happened to one CLI tool while running a bundle
+// module. Aggregated across all bundles in a single install run so the final
+// recap can group them by status without re-traversing per-bundle state.
+type ToolOutcome struct {
+	Bundle string // bundle key (e.g. "container-clis")
+	Tool   string // command name (e.g. "docker")
+	Status string // "installed", "skipped", "failed"
+	Detail string // optional reason ("already present", "timeout after 5m0s", …)
 }
 
 // Installer orchestrates the installation.
@@ -63,13 +75,14 @@ func (i *Installer) Run() (*Result, error) {
 	}
 
 	ctx := &Context{
-		SourceDir: i.opts.SourceDir,
-		ClaudeDir: i.opts.ClaudeDir,
-		SkillsDir: i.skillsDir,
-		HooksDir:  i.hooksDir,
-		DryRun:    i.opts.DryRun,
-		Progress:  i.opts.Progress,
-		Result:    &i.result,
+		SourceDir:    i.opts.SourceDir,
+		ClaudeDir:    i.opts.ClaudeDir,
+		SkillsDir:    i.skillsDir,
+		HooksDir:     i.hooksDir,
+		DryRun:       i.opts.DryRun,
+		Progress:     i.opts.Progress,
+		ProgressTool: i.opts.ProgressTool,
+		Result:       &i.result,
 	}
 	for _, m := range All {
 		if !i.enabled(m.Key()) {

@@ -25,17 +25,30 @@ func PrintFastHeader(version string, moduleCount int) {
 	fmt.Println()
 }
 
+// ProgressCallbacks bundles the step + per-item callbacks injected into a
+// running install. Modules call the corresponding helper on the installer
+// Context; this keeps the TUI program reference local to RunInstallProgress.
+type ProgressCallbacks struct {
+	Step    func(name, detail string)
+	SubStep func(tool, status, detail string)
+}
+
 // RunInstallProgress runs fn with a Bubbletea animated progress bar.
-// fn receives a step callback to call for each installation step.
-// Used for both default (post-wizard) and --fast modes.
-func RunInstallProgress(total int, fn func(step func(name, detail string)) error) error {
+// fn receives both a step and a sub-step callback. Used for both default
+// (post-wizard) and --fast modes.
+func RunInstallProgress(total int, fn func(cb ProgressCallbacks) error) error {
 	m := NewProgressModel(total)
 	p := tea.NewProgram(m, tea.WithOutput(os.Stdout))
 
 	var runErr error
 	go func() {
-		runErr = fn(func(name, detail string) {
-			p.Send(StepMsg{Step: name, Detail: detail})
+		runErr = fn(ProgressCallbacks{
+			Step: func(name, detail string) {
+				p.Send(StepMsg{Step: name, Detail: detail})
+			},
+			SubStep: func(tool, status, detail string) {
+				p.Send(SubStepMsg{Tool: tool, Status: status, Detail: detail})
+			},
 		})
 		p.Send(DoneMsg{})
 		time.Sleep(300 * time.Millisecond)

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
@@ -44,25 +45,40 @@ func (m *BundleModule) Install(ctx *Context) error {
 	installed, skipped, failed := 0, 0, 0
 	var failures []string
 	for _, t := range tools {
+		toolName := t.Command
+
 		if _, err := exec.LookPath(t.Command); err == nil {
 			skipped++
+			ctx.progressTool(toolName, subStatusSkipped, "already present")
+			m.record(ctx, toolName, subStatusSkipped, "already present")
 			continue
 		}
 		installCmd := m.installCmd(t)
 		if installCmd == "" {
 			skipped++
+			ctx.progressTool(toolName, subStatusSkipped, "no install recipe for this OS")
+			m.record(ctx, toolName, subStatusSkipped, "no install recipe for this OS")
 			continue
 		}
 		if ctx.DryRun {
-			ctx.progress(m.label, fmt.Sprintf("[dry-run] %s", installCmd))
+			ctx.progressTool(toolName, subStatusSkipped, "[dry-run] "+installCmd)
 			skipped++
+			m.record(ctx, toolName, subStatusSkipped, "[dry-run] "+installCmd)
 			continue
 		}
+		// Announce the in-flight install so the TUI can show a live arrow
+		// next to the tool while brew/npm/pip churn. The same toolName key
+		// is reused on the final event, replacing this entry in place.
+		ctx.progressTool(toolName, subStatusInstalling, "")
 		if err := runInstallCmd(installCmd); err != nil {
 			failed++
 			failures = append(failures, fmt.Sprintf("%s: %s", t.Command, err))
+			ctx.progressTool(toolName, subStatusFailed, err.Error())
+			m.record(ctx, toolName, subStatusFailed, err.Error())
 		} else {
 			installed++
+			ctx.progressTool(toolName, subStatusInstalled, "")
+			m.record(ctx, toolName, subStatusInstalled, "")
 		}
 	}
 
@@ -74,8 +90,25 @@ func (m *BundleModule) Install(ctx *Context) error {
 	return nil
 }
 
+// Sub-step status strings — kept here (string literals, not imports) so the
+// installer package stays free of TUI dependencies. The TUI exports the same
+// constants for consumers of SubStepMsg; both sides must agree on the values.
+const (
+	subStatusInstalling = "installing"
+	subStatusInstalled  = "installed"
+	subStatusSkipped    = "skipped"
+	subStatusFailed     = "failed"
+)
+
 // runInstallCmd executes one install command with a hard timeout and captures
 // stderr so failures surface in the bundle summary instead of dying silently.
+//
+// We detach from the controlling terminal (Setsid) so any subprocess that
+// tries to read /dev/tty for a sudo password fails immediately with a clear
+// stderr message, rather than silently hanging behind the TUI repaint where
+// the user can't see the prompt. The package manager env vars below also
+// suppress interactive confirmations when the recipe doesn't shell out to
+// sudo.
 func runInstallCmd(installCmd string) error {
 	execCtx, cancel := context.WithTimeout(context.Background(), installTimeout)
 	defer cancel()
@@ -83,6 +116,8 @@ func runInstallCmd(installCmd string) error {
 	var stderr bytes.Buffer
 	cmd := exec.CommandContext(execCtx, "sh", "-c", installCmd)
 	cmd.Stderr = &stderr
+	cmd.Env = noninteractiveEnv()
+	detachFromTTY(cmd)
 	// Stdin/Stdout default to os.DevNull when nil, so brew/pip/npm cannot
 	// block on a missing TTY for sudo prompts or interactive confirmations.
 
@@ -97,12 +132,71 @@ func runInstallCmd(installCmd string) error {
 	if msg == "" {
 		return runErr
 	}
+	// Rewrite the cryptic sudo-without-tty message into something a user
+	// can act on. Anything matching the known patterns becomes a single
+	// hint they can paste back into a real shell.
+	if requiresSudo(msg) {
+		return fmt.Errorf("requires sudo — run manually: %s", installCmd)
+	}
 	// Keep the summary line readable: collapse newlines, cap length.
 	msg = strings.Join(strings.Fields(msg), " ")
 	if len(msg) > 120 {
 		msg = msg[:117] + "…"
 	}
 	return fmt.Errorf("%s", msg)
+}
+
+// noninteractiveEnv builds an env block that prevents package managers from
+// blocking on confirmation prompts or auto-updates while we run from the TUI.
+// We start from the inherited env so PATH/HOME stay correct.
+func noninteractiveEnv() []string {
+	env := os.Environ()
+	env = append(env,
+		"DEBIAN_FRONTEND=noninteractive",
+		"NEEDRESTART_MODE=a",
+		"NEEDRESTART_SUSPEND=1",
+		"HOMEBREW_NO_AUTO_UPDATE=1",
+		"HOMEBREW_NO_INSTALL_CLEANUP=1",
+		"HOMEBREW_NO_ENV_HINTS=1",
+		"PIP_DISABLE_PIP_VERSION_CHECK=1",
+		"NPM_CONFIG_FUND=false",
+		"CI=1",
+	)
+	return env
+}
+
+// requiresSudo recognises the few stderr patterns sudo emits when there is
+// no controlling terminal. Anything matching means the user has to run the
+// install command themselves, outside the TUI.
+func requiresSudo(stderr string) bool {
+	lower := strings.ToLower(stderr)
+	signals := []string{
+		"sudo: a terminal is required",
+		"sudo: a password is required",
+		"sudo: no tty present",
+		"askpass",
+	}
+	for _, s := range signals {
+		if strings.Contains(lower, s) {
+			return true
+		}
+	}
+	return false
+}
+
+// record appends the per-tool outcome to the run-wide Result so the final
+// recap can group results across all bundles. The bundle key (m.key()) is
+// used so a noisy failure can be traced back to its category.
+func (m *BundleModule) record(ctx *Context, tool, status, detail string) {
+	if ctx.Result == nil {
+		return
+	}
+	ctx.Result.Tools = append(ctx.Result.Tools, ToolOutcome{
+		Bundle: m.Key(),
+		Tool:   tool,
+		Status: status,
+		Detail: detail,
+	})
 }
 
 func (m *BundleModule) installCmd(t registry.CLITool) string {

@@ -202,14 +202,16 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 	var installErr error
 	if !flags.noTUI {
 		total := countEnabledModules(state) + 2
-		installErr = tui.RunInstallProgress(total, func(progressFn func(string, string)) error {
-			opts.Progress = progressFn
+		installErr = tui.RunInstallProgress(total, func(cb tui.ProgressCallbacks) error {
+			opts.Progress = cb.Step
+			opts.ProgressTool = cb.SubStep
 			var err error
 			result, err = installer.New(opts).Run()
 			return err
 		})
 	} else {
 		opts.Progress = printProgress
+		opts.ProgressTool = printSubStep
 		result, installErr = installer.New(opts).Run()
 	}
 
@@ -249,8 +251,27 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 		Skills:   result.Skills,
 		Modules:  enabled,
 		Version:  state.Version,
+		Tools:    toToolOutcomes(result.Tools),
 	})
 	return nil
+}
+
+// toToolOutcomes converts installer.ToolOutcome → tui.ToolOutcome so the
+// presentation layer stays decoupled from the installer package.
+func toToolOutcomes(in []installer.ToolOutcome) []tui.ToolOutcome {
+	if len(in) == 0 {
+		return nil
+	}
+	out := make([]tui.ToolOutcome, len(in))
+	for i, t := range in {
+		out[i] = tui.ToolOutcome{
+			Bundle: t.Bundle,
+			Tool:   t.Tool,
+			Status: t.Status,
+			Detail: t.Detail,
+		}
+	}
+	return out
 }
 
 // parseInstallFlags reads cobra flags into installFlags.
@@ -434,6 +455,31 @@ func isSourceDir(dir string) bool {
 
 func printProgress(step, detail string) {
 	fmt.Printf("  %-20s %s\n", step, detail)
+}
+
+// printSubStep is the --no-tui counterpart of the bubbletea SubStepMsg flow.
+// We swallow "installing" events (they would be replaced by a final state and
+// just add noise on a flat stdout) and only print final outcomes indented.
+func printSubStep(tool, status, detail string) {
+	if status == tui.SubStatusInstalling {
+		return
+	}
+	var glyph string
+	switch status {
+	case tui.SubStatusInstalled:
+		glyph = "✓"
+	case tui.SubStatusSkipped:
+		glyph = "⊘"
+	case tui.SubStatusFailed:
+		glyph = "✗"
+	default:
+		glyph = "·"
+	}
+	if detail != "" {
+		fmt.Printf("         %s %s — %s\n", glyph, tool, detail)
+	} else {
+		fmt.Printf("         %s %s\n", glyph, tool)
+	}
 }
 
 func countEnabledModules(state *installer.State) int {
