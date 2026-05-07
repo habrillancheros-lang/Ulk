@@ -60,6 +60,15 @@ Agent numbering: numéros globaux préservés, prochain: **65**. Registry: `fram
 
 Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `framework/agents/_shared/phase-grid.md`.
 
+Agent models & effort (frontmatter `model:` + `effort:`, depuis 2026-05-07) :
+- **20 agents `model: opus` + `effort: xhigh`** : orchestrateurs (bruce, blackemperor, lovecraft, tony, mathieu), audits exhaustifs (sargeras, ed209, agathe, frodo, killbill), génération specs/archi (strange, agamotto, happy, steve, fluke, stark), session lourde (robocop, rodin, benjamin, frontend-orchestrateur).
+- **3 agents `model: haiku` + `effort: low`** : godspeed (00), gandalf (34), tools-checker (43) — scanners read-only, output structuré.
+- **64 agents `model: sonnet`** (sans `effort:` → défaut `high`) : tâches focalisées, audits ciblés.
+- **Session Claude Code recommandée** : `/model opus` (Bruce orchestre hors plan mode — `opusplan` dégrade la qualité). `opus[1m]` si gros codebase et plan Max/Team/Enterprise.
+- **Variable interdite** : `CLAUDE_CODE_SUBAGENT_MODEL` (écraserait les `model:` frontmatter de tous les sous-agents).
+
+Référence canonique : `framework/agents/_shared/model-policy.md` · authoring rules : `.claude/rules/agents-authoring.md`.
+
 ## Managed Agents (Anthropic beta)
 
 Sessions Claude Code cloud sans machine locale. Activation : `./install.sh --with-managed-agents`.

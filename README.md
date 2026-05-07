@@ -197,7 +197,9 @@ ulk tire parti des features récentes de Claude Code :
 | `/branch` (ex `/fork`) | 2.1.71 | Forks de conversation pour explorer plusieurs pistes |
 | `isolation: "worktree"` | 2.1.49 | Audits propres (Sargeras, ED-209) — voir `docs/todo.md` ULK-207 |
 | Subagent forké | 2.1.117 | `CLAUDE_CODE_FORK_SUBAGENT=1` réduit la pollution contexte des orchestrateurs |
-| Sonnet 4.6 / Opus 4.6 | 2.1.45, 2.1.68 | Modèles par défaut ; agents critiques pinned sur Opus |
+| Opus 4.7 / Sonnet 4.6 / Haiku 4.5 | 2.1.111+ | Alias `opus`/`sonnet`/`haiku` dans frontmatter — résolution auto vers la dernière version |
+| `effort:` frontmatter | 2.1.111+ | Override le niveau d'effort par sous-agent (`xhigh` opus, `low` haiku) — protège la qualité même si la session est sur un effort plus bas |
+| `opusplan` model alias | 2.1.x | Opus en plan mode, Sonnet en exécution — **non recommandé pour ulk** (Bruce orchestre hors plan mode) |
 
 ## Agents (85)
 
@@ -206,6 +208,16 @@ Liste complète par catégorie : **[framework/agents/registry.md](framework/agen
 Catégories : `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` · `frontend/` · `analyze/` · `deploy/` · `test/` · `vps/`
 
 Derniers ajouts (56-62) : Killbill (cost killer + killswitch) · Xavier (vérif contexte) · Stark (designer en chef) · Alex (musitech) · Agathe (DA garante du goût) · mdr (Senior Product Strategist) · Frodo (audit générationnel).
+
+### Distribution modèle & effort
+
+| Tier | Effort | # agents | Usage |
+|------|--------|----------|-------|
+| `opus` | `xhigh` | 20 | Orchestration multi-agents, audits exhaustifs, génération specs/archi (bruce, blackemperor, sargeras, ed209, tony…) |
+| `sonnet` | défaut (high) | 64 | Tâches focalisées, audits ciblés, automation (2b3, shuri, vision, frontend/*…) |
+| `haiku` | `low` | 3 | Diagnostic read-only, output structuré (godspeed, gandalf, tools-checker) |
+
+Détails complets : [`framework/agents/_shared/model-policy.md`](framework/agents/_shared/model-policy.md). Pour la session Claude Code, **rester sur `/model opus`** (Bruce orchestre — la qualité dépend d'opus en continu, pas seulement en plan mode). **Ne jamais setter** `CLAUDE_CODE_SUBAGENT_MODEL` (écraserait tous les `model:` frontmatter).
 
 ## Documentation
 
