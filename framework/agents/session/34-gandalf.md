@@ -4,6 +4,7 @@ type: custom-command
 description: Context guardian - monitors context usage, enforces session discipline, and prevents context rot before it happens
 tools: Read, Bash, AskUserQuestionTool
 model: haiku
+effort: low
 phase: review
 invocation: /ulk:gandalf or "gandalf"
 extends:

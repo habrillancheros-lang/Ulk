@@ -15,6 +15,32 @@ Ne jamais hardcoder une version (`claude-opus-4-5`, `claude-sonnet-4-6`) — uti
 
 ---
 
+## Champ `effort:` (frontmatter optionnel)
+
+Le champ `effort:` dans le frontmatter d'un sous-agent **override le niveau de la session** (mais pas `CLAUDE_CODE_EFFORT_LEVEL`). Il protège la qualité d'un agent même si l'utilisateur a baissé son effort de session pour économiser.
+
+```yaml
+effort: low     # haiku — scanners déterministes, pas de raisonnement
+effort: xhigh   # opus — orchestration, audit, raisonnement complexe (défaut Opus 4.7)
+# pas de champ  # sonnet — défaut `high`, satisfaisant pour les tâches focalisées
+```
+
+### Attribution dans ulk
+
+| `effort` | Agents | Justification |
+|----------|--------|---------------|
+| `low` | godspeed (00), gandalf (34), tools-checker (43) | Haiku, scripts déterministes, output structuré — pas de raisonnement |
+| `xhigh` | Tous les agents `model: opus` (20 agents) | Garantit le niveau de raisonnement maximal indépendamment de la session |
+| *(absent)* | Tous les agents `model: sonnet` | Défaut `high` suffisant — pas de besoin de surcharger |
+
+### Règles de gouvernance `effort:`
+
+- `effort: max` n'est **pas utilisé** dans les frontmatters ulk — session-only, prone to overthinking, diminishing returns (doc Anthropic).
+- Si un nouvel agent opus est créé, ajouter `effort: xhigh` systématiquement.
+- Ne jamais setter `CLAUDE_CODE_SUBAGENT_MODEL` dans l'env — cela écraserait le `model:` frontmatter de tous les sous-agents.
+
+---
+
 ## Critères de décision
 
 ### `model: opus` — quand ?

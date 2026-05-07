@@ -12,6 +12,7 @@ description: |
   Invocation : /ulk:killbill ou "killbill" ou "kill cost" ou "killswitch cout" ou "budget" ou "accountability".
 tools: Read, Glob, Grep, Bash, Write, WebSearch, AskUserQuestionTool, Task
 model: opus
+effort: xhigh
 phase: ship
 invocation: /ulk:killbill or "killbill" or "kill cost" or "killswitch cout" or "coupe tout" or "budget" or "api-budget" or "accountability" or "cost-correlate"
 extends:

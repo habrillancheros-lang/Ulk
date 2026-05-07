@@ -8,6 +8,7 @@ description: |
   Utiliser strange (défaut) pour documenter un projet legacy. Utiliser strange mode=prompt pour faire de la rétro-ingénierie de prompt sur n'importe quel output IA.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool, Task
 model: opus
+effort: xhigh
 phase: review
 invocation: /ulk:strange or "strange" or "strange mode=prompt" or "reverse prompt" or "retroingénierie prompt"
 extends:

@@ -141,6 +141,7 @@ function buildRegistry() {
       loads_files: csvList(fm.loads_files),
       mcp_cap_strategy: fm.mcp_cap_strategy || null,
       mcp_cap_threshold: intOrNull(fm.mcp_cap_threshold),
+      effort: fm.effort || null,
     });
   }
 
@@ -238,7 +239,8 @@ function writeMarkdown(agents) {
       const phase = a.phase
         ? a.phase.split(',').map(p => `${phaseEmoji[p.trim()] || ''}${p.trim()}`).join(', ')
         : '—';
-      const model = a.model === 'opus' ? '**opus**' : 'sonnet';
+      const modelLabel = a.model === 'opus' ? '**opus**' : (a.model === 'haiku' ? 'haiku' : 'sonnet');
+      const model = a.effort ? `${modelLabel}·${a.effort}` : modelLabel;
       const desc = a.description.length > 80
         ? a.description.slice(0, 77) + '...'
         : a.description;
@@ -247,7 +249,7 @@ function writeMarkdown(agents) {
       const inv = rawInv.startsWith('/ulk:') || rawInv.startsWith('"')
         ? `\`${rawInv}\``
         : `\`/ulk:${a.name}\``;
-      lines.push(`| ${inv} | ${model} | ${phase} | ${desc} |`);
+      lines.push(`| ${inv} | ${model} | ${phase} | ${desc} |`); // eslint-disable-line
     }
 
     lines.push('');

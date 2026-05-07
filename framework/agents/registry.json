@@ -29,7 +29,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "bruce",
@@ -66,7 +67,8 @@
         "CLAUDE.md"
       ],
       "mcp_cap_strategy": "summarize",
-      "mcp_cap_threshold": 4000
+      "mcp_cap_threshold": 4000,
+      "effort": "xhigh"
     },
     {
       "name": "lovecraft",
@@ -96,7 +98,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "mathieu",
@@ -126,7 +129,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "project-decomposer",
@@ -155,7 +159,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "tony",
@@ -184,7 +189,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "agamotto",
@@ -231,7 +237,8 @@
         "docs/design-wireframe/_index.md"
       ],
       "mcp_cap_strategy": "summarize",
-      "mcp_cap_threshold": 4000
+      "mcp_cap_threshold": 4000,
+      "effort": "xhigh"
     },
     {
       "name": "friday",
@@ -261,7 +268,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "marketing-maestro",
@@ -291,7 +299,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "obsidian-vault",
@@ -320,7 +329,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "shuri",
@@ -350,7 +360,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "strange",
@@ -381,7 +392,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "a11y-auditor",
@@ -411,7 +423,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "agathe",
@@ -450,7 +463,8 @@
         "docs/design-wireframe/_index.md"
       ],
       "mcp_cap_strategy": "summarize",
-      "mcp_cap_threshold": 4000
+      "mcp_cap_threshold": 4000,
+      "effort": "xhigh"
     },
     {
       "name": "alex",
@@ -481,7 +495,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "amiral",
@@ -512,7 +527,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "astride",
@@ -538,7 +554,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "claude-md-optimizer",
@@ -568,7 +585,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "code-graph",
@@ -594,7 +612,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "cutkiller",
@@ -623,7 +642,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "ed209",
@@ -652,7 +672,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "frodo",
@@ -682,7 +703,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "killbill",
@@ -712,7 +734,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "perf-auditor",
@@ -742,7 +765,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "picsou",
@@ -772,7 +796,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "sargeras",
@@ -804,7 +829,8 @@
         "CLAUDE.md"
       ],
       "mcp_cap_strategy": "truncate",
-      "mcp_cap_threshold": 4000
+      "mcp_cap_threshold": 4000,
+      "effort": "xhigh"
     },
     {
       "name": "seo-auditor",
@@ -835,7 +861,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "tools-checker",
@@ -859,7 +886,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "low"
     },
     {
       "name": "vision",
@@ -889,7 +917,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "2b3",
@@ -918,7 +947,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "context-audit",
@@ -945,7 +975,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "gandalf",
@@ -970,7 +1001,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "low"
     },
     {
       "name": "godspeed",
@@ -996,7 +1028,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "low"
     },
     {
       "name": "jean-claude",
@@ -1023,7 +1056,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "robocop",
@@ -1055,7 +1089,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "rodin",
@@ -1081,7 +1116,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "sensei",
@@ -1110,7 +1146,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "task-runner",
@@ -1144,7 +1181,8 @@
         "docs/spec.md"
       ],
       "mcp_cap_strategy": "truncate",
-      "mcp_cap_threshold": 4000
+      "mcp_cap_threshold": 4000,
+      "effort": null
     },
     {
       "name": "xavier",
@@ -1171,7 +1209,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "fluke",
@@ -1201,7 +1240,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "happy",
@@ -1231,7 +1271,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "steve",
@@ -1261,7 +1302,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "bifrost",
@@ -1290,7 +1332,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "brigitte",
@@ -1320,7 +1363,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "analyze-astro",
@@ -1350,7 +1394,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "analyze-next",
@@ -1380,7 +1425,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "analyze-nuxt",
@@ -1410,7 +1456,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "analyze-spip",
@@ -1440,7 +1487,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "analyze-swiftui",
@@ -1470,7 +1518,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "benjamin",
@@ -1501,7 +1550,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "deploy-aws",
@@ -1530,7 +1580,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "deploy-cloudflare",
@@ -1559,7 +1610,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "deploy-docker",
@@ -1588,7 +1640,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "deploy-fly",
@@ -1617,7 +1670,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "deploy-netlify",
@@ -1646,7 +1700,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "deploy-vercel",
@@ -1675,7 +1730,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "ci-guard",
@@ -1703,7 +1759,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "routine",
@@ -1732,7 +1789,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "test-e2e",
@@ -1762,7 +1820,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "test-unit",
@@ -1792,7 +1851,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "backoffice-auditor",
@@ -1823,7 +1883,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "brique",
@@ -1867,7 +1928,8 @@
         "docs/design-wireframe/_index.md"
       ],
       "mcp_cap_strategy": "summarize",
-      "mcp_cap_threshold": 4000
+      "mcp_cap_threshold": 4000,
+      "effort": null
     },
     {
       "name": "frontend-orchestrateur",
@@ -1892,7 +1954,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "frontend-qa",
@@ -1921,7 +1984,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "pencil-generator",
@@ -1951,7 +2015,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "ranma",
@@ -1982,7 +2047,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "shadcn-migrator",
@@ -2016,7 +2082,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "stark",
@@ -2052,7 +2119,8 @@
         "docs/design-wireframe/_index.md"
       ],
       "mcp_cap_strategy": "summarize",
-      "mcp_cap_threshold": 4000
+      "mcp_cap_threshold": 4000,
+      "effort": "xhigh"
     },
     {
       "name": "svg-analyzer",
@@ -2082,7 +2150,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "visual-auditor",
@@ -2113,7 +2182,8 @@
         "docs/design-wireframe/_index.md"
       ],
       "mcp_cap_strategy": "summarize",
-      "mcp_cap_threshold": 4000
+      "mcp_cap_threshold": 4000,
+      "effort": null
     },
     {
       "name": "audit-vps",
@@ -2142,7 +2212,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "backups-vps",
@@ -2171,7 +2242,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "cicd-vps",
@@ -2200,7 +2272,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "cleanup-vps",
@@ -2229,7 +2302,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "compliance-vps",
@@ -2258,7 +2332,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "couts-ressources-vps",
@@ -2287,7 +2362,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "deploiement-vps",
@@ -2316,7 +2392,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "docker-vps",
@@ -2345,7 +2422,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "documentation-vps",
@@ -2374,7 +2452,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "environnements-vps",
@@ -2403,7 +2482,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "incidents-vps",
@@ -2432,7 +2512,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "installateur-vps",
@@ -2461,7 +2542,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "migration-vps",
@@ -2490,7 +2572,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "monitoring-vps",
@@ -2519,7 +2602,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "orchestrateur-vps",
@@ -2549,7 +2633,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "reseau-vps",
@@ -2578,7 +2663,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "securite-vps",
@@ -2607,7 +2693,8 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null
+      "mcp_cap_threshold": null,
+      "effort": null
     }
   ]
 }

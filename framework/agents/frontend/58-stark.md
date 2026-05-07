@@ -11,6 +11,7 @@ description: |
   "design language", "hue", ou "/ulk:stark".
 tools: Read, Write, Glob, Grep, Bash, Task, AskUserQuestionTool
 model: opus
+effort: xhigh
 phase: define
 invocation: /ulk:stark or "stark" or "designer" or "design system" or "design language" or "hue"
 extends:

@@ -4,6 +4,7 @@ type: custom-command
 description: Reverse design system agent - analyse un fichier Figma, Pencil ou Penpot pour en extraire toute la documentation manquante ou absente. Produit tokens, inventaire composants, patterns, guidelines et brief design. Utiliser quand un design system n'est pas documenté, quand on repart d'un fichier de design existant, ou quand on veut aligner code et design en reconstituant la source de vérité design.
 tools: View, Read, Grep, Glob, Write, Bash, AskUserQuestionTool, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_variable_defs, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__search_design_system, mcp__plugin_figma_figma__get_screenshot, mcp__pencil__batch_get, mcp__pencil__get_variables, mcp__pencil__get_style_guide, mcp__pencil__get_style_guide_tags, mcp__pencil__get_editor_state, mcp__pencil__get_screenshot, mcp__pencil__snapshot_layout
 model: opus
+effort: xhigh
 phase: review
 invocation: /ulk:agamotto or "agamotto" or "reverse design system"
 extends:
