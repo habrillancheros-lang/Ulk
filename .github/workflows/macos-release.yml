@@ -39,7 +39,7 @@ concurrency:
 jobs:
   release:
     name: Build, sign, notarize, publish (macos-14)
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 45
     defaults:
       run:
