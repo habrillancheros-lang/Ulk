@@ -44,6 +44,7 @@ paths:
 ./install.sh --with-design-clis          # + bundle design (imagemagick · ffmpeg · svgo · sharp-cli)
 ./install.sh --with-devops-clis          # + bundle devops (terraform · ansible · pulumi · act)
 ./install.sh --with-mobile-clis          # + bundle mobile (xcrun · bundler · fastlane · expo · eas-cli)
+./install.sh --with-obscura              # + Obscura headless browser Rust (required, depuis 2026-05-07) — scraping JS-rendered, JS eval, multi-URL parallèle, serveur CDP · coexiste avec shot-scraper
 ./install.sh --dry-run                    # Simuler sans modifier
 ./install.sh --wizard                     # Forcer le wizard interactif même sur reinstall
 ```
@@ -63,9 +64,16 @@ Pandoc — Convertisseur universel de documents. Promu en base ulk depuis 2026-0
 Install : `brew install pandoc` · `apt install pandoc` · `winget install pandoc`. Vérifier : `pandoc --version`.
 Règle : à invoquer dès qu'un agent lit/produit un format non-Markdown (`.docx`, `.pdf`, `.rst`, `.org`, `.epub`, `.tex`, `.odt`, HTML riche). Ne JAMAIS réécrire un parser ad-hoc. Voir protocole `framework/agents/_shared/obsidian-doc-protocol.md` (section *CLI Pandoc*).
 
-Shot-Scraper (simonw) — Capture web headless : screenshots, JS execution, arbre d'accessibilité. **Adopté en base ulk depuis 2026-05-06** (priority `required` dans `framework/tools/cli-registry.json`). **Remplace `mcp__chrome-devtools__*` pour tous les agents.** Source : https://github.com/simonw/shot-scraper (MIT).
+Shot-Scraper (simonw) — Capture web headless : screenshots, PDF, arbre d'accessibilité, auth interactive. **Adopté en base ulk depuis 2026-05-06** (priority `required` dans `framework/tools/cli-registry.json`). **Remplace `mcp__chrome-devtools__*` pour tous les agents.** Source : https://github.com/simonw/shot-scraper (MIT).
 Install : `pip install shot-scraper && shot-scraper install` (télécharge Chromium via Playwright). Vérifier : `shot-scraper --version`.
-Usage : `shot-scraper <url> -o file.png [--width W --height H --full-page]` · `shot-scraper javascript <url> "js"` · `shot-scraper accessibility <url>` · `shot-scraper multi shots.yml` · `shot-scraper auth <url> auth.json`. Protocole : `framework/agents/_shared/shot-scraper-protocol.md`. Agents : visual-auditor (03), frontend-qa (02), seo-auditor (32), agamotto (17).
+Usage : `shot-scraper <url> -o file.png [--width W --height H --full-page]` · `shot-scraper accessibility <url>` · `shot-scraper pdf <url> file.pdf` · `shot-scraper multi shots.yml` · `shot-scraper auth <url> auth.json`.
+Depuis 2026-05-07, **les use cases JS eval (`shot-scraper javascript`) et scraping multi-URL sont délégués à Obscura** (voir ci-dessous). Shot-scraper conserve le rôle visuel : screenshots, PDF, arbre d'accessibilité, auth.
+Protocole : `framework/agents/_shared/shot-scraper-protocol.md`. Agents : visual-auditor (03), frontend-qa (02), seo-auditor (32), agamotto (17).
+
+Obscura (h4ckf0r0day) — Headless browser engine en Rust, alternative légère à Chrome headless. **Adopté en base ulk depuis 2026-05-07** (priority `required` dans `framework/tools/cli-registry.json`). V8 + Chrome DevTools Protocol (CDP), compatible Puppeteer/Playwright, stealth mode anti-fingerprinting. Bench : 30 MB RAM (vs 200+ MB Chrome), binaire 70 MB (vs 300+ MB), 85 ms page load (vs ~500 ms). Source : https://github.com/h4ckf0r0day/obscura (Apache-2.0).
+Install : binaires releases (`curl -fsSL -o /tmp/obscura.tar.gz https://github.com/h4ckf0r0day/obscura/releases/latest/download/obscura-{aarch64-macos|x86_64-macos|x86_64-linux}.tar.gz && tar -xzf /tmp/obscura.tar.gz -C /tmp && sudo mv /tmp/obscura /usr/local/bin/`) ou `cargo install --git https://github.com/h4ckf0r0day/obscura` (Rust 1.75+). Activation ulk : `./install.sh --with-obscura`. Vérifier : `obscura --version`.
+Usage : `obscura fetch <url> --eval "<js>" [--selector S --wait-until networkidle --timeout 10000 --stealth]` · `obscura scrape urls.txt --concurrency N --eval "<js>" --format json` · `obscura serve --port 9222 --stealth`.
+Règle : *shot-scraper pour ce qui est visuel, Obscura pour ce qui est donnée*. Obscura prend les use cases scraping JS-rendered, JS eval, multi-URL parallèle (workers natifs Rust ~5-10× plus rapides que `shot-scraper multi`), serveur CDP (clients Puppeteer/Playwright). Protocole : `framework/agents/_shared/obscura-protocol.md`. Agents : visual-auditor (03), frontend-qa (02), seo-auditor (32), agamotto (17).
 
 RTK (Rust Token Killer) — proxy CLI qui compresse la sortie des commandes verbose (-60 à -90% tokens). Adopté en base ulk depuis 2026-04-27 (priority `required` dans `framework/tools/cli-registry.json`).
 

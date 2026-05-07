@@ -2159,7 +2159,7 @@
       "category": "frontend",
       "model": "sonnet",
       "phase": "verify",
-      "description": "Audit visuel complet via shot-scraper CLI - screenshots multi-viewport comparatifs, analyse DOM/CSS, arbre d'accessibilité, performance visuelle (LCP/CLS/FCP). Supporte URL unique, liste URLs, ou projet local.",
+      "description": "Audit visuel complet via shot-scraper (screenshots, PDF, a11y) + Obscura (JS eval, scraping multi-URL, CDP) - screenshots multi-viewport comparatifs, analyse DOM/CSS, arbre d'accessibilité, performance visuelle (LCP/CLS/FCP). Supporte URL unique, liste URLs, ou projet local.",
       "tools": [
         "Task",
         "Read",

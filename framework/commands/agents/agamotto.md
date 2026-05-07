@@ -15,6 +15,7 @@ extends:
   - _shared/design-source-protocol.md
   - _shared/update-protocol.md
   - _shared/shot-scraper-protocol.md
+  - _shared/obscura-protocol.md
 context_budget: 14000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
 loads_skills: figma-use, figma-implement-design
@@ -161,14 +162,14 @@ Demarrage de l'analyse...
    → Capture visuelle globale
 ```
 
-#### Penpot (via shot-scraper)
+#### Penpot (capture via shot-scraper, extraction via Obscura)
 
 ```bash
-# 1. Capture generale du fichier Penpot
+# 1. Capture generale du fichier Penpot (visuel → shot-scraper)
 shot-scraper "$PENPOT_URL" -o penpot-capture.png --width 1920 --height 1080
 
-# 2. Extraire les donnees via l'API Penpot
-shot-scraper javascript "$PENPOT_URL" "JSON.stringify(
+# 2. Extraire les donnees via l'API Penpot (JS eval → Obscura, ~5× plus rapide)
+obscura fetch "$PENPOT_URL" --eval "JSON.stringify(
   window.app?.main?.store?.state ?? 'Penpot state non accessible'
 )"
 ```

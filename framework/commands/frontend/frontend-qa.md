@@ -16,6 +16,7 @@ extends:
   - _shared/stack-detection.md
   - _shared/auditor-base.md
   - _shared/shot-scraper-protocol.md
+  - _shared/obscura-protocol.md
 ---
 
 # Frontend QA Agent
@@ -223,8 +224,8 @@ DATE=$(date +%Y%m%d)
 # 1. Screenshot desktop full page
 shot-scraper "$URL" -o "docs/audits/assets/desktop-$DATE.png" --width 1440 --height 900 --full-page
 
-# 2. Analyser structure DOM (headings, CTAs, forms)
-shot-scraper javascript "$URL" "JSON.stringify({
+# 2. Analyser structure DOM (headings, CTAs, forms) — via Obscura (JS eval, ~5× plus rapide que shot-scraper)
+obscura fetch "$URL" --eval "JSON.stringify({
   h1: [...document.querySelectorAll('h1')].map(h => h.textContent.trim()),
   ctas: [...document.querySelectorAll('a[href], button')].map(b => b.textContent.trim()).filter(t => t).slice(0, 20),
   forms: document.querySelectorAll('form').length,
@@ -444,4 +445,4 @@ npx vite-bundle-visualizer
 - Focus on **actionable** recommendations
 - Group related issues for easier remediation
 - Consider framework-specific best practices
-- Landing mode requires shot-scraper (`pip install shot-scraper && shot-scraper install`) for screenshots and DOM analysis
+- Landing mode requires shot-scraper (`pip install shot-scraper && shot-scraper install`) for screenshots, et obscura (`./install.sh --with-obscura`) pour l'analyse DOM/JS eval (depuis 2026-05-07). Voir `_shared/obscura-protocol.md` pour la matrice de décision.

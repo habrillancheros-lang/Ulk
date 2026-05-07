@@ -142,7 +142,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:frontend:shadcn-migrator` | sonnet | 🔍review | Audit et plan de migration shadcn/ui. Analyse le code source (composants, pag... |
 | `/ulk:stark` | **opus**·xhigh | 💡define | Stark — Designer en chef. Transforme un brief de marque, une URL, des screens... |
 | `/ulk:frontend:svg-analyzer` | sonnet | 🔨build | Analyse exhaustive d'un projet React/Next.js - identifie pages, layouts et co... |
-| `/ulk:frontend:visual-auditor` | sonnet | ✅verify | Audit visuel complet via shot-scraper CLI - screenshots multi-viewport compar... |
+| `/ulk:frontend:visual-auditor` | sonnet | ✅verify | Audit visuel complet via shot-scraper (screenshots, PDF, a11y) + Obscura (JS ... |
 
 ## VPS (vps/)
 
