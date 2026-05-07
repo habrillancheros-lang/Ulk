@@ -91,6 +91,11 @@ var All = []Installable{
 		configSrc: "memory-loop.json",
 	},
 	&HookModule{
+		base:      base{key: "auto-dream", flag: "--with-auto-dream", label: "auto-dream", description: "cycle de consolidation mémoire REM-style (24h + 5 sessions → merge doublons, normalise horodatages, archive obsolètes, reconstruit MOC) — voir _shared/auto-dream-protocol.md", category: "hooks"},
+		scriptSrc: "auto-dream.sh",
+		configSrc: "auto-dream.json",
+	},
+	&HookModule{
 		base:      base{key: "xavier-hook", flag: "--with-xavier-hook", label: "xavier-hook", description: "vérification contexte SessionStart, 0 tokens Claude", category: "hooks"},
 		configSrc: "xavier-session-check.json",
 	},
