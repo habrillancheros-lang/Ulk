@@ -1750,26 +1750,6 @@
       ]
     },
     {
-      "id": "renderctl",
-      "name": "Render CLI (renderctl)",
-      "command": "renderctl",
-      "check": "renderctl --version",
-      "install": {
-        "macos": "brew tap render-oss/render && brew install renderctl",
-        "note": "CLI Render.com. Source : https://render.com/docs/cli (propriétaire/free). Requiert RENDER_API_KEY. Activation ulk : ./install.sh --with-cloud-clis."
-      },
-      "required_by": [
-        "--with-cloud-clis"
-      ],
-      "priority": "recommended",
-      "category": "cloud",
-      "examples": [
-        "renderctl services list",
-        "renderctl deploys create --service-id srv-xxxx",
-        "renderctl logs --service-id srv-xxxx --tail"
-      ]
-    },
-    {
       "id": "railway",
       "name": "Railway CLI",
       "command": "railway",
