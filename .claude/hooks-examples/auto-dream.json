@@ -1,0 +1,51 @@
+{
+  "_comment": "Auto Dream hook for ulk — copy the 'hooks' block into your ~/.claude/settings.json. Spec : framework/agents/_shared/auto-dream-protocol.md. Cycle de consolidation mémoire inspiré du sommeil REM : merge doublons, normalise horodatages, archive obsolètes, reconstruit l'index. Conditions par défaut : 24h écoulées ET ≥5 sessions depuis le dernier cycle. Le hook lance le trigger en arrière-plan, ne bloque jamais la session.",
+
+  "_install": "Run ./install.sh --with-auto-dream to copy this file into your ~/.claude/hooks-examples/ folder + the trigger script into ~/.claude/hooks/. Then merge the hooks block manually into your ~/.claude/settings.json (this script does NOT modify your settings automatically — by design).",
+
+  "_requires": "framework/tools/hooks/auto-dream.sh installed in ~/.claude/hooks/auto-dream.sh (handled by --with-auto-dream).",
+
+  "hooks": {
+    "SessionStart": [
+      {
+        "_comment": "On session start, increment the session counter and trigger a dream cycle in background if conditions are met (24h + 5 sessions). Pure shell, 0 token cost. The cycle itself runs in background via `claude --headless` and never blocks the user session.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -x ~/.claude/hooks/auto-dream.sh && ~/.claude/hooks/auto-dream.sh tick >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ]
+  },
+
+  "_environment": {
+    "_comment": "Override default thresholds via these env vars in your shell profile or ~/.claude/settings.json (env section).",
+    "AUTO_DREAM_MIN_HOURS": 24,
+    "AUTO_DREAM_MIN_SESSIONS": 5
+  },
+
+  "_commands": {
+    "_comment": "Manual control commands. The trigger script is also useful standalone.",
+    "status": "~/.claude/hooks/auto-dream.sh status",
+    "force_cycle": "~/.claude/hooks/auto-dream.sh force",
+    "reset_counter": "~/.claude/hooks/auto-dream.sh reset",
+    "natural_invocation": "Say 'consolidate my memory files' or 'lovecraft memory dream' inside any Claude Code session — same effect as the hook trigger but synchronous and visible."
+  },
+
+  "_alternative_strict_mode": {
+    "_comment": "Pour les utilisateurs qui veulent un cycle TRES fréquent (debug ou vault à fort turnover) : abaisse les seuils à 8h / 2 sessions. ⚠️ génère plus de churn git sur docs/_memory/.",
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "AUTO_DREAM_MIN_HOURS=8 AUTO_DREAM_MIN_SESSIONS=2 ~/.claude/hooks/auto-dream.sh tick >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -22,6 +22,7 @@ paths:
 ./install.sh --with-nothing-design        # + skill Nothing design system (dominikmartn)
 ./install.sh --with-hue-skill             # + skill Hue design language generator (dominikmartn)
 ./install.sh --with-memory-loop           # + hooks memory loop
+./install.sh --with-auto-dream            # + hook Auto Dream consolidation REM-style (24h + 5 sessions → merge doublons, normalise horodatages, archive obsolètes, reconstruit MOC) — sandbox stricte, lock multi-instances, background ; voir _shared/auto-dream-protocol.md
 ./install.sh --with-xavier-hook           # + hook SessionStart Xavier (carte contexte + mini-diff, 0 tokens Claude)
 ./install.sh --with-cli-telemetry         # + hook CLI usage tracking → ./framework/tools/cli-report.sh
 ./install.sh --with-accountability        # + audit trail mutations (Edit/Write/Bash) → .ulk-reports/accountability.jsonl

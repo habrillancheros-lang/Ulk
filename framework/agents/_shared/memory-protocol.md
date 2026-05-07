@@ -36,6 +36,9 @@ Session active
 
 **Principe** : MEMORY.md est un **staging file** transient. Le vault Obsidian est la **source de vérité persistante**. CLAUDE.md est la **surface de distribution** vers les nouvelles sessions.
 
+> **Cycle de consolidation REM-style** : voir `_shared/auto-dream-protocol.md`. **Capture écrit, dream nettoie.**
+> Auto Dream est l'étape 4 de la boucle : elle merge les doublons, normalise les horodatages relatifs, archive les obsolètes et reconstruit `00-MOC.md`. Déclenchement automatique (hook) quand 24h écoulées + 5 sessions, ou manuel via `lovecraft memory dream` ou « consolidate my memory files ».
+
 ---
 
 ## 1. Format `MEMORY.md` (staging projet)
@@ -263,10 +266,11 @@ Lovecraft `memory distribute` injecte un bloc dans `CLAUDE.md` projet, **toujour
 
 ### `47-lovecraft` (orchestrateur)
 
-Mode `memory` avec 4 sous-commandes :
+Mode `memory` avec sous-commandes :
 - `lovecraft memory capture` → lit MEMORY.md, délègue à `obsidian-vault (39)`, archive MEMORY.md
 - `lovecraft memory distribute` → lit `docs/_memory/`, filtre, délègue à `shuri (01) mode=sync`
 - `lovecraft memory surface` → lit `docs/_memory/`, retourne un résumé court (10-20 entrées) pour Godspeed/Bruce
+- `lovecraft memory dream [--force] [--dry-run]` → **(AUTO-DREAM)** consolidation REM-style : merge doublons (similarité ≥ 0.85), normalise horodatages relatifs en dates absolues, archive obsolètes (`> 90j` + non-référencées), promeut patterns récurrents en règles, reconstruit `00-MOC.md`. Conditions auto : 24h + 5 sessions (`.claude/state/auto-dream.json`). Sandbox d'écriture stricte : `docs/_memory/**` + bloc CLAUDE.md vault uniquement. Lock file pour concurrence multi-instances. Voir `_shared/auto-dream-protocol.md`.
 - `lovecraft memory curate [--dry-run] [--threshold-days N]` → scan vault, scoring pertinence, déduplication (similarité ≥ 0.85), archivage entrées obsolètes (score ≤ 0 + date > N jours, défaut 90) vers `docs/_memory/archive/` ; `--dry-run` par défaut (simulation sans écriture)
 - `lovecraft memory audit [--since YYYY-MM-DD] [--verbose]` → liste les archives `.claude/memory-archive/MEMORY-*.md` avec méta-data (date, nb entrées `###`, catégories `##`) ; tableau Markdown + résumé statistique ; `--since` filtre par date ; `--verbose` ajoute les titres des entrées
 - `lovecraft memory redact <target> [--dry-run] [--reason "..."]` → purge le contenu d'une archive (`archive:YYYY-MM-DD`) ou d'une entrée vault (`vault:<slug>`) pour PII/secret leak ; backup dans `.claude/memory-archive/redacted/` avant modification ; log dans `.ulk-reports/redact-log.jsonl` ; `--dry-run` par défaut (sécurité)
@@ -292,6 +296,7 @@ Nouvelle Phase 5 (vault health) :
 - Si `MEMORY.md` existe et > 100 lignes → alerte "MEMORY.md déborde, lance `lovecraft memory capture`"
 - Si `docs/_memory/` existe et dernière modif > 30 jours → alerte "vault potentiellement obsolète"
 - Si bloc CLAUDE.md `<!-- vault:begin -->` absent alors que vault existe → alerte "distribute jamais lancé"
+- Si `.claude/state/auto-dream.json#last_run_at` > 7 jours alors que conditions remplies → alerte "Auto Dream désactivé ou cassé, lance `~/.claude/hooks/auto-dream.sh status`"
 
 ---
 
