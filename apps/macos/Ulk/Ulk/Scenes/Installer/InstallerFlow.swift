@@ -124,11 +124,19 @@ struct InstallerFlow: View {
                 running = false
                 step = .done
             }
+            await AppNotifications.notify(
+                title: "Ulk install completed",
+                body: "\(chosen.count) option(s) applied. Open the dashboard to manage."
+            )
         } catch {
             await MainActor.run {
                 running = false
                 failure = error.localizedDescription
             }
+            await AppNotifications.notify(
+                title: "Ulk install failed",
+                body: error.localizedDescription
+            )
         }
     }
 }

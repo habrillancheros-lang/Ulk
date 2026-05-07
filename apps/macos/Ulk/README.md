@@ -7,8 +7,9 @@ Wrappe le CLI Go (`framework/cli/`) via `Process`. Auto-update via Sparkle.
 
 ## Statut
 
-**v0.3 — Sparkle 2.x intégré + pipeline de release CI signé+notarié.**
-Première release publique possible dès que les 7 secrets GitHub sont en place.
+**v0.4 — feature complete.** Toggles fonctionnels sur les 4 onglets, viewer d'audit
+trail, notifications natives macOS, Sparkle auto-update branché, pipeline release
+CI prêt — il manque juste les 7 secrets GitHub pour cut une release publique.
 
 ## Structure
 
@@ -16,13 +17,15 @@ Première release publique possible dès que les 7 secrets GitHub sont en place.
 Ulk/
 ├── UlkApp.swift              @main · route Installer ↔ Dashboard via SystemState
 ├── Models/
-│   ├── SystemState.swift     ObservableObject + SystemSnapshot
-│   ├── InstallOption.swift   catalog des 30+ flags --with-*
-│   └── UlkReports.swift      types Codable miroir du contrat JSON Go
+│   ├── SystemState.swift          ObservableObject + SystemSnapshot
+│   ├── InstallOption.swift        catalog des 30+ flags --with-*
+│   ├── UlkReports.swift           types Codable miroir du contrat JSON Go
+│   └── AccountabilityEntry.swift  parser .ulk-reports/accountability.jsonl
 ├── Services/
-│   ├── UlkBridge.swift       Process wrapper + parsing JSON status/doctor/check
-│   ├── RegistryLoader.swift  lit framework/tools/cli-registry.json + agents/registry.json
-│   └── UpdateChecker.swift   stub Sparkle (à câbler v0.3)
+│   ├── UlkBridge.swift            Process wrapper : install/status/doctor/check + MCPs + CLI install + skill remove
+│   ├── RegistryLoader.swift       lit framework/tools/cli-registry.json + agents/registry.json
+│   ├── UpdateChecker.swift        Sparkle 2.x facade (SPUStandardUpdaterController)
+│   └── NotificationCenter.swift   AppNotifications.notify (UNUserNotificationCenter)
 ├── Scenes/
 │   ├── Installer/            WelcomeView · OptionsView · InstallProgressView
 │   └── Dashboard/            DashboardShell + 4 onglets (Skills · MCPs · CLIs · Config)
