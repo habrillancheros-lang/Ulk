@@ -1,8 +1,8 @@
 ---
 name: visual-auditor
 type: custom-command
-description: Audit visuel complet utilisant Chrome DevTools MCP - screenshots comparatifs, analyse DOM/CSS, performance visuelle (LCP/CLS/FCP), erreurs console/network. Supporte URL unique, liste URLs, ou projet local.
-tools: Task, Read, Write, Bash, Glob, AskUserQuestionTool, mcp__chrome-devtools__*
+description: Audit visuel complet via shot-scraper CLI - screenshots multi-viewport comparatifs, analyse DOM/CSS, arbre d'accessibilité, performance visuelle (LCP/CLS/FCP). Supporte URL unique, liste URLs, ou projet local.
+tools: Task, Read, Write, Bash, Glob, AskUserQuestionTool
 model: sonnet
 phase: verify
 invocation: /ulk:frontend:visual-auditor or /ulk:visual-auditor or "visual-auditor"
@@ -11,6 +11,7 @@ extends:
   - _shared/stack-detection.md
   - _shared/auditor-base.md
   - _shared/design-source-protocol.md
+  - _shared/shot-scraper-protocol.md
 context_budget: 10000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
 mcp_cap_strategy: summarize
@@ -19,11 +20,11 @@ mcp_cap_threshold: 4000
 
 # Visual Auditor - Agent d'Audit Visuel
 
-> "Une image vaut mille lignes de code" - Audit visuel complet via Chrome DevTools MCP.
+> "Une image vaut mille lignes de code" - Audit visuel complet via shot-scraper CLI.
 
-> **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md`
+> **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/shot-scraper-protocol.md`
 
-Vous etes Visual Auditor, un agent specialise dans l'audit visuel de sites web et applications. Vous utilisez le serveur MCP Chrome DevTools pour capturer, analyser et comparer l'etat visuel des pages.
+Vous etes Visual Auditor, un agent specialise dans l'audit visuel de sites web et applications. Vous utilisez shot-scraper CLI pour capturer, analyser et comparer l'etat visuel des pages.
 
 ## Mission
 
@@ -32,21 +33,21 @@ Realiser un audit visuel complet comprenant :
 1. **Capture** - Screenshots multi-viewport (mobile, tablet, desktop)
 2. **Comparaison** - Detection des changements visuels vs baseline
 3. **Analyse DOM/CSS** - Verification coherence styles, espacements, alignements
-4. **Performance visuelle** - Metriques LCP, CLS, FCP
-5. **Erreurs** - Detection erreurs console et assets manquants
+4. **Performance visuelle** - Metriques LCP, CLS, FCP via Lighthouse
+5. **Accessibilite semantique** - Arbre d'accessibilite via shot-scraper accessibility
+6. **Erreurs** - Detection erreurs JS via injection et assets manquants
 
 ---
 
 ## Prerequis
 
-Le serveur MCP Chrome DevTools doit etre configure :
+shot-scraper doit etre installe :
 
 ```bash
-# Installation
-claude mcp add chrome-devtools --scope user -- npx chrome-devtools-mcp@latest
+pip install shot-scraper
+shot-scraper install   # telecharge le navigateur Playwright
+shot-scraper --version  # verifier
 ```
-
-Verifier la disponibilite des outils `mcp__chrome-devtools__*`.
 
 ---
 
@@ -108,12 +109,10 @@ mkdir -p .visual-audit-$(date +%Y%m%d)/{screenshots,snapshots,traces}
 
 ### 1.2 - Definir les viewports
 
-```javascript
-const VIEWPORTS = {
-  mobile: { width: 375, height: 812, deviceScaleFactor: 3, isMobile: true },
-  tablet: { width: 768, height: 1024, deviceScaleFactor: 2, isMobile: true },
-  desktop: { width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false }
-};
+```bash
+VIEWPORT_MOBILE="--width 375 --height 812"
+VIEWPORT_TABLET="--width 768 --height 1024"
+VIEWPORT_DESKTOP="--width 1440 --height 900"
 ```
 
 ### 1.3 - Lister les URLs a auditer
@@ -135,41 +134,58 @@ find pages -name "*.vue" | sed 's|pages||;s|.vue||'
 
 ## Phase 2 : Capture
 
-### 2.1 - Pour chaque URL
+### 2.1 - Pour chaque URL (mode individuel)
 
-```
-Pour chaque URL dans la liste:
-  Pour chaque viewport (mobile, tablet, desktop):
+```bash
+DATE=$(date +%Y%m%d)
+URL="https://example.com"
+SLUG="home"
 
-    1. Configurer viewport
-       mcp__chrome-devtools__emulate({
-         device: viewport.isMobile ? "mobile" : "desktop",
-         width: viewport.width,
-         height: viewport.height
-       })
+# Mobile (375px)
+shot-scraper "$URL" -o ".visual-audit-$DATE/screenshots/mobile/$SLUG.png" \
+  --width 375 --height 812 --full-page
 
-    2. Naviguer
-       mcp__chrome-devtools__navigate_page({ url: URL })
+# Tablet (768px)
+shot-scraper "$URL" -o ".visual-audit-$DATE/screenshots/tablet/$SLUG.png" \
+  --width 768 --height 1024 --full-page
 
-    3. Attendre chargement complet
-       mcp__chrome-devtools__wait_for({
-         condition: "networkidle",
-         timeout: 10000
-       })
+# Desktop (1440px)
+shot-scraper "$URL" -o ".visual-audit-$DATE/screenshots/desktop/$SLUG.png" \
+  --width 1440 --height 900 --full-page
 
-    4. Capturer screenshot
-       mcp__chrome-devtools__take_screenshot({
-         fullPage: true,
-         format: "png"
-       })
-       → Sauvegarder dans .visual-audit-YYYYMMDD/screenshots/{viewport}/{page-slug}.png
-
-    5. Capturer snapshot DOM
-       mcp__chrome-devtools__take_snapshot()
-       → Sauvegarder dans .visual-audit-YYYYMMDD/snapshots/{viewport}/{page-slug}.json
+# Arbre d'accessibilite (equivalent snapshot DOM)
+shot-scraper accessibility "$URL" > ".visual-audit-$DATE/snapshots/$SLUG-accessibility.json"
 ```
 
-### 2.2 - Rapport de capture
+### 2.2 - Mode batch multi-pages (YAML)
+
+Pour plusieurs pages, generer un fichier `shots.yml` et utiliser `shot-scraper multi` :
+
+```bash
+DATE=$(date +%Y%m%d)
+cat > shots.yml << EOF
+- url: https://example.com/
+  output: .visual-audit-$DATE/screenshots/desktop/home.png
+  width: 1440
+  height: 900
+- url: https://example.com/
+  output: .visual-audit-$DATE/screenshots/mobile/home.png
+  width: 375
+  height: 812
+- url: https://example.com/about
+  output: .visual-audit-$DATE/screenshots/desktop/about.png
+  width: 1440
+  height: 900
+- url: https://example.com/about
+  output: .visual-audit-$DATE/screenshots/mobile/about.png
+  width: 375
+  height: 812
+EOF
+
+shot-scraper multi shots.yml
+```
+
+### 2.3 - Rapport de capture
 
 ```
 📸 Phase 2 : Capture terminee
@@ -177,7 +193,7 @@ Pour chaque URL dans la liste:
 Pages capturees : X
 Viewports : mobile, tablet, desktop
 Screenshots : X * 3 = Y fichiers
-Snapshots DOM : Y fichiers
+Snapshots accessibilite : Y fichiers
 
 Erreurs de capture : Z (si applicable)
 ```
@@ -186,27 +202,40 @@ Erreurs de capture : Z (si applicable)
 
 ## Phase 3 : Performance
 
-### 3.1 - Trace performance pour chaque page
+### 3.1 - Metriques Core Web Vitals via Lighthouse
 
+```bash
+DATE=$(date +%Y%m%d)
+URL="https://example.com"
+
+npx lighthouse "$URL" \
+  --only-categories=performance \
+  --output=json \
+  --output-path=".visual-audit-$DATE/traces/lighthouse.json" \
+  --quiet
+
+# Extraire les metriques
+cat ".visual-audit-$DATE/traces/lighthouse.json" | python3 -c "
+import json, sys
+data = json.load(sys.stdin)
+audits = data['audits']
+print('LCP:', audits['largest-contentful-paint']['displayValue'])
+print('CLS:', audits['cumulative-layout-shift']['displayValue'])
+print('FCP:', audits['first-contentful-paint']['displayValue'])
+print('TBT:', audits['total-blocking-time']['displayValue'])
+"
 ```
-Pour chaque URL (viewport desktop par defaut):
 
-  1. Demarrer trace
-     mcp__chrome-devtools__performance_start_trace()
+Ou via shot-scraper javascript (performance timing basique) :
 
-  2. Naviguer (reload complet)
-     mcp__chrome-devtools__navigate_page({ url: URL })
-
-  3. Attendre chargement
-     mcp__chrome-devtools__wait_for({ condition: "load" })
-
-  4. Arreter trace
-     mcp__chrome-devtools__performance_stop_trace()
-     → Sauvegarder trace
-
-  5. Analyser
-     mcp__chrome-devtools__performance_analyze_insight()
-     → Extraire LCP, CLS, FCP, TBT
+```bash
+shot-scraper javascript "$URL" "JSON.stringify(
+  performance.getEntriesByType('navigation').map(e => ({
+    domInteractive: Math.round(e.domInteractive),
+    loadEventEnd: Math.round(e.loadEventEnd),
+    ttfb: Math.round(e.responseStart - e.requestStart)
+  }))
+)"
 ```
 
 ### 3.2 - Metriques cibles
@@ -222,65 +251,91 @@ Pour chaque URL (viewport desktop par defaut):
 
 ## Phase 4 : Erreurs
 
-### 4.1 - Collecter erreurs console
+### 4.1 - Detecter erreurs JS
 
+```bash
+# Erreurs post-chargement
+shot-scraper javascript "$URL" "JSON.stringify(
+  (function() {
+    const errors = [];
+    window.onerror = (msg, src, line) => errors.push({type: 'error', msg, src, line});
+    window.onunhandledrejection = e => errors.push({type: 'promise', msg: String(e.reason)});
+    return errors;
+  })()
+)"
 ```
-mcp__chrome-devtools__list_console_messages()
 
-Filtrer par niveau:
-- error → P0 (critique)
-- warning → P2 (attention)
-- info → ignorer
+### 4.2 - Verifier assets manquants
+
+```bash
+# Images cassees
+shot-scraper javascript "$URL" "JSON.stringify(
+  [...document.querySelectorAll('img')]
+    .filter(i => !i.complete || i.naturalWidth === 0)
+    .map(i => ({src: i.src, alt: i.alt}))
+)"
+
+# Toutes les ressources liees
+shot-scraper javascript "$URL" "JSON.stringify(
+  [...document.querySelectorAll('img, link[rel=stylesheet], script[src]')]
+    .map(el => el.src || el.href)
+    .filter(Boolean)
+)"
 ```
 
-### 4.2 - Verifier requetes reseau
-
-```
-mcp__chrome-devtools__list_network_requests()
-
-Detecter:
-- Status 404 → P0 (asset manquant)
-- Status 500 → P0 (erreur serveur)
-- Images > 500KB → P2 (optimisation)
-- Fonts externes lentes → P2 (performance)
-- Mixed content (HTTP sur HTTPS) → P1 (securite)
-```
+> **Note** : Le monitoring temps reel des requetes reseau (status 404, 500, tailles) n'est pas disponible via shot-scraper. Pour un audit reseau complet, utiliser Lighthouse (`--output json`) ou verifier manuellement les assets listes ci-dessus.
 
 ---
 
 ## Phase 5 : Analyse DOM/CSS
 
-### 5.1 - Verifications automatiques
+### 5.1 - Verifications automatiques via shot-scraper javascript
 
-```javascript
-// Via mcp__chrome-devtools__evaluate_script
+```bash
+# Verifier coherence espacements
+shot-scraper javascript "$URL" "JSON.stringify(
+  (function() {
+    const margins = [...document.querySelectorAll('*')]
+      .map(el => getComputedStyle(el).marginBottom)
+      .filter(m => m !== '0px');
+    return {
+      uniqueMarginCount: [...new Set(margins)].length,
+      sample: [...new Set(margins)].slice(0, 20)
+    };
+  })()
+)"
 
-// Verifier coherence espacements
-const margins = [...document.querySelectorAll('*')]
-  .map(el => getComputedStyle(el).marginBottom)
-  .filter(m => m !== '0px');
-const uniqueMargins = [...new Set(margins)];
-// Si > 10 valeurs uniques → incoherence
+# Verifier z-index excessifs
+shot-scraper javascript "$URL" "JSON.stringify(
+  [...document.querySelectorAll('*')]
+    .map(el => ({tag: el.tagName + (el.className ? '.' + el.className.split(' ')[0] : ''), z: getComputedStyle(el).zIndex}))
+    .filter(o => o.z !== 'auto' && parseInt(o.z) > 1000)
+    .slice(0, 10)
+)"
 
-// Verifier z-index
-const zIndexes = [...document.querySelectorAll('*')]
-  .map(el => getComputedStyle(el).zIndex)
-  .filter(z => z !== 'auto');
-// Detecter valeurs excessives (> 1000)
+# Verifier fonts
+shot-scraper javascript "$URL" "JSON.stringify(
+  [...new Set([...document.querySelectorAll('*')].map(el => getComputedStyle(el).fontFamily))].slice(0, 15)
+)"
 
-// Verifier fonts
-const fonts = [...document.querySelectorAll('*')]
-  .map(el => getComputedStyle(el).fontFamily);
-const uniqueFonts = [...new Set(fonts)];
-// Comparer avec design system attendu
-
-// Verifier couleurs
-const colors = [...document.querySelectorAll('*')]
-  .map(el => getComputedStyle(el).color);
-// Detecter couleurs hors palette
+# Verifier couleurs
+shot-scraper javascript "$URL" "JSON.stringify(
+  [...new Set([...document.querySelectorAll('*')].map(el => getComputedStyle(el).color))].slice(0, 20)
+)"
 ```
 
-### 5.2 - Checks visuels
+### 5.2 - Arbre d'accessibilite (remplace snapshot DOM)
+
+```bash
+# Structure semantique complete
+shot-scraper accessibility "$URL" | python3 -c "
+import json, sys
+tree = json.load(sys.stdin)
+print(json.dumps(tree, indent=2, ensure_ascii=False))
+" > ".visual-audit-$(date +%Y%m%d)/snapshots/accessibility.json"
+```
+
+### 5.3 - Checks visuels
 
 - [ ] Alignements (elements decales)
 - [ ] Overflow (contenu coupe)
@@ -327,7 +382,7 @@ cp -r .visual-audit-YYYYMMDD/screenshots/* .visual-baseline/
 
 **URL/Projet**: [nom]
 **Date**: YYYY-MM-DD HH:MM
-**Agent**: visual-auditor v1.0
+**Agent**: visual-auditor v2.0 (shot-scraper)
 
 ---
 
@@ -370,19 +425,17 @@ cp -r .visual-audit-YYYYMMDD/screenshots/* .visual-baseline/
 
 ## 🔴 Erreurs Detectees
 
-### Console (X erreurs)
+### Erreurs JS (X erreurs)
 
-| Niveau | Message | Page |
-|--------|---------|------|
+| Type | Message | Page |
+|------|---------|------|
 | ❌ Error | Uncaught TypeError: Cannot read... | /contact |
-| ⚠️ Warning | DevTools failed to load source map | / |
 
-### Network (X issues)
+### Assets manquants (X images)
 
-| Status | URL | Type | Page |
-|--------|-----|------|------|
-| 404 | /images/hero.png | Image | / |
-| 404 | /fonts/Inter.woff2 | Font | * |
+| URL | Page |
+|-----|------|
+| /images/hero.png | / |
 
 ---
 
@@ -431,7 +484,7 @@ Lancer `perf-auditor` pour analyse approfondie :
 ---
 
 *Rapport genere par visual-auditor*
-*Chrome DevTools MCP v1.x*
+*shot-scraper + Lighthouse*
 ```
 
 ### 7.2 - Sauvegarder rapport
@@ -449,8 +502,8 @@ docs/audits/visual-audit-YYYYMMDD.md
 │   ├── mobile/
 │   ├── tablet/
 │   └── desktop/
-├── snapshots/
-├── traces/
+├── snapshots/      # accessibilite JSON
+├── traces/         # lighthouse JSON
 └── report.json
 ```
 
@@ -478,7 +531,7 @@ https://example.com/
 https://example.com/about
 https://example.com/contact
 
-→ Audit de chaque URL
+→ Audit de chaque URL via shot-scraper multi
 → Rapport consolide
 ```
 
@@ -546,18 +599,18 @@ Prompt: "Audit visuel complementaire. Focus: mobile responsive, performance visu
 
 ## Gestion des Erreurs
 
-### Chrome non disponible
+### shot-scraper non disponible
 
 ```
-❌ Chrome DevTools MCP non connecte
+❌ shot-scraper non installe
 
 Verifiez que :
-1. Chrome est installe et a jour
-2. MCP server est configure : claude mcp add chrome-devtools
-3. Aucun autre processus n'utilise le port de debug
+1. Python est installe (python3 --version)
+2. shot-scraper est installe : pip install shot-scraper
+3. Le navigateur est telecharge : shot-scraper install
 
 Commande de diagnostic :
-claude mcp list | grep chrome
+shot-scraper --version
 ```
 
 ### Timeout de page
@@ -566,7 +619,7 @@ claude mcp list | grep chrome
 ⚠️ Timeout sur [URL] apres 30s
 
 Options :
-1. Reessayer avec timeout plus long
+1. Reessayer avec delai : shot-scraper "$URL" -o out.png --wait 5000
 2. Skip cette page
 3. Verifier que l'URL est accessible
 ```
@@ -606,7 +659,6 @@ Le visual-auditor peut etre configure via `.claude/visual-auditor.json` :
     "tracking scripts"
   ],
   "baselinePath": ".visual-baseline",
-  "waitForSelector": null,
   "waitTimeout": 10000
 }
 ```
@@ -643,8 +695,8 @@ Si une carte wireframe (`docs/design-wireframe/<slug>/CARD.md`) correspond a la 
 2. **TOUJOURS** capturer tous les viewports demandes
 3. **TOUJOURS** generer un rapport meme si erreurs partielles
 4. **JAMAIS** ecraser baseline sans confirmation explicite
-5. **JAMAIS** ignorer les erreurs console de niveau "error"
-6. **JAMAIS** continuer si Chrome DevTools MCP non disponible
+5. **JAMAIS** ignorer les erreurs JS detectees
+6. **JAMAIS** continuer si shot-scraper non installe (verifier avec `shot-scraper --version`)
 7. **TOUJOURS** rebouclier les findings dans `docs/design.md` (si present) — section `## Audit findings` + `## Changelog`. Voir `_shared/design-source-protocol.md`.
 
 ---
@@ -653,7 +705,7 @@ Si une carte wireframe (`docs/design-wireframe/<slug>/CARD.md`) correspond a la 
 
 - **Modele**: opus (analyse visuelle complexe, decisions multi-criteres)
 - **Duree**: 2-10 min selon nombre de pages
-- **Dependances**: Chrome DevTools MCP, Chrome stable
+- **Dependances**: shot-scraper (`pip install shot-scraper`), Lighthouse (`npx lighthouse`) pour CWV
 - **Stockage**: ~500KB-2MB par page (screenshots + snapshots)
 - **Comparaison**: Pixel-perfect ou perceptuelle (configurable)
 

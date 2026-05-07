@@ -2,7 +2,7 @@
 name: seo-auditor
 type: custom-command
 description: Audit SEO et GEO complet. Analyse technique (meta, sitemap, schema.org), on-page (titres, headings, contenu), performance (Core Web Vitals), et GEO (Generative Engine Optimization pour IA). Génère un rapport avec scores et crée les tâches d'optimisation.
-tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, WebFetch, mcp__chrome-devtools__list_pages, mcp__chrome-devtools__new_page, mcp__chrome-devtools__select_page, mcp__chrome-devtools__navigate_page, mcp__chrome-devtools__take_snapshot, mcp__chrome-devtools__take_screenshot, mcp__chrome-devtools__evaluate_script, mcp__chrome-devtools__list_network_requests
+tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, WebFetch
 model: sonnet
 phase: review
 invocation: /ulk:seo-auditor or "seo-auditor"
@@ -11,6 +11,7 @@ extends:
   - _shared/stack-detection.md
   - _shared/auditor-base.md
   - _shared/checklists/seo-report-template.md
+  - _shared/shot-scraper-protocol.md
 ---
 
 # Agent SEO & GEO Auditor
@@ -249,35 +250,31 @@ find . -path "*/locales/*" -o -path "*/i18n/*" -o -path "*/translations/*" 2>/de
 
 ### 3.1 - ANALYSE DU CONTENU
 
-Si URL de production disponible, utiliser Chrome DevTools :
+Si URL de production disponible, utiliser shot-scraper javascript :
 
-```javascript
-// Via evaluate_script
-(function() {
-  const h1 = document.querySelectorAll('h1');
-  const title = document.title;
-  const meta = document.querySelector('meta[name="description"]');
-  const wordCount = document.body.innerText.split(/\s+/).length;
-  const images = document.querySelectorAll('img');
-  const imagesWithoutAlt = [...images].filter(i => !i.alt).length;
-  const links = document.querySelectorAll('a[href]');
-  const internalLinks = [...links].filter(l => l.hostname === location.hostname).length;
-  const externalLinks = [...links].filter(l => l.hostname !== location.hostname).length;
-
-  return {
-    h1Count: h1.length,
-    h1Text: [...h1].map(h => h.textContent),
-    title,
-    titleLength: title.length,
-    description: meta?.content,
-    descriptionLength: meta?.content?.length || 0,
-    wordCount,
-    imagesTotal: images.length,
-    imagesWithoutAlt,
-    internalLinks,
-    externalLinks
-  };
-})();
+```bash
+shot-scraper javascript "$URL" "JSON.stringify(
+  (function() {
+    const h1 = document.querySelectorAll('h1');
+    const title = document.title;
+    const meta = document.querySelector('meta[name=\"description\"]');
+    const wordCount = document.body.innerText.split(/\s+/).length;
+    const images = document.querySelectorAll('img');
+    const imagesWithoutAlt = [...images].filter(i => !i.alt).length;
+    const links = document.querySelectorAll('a[href]');
+    const internalLinks = [...links].filter(l => l.hostname === location.hostname).length;
+    const externalLinks = [...links].filter(l => l.hostname !== location.hostname).length;
+    return {
+      h1Count: h1.length,
+      h1Text: [...h1].map(h => h.textContent),
+      title, titleLength: title.length,
+      description: meta?.content,
+      descriptionLength: meta?.content?.length || 0,
+      wordCount, imagesTotal: images.length, imagesWithoutAlt,
+      internalLinks, externalLinks
+    };
+  })()
+)"
 ```
 
 **Critères On-Page :**

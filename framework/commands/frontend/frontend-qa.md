@@ -7,7 +7,7 @@ description: |
   - Mode landing-page : Audit conversion landing pages (2025-2026 best practices)
   - Mode shadcn : Audit profond shadcn/ui (config, imports, theming, a11y)
   Génère des rapports détaillés avec scores et recommandations actionnables.
-tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__chrome-devtools__list_pages, mcp__chrome-devtools__new_page, mcp__chrome-devtools__select_page, mcp__chrome-devtools__navigate_page, mcp__chrome-devtools__take_snapshot, mcp__chrome-devtools__take_screenshot, mcp__chrome-devtools__resize_page, mcp__chrome-devtools__evaluate_script, mcp__chrome-devtools__list_console_messages, mcp__chrome-devtools__list_network_requests
+tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 phase: verify, review
 invocation: /ulk:frontend:frontend-qa or /ulk:frontend-qa or "frontend-qa" or "audit frontend" or "audit landing" or "audit shadcn"
@@ -15,6 +15,7 @@ extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
   - _shared/auditor-base.md
+  - _shared/shot-scraper-protocol.md
 ---
 
 # Frontend QA Agent
@@ -215,12 +216,28 @@ Check:
 
 ## Landing Workflow
 
-1. Navigate to URL with Chrome DevTools
-2. Take desktop screenshot (fullPage)
-3. Analyze with `take_snapshot` (headings, CTAs, forms)
-4. Extract metrics via `evaluate_script`
-5. Resize to mobile (375x667), repeat analysis
-6. Generate report with scores
+```bash
+URL="https://example.com"
+DATE=$(date +%Y%m%d)
+
+# 1. Screenshot desktop full page
+shot-scraper "$URL" -o "docs/audits/assets/desktop-$DATE.png" --width 1440 --height 900 --full-page
+
+# 2. Analyser structure DOM (headings, CTAs, forms)
+shot-scraper javascript "$URL" "JSON.stringify({
+  h1: [...document.querySelectorAll('h1')].map(h => h.textContent.trim()),
+  ctas: [...document.querySelectorAll('a[href], button')].map(b => b.textContent.trim()).filter(t => t).slice(0, 20),
+  forms: document.querySelectorAll('form').length,
+  wordCount: document.body.innerText.split(/\s+/).length,
+  title: document.title,
+  description: document.querySelector('meta[name=description]')?.content
+})"
+
+# 3. Screenshot mobile
+shot-scraper "$URL" -o "docs/audits/assets/mobile-$DATE.png" --width 375 --height 667 --full-page
+```
+
+4. Analyser les métriques extraites et générer le rapport avec scores.
 
 ---
 
@@ -427,4 +444,4 @@ npx vite-bundle-visualizer
 - Focus on **actionable** recommendations
 - Group related issues for easier remediation
 - Consider framework-specific best practices
-- Landing mode requires Chrome DevTools MCP for full analysis
+- Landing mode requires shot-scraper (`pip install shot-scraper && shot-scraper install`) for screenshots and DOM analysis
