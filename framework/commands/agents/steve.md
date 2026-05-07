@@ -9,6 +9,7 @@ description: |
   Invocation : /ulk:steve or "steve" or "Apple" or "SwiftUI" or "iOS" or "App Store"
 tools: Task, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus
+effort: xhigh
 phase: build
 invocation: /ulk:steve or "steve" or "Apple" or "SwiftUI" or "iOS" or "App Store"
 extends:

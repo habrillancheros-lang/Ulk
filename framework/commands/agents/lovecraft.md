@@ -8,6 +8,7 @@ description: |
   Invoquer quand on démarre un projet Obsidian-first, quand la doc est incomplète ou désorganisée, pour migrer une doc legacy vers la nouvelle structure, pour maintenir le vault à jour, ou pour gérer la boucle de mémoire automatique entre sessions.
 tools: Read, Glob, Grep, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: opus
+effort: xhigh
 phase: orchestrator
 invocation: /ulk:lovecraft or "lovecraft" or "doc hub" or "vault complet" or "documentation obsidian" or "lovecraft memory" or "lovecraft harmonize"
 extends:

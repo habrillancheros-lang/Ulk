@@ -7,6 +7,7 @@ description: |
   violations et recommandations. Utiliser sur n'importe quel codebase.
 tools: Read, Grep, Glob, Bash, Write, Task, AskUserQuestionTool
 model: opus
+effort: xhigh
 phase: review
 isolation: worktree
 invocation: /ulk:sargeras or "sargeras" or "audit omniscient" or "etat des lieux"

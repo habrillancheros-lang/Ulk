@@ -9,6 +9,7 @@ description: |
   Invocation : /ulk:fluke or "fluke" or "Android" or "Flutter" or "Kotlin" or "Google Play"
 tools: Task, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus
+effort: xhigh
 phase: build
 invocation: /ulk:fluke or "fluke" or "Android" or "Flutter" or "Kotlin" or "Google Play"
 extends:

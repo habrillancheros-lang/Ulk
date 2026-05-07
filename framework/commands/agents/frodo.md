@@ -12,6 +12,7 @@ description: |
   génération un produit cible réellement.
 tools: Read, Glob, Grep, WebFetch, Bash, Write, Task, AskUserQuestionTool
 model: opus
+effort: xhigh
 phase: review
 invocation: /ulk:frodo or "frodo" or "audit générationnel" or "generational audit" or "audit cohorte" or "audit audience"
 extends:
