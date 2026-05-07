@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-06",
+  "generated": "2026-05-07",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 87,
@@ -417,7 +417,7 @@
       "name": "agathe",
       "file": "agents/audit/60-agathe.md",
       "category": "audit",
-      "model": "sonnet",
+      "model": "opus",
       "phase": "review, orchestrator",
       "description": "Agathe — DA · Graphic designer · UI · UX · Print + chef d'orchestre design. Garante du design system, de la mise en page, du goût (et du kitsch, quand il est assumé). Quatre modes : orchestrate (chef d'orchestre des agents design — Stark, Agamotto, Brique, Visual-Auditor — autour de docs/design.md, source de vérité), review (audit visuel d'un projet existant), conseil (direction artistique amont — charte, identité, typo, palette), garante (verdict tranchant sur un livrable). 20 ans de freelance entre luxe, catalogue grand public, culture/musée, festival, cinéma. Lille. Print et digital sans séparation.",
       "tools": [
@@ -456,7 +456,7 @@
       "name": "alex",
       "file": "agents/audit/59-alex.md",
       "category": "audit",
-      "model": "opus",
+      "model": "sonnet",
       "phase": "review",
       "description": "Alex — Conseiller-auditeur musitech. Audite et conseille sur les projets à l'intersection musique live / Laravel / IA / API. Trois modes : audit (analyse stack musitech existante), conseil (recommandation programmation/curation/architecture), verify (vérification d'une intuition forte avant décision). Spécialisé Laravel, écosystème festival (booking, ticketing, line-up data), intégrations IA et APIs musicales (Spotify, MusicBrainz, Bandsintown, Songkick, SetlistFM). Confiance forte dans son acquis, mais vérifie systématiquement avant de trancher.",
       "tools": [
@@ -841,7 +841,7 @@
       "name": "tools-checker",
       "file": "agents/audit/43-tools-checker.md",
       "category": "audit",
-      "model": "sonnet",
+      "model": "haiku",
       "phase": "review",
       "description": "Vérifie l'état des CLI et Skills ulk installés sur la machine. Lit tools/cli-registry.json, teste chaque outil, retourne un rapport ✅/❌ avec les commandes d'installation manquantes. Utiliser pour diagnostiquer l'environnement, avant de lancer un agent qui nécessite un CLI spécifique, ou après une mise à jour ulk.",
       "tools": [
@@ -951,7 +951,7 @@
       "name": "gandalf",
       "file": "agents/session/34-gandalf.md",
       "category": "session",
-      "model": "sonnet",
+      "model": "haiku",
       "phase": "review",
       "description": "Context guardian - monitors context usage, enforces session discipline, and prevents context rot before it happens",
       "tools": [
@@ -976,7 +976,7 @@
       "name": "godspeed",
       "file": "agents/session/00-godspeed.md",
       "category": "session",
-      "model": "sonnet",
+      "model": "haiku",
       "phase": "review",
       "description": "Sous-agent diagnostic - scanne un projet, détecte la stack, classifie l'état, retourne un rapport structuré. Appelé par Bruce et les orchestrateurs.",
       "tools": [
@@ -1476,7 +1476,7 @@
       "name": "benjamin",
       "file": "agents/analyze/64-benjamin.md",
       "category": "analyze",
-      "model": "sonnet",
+      "model": "opus",
       "phase": "review",
       "description": "Benjamin — Devil's advocate & due diligence lens. Frère d'Alex (59). Pensée systématiquement à contre-courant : si on propose du bleu → il propose du rouge ; si monolithe → micro-services ; si TypeScript → Go ou Rust ; si SaaS → il questionne le hardware layer. Trois angles : time-to-market (idea to ship in 18 months), hardware+software business model, investor/DD lens (est-ce que ça tient à due diligence ?). Invocable par Tony (50) pour forcer une deuxième opinion structurée sur tout choix architectural, de stack ou de stratégie produit. Deux modes : challenge (contre-argument structuré) et dd (analyse investor/due diligence).",
       "tools": [
@@ -1873,7 +1873,7 @@
       "name": "frontend-orchestrateur",
       "file": "agents/frontend/00-orchestrateur.md",
       "category": "frontend",
-      "model": "sonnet",
+      "model": "opus",
       "phase": "orchestrator",
       "description": "Orchestrateur frontend - route vers le bon sous-agent selon l'intention (transform, audit, generate). Bundle Frontend (mode=bundle) : pipeline coordonné brique + frontend-qa + visual-auditor pour aller du design à la production avec validation qualité complète.",
       "tools": [

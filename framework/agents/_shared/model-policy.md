@@ -7,6 +7,7 @@ Les agents ulk utilisent des **alias relatifs** dans leur frontmatter :
 ```yaml
 model: opus    # → dernier Claude Opus disponible (actuellement claude-opus-4-7)
 model: sonnet  # → dernier Claude Sonnet disponible (actuellement claude-sonnet-4-6)
+model: haiku   # → dernier Claude Haiku disponible (actuellement claude-haiku-4-5)
 ```
 
 **Avantage** : les agents bénéficient automatiquement des nouveaux modèles sans modification des fichiers.
@@ -32,23 +33,40 @@ Réserver opus aux agents qui nécessitent réellement un raisonnement long ou c
 
 ### `model: sonnet` — quand ?
 
-Toutes les autres tâches : structurées, focalisées, répétables.
+Tâches structurées, focalisées, répétables — défaut pour la plupart des agents.
 
 | Type de tâche | Agents |
 |---------------|--------|
 | Checkpoint, commit, sync | 2b3, shuri, friday |
-| Diagnostic rapide | godspeed, gandalf |
 | Audits spécialisés (a11y, perf, SEO) | 06, 07, 32, vision |
-| Frontend (UI, QA, migration) | brique, ranma, frontend/* |
+| Frontend (UI, QA, migration) | brique, ranma, frontend/* (sauf orchestrateur) |
 | Déploiement automatisé | deploy/*, test/* |
-| Analyse de stack | analyze/* |
-| Communication / sync externe | brigitte, bifrost |
+| Analyse de stack | analyze/* (sauf benjamin) |
+| Communication / sync externe | brigitte, bifrost, jean-claude |
+| Conseil ciblé single-stack | alex (musitech) |
+
+### `model: haiku` — quand ?
+
+Tâches purement structurées, sans génération créative — diagnostic / health check / scan.
+Réserver haiku aux agents qui exécutent des scripts déterministes et retournent un rapport tabulaire.
+
+| Type de tâche | Agents |
+|---------------|--------|
+| Diagnostic projet read-only (output JSON) | godspeed |
+| Health check contexte (4 règles) | gandalf |
+| Vérification environnement (CLI registry) | tools-checker |
+
+**Critères haiku** :
+- Pas de raisonnement multi-étapes ; pas de décision architecturale.
+- Pas de génération de doc créative ni de code applicatif.
+- Output structuré (JSON, tableau ✅/❌, score chiffré).
+- Idéal pour les agents très fréquemment invoqués (godspeed est le plus appelé du framework).
 
 ---
 
 ## Attribution actuelle
 
-### Agents `model: opus` (13)
+### Agents `model: opus` (20)
 
 | Agent | Fichier | Justification |
 |-------|---------|---------------|
@@ -65,10 +83,25 @@ Toutes les autres tâches : structurées, focalisées, répétables.
 | happy | `mobile/49-happy.md` | Architecte API exhaustif, OpenAPI 3.1 |
 | tony | `orchestrators/50-tony.md` | Ingénieur en chef, brief → stack + archi |
 | ed209 | `audit/52-ed209.md` | Audit sécurité, 10 axes, taint analysis, CWE/OWASP |
+| killbill | `audit/56-killbill.md` | Cost killer + killswitch destructif (Vercel/GitHub/Neon) |
+| stark | `frontend/58-stark.md` | Designer en chef, design system from-scratch via Hue |
+| agathe | `audit/60-agathe.md` | DA en chef, mode `orchestrate` route Stark/Agamotto/Brique/Visual-Auditor |
+| mathieu | `orchestrators/61-mathieu.md` | Senior Product Strategist (audit/advise/llm-integration/roadmap) |
+| frodo | `audit/62-frodo.md` | Audit générationnel 5 cohortes × 5 dimensions UX |
+| frontend-orchestrateur | `frontend/00-orchestrateur.md` | Orchestrateur frontend (route brique/qa/visual) |
+| benjamin | `analyze/64-benjamin.md` | Devil's advocate / DD lens, raisonnement contre-courant structuré |
+
+### Agents `model: haiku` (3)
+
+| Agent | Fichier | Justification |
+|-------|---------|---------------|
+| godspeed | `session/00-godspeed.md` | Diagnostic projet read-only, output JSON structuré, **agent le plus invoqué du framework** |
+| gandalf | `session/34-gandalf.md` | Health check contexte 4 règles, sortie tableau |
+| tools-checker | `audit/43-tools-checker.md` | Vérif CLI registry, sortie ✅/❌ |
 
 ### Agents `model: sonnet` (tous les autres)
 
-Tous les agents non listés ci-dessus : session/, docs/ (sauf 16/17), audit/ (sauf 45/52), frontend/*, analyze/*, deploy/*, test/*, vps/*, sync/, routines/.
+Tous les agents non listés ci-dessus : session/ (sauf godspeed/gandalf/rodin/robocop), docs/ (sauf strange/agamotto), audit/ (sauf sargeras/ed209/agathe/tools-checker), frontend/* (sauf orchestrateur), analyze/* (sauf benjamin), deploy/*, test/*, vps/*, sync/, routines/.
 
 ---
 

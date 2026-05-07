@@ -6,7 +6,7 @@ description: |
   Bundle Frontend (mode=bundle) : pipeline coordonné brique + frontend-qa + visual-auditor pour
   aller du design à la production avec validation qualité complète.
 tools: Read, Task, AskUserQuestionTool
-model: sonnet
+model: opus
 phase: orchestrator
 invocation: /ulk:frontend:orchestrateur or /ulk:frontend:bundle or "frontend orchestrateur" or "audit frontend complet" or "bundle frontend"
 extends:

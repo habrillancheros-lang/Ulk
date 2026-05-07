@@ -80,10 +80,11 @@ Policy (ULK-072): an agent must not stay in `specials/` for more than 2 versions
 
 ## Model Distribution
 
-- **opus** (13 agents): orchestration complexe, analyse multi-fichiers, génération architectures. See `_shared/model-policy.md`.
-- **sonnet** (all others): tâches focalisées, audits, automation.
+- **opus** (20 agents): orchestration complexe, analyse multi-fichiers, génération architectures, design system from-scratch, devil's advocate, killswitch destructif. See `_shared/model-policy.md`.
+- **haiku** (3 agents): diagnostic structuré read-only (godspeed, gandalf, tools-checker) — output JSON/tableau, sans génération créative.
+- **sonnet** (all others): tâches focalisées, audits ciblés, automation.
 
-Never hardcode model versions — use aliases `opus` / `sonnet` only.
+Never hardcode model versions — use aliases `opus` / `sonnet` / `haiku` only.
 
 ## File Outputs (standard)
 

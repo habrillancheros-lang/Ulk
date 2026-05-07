@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-05-06
+date: 2026-05-07
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -46,8 +46,8 @@ Prompt: "Read [agent.file] then follow its instructions.
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:a11y-auditor` | sonnet | 🔍review | Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le co... |
-| `/ulk:agathe` | sonnet | 🔍review, 🎭orchestrator | Agathe — DA · Graphic designer · UI · UX · Print + chef d'orchestre design. G... |
-| `/ulk:alex` | **opus** | 🔍review | Alex — Conseiller-auditeur musitech. Audite et conseille sur les projets à l'... |
+| `/ulk:agathe` | **opus** | 🔍review, 🎭orchestrator | Agathe — DA · Graphic designer · UI · UX · Print + chef d'orchestre design. G... |
+| `/ulk:alex` | sonnet | 🔍review | Alex — Conseiller-auditeur musitech. Audite et conseille sur les projets à l'... |
 | `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité + greffe de modules entre projets. mode=audit (défa... |
 | `/ulk:astride` | sonnet | 💡define | Astride — consultante en coaching stratégique, dialogue social, analyse de ge... |
 | `/ulk:claude-md-optimizer [split|audit|optimize]` | sonnet | 🔍review | Audite et optimise le CLAUDE.md d'un projet. Trois modes — audit (scoring A-F... |
@@ -102,7 +102,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:analyze:nuxt` | sonnet | 🔍review | Analyse un projet Nuxt (3.x/4.x) pour inventorier tous les composants, compte... |
 | `/ulk:analyze:spip` | sonnet | 🔍review | Analyse un projet SPIP pour inventorier les squelettes, boucles, inclusions, ... |
 | `/ulk:analyze:swiftui` | sonnet | 🔍review | Analyse un projet SwiftUI pour inventorier les Views, Modifiers, composants c... |
-| `/ulk:benjamin` | sonnet | 🔍review | Benjamin — Devil's advocate & due diligence lens. Frère d'Alex (59). Pensée s... |
+| `/ulk:benjamin` | **opus** | 🔍review | Benjamin — Devil's advocate & due diligence lens. Frère d'Alex (59). Pensée s... |
 
 ## Deploy (deploy/)
 
@@ -135,7 +135,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 |-------|--------|-------|---------|
 | `/ulk:frontend:backoffice-auditor` | sonnet | 🔍review | Senior Product Designer & Tech Lead spécialisé dans l'audit de Back Offices (... |
 | `/ulk:frontend:brique` | sonnet | 🔨build | Transforms Figma designs OR Tailwind/HTML into shadcn/ui components (React/Vue) |
-| `/ulk:frontend:orchestrateur` | sonnet | 🎭orchestrator | Orchestrateur frontend - route vers le bon sous-agent selon l'intention (tran... |
+| `/ulk:frontend:orchestrateur` | **opus** | 🎭orchestrator | Orchestrateur frontend - route vers le bon sous-agent selon l'intention (tran... |
 | `/ulk:frontend:frontend-qa` | sonnet | ✅verify, 🔍review | Agent QA frontend unifié avec 3 modes d'audit : - Mode complet (full) : UX, U... |
 | `/ulk:frontend:pencil-generator` | sonnet | 🔨build | Analyse un projet Next.js et génère des fichiers .pen (Pencil) pour chaque pa... |
 | `/ulk:ranma` | sonnet | 📋plan | Planificateur de migration technologique - analyse un projet source et génère... |
