@@ -447,6 +447,32 @@
       ]
     },
     {
+      "id": "curl-md",
+      "name": "curl.md (wevm)",
+      "command": "curl.md",
+      "check": "curl.md --version",
+      "install": {
+        "macos": "curl -fsSL https://curl.md/install.sh | bash",
+        "linux": "curl -fsSL https://curl.md/install.sh | bash",
+        "windows": "curl -fsSL https://curl.md/install.sh | bash",
+        "npm": "npm install -g curl.md",
+        "bun": "bun add -g curl.md",
+        "note": "URL → Markdown optimisé pour agents (token-savings massif vs HTML brut). Source : https://github.com/wevm/curl.md (MIT, wevm). Service public gratuit (rate limit généreux, pas d'auth obligatoire) — connexion offerte pour quotas plus élevés. Adopté en base ulk depuis 2026-05-07 (priority `required`). Remplace `WebFetch` et `defuddle` comme premier réflexe pour toute consultation/extraction d'une page web. Usage 1-shot sans install : `curl https://curl.md/<URL>`."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "all agents (consultation / extraction web → Markdown)"
+      ],
+      "priority": "required",
+      "category": "doc",
+      "examples": [
+        "curl https://curl.md/https://example.com/article",
+        "curl.md https://example.com/article",
+        "curl.md https://example.com/article > /tmp/article.md",
+        "curl.md https://example.com | notesmd-cli create name=\"docs/research/source\" content=-"
+      ]
+    },
+    {
       "id": "defuddle",
       "name": "Defuddle (kepano)",
       "command": "defuddle",
@@ -456,18 +482,18 @@
         "linux": "npm install -g defuddle",
         "windows": "npm install -g defuddle",
         "npx": "npx defuddle …",
-        "note": "Extrait du Markdown propre depuis du HTML / une URL — gain tokens majeur sur les fetch web. Source : https://github.com/kepano/defuddle (MIT, Steph Ango). Le package `defuddle-cli` historique est fusionné dans `defuddle`. Adopté en base ulk depuis 2026-04-29 (priority `required`)."
+        "note": "Extracteur HTML local → Markdown. Rôle révisé (2026-05-07) : **fallback** quand `curl.md` est indisponible (réseau coupé, host curl.md down) ou pour les fichiers HTML locaux (`page.html`). Source : https://github.com/kepano/defuddle (MIT, Steph Ango). Le package `defuddle-cli` historique est fusionné dans `defuddle`."
       },
       "replaces_mcp": null,
       "required_by": [
-        "all agents (mode CLI : extraction web → Markdown)"
+        "fallback URL→Markdown (curl.md down) · fichiers HTML locaux"
       ],
-      "priority": "required",
+      "priority": "recommended",
       "category": "doc",
       "examples": [
-        "defuddle parse https://example.com/article --markdown",
+        "defuddle parse page.html --markdown",
         "defuddle parse page.html --json",
-        "defuddle parse https://example.com --property title --property byline",
+        "defuddle parse https://example.com --property title --property byline   # fallback si curl.md HS",
         "curl -s https://example.com | defuddle parse - --markdown"
       ]
     },

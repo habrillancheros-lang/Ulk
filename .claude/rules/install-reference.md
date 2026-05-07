@@ -46,6 +46,7 @@ paths:
 ./install.sh --with-devops-clis          # + bundle devops (terraform · ansible · pulumi · act)
 ./install.sh --with-mobile-clis          # + bundle mobile (xcrun · bundler · fastlane · expo · eas-cli)
 ./install.sh --with-obscura              # + Obscura headless browser Rust (required, depuis 2026-05-07) — scraping JS-rendered, JS eval, multi-URL parallèle, serveur CDP · coexiste avec shot-scraper
+./install.sh --with-curl-md              # + curl.md CLI (required, depuis 2026-05-07, activé par défaut) — URL → Markdown pour agents (wevm, MIT) · remplace WebFetch + defuddle parse <url> · service public gratuit, pas d'API key
 ./install.sh --dry-run                    # Simuler sans modifier
 ./install.sh --wizard                     # Forcer le wizard interactif même sur reinstall
 ```
@@ -57,9 +58,14 @@ Install : `brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-
 Vérifier : `notesmd-cli --version`. Setup vault : `notesmd-cli add-vault path="$(pwd)"`.
 Usage : `notesmd-cli daily|create|print|search|search-content|frontmatter|move|list|list-vaults|set-default-vault …`. Voir protocole `framework/agents/_shared/obsidian-doc-protocol.md`.
 
-Defuddle (kepano) — Extracteur HTML → Markdown propre. Adopté en base ulk depuis 2026-04-29 (priority `required` dans `framework/tools/cli-registry.json`). Source : https://github.com/kepano/defuddle (MIT). Note : le package `defuddle-cli` historique est fusionné dans `defuddle`.
+Defuddle (kepano) — Extracteur HTML → Markdown propre. **Fallback** depuis 2026-05-07 (priority `recommended`, anciennement `required` 2026-04-29). Source : https://github.com/kepano/defuddle (MIT). Note : le package `defuddle-cli` historique est fusionné dans `defuddle`.
 Install : `npm install -g defuddle` (ou `npx defuddle …` pour usage ponctuel). Vérifier : `defuddle --version`.
-Usage : `defuddle parse <url|file.html> [--markdown|--json] [--property X]`. Skill associée : `~/.claude/skills/kepano-defuddle/`.
+Usage : `defuddle parse <url|file.html> [--markdown|--json] [--property X]`. **Rôle révisé** depuis 2026-05-07 : **fallback** lorsque `curl.md` est down ou pour les **fichiers HTML locaux** uniquement. Le premier réflexe URL→Markdown est désormais `curl.md`. Skill associée : `~/.claude/skills/kepano-defuddle/`.
+
+curl.md (wevm) — URL → Markdown optimisé pour agents. **Adopté en base ulk depuis 2026-05-07** (priority `required` dans `framework/tools/cli-registry.json`, activé par défaut). Source : https://github.com/wevm/curl.md (MIT). Service public gratuit (rate limit généreux, pas d'API key obligatoire — login optionnel pour des quotas plus élevés).
+Install : `curl -fsSL https://curl.md/install.sh | bash` (ou `npm install -g curl.md` · `bun add -g curl.md`). Vérifier : `curl.md --version`. **Sans install** : `curl https://curl.md/<URL>` (1-shot, idéal en CI / hooks).
+Usage : `curl.md <url>` (CLI, stdout Markdown) · `curl https://curl.md/<url>` (sans CLI) · préfixage navigateur `https://curl.md/<URL>`.
+**Premier réflexe** dès qu'un agent consulte/cite/extrait/indexe une URL — **remplace `WebFetch` et `defuddle parse <url>` partout**. Coexiste avec `shot-scraper` (visuel) et `obscura` (scraping JS-rendered/CDP). Fallback ordonné : `curl.md` → `defuddle` (HTML local ou curl.md down) → `WebFetch` (dernier recours, qualité moindre). ⚠️ Ne **jamais** y passer une URL avec un secret en query string ni une page d'admin/intranet : utiliser `defuddle` local. Plugin Claude officiel : https://curl.md/docs/plugins/claude (non bundlé — la CLI suffit). Protocole : `framework/agents/_shared/curl-md-protocol.md`.
 
 Pandoc — Convertisseur universel de documents. Promu en base ulk depuis 2026-04-29 (priority `required` dans `framework/tools/cli-registry.json`). Source : https://pandoc.org (GPL-2.0+).
 Install : `brew install pandoc` · `apt install pandoc` · `winget install pandoc`. Vérifier : `pandoc --version`.

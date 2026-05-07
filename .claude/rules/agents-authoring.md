@@ -70,7 +70,8 @@ extends:
 | `agent-teams.md` | Orchestrateurs supportant Agent Teams |
 | `memory-protocol.md` | Agents avec mémoire persistante |
 | `simplify-principles.md` | Agents avec mode simplification |
-| `obsidian-doc-protocol.md` | Agents qui touchent `docs/spec*`, `docs/todo.md`, `docs/_memory/**` (Shuri 01, Task Runner 04, Bruce 25, 2b3 08, Lovecraft 47, Godspeed 00, …) — format Obsidian + CLIs `notesmd-cli` / `defuddle` / `pandoc` |
+| `obsidian-doc-protocol.md` | Agents qui touchent `docs/spec*`, `docs/todo.md`, `docs/_memory/**` (Shuri 01, Task Runner 04, Bruce 25, 2b3 08, Lovecraft 47, Godspeed 00, …) — format Obsidian + CLIs `notesmd-cli` / `curl.md` / `defuddle` / `pandoc` |
+| `curl-md-protocol.md` | Agents qui consultent / extraient une URL (Strange 16, Shuri 01, Mathieu 61, Tony 50, Stark 58, Agathe 60, Jean-Claude 63, SEO-auditor 32, …) — `curl.md` est le premier réflexe ; remplace `WebFetch` et `defuddle parse <url>` |
 | `faru-protocol.md` | Agents qui gèrent specs/tasks en mode faru (Shuri 01, Task Runner 04, 2b3 08) — détection `DOC_MODE`, branches `docs/backlog/` vs `docs/todo.md` |
 
 ## Phase (champ obligatoire)
@@ -154,8 +155,9 @@ Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opu
 - `update-protocol.md` — mises à jour incrémentales (jamais de réécriture complète)
 - `context-protocol.md` — passage de contexte inter-agents (économise 3-10K tokens)
 - `agent-teams.md` — coordination parallèle
-- `cli-tools-protocol.md` — priorité CLI > MCP (mentionne notesmd-cli, defuddle, pandoc)
-- `obsidian-doc-protocol.md` — **format canonique** spec/todo/mémoire (Obsidian) + CLIs requises (notesmd-cli, defuddle, pandoc)
+- `cli-tools-protocol.md` — priorité CLI > MCP (mentionne notesmd-cli, curl.md, defuddle, pandoc)
+- `curl-md-protocol.md` — **URL → Markdown** : `curl.md` premier réflexe (depuis 2026-05-07), remplace `WebFetch` et `defuddle parse <url>`
+- `obsidian-doc-protocol.md` — **format canonique** spec/todo/mémoire (Obsidian) + CLIs (notesmd-cli, curl.md, defuddle, pandoc)
 
 ## Format todo.md (Obsidian Kanban plugin)
 
@@ -191,6 +193,6 @@ Efforts : XS (<30min), S (1-2h), M (2-4h), L (4-8h), XL (1-2j), XXL (3-5j).
 - Lecture/écriture du board → `notesmd-cli` (Yakitrak — pas besoin d'Obsidian app)
   - `notesmd-cli print name="docs/todo"` · `notesmd-cli search-content query="P0"`
   - Manipulation atomique : `notesmd-cli frontmatter set …` · `notesmd-cli move from=… to=…`
-- Recherche web → spec/note → `defuddle parse <url> --markdown | notesmd-cli create name=… content=-`
+- Recherche web → spec/note → `curl.md <url> | notesmd-cli create name=… content=-` (fallback : `defuddle parse <url> --markdown` si curl.md HS)
 - Conversion `.docx`/`.pdf`/`.rst` → Markdown → `pandoc` (jamais de parser ad-hoc)
 - Spec agrégée → `docs/spec.base` (Obsidian Base, skill `kepano-obsidian-bases`)

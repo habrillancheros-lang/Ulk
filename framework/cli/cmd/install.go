@@ -54,6 +54,7 @@ type installFlags struct {
 	withDesignCLIs      bool
 	withDevOpsCLIs      bool
 	withMobileCLIs      bool
+	withCurlMD          bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -111,6 +112,7 @@ func init() {
 	f.Bool("with-design-clis", false, "Install design CLIs (imagemagick, ffmpeg, svgo…)")
 	f.Bool("with-devops-clis", false, "Install DevOps CLIs (terraform, ansible, pulumi, act…)")
 	f.Bool("with-mobile-clis", false, "Install mobile CLIs (fastlane, expo, eas-cli…)")
+	f.Bool("with-curl-md", false, "Install curl.md CLI (URL → Markdown for agents — enabled by default)")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("fast", false, "Quick reinstall — skips wizard, plain output")
@@ -321,6 +323,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-design-clis", &flags.withDesignCLIs)
 	boolFlag("with-devops-clis", &flags.withDevOpsCLIs)
 	boolFlag("with-mobile-clis", &flags.withMobileCLIs)
+	boolFlag("with-curl-md", &flags.withCurlMD)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("fast", &flags.fast)
@@ -377,6 +380,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("design-clis", flags.withDesignCLIs)
 	set("devops-clis", flags.withDevOpsCLIs)
 	set("mobile-clis", flags.withMobileCLIs)
+	set("curl-md", flags.withCurlMD)
 }
 
 // applyProfile adjusts module defaults based on --profile.

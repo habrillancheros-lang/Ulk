@@ -46,7 +46,8 @@ Full spec: `.claude/rules/agents-authoring.md`
 | `plugins-protocol.md` | Official plugins delegation |
 | `discovery-protocol.md` | Extended frontmatter spec |
 | `phase-grid.md` | 6-phase grid + agent mapping |
-| `cli-tools-protocol.md` | CLI > MCP priority — mentions `notesmd-cli`, `defuddle`, `pandoc` (required) |
+| `cli-tools-protocol.md` | CLI > MCP priority — mentions `notesmd-cli`, `curl.md`, `defuddle`, `pandoc` (required/recommended) |
+| `curl-md-protocol.md` | **URL → Markdown** : `curl.md` premier réflexe pour consultation/extraction web (depuis 2026-05-07). Remplace `WebFetch` et `defuddle parse <url>` |
 | `obsidian-doc-protocol.md` | **Canonical format** for `docs/spec*`, `docs/todo.md`, `docs/_memory/` (Obsidian) + required CLIs |
 | `faru-protocol.md` | Faru mode (git-native kanban): DOC_MODE detection, `docs/backlog/` card format, coexistence rule — Shuri 01, Task Runner 04, 2b3 08 |
 | `design-source-protocol.md` | **Design source of truth** : `docs/design.md` (racine) + `docs/design-wireframe/<slug>/CARD.md` (cartes faru-style). Garante : Agathe (60). Hérité par Agathe, Stark, Agamotto, Brique, Visual-Auditor. |
@@ -75,7 +76,8 @@ Policy (ULK-072): an agent must not stay in `specials/` for more than 2 versions
 - **notion CLI** (prioritaire): `brew install notion-cli` + `notion auth` — brigitte, bifrost — voir `_shared/notion-protocol.md`
 - **mcp__notion__***: Notion API (fallback si CLI absent ou non-auth)
 - **notesmd-cli** (required, gestion vault Obsidian sans app desktop): `brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli` — privilégier pour `docs/spec*`, `docs/todo.md`, `docs/_memory/**` — voir `_shared/obsidian-doc-protocol.md`
-- **defuddle** (required, web → Markdown propre): `npm install -g defuddle` — privilégier sur `WebFetch` quand la sortie est réutilisée
+- **curl.md** (required, URL → Markdown pour agents — premier réflexe consultation web depuis 2026-05-07): `curl -fsSL https://curl.md/install.sh | bash` (ou `npm install -g curl.md`) — **remplace `WebFetch` et `defuddle parse <url>`**. Usage : `curl.md <url>` ou `curl https://curl.md/<url>`. Voir `_shared/curl-md-protocol.md`.
+- **defuddle** (recommended, fallback URL→Markdown si curl.md down + fichiers HTML locaux): `npm install -g defuddle`
 - **pandoc** (required, conversions multi-format): `brew install pandoc` — à invoquer dès qu'un format non-Markdown est en jeu (`.docx`, `.pdf`, `.rst`, `.org`, `.epub`, `.tex`, `.odt`)
 
 ## Model Distribution

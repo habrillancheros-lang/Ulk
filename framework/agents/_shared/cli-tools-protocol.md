@@ -34,10 +34,11 @@ Avant d'utiliser un outil, vérifier sa disponibilité :
 
 ## Gestion documentaire (Obsidian-canonical, depuis 2026-04-29)
 
-Trois CLIs **`required`** (registre `framework/tools/cli-registry.json`) couvrent toute la chaîne docs/spec/todo/recherche-web. Voir `_shared/obsidian-doc-protocol.md` pour le détail.
+Quatre CLIs **`required`** (registre `framework/tools/cli-registry.json`) couvrent toute la chaîne docs/spec/todo/recherche-web. Voir `_shared/obsidian-doc-protocol.md` et `_shared/curl-md-protocol.md` pour le détail.
 
 - **`notesmd-cli`** (Yakitrak, Go) — vault Obsidian sans nécessiter l'app desktop ouverte (utilisable en CI/headless). À utiliser pour toute interaction avec `docs/spec*.md`, `docs/spec.base`, `docs/todo.md`, `docs/_memory/**`. Install : `brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli`. Préféré à la CLI officielle Obsidian (qui exige Obsidian.app actif).
-- **`defuddle`** (kepano) — extraction HTML → Markdown propre. **À privilégier sur `WebFetch`** dès que la sortie est réutilisée (note, spec, citation). Install : `npm install -g defuddle`.
+- **`curl.md`** (wevm) — **URL → Markdown pour agents, premier réflexe consultation/extraction web** (depuis 2026-05-07). **Remplace `WebFetch` et `defuddle parse <url>`**. Service public gratuit (rate limit généreux, pas d'API key). Install : `curl -fsSL https://curl.md/install.sh | bash` (ou usage 1-shot : `curl https://curl.md/<URL>`).
+- **`defuddle`** (kepano) — **fallback** quand curl.md est down + extraction depuis fichier HTML local. Rôle révisé 2026-05-07. Install : `npm install -g defuddle`.
 - **`pandoc`** — conversion universelle de documents. **À invoquer dès qu'un agent lit/produit un format non-Markdown** : `.docx`, `.pdf`, `.rst`, `.org`, `.epub`, `.tex`, `.odt`, HTML riche. **Jamais de parser ad-hoc**. Install : `brew install pandoc` · `apt install pandoc` · `winget install pandoc`.
 
 Règle d'enchaînement type :
@@ -46,8 +47,11 @@ Règle d'enchaînement type :
 # Brief Word client → spec Obsidian
 pandoc -f docx -t markdown brief.docx | notesmd-cli create name="docs/spec/from-brief" content=-
 
-# Article web → note de recherche Obsidian
-defuddle parse https://example.com/article --markdown | notesmd-cli create name="docs/research/source" content=-
+# Article web → note de recherche Obsidian (curl.md = premier réflexe)
+curl.md https://example.com/article | notesmd-cli create name="docs/research/source" content=-
+
+# Fichier HTML local → Markdown (cas où curl.md ne s'applique pas)
+defuddle parse page.html --markdown | notesmd-cli create name="docs/research/local" content=-
 ```
 
 ## LLM local
