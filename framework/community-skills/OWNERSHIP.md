@@ -122,6 +122,16 @@ Quand le trigger se produit, ouvrir une issue GitHub ulk et assigner le responsa
 | Trigger | Changements Claude Code context window · Nouveaux modèles Anthropic |
 | Fréquence estimée | ~2x/an |
 
+### Tech Debt Audit (1 skill)
+| Champ | Valeur |
+|-------|--------|
+| Dossier | `community-skills/tech-debt-audit/` |
+| Source | [ksimback/tech-debt-skill](https://github.com/ksimback/tech-debt-skill) |
+| Licence | MIT |
+| Responsable | **@izo** (mainteneur ulk) |
+| Trigger | Mise à jour upstream du SKILL.md · Évolutions Claude Code Skills standard · Nouveaux outils stack-specific (knip, ruff, cargo-machete, govulncheck…) |
+| Fréquence estimée | ~1-2x/an · Skill simple (un seul SKILL.md), peu de surface de drift |
+
 ---
 
 ## Process de mise à jour

@@ -147,6 +147,11 @@ var All = []Installable{
 		skillPrefix:     "caveman-output",
 	},
 	&SkillModule{
+		base:            base{key: "tech-debt-audit", flag: "--with-tech-debt-skill", label: "tech-debt-audit", description: "/tech-debt-audit (ksimback, MIT) — audit de dette technique cité file:line → TECH_DEBT_AUDIT.md", removeGlobs: []string{"skills/tech-debt-audit"}, category: "skills-opt"},
+		communitySubdir: "tech-debt-audit",
+		skillPrefix:     "tech-debt-audit",
+	},
+	&SkillModule{
 		base:            base{key: "logo-generator", flag: "--with-logo-generator-skill", label: "logo-generator", description: "génère logos SVG+PNG via Gemini API (~$0.01-0.05, requiert GEMINI_API_KEY)", removeGlobs: []string{"skills/logo-generator"}, category: "skills-opt"},
 		communitySubdir: "logo-generator",
 		skillPrefix:     "logo-generator",

@@ -270,6 +270,17 @@ Invocations : `/caveman` (activer pour la session) · `/caveman off` (désactive
 Règle : clean → caveman partout. Bloquant / 🚨 sécurité → revenir au mode normal pour cette phase.
 Source : `framework/community-skills/caveman/caveman-output/` (ulk, MIT). Spike : `docs/research/spike-caveman.md`.
 
+## Skill /tech-debt-audit (opt-in — code quality)
+
+Audit de dette technique opinionné, **complémentaire** à sargeras (45) et ed209 (52). Pipeline 3 phases : **orient** (README + git log churn + top files) → **audit 9 dimensions** (architectural decay · consistency rot · type debt · test debt · deps · perf · errors · security hygiene · doc drift) → **deliverable** (`TECH_DEBT_AUDIT.md` à la racine du repo). Installée via `./install.sh --with-tech-debt-skill` dans `~/.claude/skills/tech-debt-audit/`.
+
+Invocation : `/tech-debt-audit` (premier run 5–20 min selon repo size · subsequent runs en mode repeat = RESOLVED/NEW).
+
+Règles strictes : `file:line` cité pour **chaque** finding · pas de rewrites recommandés (changements scopés uniquement) · section *"Things that look bad but are actually fine"* **obligatoire** · pas de padding (catégorie sans matière → "Nothing material") · spawn subagents si > 50k LOC ou > 5 modules top-level.
+
+Coexistence : sargeras (45) reste l'audit 10 axes scoré et verdict production-ready (`docs/audits/sargeras-*.md`) · ed209 (52) reste l'audit OWASP sécurité · `/tech-debt-audit` produit `TECH_DEBT_AUDIT.md` à la racine, focus dette + cité, mode repeat-run pour suivi temporel.
+Source : `framework/community-skills/tech-debt-audit/` (ksimback, MIT — github.com/ksimback/tech-debt-skill).
+
 ## Concision — Heuristiques Token Efficient
 
 Règles applicables à tous les agents et à Claude lui-même dans cette session. Source : Anthropic output efficiency guidelines + mesures ulk (SPIKE-004).
