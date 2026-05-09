@@ -125,9 +125,23 @@ jobs:
           go-version-file: framework/cli/go.mod
           cache-dependency-path: framework/cli/go.sum
 
+      - name: Diagnostic
+        working-directory: framework/cli
+        run: |
+          set -x
+          go version
+          go env GOOS GOARCH GOROOT GOPATH GOMODCACHE
+          uname -a
+          ls -la
+          echo "::group::go.mod"
+          cat go.mod
+          echo "::endgroup::"
+
       - name: Test
         working-directory: framework/cli
-        run: go test -race -count=1 ./...
+        run: |
+          set -x
+          go test -race -count=1 -v ./...
 
       - name: Coverage gate
         working-directory: framework/cli
