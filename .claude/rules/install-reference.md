@@ -32,6 +32,7 @@ paths:
 ./install.sh --with-cwb-app-icon          # + skill cwb-app-icon (SnapAI → AppIcon natif iOS/macOS, requiert clé OpenAI)
 ./install.sh --with-caveman-skill         # + skill caveman-compress (compression CLAUDE.md -46% tokens, MIT)
 ./install.sh --with-caveman-output-skill  # + skill /caveman output mode (-79% tokens rapports agents, ADOPT-CONDITIONAL)
+./install.sh --with-caveman-shrink        # + caveman-shrink MCP proxy (-60% cache write sur tools/list descriptions, MIT) — voir docs/09-research/spike-caveman-shrink.md
 ./install.sh --with-managed-agents        # + Managed Agents support : ant CLI (beta) + generate-managed-agents.cjs + env templates → framework/managed-agents/ · IDs → .ulk/managed-agents/ids.json
 ./install.sh --with-faru                  # + mode faru : crée docs/backlog/ + .faru config + installe faru CLI (npm install -g fluado/faru — GitHub, non publié sur npm) → kanban git-natif agent-first pour specs, todos et kata récurrents (dojo)
 ./install.sh --with-sentinel              # + hook Sentinel (cascade xavier+ed209 pre-push, killbill+ed209 pre-deploy, mode remind par défaut) → ~/.claude/hooks/sentinel.sh · log: .ulk-reports/sentinel-log.jsonl · unlock: touch .ulk/sentinel-cleared

@@ -146,6 +146,12 @@ var All = []Installable{
 		communitySubdir: "caveman/caveman-output",
 		skillPrefix:     "caveman-output",
 	},
+	&ExternalModule{
+		base:    base{key: "caveman-shrink", flag: "--with-caveman-shrink", label: "caveman-shrink", description: "MCP stdio proxy — compresse tools/list descriptions (-60% cache write, MIT)", category: "tools"},
+		dep:     "npm",
+		runCmd:  []string{"sh", "-c", "if command -v caveman-shrink >/dev/null 2>&1; then echo \"caveman-shrink déjà présent : $(caveman-shrink --version 2>/dev/null || echo installed)\"; exit 0; fi; npm install -g caveman-shrink"},
+		message: "npm requis : brew install node. Wrap manuel des serveurs MCP : ./framework/tools/caveman-shrink-wrap.sh apply — voir docs/09-research/spike-caveman-shrink.md.",
+	},
 	&SkillModule{
 		base:            base{key: "logo-generator", flag: "--with-logo-generator-skill", label: "logo-generator", description: "génère logos SVG+PNG via Gemini API (~$0.01-0.05, requiert GEMINI_API_KEY)", removeGlobs: []string{"skills/logo-generator"}, category: "skills-opt"},
 		communitySubdir: "logo-generator",

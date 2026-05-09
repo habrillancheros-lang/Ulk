@@ -50,6 +50,7 @@ Les **4 règles d'hygiène de contexte** (`_shared/context-hygiene-protocol.md`)
 |-------|-------|--------|----------|
 | **MCP cache wrapper** | Cache read MCP | 🔜 INTG-003 (P0) | Après SPIKE-002 |
 | **Skill `/caveman`** | Output style télégraphique | 🔜 INTG-006 (P1) | Après SPIKE-004 |
+| **caveman-shrink MCP proxy** | MCP `tools/list` descriptions (cache write) | 🆕 INTG-013 (P1) | SPIKE-006 — `--with-caveman-shrink` |
 | **Skill `/symbols`** (Token Savior) | Navigation symbolique | 🔜 INTG-010 (P1) | Après SPIKE-003 |
 | **Code Review Graph MCP** | Audit monorepos > 100K LOC | 🔜 INTG-012 (P2) | Après SPIKE-005 |
 
