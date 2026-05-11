@@ -13,7 +13,7 @@ let package = Package(
     dependencies: [
         // Sparkle 2.x — used by Services/UpdateChecker.swift.
         // Same version as project.yml `packages.Sparkle.from`.
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
+        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.9.1"),
     ],
     targets: [
         .target(

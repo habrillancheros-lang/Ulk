@@ -281,6 +281,22 @@ Règles strictes : `file:line` cité pour **chaque** finding · pas de rewrites 
 Coexistence : sargeras (45) reste l'audit 10 axes scoré et verdict production-ready (`docs/audits/sargeras-*.md`) · ed209 (52) reste l'audit OWASP sécurité · `/tech-debt-audit` produit `TECH_DEBT_AUDIT.md` à la racine, focus dette + cité, mode repeat-run pour suivi temporel.
 Source : `framework/community-skills/tech-debt-audit/` (ksimback, MIT — github.com/ksimback/tech-debt-skill).
 
+## caveman-shrink MCP proxy (opt-in — cache write)
+
+Proxy stdio (npm `caveman-shrink`, MIT, JuliusBrussee) qui s'intercale entre Claude Code et chaque serveur MCP, et compresse les `description` de `tools/list` / `prompts/list` / `resources/list`. Cible le poste budget **cache write (44%, ~$153/mois)** — gain estimé **-60%** sur les descriptions MCP, soit **-3 à -7%** du budget total ($10–25/mois).
+
+Activation :
+```bash
+./install.sh --with-caveman-shrink                   # installe le proxy npm
+./framework/tools/caveman-shrink-wrap.sh apply       # wrap les MCP de ~/.claude/mcp.json
+./framework/tools/caveman-shrink-wrap.sh status      # liste wrapped/raw
+./framework/tools/caveman-shrink-wrap.sh revert      # restaurer depuis backup
+```
+
+Règle TOK-006 : si une CLI native existe (`gh`, `vercel`, `notion`, `linear.sh`) **désinstaller** le MCP plutôt que le wrapper. Wrap réservé aux MCP sans CLI (Figma, etc.).
+
+Spec : `docs/09-research/spike-caveman-shrink.md` · Protocole : `framework/agents/_shared/caveman-shrink-protocol.md`.
+
 ## Concision — Heuristiques Token Efficient
 
 Règles applicables à tous les agents et à Claude lui-même dans cette session. Source : Anthropic output efficiency guidelines + mesures ulk (SPIKE-004).

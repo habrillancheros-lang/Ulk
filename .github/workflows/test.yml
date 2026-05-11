@@ -125,18 +125,39 @@ jobs:
           go-version-file: framework/cli/go.mod
           cache-dependency-path: framework/cli/go.sum
 
+      - name: Diagnostic
+        working-directory: framework/cli
+        run: |
+          set -x
+          go version
+          go env GOOS GOARCH GOROOT GOPATH GOMODCACHE
+          uname -a
+          ls -la
+          echo "::group::go.mod"
+          cat go.mod
+          echo "::endgroup::"
+
       - name: Test
         working-directory: framework/cli
-        run: go test -race -count=1 ./...
+        run: |
+          set -x
+          go test -race -count=1 -v ./...
 
       - name: Coverage gate
         working-directory: framework/cli
         # -coverpkg=./... instruments every package so cross-package execution
         # (e.g. cmd integration tests exercising internal/*) is properly attributed.
+        # Test pass/fail is already gated by the "Test" step above — here we only
+        # care about the coverage threshold. `|| true` tolerates Go quirks like
+        # `go: no such tool "covdata"` on packages that produce coverage but exit
+        # non-zero anyway.
         run: |
-          go test -coverpkg=./... -coverprofile=coverage.out ./...
+          set -x
+          go test -coverpkg=./... -coverprofile=coverage.out ./... || true
+          test -f coverage.out || { echo "FAIL: coverage.out not produced" && exit 1; }
           pct=$(go tool cover -func=coverage.out | awk '/^total/{gsub(/%/,"",$3); print int($3)}')
-          echo "Coverage: ${pct}%"
+          echo "Coverage: ${pct:-?}%"
+          if [ -z "${pct}" ]; then echo "FAIL: coverage extraction failed" && exit 1; fi
           if [ "${pct}" -lt 35 ]; then echo "Coverage ${pct}% below 35% threshold" && exit 1; fi
 
       - name: Build

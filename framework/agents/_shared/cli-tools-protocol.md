@@ -17,6 +17,7 @@ Avant d'utiliser un outil, vérifier sa disponibilité :
 - **Google Workspace** : `gws` (`recommended` depuis 2026-04-29) — remplace les MCPs Calendar + Gmail + Drive (~10-12K tokens cumulés économisés). Install : `npm i -g @googleworkspace/cli`
 - **Base de données** : `neonctl` si Neon, sinon `psql`/`mysql` direct
 - **Containers** : `docker`, `kubectl` direct
+- **Capture web** : `shot-scraper` (`required` depuis 2026-05-06) — **toute capture web sans exception** : screenshots, JS execution, arbre d'accessibilité. Remplace `mcp__chrome-devtools__*` globalement. Protocole : `_shared/shot-scraper-protocol.md`. Install : `pip3 install shot-scraper && shot-scraper install`.
 
 ## Linear — CLI-first (depuis 2026-04-29)
 
@@ -75,7 +76,7 @@ Ces 5 MCPs n'ont pas de CLI viable couvrant 80%+ du besoin — les conserver :
 | **Figma** | Lecture des nodes/tokens/variables Figma impossible sans API | `mcp__plugin_figma_figma__*` |
 | **Linear** | MCP fallback quand `LINEAR_API_KEY` absent ou pour opérations complexes | `mcp__claude_ai_Linear__*` |
 | **Pencil/Penpot** | Design interactif .pen files — aucun équivalent CLI | `mcp__pencil__*` |
-| **Chrome DevTools** | Automation browser — seul MCP autorisé (jamais `claude-in-chrome` ni Playwright) | `mcp__plugin_chrome-devtools-mcp_chrome-devtools__*` |
+| **Chrome DevTools** | ⚠️ Remplacé par `shot-scraper` CLI depuis 2026-05-06 — n'utiliser que si `shot-scraper` non disponible et pour les cas réseau (network monitoring) non couverts | `mcp__plugin_chrome-devtools-mcp_chrome-devtools__*` |
 | **shadcn registry** | Accès au registre de composants shadcn/ui — pas de CLI équivalent | `mcp__clerk__*` |
 
 ## Drifts à surveiller

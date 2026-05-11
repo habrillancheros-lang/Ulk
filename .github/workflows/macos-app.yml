@@ -26,7 +26,7 @@ concurrency:
 jobs:
   spm:
     name: SwiftPM build + test (macos-14)
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 15
     defaults:
       run:
@@ -41,7 +41,7 @@ jobs:
           swift --version
 
       - name: Cache SwiftPM build
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: apps/macos/Ulk/.build
           key: ${{ runner.os }}-spm-${{ hashFiles('apps/macos/Ulk/Package.swift') }}-${{ hashFiles('apps/macos/Ulk/Ulk/**/*.swift') }}
@@ -57,7 +57,7 @@ jobs:
 
   xcodegen:
     name: XcodeGen + xcodebuild (macos-14)
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 20
     defaults:
       run:
