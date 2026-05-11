@@ -17,7 +17,7 @@ Avant d'utiliser un outil, vérifier sa disponibilité :
 - **Google Workspace** : `gws` (`recommended` depuis 2026-04-29) — remplace les MCPs Calendar + Gmail + Drive (~10-12K tokens cumulés économisés). Install : `npm i -g @googleworkspace/cli`
 - **Base de données** : `neonctl` si Neon, sinon `psql`/`mysql` direct
 - **Containers** : `docker`, `kubectl` direct
-- **Capture web** : `shot-scraper` (`required` depuis 2026-05-06) — **toute capture web sans exception** : screenshots, JS execution, arbre d'accessibilité. Remplace `mcp__chrome-devtools__*` globalement. Protocole : `_shared/shot-scraper-protocol.md`. Install : `pip install shot-scraper && shot-scraper install`.
+- **Capture web** : `shot-scraper` (`required` depuis 2026-05-06) — **toute capture web sans exception** : screenshots, JS execution, arbre d'accessibilité. Remplace `mcp__chrome-devtools__*` globalement. Protocole : `_shared/shot-scraper-protocol.md`. Install : `pip3 install shot-scraper && shot-scraper install`.
 
 ## Linear — CLI-first (depuis 2026-04-29)
 
