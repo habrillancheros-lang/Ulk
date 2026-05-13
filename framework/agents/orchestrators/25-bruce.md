@@ -15,6 +15,7 @@ extends:
   - _shared/agent-teams.md
   - _shared/memory-protocol.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/faru-protocol.md
   - _shared/context-manifest-protocol.md
 context_budget: 16000
 loads_mcps: linear, notion, figma

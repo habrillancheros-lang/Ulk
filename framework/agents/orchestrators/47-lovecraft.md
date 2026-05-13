@@ -16,6 +16,7 @@ extends:
   - _shared/update-protocol.md
   - _shared/context-protocol.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/faru-protocol.md
   - _shared/cli-tools-protocol.md
   - _shared/memory-protocol.md
   - _shared/auto-dream-protocol.md
