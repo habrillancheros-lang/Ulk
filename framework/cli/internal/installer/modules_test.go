@@ -54,7 +54,7 @@ func TestDefaultModules(t *testing.T) {
 		}
 	}
 	// modules disabled by default
-	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "caveman-shrink", "logo-generator", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "faru", "kami", "code-graph", "cloud-clis", "database-clis", "security-clis", "notif-clis", "container-clis", "monitoring-clis", "ai-clis", "doc-clis", "data-clis", "design-clis", "devops-clis", "mobile-clis"} {
+	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "caveman-shrink", "tech-debt-audit", "logo-generator", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "faru", "kami", "code-graph", "cloud-clis", "database-clis", "security-clis", "notif-clis", "container-clis", "monitoring-clis", "ai-clis", "doc-clis", "data-clis", "design-clis", "devops-clis", "mobile-clis"} {
 		if defaults[key] {
 			t.Errorf("%s should be disabled by default", key)
 		}

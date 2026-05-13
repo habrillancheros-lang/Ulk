@@ -93,7 +93,7 @@ func registeredCmd() *cobra.Command {
 		"with-vps", "with-teams", "with-figma-mcp", "with-addy-skills", "with-a11y-skills",
 		"with-obsidian-skills", "with-nothing-design", "with-memory-loop", "with-xavier-hook",
 		"with-cli-telemetry", "with-cwb-app-icon", "with-managed-agents", "with-hue-skill",
-		"with-caveman-skill", "with-caveman-output-skill", "with-caveman-shrink",
+		"with-caveman-skill", "with-caveman-output-skill", "with-tech-debt-skill", "with-caveman-shrink",
 		"with-logo-generator-skill", "with-curl-md",
 		"with-accountability", "with-context-mode", "with-refusal-scope", "with-sentinel",
 		"with-statusline", "with-faru", "with-kami-skill", "with-code-graph",

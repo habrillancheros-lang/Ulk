@@ -33,6 +33,7 @@ type installFlags struct {
 	withHue             bool
 	withCaveman         bool
 	withCavemanOutput   bool
+	withTechDebt        bool
 	withCavemanShrink   bool
 	withLogoGenerator   bool
 	withAccountability  bool
@@ -92,6 +93,7 @@ func init() {
 	f.Bool("with-hue-skill", false, "Install Hue design language generator skill")
 	f.Bool("with-caveman-skill", false, "Install caveman token compression skill")
 	f.Bool("with-caveman-output-skill", false, "Install /caveman output mode skill (-79% tokens)")
+	f.Bool("with-tech-debt-skill", false, "Install /tech-debt-audit skill (ksimback, MIT) — file-cited tech debt audit → TECH_DEBT_AUDIT.md")
 	f.Bool("with-caveman-shrink", false, "Install caveman-shrink MCP proxy (-60% cache write on tools/list descriptions)")
 	f.Bool("with-logo-generator-skill", false, "Install logo generator skill (requires GEMINI_API_KEY)")
 	f.Bool("with-accountability", false, "Install accountability audit trail hook")
@@ -304,6 +306,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-hue-skill", &flags.withHue)
 	boolFlag("with-caveman-skill", &flags.withCaveman)
 	boolFlag("with-caveman-output-skill", &flags.withCavemanOutput)
+	boolFlag("with-tech-debt-skill", &flags.withTechDebt)
 	boolFlag("with-caveman-shrink", &flags.withCavemanShrink)
 	boolFlag("with-logo-generator-skill", &flags.withLogoGenerator)
 	boolFlag("with-accountability", &flags.withAccountability)
@@ -362,6 +365,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("hue", flags.withHue)
 	set("caveman", flags.withCaveman)
 	set("caveman-output", flags.withCavemanOutput)
+	set("tech-debt-audit", flags.withTechDebt)
 	set("caveman-shrink", flags.withCavemanShrink)
 	set("logo-generator", flags.withLogoGenerator)
 	set("accountability", flags.withAccountability)
@@ -618,4 +622,3 @@ func collectManagedAgentsInfo(sourceDir string) *auditManagedAgentsInfo {
 
 	return info
 }
-

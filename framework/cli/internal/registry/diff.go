@@ -33,6 +33,7 @@ var Buckets = []BucketDef{
 	{Key: "skills/hue", Module: "hue", Path: "framework/community-skills/hue"},
 	{Key: "skills/caveman", Module: "caveman", Path: "framework/community-skills/caveman/caveman-compress"},
 	{Key: "skills/caveman-output", Module: "caveman-output", Path: "framework/community-skills/caveman/caveman-output"},
+	{Key: "skills/tech-debt-audit", Module: "tech-debt-audit", Path: "framework/community-skills/tech-debt-audit"},
 	{Key: "skills/logo-generator", Module: "logo-generator", Path: "framework/community-skills/logo-generator"},
 	{Key: "skills/symbols", Module: "symbols", Path: "framework/community-skills/symbols"},
 	{Key: "skills/architecture-diagram", Module: "architecture-diagram", Path: "framework/community-skills/architecture-diagram"},
