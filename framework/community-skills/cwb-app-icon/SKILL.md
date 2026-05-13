@@ -1,10 +1,11 @@
 ---
 name: cwb-app-icon
 description: Generate native Apple app icons (iOS/macOS/watchOS) using AI via SnapAI CLI. Creates AppIcon.appiconset in Assets.xcassets, iOS 26 Liquid Glass .icon folder, and macOS icns-compatible sizes. Invoke when the user asks to generate, create, or update an app icon for a native Swift project.
-source: https://github.com/Code-with-Beto/skills/tree/main/plugins/cwb-app-icon
-source-version: 1.0.1
 license: MIT
-author: Beto (Code with Beto) — adapted for native Apple by ulk
+metadata:
+  author: Beto (Code with Beto) — adapted for native Apple by ulk
+  source: https://github.com/Code-with-Beto/skills/tree/main/plugins/cwb-app-icon
+  source-version: 1.0.1
 ---
 
 # App Icon Generator — Native Apple
