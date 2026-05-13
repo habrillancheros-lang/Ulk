@@ -71,9 +71,9 @@ Les deux modes sont **compatibles** dans un même projet grâce à `coexist`.
 ## Install
 
 ```bash
-npm install -g faru          # installation globale
+npm install -g github:fluado/faru    # installation globale (non publié sur npm registry)
 # ou
-npx faru                     # usage ponctuel sans install global
+npx github:fluado/faru               # usage ponctuel sans install global
 ```
 
 **Vérification** : `faru --version`
@@ -85,18 +85,22 @@ npx faru                     # usage ponctuel sans install global
 ```
 docs/backlog/
 ├── 2026-04-29-spec-auth-system/
-│   ├── CARD.md              # carte principale (frontmatter + description)
-│   └── SPEC.md              # spec détaillée (optionnel, lié depuis CARD.md)
+│   ├── CARD.md                    # carte principale (frontmatter + description)
+│   └── SPEC.md                    # spec détaillée (optionnel, lié depuis CARD.md)
 ├── 2026-04-29-task-setup-ci/
 │   └── CARD.md
 ├── 2026-04-29-kata-daily-audit/
-│   ├── CARD.md              # kata récurrent
-│   └── findings/            # rapports de runs dojo
+│   ├── CARD.md                    # kata récurrent
+│   └── findings/                  # rapports de runs dojo
 │       └── 2026-04-29.md
 └── 2026-04-29-milestone-v2/
-    ├── MILESTONE.md         # affiché en progression auto par faru
+    ├── v2-milestones.md           # suivi progression (PREFIX-milestones.md — lu par faru)
     └── CARD.md
 ```
+
+> **Convention milestones** : le fichier de suivi doit suivre le pattern `PREFIX-milestones.md`
+> (ex : `v2-milestones.md`, `auth-milestones.md`). faru le détecte automatiquement et affiche
+> la progression `● X/Y` sur la carte. `MILESTONE.md` (sans préfixe) n'est pas reconnu par le board.
 
 > **Convention de nommage** : `YYYY-MM-DD-TYPE-SLUG/` — le préfixe date donne
 > l'ordre chronologique de création. `TYPE` : `spec` · `task` · `kata` · `milestone`.
@@ -110,12 +114,14 @@ docs/backlog/
 title: Setup CI avec GitHub Actions
 type: task
 status: todo
-assignee: task-runner
+assigned: task-runner
+description: Configurer GitHub Actions pour tests + lint.
+created: 2026-04-29
+edited: 2026-04-29
+links: []
 priority: high
 effort: S
 tags: [ci, devops]
-spec: ""
-created: 2026-04-29
 ---
 
 # Setup CI avec GitHub Actions
@@ -136,12 +142,16 @@ Configurer le pipeline GitHub Actions pour les tests unitaires + lint.
 title: Spec — Authentification JWT
 type: spec
 status: wip
-assignee: shuri
+assigned: shuri
+description: Spec complète du système d'authentification JWT.
+created: 2026-04-29
+edited: 2026-04-29
+links:
+  - docs/spec.md
 priority: high
 effort: L
 tags: [spec, auth, security]
 spec: auth-jwt
-created: 2026-04-29
 ---
 
 # Spec — Authentification JWT
@@ -164,10 +174,13 @@ Voir [SPEC.md](./SPEC.md) pour la spec détaillée.
 title: Audit quotidien des dépendances
 type: kata
 status: todo
-schedule: "0 8 * * 1-5"     # cron — chaque jour ouvrable à 8h
-assignee: ed209
-tags: [security, deps]
+assigned: ed209
+description: Audit npm quotidien et consignation des nouvelles vulnérabilités.
 created: 2026-04-29
+edited: 2026-04-29
+links: []
+schedule: "0 8 * * 1-5"     # cron — chaque jour ouvrable à 8h
+tags: [security, deps]
 ---
 
 # Audit quotidien des dépendances
@@ -179,11 +192,14 @@ Lancer `npm audit` et consigner les vulnérabilités nouvelles dans `findings/`.
 
 | Champ | Obligatoire | Valeurs |
 |---|---|---|
-| `title` | oui | Texte libre |
-| `type` | oui | `task` · `spec` · `kata` · `milestone` |
-| `status` | oui | `todo` · `wip` · `done` |
-| `created` | oui | `YYYY-MM-DD` |
-| `assignee` | recommandé | Nom de l'agent ou de la personne |
+| `title` | **oui** | Texte libre |
+| `type` | **oui** | `task` · `spec` · `kata` · `milestone` (doit figurer dans `cardCategories`) |
+| `status` | **oui** | `todo` · `wip` · `done` |
+| `assigned` | **oui** | Nom de l'agent ou git username (⚠️ `assigned` — pas `assignee`) |
+| `created` | **oui** | `YYYY-MM-DD` |
+| `edited` | **oui** | `YYYY-MM-DD` — mise à jour à chaque modification |
+| `description` | **oui** | Une ligne — affiché dans la tile du board |
+| `links` | **oui** | Tableau de chemins (peut être vide `[]`) |
 | `priority` | recommandé | `critical` · `high` · `medium` · `low` |
 | `effort` | recommandé | `XS` · `S` · `M` · `L` · `XL` · `XXL` |
 | `tags` | recommandé | Liste de tags kebab-case |
@@ -222,21 +238,24 @@ sinon :
 ### Créer une carte (agent)
 
 ```bash
-# Via CLI faru
-faru new task "Refactoriser le routeur" --assignee task-runner --priority high --effort M
+# Via CLI faru (crée CARD.md avec valeurs par défaut — éditer ensuite)
+faru new task "Refactoriser le routeur"
 
-# Via fichier direct (si CLI absent)
+# Via fichier direct (si CLI absent — champs requis complets)
 mkdir -p "docs/backlog/$(date +%Y-%m-%d)-task-refactoriser-routeur"
 cat > "docs/backlog/$(date +%Y-%m-%d)-task-refactoriser-routeur/CARD.md" <<EOF
 ---
 title: Refactoriser le routeur
 type: task
 status: todo
-assignee: task-runner
+assigned: task-runner
+description: Refactoriser le module de routage pour réduire la complexité cyclomatique.
+created: $(date +%Y-%m-%d)
+edited: $(date +%Y-%m-%d)
+links: []
 priority: high
 effort: M
 tags: [refactor, routing]
-created: $(date +%Y-%m-%d)
 ---
 
 # Refactoriser le routeur
@@ -303,14 +322,16 @@ Pour une vue riche (tableau, cards, groupBy), utiliser `faru` (board web).
 
 ```bash
 # 1. Initialiser la structure
-mkdir -p backlog
+mkdir -p docs/backlog
 
-# 2. Créer le fichier .faru (config optionnelle)
-cat > .faru <<EOF
+# 2. Créer faru.config.json (config obligatoire pour backlogDir non-standard)
+cat > faru.config.json <<EOF
 {
-  "backlog": "docs/backlog",
-  "autoCommit": true,
-  "port": 3000
+  "backlogDir": "docs/backlog",
+  "autoSync": true,
+  "port": 3000,
+  "cardCategories": ["task", "spec", "kata", "milestone"],
+  "archiveDoneAfterDays": 30
 }
 EOF
 
@@ -318,7 +339,7 @@ EOF
 echo "docs/backlog/_archive/" >> .gitignore
 
 # 4. Lancer le board
-faru
+npx github:fluado/faru
 ```
 
 ## Agents impactés

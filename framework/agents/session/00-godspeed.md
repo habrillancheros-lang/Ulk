@@ -13,6 +13,7 @@ extends:
   - _shared/memory-protocol.md
   - _shared/local-llm-protocol.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/faru-protocol.md
 caveman: true
 refuses:
   - "edit:*"
@@ -65,6 +66,18 @@ OLLAMA=$(ollama list 2>/dev/null | grep -q "gemma3:1b" && echo "yes" || echo "no
 test -f docs/spec.md && echo "spec:yes" || echo "spec:no"
 test -f docs/todo.md && echo "todo:yes" || echo "todo:no"
 test -f CLAUDE.md && echo "claude:yes" || echo "claude:no"
+
+# Mode documentaire (faru-protocol.md)
+DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null \
+  | sed 's/doc-mode:[[:space:]]*//' | tr -d '[:space:]"'"'"')
+[ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ] && {
+  [ -d docs/backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
+}
+echo "doc_mode:$DOC_MODE"
+test -d docs/backlog && echo "backlog:yes" \
+  && find docs/backlog -name "CARD.md" | wc -l | xargs -I{} echo "backlog_cards:{}" \
+  || echo "backlog:no"
+test -f faru.config.json && echo "faru_config:yes" || echo "faru_config:no"
 
 # Fichiers projet
 test -f package.json && echo "stack:js"
