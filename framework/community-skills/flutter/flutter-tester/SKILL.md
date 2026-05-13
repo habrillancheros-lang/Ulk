@@ -1,13 +1,13 @@
 ---
 name: flutter-tester
 description: Use when creating, writing, fixing, or reviewing tests in a Flutter project. Covers unit tests, widget tests, integration tests, Riverpod provider testing, and Mockito mocking. Provides Given-When-Then patterns, layer isolation strategies, and test setup for GetIt, SharedPreferences, and FakeDatabase.
-compatibility: Requires a Flutter project with flutter_test. Works with Riverpod, Mockito, and GetIt. Run `dart run build_runner build` to generate mocks after adding @GenerateMocks annotations. Compatible with FVM.
 metadata:
   author: harish
   version: 1.0.0
-source-url: https://github.com/Harishwarrior/claude-code-skills
-source-version: flutter-3.x
-maintainer: izo
+  compatibility: Requires a Flutter project with flutter_test. Works with Riverpod, Mockito, and GetIt. Run `dart run build_runner build` to generate mocks after adding @GenerateMocks annotations. Compatible with FVM.
+  source: https://github.com/Harishwarrior/claude-code-skills
+  source-version: flutter-3.x
+  maintainer: izo
 ---
 
 # Flutter Tester
