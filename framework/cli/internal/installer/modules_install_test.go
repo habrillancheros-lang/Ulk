@@ -25,6 +25,9 @@ func captureCtx(t *testing.T) (*Context, *[]string) {
 		Progress: func(step, detail string) {
 			logs = append(logs, step+": "+detail)
 		},
+		ProgressTool: func(tool, status, detail string) {
+			logs = append(logs, tool+"/"+status+": "+detail)
+		},
 		Result: &Result{},
 	}
 	return ctx, &logs
