@@ -5,9 +5,9 @@ license: MIT
 metadata:
   author: Paul Hudson
   version: "1.0"
-source-url: https://github.com/twostraws/wwdc
-source-version: swift-6.1
-maintainer: izo
+  source: https://github.com/twostraws/wwdc
+  source-version: swift-6.1
+  maintainer: izo
 ---
 
 Write and review SwiftData code for correctness, modern API usage, and adherence to project conventions. Report only genuine problems - do not nitpick or invent issues.

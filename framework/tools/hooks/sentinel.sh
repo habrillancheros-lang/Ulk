@@ -52,10 +52,24 @@ try:
             pass
 
     # --- Session bypass ---
-    if os.environ.get("SENTINEL_BYPASS") == "1":
+    # Check both the hook process env AND inline `SENTINEL_BYPASS=1` / `export SENTINEL_BYPASS=1`
+    # in the command string, because the hook runs before bash executes so `export X=1 && git push`
+    # never sets X in the hook's environment.
+    inline_bypass = bool(re.search(r'(?:^|[\s;&|]|export\s+)SENTINEL_BYPASS=1\b', command))
+    if os.environ.get("SENTINEL_BYPASS") == "1" or inline_bypass:
         _log(".ulk-reports/sentinel-log.jsonl", {
             "ts": _ts(), "trigger": "bypass", "command": command[:200],
-            "mode": "bypass", "action": "allowed", "reason": "env_bypass"
+            "mode": "bypass", "action": "allowed",
+            "reason": "env_bypass" if os.environ.get("SENTINEL_BYPASS") == "1" else "inline_bypass"
+        })
+        sys.exit(0)
+
+    # Inline env var prefix: SENTINEL_BYPASS=1 git push ... (Claude Code sets it in the command string,
+    # not in the hook process environment, because PreToolUse runs before the Bash tool executes)
+    if re.match(r'^SENTINEL_BYPASS=1\s+', command):
+        _log(".ulk-reports/sentinel-log.jsonl", {
+            "ts": _ts(), "trigger": "bypass", "command": command[:200],
+            "mode": "bypass", "action": "allowed", "reason": "cmd_prefix_bypass"
         })
         sys.exit(0)
 
@@ -64,10 +78,15 @@ try:
     bypass_reason = bypass_match.group(1).strip() if bypass_match else None
 
     # --- Load config ---
-    mode = "remind"
+    # Default to "log" (non-blocking) when no .ulk/config.json exists — the hook
+    # is installed globally and must not block pushes in non-ulk projects.
+    # "remind" (blocking) only activates when explicitly set in .ulk/config.json.
     cleared_ttl = 1800
     log_file = ".ulk-reports/sentinel-log.jsonl"
     config_path = Path(".ulk/config.json")
+    if not config_path.exists():
+        sys.exit(0)
+    mode = "remind"
     if config_path.exists():
         try:
             cfg = json.loads(config_path.read_text())
@@ -157,11 +176,11 @@ try:
     cascade_steps = {
         "pre-push": (
             "Xavier (contexte/comptes) → ED-209 (sécurité rapide)",
-            "  1. /ulk:xavier check\n  2. /ulk:ed209 mode=quick",
+            "  1. xavier\n  2. ed209 mode=quick",
         ),
         "pre-deploy": (
             "Killbill (coûts) → ED-209 (sécurité)",
-            "  1. /ulk:killbill audit\n  2. /ulk:ed209 mode=quick",
+            "  1. killbill audit\n  2. ed209 mode=quick",
         ),
     }
     label, steps = cascade_steps[trigger]

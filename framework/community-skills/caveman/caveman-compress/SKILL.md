@@ -5,9 +5,9 @@ description: |
   Use when CLAUDE.md or context files grow bloated (>4000 estimated tokens).
   Reduces input tokens by ~46% while preserving all semantic content.
   Trigger: /caveman-compress <file>
-version: 1.0.0
-allowed-tools: [Read, Write, Edit]
+allowed-tools: Read Write Edit
 metadata:
+  version: "1.0.0"
   author: JuliusBrussee
   source: https://github.com/JuliusBrussee/caveman
   source-version: 2025-06

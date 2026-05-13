@@ -1,13 +1,13 @@
 ---
-name: owasp-mobile-security-checker
+name: owasp-mobile-security
 description: Use when performing security audits, vulnerability assessments, or compliance checks on Flutter or mobile applications. Covers OWASP Mobile Top 10 (2024) — hardcoded secrets (M1), insecure storage (M9), weak cryptography (M10), network issues (M5), and 6 more categories with automated scanners and remediation guidance.
-compatibility: Requires Python 3 for automated scanners. Flutter/Dart project with pubspec.yaml. Android and/or iOS targets. Run scripts from the project root directory.
 metadata:
   author: harish
   version: 1.0.0
-source-url: https://github.com/Harishwarrior/claude-code-skills
-source-version: flutter-3.x
-maintainer: izo
+  compatibility: Requires Python 3 for automated scanners. Flutter/Dart project with pubspec.yaml. Android and/or iOS targets. Run scripts from the project root directory.
+  source: https://github.com/Harishwarrior/claude-code-skills
+  source-version: flutter-3.x
+  maintainer: izo
 ---
 
 # OWASP Mobile Security Checker

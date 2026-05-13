@@ -1,10 +1,11 @@
 ---
-name: swift-architecture-skill
+name: swift-architecture
 description: Swift architecture patterns and playbooks for MVVM, TCA, Clean Architecture, and more.
 license: MIT
-source-url: https://github.com/twostraws/wwdc
-source-version: swift-6.1
-maintainer: izo
+metadata:
+  source: https://github.com/twostraws/wwdc
+  source-version: swift-6.1
+  maintainer: izo
 ---
 
 # Swift Architecture Skill
