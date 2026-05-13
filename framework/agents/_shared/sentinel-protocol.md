@@ -85,8 +85,8 @@ Le flag est gitignored (`.ulk/` exclu par `.gitignore`).
 ```
 $ git push origin main
 🛡️  Sentinel [pre-push] — vérifications requises :
-    1. /ulk:xavier check
-    2. /ulk:ed209 mode=quick
+    1. xavier
+    2. ed209 mode=quick
     Ensuite : touch .ulk/sentinel-cleared
     (valide 30 min)
 
@@ -143,9 +143,8 @@ Extrait Bruce (Phase 6) :
 
 ```
 Avant de pousser :
-1. Lancer la cascade Sentinel : /ulk:sentinel pre-push
-   (Xavier check + ED-209 quick scan)
-2. Ou manuellement : xavier puis ed209
+1. Lancer la cascade Sentinel : xavier puis ed209 mode=quick
+2. Ensuite : touch .ulk/sentinel-cleared
 ```
 
 ---

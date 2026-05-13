@@ -59,6 +59,15 @@ try:
         })
         sys.exit(0)
 
+    # Inline env var prefix: SENTINEL_BYPASS=1 git push ... (Claude Code sets it in the command string,
+    # not in the hook process environment, because PreToolUse runs before the Bash tool executes)
+    if re.match(r'^SENTINEL_BYPASS=1\s+', command):
+        _log(".ulk-reports/sentinel-log.jsonl", {
+            "ts": _ts(), "trigger": "bypass", "command": command[:200],
+            "mode": "bypass", "action": "allowed", "reason": "cmd_prefix_bypass"
+        })
+        sys.exit(0)
+
     # --- One-shot bypass ---
     bypass_match = re.match(r'^\[BYPASS:\s*([^\]]+)\]', command)
     bypass_reason = bypass_match.group(1).strip() if bypass_match else None
@@ -157,11 +166,11 @@ try:
     cascade_steps = {
         "pre-push": (
             "Xavier (contexte/comptes) → ED-209 (sécurité rapide)",
-            "  1. /ulk:xavier check\n  2. /ulk:ed209 mode=quick",
+            "  1. xavier\n  2. ed209 mode=quick",
         ),
         "pre-deploy": (
             "Killbill (coûts) → ED-209 (sécurité)",
-            "  1. /ulk:killbill audit\n  2. /ulk:ed209 mode=quick",
+            "  1. killbill audit\n  2. ed209 mode=quick",
         ),
     }
     label, steps = cascade_steps[trigger]
