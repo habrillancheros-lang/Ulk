@@ -69,10 +69,15 @@ try:
     bypass_reason = bypass_match.group(1).strip() if bypass_match else None
 
     # --- Load config ---
-    mode = "remind"
+    # Default to "log" (non-blocking) when no .ulk/config.json exists — the hook
+    # is installed globally and must not block pushes in non-ulk projects.
+    # "remind" (blocking) only activates when explicitly set in .ulk/config.json.
     cleared_ttl = 1800
     log_file = ".ulk-reports/sentinel-log.jsonl"
     config_path = Path(".ulk/config.json")
+    if not config_path.exists():
+        sys.exit(0)
+    mode = "remind"
     if config_path.exists():
         try:
             cfg = json.loads(config_path.read_text())
