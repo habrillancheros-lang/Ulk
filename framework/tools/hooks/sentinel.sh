@@ -52,10 +52,15 @@ try:
             pass
 
     # --- Session bypass ---
-    if os.environ.get("SENTINEL_BYPASS") == "1":
+    # Check both the hook process env AND inline `SENTINEL_BYPASS=1` / `export SENTINEL_BYPASS=1`
+    # in the command string, because the hook runs before bash executes so `export X=1 && git push`
+    # never sets X in the hook's environment.
+    inline_bypass = bool(re.search(r'(?:^|[\s;&|]|export\s+)SENTINEL_BYPASS=1\b', command))
+    if os.environ.get("SENTINEL_BYPASS") == "1" or inline_bypass:
         _log(".ulk-reports/sentinel-log.jsonl", {
             "ts": _ts(), "trigger": "bypass", "command": command[:200],
-            "mode": "bypass", "action": "allowed", "reason": "env_bypass"
+            "mode": "bypass", "action": "allowed",
+            "reason": "env_bypass" if os.environ.get("SENTINEL_BYPASS") == "1" else "inline_bypass"
         })
         sys.exit(0)
 
