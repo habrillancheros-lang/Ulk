@@ -26,6 +26,11 @@ related:
 > charger sans relire 6 dossiers, n'importe quel humain peut faire évoluer le
 > design en éditant **un fichier** (et propager via les agents).
 
+> [!note] Périmètre prescriptif
+> Ce protocole décrit la convention pour les **projets utilisateurs** gérés avec ulk.
+> Le repo ulk lui-même stocke ses artefacts design dans `docs/12-design-system/`
+> (généré, régénérable) — `docs/design-wireframe/` n'existe pas dans ulk.
+
 ## 1. Les deux artefacts canoniques
 
 | Artefact | Rôle | Owner principal |

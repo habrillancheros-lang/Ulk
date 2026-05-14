@@ -7,7 +7,7 @@ paths:
 
 # Options install.sh et Community Skills
 
-> **Architecture (v6.x)** : `install.sh` est désormais un wrapper de 6 lignes qui compile et délègue à `ulk install`. Source de vérité : `framework/cli/` (Go). Référence complète : `ulk install --help`.
+> **Architecture (v6.x)** : `install.sh` est désormais un wrapper de 15 lignes qui compile et délègue à `ulk install`. Source de vérité : `framework/cli/` (Go). Référence complète : `ulk install --help`.
 
 ## Options install.sh (= ulk install)
 

@@ -1,6 +1,45 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits"
+  ],
+  "schedule": ["before 9am on Monday"],
+  "timezone": "Europe/Paris",
+  "prHourlyLimit": 3,
+  "prConcurrentLimit": 5,
+  "labels": ["dependencies"],
+  "ignorePaths": ["framework/community-skills/**"],
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "Astro ecosystem groupé — manuel (breaking changes fréquents)",
+      "matchPackagePatterns": ["^astro$", "^@astrojs/"],
+      "groupName": "Astro ecosystem"
+    },
+    {
+      "description": "Biome groupé",
+      "matchPackagePatterns": ["^@biomejs/"],
+      "groupName": "Biome"
+    },
+    {
+      "description": "GitHub Actions groupé + auto-merge minor/patch",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions",
+      "automerge": true
+    },
+    {
+      "description": "@types/* auto-merge minor+patch",
+      "matchPackagePrefixes": ["@types/"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "TypeScript major — approbation Dashboard requise",
+      "matchPackageNames": ["typescript"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
   ]
 }

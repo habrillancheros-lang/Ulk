@@ -119,7 +119,7 @@ State files (format Obsidian canonique depuis 2026-04-29 — voir `framework/age
 - `docs/spec.base` — vue agrégée Obsidian Base (filtres + formules + groupBy)
 - `docs/todo.md` — board kanban format plugin Obsidian Kanban (mgmeyers/obsidian-kanban) : `kanban-plugin: board` + `## Colonne` + `- [ ]` carte
 - `docs/design.md` — **mémoire graphique racine, source de vérité unique du design** (frontmatter Obsidian + tokens + wikilinks vers cartes). Voir section *Design Source of Truth* ci-dessous.
-- `docs/design-wireframe/<slug>/CARD.md` — cartes faru-style, une par page/composant/layout/flow
+- `docs/12-design-system/` — artefacts générés (design-model.yaml, SKILL.md, previews HTML)
 - `CLAUDE.md` — ce fichier
 
 ## Design Source of Truth (depuis 2026-05-05)
@@ -152,7 +152,7 @@ docs/
 - `docs/design.md` absent + brief/marque/URL → **Stark (58)** crée en from-scratch (via Hue)
 - `docs/design.md` absent + demande de code (Brique) → **Brique BLOQUE** et invoque Agamotto/Stark (économie tokens : pas de code à réécrire)
 
-**Token economy** : chaque agent design déclare `loads_files: docs/design.md, docs/design-wireframe/_index.md` + `context_budget` dans son frontmatter. Lecture sélective des cartes (uniquement celles concernées par la requête).
+**Token economy** : chaque agent design déclare `loads_files: docs/design.md` + `context_budget` dans son frontmatter. Lecture sélective des artefacts (uniquement ceux concernés par la requête).
 
 Référence canonique : `framework/agents/_shared/design-source-protocol.md`
 
