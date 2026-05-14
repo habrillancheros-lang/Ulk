@@ -2925,6 +2925,41 @@
       ]
     },
     {
+      "id": "mini-browser",
+      "name": "mb (mini-browser)",
+      "command": "mb",
+      "check": "mb --help >/dev/null 2>&1 && echo INSTALLED || echo ABSENT",
+      "install": {
+        "macos": "npm install -g @runablehq/mini-browser",
+        "linux": "npm install -g @runablehq/mini-browser",
+        "windows": "npm install -g @runablehq/mini-browser",
+        "skill": "npx skills add runablehq/mini-browser --all --global",
+        "note": "CLI navigateur Unix-style pour agents (runablehq, MIT). Un binaire `mb` + ≈ 20 sous-commandes : navigation (go/back/forward), observation (text/shot/snap), interaction (click/type/fill/key/move/drag/scroll), recording (.webm/.mp4/.gif), tabs, JS eval, wait strategies, design audit. Se connecte à Chrome via CDP (port 9222) — lancer une fois `mb-start-chrome`. Adopté en base ulk depuis 2026-05-14 (priority required, enabledByDefault). **Outil primaire** pour toute interaction navigateur stateful (login, formulaires, multi-étapes). Coexiste avec shot-scraper (PDF/auth/a11y exhaustif), obscura (scraping parallèle/CDP), curl.md (URL→Markdown). Source : https://github.com/runablehq/mini-browser. Protocole : framework/agents/_shared/mini-browser-protocol.md."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "visual-auditor",
+        "frontend-qa",
+        "seo-auditor",
+        "agamotto",
+        "frodo",
+        "vision",
+        "brique"
+      ],
+      "priority": "required",
+      "category": "browser",
+      "examples": [
+        "mb-start-chrome && mb go https://example.com",
+        "mb snap | head -10",
+        "mb fill 'Email=user@example.com' 'Password=hunter2' && mb key Enter",
+        "mb shot screenshot.png --width 1440 --height 900",
+        "mb audit --json > audit.json",
+        "mb record start demo.mp4 --fps 30 && sleep 10 && mb record stop",
+        "echo 'document.title' | mb js -",
+        "ID=$(mb tab new https://example.com) && mb --tab \"$ID\" shot tab.png"
+      ]
+    },
+    {
       "id": "obscura",
       "name": "Obscura",
       "command": "obscura",

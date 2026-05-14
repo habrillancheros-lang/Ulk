@@ -17,7 +17,11 @@ Avant d'utiliser un outil, vérifier sa disponibilité :
 - **Google Workspace** : `gws` (`recommended` depuis 2026-04-29) — remplace les MCPs Calendar + Gmail + Drive (~10-12K tokens cumulés économisés). Install : `npm i -g @googleworkspace/cli`
 - **Base de données** : `neonctl` si Neon, sinon `psql`/`mysql` direct
 - **Containers** : `docker`, `kubectl` direct
-- **Capture web** : `shot-scraper` (`required` depuis 2026-05-06) — **toute capture web sans exception** : screenshots, JS execution, arbre d'accessibilité. Remplace `mcp__chrome-devtools__*` globalement. Protocole : `_shared/shot-scraper-protocol.md`. Install : `pip3 install shot-scraper && shot-scraper install`.
+- **Navigateur (primaire, interactif)** : **`mb` (mini-browser)** (`required`, `enabledByDefault: true` depuis 2026-05-14) — **CLI navigateur primaire** pour toute interaction stateful : login, formulaires, multi-étapes, observe→act loop (`mb snap` → coords → `mb click`), recording (`.webm`/`.mp4`/`.gif`), audit one-shot (palette/typo/contraste/a11y/SEO). Source : runablehq/mini-browser (MIT). Install : `npm install -g @runablehq/mini-browser`, bootstrap Chrome : `mb-start-chrome`. Protocole : `_shared/mini-browser-protocol.md`.
+- **Capture web (visuel one-shot, auth, PDF, a11y exhaustif)** : `shot-scraper` (`required` depuis 2026-05-06) — screenshots, PDF, arbre d'accessibilité complet, auth interactif (`shot-scraper auth`). Remplace `mcp__chrome-devtools__*` globalement. Protocole : `_shared/shot-scraper-protocol.md`. Install : `pip3 install shot-scraper && shot-scraper install`.
+- **Scraping JS-rendered / multi-URL parallèle / serveur CDP** : `obscura` (`required` depuis 2026-05-07) — workers Rust ~5-10× plus rapides que `shot-scraper multi`, JS eval, serveur CDP compatible Puppeteer/Playwright. Protocole : `_shared/obscura-protocol.md`. Install : binaires releases ou `cargo install --git https://github.com/h4ckf0r0day/obscura`.
+
+**Règle de routage navigateur (depuis 2026-05-14)** : *texte d'une URL* → `curl.md` · *interaction/login/form/multi-étapes/recording/audit one-shot* → **`mb`** · *one-shot visuel/auth/PDF/a11y exhaustif* → `shot-scraper` · *scraping parallèle ≥ 5 URLs ou serveur CDP* → `obscura`.
 
 ## Linear — CLI-first (depuis 2026-04-29)
 

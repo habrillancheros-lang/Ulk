@@ -178,6 +178,13 @@ var All = []Installable{
 		skipIfInstalled: "shot-scraper",
 	},
 	&ExternalModule{
+		base:            base{key: "mini-browser", flag: "--with-mini-browser", label: "mini-browser", description: "mb CLI navigateur Unix pour agents (runablehq, MIT) — observe/act loop, fill heuristique, recording, audit (required, primaire)", enabledByDefault: true, category: "tools"},
+		dep:             "npm",
+		runCmd:          []string{"sh", "-c", "if command -v mb >/dev/null 2>&1; then echo \"mb déjà présent\"; exit 0; fi; npm install -g @runablehq/mini-browser && mb --help >/dev/null 2>&1 && echo \"mb installed — lancer 'mb-start-chrome' une fois pour démarrer la session CDP\""},
+		message:         "npm requis : brew install node. Après install, lancer 'mb-start-chrome' une fois (lance Chrome avec --remote-debugging-port=9222). Voir _shared/mini-browser-protocol.md.",
+		skipIfInstalled: "mb",
+	},
+	&ExternalModule{
 		base:    base{key: "obscura", flag: "--with-obscura", label: "obscura", description: "headless browser Rust — scraping JS, multi-URL parallèle, CDP (required, coexiste avec shot-scraper)", category: "tools"},
 		dep:     "curl",
 		runCmd:  []string{"sh", "-c", "OS=$(uname -s); ARCH=$(uname -m); case \"$OS-$ARCH\" in Darwin-arm64) ASSET=obscura-aarch64-macos.tar.gz ;; Darwin-x86_64) ASSET=obscura-x86_64-macos.tar.gz ;; Linux-x86_64) ASSET=obscura-x86_64-linux.tar.gz ;; *) echo \"obscura: plateforme non supportée ($OS-$ARCH) — fallback cargo\" >&2; cargo install --git https://github.com/h4ckf0r0day/obscura && exit 0 ;; esac; curl -fsSL -o /tmp/obscura.tar.gz \"https://github.com/h4ckf0r0day/obscura/releases/latest/download/$ASSET\" && tar -xzf /tmp/obscura.tar.gz -C /tmp && sudo mv /tmp/obscura /usr/local/bin/ && rm -f /tmp/obscura.tar.gz && obscura --version"},
