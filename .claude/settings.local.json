@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep *)",
+      "Bash(git fetch *)",
+      "Bash(git reset *)",
+      "Bash(git clean *)",
+      "Bash(cat)",
+      "Bash(chmod +x /Users/izo/Dev/Docs/Ulk/.claude/hooks-examples/estimate-tokens.sh)",
+      "Bash(rtk go *)",
+      "Bash(rtk proxy *)",
+      "Bash(rtk ls *)",
+      "Bash(rtk git *)",
+      "Bash(git commit -m ' *)"
+    ]
+  }
+}
