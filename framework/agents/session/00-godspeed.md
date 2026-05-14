@@ -14,6 +14,9 @@ extends:
   - _shared/local-llm-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/faru-protocol.md
+  - _shared/context-manifest-protocol.md
+context_budget: 5000
+loads_files: docs/07-spec/spec.md, docs/todo.md, CLAUDE.md
 caveman: true
 refuses:
   - "edit:*"

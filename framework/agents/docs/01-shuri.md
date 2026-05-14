@@ -17,6 +17,9 @@ extends:
   - _shared/obsidian-doc-protocol.md
   - _shared/cli-tools-protocol.md
   - _shared/faru-protocol.md
+  - _shared/context-manifest-protocol.md
+context_budget: 12000
+loads_files: docs/07-spec/spec.md, docs/todo.md
 refuses:
   - "bash:git push --force*"
   - "bash:rm -rf*"

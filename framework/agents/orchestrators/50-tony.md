@@ -14,6 +14,11 @@ extends:
   - _shared/context-protocol.md
   - _shared/memory-protocol.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/context-manifest-protocol.md
+context_budget: 15000
+loads_files: docs/07-spec/spec.md, README.md
+mcp_cap_strategy: summarize
+mcp_cap_threshold: 4000
 refuses:
   - "bash:git push --force*"
   - "bash:rm -rf*"

@@ -13,6 +13,11 @@ extends:
   - _shared/context-protocol.md
   - _shared/agent-teams.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/context-manifest-protocol.md
+context_budget: 20000
+loads_files: docs/07-spec/spec.md, docs/todo.md, CLAUDE.md
+mcp_cap_strategy: summarize
+mcp_cap_threshold: 4000
 ---
 
 # Black Emperor - Orchestrateur Unifié

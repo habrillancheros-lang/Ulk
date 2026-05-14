@@ -19,6 +19,11 @@ extends:
   - _shared/strange-rewrite-templates.md
   - _shared/strange-prompt-mode.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/context-manifest-protocol.md
+context_budget: 30000
+loads_files: CLAUDE.md, README.md
+mcp_cap_strategy: truncate
+mcp_cap_threshold: 8000
 ---
 
 # Agent Strange — Reverse Documentation

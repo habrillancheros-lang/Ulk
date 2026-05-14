@@ -20,6 +20,9 @@ extends:
   - _shared/cli-tools-protocol.md
   - _shared/memory-protocol.md
   - _shared/auto-dream-protocol.md
+  - _shared/context-manifest-protocol.md
+context_budget: 15000
+loads_files: MEMORY.md, docs/_memory/00-MOC.md
 permissions: scoped-write
 permissions_scope:
   - "docs/_memory/**"
