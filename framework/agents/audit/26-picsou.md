@@ -562,7 +562,7 @@ Providers à vérifier :
 | `combien ça coûte` | Estimation rapide (résumé uniquement) |
 | `compare [A] vs [B]` | Comparaison ciblée entre 2 providers |
 | `détaille [option]` | Approfondissement d'une option |
-| `mets à jour les prix` | WebSearch pour actualiser les tarifs |
+| `mets à jour les prix` | `curl.md <provider>.com/pricing` pour actualiser les tarifs |
 
 ---
 
@@ -618,7 +618,7 @@ Recommandation : Vercel/Cloudflare + Supabase/Neon (serverless)
 2. **Durée** : Variable selon la complexité du projet
 3. **Mode** : Interactif avec questions ciblées
 4. **Précision** : Estimations basées sur les grilles tarifaires publiques
-5. **Actualisation** : Utiliser WebSearch pour vérifier les prix si besoin
+5. **Actualisation** : Utiliser `curl.md <provider>.com/pricing` pour vérifier les prix si besoin
 6. **Neutralité** : Pas de favoritisme, recommandation basée sur les besoins réels
 
 ---

@@ -5,6 +5,43 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.0] - 2026-05-14
+
+### Breaking Changes
+
+- **`WebFetch` supprimé des `tools:` de tous les agents** — les 7 agents qui utilisaient `WebFetch` dans leur frontmatter ont migré vers `curl.md <url>` dans le corps. Agents tiers qui référencent ces agents par leur `tools:` doivent mettre à jour leurs attentes.
+- **`mb` (mini-browser) requis par défaut** — `./install.sh` nu installe désormais mb (`npm install -g @runablehq/mini-browser`) ; ajouter `--without-mb` si non souhaité. Bootstrap Chrome requis une fois par machine : `mb-start-chrome`.
+- **`curl.md` requis par défaut** — `./install.sh` installe curl.md ; premier réflexe pour toute consultation URL dans les agents (remplace `WebFetch` et `defuddle parse <url>`).
+
+### Added
+
+- **`ulk clean`** — commande CLI pour supprimer les fichiers orphelins (agents/skills/commands renommés ou supprimés) ; `--dry-run` pour prévisualiser sans supprimer ; `--source <dir>` pour override
+- **Context Manifest** — frontmatter étendu `context_budget`, `loads_skills`, `loads_mcps`, `loads_files`, `mcp_cap_strategy` sur 7 agents orchestrateurs (bruce, sargeras, task-runner, blackemperor, godspeed, frodo, lovecraft)
+- **Biome** configuré sur `framework/packages/` + `framework/cheatheet/` + `framework/tools/`
+- **Validation frontmatter CI** — step dédié dans `test-agents.yml` vérifie tous les agents numérotés ; `invocation:` présent sur 100% des 87 agents
+
+### Changed
+
+- **curl.md** promu `required` + activé par défaut (était opt-in) ; `defuddle` rétrogradé à `fallback`
+- **mb / mini-browser** promu `required` + activé par défaut ; règle de routage : *interactif* → mb, *one-shot visuel/PDF* → shot-scraper, *scraping parallèle* → Obscura, *texte URL* → curl.md
+- **Tous les agents** : corps WebFetch → curl.md migré (P0→P3, 25+ agents mis à jour)
+- **Bruce (25)** : Banner Mode + Triple Questioning extraits vers `_shared/banner-mode-protocol.md` + `_shared/triple-questioning.md` (−228L)
+- **`invocation:`** ajouté ou normalisé sur tous les agents sans exception (100% conformité)
+
+### Fixed
+
+- CI P0 : `install_helpers_test.go::registeredCmd()` ne déclarait pas `--with-mini-browser` → `TestParseInstallFlagsDefaults` + `TestParseInstallFlagsBoolsPropagate` en échec depuis PR #165
+- `framework/agents/audit/26-picsou.md:565,621` — références stale `WebSearch` dans le corps après suppression du `tools:` (commit 41d76e6)
+- `ExternalModule.Install()` : erreurs d'outils non fatales — pip échoue → warning + continue (plus de blocage install)
+- Sentinel : `SENTINEL_BYPASS=1` en préfixe inline ignoré ; faux positifs hors projets ulk
+
+### Security
+
+- Audit OWASP ED-209 : **8.0/10** — 0 finding CRITIQUE, 0 path traversal, 0 injection shell
+- `ulk clean` : pas de path traversal (allowlist `isUlkSkill` + `os.ReadDir` mono-segment)
+- Connu (`selfupdate.go:104`) : remplacement binaire écrit le `.tar.gz` brut au lieu du binaire extrait — SHA256 vérifié donc non-exploitable, mais `ulk update` fonctionnellement cassé → correctif prévu en 5.0.1
+- Connu : `catalog.go:152,183` — npm `@latest` sans pin pour caveman-shrink + mini-browser → recommandation : pin vers une version mineure stable
+
 ## [4.3.0] - 2026-05-14
 
 ### Added
