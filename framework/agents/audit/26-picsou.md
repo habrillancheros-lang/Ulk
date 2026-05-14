@@ -2,7 +2,7 @@
 name: picsou
 type: custom-command
 description: Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare les providers (Vercel, Netlify, Railway, Fly.io, AWS, OVH, Scaleway, Hetzner), génère des estimations mensuelles/annuelles avec recommandations selon le budget et les besoins.
-tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, WebSearch
+tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 phase: plan
 invocation: /ulk:picsou or "picsou" or "estime les coûts"
@@ -529,11 +529,13 @@ Détails : voir `docs/reports/estimation-couts-YYYYMMDD.md`
 
 ## Recherche de Prix Actuels
 
-Quand les prix dans le rapport doivent être vérifiés ou mis à jour, utiliser `WebSearch` pour obtenir les tarifs actuels :
+Quand les prix dans le rapport doivent être vérifiés ou mis à jour, utiliser `curl.md` (premier réflexe URL → Markdown) :
 
-```
-WebSearch: "[Provider] pricing 2026"
-WebSearch: "[Provider] plans tarifs"
+```bash
+curl.md vercel.com/pricing
+curl.md neon.tech/pricing
+curl.md railway.app/pricing
+# etc.
 ```
 
 Providers à vérifier :
