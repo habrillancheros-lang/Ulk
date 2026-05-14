@@ -48,6 +48,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 | `phase-grid.md` | 6-phase grid + agent mapping |
 | `cli-tools-protocol.md` | CLI > MCP priority — mentions `notesmd-cli`, `curl.md`, `defuddle`, `pandoc` (required/recommended) |
 | `curl-md-protocol.md` | **URL → Markdown** : `curl.md` premier réflexe pour consultation/extraction web (depuis 2026-05-07). Remplace `WebFetch` et `defuddle parse <url>` |
+| `mini-browser-protocol.md` | **CLI navigateur primaire** : `mb` premier réflexe pour toute interaction navigateur stateful (depuis 2026-05-14). Observe→act loop, fill heuristique, recording, audit one-shot. Coexiste avec shot-scraper (one-shot visuel/auth/PDF) et Obscura (scraping parallèle/CDP) |
 | `obsidian-doc-protocol.md` | **Canonical format** for `docs/spec*`, `docs/todo.md`, `docs/_memory/` (Obsidian) + required CLIs |
 | `faru-protocol.md` | Faru mode (git-native kanban): DOC_MODE detection, `docs/backlog/` card format, coexistence rule — Shuri 01, Task Runner 04, 2b3 08 |
 | `design-source-protocol.md` | **Design source of truth** : `docs/design.md` (racine) + `docs/design-wireframe/<slug>/CARD.md` (cartes faru-style). Garante : Agathe (60). Hérité par Agathe, Stark, Agamotto, Brique, Visual-Auditor. |
@@ -79,6 +80,9 @@ Policy (ULK-072): an agent must not stay in `specials/` for more than 2 versions
 - **curl.md** (required, URL → Markdown pour agents — premier réflexe consultation web depuis 2026-05-07): `curl -fsSL https://curl.md/install.sh | bash` (ou `npm install -g curl.md`) — **remplace `WebFetch` et `defuddle parse <url>`**. Usage : `curl.md <url>` ou `curl https://curl.md/<url>`. Voir `_shared/curl-md-protocol.md`.
 - **defuddle** (recommended, fallback URL→Markdown si curl.md down + fichiers HTML locaux): `npm install -g defuddle`
 - **pandoc** (required, conversions multi-format): `brew install pandoc` — à invoquer dès qu'un format non-Markdown est en jeu (`.docx`, `.pdf`, `.rst`, `.org`, `.epub`, `.tex`, `.odt`)
+- **mb (mini-browser)** (required & primaire depuis 2026-05-14, CLI navigateur Unix pour agents): `npm install -g @runablehq/mini-browser` — **outil primaire pour toute interaction navigateur stateful** (login/form/multi-étapes, observe→act loop, recording, audit one-shot). Bootstrap : `mb-start-chrome` (lance Chrome avec `--remote-debugging-port=9222`, no-op si déjà lancé). Règle : *interactif → mb · one-shot visuel/auth/PDF → shot-scraper · scraping parallèle/CDP → obscura · texte d'URL → curl.md*. Voir `_shared/mini-browser-protocol.md`.
+- **shot-scraper** (required, captures web visuelles + PDF + a11y exhaustif + auth interactif): `pip install shot-scraper && shot-scraper install`. Voir `_shared/shot-scraper-protocol.md`.
+- **obscura** (required, headless browser Rust — scraping JS-rendered parallèle / CDP server): voir `_shared/obscura-protocol.md`.
 
 ## Model Distribution
 
