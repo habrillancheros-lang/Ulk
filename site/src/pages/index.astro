@@ -16,35 +16,35 @@ const allAgents = await getCollection('agents');
 // registry.count = numbered (74) + stack-specific (13) = 87 ; collection only catches numbered
 const agentCount = (registry as { count?: number }).count ?? allAgents.length;
 
-const tagline = `${agentCount} agents. One orchestrator. From first spark to production.`;
+const tagline = `${agentCount} agents. Un orchestrateur. De la première étincelle à la production.`;
 
 const pipeline = [
   {
     phase: 'DEFINE',
     icon: 'carbon:idea',
-    desc: 'Understand the problem',
+    desc: 'Comprendre le problème',
     agents: [
-      { label: 'Tony',     note: 'stack & archi' },
+      { label: 'Tony',     note: 'stack et archi' },
       { label: 'Stark',    note: 'design system' },
-      { label: 'Mathieu',  note: 'product strategy' },
+      { label: 'Mathieu',  note: 'stratégie produit' },
     ],
   },
   {
     phase: 'PLAN',
     icon: 'carbon:task',
-    desc: 'Structure the work',
+    desc: 'Structurer le travail',
     agents: [
-      { label: 'Shuri',      note: 'spec pipeline' },
-      { label: 'Decomposer', note: 'brief → tasks' },
-      { label: 'Routine',    note: 'cloud routines' },
+      { label: 'Shuri',      note: 'pipeline de specs' },
+      { label: 'Decomposer', note: 'brief → tâches' },
+      { label: 'Routine',    note: 'routines cloud' },
     ],
   },
   {
     phase: 'BUILD',
     icon: 'carbon:code',
-    desc: 'Write the code',
+    desc: 'Écrire le code',
     agents: [
-      { label: 'Task Runner', note: 'execute todo.md' },
+      { label: 'Task Runner', note: 'exécute todo.md' },
       { label: 'Brique',      note: 'Figma → shadcn' },
       { label: 'Steve',       note: 'SwiftUI / iOS' },
     ],
@@ -52,32 +52,32 @@ const pipeline = [
   {
     phase: 'VERIFY',
     icon: 'carbon:checkmark-outline',
-    desc: 'Validate correctness',
+    desc: 'Valider la conformité',
     agents: [
-      { label: 'Visual',   note: 'screenshot diff' },
-      { label: 'CI Guard', note: 'CI auto-fix' },
+      { label: 'Visual',   note: 'diff de captures' },
+      { label: 'CI Guard', note: 'auto-fix CI' },
     ],
   },
   {
     phase: 'REVIEW',
     icon: 'carbon:chart-evaluation',
-    desc: 'Audit & improve',
+    desc: 'Auditer et améliorer',
     agents: [
-      { label: 'Sargeras', note: '10-axis audit' },
-      { label: 'Agathe',   note: 'design QA' },
-      { label: 'Robocop',  note: 'error detective' },
-      { label: 'ED-209',   note: 'security scan' },
-      { label: 'Frodo',    note: 'generational audit' },
+      { label: 'Sargeras', note: 'audit 10 axes' },
+      { label: 'Agathe',   note: 'revue design' },
+      { label: 'Robocop',  note: 'détective des erreurs' },
+      { label: 'ED-209',   note: 'analyse sécurité' },
+      { label: 'Frodo',    note: 'audit générationnel' },
     ],
   },
   {
     phase: 'SHIP',
     icon: 'carbon:send-alt',
-    desc: 'Release with confidence',
+    desc: 'Livrer en confiance',
     agents: [
-      { label: '2b3',     note: 'session commit' },
-      { label: 'Killbill', note: 'cost killer' },
-      { label: 'Bifrost',  note: 'CI/CD deploy' },
+      { label: '2b3',     note: 'commit de session' },
+      { label: 'Killbill', note: 'tueur de coûts' },
+      { label: 'Bifrost',  note: 'déploiement CI/CD' },
     ],
   },
 ];
@@ -85,27 +85,27 @@ const pipeline = [
 const useCases = [
   {
     icon: 'carbon:rocket',
-    label: 'START A PROJECT',
+    label: 'DÉMARRER UN PROJET',
     cmd: '/ulk:bruce',
-    desc: 'Auto-detects your stack, proposes an architecture, writes the spec, bootstraps the repo.',
+    desc: 'Détecte automatiquement votre stack, propose une architecture, rédige la spec, amorce le dépôt.',
   },
   {
     icon: 'carbon:debug',
-    label: 'AUDIT A CODEBASE',
+    label: 'AUDITER UN CODEBASE',
     cmd: '/ulk:sargeras audit',
-    desc: '10-axis parallel audit — code quality, perf, a11y, SEO, security, visual. Honest scores.',
+    desc: 'Audit parallèle 10 axes — qualité du code, performance, accessibilité, SEO, sécurité, visuel. Notes honnêtes.',
   },
   {
     icon: 'carbon:pen',
-    label: 'DESIGN A SYSTEM',
+    label: 'CONCEVOIR UN SYSTÈME',
     cmd: '/ulk:stark',
-    desc: 'Brief or URL → complete design system: tokens, SKILL.md, 4 HTML previews, handoff to code.',
+    desc: 'Brief ou URL → design system complet : tokens, SKILL.md, 4 aperçus HTML, transfert vers le code.',
   },
   {
     icon: 'carbon:send-alt',
-    label: 'SHIP SAFELY',
+    label: 'LIVRER SEREINEMENT',
     cmd: '/ulk:2b3',
-    desc: 'End-of-session checkpoint: verifies, simplifies, reviews, commits. Zero missed step.',
+    desc: 'Checkpoint de fin de session : vérifie, simplifie, revoit, commit. Aucune étape oubliée.',
   },
 ];
 ---
@@ -129,15 +129,15 @@ const useCases = [
 
     <div class="hz-hero-inner">
       <div class="hz-hero-text">
-        <h1 class="hz-hero-title">From first spark<br/>to production.</h1>
+        <h1 class="hz-hero-title">De la première étincelle<br/>à la production.</h1>
         <p class="hz-hero-lede">
-          {agentCount} specialized agents for Claude Code.<br/>
-          Every phase covered — no lock-in, no runtime deps.
+          {agentCount} agents spécialisés pour Claude Code.<br/>
+          Toutes les phases couvertes — sans verrou, sans runtime.
         </p>
       </div>
       <div class="hz-hero-actions">
         <div class="hz-hero-btns">
-          <Button theme="primary" href="/install">Install →</Button>
+          <Button theme="primary" href="/install">Installer →</Button>
           <Button theme="secondary" href="https://github.com/izo/ulk">GitHub</Button>
         </div>
         <p class="hz-hero-platform">Claude Code 2.1+ · macOS · Linux · Windows</p>
@@ -151,9 +151,9 @@ const useCases = [
   {/* ── The Pipeline ─────────────────────────────────── */}
   <section class="u-container-wide hz-section">
     <header class="hz-section__head">
-      <h2 class="u-label">THE PIPELINE</h2>
+      <h2 class="u-label">LE PIPELINE</h2>
       <p class="hz-section__sub">
-        Each agent covers one phase. Bruce auto-routes between them.
+        Chaque agent couvre une phase. Bruce route automatiquement entre elles.
       </p>
     </header>
 
@@ -181,7 +181,7 @@ const useCases = [
     </div>
 
     <div class="hz-orchestrator">
-      <span class="hz-orch__label">ORCHESTRATED BY</span>
+      <span class="hz-orch__label">ORCHESTRÉ PAR</span>
       <a href="/agents" class="hz-orch__name">
         <iconify-icon icon="carbon:bot" width="14" height="14" aria-hidden="true"></iconify-icon>
         Bruce
@@ -196,7 +196,7 @@ const useCases = [
         <iconify-icon icon="carbon:compass" width="14" height="14" aria-hidden="true"></iconify-icon>
         Godspeed
       </a>
-      <span class="hz-orch__aside">— auto-detect, route, remember</span>
+      <span class="hz-orch__aside">— détecter, router, se souvenir</span>
     </div>
   </section>
 
@@ -205,30 +205,30 @@ const useCases = [
   {/* ── Quick Start ──────────────────────────────────── */}
   <section class="u-container-wide hz-section">
     <header class="hz-section__head">
-      <h2 class="u-label">QUICK START</h2>
-      <p class="hz-section__sub">Install once. Invoke anywhere in Claude Code.</p>
+      <h2 class="u-label">DÉMARRAGE RAPIDE</h2>
+      <p class="hz-section__sub">S'installe une fois. S'invoque depuis n'importe où dans Claude Code.</p>
     </header>
 
     <div class="hz-qs-grid">
       {/* Install block */}
-      <Card title="INSTALL" icon="carbon:terminal">
+      <Card title="INSTALLER" icon="carbon:terminal">
         <pre class="u-pre"><code>{`git clone https://github.com/izo/ulk
 cd ulk && ./install.sh`}</code></pre>
         <p class="u-muted hz-note">
-          Runs in your terminal. No data leaves your machine.
-          Full options in <a href="/install">/install</a>.
+          Tourne dans votre terminal. Aucune donnée ne quitte votre machine.
+          Toutes les options sur <a href="/install">/install</a>.
         </p>
       </Card>
 
       {/* Commands block */}
-      <Card title="INVOKE" icon="carbon:script">
-        <pre class="u-pre"><code>{`/ulk:bruce            # auto-detect & orchestrate
-/ulk:godspeed         # diagnose project state
-/ulk:sargeras audit   # 10-axis code audit
-/ulk:2b3              # end-of-session checkpoint`}</code></pre>
+      <Card title="INVOQUER" icon="carbon:script">
+        <pre class="u-pre"><code>{`/ulk:bruce            # détection auto et orchestration
+/ulk:godspeed         # diagnostic d'état du projet
+/ulk:sargeras audit   # audit de code 10 axes
+/ulk:2b3              # checkpoint de fin de session`}</code></pre>
         <p class="u-muted hz-note">
-          All agents are plain Markdown — no runtime deps, MIT licensed.<br/>
-          Built for <a href="https://code.claude.com/docs/en/changelog">Claude Code 2.1+</a> (skills hot-reload, native binary, /loop, /branch).
+          Tous les agents sont du simple Markdown — sans runtime, sous licence MIT.<br/>
+          Conçus pour <a href="https://code.claude.com/docs/en/changelog">Claude Code 2.1+</a> (hot-reload des skills, binaire natif, /loop, /branch).
         </p>
       </Card>
     </div>
@@ -239,8 +239,8 @@ cd ulk && ./install.sh`}</code></pre>
   {/* ── Use Cases ────────────────────────────────────── */}
   <section class="u-container-wide hz-section">
     <header class="hz-section__head">
-      <h2 class="u-label">USE CASES</h2>
-      <p class="hz-section__sub">Common workflows, each a single slash command away.</p>
+      <h2 class="u-label">CAS D'USAGE</h2>
+      <p class="hz-section__sub">Des workflows courants, chacun à une slash command près.</p>
     </header>
 
     <div class="hz-cases">
@@ -259,8 +259,8 @@ cd ulk && ./install.sh`}</code></pre>
     </div>
 
     <div class="hz-links">
-      <Button theme="secondary" href="/use-cases">All use cases →</Button>
-      <Button theme="ghost" href="/agents">Agent registry</Button>
+      <Button theme="secondary" href="/use-cases">Tous les cas d'usage →</Button>
+      <Button theme="ghost" href="/agents">Registre des agents</Button>
       <Button theme="ghost" href="/docs">Docs</Button>
     </div>
   </section>

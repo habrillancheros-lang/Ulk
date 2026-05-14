@@ -19,8 +19,8 @@ interface Props {
 
 const agentCount = (registry as { count?: number }).count ?? 87;
 const {
-  title = 'ulk — AI-assisted development toolkit',
-  description = `An open-source AI-assisted development toolkit — ${agentCount} specialized agents that extend Claude Code.`,
+  title = 'ulk — toolkit de développement assisté par IA',
+  description = `Toolkit de développement open-source assisté par IA — ${agentCount} agents spécialisés qui étendent Claude Code.`,
 } = Astro.props;
 
 const navLeft = [
@@ -43,7 +43,7 @@ const navRight = [
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -94,7 +94,7 @@ const navRight = [
     <script defer src="https://cdn.jsdelivr.net/npm/iconify-icon@2/dist/iconify-icon.min.js"></script>
   </head>
   <body>
-    <a class="nd-skip" href="#main">Skip to content</a>
+    <a class="nd-skip" href="#main">Aller au contenu</a>
 
     <Navigation left={navLeft} right={navRight} />
 
@@ -117,13 +117,13 @@ const navRight = [
         <img
           class="nd-footer__bruce-img"
           src="/ulk.png"
-          alt="Bruce — Swedish Vallhund, mascot of ulk"
+          alt="Bruce — Vallhund suédois, mascotte d'ulk"
           width="64"
           height="64"
           loading="lazy"
           decoding="async"
         />
-        <span class="nd-footer__bruce-lbl">Bruce — Swedish Vallhund · guardian of the code</span>
+        <span class="nd-footer__bruce-lbl">Bruce — Vallhund suédois · gardien du code</span>
       </div>
     </footer>
 

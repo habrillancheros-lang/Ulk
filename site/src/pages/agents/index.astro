@@ -97,14 +97,14 @@ for (const a of nonVpsAgents) {
 const vpsAgents = withSlug.filter((a) => a.isVps);
 
 const phaseLabels: Record<string, string> = {
-  define: 'DEFINE — cadrage, ideation, spec',
+  define: 'DEFINE — cadrage, idéation, spec',
   plan: 'PLAN — roadmap, décomposition',
   build: 'BUILD — implémentation, génération',
   verify: 'VERIFY — tests, validation',
   review: 'REVIEW — audits, qualité',
   ship: 'SHIP — déploiement, release',
-  orchestrator: 'ORCHESTRATOR — multi-phase coordination',
-  unclassified: 'UNCLASSIFIED',
+  orchestrator: 'ORCHESTRATOR — coordination multi-phase',
+  unclassified: 'NON CLASSÉ',
 };
 
 const shorten = (s: unknown, n = 120) => {
@@ -117,15 +117,15 @@ type AgentCard = (typeof withSlug)[number];
 
 <BaseLayout
   title="agents — ulk"
-  description="Browse the full catalogue of ulk agents, grouped by phase."
+  description="Parcourez le catalogue complet des agents ulk, groupés par phase."
 >
   <section class="u-container-wide">
     <header class="u-stack">
       <p class="u-label">CATALOGUE</p>
       <h1 class="u-h1">Agents ({agents.length})</h1>
       <p class="u-muted">
-        Every numbered agent in <code>agents/</code>. Majors first, then by lifecycle phase, VPS at the bottom.
-        Click a card to open agent details.
+        Tous les agents numérotés présents dans <code>agents/</code>. Les majeurs en premier, puis par phase du cycle, les VPS en bas.
+        Cliquez sur une carte pour afficher les détails de l'agent.
       </p>
     </header>
   </section>
@@ -258,7 +258,7 @@ type AgentCard = (typeof withSlug)[number];
   )}
 
   <dialog class="agent-modal" aria-labelledby="modal-title">
-    <button type="button" class="agent-modal__close" aria-label="Close">×</button>
+    <button type="button" class="agent-modal__close" aria-label="Fermer">×</button>
 
     <header class="agent-modal__header">
       <span class="agent-modal__icon-wrap">
@@ -285,7 +285,7 @@ type AgentCard = (typeof withSlug)[number];
     </div>
 
     <footer class="agent-modal__footer">
-      <a class="agent-modal__link" href="">View full documentation →</a>
+      <a class="agent-modal__link" href="">Voir la documentation complète →</a>
     </footer>
   </dialog>
 </BaseLayout>
