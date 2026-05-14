@@ -1,0 +1,232 @@
+---
+/**
+ * /changelog — historique des versions majeures.
+ * Source : commits release: + entrées CLAUDE.md (dates 2026-XX-XX).
+ * Pas auto-généré : le filtrage humain donne un récit lisible (vs. un firehose de commits).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Card from '~/components/srcl/Card.astro';
+import Divider from '~/components/srcl/Divider.astro';
+import Badge from '~/components/srcl/Badge.astro';
+
+type Release = {
+  version: string;
+  date: string;
+  title: string;
+  highlights: string[];
+  breaking?: string[];
+};
+
+const releases: Release[] = [
+  {
+    version: 'v5.0.0',
+    date: '2026-05-14',
+    title: 'mb required · curl.md required · ulk clean',
+    highlights: [
+      'mb (mini-browser, runablehq) adopté comme CLI navigateur primaire — observe→act loop, AX tree, recording, audit one-shot',
+      'curl.md (wevm) devient le premier réflexe URL → Markdown — remplace WebFetch + defuddle parse <url>',
+      '`ulk clean` ajouté — supprime les agents/skills orphelins après rename',
+      'obscura (Rust headless browser) adopté pour scraping JS-rendered parallèle',
+      'shot-scraper bundlé pour screenshots/PDF/a11y',
+      '6 agents phare ajoutés (Stark 58, Agathe 60, Mathieu 61, Frodo 62, Jean-Claude 63, Benjamin 64)',
+      'Audit du site : fix 46 documents invisibles (blog config + use-cases regex), 5 gaps majeurs comblés',
+    ],
+    breaking: [
+      'WebFetch retiré de 25+ agents (utilisez curl.md)',
+      'chrome-devtools MCP remplacé par shot-scraper',
+    ],
+  },
+  {
+    version: 'v4.3.0',
+    date: '2026-05-09',
+    title: 'caveman-shrink · Code Review Graph · Auto Dream',
+    highlights: [
+      'caveman-shrink MCP proxy (-60% cache write sur tools/list)',
+      'Code Review Graph MCP (gain −8.2× moyen, −49× en monorepo)',
+      'Auto Dream — consolidation REM-style de docs/_memory/ (sandbox stricte, lock multi-instances)',
+      'Bundle CLI cloud / database / security / notif (4 nouveaux bundles --with-*-clis)',
+      'rtk (Rust Token Killer) adopté en base — proxy compression −60 à −90% tokens',
+      'kami skill (tw93) — documents pro IA esthétique parcheminée',
+    ],
+  },
+  {
+    version: 'v4.2.0',
+    date: '2026-04-29',
+    title: 'Obsidian canonique · NotesMD CLI · Pandoc',
+    highlights: [
+      '5 skills kepano bundlées par défaut (obsidian-markdown, obsidian-bases, obsidian-cli, json-canvas, defuddle)',
+      'NotesMD CLI (Yakitrak) requis — vault Obsidian headless',
+      'Pandoc promu en base — conversions docx/pdf/rst/org/epub/tex/odt',
+      'Format spec/todo passe en Obsidian canonique (frontmatter + wikilinks + callouts + kanban plugin)',
+      'docs/design.md devient la source de vérité unique du design (garante : Agathe)',
+    ],
+  },
+  {
+    version: 'v4.0.0',
+    date: '2026-04-25',
+    title: 'CLI Go (v5+ wrapper) · Managed Agents · Routines',
+    highlights: [
+      'install.sh devient un wrapper 15 lignes → CLI Go `ulk install`',
+      'Managed Agents Anthropic beta — `ulk ma <agent>` pour sessions cloud',
+      'Cloud Routines — agents schedulés sans machine locale (agent Routine 53)',
+      'CI Guard (54) — auto-fix CI/CD via webhook check_run',
+      'Context Audit (55) — token waste detector + health score',
+      'Killbill (56) — cost killer avec killswitch Vercel/GitHub/Neon',
+      'Migration design Nothing → ulk-zed-orange (Geist Sans/Mono, light-first, #FF6B1F)',
+    ],
+  },
+  {
+    version: 'v3.0.0',
+    date: '2026-04-09',
+    title: 'Skills bundlées · Sacred Computer site',
+    highlights: [
+      'Site web Astro lancé (https://ulk.regrets.app) sur Sacred Computer design system',
+      'Skills Figma (7) + Swift (7) + Flutter (2) bundlées par défaut',
+      'Memory loop Lovecraft (47) — capture/distribute/surface/dream',
+      'Plugins officiels Anthropic intégrés (/feature-dev, /simplify, /commit, /pr-review-toolkit)',
+      'Tony (50) — engineer-in-chief (brief → stack + archi + timing)',
+      'Strange (16) — reverse documentation + prompt reverse-engineering',
+    ],
+  },
+];
+
+const breakingCount = releases.filter((r) => r.breaking?.length).length;
+---
+
+<BaseLayout
+  title="changelog — ulk"
+  description="Historique des versions majeures d'ulk — releases, nouveautés, breaking changes."
+>
+  <section class="u-container-wide">
+    <header class="u-stack">
+      <p class="u-label">HISTORIQUE</p>
+      <h1 class="u-h1">Changelog</h1>
+      <p class="u-muted">
+        Récit éditorial des versions majeures. Pour le détail commit par commit, voir
+        <a href="https://github.com/izo/ulk/commits/main">github.com/izo/ulk/commits/main</a>.
+      </p>
+      <div class="cl-stats">
+        <Badge tone="muted">{releases.length} versions majeures</Badge>
+        <Badge tone="muted">{breakingCount} avec breaking changes</Badge>
+      </div>
+    </header>
+  </section>
+
+  <Divider />
+
+  <section class="u-container-wide u-stack-lg">
+    {releases.map((r) => (
+      <article class="cl-release" id={r.version}>
+        <header class="cl-release__header">
+          <h2 class="cl-release__version">{r.version}</h2>
+          <span class="cl-release__date">{r.date}</span>
+        </header>
+        <p class="cl-release__title">{r.title}</p>
+
+        <h3 class="u-label cl-release__section">Nouveautés</h3>
+        <ul class="cl-release__list">
+          {r.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+
+        {r.breaking && r.breaking.length > 0 && (
+          <>
+            <h3 class="u-label cl-release__section cl-release__section--breaking">⚠ Breaking</h3>
+            <ul class="cl-release__list cl-release__list--breaking">
+              {r.breaking.map((b) => <li>{b}</li>)}
+            </ul>
+          </>
+        )}
+      </article>
+    ))}
+  </section>
+
+  <Divider />
+
+  <section class="u-container-wide cl-footer">
+    <h2 class="u-label">Politique de versioning</h2>
+    <p class="u-muted">
+      <strong>SemVer pragmatique</strong> : un changement de <code>MAJOR</code> retire ou rebrand un
+      concept utilisé (ex : WebFetch retiré, install.sh devient wrapper). Un <code>MINOR</code> ajoute
+      des CLI/skills/agents. Un <code>PATCH</code> corrige sans toucher au contrat.
+      Les dates sont au format ISO (<code>YYYY-MM-DD</code>).
+    </p>
+    <p class="u-muted">
+      Pour suivre la prochaine version, voir <a href="/roadmap">/roadmap</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .cl-stats {
+    display: flex;
+    gap: var(--uz-space-xs);
+    margin-top: var(--uz-space-sm);
+  }
+
+  .cl-release {
+    border: 1px solid var(--uz-border);
+    border-left: 3px solid var(--uz-accent);
+    padding: var(--uz-space-lg);
+    margin-block: var(--uz-space-lg);
+  }
+
+  .cl-release__header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--uz-space-md);
+    margin-bottom: var(--uz-space-xs);
+  }
+
+  .cl-release__version {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-display-md);
+    font-weight: 600;
+    margin: 0;
+    color: var(--uz-accent);
+  }
+
+  .cl-release__date {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-text-3);
+    letter-spacing: 0.04em;
+  }
+
+  .cl-release__title {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-body);
+    color: var(--uz-text-2);
+    margin: 0 0 var(--uz-space-md);
+  }
+
+  .cl-release__section {
+    margin-top: var(--uz-space-md);
+    margin-bottom: var(--uz-space-xs);
+    color: var(--uz-text-3);
+  }
+
+  .cl-release__section--breaking {
+    color: var(--uz-warning);
+  }
+
+  .cl-release__list {
+    margin: 0;
+    padding-left: var(--uz-space-lg);
+    font-size: var(--uz-body-sm);
+    line-height: 1.7;
+  }
+
+  .cl-release__list--breaking {
+    color: var(--uz-text-2);
+  }
+
+  .cl-release__list--breaking li::marker {
+    color: var(--uz-warning);
+  }
+
+  .cl-footer {
+    margin-block: var(--uz-space-2xl);
+    padding-top: var(--uz-space-xl);
+    border-top: 1px dashed var(--uz-border);
+  }
+</style>

@@ -1,211 +1,254 @@
 ---
-title: Managed Agents — Guide de démarrage
-type: guide
-tags: [managed-agents, guide, cloud]
-created: 2026-04-30
-updated: 2026-04-30
+title: Managed Agents — sessions Claude Code cloud (Anthropic beta)
+description: Sessions autonomes Claude Code en cloud sans machine locale, déclenchées par cron ou webhook.
+updated: 2026-05-14
+phase: orchestrator
+agent: bruce (25)
+tags: [cloud, anthropic, beta, automation, managed-agents]
 status: active
+related:
+  - "[[CLAUDE.md]]"
+  - "[[auto-dream]]"
+  - "[[context-mode]]"
 ---
 
-# Managed Agents — Guide de démarrage
+# Managed Agents — sessions Claude Code cloud
 
-> Cloud sessions ulk sans machine locale. Déclenchables par webhook, cron, ou CLI.
+> Sessions autonomes Claude Code exécutées sur l'infrastructure Anthropic (beta), sans machine locale ni Claude Code CLI ouvert. Idéal pour audits planifiés, CI guard, capture mémoire quotidienne.
+> Protocole canonique : `framework/agents/_shared/managed-agents-protocol.md`.
+> Beta header requis : `anthropic-beta: managed-agents-2026-04-01`.
 
----
+## TL;DR
 
-## Prérequis
+- 5 agents ulk portés en cloud : `ed209`, `sargeras`, `2b3`, `ci-guard`, `lovecraft-memory-capture`.
+- Invocation : `ulk ma <agent> "<prompt>"` — charge l'ID depuis `.ulk/managed-agents/ids.json`, streame la sortie SSE.
+- Triggers : cron (`cron-daily.ts`), webhook GitHub `check_run` (`webhook-github.ts`).
 
-| Prérequis | Version / Commande |
-|-----------|-------------------|
-| `ANTHROPIC_API_KEY` | Clé API Anthropic (first-party uniquement — pas Bedrock/Vertex) |
-| `ant` CLI | `./install.sh --with-managed-agents` (provisionné automatiquement) |
-| Node.js | 18+ (orchestrateurs TypeScript) |
-| `jq` | Lecture de `.ulk/managed-agents/ids.json` |
+## Pourquoi
+
+Trois cas d'usage où une session locale ne suffit pas :
+
+1. **Audit planifié** — sargeras (45) tourne tous les lundis matin, sans machine allumée.
+2. **CI guard** — ci-guard (54) réagit à un `check_suite.completed` (failure) en quelques secondes, sans dépendre du dev.
+3. **Capture mémoire quotidienne** — lovecraft (47) consolide `MEMORY.md` → `docs/_memory/` chaque nuit à 8 h.
+
+Une session locale exige un dev devant son IDE. Un Managed Agent tourne sur l'infrastructure Anthropic avec son propre runtime, sandbox et output structuré dans `/mnt/session/outputs/`.
 
 > [!NOTE]
-> Le beta header `managed-agents-2026-04-01` est auto-injecté par le SDK — aucune configuration manuelle.
+> Beta Anthropic — l'accès est gated, la stabilité de l'API peut bouger. La bêta est testée sur **sonnet** uniquement : tout `model: opus` dans le frontmatter local est overridé par `claude-sonnet-4-6` dans le bloc `managed-agents:`.
 
----
+## Architecture
 
-## Installation
+```
+Trigger (cron / webhook)
+       │
+       ▼
+  Orchestrateur TS (host)
+       │  ─── lit .ulk/managed-agents/ids.json
+       │  ─── crée session SSE Anthropic
+       ▼
+  Managed Agent (sandbox Anthropic)
+       │  ─── /mnt/repo/  (snapshot du repo)
+       │  ─── /mnt/session/outputs/  (rapport sortie)
+       │  ─── tools (bash/computer/web_fetch ou custom)
+       ▼
+  Custom tools host-side
+       │  ─── git_commit, git_push, gh_pr_create, memory_sync_write
+       │  ─── secrets côté host uniquement (GH_TOKEN, ANTHROPIC_API_KEY)
+       ▼
+  Output local
+       │  ─── docs/audits/<agent>-YYYY-MM-DD.md (audit)
+       │  ─── docs/_memory/<category>/ (capture mémoire)
+       │  ─── GitHub draft PR (ci-guard)
+```
+
+**Composants :**
+
+| Composant | Rôle |
+|-----------|------|
+| `framework/agents/<category>/<numero>-<name>.md` | Source — frontmatter avec bloc `managed-agents:` |
+| `framework/managed-agents/<category>/<name>.agent.yaml` | YAML généré (déployé chez Anthropic) |
+| `framework/managed-agents/orchestrators/<name>.ts` | Orchestrateur TypeScript (custom tools, reconnect, output) |
+| `framework/managed-agents/_shared/environments/` | Sandboxes prédéfinies (`ulk-audit`, `ulk-dev`, `ulk-ci`) |
+| `framework/managed-agents/_shared/orchestrator-template.ts` | Template (reconnect dedup, terminaison, custom tool) |
+| `framework/managed-agents/triggers/cron-daily.ts` | Trigger Vercel/Lambda schedule |
+| `framework/managed-agents/triggers/webhook-github.ts` | Trigger webhook GitHub `check_run` |
+| `framework/tests/managed-agents/<name>.golden.md` | Invariants de portage (spec de non-régression) |
+| `.ulk/managed-agents/ids.json` | Mapping `{ agents: { ed209: "agt_xxx", ... } }` (gitignored) |
+
+## Activation
+
+### Prérequis
+
+| Prérequis | Vérification |
+|-----------|--------------|
+| `ANTHROPIC_API_KEY` | Clé API first-party (pas Bedrock/Vertex) |
+| `ant` CLI | Provisionné par `./install.sh --with-managed-agents` |
+| Node.js 18+ | `node --version` |
+| `jq` | `command -v jq` (lecture `.ulk/managed-agents/ids.json`) |
+
+### Install
 
 ```bash
-# 1. Activer le support Managed Agents
 ./install.sh --with-managed-agents
-
-# 2. Générer les YAML depuis les frontmatter agents
-node framework/cheatheet/generate-managed-agents.cjs
-
-# 3. Déployer les agents via ant CLI (provisionne les IDs)
-#    → .ulk/managed-agents/ids.json (gitignored)
-
-# 4. Vérifier les IDs provisionnés
-cat .ulk/managed-agents/ids.json
-
-# Audit sans écrire dans ~/.claude (dry-run)
-ulk install --audit-only --with-managed-agents
-# → .ulk-reports/ma-audit-<ts>.json
 ```
 
----
+Cette commande :
 
-## Agents disponibles
+1. Installe la CLI `ant` (beta Anthropic)
+2. Lance `node framework/cheatheet/generate-managed-agents.cjs` (parse frontmatter → YAMLs)
+3. Copie les templates d'environment et d'orchestrateur
+4. Crée `.ulk/managed-agents/ids.json` (vide — provisionné lors du premier déploiement)
 
-5 agents portés en priorité. Tous tournent sur `claude-sonnet-4-6` en cloud (le bloc `managed-agents:` override toujours le modèle local).
-
-| Agent | Numéro | Environnement | Trigger recommandé | Custom tools |
-|-------|--------|---------------|--------------------|--------------|
-| `sargeras` | 45 | `ulk-audit` | cron weekly lundi | — |
-| `ed209` | 52 | `ulk-audit` | cron mensuel / manuel | — |
-| `lovecraft` | 47 | `ulk-dev` | cron daily 8h | `memory_sync_write` |
-| `2b3` | 08 | `ulk-dev` | cron daily 18h | `git_commit`, `git_push` |
-| `ci-guard` | 54 | `ulk-ci` | `check_suite.completed` (failure) | `gh_pr_create` |
-
-**Environnements :**
-
-| Environnement | File access | Bash | Réseau |
-|---------------|-------------|------|--------|
-| `ulk-audit` | `/mnt/repo/**` read-only | grep, find, cat, git log/diff | web_fetch + web_search |
-| `ulk-dev` | `/mnt/repo/**` + `/mnt/session/outputs/**` read-write | + git add/commit, npm, npx tsc | désactivé |
-| `ulk-ci` | `/mnt/repo/**` read-only | grep, find, cat, git log | désactivé |
-
----
-
-## Premier run
+### Vérifications
 
 ```bash
-# Audit 10 axes du repo courant
-ulk ma sargeras "Audit le repo ulk — 10 axes, rapport dans docs/audits/"
-
-# Audit sécurité OWASP
-ulk ma ed209 "Audit sécurité framework/agents/ — OWASP top 10"
-
-# Checkpoint quotidien avec commit
-ulk ma 2b3 "Checkpoint session — commite les changements en cours"
+ant --version
+ls framework/managed-agents/audit/ed209.agent.yaml
+ls framework/managed-agents/orchestrators/sargeras.ts
+cat .ulk/managed-agents/ids.json
 ```
 
-La commande `ulk ma` :
-1. Charge l'`agent_id` depuis `.ulk/managed-agents/ids.json`
-2. Envoie un `POST /v1/agents/{id}/sessions` vers l'API Anthropic
-3. Stream les événements SSE vers stdout
+### Audit pré-install
+
+```bash
+ulk install --audit-only --with-managed-agents   # → .ulk-reports/ma-audit-<ts>.json
+```
+
+## Configuration
+
+### Frontmatter `managed-agents:` (dans l'agent source)
+
+```yaml
+managed-agents:
+  model: claude-sonnet-4-6          # toujours sonnet en MA
+  environment: ulk-audit            # ulk-audit | ulk-dev | ulk-ci
+  tools: [bash, computer, web_fetch]
+  custom_tools: [git_commit, git_push]  # dev/write uniquement
+  trigger: cron-daily-18h           # ou webhook-check_suite.completed
+  task_budget: 200000               # tokens max (max 200 000 en beta)
+  output_path: /mnt/session/outputs/<agent>-{ts}.md
+```
+
+### Environnements
+
+| Environnement | Agents | Filesystem | Bash | Réseau | Custom tools |
+|---------------|--------|------------|------|--------|--------------|
+| `ulk-audit` | ed209, sargeras | `/mnt/repo/**` read-only | grep, find, cat, git log/diff/show | web_fetch + web_search | aucun |
+| `ulk-dev` | 2b3, lovecraft | `/mnt/repo/**` + `/mnt/session/outputs/**` rw | + git add/commit, npm, npx tsc | désactivé | git_push, gh_pr_create, memory_sync_write |
+| `ulk-ci` | ci-guard | `/mnt/repo/**` read-only | grep, find, cat, git log/diff | désactivé | gh_pr_create |
+
+### Variables d'environnement runtime
+
+Passées par l'orchestrateur, **jamais** dans le sandbox :
+
+| Variable | Requis | Description |
+|----------|--------|-------------|
+| `ANTHROPIC_API_KEY` | Toujours | Clé API Anthropic |
+| `ULK_IDS_JSON` | Triggers Vercel/Lambda | Contenu de `.ulk/managed-agents/ids.json` (JSON ou base64) |
+| `GITHUB_WEBHOOK_SECRET` | webhook-github.ts | Secret HMAC validation signature GitHub |
+| `GH_TOKEN` | gh_pr_create | Token GitHub — host uniquement |
+| `MEMORY_STORE_ID` | lovecraft-memory-capture | ID du memory store Anthropic |
+| `RUN_URL` | ci-guard standalone | URL du run CI échoué |
+
+## Usage
+
+### Invocation CLI (one-shot)
+
+```bash
+ulk ma sargeras "Audit le repo ulk — 10 axes, rapport dans docs/audits/"
+ulk ma ed209 "Audit sécurité framework/agents/ — OWASP top 10"
+ulk ma 2b3 "Checkpoint quotidien — todo, commit, état session"
+ulk ma lovecraft "Capture la mémoire de la session — MEMORY.md → docs/_memory/"
+```
+
+La CLI :
+
+1. Charge l'ID depuis `.ulk/managed-agents/ids.json`
+2. Envoie `POST /v1/agents/{id}/sessions` vers l'API Anthropic
+3. Streame les événements SSE vers stdout
 4. Termine proprement sur `agent.stop`
 
-Pour les agents avec custom tools (`2b3`, `lovecraft`, `ci-guard`), utiliser les orchestrateurs TypeScript dédiés :
+### Invocation via orchestrateur TypeScript
 
 ```bash
-ANTHROPIC_API_KEY=sk-... node -r ts-node/register framework/managed-agents/orchestrators/2b3.ts
-ANTHROPIC_API_KEY=sk-... node -r ts-node/register framework/managed-agents/orchestrators/ed209.ts
+ANTHROPIC_API_KEY=sk-... node -r ts-node/register \
+  framework/managed-agents/orchestrators/ed209.ts
+
+ANTHROPIC_API_KEY=sk-... node -r ts-node/register \
+  framework/managed-agents/orchestrators/2b3.ts
 ```
 
----
+Utiliser un orchestrateur dédié si : custom tools requis, lecture de fichier local avant kickoff, output post-execution, webhook avec validation de signature.
 
-## Triggers
-
-Deux handlers prêts à déployer dans `framework/managed-agents/triggers/` :
-
-### `cron-daily.ts` — Vercel Cron / AWS Lambda
-
-Déclenche automatiquement les agents sur un schedule. À déployer comme fonction serverless :
+### Génération des YAMLs
 
 ```bash
-# Vercel : ajouter dans vercel.json → crons[]
-# Lambda : configurer EventBridge Rule (rate: daily)
-# GET /api/routines/cron-daily → déclenche lovecraft (8h) + 2b3 (18h)
+node framework/cheatheet/generate-managed-agents.cjs                  # tous les agents
+node framework/cheatheet/generate-managed-agents.cjs --agent ed209 --dry-run
 ```
 
-**Variables d'environnement requises :**
+### Mapping rapide des agents portés
 
-| Variable | Usage |
-|----------|-------|
-| `ANTHROPIC_API_KEY` | Clé API Anthropic |
-| `ULK_IDS_JSON` | Contenu de `.ulk/managed-agents/ids.json` (JSON ou base64) |
+| Agent | Numéro | MA ID | Env | Trigger | Custom tools |
+|-------|--------|-------|-----|---------|--------------|
+| `2b3` | 08 | `agents.2b3` | ulk-dev | cron daily 18 h | `git_commit`, `git_push` |
+| `sargeras` | 45 | `agents.sargeras` | ulk-audit | cron weekly Monday | — |
+| `ed209` | 52 | `agents.ed209` | ulk-audit | cron monthly / manuel | — |
+| `ci-guard` | 54 | `agents.ci-guard` | ulk-ci | `check_suite.completed` (failure) | `gh_pr_create` |
+| `lovecraft` | 47 | `agents.lovecraft` | ulk-dev | cron daily 8 h | `memory_sync_write` |
 
-### `webhook-github.ts` — check_suite.completed
+### Modèle de coût (indicatif)
 
-Se déclenche sur les runs CI échoués. À exposer via Vercel Function ou Lambda :
+Tous les agents Managed Agents tournent sur **Sonnet 4.6**. Opus reste réservé aux sessions locales interactives.
 
-```bash
-# Dans GitHub Settings → Webhooks :
-# Payload URL : https://your-app.vercel.app/api/webhooks/github
-# Content type : application/json
-# Secret : valeur de GITHUB_WEBHOOK_SECRET
-# Events : Check suites
-```
+| Agent | Fréquence | Coût / run | Coût mensuel |
+|-------|-----------|------------|--------------|
+| `sargeras` | weekly | ~$0,30–0,50 | ~$1,20–2,00 |
+| `ed209` | monthly | ~$0,20–0,40 | ~$0,20–0,40 |
+| `lovecraft` | daily | ~$0,05–0,10 | ~$1,50–3,00 |
+| `2b3` | daily | ~$0,05–0,10 | ~$1,50–3,00 |
+| `ci-guard` | per failure | ~$0,10–0,20 | variable |
 
-**Variables d'environnement requises :**
+> Valeurs à affiner via SPIKE-MA-004 (`docs/research/spike-managed-agents-models.md`). Le coût réel dépend de la taille du repo et de la profondeur d'analyse.
 
-| Variable | Usage |
-|----------|-------|
-| `ANTHROPIC_API_KEY` | Clé API Anthropic |
-| `GITHUB_WEBHOOK_SECRET` | Secret HMAC pour valider la signature |
-| `GH_TOKEN` | Token GitHub (host-side uniquement, jamais dans le sandbox) |
-| `ULK_IDS_JSON` | IDs agents |
+`sargeras` utilise `task_budget: 200000` (limite beta). Sans ce champ, aucune limite de tokens côté API.
 
-> [!WARNING]
-> `GH_TOKEN` et tous les secrets CLI (`vercel`, `neonctl`, `apfel`) ne transitent **jamais** dans le sandbox — toujours via custom tool host-side (Pattern 9).
+## Garde-fous et pièges
 
----
+> [!CAUTION]
+> **Anti-patterns à connaître** (cf. protocole § 4) :
+>
+> - **`model: opus` dans le YAML généré** — la beta n'est testée que sur sonnet. Vérifier : `grep "model:" framework/managed-agents/audit/ed209.agent.yaml` doit retourner `claude-sonnet-4-6`.
+> - **Secrets dans le prompt ou le rapport** — `GH_TOKEN`, `ANTHROPIC_API_KEY` ne doivent jamais apparaître dans `kickoffPrompt` ni dans le rapport. Les custom tools les utilisent côté host.
+> - **Interpolation shell dans les custom tools** — toujours `execFileSync("git", ["commit", "-m", message])` avec tableau d'args. Jamais de concaténation de chaînes.
+> - **`git push` direct dans le sandbox** — toujours via le custom tool `git_push` (host-side), seul détenteur du token.
+> - **Écriture hors paths autorisés** — `/mnt/session/outputs/` et `/mnt/repo/**` (ulk-dev) uniquement. Tout write vers `/mnt/memory/` passe par `memory_sync_write` avec validation anti-traversal.
 
-## Modèle de coût
+### Critères pour porter un nouvel agent
 
-Tous les agents Managed Agents ulk tournent sur **Sonnet 4.6** (le modèle le plus rapide et économique d'Anthropic). Opus est réservé aux sessions Claude Code locales interactives.
+Toutes ces conditions doivent être réunies :
 
-| Agent | Fréquence | Coût estimé / run | Coût mensuel estimé |
-|-------|-----------|-------------------|---------------------|
-| `sargeras` | weekly | ~$0.30–0.50 | ~$1.20–2.00 |
-| `ed209` | monthly | ~$0.20–0.40 | ~$0.20–0.40 |
-| `lovecraft` | daily | ~$0.05–0.10 | ~$1.50–3.00 |
-| `2b3` | daily | ~$0.05–0.10 | ~$1.50–3.00 |
-| `ci-guard` | per failure | ~$0.10–0.20 | variable |
+- **Stateless** — pas de mémoire locale entre sessions (ou externalisable via custom tool).
+- **Déclenchable sans humain** — cron ou webhook.
+- **Pas de filesystem local requis** — pas de `~/.claude/`, pas de paths host.
+- **Phase longue > 10 min** — sinon une session locale ou un script suffit.
+- **Output persistable** — `/mnt/session/outputs/` ou custom tool host-side.
 
-> Valeurs indicatives — à affiner via SPIKE-MA-004 (`docs/research/spike-managed-agents-models.md`). Le coût réel dépend de la taille du repo et de la profondeur d'analyse.
+Agents **non portables** sans refactoring : interactifs (`AskUserQuestionTool`), mémoire locale non externalisable, lecture de `~/.claude/`.
 
-**`task_budget`** : `sargeras` utilise `task_budget: 200000` (limite beta). Sans ce champ, aucune limite de tokens côté API.
+### Reconnect & golden tests
 
----
+- **Reconnect** : l'orchestrateur-template implémente le Pattern 1 (reconnect avec dedup via `last_event_id`, max 3 tentatives, backoff exponentiel). Les sessions `ulk ma` simples ne reconnectent pas — relancer la commande.
+- **Golden tests** : chaque agent porté a un golden test dans `framework/tests/managed-agents/<name>.golden.md` qui documente les invariants frontmatter, du générateur, de l'orchestrateur `.ts` et les patterns interdits. Non exécutés automatiquement à ce stade, mais relus lors des PRs qui modifient le générateur.
 
-## Architecture (résumé)
+## Référence
 
-Deux plans distincts :
-
-```
-Control Plane (setup, une fois)         Data Plane (runtime, à chaque session)
-────────────────────────────            ──────────────────────────────────────
-Agent source .md (frontmatter)          Trigger (ulk ma / cron / webhook)
-→ generate-managed-agents.cjs           → Orchestrateur (ulk ma / .ts)
-→ .agent.yaml                           → POST /v1/agents/{id}/sessions
-→ ant CLI → Anthropic API               → SSE stream → stdout / rapport
-→ .ulk/managed-agents/ids.json
-```
-
-Diagramme complet : `framework/managed-agents/_shared/architecture.md`
-
----
-
-## FAQ
-
-**Q : Les agents Managed Agents remplacent-ils Claude Code ?**
-Non. La majorité des agents ulk restent en Claude Code. Managed Agents cible uniquement les agents autonomes (sans humain dans la boucle), déclenchables par API, qui s'exécutent sans machine locale.
-
-**Q : Puis-je porter n'importe quel agent en Managed Agents ?**
-Non. Les agents avec `AskUserQuestionTool`, ou qui lisent `~/.claude/` sans externalisation, ne sont pas portables sans refactoring. Voir la checklist dans `framework/agents/_shared/managed-agents-protocol.md`.
-
-**Q : Comment reconnecter si la session est interrompue ?**
-L'orchestrateur-template implémente Pattern 1 (reconnect avec dedup via `last_event_id`, max 3 tentatives, backoff exponentiel). Les sessions `ulk ma` simples ne reconnectent pas automatiquement — relancer la commande.
-
-**Q : Où sont écrits les rapports de sortie ?**
-Dans `/mnt/session/outputs/<agent>-<ts>.md` côté cloud. Les orchestrateurs dédiés (`ed209.ts`, `sargeras.ts`) récupèrent le contenu et l'écrivent aussi dans `docs/audits/` localement.
-
-**Q : Faut-il recréer les agents après une mise à jour des prompts ?**
-Oui — toute modification du frontmatter `managed-agents:` ou du prompt d'un agent nécessite de relancer `node framework/cheatheet/generate-managed-agents.cjs` puis de re-déployer via `ant`.
-
----
-
-## Références
-
-- Spec détaillée : [[spec-managed-agents|Managed Agents — spec]] (`docs/spec-managed-agents.md`)
-- Protocole de portage : `framework/agents/_shared/managed-agents-protocol.md`
-- Diagramme architecture : `framework/managed-agents/_shared/architecture.md`
-- Orchestrateurs : `framework/managed-agents/orchestrators/`
-- Triggers : `framework/managed-agents/triggers/`
+- Protocole : `framework/agents/_shared/managed-agents-protocol.md`
+- Générateur : `framework/cheatheet/generate-managed-agents.cjs`
+- Template orchestrateur : `framework/managed-agents/_shared/orchestrator-template.ts`
+- Environnements : `framework/managed-agents/_shared/environments/`
+- Triggers : `framework/managed-agents/triggers/cron-daily.ts` · `webhook-github.ts`
+- Golden tests : `framework/tests/managed-agents/<name>.golden.md`
 - IDs runtime : `.ulk/managed-agents/ids.json` (gitignored)
+- Beta header : `anthropic-beta: managed-agents-2026-04-01`

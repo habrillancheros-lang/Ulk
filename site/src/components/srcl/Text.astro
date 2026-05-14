@@ -10,10 +10,10 @@ interface Props {
 const { as: Tag = 'p', class: className, ...rest } = Astro.props;
 ---
 
-<Tag class:list={['nd-text', className]} {...rest}><slot /></Tag>
+<Tag class:list={['uz-text', className]} {...rest}><slot /></Tag>
 
 <style>
-  .nd-text {
+  .uz-text {
     color: var(--uz-text-2);
     font-family: var(--uz-font-sans);
     font-size: var(--uz-body);

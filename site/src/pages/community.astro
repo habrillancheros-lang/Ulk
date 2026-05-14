@@ -1,0 +1,205 @@
+---
+/**
+ * /community — entrées pour contribuer, échanger, proposer.
+ * Pas de Discord, pas de Slack. GitHub Issues + Discussions comme seul canal.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Card from '~/components/srcl/Card.astro';
+import Divider from '~/components/srcl/Divider.astro';
+---
+
+<BaseLayout
+  title="community — ulk"
+  description="Comment contribuer, signaler un bug, proposer un agent ou échanger sur ulk."
+>
+  <section class="u-container-wide">
+    <header class="u-stack">
+      <p class="u-label">PARTICIPER</p>
+      <h1 class="u-h1">Community</h1>
+      <p class="u-muted">
+        ulk est un projet ouvert. Pas de Discord ni de Slack — tout passe par GitHub pour rester
+        traçable et indexable. Voici les bons canaux selon ce que tu veux faire.
+      </p>
+    </header>
+  </section>
+
+  <Divider />
+
+  <section class="u-container-wide cm-grid">
+    <Card title="🐛  SIGNALER UN BUG">
+      <p>
+        Une commande qui plante, un agent qui répond à côté, une régression entre deux versions ?
+      </p>
+      <p>
+        <a class="cm-cta" href="https://github.com/izo/ulk/issues/new?labels=bug">
+          Ouvrir une issue → bug
+        </a>
+      </p>
+      <p class="u-muted">
+        Inclure : commande exécutée, version d'ulk (<code>ulk --version</code>), sortie complète,
+        OS. Si tu peux reproduire avec <code>--dry-run</code>, c'est l'idéal.
+      </p>
+    </Card>
+
+    <Card title="💡  PROPOSER UN AGENT OU UNE SKILL">
+      <p>
+        Une idée d'agent qui n'existe pas, un workflow récurrent qui pourrait être automatisé ?
+      </p>
+      <p>
+        <a class="cm-cta" href="https://github.com/izo/ulk/issues/new?labels=enhancement,agent">
+          Ouvrir une issue → proposition
+        </a>
+      </p>
+      <p class="u-muted">
+        Décrire le problème à résoudre, pas la solution. Lister 2-3 cas d'usage concrets. Si l'agent
+        existe déjà ailleurs (skill communautaire), citer la source.
+      </p>
+    </Card>
+
+    <Card title="❓  POSER UNE QUESTION">
+      <p>
+        Pas sûr de comprendre un workflow, hésitation entre deux agents, configuration bizarre ?
+      </p>
+      <p>
+        <a class="cm-cta" href="https://github.com/izo/ulk/discussions">
+          Aller sur GitHub Discussions
+        </a>
+      </p>
+      <p class="u-muted">
+        Les questions deviennent du contenu trouvable par Google et par le prochain utilisateur qui
+        se pose la même question. Préférer Discussions à Issues pour tout ce qui n'est pas un bug.
+      </p>
+    </Card>
+
+    <Card title="🔧  PROPOSER UNE PULL REQUEST">
+      <p>
+        Tu veux corriger une typo, ajouter un CLI, créer un agent, améliorer une page de doc ?
+      </p>
+      <p>
+        <a class="cm-cta" href="https://github.com/izo/ulk/pulls">
+          Voir les PRs existantes
+        </a>
+        ·
+        <a class="cm-cta" href="https://github.com/izo/ulk/blob/main/CONTRIBUTING.md">
+          Guide de contribution
+        </a>
+      </p>
+      <p class="u-muted">
+        Convention : un commit = un message clair (<code>feat:</code>, <code>fix:</code>,
+        <code>docs:</code>, <code>refactor:</code>). Tests verts avant push. Pour les nouveaux
+        agents, lire <code>.claude/rules/agents-authoring.md</code>.
+      </p>
+    </Card>
+
+    <Card title="📰  RESTER AU COURANT">
+      <p>
+        Suivre les évolutions sans devoir surveiller le repo.
+      </p>
+      <p>
+        <a class="cm-cta" href="/changelog">Changelog</a>
+        ·
+        <a class="cm-cta" href="/roadmap">Roadmap</a>
+        ·
+        <a class="cm-cta" href="/blog">Blog</a>
+      </p>
+      <p class="u-muted">
+        Le changelog raconte ce qui a changé. La roadmap dit ce qui vient. Le blog explique en long.
+      </p>
+    </Card>
+
+    <Card title="🤝  ÉCHANGER AVEC L'AUTEUR">
+      <p>
+        Question stratégique, audit privé, partenariat ?
+      </p>
+      <p>
+        <a class="cm-cta" href="mailto:hello@regrets.app">hello@regrets.app</a>
+      </p>
+      <p class="u-muted">
+        Préférer GitHub pour tout ce qui peut être public (questions, idées, bugs). Réserver l'email
+        à ce qui est privé par nature.
+      </p>
+    </Card>
+  </section>
+
+  <Divider />
+
+  <section class="u-container-wide cm-rules">
+    <h2 class="u-label">Règles de la maison</h2>
+    <ol class="cm-rules__list">
+      <li>
+        <strong>Tickets bien formés.</strong> Un titre qui décrit le problème, pas la solution. Une
+        description avec contexte, commande, output. Une issue par sujet.
+      </li>
+      <li>
+        <strong>Pas de stack ad-hoc.</strong> Ne pas inventer de nouveaux CLI / skills / agents
+        avant d'avoir vérifié dans <a href="/cli">/cli</a>, <a href="/skills">/skills</a>,
+        <a href="/agents">/agents</a> que le besoin n'est pas déjà couvert.
+      </li>
+      <li>
+        <strong>Ton direct, pas de jargon corporate.</strong> Les PRs et issues sont écrites pour
+        être relues dans 6 mois par quelqu'un d'autre.
+      </li>
+      <li>
+        <strong>Pas de pollution promotionnelle.</strong> Pas de produits tiers, services payants ou
+        offres commerciales dans les issues ou discussions, sauf si la skill / le CLI proposé est
+        open-source et complémentaire.
+      </li>
+    </ol>
+  </section>
+
+  <Divider />
+
+  <section class="u-container-wide cm-footer">
+    <h2 class="u-label">Licence & code de conduite</h2>
+    <p class="u-muted">
+      Code <strong>MIT</strong>. Contenu <strong>CC-BY-4.0</strong>. Pour les comportements,
+      le projet suit le
+      <a href="https://www.contributor-covenant.org/version/2/1/code_of_conduct/">
+        Contributor Covenant 2.1
+      </a>.
+      Tout abus est traité par fermeture définitive (compte + interactions).
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .cm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--uz-space-md);
+    margin-block: var(--uz-space-xl);
+  }
+
+  .cm-cta {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-body-sm);
+    color: var(--uz-accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--uz-accent-border);
+    padding-bottom: 2px;
+  }
+
+  .cm-cta:hover {
+    color: var(--uz-accent-hover);
+    border-bottom-color: var(--uz-accent-hover);
+  }
+
+  .cm-rules {
+    margin-block: var(--uz-space-xl);
+  }
+
+  .cm-rules__list {
+    margin: var(--uz-space-md) 0 0;
+    padding-left: var(--uz-space-lg);
+    line-height: 1.7;
+    font-size: var(--uz-body-sm);
+    display: grid;
+    gap: var(--uz-space-sm);
+  }
+
+  .cm-footer {
+    margin-block: var(--uz-space-2xl);
+    padding-top: var(--uz-space-xl);
+    border-top: 1px dashed var(--uz-border);
+  }
+</style>

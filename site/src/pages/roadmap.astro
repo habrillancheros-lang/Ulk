@@ -1,0 +1,245 @@
+---
+/**
+ * /roadmap — vision et chantiers en cours.
+ * Source : docs/todo.md (kanban Obsidian) + epics CLAUDE.md.
+ * Pas auto-généré : sélection humaine pour donner un récit lisible (vs. firehose).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Card from '~/components/srcl/Card.astro';
+import Divider from '~/components/srcl/Divider.astro';
+import Badge from '~/components/srcl/Badge.astro';
+
+type Item = {
+  id: string;
+  priority: 'P0' | 'P1' | 'P2' | 'P3';
+  title: string;
+  desc: string;
+  status: 'in-progress' | 'next' | 'exploring';
+};
+
+const themes: { id: string; title: string; intro: string; items: Item[] }[] = [
+  {
+    id: 'managed-agents',
+    title: 'Managed Agents — sessions cloud',
+    intro: 'Porter les agents critiques (ed209, sargeras, 2b3, ci-guard, lovecraft) en sessions cloud Anthropic beta. Triggers cron + webhook GitHub.',
+    items: [
+      { id: 'SPIKE-MA-001', priority: 'P0', title: 'POC ed209 en Managed Agents', desc: 'Infrastructure validée, streaming CLI OK. Blocages : ANTHROPIC_API_KEY + provisioning beta.', status: 'in-progress' },
+      { id: 'SPIKE-MA-002', priority: 'P0', title: 'POC lovecraft memory capture en MA', desc: 'YAML généré, custom tools documentés. 3 gaps frontmatter à combler (custom_tools, trigger, task_budget).', status: 'in-progress' },
+    ],
+  },
+  {
+    id: 'token-economy',
+    title: 'Token economy',
+    intro: 'Réduction systémique du coût des sessions Claude. Cible -30 à -50% sur le budget output et cache write.',
+    items: [
+      { id: 'SPIKE-006-FOLLOWUP', priority: 'P1', title: 'caveman-shrink — mesure gain réel', desc: 'Feature livrée (PR #160). Reste : mesurer le delta cache write sur 7 jours via Killbill + accountability.', status: 'in-progress' },
+      { id: 'ULK-276', priority: 'P1', title: 'Audit & optimisation descriptions agents/skills', desc: 'Réécriture systématique de 85 agents + ~30 skills selon 6 critères (verbe d\'action, triggers, longueur). Cible ≥ 80% matching auto.', status: 'next' },
+      { id: 'ULK-256', priority: 'P2', title: 'Sub-agent model routing + arbre de décision', desc: 'Tableau model par tâche (haiku/sonnet/opus) + arbre "quand spawner un sub-agent" dans context-hygiene-protocol.md.', status: 'next' },
+    ],
+  },
+  {
+    id: 'agents-quality',
+    title: 'Agents — qualité & connectivité',
+    intro: 'Aucun agent isolé. Chaque agent invoque et est invoqué de manière cohérente.',
+    items: [
+      { id: 'ULK-263', priority: 'P2', title: 'Audit interconnexions agents', desc: 'Vérifier que chaque agent non-orchestrateur invoque d\'autres agents cohérents avec son rôle. Rapport docs/11-audits/agents-connectivity-audit.md.', status: 'next' },
+      { id: 'ULK-261', priority: 'P2', title: 'Astrid — redéfinition périmètre humain', desc: 'Recentrer sur les compétences humaines (UX, friction client) + capacité d\'invocation explicite (Frodo, SEO, a11y).', status: 'next' },
+      { id: 'ULK-264', priority: 'P2', title: 'Agent ou commande doc-reset', desc: 'Remet la doc de n\'importe quel projet en état cohérent (spec.md, todo.md kanban, CLAUDE.md, liens morts).', status: 'exploring' },
+    ],
+  },
+  {
+    id: 'community-skills',
+    title: 'Skills communautaires',
+    intro: 'Sélection et intégration de skills externes à haute valeur.',
+    items: [
+      { id: 'ULK-253', priority: 'P2', title: 'Intégrer ksimback/tech-debt-skill', desc: 'Rapport dette technique avec file:line obligatoires sur 9 dimensions. Complémentaire à Sargeras (45).', status: 'next' },
+      { id: 'ULK-254', priority: 'P2', title: 'Intégrer ciembor/agent-rules-books', desc: '13 livres fondamentaux (Clean Code, DDD, Pragmatic Programmer…) transcrits en règles MUST/SHOULD. Variante mini d\'abord.', status: 'next' },
+      { id: 'ULK-257', priority: 'P2', title: 'Étudier coreyhaines31/marketingskills', desc: 'Verdict ADOPT/CONDITIONAL/NO-GO + synergie potentielle avec Mathieu (61) et Tony (50).', status: 'exploring' },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Outils & registry',
+    intro: 'Mises à jour du registry CLI et des bundles.',
+    items: [
+      { id: 'ULK-278', priority: 'P2', title: 'Spike wevm/curl.md', desc: 'Investigation complétée — déjà adopté en base ulk (v5.0.0). Followup : protocole agents qui consultent des URLs avec secrets.', status: 'next' },
+      { id: 'ULK-279', priority: 'P2', title: 'Étudier getskillify.dev', desc: 'Outil browser qui génère SKILL.md depuis une URL via Jina AI. Synergie pipeline skill authoring ulk.', status: 'exploring' },
+      { id: 'ULK-255', priority: 'P3', title: 'Ajouter obscura au registry en statut WATCH', desc: 'Navigateur headless Rust déjà adopté ; ajustement priorité registry.', status: 'next' },
+    ],
+  },
+];
+
+const counts = {
+  inProgress: themes.flatMap((t) => t.items).filter((i) => i.status === 'in-progress').length,
+  next: themes.flatMap((t) => t.items).filter((i) => i.status === 'next').length,
+  exploring: themes.flatMap((t) => t.items).filter((i) => i.status === 'exploring').length,
+};
+---
+
+<BaseLayout
+  title="roadmap — ulk"
+  description="Chantiers en cours et à venir sur ulk. Source : docs/todo.md (kanban Obsidian)."
+>
+  <section class="u-container-wide">
+    <header class="u-stack">
+      <p class="u-label">VISION</p>
+      <h1 class="u-h1">Roadmap</h1>
+      <p class="u-muted">
+        Sélection éditoriale des chantiers en cours et à venir. Pour la liste exhaustive et le board
+        live, voir
+        <a href="https://github.com/izo/ulk/blob/main/docs/todo.md"><code>docs/todo.md</code></a>
+        (format kanban Obsidian).
+      </p>
+      <div class="rm-stats">
+        <Badge tone="muted">{counts.inProgress} en cours</Badge>
+        <Badge tone="muted">{counts.next} à venir</Badge>
+        <Badge tone="muted">{counts.exploring} en exploration</Badge>
+      </div>
+    </header>
+  </section>
+
+  <Divider />
+
+  <section class="u-container-wide u-stack-lg">
+    {themes.map((theme) => (
+      <article class="rm-theme" id={theme.id}>
+        <header class="rm-theme__header">
+          <h2 class="u-h2">{theme.title}</h2>
+        </header>
+        <p class="u-muted rm-theme__intro">{theme.intro}</p>
+
+        <ul class="rm-items">
+          {theme.items.map((item) => (
+            <li class={`rm-item rm-item--${item.status}`}>
+              <div class="rm-item__header">
+                <code class="rm-item__id">{item.id}</code>
+                <Badge tone={item.priority === 'P0' ? 'warn' : 'muted'}>{item.priority}</Badge>
+                <span class={`rm-item__status rm-item__status--${item.status}`}>
+                  {item.status === 'in-progress' && '◐ en cours'}
+                  {item.status === 'next' && '○ à venir'}
+                  {item.status === 'exploring' && '? exploration'}
+                </span>
+              </div>
+              <p class="rm-item__title">{item.title}</p>
+              <p class="rm-item__desc">{item.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </section>
+
+  <Divider />
+
+  <section class="u-container-wide rm-footer">
+    <h2 class="u-label">Comment cette roadmap est construite ?</h2>
+    <p class="u-muted">
+      <strong>Pas auto-générée</strong>. Le board Obsidian Kanban
+      (<code>docs/todo.md</code>) contient ~150 items au quotidien — afficher tout serait illisible.
+      Cette page sélectionne les chantiers significatifs (P0/P1/P2 récents) groupés par thème, avec
+      une description humaine plutôt que le titre brut du ticket.
+    </p>
+    <p class="u-muted">
+      Mise à jour : éditer directement <code>site/src/pages/roadmap.astro</code> (tableau
+      <code>themes</code>). Pas de pipeline qui re-parse le markdown — c'est un choix : la roadmap
+      publique mérite un récit, pas un dump.
+    </p>
+    <p class="u-muted">
+      Pour proposer un item ou voter, voir <a href="/community">/community</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .rm-stats {
+    display: flex;
+    gap: var(--uz-space-xs);
+    margin-top: var(--uz-space-sm);
+  }
+
+  .rm-theme {
+    margin-block: var(--uz-space-xl);
+  }
+
+  .rm-theme__header {
+    margin-bottom: var(--uz-space-xs);
+  }
+
+  .rm-theme__intro {
+    max-width: 720px;
+    margin-bottom: var(--uz-space-md);
+  }
+
+  .rm-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--uz-space-md);
+  }
+
+  .rm-item {
+    border: 1px solid var(--uz-border);
+    padding: var(--uz-space-md);
+  }
+
+  .rm-item--in-progress {
+    border-left: 3px solid var(--uz-accent);
+  }
+
+  .rm-item--next {
+    border-left: 3px solid var(--uz-border-strong);
+  }
+
+  .rm-item--exploring {
+    border-left: 3px solid var(--uz-text-4);
+    opacity: 0.85;
+  }
+
+  .rm-item__header {
+    display: flex;
+    align-items: center;
+    gap: var(--uz-space-sm);
+    margin-bottom: var(--uz-space-xs);
+    flex-wrap: wrap;
+  }
+
+  .rm-item__id {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-text-3);
+    letter-spacing: 0.04em;
+  }
+
+  .rm-item__status {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-text-3);
+    margin-left: auto;
+  }
+
+  .rm-item__status--in-progress {
+    color: var(--uz-accent);
+  }
+
+  .rm-item__title {
+    font-family: var(--uz-font-sans);
+    font-weight: 600;
+    font-size: var(--uz-body);
+    margin: var(--uz-space-xs) 0 var(--uz-space-xs);
+    color: var(--uz-text-2);
+  }
+
+  .rm-item__desc {
+    font-size: var(--uz-body-sm);
+    line-height: 1.6;
+    color: var(--uz-text-3);
+    margin: 0;
+  }
+
+  .rm-footer {
+    margin-block: var(--uz-space-2xl);
+    padding-top: var(--uz-space-xl);
+    border-top: 1px dashed var(--uz-border);
+  }
+</style>

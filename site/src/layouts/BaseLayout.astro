@@ -9,6 +9,7 @@ import '~/styles/global.css';
 
 import Navigation from '~/components/srcl/Navigation.astro';
 import Divider from '~/components/srcl/Divider.astro';
+import registry from '../../../framework/agents/registry.json';
 
 interface Props {
   title?: string;
@@ -16,9 +17,10 @@ interface Props {
   scanlines?: boolean;
 }
 
+const agentCount = (registry as { count?: number }).count ?? 87;
 const {
   title = 'ulk — AI-assisted development toolkit',
-  description = 'An open-source AI-assisted development toolkit — 86 specialized agents that extend Claude Code.',
+  description = `An open-source AI-assisted development toolkit — ${agentCount} specialized agents that extend Claude Code.`,
 } = Astro.props;
 
 const navLeft = [
@@ -29,12 +31,14 @@ const navLeft = [
   { label: 'use cases', href: '/use-cases' },
   { label: 'docs', href: '/docs' },
   { label: 'blog', href: '/blog' },
-  { label: 'install', href: '/install' },
 ];
 
 const navRight = [
+  { label: 'roadmap', href: '/roadmap' },
+  { label: 'changelog', href: '/changelog' },
+  { label: 'community', href: '/community' },
+  { label: 'install', href: '/install' },
   { label: 'github', href: 'https://github.com/izo/ulk' },
-  { label: 'credits', href: '/credits' },
 ];
 ---
 
@@ -101,8 +105,11 @@ const navRight = [
     <footer class="nd-footer">
       <Divider />
       <div class="u-container-wide nd-footer__inner">
-        <span class="nd-footer__copy">ulk v4.3.0 · MIT License · built with Astro</span>
+        <span class="nd-footer__copy">ulk v5.0.0 · MIT License · built with Astro</span>
         <span class="nd-footer__spacer"></span>
+        <a href="/changelog">CHANGELOG</a>
+        <a href="/roadmap">ROADMAP</a>
+        <a href="/community">COMMUNITY</a>
         <a href="/credits">CREDITS</a>
         <a href="https://github.com/izo/ulk">GITHUB</a>
       </div>
