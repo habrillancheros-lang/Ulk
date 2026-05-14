@@ -10,7 +10,7 @@ description: |
   Baymard, WebAIM, WCAG, CNIL. Utiliser quand on demande un audit générationnel,
   une analyse d'audience, une évaluation cross-génération, ou pour savoir quelle
   génération un produit cible réellement.
-tools: Read, Glob, Grep, WebFetch, Bash, Write, Task, AskUserQuestionTool
+tools: Read, Glob, Grep, Bash, Write, Task, AskUserQuestionTool
 model: opus
 effort: xhigh
 phase: review

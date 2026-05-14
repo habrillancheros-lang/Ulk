@@ -2,7 +2,7 @@
 name: seo-auditor
 type: custom-command
 description: Audit SEO et GEO complet. Analyse technique (meta, sitemap, schema.org), on-page (titres, headings, contenu), performance (Core Web Vitals), et GEO (Generative Engine Optimization pour IA). Génère un rapport avec scores et crée les tâches d'optimisation.
-tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, WebFetch
+tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
 phase: review
 invocation: /ulk:seo-auditor or "seo-auditor"
