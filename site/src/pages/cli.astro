@@ -36,6 +36,27 @@ const groups: CliGroup[] = [
     ],
   },
   {
+    id: 'web-extraction',
+    title: 'Extraction web & navigation',
+    intro: 'CLI primaires pour lire le web et piloter un navigateur depuis un agent. Règle de routage canonique (depuis 2026-05-14) : <strong>texte d\'une URL</strong> → <code>curl.md</code> · <strong>interaction stateful</strong> → <code>mb</code> · <strong>one-shot visuel / PDF / a11y / auth</strong> → <code>shot-scraper</code> · <strong>scraping parallèle ou serveur CDP</strong> → <code>obscura</code>. <code>WebFetch</code> est remplacé partout.',
+    rows: [
+      { cmd: 'curl.md', purpose: 'URL → Markdown (premier réflexe lecture web). Service public gratuit, pas d\'API key, fallback `curl https://curl.md/<url>` sans install', install: 'curl -fsSL https://curl.md/install.sh | bash', who: 'tout agent qui consulte/cite/extrait une URL' },
+      { cmd: 'mb', purpose: 'Mini-browser CLI Unix-style — observe→act loop, AX tree (snap), click/fill/type, recording, audit one-shot (palette+typo+contraste+a11y+SEO)', install: 'npm install -g @runablehq/mini-browser && mb-start-chrome', who: 'visual-auditor (03), frontend-qa (02), seo-auditor (32), agamotto (17), frodo (62), vision (05), brique' },
+      { cmd: 'shot-scraper', purpose: 'Screenshots, PDF, arbre a11y, auth interactive — one-shot stateless. Remplace `mcp__chrome-devtools__*`', install: 'pip install shot-scraper && shot-scraper install', who: 'visual-auditor (03), seo-auditor (32), agamotto (17)' },
+      { cmd: 'obscura', purpose: 'Headless browser Rust (V8 + CDP) — scraping JS-rendered, `--eval`, multi-URL parallèle, serveur CDP (5-10× plus rapide que shot-scraper multi)', install: 'cargo install --git https://github.com/h4ckf0r0day/obscura', who: 'frontend-qa (02), seo-auditor (32), agamotto (17)' },
+      { cmd: 'defuddle', purpose: 'Fallback : extraction Markdown depuis HTML local (ou quand curl.md est down / URL avec secret en query / intranet)', install: 'npm install -g defuddle', who: 'tout agent en fallback de curl.md' },
+    ],
+  },
+  {
+    id: 'token-economy',
+    title: 'Token economy',
+    intro: 'CLI qui réduisent le coût des sessions Claude — compression de sortie verbose, hooks PreToolUse.',
+    rows: [
+      { cmd: 'rtk', purpose: 'Proxy de compression — `rtk proxy <cmd>` réduit `git status/log/diff`, `gh pr list/view`, `npm test`, `pytest`, `terraform plan`, logs CI de −60 à −90% tokens. Hook PreToolUse `rtk-compress.sh` actif en base', install: 'brew install rtk · ou : curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh', who: 'tous agents qui invoquent une commande verbose (stats : `rtk gain`)' },
+      { cmd: 'pandoc', purpose: 'Conversions de formats (docx, pdf, rst, org, epub, tex, odt, HTML riche) — obligatoire dès qu\'un agent lit/produit du non-Markdown. Pas de parser ad-hoc', install: 'brew install pandoc', who: 'shuri, strange, tony, mdr (aussi inclus dans --with-doc-clis)' },
+    ],
+  },
+  {
     id: 'apple',
     title: 'Écosystème Apple',
     intro: 'CLI Apple natifs et tiers — App Store Connect, signing, TestFlight.',

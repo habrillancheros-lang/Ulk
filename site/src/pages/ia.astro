@@ -10,7 +10,7 @@ import Divider from '~/components/srcl/Divider.astro';
 
 <BaseLayout
   title="ia & llm local — ulk"
-  description="Comment ulk combine Claude, apfel (Apple Intelligence local), ollama (gemma3:1b) et l'agent Vision."
+  description="Comment ulk combine Claude, apfel, ollama, Vision, et les mécanismes avancés (Auto Dream, Context Mode, Managed Agents)."
 >
   <section class="u-container-wide">
     <header class="u-stack">
@@ -217,6 +217,94 @@ import Divider from '~/components/srcl/Divider.astro';
     <p class="u-muted">
       Tous les autres agents s'appuient directement sur Claude. La règle : <em>déléguer le bruit, pas le sens</em>.
     </p>
+  </section>
+
+  <Divider />
+
+  {/* ── Avancé — mémoire, contexte, cloud ────────────── */}
+  <section class="u-container-wide ia-section">
+    <h2 class="u-label">Avancé — mémoire, contexte, sessions cloud</h2>
+    <p class="u-muted ia-intro">
+      Trois mécanismes opt-in qui changent la façon dont ulk consomme des tokens et persiste son état.
+      Tous sont activables via un flag d'install dédié, jamais imposés.
+    </p>
+
+    <div class="ia-layers">
+      <article class="ia-layer">
+        <header>
+          <span class="ia-layer__num">α</span>
+          <h3 class="ia-layer__name">Auto Dream</h3>
+          <Badge tone="muted">opt-in · mémoire</Badge>
+        </header>
+        <p>
+          Cycle de <strong>consolidation REM-style</strong> du vault mémoire <code>docs/_memory/</code>.
+          Inspiré du sommeil paradoxal et du papier <em>Sleep-time Compute</em> (UC Berkeley).
+          <strong>Capture écrit, dream nettoie.</strong>
+        </p>
+        <ul>
+          <li>Hook SessionStart : déclenche un cycle background quand <strong>24h écoulées ET ≥ 5 sessions</strong></li>
+          <li>Merge doublons (≥ 0.85), normalise horodatages relatifs, archive obsolètes (&gt; 90j), reconstruit MOC</li>
+          <li>Sandbox d'écriture stricte — jamais de code source / tests / specs touchés</li>
+          <li>Lock <code>flock</code> multi-instances, exit silencieux si concurrence</li>
+        </ul>
+        <pre class="ia-code"><code>./install.sh --with-auto-dream
+lovecraft memory dream  # manuel
+lovecraft memory dream --force --dry-run</code></pre>
+        <p class="u-muted">
+          Référence : <code>framework/agents/_shared/auto-dream-protocol.md</code>
+        </p>
+      </article>
+
+      <article class="ia-layer">
+        <header>
+          <span class="ia-layer__num">β</span>
+          <h3 class="ia-layer__name">Context Mode</h3>
+          <Badge tone="muted">opt-in · tokens</Badge>
+        </header>
+        <p>
+          Hook PostToolUse qui <strong>intercepte les outputs &gt; 2 000 tokens</strong> (Bash,
+          <code>mcp__github__*</code>) et les stocke dans une DB SQLite locale, retournant un
+          pointeur compact <code>[context-mode#&lt;id&gt;]</code>.
+        </p>
+        <ul>
+          <li>Économie estimée : <strong>−$8 à −$24/mois</strong> sur les output tokens</li>
+          <li>DB locale : <code>~/.claude/state/context-mode.sqlite</code></li>
+          <li>Prérequis : <code>python3</code> + <code>sqlite3</code> (présents par défaut macOS/Linux)</li>
+          <li>Skill <code>/context-mode</code> : <code>query &lt;id&gt;</code> · <code>list</code> · <code>stats</code> · <code>purge</code></li>
+        </ul>
+        <pre class="ia-code"><code>./install.sh --with-context-mode
+/context-mode stats
+/context-mode purge --older-than 7d</code></pre>
+        <p class="u-muted">
+          Spike : <code>docs/research/spike-context-mode.md</code>
+        </p>
+      </article>
+
+      <article class="ia-layer">
+        <header>
+          <span class="ia-layer__num">γ</span>
+          <h3 class="ia-layer__name">Managed Agents</h3>
+          <Badge tone="muted">opt-in · cloud</Badge>
+        </header>
+        <p>
+          Sessions Claude Code <strong>cloud sans machine locale</strong> (Anthropic beta).
+          ulk porte 5 agents en version managed : <code>ed209</code>, <code>sargeras</code>,
+          <code>2b3</code>, <code>ci-guard</code>, <code>lovecraft-memory-capture</code>.
+        </p>
+        <ul>
+          <li>Invocation CLI : <code>ulk ma &lt;agent&gt; "&lt;prompt&gt;"</code></li>
+          <li>Triggers : cron (<code>cron-daily.ts</code>) · webhook GitHub (<code>webhook-github.ts</code>)</li>
+          <li>IDs persistés dans <code>.ulk/managed-agents/ids.json</code> par <code>ulk install --with-managed-agents</code></li>
+          <li>Cas d'usage : audits planifiés, CI guard sur check_run failed, capture mémoire quotidienne</li>
+        </ul>
+        <pre class="ia-code"><code>./install.sh --with-managed-agents
+ulk ma sargeras "Audit le repo — 10 axes"
+ulk ma ed209 "Audit sécu framework/agents/"</code></pre>
+        <p class="u-muted">
+          Référence : <code>framework/agents/_shared/managed-agents-protocol.md</code>
+        </p>
+      </article>
+    </div>
   </section>
 
   <Divider />
