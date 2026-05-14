@@ -25,13 +25,13 @@ const groups: CliGroup[] = [
   {
     id: 'core',
     title: 'CLI cœur — déploiement & infra',
-    intro: 'CLI prioritaires que les agents privilégient avant tout MCP. Un `command -v <tool>` est toujours fait avant invocation.',
+    intro: 'CLI prioritaires que les agents privilégient avant tout MCP. Un `command -v <tool>` est toujours effectué avant invocation.',
     rows: [
       { cmd: 'gh', purpose: 'GitHub — PR, issues, releases, gists, workflows', install: 'brew install gh && gh auth login', who: 'bruce, 2b3, ci-guard, killbill, robocop, alex, jean-claude (63)' },
       { cmd: 'vercel', purpose: 'Déploiement Vercel — projets, env, preview, prod', install: 'npm i -g vercel && vercel login', who: 'deploy-vercel, killbill, picsou' },
       { cmd: 'neonctl', purpose: 'Postgres serverless Neon — branches, roles, connection strings', install: 'npm i -g neonctl && neonctl auth', who: 'killbill, picsou' },
       { cmd: 'gws', purpose: 'Google Workspace — drive, gmail, calendar, sheets', install: 'pip install gws-cli', who: 'brigitte, friday' },
-      { cmd: 'resend', purpose: 'Envoi d\'emails transactionnels', install: 'npm i -g @resend/cli', who: 'brigitte, marketing-maestro' },
+      { cmd: 'resend', purpose: 'Envoi d\'emails transactionnels (Resend)', install: 'npm i -g @resend/cli', who: 'brigitte, marketing-maestro' },
       { cmd: 'notion', purpose: 'Notion — pages, databases, blocs (CLI-first, MCP fallback)', install: 'brew install notion-cli && notion auth', who: 'brigitte, bifrost, mathieu (61)' },
       { cmd: 'linear / linear.sh', purpose: 'Linear — issues, projets, cycles (CLI-first via framework/tools/linear.sh + $LINEAR_API_KEY)', install: '$LINEAR_API_KEY + jq · MCP fallback pour opérations complexes', who: 'jean-claude (63), bifrost' },
     ],
@@ -39,12 +39,12 @@ const groups: CliGroup[] = [
   {
     id: 'web-extraction',
     title: 'Extraction web & navigation',
-    intro: 'CLI primaires pour lire le web et piloter un navigateur depuis un agent. Règle de routage canonique (depuis 2026-05-14) : <strong>texte d\'une URL</strong> → <code>curl.md</code> · <strong>interaction stateful</strong> → <code>mb</code> · <strong>one-shot visuel / PDF / a11y / auth</strong> → <code>shot-scraper</code> · <strong>scraping parallèle ou serveur CDP</strong> → <code>obscura</code>. <code>WebFetch</code> est remplacé partout.',
+    intro: 'CLI primaires pour lire le web et piloter un navigateur depuis un agent. Règle de routage canonique (depuis 2026-05-14) : <strong>texte d\'une URL</strong> → <code>curl.md</code> · <strong>interaction stateful</strong> → <code>mb</code> · <strong>one-shot visuel / PDF / a11y / auth</strong> → <code>shot-scraper</code> · <strong>scraping parallèle ou serveur CDP</strong> → <code>obscura</code>. <code>WebFetch</code> est remplacé partout par cette pile.',
     rows: [
-      { cmd: 'curl.md', purpose: 'URL → Markdown (premier réflexe lecture web). Service public gratuit, pas d\'API key, fallback `curl https://curl.md/<url>` sans install', install: 'curl -fsSL https://curl.md/install.sh | bash', who: 'tout agent qui consulte/cite/extrait une URL · explicite : frodo (62), benjamin (64), agamotto (17)' },
+      { cmd: 'curl.md', purpose: 'URL → Markdown (premier réflexe lecture web). Service public gratuit, pas d\'API key, fallback `curl https://curl.md/<url>` sans install', install: 'curl -fsSL https://curl.md/install.sh | bash', who: 'tout agent qui consulte, cite ou extrait une URL · explicite : frodo (62), benjamin (64), agamotto (17)' },
       { cmd: 'mb', purpose: 'Mini-browser CLI Unix-style — observe→act loop, AX tree (snap), click/fill/type, recording, audit one-shot (palette+typo+contraste+a11y+SEO)', install: 'npm install -g @runablehq/mini-browser && mb-start-chrome', who: 'visual-auditor (03), frontend-qa (02), seo-auditor (32), agamotto (17), frodo (62), vision (05), brique' },
-      { cmd: 'shot-scraper', purpose: 'Screenshots, PDF, arbre a11y, auth interactive — one-shot stateless. Remplace `mcp__chrome-devtools__*`', install: 'pip install shot-scraper && shot-scraper install', who: 'visual-auditor (03), seo-auditor (32), agamotto (17)' },
-      { cmd: 'obscura', purpose: 'Headless browser Rust (V8 + CDP) — scraping JS-rendered, `--eval`, multi-URL parallèle, serveur CDP (5-10× plus rapide que shot-scraper multi)', install: 'cargo install --git https://github.com/h4ckf0r0day/obscura', who: 'frontend-qa (02), seo-auditor (32), agamotto (17)' },
+      { cmd: 'shot-scraper', purpose: 'Screenshots, PDF, arbre a11y, auth interactive — one-shot stateless. Remplace l\'usage de `mcp__chrome-devtools__*`', install: 'pip install shot-scraper && shot-scraper install', who: 'visual-auditor (03), seo-auditor (32), agamotto (17)' },
+      { cmd: 'obscura', purpose: 'Headless browser Rust (V8 + CDP) — scraping JS-rendered, `--eval`, multi-URL parallèle, serveur CDP (5 à 10 × plus rapide que `shot-scraper multi`)', install: 'cargo install --git https://github.com/h4ckf0r0day/obscura', who: 'frontend-qa (02), seo-auditor (32), agamotto (17)' },
       { cmd: 'defuddle', purpose: 'Fallback : extraction Markdown depuis HTML local (ou quand curl.md est down / URL avec secret en query / intranet)', install: 'npm install -g defuddle', who: 'tout agent en fallback de curl.md' },
     ],
   },
@@ -53,7 +53,7 @@ const groups: CliGroup[] = [
     title: 'Token economy',
     intro: 'CLI qui réduisent le coût des sessions Claude — compression de sortie verbose, hooks PreToolUse.',
     rows: [
-      { cmd: 'rtk', purpose: 'Proxy de compression — `rtk proxy <cmd>` réduit `git status/log/diff`, `gh pr list/view`, `npm test`, `pytest`, `terraform plan`, logs CI de −60 à −90% tokens. Hook PreToolUse `rtk-compress.sh` actif en base', install: 'brew install rtk · ou : curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh', who: 'tous agents qui invoquent une commande verbose (stats : `rtk gain`)' },
+      { cmd: 'rtk', purpose: 'Proxy de compression — `rtk proxy <cmd>` réduit `git status/log/diff`, `gh pr list/view`, `npm test`, `pytest`, `terraform plan`, logs CI de −60 à −90% tokens. Hook PreToolUse `rtk-compress.sh` actif par défaut', install: 'brew install rtk · ou : curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh', who: 'tous agents qui invoquent une commande verbose (stats : `rtk gain`)' },
       { cmd: 'pandoc', purpose: 'Conversions de formats (docx, pdf, rst, org, epub, tex, odt, HTML riche) — obligatoire dès qu\'un agent lit/produit du non-Markdown. Pas de parser ad-hoc', install: 'brew install pandoc', who: 'shuri, strange, tony, mdr (aussi inclus dans --with-doc-clis)' },
     ],
   },
@@ -62,7 +62,7 @@ const groups: CliGroup[] = [
     title: 'Écosystème Apple',
     intro: 'CLI Apple natifs et tiers — App Store Connect, signing, TestFlight.',
     rows: [
-      { cmd: 'xcrun', purpose: 'Tooling Xcode — altool, notarytool, simctl', install: 'Inclus avec Xcode (xcode-select --install)', who: 'steve' },
+      { cmd: 'xcrun', purpose: 'Tooling Xcode — altool, notarytool, simctl', install: 'Inclus avec Xcode (`xcode-select --install`)', who: 'steve' },
       { cmd: 'asc', purpose: 'App Store Connect — metadata, screenshots, builds', install: 'brew install asc', who: 'steve' },
       { cmd: 'fastlane', purpose: 'Automation iOS — beta, snapshot, sigh, gym', install: 'brew install fastlane', who: 'steve' },
       { cmd: 'snapai', purpose: 'Génération d\'app icons IA (~$0.04/img)', install: 'brew install snapai', who: 'steve, /cwb-app-icon' },
@@ -73,8 +73,8 @@ const groups: CliGroup[] = [
     title: 'LLM local (optionnel) — économie & vie privée',
     intro: 'Délégation de micro-tâches (classification, scan TODO/secrets, commit message) à un LLM local. Voir aussi /ia.',
     rows: [
-      { cmd: 'apfel', purpose: 'Apple Intelligence local (macOS 26+) — fichiers courts <4K tokens', install: 'brew install Arthur-Ficial/tap/apfel', who: 'godspeed, 2b3' },
-      { cmd: 'ollama', purpose: 'LLM local cross-platform — diffs longs jusqu\'à 128K (gemma3:1b)', install: 'brew install ollama && ollama pull gemma3:1b', who: 'godspeed, 2b3' },
+      { cmd: 'apfel', purpose: 'Apple Intelligence en local (macOS 26+) — fichiers courts (< 4 K tokens)', install: 'brew install Arthur-Ficial/tap/apfel', who: 'godspeed, 2b3' },
+      { cmd: 'ollama', purpose: 'LLM local multiplateforme — diffs longs jusqu\'à 128 K tokens (gemma3:1b)', install: 'brew install ollama && ollama pull gemma3:1b', who: 'godspeed, 2b3' },
     ],
   },
   {
@@ -84,7 +84,7 @@ const groups: CliGroup[] = [
     rows: [
       { cmd: 'phpstan / pint / pest', purpose: 'PHP/Laravel — typage strict, lint, tests', install: 'composer install', who: 'alex' },
       { cmd: 'eslint / biome / tsc', purpose: 'JavaScript/TypeScript — lint, typecheck', install: 'npm i -D <tool>', who: '2b3, vision' },
-      { cmd: 'lighthouse', purpose: 'Audit performance et a11y web (Core Web Vitals)', install: 'npm i -g lighthouse', who: 'perf-auditor, a11y-auditor' },
+      { cmd: 'lighthouse', purpose: 'Audit performance et accessibilité web (Core Web Vitals)', install: 'npm i -g lighthouse', who: 'perf-auditor, a11y-auditor' },
       { cmd: 'pa11y / axe', purpose: 'Accessibilité automatisée', install: 'npm i -g pa11y', who: 'a11y-auditor' },
     ],
   },
@@ -93,8 +93,8 @@ const groups: CliGroup[] = [
     title: 'Kanban & documentation',
     intro: 'CLI pour la gestion documentaire et les boards kanban des agents.',
     rows: [
-      { cmd: 'notesmd-cli', purpose: 'Vault Obsidian headless — lecture/écriture spec, todo, mémoire (CLI-first)', install: 'brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli', who: 'shuri, task-runner, 2b3, lovecraft' },
-      { cmd: 'faru', purpose: 'Kanban git-natif agent-first — backlog/ cards, dojo scheduler, faru dispatch (opt-in --with-faru)', install: 'npm install -g faru', who: 'shuri, task-runner, 2b3' },
+      { cmd: 'notesmd-cli', purpose: 'Vault Obsidian sans application — lecture/écriture spec, todo, mémoire (priorité CLI)', install: 'brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli', who: 'shuri, task-runner, 2b3, lovecraft' },
+      { cmd: 'faru', purpose: 'Kanban git-natif orienté agents — cartes `docs/backlog/`, dojo scheduler, dispatch (opt-in `--with-faru`)', install: 'npm install -g faru', who: 'shuri, task-runner, 2b3' },
     ],
   },
   {
@@ -135,7 +135,7 @@ const groups: CliGroup[] = [
       <p class="u-label">OUTILLAGE</p>
       <h1 class="u-h1">CLI</h1>
       <p class="u-muted">
-        Outils en ligne de commande utilisés par les agents. Règle de priorité : CLI disponible → CLI (zéro token).
+        Outils en ligne de commande utilisés par les agents. Règle de priorité : CLI disponible → la CLI est utilisée (zéro token).
         CLI absent + MCP configuré → MCP. Sinon → l'agent informe l'utilisateur.
       </p>
       <p class="u-muted">
@@ -152,8 +152,8 @@ const groups: CliGroup[] = [
     <ol class="cli-rule__steps">
       <li>
         <span class="cli-rule__num">1</span>
-        <strong>CLI dispo</strong> — <code>command -v &lt;tool&gt;</code> retourne un chemin ? L'agent utilise la CLI directement.
-        <em>Coût : 0 token (la CLI ne consomme pas de contexte Claude).</em>
+        <strong>CLI disponible</strong> — <code>command -v &lt;tool&gt;</code> retourne un chemin ? L'agent utilise la CLI directement.
+        <em>Coût : 0 token — la CLI ne consomme pas de contexte Claude.</em>
       </li>
       <li>
         <span class="cli-rule__num">2</span>
@@ -212,7 +212,7 @@ const groups: CliGroup[] = [
       <li><strong>Notion MCP</strong> — fallback de la CLI <code>notion</code> si non installée ou non auth</li>
     </ul>
     <p class="u-muted">
-      Voir <a href="/skills">/skills</a> pour les skills bundlées qui complètent ces CLI.
+      Voir <a href="/skills">/skills</a> pour les skills fournies par défaut qui complètent ces CLI.
     </p>
   </section>
 </BaseLayout>

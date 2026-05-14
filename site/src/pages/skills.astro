@@ -1,6 +1,6 @@
 ---
 /**
- * /skills — catalogue des skills bundlées et opt-in.
+ * /skills — catalogue des skills fournies par défaut et opt-in.
  * Référence : .claude/rules/install-reference.md
  */
 import BaseLayout from '~/layouts/BaseLayout.astro';
@@ -28,7 +28,7 @@ const groups: SkillGroup[] = [
   {
     id: 'figma',
     title: 'Figma — design → code',
-    intro: 'Skills officielles Figma, bundlées. Lecture de fichiers Figma, extraction de tokens, génération de code, mapping Code Connect.',
+    intro: 'Skills officielles Figma, fournies par défaut. Lecture de fichiers Figma, extraction de tokens, génération de code, mapping vers Code Connect.',
     install: 'Bundlée par défaut',
     optIn: false,
     count: 7,
@@ -45,12 +45,12 @@ const groups: SkillGroup[] = [
   {
     id: 'swift',
     title: 'Swift — iOS / macOS',
-    intro: 'Skills Swift bundlées. SwiftUI, SwiftData, Concurrency, Testing, Accessibilité, Architecture, Sécurité.',
+    intro: 'Skills Swift fournies par défaut : SwiftUI, SwiftData, Concurrency, Testing, Accessibilité, Architecture, Sécurité.',
     install: 'Bundlée par défaut',
     optIn: false,
     count: 7,
     rows: [
-      { name: 'swiftui-pro', desc: 'SwiftUI moderne — animations, layout, performance' },
+      { name: 'swiftui-pro', desc: 'SwiftUI moderne — animations, mise en page, performance' },
       { name: 'swiftdata-pro', desc: 'SwiftData — modèle, requêtes, migrations' },
       { name: 'swift-concurrency-pro', desc: 'async/await, actors, structured concurrency' },
       { name: 'swift-testing-pro', desc: 'Swift Testing framework + XCTest legacy' },
@@ -62,7 +62,7 @@ const groups: SkillGroup[] = [
   {
     id: 'flutter',
     title: 'Flutter',
-    intro: 'Skills Flutter bundlées. Tests + sécurité OWASP Mobile.',
+    intro: 'Skills Flutter fournies par défaut. Tests et sécurité OWASP Mobile.',
     install: 'Bundlée par défaut',
     optIn: false,
     count: 2,
@@ -74,34 +74,34 @@ const groups: SkillGroup[] = [
   {
     id: 'context',
     title: 'Contexte & qualité — analyse de session',
-    intro: 'Audits du contexte de la session Claude Code. Score de santé, détection du token waste, navigation symboles, diagrammes d\'architecture.',
+    intro: 'Audits du contexte de la session Claude Code : score de santé, détection des tokens gaspillés, navigation des symboles, diagrammes d\'architecture.',
     install: 'Bundlée par défaut',
     optIn: false,
     count: 3,
     rows: [
-      { name: 'context-audit', invocation: '/context-audit', desc: 'Health score 0-100 — détecte MCP inutiles, CLAUDE.md bloaté, skills surdimensionnées' },
-      { name: 'symbols', invocation: '/symbols list|view|refs', desc: 'Navigation LSP TS/JS — économie -40 à -74% tokens sur fichiers > 150L (prereq: typescript-language-server)' },
+      { name: 'context-audit', invocation: '/context-audit', desc: 'Score de santé 0-100 — détecte les MCP inutiles, un CLAUDE.md surchargé, les skills surdimensionnées' },
+      { name: 'symbols', invocation: '/symbols list|view|refs', desc: 'Navigation LSP TypeScript/JavaScript — économie de 40 à 74 % de tokens sur fichiers > 150 lignes (prérequis : `typescript-language-server`)' },
       { name: 'architecture-diagram', invocation: '/architecture-diagram', desc: 'Diagrammes HTML+SVG self-contained, $0, 100% local (Cocoon-AI, MIT)' },
     ],
   },
   {
     id: 'design-opt',
     title: 'Design (opt-in)',
-    intro: 'Skills design optionnelles, à activer explicitement à l\'install.',
+    intro: 'Skills design optionnelles, à activer explicitement à l\'installation.',
     install: '--with-hue-skill · --with-nothing-design · --with-logo-generator-skill · --with-cwb-app-icon',
     optIn: true,
     count: 4,
     rows: [
-      { name: 'hue', invocation: '/hue', desc: 'Génère un design language complet (tokens + composants + previews) à partir d\'une marque, URL ou screenshots — utilisé par Stark (58)' },
+      { name: 'hue', invocation: '/hue', desc: 'Génère un design language complet (tokens, composants, aperçus) à partir d\'une marque, d\'une URL ou de captures d\'écran — utilisé par Stark (58)' },
       { name: 'nothing-design', desc: 'Référence Nothing design system (dominikmartn, MIT)' },
       { name: 'logo-generator', invocation: '/logo-generator', desc: 'Logos SVG+PNG via Google Gemini API (~$0.01-0.05/image, requiert GEMINI_API_KEY)' },
-      { name: 'cwb-app-icon', invocation: '/cwb-app-icon', desc: 'AppIcon.appiconset natif iOS/macOS via SnapAI (~$0.04/img, iOS 26 Liquid Glass)' },
+      { name: 'cwb-app-icon', invocation: '/cwb-app-icon', desc: 'AppIcon.appiconset natif iOS/macOS via SnapAI (~$0,04/image, iOS 26 Liquid Glass)' },
     ],
   },
   {
     id: 'a11y-opt',
     title: 'Accessibilité (opt-in)',
-    intro: 'Skills accessibilité (RAWeb / RAAM) — référentiels français.',
+    intro: 'Skills accessibilité (RAWeb et RAAM) — référentiels français.',
     install: '--with-a11y-skills',
     optIn: true,
     count: 4,
@@ -114,8 +114,8 @@ const groups: SkillGroup[] = [
   },
   {
     id: 'obsidian',
-    title: 'Obsidian / kepano (bundlées)',
-    intro: 'Base canonique pour la doc ulk — specs, todo, vault knowledge. Bundlées par défaut depuis 2026-04-29.',
+    title: 'Obsidian / kepano (par défaut)',
+    intro: 'Base canonique pour la documentation ulk — specs, todo, vault de connaissances. Fournies par défaut depuis 2026-04-29.',
     install: 'Bundlée par défaut · opt-out via --without-obsidian-skills',
     optIn: false,
     count: 5,
@@ -130,12 +130,12 @@ const groups: SkillGroup[] = [
   {
     id: 'productivity-opt',
     title: 'Productivité & audit (opt-in)',
-    intro: 'Skills d\'optimisation du flux de travail agent — réduction tokens, audit dette technique, mémoire SQLite, génération de documents pro.',
+    intro: 'Skills d\'optimisation du travail des agents — réduction des tokens, audit de dette technique, mémoire SQLite, génération de documents professionnels.',
     install: '--with-caveman-output-skill · --with-tech-debt-skill · --with-context-mode · --with-kami-skill',
     optIn: true,
     count: 4,
     rows: [
-      { name: 'caveman-output', invocation: '/caveman', desc: 'Mode output télégraphique — −79% tokens rapports agents (2b3, ci-guard) ; règle : clean → caveman, bloquant/sécurité → normal' },
+      { name: 'caveman-output', invocation: '/caveman', desc: 'Mode de sortie télégraphique — −79 % de tokens sur les rapports d\'agents (2b3, ci-guard). Règle : clean → caveman ; bloquant/sécurité → normal' },
       { name: 'tech-debt-audit', invocation: '/tech-debt-audit', desc: 'Audit dette technique cité file:line — 3 phases (orient → 9 dimensions → deliverable), section « looks bad but fine » obligatoire, produit TECH_DEBT_AUDIT.md ; complémentaire à sargeras (45) (ksimback, MIT)' },
       { name: 'context-mode', invocation: '/context-mode query|list|stats|purge', desc: 'Interroge la DB SQLite du hook Context Mode (outputs > 2K tokens compressés en pointeur). Économie estimée −$8 à −$24/mois sur output tokens' },
       { name: 'kami', desc: 'Documents pro IA (One-Pager, Long Doc, Letter, Portfolio, Resume, Slides) — esthétique parcheminée, SVG inline, multilingue EN/ZH/JA' },
@@ -149,21 +149,21 @@ const totalOptIn = groups.filter((g) => g.optIn).reduce((n, g) => n + g.count, 0
 
 <BaseLayout
   title="skills — ulk"
-  description="Skills Claude Code bundlées avec ulk + skills opt-in (design, a11y, Obsidian, performance)."
+  description="Skills Claude Code fournies par défaut avec ulk + skills opt-in (design, a11y, Obsidian, performance)."
 >
   <section class="u-container-wide">
     <header class="u-stack">
       <p class="u-label">CATALOGUE</p>
       <h1 class="u-h1">Skills</h1>
       <p class="u-muted">
-        Skills Claude Code embarquées par ulk. Les bundlées s'installent automatiquement (<code>./install.sh</code>),
-        les opt-in nécessitent un flag explicite. Toutes vivent sous <code>~/.claude/skills/</code>.
+        Skills Claude Code embarquées par ulk. Les skills fournies par défaut s'installent automatiquement (<code>./install.sh</code>) ;
+        les skills opt-in nécessitent un flag explicite. Toutes vivent sous <code>~/.claude/skills/</code>.
       </p>
       <p class="u-muted">
         Référence install : <code>.claude/rules/install-reference.md</code> · Protocoles : <code>framework/agents/_shared/figma-protocol.md</code>
       </p>
       <div class="skill-stats">
-        <Badge tone="muted">{totalBundled} bundlées</Badge>
+        <Badge tone="muted">{totalBundled} par défaut</Badge>
         <Badge tone="muted">{totalOptIn} opt-in</Badge>
       </div>
     </header>
