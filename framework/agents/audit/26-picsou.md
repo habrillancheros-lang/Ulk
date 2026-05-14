@@ -11,6 +11,7 @@ extends:
   - _shared/stack-detection.md
   - _shared/cli-tools-protocol.md
   - _shared/auditor-base.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Picsou - Estimateur de Coûts d'Hébergement

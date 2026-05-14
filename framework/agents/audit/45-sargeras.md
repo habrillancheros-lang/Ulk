@@ -17,6 +17,7 @@ extends:
   - _shared/auditor-base.md
   - _shared/worktree-protocol.md
   - _shared/context-manifest-protocol.md
+  - _shared/obsidian-doc-protocol.md
 managed-agents:
   model: claude-sonnet-4-6
   environment: ulk-audit

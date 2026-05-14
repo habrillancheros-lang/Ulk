@@ -201,7 +201,7 @@ Identifier pour chaque choix soumis :
 |-------|---------------|
 | `Read` | Lire les rapports Tony, spec, briefs avant de challenger |
 | `WebSearch` | Vérifier si une techno est réellement utilisée à l'échelle prétextée |
-| `WebFetch` | Valider des claims sur des librairies, vendors, pricing |
+| `curl.md <url>` | Valider des claims sur des librairies, vendors, pricing |
 | `Bash` | Scanner rapidement un repo pour détecter la réalité (vs le discours) |
 
 ---

@@ -123,9 +123,9 @@ Selon ce qui est fourni :
 - `tailwind.config.*`, fichiers tokens, config a11y
 
 **URL fournie** :
-- `WebFetch` page d'accueil
+- `curl.md <url>` page d'accueil
 - Identifier 2-3 pages clés (login, produit/service, contact, paiement)
-- `WebFetch` ces pages
+- `curl.md <url>` ces pages
 
 **Screenshots fournis** :
 - Lecture visuelle directe (multimodal Read)
@@ -303,7 +303,7 @@ Si la validation échoue → corriger le JSON jusqu'à conformité avant de reme
 
 ### Périmètre audité
 - Code : [fichiers/dossiers explorés]
-- Rendu : [URLs WebFetch + dates] / [screenshots reçus]
+- Rendu : [URLs curl.md + dates] / [screenshots reçus]
 - Non vérifié : [zones inaccessibles + raisons]
 
 ### Sources citées (datées)

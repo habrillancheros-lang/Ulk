@@ -18,6 +18,7 @@ extends:
   - _shared/reverse-doc-base.md
   - _shared/strange-rewrite-templates.md
   - _shared/strange-prompt-mode.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Agent Strange — Reverse Documentation

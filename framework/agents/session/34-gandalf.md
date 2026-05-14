@@ -12,6 +12,7 @@ extends:
   - _shared/context-hygiene-protocol.md
   - _shared/memory-protocol.md
   - _shared/token-optimizers-protocol.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Gandalf - Context Guardian

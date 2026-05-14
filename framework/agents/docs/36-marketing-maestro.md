@@ -10,6 +10,7 @@ invocation: /ulk:marketing-maestro or "marketing-maestro"
 extends:
   - _shared/base-rules.md
   - _shared/checklists/marketing-report-template.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Marketing Maestro - Orchestrateur Sites Vitrines

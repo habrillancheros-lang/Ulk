@@ -13,6 +13,7 @@ extends:
   - _shared/checklists/seo-report-template.md
   - _shared/shot-scraper-protocol.md
   - _shared/obscura-protocol.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Agent SEO & GEO Auditor

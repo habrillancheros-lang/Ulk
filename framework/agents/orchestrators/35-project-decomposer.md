@@ -9,6 +9,7 @@ invocation: /ulk:project-decomposer or "project-decomposer" or "decompose"
 extends:
   - _shared/base-rules.md
   - _shared/context-protocol.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Agent Project Decomposer

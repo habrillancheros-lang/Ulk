@@ -13,6 +13,7 @@ extends:
   - _shared/stack-detection.md
   - _shared/context-protocol.md
   - _shared/auditor-base.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Mathieu — Senior Product Strategist

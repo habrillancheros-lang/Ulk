@@ -13,6 +13,7 @@ extends:
   - _shared/stack-detection.md
   - _shared/context-protocol.md
   - _shared/memory-protocol.md
+  - _shared/obsidian-doc-protocol.md
 refuses:
   - "bash:git push --force*"
   - "bash:rm -rf*"
