@@ -58,7 +58,7 @@ const docs = defineCollection({
 const blog = defineCollection({
   loader: glob({
     pattern: '[0-9][0-9]-*.md',
-    base: '../presentation/blog',
+    base: '../docs/presentation/blog',
   }),
   schema: z
     .object({

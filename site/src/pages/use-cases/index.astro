@@ -1,7 +1,7 @@
 ---
 /**
  * /use-cases — landing page dédiée aux fiches use cases.
- * Source : docs/guides/use-cases/*.md — content collection `docs`.
+ * Source : docs/13-guides/use-cases/*.md — content collection `docs`.
  * Card grid + modal (même pattern que /agents).
  */
 import { getCollection } from 'astro:content';
@@ -13,7 +13,7 @@ import Badge from '~/components/srcl/Badge.astro';
 const all = await getCollection('docs');
 
 const items = all
-  .filter((d) => /^guides\/use-cases\/\d{2}-/.test(d.id))
+  .filter((d) => /(?:^|\/)(?:\d{2}-)?guides\/use-cases\/\d{2}-/.test(d.id))
   .map((d) => {
     const id = d.id;
     const base = id.split('/').pop() ?? id;
@@ -73,7 +73,7 @@ const shorten = (s: unknown, n = 110) => {
       <p class="u-muted">
         Catalogue exhaustif de scenarios concrets d'utilisation du toolkit. Chaque
         fiche comprend contexte, prerequis, etapes, exemple de sortie, variantes,
-        agents enchaines et troubleshooting. Source depuis <code>docs/guides/use-cases/</code>.
+        agents enchaines et troubleshooting. Source depuis <code>docs/13-guides/use-cases/</code>.
         Cliquez sur une card pour voir les details.
       </p>
     </header>
