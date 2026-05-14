@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { runCreate } from './create.js';
-import { runValidate } from './validate.js';
-import { runNextId } from './next-id.js';
+import { runCreate } from "./create.js";
+import { runNextId } from "./next-id.js";
+import { runValidate } from "./validate.js";
 
 const [, , command, ...args] = process.argv;
 
@@ -29,23 +29,23 @@ EXAMPLES
 `;
 
 switch (command) {
-  case 'create':
-    runCreate(args);
-    break;
-  case 'validate':
-    runValidate(args);
-    break;
-  case 'next-id':
-    runNextId(args);
-    break;
-  case 'help':
-  case '--help':
-  case '-h':
-  case undefined:
-    console.log(HELP);
-    break;
-  default:
-    console.error(`Unknown command: ${command}`);
-    console.log(HELP);
-    process.exit(1);
+	case "create":
+		runCreate(args);
+		break;
+	case "validate":
+		runValidate(args);
+		break;
+	case "next-id":
+		runNextId(args);
+		break;
+	case "help":
+	case "--help":
+	case "-h":
+	case undefined:
+		console.log(HELP);
+		break;
+	default:
+		console.error(`Unknown command: ${command}`);
+		console.log(HELP);
+		process.exit(1);
 }

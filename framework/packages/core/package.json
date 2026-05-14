@@ -1,33 +1,32 @@
 {
-  "name": "@ulk/core",
-  "version": "0.1.0",
-  "description": "Shared TypeScript library for the ulk monorepo — parsers, types, GitHub client",
-  "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
-  },
-  "files": [
-    "dist"
-  ],
-  "scripts": {
-    "build": "tsc",
-    "prepare": "npm run build",
-    "clean": "rm -rf dist",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "test:watch": "vitest"
-  },
-  "devDependencies": {
-    "@types/node": "^25.5.1",
-    "@vitest/coverage-v8": "^4.0.0",
-    "typescript": "^6.0.0",
-    "vitest": "^4.0.0"
-  },
-  "license": "MIT",
-  "author": "izo"
+	"name": "@ulk/core",
+	"version": "0.1.0",
+	"description": "Shared TypeScript library for the ulk monorepo — parsers, types, GitHub client",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": "./dist/index.js",
+			"types": "./dist/index.d.ts"
+		}
+	},
+	"files": ["dist"],
+	"scripts": {
+		"build": "tsc",
+		"prepare": "npm run build",
+		"clean": "rm -rf dist",
+		"lint": "biome check .",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage",
+		"test:watch": "vitest"
+	},
+	"devDependencies": {
+		"@types/node": "^25.5.1",
+		"@vitest/coverage-v8": "^4.0.0",
+		"typescript": "^6.0.0",
+		"vitest": "^4.0.0"
+	},
+	"license": "MIT",
+	"author": "izo"
 }

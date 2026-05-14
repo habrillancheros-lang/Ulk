@@ -10,32 +10,32 @@
 //   help       Show usage
 // ============================================================================
 
-import { collectProjectData } from './collector.js';
-import { renderDashboard, renderSummary } from './renderer.js';
-import { exportDashboardJSON } from './exporter.js';
+import { collectProjectData } from "./collector.js";
+import { exportDashboardJSON } from "./exporter.js";
+import { renderDashboard, renderSummary } from "./renderer.js";
 
 function parseArgs(argv) {
-  const args = argv.slice(2);
-  let command = 'dashboard';
-  let projectRoot = null;
-  let noColor = false;
+	const args = argv.slice(2);
+	let command = "dashboard";
+	let projectRoot = null;
+	let noColor = false;
 
-  for (let i = 0; i < args.length; i++) {
-    const arg = args[i];
-    if (arg === '--project-root' && i + 1 < args.length) {
-      projectRoot = args[++i];
-    } else if (arg === '--no-color') {
-      noColor = true;
-    } else if (!arg.startsWith('-')) {
-      command = arg;
-    }
-  }
+	for (let i = 0; i < args.length; i++) {
+		const arg = args[i];
+		if (arg === "--project-root" && i + 1 < args.length) {
+			projectRoot = args[++i];
+		} else if (arg === "--no-color") {
+			noColor = true;
+		} else if (!arg.startsWith("-")) {
+			command = arg;
+		}
+	}
 
-  return { command, projectRoot, noColor };
+	return { command, projectRoot, noColor };
 }
 
 function showHelp() {
-  console.log(`
+	console.log(`
   @ulk/status-board — Unified project tracking dashboard
 
   Usage:
@@ -63,33 +63,33 @@ function showHelp() {
 const { command, projectRoot, noColor } = parseArgs(process.argv);
 
 if (noColor) {
-  process.env.NO_COLOR = '1';
+	process.env.NO_COLOR = "1";
 }
 
-if (command === 'help' || command === '--help' || command === '-h') {
-  showHelp();
-  process.exit(0);
+if (command === "help" || command === "--help" || command === "-h") {
+	showHelp();
+	process.exit(0);
 }
 
 try {
-  const data = collectProjectData(projectRoot);
+	const data = collectProjectData(projectRoot);
 
-  switch (command) {
-    case 'dashboard':
-      renderDashboard(data);
-      break;
-    case 'summary':
-      renderSummary(data);
-      break;
-    case 'json':
-      console.log(JSON.stringify(exportDashboardJSON(data), null, 2));
-      break;
-    default:
-      console.error(`Unknown command: ${command}`);
-      showHelp();
-      process.exit(1);
-  }
+	switch (command) {
+		case "dashboard":
+			renderDashboard(data);
+			break;
+		case "summary":
+			renderSummary(data);
+			break;
+		case "json":
+			console.log(JSON.stringify(exportDashboardJSON(data), null, 2));
+			break;
+		default:
+			console.error(`Unknown command: ${command}`);
+			showHelp();
+			process.exit(1);
+	}
 } catch (err) {
-  console.error(`Error: ${err.message}`);
-  process.exit(1);
+	console.error(`Error: ${err.message}`);
+	process.exit(1);
 }

@@ -1,20 +1,27 @@
 /**
  * Generate a new agent markdown file from the given options.
  */
-export function agentTemplate({ id, name, description, model, tools, invocation }) {
-  const fm = [
-    `---`,
-    `name: ${name}`,
-    `type: custom-command`,
-    `description: |`,
-    `  ${description}`,
-    `tools: ${tools}`,
-    `model: ${model}`,
-    `invocation: /ulk:${name} or "${name}"`,
-    `---`,
-  ].join('\n');
+export function agentTemplate({
+	id,
+	name,
+	description,
+	model,
+	tools,
+	invocation,
+}) {
+	const fm = [
+		"---",
+		`name: ${name}`,
+		"type: custom-command",
+		"description: |",
+		`  ${description}`,
+		`tools: ${tools}`,
+		`model: ${model}`,
+		`invocation: /ulk:${name} or "${name}"`,
+		"---",
+	].join("\n");
 
-  return `${fm}
+	return `${fm}
 
 # ${titleCase(name)} — [Short tagline]
 
@@ -45,8 +52,8 @@ Résumé :
 }
 
 function titleCase(str) {
-  return str
-    .split(/[-_]/)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
+	return str
+		.split(/[-_]/)
+		.map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+		.join(" ");
 }

@@ -15,7 +15,11 @@
     "build:site": "npm run build -w @ulk/site",
     "clean": "npm run clean --workspaces --if-present",
     "dev:site": "npm run dev -w @ulk/site",
-    "status-board": "npm run start -w @ulk/status-board --"
+    "status-board": "npm run start -w @ulk/status-board --",
+    "lint": "biome check framework/packages framework/cheatheet"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4"
   },
   "author": "izo",
   "license": "MIT"

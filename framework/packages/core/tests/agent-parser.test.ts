@@ -1,8 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import {
-  parseAgentFile,
-  CAVEMAN_PROMPT,
-} from '../src/parsers/agent-parser.js';
+import { describe, expect, it } from "vitest";
+import { CAVEMAN_PROMPT, parseAgentFile } from "../src/parsers/agent-parser.js";
 
 // --- Fixtures ---
 
@@ -52,118 +49,126 @@ caveman: false
 
 // --- Tests ---
 
-describe('parseAgentFile', () => {
-  describe('frontmatter parsing', () => {
-    it('parses name, model, phase from frontmatter', () => {
-      const result = parseAgentFile(AGENT_WITH_CAVEMAN, 'agents/session/08-2b3.md');
-      expect(result.frontmatter.name).toBe('2b3');
-      expect(result.frontmatter.model).toBe('sonnet');
-      expect(result.frontmatter.phase).toBe('ship');
-      expect(result.frontmatter.invocation).toBe('/ulk:2b3 or "2b3"');
-    });
+describe("parseAgentFile", () => {
+	describe("frontmatter parsing", () => {
+		it("parses name, model, phase from frontmatter", () => {
+			const result = parseAgentFile(
+				AGENT_WITH_CAVEMAN,
+				"agents/session/08-2b3.md",
+			);
+			expect(result.frontmatter.name).toBe("2b3");
+			expect(result.frontmatter.model).toBe("sonnet");
+			expect(result.frontmatter.phase).toBe("ship");
+			expect(result.frontmatter.invocation).toBe('/ulk:2b3 or "2b3"');
+		});
 
-    it('parses caveman: true as boolean true', () => {
-      const result = parseAgentFile(AGENT_WITH_CAVEMAN);
-      expect(result.frontmatter.caveman).toBe(true);
-    });
+		it("parses caveman: true as boolean true", () => {
+			const result = parseAgentFile(AGENT_WITH_CAVEMAN);
+			expect(result.frontmatter.caveman).toBe(true);
+		});
 
-    it('parses caveman: false as boolean false', () => {
-      const result = parseAgentFile(AGENT_CAVEMAN_FALSE);
-      expect(result.frontmatter.caveman).toBe(false);
-    });
+		it("parses caveman: false as boolean false", () => {
+			const result = parseAgentFile(AGENT_CAVEMAN_FALSE);
+			expect(result.frontmatter.caveman).toBe(false);
+		});
 
-    it('returns empty frontmatter when no --- block', () => {
-      const result = parseAgentFile(AGENT_NO_FRONTMATTER);
-      expect(result.frontmatter).toEqual({});
-    });
-  });
+		it("returns empty frontmatter when no --- block", () => {
+			const result = parseAgentFile(AGENT_NO_FRONTMATTER);
+			expect(result.frontmatter).toEqual({});
+		});
+	});
 
-  describe('hasCaveman flag', () => {
-    it('is true when caveman: true in frontmatter', () => {
-      const result = parseAgentFile(AGENT_WITH_CAVEMAN);
-      expect(result.hasCaveman).toBe(true);
-    });
+	describe("hasCaveman flag", () => {
+		it("is true when caveman: true in frontmatter", () => {
+			const result = parseAgentFile(AGENT_WITH_CAVEMAN);
+			expect(result.hasCaveman).toBe(true);
+		});
 
-    it('is false when caveman field is absent', () => {
-      const result = parseAgentFile(AGENT_WITHOUT_CAVEMAN);
-      expect(result.hasCaveman).toBe(false);
-    });
+		it("is false when caveman field is absent", () => {
+			const result = parseAgentFile(AGENT_WITHOUT_CAVEMAN);
+			expect(result.hasCaveman).toBe(false);
+		});
 
-    it('is false when caveman: false', () => {
-      const result = parseAgentFile(AGENT_CAVEMAN_FALSE);
-      expect(result.hasCaveman).toBe(false);
-    });
+		it("is false when caveman: false", () => {
+			const result = parseAgentFile(AGENT_CAVEMAN_FALSE);
+			expect(result.hasCaveman).toBe(false);
+		});
 
-    it('is false when no frontmatter', () => {
-      const result = parseAgentFile(AGENT_NO_FRONTMATTER);
-      expect(result.hasCaveman).toBe(false);
-    });
-  });
+		it("is false when no frontmatter", () => {
+			const result = parseAgentFile(AGENT_NO_FRONTMATTER);
+			expect(result.hasCaveman).toBe(false);
+		});
+	});
 
-  describe('caveman prompt injection', () => {
-    it('prepends CAVEMAN_PROMPT to content when caveman: true', () => {
-      const result = parseAgentFile(AGENT_WITH_CAVEMAN);
-      expect(result.content.startsWith(CAVEMAN_PROMPT)).toBe(true);
-    });
+	describe("caveman prompt injection", () => {
+		it("prepends CAVEMAN_PROMPT to content when caveman: true", () => {
+			const result = parseAgentFile(AGENT_WITH_CAVEMAN);
+			expect(result.content.startsWith(CAVEMAN_PROMPT)).toBe(true);
+		});
 
-    it('separates CAVEMAN_PROMPT from body with double newline', () => {
-      const result = parseAgentFile(AGENT_WITH_CAVEMAN);
-      expect(result.content).toContain(`${CAVEMAN_PROMPT}\n\n`);
-    });
+		it("separates CAVEMAN_PROMPT from body with double newline", () => {
+			const result = parseAgentFile(AGENT_WITH_CAVEMAN);
+			expect(result.content).toContain(`${CAVEMAN_PROMPT}\n\n`);
+		});
 
-    it('body follows caveman prompt in content', () => {
-      const result = parseAgentFile(AGENT_WITH_CAVEMAN);
-      expect(result.content).toContain('# 2b3 — Routine de Fin de Session');
-    });
+		it("body follows caveman prompt in content", () => {
+			const result = parseAgentFile(AGENT_WITH_CAVEMAN);
+			expect(result.content).toContain("# 2b3 — Routine de Fin de Session");
+		});
 
-    it('does not inject caveman prompt when caveman is absent', () => {
-      const result = parseAgentFile(AGENT_WITHOUT_CAVEMAN);
-      expect(result.content).not.toContain('Output style: terse');
-      expect(result.content).toContain('# Bruce — Product Manager');
-    });
+		it("does not inject caveman prompt when caveman is absent", () => {
+			const result = parseAgentFile(AGENT_WITHOUT_CAVEMAN);
+			expect(result.content).not.toContain("Output style: terse");
+			expect(result.content).toContain("# Bruce — Product Manager");
+		});
 
-    it('does not inject caveman prompt when caveman: false', () => {
-      const result = parseAgentFile(AGENT_CAVEMAN_FALSE);
-      expect(result.content).not.toContain('Output style: terse');
-    });
-  });
+		it("does not inject caveman prompt when caveman: false", () => {
+			const result = parseAgentFile(AGENT_CAVEMAN_FALSE);
+			expect(result.content).not.toContain("Output style: terse");
+		});
+	});
 
-  describe('body field', () => {
-    it('contains raw body without caveman prompt regardless of caveman flag', () => {
-      const result = parseAgentFile(AGENT_WITH_CAVEMAN);
-      expect(result.body).not.toContain('Output style: terse');
-      expect(result.body).toContain('# 2b3 — Routine de Fin de Session');
-    });
+	describe("body field", () => {
+		it("contains raw body without caveman prompt regardless of caveman flag", () => {
+			const result = parseAgentFile(AGENT_WITH_CAVEMAN);
+			expect(result.body).not.toContain("Output style: terse");
+			expect(result.body).toContain("# 2b3 — Routine de Fin de Session");
+		});
 
-    it('equals content when caveman is false', () => {
-      const result = parseAgentFile(AGENT_WITHOUT_CAVEMAN);
-      expect(result.body).toBe(result.content);
-    });
-  });
+		it("equals content when caveman is false", () => {
+			const result = parseAgentFile(AGENT_WITHOUT_CAVEMAN);
+			expect(result.body).toBe(result.content);
+		});
+	});
 
-  describe('path field', () => {
-    it('stores provided file path', () => {
-      const result = parseAgentFile(AGENT_WITH_CAVEMAN, 'agents/session/08-2b3.md');
-      expect(result.path).toBe('agents/session/08-2b3.md');
-    });
+	describe("path field", () => {
+		it("stores provided file path", () => {
+			const result = parseAgentFile(
+				AGENT_WITH_CAVEMAN,
+				"agents/session/08-2b3.md",
+			);
+			expect(result.path).toBe("agents/session/08-2b3.md");
+		});
 
-    it('defaults to empty string when no path provided', () => {
-      const result = parseAgentFile(AGENT_WITH_CAVEMAN);
-      expect(result.path).toBe('');
-    });
-  });
+		it("defaults to empty string when no path provided", () => {
+			const result = parseAgentFile(AGENT_WITH_CAVEMAN);
+			expect(result.path).toBe("");
+		});
+	});
 });
 
-describe('CAVEMAN_PROMPT', () => {
-  it('contains all required output style directives', () => {
-    expect(CAVEMAN_PROMPT).toContain('Output style: terse');
-    expect(CAVEMAN_PROMPT).toContain('Phase reports: one-liner or table');
-    expect(CAVEMAN_PROMPT).toContain('Final report: compact table');
-    expect(CAVEMAN_PROMPT).toContain('Commit message: conventional format');
-    expect(CAVEMAN_PROMPT).toContain('On errors/blocks: preserve technical details');
-  });
+describe("CAVEMAN_PROMPT", () => {
+	it("contains all required output style directives", () => {
+		expect(CAVEMAN_PROMPT).toContain("Output style: terse");
+		expect(CAVEMAN_PROMPT).toContain("Phase reports: one-liner or table");
+		expect(CAVEMAN_PROMPT).toContain("Final report: compact table");
+		expect(CAVEMAN_PROMPT).toContain("Commit message: conventional format");
+		expect(CAVEMAN_PROMPT).toContain(
+			"On errors/blocks: preserve technical details",
+		);
+	});
 
-  it('instructs to not compress on errors/blocks', () => {
-    expect(CAVEMAN_PROMPT).toContain('Do not compress');
-  });
+	it("instructs to not compress on errors/blocks", () => {
+		expect(CAVEMAN_PROMPT).toContain("Do not compress");
+	});
 });
