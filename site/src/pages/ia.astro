@@ -137,8 +137,31 @@ import Divider from '~/components/srcl/Divider.astro';
           <td>Multimodal</td>
           <td><strong>Claude vision</strong> (toujours)</td>
         </tr>
+        <tr>
+          <td>Lire le contenu d'une URL publique</td>
+          <td>Texte d'une page web</td>
+          <td><code>curl.md</code> (premier réflexe, 0 token API)</td>
+        </tr>
+        <tr>
+          <td>Interagir avec une UI web (login, form, multi-étapes)</td>
+          <td>Navigation stateful</td>
+          <td><code>mb</code> (observe→act loop, Chrome CDP)</td>
+        </tr>
+        <tr>
+          <td>Screenshot / PDF / arbre a11y / capture auth</td>
+          <td>One-shot visuel</td>
+          <td><code>shot-scraper</code></td>
+        </tr>
+        <tr>
+          <td>Scraper N URLs en parallèle, exécuter du JS, ouvrir un serveur CDP</td>
+          <td>Pipeline scraping JS-rendered</td>
+          <td><code>obscura</code> (Rust, 5-10× plus rapide)</td>
+        </tr>
       </tbody>
     </table>
+    <p class="u-muted" style="margin-top: var(--uz-space-sm);">
+      Détails de chaque CLI : <a href="/cli#web-extraction">/cli — Extraction web &amp; navigation</a>.
+    </p>
   </section>
 
   <Divider />

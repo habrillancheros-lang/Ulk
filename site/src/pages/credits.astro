@@ -126,6 +126,142 @@ import Divider from '~/components/srcl/Divider.astro';
       </p>
     </Card>
 
+    <Card title="wevm/curl.md — MIT">
+      <p class="u-muted">
+        <a href="https://github.com/wevm/curl.md">
+          github.com/wevm/curl.md
+        </a> · by wevm · adopted 2026-05-07 · required since 2026-05-14
+      </p>
+      <p>
+        URL → Markdown CLI for agents. Free public service, no API key needed.
+        <strong>First reflex</strong> whenever an agent reads / cites / extracts a
+        URL — replaces <code>WebFetch</code> everywhere. Coexists with
+        <code>mb</code> (interactive), <code>shot-scraper</code> (visual) and
+        <code>obscura</code> (parallel scraping). Protocol :
+        <code>framework/agents/_shared/curl-md-protocol.md</code>.
+      </p>
+    </Card>
+
+    <Card title="runablehq/mini-browser — MIT">
+      <p class="u-muted">
+        <a href="https://github.com/runablehq/mini-browser">
+          github.com/runablehq/mini-browser
+        </a> · by runablehq · adopted 2026-05-14
+      </p>
+      <p>
+        Unix-style browser CLI (<code>mb</code>) — primary tool for any stateful
+        browser interaction (login, form, multi-step flows). Drives Chrome via
+        CDP, exposes <code>snap</code> (AX tree), <code>click</code>,
+        <code>fill</code>, <code>type</code>, <code>record</code>,
+        <code>audit</code>. Used by visual-auditor (03), frontend-qa (02),
+        seo-auditor (32), agamotto (17), frodo (62), vision (05), brique.
+      </p>
+    </Card>
+
+    <Card title="simonw/shot-scraper — Apache-2.0">
+      <p class="u-muted">
+        <a href="https://github.com/simonw/shot-scraper">
+          github.com/simonw/shot-scraper
+        </a> · by Simon Willison · adopted 2026-05-06
+      </p>
+      <p>
+        Headless web capture — screenshots, PDFs, accessibility trees, interactive
+        auth. Replaces <code>mcp__chrome-devtools__*</code> for all agents.
+        Bundled by default since 2026-05-06.
+      </p>
+    </Card>
+
+    <Card title="h4ckf0r0day/obscura — Apache-2.0">
+      <p class="u-muted">
+        <a href="https://github.com/h4ckf0r0day/obscura">
+          github.com/h4ckf0r0day/obscura
+        </a> · adopted 2026-05-07
+      </p>
+      <p>
+        Rust headless browser engine — V8 + Chrome DevTools Protocol, 30 MB RAM
+        (vs 200+ MB for Chrome), 85 ms page load. Specialized in JS-rendered
+        scraping, JS eval (<code>--eval</code>), parallel multi-URL pipelines
+        (workers natively ~5-10× faster than <code>shot-scraper multi</code>) and
+        CDP server. Routing rule : <em>shot-scraper for visuals, Obscura for
+        data</em>.
+      </p>
+    </Card>
+
+    <Card title="rtk-ai/rtk — MIT">
+      <p class="u-muted">
+        <a href="https://github.com/rtk-ai/rtk">
+          github.com/rtk-ai/rtk
+        </a> · adopted 2026-04-27
+      </p>
+      <p>
+        Token Killer proxy — compresses verbose command output (<code>git
+        status/log/diff</code>, <code>gh pr list</code>, <code>npm test</code>,
+        <code>terraform plan</code>, CI logs) by −60 to −90% tokens. Active in
+        base ulk via <code>PreToolUse rtk-compress.sh</code> hook. Stats :
+        <code>rtk gain</code>.
+      </p>
+    </Card>
+
+    <Card title="ksimback/tech-debt-skill — MIT">
+      <p class="u-muted">
+        <a href="https://github.com/ksimback/tech-debt-skill">
+          github.com/ksimback/tech-debt-skill
+        </a> · adopted 2026-05-12
+      </p>
+      <p>
+        Opinionated technical-debt audit skill (<code>/tech-debt-audit</code>) —
+        3 phases (orient → 9 dimensions → deliverable), every finding cited
+        <code>file:line</code>, mandatory <em>"looks bad but actually fine"</em>
+        section. Complements <code>sargeras (45)</code> (10-axis scored audit) and
+        <code>ed209 (52)</code> (security OWASP).
+      </p>
+    </Card>
+
+    <Card title="tw93/kami — MIT">
+      <p class="u-muted">
+        <a href="https://github.com/tw93/kami">
+          github.com/tw93/kami
+        </a> · by tw93 · adopted 2026-05-11
+      </p>
+      <p>
+        Pro document skill — One-Pager, Long Doc, Letter, Portfolio, Resume,
+        Slides. Parchment aesthetic with ink-blue accents, 12 inline SVG types,
+        multilingual EN/ZH/JA, brand profile via
+        <code>~/.config/kami/brand.md</code>. Hooks: Shuri (01), mathieu (61),
+        Tony (50).
+      </p>
+    </Card>
+
+    <Card title="Yakitrak/notesmd-cli — MIT">
+      <p class="u-muted">
+        <a href="https://github.com/Yakitrak/notesmd-cli">
+          github.com/Yakitrak/notesmd-cli
+        </a> · by yakitrak · adopted 2026-04-29
+      </p>
+      <p>
+        Go CLI to interact with an Obsidian vault <strong>without requiring the
+        desktop app open</strong> (CI / headless / Git hooks / cloud routines).
+        Used by every agent that touches <code>docs/spec*</code> and
+        <code>docs/todo.md</code>. Protocol :
+        <code>framework/agents/_shared/obsidian-doc-protocol.md</code>.
+      </p>
+    </Card>
+
+    <Card title="JuliusBrussee/caveman-shrink — MIT">
+      <p class="u-muted">
+        <a href="https://www.npmjs.com/package/caveman-shrink">
+          npm: caveman-shrink
+        </a> · adopted 2026-05-09
+      </p>
+      <p>
+        stdio MCP proxy that compresses <code>tools/list</code> /
+        <code>prompts/list</code> / <code>resources/list</code> descriptions of
+        every MCP server. Targets the cache-write budget (44%, ~$153/mo) —
+        estimated gain −60% on MCP descriptions, ~−3 to −7% total budget.
+        Activated via <code>./install.sh --with-caveman-shrink</code>.
+      </p>
+    </Card>
+
     <Card title="shadcn/ui — MIT">
       <p class="u-muted">
         <a href="https://ui.shadcn.com">ui.shadcn.com</a>

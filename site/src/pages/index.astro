@@ -10,9 +10,11 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import Card from '~/components/srcl/Card.astro';
 import Button from '~/components/srcl/Button.astro';
 import Divider from '~/components/srcl/Divider.astro';
+import registry from '../../../framework/agents/registry.json';
 
 const allAgents = await getCollection('agents');
-const agentCount = allAgents.length;
+// registry.count = numbered (74) + stack-specific (13) = 87 ; collection only catches numbered
+const agentCount = (registry as { count?: number }).count ?? allAgents.length;
 
 const tagline = `${agentCount} agents. One orchestrator. From first spark to production.`;
 

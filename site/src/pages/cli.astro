@@ -27,12 +27,13 @@ const groups: CliGroup[] = [
     title: 'CLI cœur — déploiement & infra',
     intro: 'CLI prioritaires que les agents privilégient avant tout MCP. Un `command -v <tool>` est toujours fait avant invocation.',
     rows: [
-      { cmd: 'gh', purpose: 'GitHub — PR, issues, releases, gists, workflows', install: 'brew install gh && gh auth login', who: 'bruce, 2b3, ci-guard, killbill, robocop, alex' },
+      { cmd: 'gh', purpose: 'GitHub — PR, issues, releases, gists, workflows', install: 'brew install gh && gh auth login', who: 'bruce, 2b3, ci-guard, killbill, robocop, alex, jean-claude (63)' },
       { cmd: 'vercel', purpose: 'Déploiement Vercel — projets, env, preview, prod', install: 'npm i -g vercel && vercel login', who: 'deploy-vercel, killbill, picsou' },
       { cmd: 'neonctl', purpose: 'Postgres serverless Neon — branches, roles, connection strings', install: 'npm i -g neonctl && neonctl auth', who: 'killbill, picsou' },
       { cmd: 'gws', purpose: 'Google Workspace — drive, gmail, calendar, sheets', install: 'pip install gws-cli', who: 'brigitte, friday' },
       { cmd: 'resend', purpose: 'Envoi d\'emails transactionnels', install: 'npm i -g @resend/cli', who: 'brigitte, marketing-maestro' },
-      { cmd: 'notion', purpose: 'Notion — pages, databases, blocs (CLI-first, MCP fallback)', install: 'brew install notion-cli && notion auth', who: 'brigitte, bifrost' },
+      { cmd: 'notion', purpose: 'Notion — pages, databases, blocs (CLI-first, MCP fallback)', install: 'brew install notion-cli && notion auth', who: 'brigitte, bifrost, mathieu (61)' },
+      { cmd: 'linear / linear.sh', purpose: 'Linear — issues, projets, cycles (CLI-first via framework/tools/linear.sh + $LINEAR_API_KEY)', install: '$LINEAR_API_KEY + jq · MCP fallback pour opérations complexes', who: 'jean-claude (63), bifrost' },
     ],
   },
   {
@@ -40,7 +41,7 @@ const groups: CliGroup[] = [
     title: 'Extraction web & navigation',
     intro: 'CLI primaires pour lire le web et piloter un navigateur depuis un agent. Règle de routage canonique (depuis 2026-05-14) : <strong>texte d\'une URL</strong> → <code>curl.md</code> · <strong>interaction stateful</strong> → <code>mb</code> · <strong>one-shot visuel / PDF / a11y / auth</strong> → <code>shot-scraper</code> · <strong>scraping parallèle ou serveur CDP</strong> → <code>obscura</code>. <code>WebFetch</code> est remplacé partout.',
     rows: [
-      { cmd: 'curl.md', purpose: 'URL → Markdown (premier réflexe lecture web). Service public gratuit, pas d\'API key, fallback `curl https://curl.md/<url>` sans install', install: 'curl -fsSL https://curl.md/install.sh | bash', who: 'tout agent qui consulte/cite/extrait une URL' },
+      { cmd: 'curl.md', purpose: 'URL → Markdown (premier réflexe lecture web). Service public gratuit, pas d\'API key, fallback `curl https://curl.md/<url>` sans install', install: 'curl -fsSL https://curl.md/install.sh | bash', who: 'tout agent qui consulte/cite/extrait une URL · explicite : frodo (62), benjamin (64), agamotto (17)' },
       { cmd: 'mb', purpose: 'Mini-browser CLI Unix-style — observe→act loop, AX tree (snap), click/fill/type, recording, audit one-shot (palette+typo+contraste+a11y+SEO)', install: 'npm install -g @runablehq/mini-browser && mb-start-chrome', who: 'visual-auditor (03), frontend-qa (02), seo-auditor (32), agamotto (17), frodo (62), vision (05), brique' },
       { cmd: 'shot-scraper', purpose: 'Screenshots, PDF, arbre a11y, auth interactive — one-shot stateless. Remplace `mcp__chrome-devtools__*`', install: 'pip install shot-scraper && shot-scraper install', who: 'visual-auditor (03), seo-auditor (32), agamotto (17)' },
       { cmd: 'obscura', purpose: 'Headless browser Rust (V8 + CDP) — scraping JS-rendered, `--eval`, multi-URL parallèle, serveur CDP (5-10× plus rapide que shot-scraper multi)', install: 'cargo install --git https://github.com/h4ckf0r0day/obscura', who: 'frontend-qa (02), seo-auditor (32), agamotto (17)' },
