@@ -201,7 +201,7 @@ ulk tire parti des features récentes de Claude Code :
 | `effort:` frontmatter | 2.1.111+ | Override le niveau d'effort par sous-agent (`xhigh` opus, `low` haiku) — protège la qualité même si la session est sur un effort plus bas |
 | `opusplan` model alias | 2.1.x | Opus en plan mode, Sonnet en exécution — **non recommandé pour ulk** (Bruce orchestre hors plan mode) |
 
-## Agents (85)
+## Agents (87)
 
 Liste complète par catégorie : **[framework/agents/registry.md](framework/agents/registry.md)**
 

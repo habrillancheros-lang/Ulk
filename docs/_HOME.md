@@ -9,8 +9,8 @@ status: active
 
 # ulk — Documentation Hub
 
-> **Toolkit d'agents IA pour Claude Code** — 80 agents spécialisés.
-> Version 4.1.0 · Mis à jour : 2026-04-25 · Généré par lovecraft (47)
+> **Toolkit d'agents IA pour Claude Code** — 87 agents spécialisés.
+> Version 4.3.0 · Mis à jour : 2026-05-14 · Généré par lovecraft (47)
 
 ---
 

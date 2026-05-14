@@ -5,6 +5,42 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.3.0] - 2026-05-14
+
+### Added
+
+- **Agents #61–64** : Mathieu (61, senior product strategist), Frodo (62, audit générationnel 5 cohortes), Jean-Claude (63, agent support virtuel GitHub/Linear), Benjamin (64, devil's advocate & DD lens)
+- **Application macOS native** (`apps/macos/Ulk/`) — SwiftUI + Swift Package Manager ; CI workflows `macos-app.yml` + `macos-release.yml`
+- **install.sh → wrapper Go** (`install.sh` délègue à `ulk install` ; binaire compilé à la demande ; 75 → 110+ tests Go)
+- **Managed Agents** (`framework/managed-agents/`) — sessions cloud sans machine locale ; 102 `.agent.yaml` générés ; agents portés : ed209, sargeras, 2b3, ci-guard, lovecraft ; `ulk ma <agent> "<prompt>"`
+- **Auto Dream** (`framework/tools/hooks/auto-dream.sh`) — consolidation mémoire REM-style (merge doublons, normalise horodatages, archive obsolètes, reconstruit MOC) ; hook SessionStart ; sandbox scoped-write
+- **curl.md** — adopté en base (required) comme premier réflexe URL→Markdown ; `--with-curl-md` activé par défaut
+- **mb / mini-browser** — adopté en base (required) comme CLI navigateur primaire pour agents ; `--with-mini-browser` activé par défaut ; `mb go/text/shot/snap/fill/click/record/audit`
+- **Obscura** (`--with-obscura`) — headless browser Rust ; scraping JS, multi-URL parallèle, serveur CDP ; 85 ms page load vs ~500 ms Chrome
+- **Shot-scraper** — activé par défaut (`enabledByDefault: true`) ; remplace `mcp__chrome-devtools__*`
+- **caveman-shrink MCP proxy** (`--with-caveman-shrink`) — compresse descriptions MCP tools/list ; −60% cache write (~$10–25/mois)
+- **skill /tech-debt-audit** (`--with-tech-debt-skill`) — audit dette technique file:line, 9 dimensions, `TECH_DEBT_AUDIT.md`
+- **Skill SKILL.md agentskills.io spec** — toutes les skills conformes à la spécification agentskills.io
+- **Context Mode** (`--with-context-mode`) — hook PostToolUse SQLite ; stocke outputs > 2K tokens ; économie −$8 à −$24/mois
+- **Accountability** (`--with-accountability`) — audit trail mutations (Edit/Write/Bash) → `.ulk-reports/accountability.jsonl`
+- **Sentinel** (`--with-sentinel`) — cascade xavier+ed209 pre-push, killbill+ed209 pre-deploy
+- **Bruce Banner Mode** (ULK-258) — triple questionnement pourquoi/risques/impact, vérification livrables 4 critères, activation sur signaux critiques
+
+### Changed
+
+- **install.sh** : de 6 lignes (wrapper Bash pur) à 15 lignes (compilation Go conditionnelle + dispatch commandes)
+- **Agent count** : 80 → 87 agents enregistrés
+- **`framework/cli/`** : factorisation 2.5K Bash → 43 modules Go typés ; `install.sh` 1122 → 7 lignes puis 15 lignes après ajout dispatch
+- **CI** : matrix Go multiplateforme renforcée ; couverture ≥ 90% ; diagnostic verbose ; runner `macos-15` (Xcode 16)
+- **Faru** : mode `coexist` auto-détecté si `docs/backlog/` existe ; config consolidée `.faru`
+
+### Fixed
+
+- CI rouge depuis PR#165 : `with-mini-browser` absent de `registeredCmd()` mock → `TestParseInstallFlagsDefaults` + `TestParseInstallFlagsBoolsPropagate`
+- `ExternalModule.Install()` erreurs outil non fatales — pip échoue → warning + `ToolOutcome{Status:"failed"}`, install continue
+- Sentinel : `SENTINEL_BYPASS=1` ignoré en préfixe inline ; faux positifs hors projets ulk
+- Faru : compatibilité agents — spec alignment + agents wiring
+
 ## [4.2.0] - 2026-04-27
 
 ### Added

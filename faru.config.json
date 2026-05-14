@@ -1,7 +1,0 @@
-{
-  "backlogDir": "./backlog",
-  "port": 3333,
-  "cardCategories": ["feature", "ops", "bug", "docs"],
-  "autoSync": true,
-  "archiveDoneAfterDays": 14
-}

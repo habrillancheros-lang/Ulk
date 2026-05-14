@@ -1,1 +1,8 @@
-{"backlog":"backlog","autoCommit":true,"port":3000}
+{
+  "backlog": "docs/backlog",
+  "autoCommit": true,
+  "port": 3333,
+  "cardCategories": ["feature", "ops", "bug", "docs"],
+  "autoSync": true,
+  "archiveDoneAfterDays": 14
+}

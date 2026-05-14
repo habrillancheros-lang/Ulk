@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ulk** is an AI-assisted development toolkit — a monorepo of 85 specialized AI agents for Claude Code.
+**ulk** is an AI-assisted development toolkit — a monorepo of 87 specialized AI agents for Claude Code.
 
 - **framework/agents/** — Agent definitions (custom commands)
 - **framework/packages/core** — Shared TypeScript library (parser, types, GitHub client)
@@ -12,8 +12,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **framework/schemas/** — JSON Schemas shared between JS/TS packages (todo, spec, project, dashboard, recettage)
 - **site/** — Documentation (GitHub Pages, Astro)
 - **framework/cheatheet/** — Doc generator (Node.js, no dependencies)
-- **install.sh** — Wrapper 6 lignes → `ulk install` (Go CLI, `framework/cli/`)
+- **install.sh** — Wrapper 15 lignes → `ulk install` (Go CLI, `framework/cli/`)
 - **framework/cli/** — CLI Go : installateur, modules typés, bundles CLI, `ulk install-deps`, `ulk check --impact`
+- **apps/macos/Ulk/** — Application macOS native (Swift/SwiftUI, 2 379 lignes)
 
 ## Essential Commands
 
@@ -114,7 +115,7 @@ Skill `/context-mode` (installée avec `--with-context-mode`) : `query <id>` · 
 Orchestrators pass `CONTEXTE PROJET:` blocks to sub-agents (saves 3-10K tokens/agent).
 
 State files (format Obsidian canonique depuis 2026-04-29 — voir `framework/agents/_shared/obsidian-doc-protocol.md`) :
-- `docs/spec.md` — spec narrative (frontmatter Obsidian + wikilinks + callouts)
+- `docs/07-spec/spec.md` — spec narrative (frontmatter Obsidian + wikilinks + callouts)
 - `docs/spec.base` — vue agrégée Obsidian Base (filtres + formules + groupBy)
 - `docs/todo.md` — board kanban format plugin Obsidian Kanban (mgmeyers/obsidian-kanban) : `kanban-plugin: board` + `## Colonne` + `- [ ]` carte
 - `docs/design.md` — **mémoire graphique racine, source de vérité unique du design** (frontmatter Obsidian + tokens + wikilinks vers cartes). Voir section *Design Source of Truth* ci-dessous.
@@ -228,7 +229,7 @@ Frontmatter étendu permettant à chaque agent de **déclarer son budget de cont
 context_budget: 12000
 loads_skills: skill1, skill2
 loads_mcps: github, linear
-loads_files: docs/spec.md, docs/todo.md
+loads_files: docs/07-spec/spec.md, docs/todo.md
 mcp_cap_strategy: truncate | summarize | paginate | none
 mcp_cap_threshold: 4000
 ```
@@ -340,7 +341,7 @@ Référence complète : `framework/agents/_shared/obsidian-doc-protocol.md`
 - `defuddle` — extraction Markdown propre depuis le web (token optimization)
 
 Format canonique de la doc projet :
-- `docs/spec.md` → frontmatter + wikilinks + callouts (skill `obsidian-markdown`)
+- `docs/07-spec/spec.md` → frontmatter + wikilinks + callouts (skill `obsidian-markdown`)
 - `docs/spec.base` → Base Obsidian agrégée (skill `obsidian-bases`)
 - `docs/todo.md` → format plugin Obsidian Kanban (mgmeyers/obsidian-kanban) : `kanban-plugin: board` en frontmatter, colonnes = `## H2`, cartes = `- [ ]`
 

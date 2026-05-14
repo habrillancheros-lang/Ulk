@@ -50,7 +50,15 @@ func (m *ExternalModule) Install(ctx *Context) error {
 
 	cmd := exec.Command(m.runCmd[0], m.runCmd[1:]...)
 	if out, err := cmd.CombinedOutput(); err != nil {
-		return fmt.Errorf("%s: %w\n%s", m.label, err, string(out))
+		detail := strings.TrimSpace(string(out))
+		ctx.Result.Tools = append(ctx.Result.Tools, ToolOutcome{
+			Bundle: "external",
+			Tool:   m.label,
+			Status: "failed",
+			Detail: detail,
+		})
+		ctx.progress(m.label, "⚠ installation échouée (non bloquant)")
+		return nil
 	}
 	ctx.progress(m.label, "installé")
 	return nil
