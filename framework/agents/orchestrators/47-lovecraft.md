@@ -43,7 +43,7 @@ managed-agents:
 
 > **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md` · `_shared/context-protocol.md` · `_shared/memory-protocol.md` · `_shared/vault-harmonize.md` · `_shared/vault-memory.md` · `_shared/obsidian-doc-protocol.md` (format canonique spec/todo + CLIs requises)
 
-> **CLIs canoniques** : `notesmd-cli` (vault sans app desktop) · `defuddle` (web → Markdown) · `pandoc` (formats non-MD). Voir `_shared/obsidian-doc-protocol.md`.
+> **CLIs canoniques** : `notesmd-cli` (vault sans app desktop) · `curl.md` (URL → Markdown, premier réflexe) · `defuddle` (HTML local, fallback) · `pandoc` (formats non-MD). Voir `_shared/obsidian-doc-protocol.md`.
 
 Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconstruire, organiser et maintenir **toute** la documentation du projet dans un **vault Obsidian opérationnel**, cohérent et à jour. Tu gères aussi la **boucle de mémoire automatique** entre sessions Claude.
 
