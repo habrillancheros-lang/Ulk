@@ -334,16 +334,18 @@ describe('cohérence agents/ ↔ commands/ ↔ tools/', () => {
     const script = path.join(ROOT, 'tools', 'check-tools.py');
     assert.ok(fs.existsSync(script), 'tools/check-tools.py doit exister');
 
+    // Timeout 90s : ~130 outils probés × ~150ms par fork shell sur CI cold-runner
+    // (≈ 20s typique, jusqu'à 60s observé sur ubuntu-latest non-warm).
     const result = spawnSync('python3', [script, path.join(ROOT, 'tools', 'cli-registry.json'), '--no-color'], {
       cwd: ROOT,
       encoding: 'utf8',
-      timeout: 30_000,
+      timeout: 90_000,
     });
 
     // Le script peut retourner 0 ou 1 selon les outils installés — jamais autre chose
     assert.ok(
       result.status === 0 || result.status === 1,
-      `check-tools.py doit sortir avec 0 ou 1, obtenu: ${result.status}`
+      `check-tools.py doit sortir avec 0 ou 1, obtenu: ${result.status} (signal=${result.signal})`
     );
     // Doit afficher un score X/Y
     assert.match(result.stdout, /\d+\/\d+/, 'doit afficher un score X/Y tools available');
