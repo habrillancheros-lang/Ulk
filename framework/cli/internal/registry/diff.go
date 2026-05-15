@@ -37,6 +37,7 @@ var Buckets = []BucketDef{
 	{Key: "skills/logo-generator", Module: "logo-generator", Path: "framework/community-skills/logo-generator"},
 	{Key: "skills/symbols", Module: "symbols", Path: "framework/community-skills/symbols"},
 	{Key: "skills/architecture-diagram", Module: "architecture-diagram", Path: "framework/community-skills/architecture-diagram"},
+	{Key: "skills/web-design-guidelines", Module: "web-design-guidelines", Path: "framework/community-skills/web-design-guidelines"},
 }
 
 // ComputeChecksums hashes each active bucket in sourceDir.

@@ -285,6 +285,15 @@ Règles strictes : `file:line` cité pour **chaque** finding · pas de rewrites 
 Coexistence : sargeras (45) reste l'audit 10 axes scoré et verdict production-ready (`docs/audits/sargeras-*.md`) · ed209 (52) reste l'audit OWASP sécurité · `/tech-debt-audit` produit `TECH_DEBT_AUDIT.md` à la racine, focus dette + cité, mode repeat-run pour suivi temporel.
 Source : `framework/community-skills/tech-debt-audit/` (ksimback, MIT — github.com/ksimback/tech-debt-skill).
 
+## Skill /web-design-guidelines (opt-in — UI code review)
+
+Review code UI contre les **Vercel Web Interface Guidelines** (a11y, focus states, semantics, performance, copy). La skill fetch les règles **live** depuis `https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md` à chaque run (via `curl.md`, fallback `defuddle` puis `WebFetch` per politique ulk). Installée via `./install.sh --with-web-design-skill` dans `~/.claude/skills/web-design-guidelines/`.
+
+Invocation : `/web-design-guidelines <file-or-pattern>` (ex: `src/components/**/*.tsx`) — output terse `file:line:rule`.
+
+Coexistence : visual-auditor (03) audit visuel (screenshots / regressions via `mb` ou `shot-scraper`) · frontend-qa (02) audit fonctionnel/perf · seo-auditor (32) SEO · agathe (60) DA garante du design system · stark (58) génération design upstream. `/web-design-guidelines` se concentre sur la lecture **code-level** (Tailwind classes, ARIA, semantic HTML) — passe rapide avant de déléguer aux agents pour le visuel/perf/system.
+Source : `framework/community-skills/web-design-guidelines/` (vercel-labs, MIT — github.com/vercel-labs/agent-skills).
+
 ## caveman-shrink MCP proxy (opt-in — cache write)
 
 Proxy stdio (npm `caveman-shrink`, MIT, JuliusBrussee) qui s'intercale entre Claude Code et chaque serveur MCP, et compresse les `description` de `tools/list` / `prompts/list` / `resources/list`. Cible le poste budget **cache write (44%, ~$153/mois)** — gain estimé **-60%** sur les descriptions MCP, soit **-3 à -7%** du budget total ($10–25/mois).

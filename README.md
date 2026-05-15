@@ -37,6 +37,7 @@ Ou depuis le dépôt cloné :
 ./install.sh --with-cwb-app-icon             # + AppIcon natif iOS/macOS (SnapAI, OpenAI key)
 ./install.sh --with-caveman-skill            # + /caveman-compress (compression CLAUDE.md, -46%)
 ./install.sh --with-caveman-output-skill     # + /caveman output mode (-79% tokens rapports agents)
+./install.sh --with-web-design-skill         # + /web-design-guidelines (vercel-labs, MIT — review UI a11y/focus/semantics)
 ./install.sh --with-kami-skill               # + kami (documents pro IA — One-Pager, Letter, Slides…)
 ./install.sh --without-obsidian-skills       # opt-out 5 skills kepano (bundlées par défaut)
 

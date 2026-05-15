@@ -36,6 +36,7 @@ type installFlags struct {
 	withTechDebt        bool
 	withCavemanShrink   bool
 	withLogoGenerator   bool
+	withWebDesign       bool
 	withAccountability  bool
 	withContextMode     bool
 	withRefusalScope    bool
@@ -97,6 +98,7 @@ func init() {
 	f.Bool("with-tech-debt-skill", false, "Install /tech-debt-audit skill (ksimback, MIT) — file-cited tech debt audit → TECH_DEBT_AUDIT.md")
 	f.Bool("with-caveman-shrink", false, "Install caveman-shrink MCP proxy (-60% cache write on tools/list descriptions)")
 	f.Bool("with-logo-generator-skill", false, "Install logo generator skill (requires GEMINI_API_KEY)")
+	f.Bool("with-web-design-skill", false, "Install /web-design-guidelines skill (vercel-labs, MIT) — UI code review against Web Interface Guidelines")
 	f.Bool("with-accountability", false, "Install accountability audit trail hook")
 	f.Bool("with-context-mode", false, "Install context-mode SQLite hook (saves -$8 to -$24/month)")
 	f.Bool("with-refusal-scope", false, "Install refusal-scope PreToolUse enforcer hook")
@@ -311,6 +313,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-tech-debt-skill", &flags.withTechDebt)
 	boolFlag("with-caveman-shrink", &flags.withCavemanShrink)
 	boolFlag("with-logo-generator-skill", &flags.withLogoGenerator)
+	boolFlag("with-web-design-skill", &flags.withWebDesign)
 	boolFlag("with-accountability", &flags.withAccountability)
 	boolFlag("with-context-mode", &flags.withContextMode)
 	boolFlag("with-refusal-scope", &flags.withRefusalScope)
@@ -371,6 +374,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("tech-debt-audit", flags.withTechDebt)
 	set("caveman-shrink", flags.withCavemanShrink)
 	set("logo-generator", flags.withLogoGenerator)
+	set("web-design-guidelines", flags.withWebDesign)
 	set("accountability", flags.withAccountability)
 	set("context-mode", flags.withContextMode)
 	set("refusal-scope", flags.withRefusalScope)
