@@ -162,6 +162,11 @@ var All = []Installable{
 		communitySubdir: "logo-generator",
 		skillPrefix:     "logo-generator",
 	},
+	&SkillModule{
+		base:            base{key: "web-design-guidelines", flag: "--with-web-design-skill", label: "web-design-guidelines", description: "/web-design-guidelines (vercel-labs, MIT) — review UI code (a11y, focus, semantics) contre les Vercel Web Interface Guidelines", removeGlobs: []string{"skills/web-design-guidelines"}, category: "skills-opt"},
+		communitySubdir: "web-design-guidelines",
+		skillPrefix:     "web-design-guidelines",
+	},
 
 	// --- External tools ---
 	&ExternalModule{

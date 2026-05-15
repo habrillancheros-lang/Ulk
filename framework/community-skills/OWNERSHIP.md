@@ -132,6 +132,16 @@ Quand le trigger se produit, ouvrir une issue GitHub ulk et assigner le responsa
 | Trigger | Mise à jour upstream du SKILL.md · Évolutions Claude Code Skills standard · Nouveaux outils stack-specific (knip, ruff, cargo-machete, govulncheck…) |
 | Fréquence estimée | ~1-2x/an · Skill simple (un seul SKILL.md), peu de surface de drift |
 
+### Web Design Guidelines (1 skill)
+| Champ | Valeur |
+|-------|--------|
+| Dossier | `community-skills/web-design-guidelines/` |
+| Source | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) · règles fetched depuis [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) |
+| Licence | MIT |
+| Responsable | **@izo** (mainteneur ulk) |
+| Trigger | Mise à jour upstream du SKILL.md · Évolutions de `command.md` côté `web-interface-guidelines` (rules a11y/focus/copy) |
+| Fréquence estimée | ~2-4x/an · Le SKILL.md est mince (~40 lignes) ; la vraie surface évolutive est l'URL `command.md` chargée à chaque run |
+
 ---
 
 ## Process de mise à jour
