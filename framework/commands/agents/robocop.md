@@ -12,6 +12,7 @@ extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
   - _shared/worktree-protocol.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Robocop - Error Hunter & Fixer

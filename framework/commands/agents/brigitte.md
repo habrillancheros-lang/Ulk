@@ -16,6 +16,7 @@ extends:
   - _shared/update-protocol.md
   - _shared/cli-tools-protocol.md
   - _shared/notion-protocol.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Agent Brigitte

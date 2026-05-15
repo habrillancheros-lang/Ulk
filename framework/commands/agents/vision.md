@@ -16,6 +16,7 @@ extends:
   - _shared/auditor-base.md
   - _shared/simplify-principles.md
   - _shared/worktree-protocol.md
+  - _shared/obsidian-doc-protocol.md
 refuses:
   - "bash:git push*"
   - "bash:rm -rf*"

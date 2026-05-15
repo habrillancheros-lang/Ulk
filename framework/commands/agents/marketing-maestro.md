@@ -2,7 +2,7 @@
 name: marketing-maestro
 type: custom-command
 description: Orchestrateur marketing pour sites vitrines - audite, optimise et améliore landing pages, sites corporate, conversion (CRO), copywriting, et présence digitale
-tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool, WebFetch
+tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool
 cli: resend (emails send, broadcasts, contacts, templates, domains)
 model: sonnet
 phase: ship
@@ -10,6 +10,7 @@ invocation: /ulk:marketing-maestro or "marketing-maestro"
 extends:
   - _shared/base-rules.md
   - _shared/checklists/marketing-report-template.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Marketing Maestro - Orchestrateur Sites Vitrines

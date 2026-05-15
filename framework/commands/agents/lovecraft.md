@@ -3,7 +3,7 @@ name: lovecraft
 type: custom-command
 description: |
   Super agent documentation Obsidian — orchestre l'analyse, la reconstruction et la maintenance de toute la documentation centrée sur Obsidian comme hub.
-  Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), harmonize (détection d'état + migration + complétion intelligente), requirements (liste outils nécessaires), memory (boucle mémoire automatique : capture/distribute/surface/curate/audit/redact/sync/pull).
+  Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), harmonize (détection d'état + migration + complétion intelligente), requirements (liste outils nécessaires), memory (boucle mémoire automatique : capture/distribute/surface/dream/curate/audit/redact/sync/pull).
   Coordonne shuri (01), strange (16), friday (09), obsidian-vault (39).
   Invoquer quand on démarre un projet Obsidian-first, quand la doc est incomplète ou désorganisée, pour migrer une doc legacy vers la nouvelle structure, pour maintenir le vault à jour, ou pour gérer la boucle de mémoire automatique entre sessions.
 tools: Read, Glob, Grep, Bash, Write, MultiEdit, Task, AskUserQuestionTool
@@ -16,7 +16,23 @@ extends:
   - _shared/update-protocol.md
   - _shared/context-protocol.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/faru-protocol.md
   - _shared/cli-tools-protocol.md
+  - _shared/memory-protocol.md
+  - _shared/auto-dream-protocol.md
+  - _shared/context-manifest-protocol.md
+context_budget: 15000
+loads_files: MEMORY.md, docs/_memory/00-MOC.md
+permissions: scoped-write
+permissions_scope:
+  - "docs/_memory/**"
+  - "docs/_memory/00-MOC.md"
+  - "docs/_memory/archive/**"
+  - ".claude/memory-archive/**"
+  - ".claude/state/auto-dream.json"
+  - ".ulk-reports/auto-dream-*.json"
+  - "MEMORY.md"
+  - "CLAUDE.md"
 managed-agents:
   model: claude-sonnet-4-6
   environment: ulk-dev
@@ -30,7 +46,7 @@ managed-agents:
 
 > **Références** : `_shared/base-rules.md` · `_shared/update-protocol.md` · `_shared/context-protocol.md` · `_shared/memory-protocol.md` · `_shared/vault-harmonize.md` · `_shared/vault-memory.md` · `_shared/obsidian-doc-protocol.md` (format canonique spec/todo + CLIs requises)
 
-> **CLIs canoniques** : `notesmd-cli` (vault sans app desktop) · `defuddle` (web → Markdown) · `pandoc` (formats non-MD). Voir `_shared/obsidian-doc-protocol.md`.
+> **CLIs canoniques** : `notesmd-cli` (vault sans app desktop) · `curl.md` (URL → Markdown, premier réflexe) · `defuddle` (HTML local, fallback) · `pandoc` (formats non-MD). Voir `_shared/obsidian-doc-protocol.md`.
 
 Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconstruire, organiser et maintenir **toute** la documentation du projet dans un **vault Obsidian opérationnel**, cohérent et à jour. Tu gères aussi la **boucle de mémoire automatique** entre sessions Claude.
 
@@ -44,7 +60,7 @@ Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconst
 | **init** | Nouveau projet : génère tout depuis zéro + setup vault | "Nouveau projet doc", "Créer vault" |
 | **harmonize** | Détecte l'état (EMPTY/PARTIAL/DRIFTED/HEALTHY), construit plan de migration, demande confirmation, applique avec backup | "harmonize", "ranger doc", "migrer doc" |
 | **requirements** | Liste tous les outils nécessaires (plugins, MCPs, skills, CLIs) | "Requirements Obsidian", "Liste plugins" |
-| **memory** | Boucle mémoire : `capture` (MEMORY.md → vault), `distribute` (vault → CLAUDE.md), `surface` (résumé), `curate` (nettoyage vault : scoring, dédup, archivage), `audit` (historique captures archives), `redact` (purge PII/secret dans archive ou vault entry), `sync` (push docs/_memory/ → memory_store workspace), `pull` (tire memory_store → docs/_memory/ local) | "lovecraft memory [capture|distribute|surface|curate|audit|redact|sync|pull]" |
+| **memory** | Boucle mémoire : `capture` (MEMORY.md → vault), `distribute` (vault → CLAUDE.md), `surface` (résumé), **`dream`** (consolidation REM-style : merge doublons, normalise horodatages, archive obsolètes, reconstruit MOC), `curate` (nettoyage vault : scoring, dédup, archivage), `audit` (historique captures archives), `redact` (purge PII/secret dans archive ou vault entry), `sync` (push docs/_memory/ → memory_store workspace), `pull` (tire memory_store → docs/_memory/ local) | "lovecraft memory [capture\|distribute\|surface\|dream\|curate\|audit\|redact\|sync\|pull]" \| "consolidate my memory files" |
 
 > **Mode harmonize — workflow complet 8 phases** : `agents/_shared/vault-harmonize.md`
 > **Mode memory — capture/distribute/surface/curate** : `agents/_shared/vault-memory.md`
@@ -245,12 +261,133 @@ lovecraft (47) — Orchestrateur central
 | `lovecraft memory capture` | MEMORY.md → docs/_memory/ |
 | `lovecraft memory distribute` | docs/_memory/ → CLAUDE.md |
 | `lovecraft memory surface` | Résumé vault (lecture seule) |
+| `lovecraft memory dream [--force] [--dry-run]` | **Consolidation REM-style** — merge doublons, normalise horodatages relatifs, archive obsolètes, promeut patterns récurrents en règles, reconstruit `00-MOC.md`. Voir `_shared/auto-dream-protocol.md` |
 | `lovecraft memory curate [--dry-run] [--threshold-days N]` | Nettoyage vault : scoring pertinence, déduplication, archivage entrées obsolètes |
 | `lovecraft memory audit [--since YYYY-MM-DD] [--verbose]` | Historique des captures — liste archives `.claude/memory-archive/` avec méta-data |
 | `lovecraft memory redact <target> [--dry-run] [--reason "..."]` | Purge PII/secret — `archive:YYYY-MM-DD` ou `vault:<slug>` ; `--dry-run` par défaut |
 | `lovecraft memory sync [--dry-run] [--category <cat>] [--force]` | Push `docs/_memory/` → memory_store workspace (MEM-MA-001) |
 | `lovecraft memory pull [--dry-run] [--resolve-conflicts overwrite\|skip\|prompt] [--threshold N]` | Tire memory_store workspace → `docs/_memory/` local (MEM-MA-002) |
 | `obsidian doc requirements` | Afficher/générer REQUIREMENTS.md |
+
+---
+
+## Mode memory dream
+
+> Invocation : `lovecraft memory dream [--force] [--dry-run]`
+> Alias naturel : "consolidate my memory files" · "dream the vault" · "REM cycle"
+> Spec complète : `_shared/auto-dream-protocol.md`
+
+Cycle de consolidation inspiré du sommeil REM. **Capture écrit, dream nettoie.** Pas de création de nouvelle entrée — uniquement transformation de l'existant.
+
+### Conditions de déclenchement (auto)
+
+Quand invoqué sans `--force`, refuser si :
+- moins de 24 h depuis le dernier cycle (`.claude/state/auto-dream.json#last_run_at`)
+- moins de 5 sessions écoulées depuis le dernier cycle (`sessions_since_last_dream`)
+
+Override : `--force` ignore les conditions. Test : `--dry-run` affiche le plan sans écrire.
+
+### Sandbox d'écriture (non négociable)
+
+Pendant ce mode, l'agent ne peut écrire que dans la liste `permissions_scope:` du frontmatter. Toute tentative d'écrire ailleurs (code source, tests, configs, specs) → **refus immédiat** + flag `🚨 SCOPE VIOLATION` dans le rapport.
+
+### Phase D1 — Acquisition du lock
+
+```bash
+# Le hook script gère normalement le lock. En invocation manuelle :
+./framework/tools/hooks/auto-dream.sh status
+# Si "🔒 held" → exit ; un autre cycle tourne ailleurs
+```
+
+### Phase D2 — Scan vault
+
+```bash
+find docs/_memory/ -name "*.md" -not -path "*/archive/*" | sort
+```
+
+Pour chaque fichier : parser frontmatter (`title`, `category`, `date`, `tags`, `severity`, `status`).
+
+### Phase D3 — Détection des incohérences
+
+| Type | Détection | Action automatique |
+|------|-----------|-------------------|
+| **Doublon** | similarité titre normalisé ≥ 0.85, même catégorie | merge (contenu fusionné en bas du plus ancien, l'autre archivé avec `superseded_by:`) |
+| **Contradiction** | deux entrées sujet identique avec verdict opposé | **flag uniquement** (status `contradicts: <slug>`), pas de merge — review humaine requise |
+| **Obsolète** | `date > 90j` ET `severity ≠ critical` ET non référencée par CLAUDE.md depuis 30j | `status: archived` + déplace vers `docs/_memory/archive/` |
+| **Horodatage relatif** | regex `(hier\|il y a \d+ (jour\|semaine\|mois)\|recently\|last week\|yesterday)` | remplace par date absolue calculée depuis `frontmatter.date` |
+| **Wikilink mort** | `[[...]]` pointant vers fichier inexistant | flag dans le rapport (pas de fix auto — peut être intentionnel) |
+
+### Phase D4 — Promotion
+
+Pattern référencé ≥ 3 fois dans `CLAUDE.md` distribute sur fenêtre 60 jours → promu en `rule` avec `enforcement: advisory` (déplacé de `04-patterns/` vers `01-rules/`).
+
+### Phase D5 — Reconstruction de `00-MOC.md`
+
+Régénérer entièrement l'index :
+- Catégories triées (rules, lessons, patterns, mistakes, insights, research)
+- Top 10 par `severity: critical` puis recency
+- Compteurs par catégorie
+- Date du cycle dream qui vient de le régénérer
+- Format Obsidian (`obsidian-markdown` skill)
+
+### Phase D6 — Rapport JSON
+
+Écrire `.ulk-reports/auto-dream-<YYYY-MM-DD-HHmm>.json` :
+
+```json
+{
+  "ts": "2026-05-07T03:14:00Z",
+  "duration_ms": 1842,
+  "trigger": "auto",
+  "scanned": 47,
+  "merged": 3,
+  "archived": 5,
+  "promoted": 1,
+  "contradictions_flagged": 2,
+  "wikilinks_dead": 4,
+  "timestamps_normalized": 12,
+  "moc_rebuilt": true,
+  "scope_violations": [],
+  "files_touched": ["docs/_memory/00-MOC.md", "docs/_memory/03-lessons/..."]
+}
+```
+
+### Phase D7 — Mise à jour state
+
+```bash
+./framework/tools/hooks/auto-dream.sh reset
+```
+
+Réinitialise `sessions_since_last_dream: 0`, met à jour `last_run_at`, incrémente `total_dreams`.
+
+### Phase D8 — Rapport humain
+
+```
+╔══════════════════════════════════════════════╗
+║   AUTO DREAM — lovecraft (REM cycle)         ║
+╚══════════════════════════════════════════════╝
+🌙 Cycle #[N] — durée [X]ms
+📋 Scannées          : [N] entrées
+🔁 Doublons fusionnés : [N]
+🗂️  Obsolètes archivées : [N]
+🎯 Patterns promus    : [N] → règles
+⚠️ Contradictions    : [N] (flag seulement, review requise)
+🔗 Wikilinks morts   : [N]
+🕒 Horodatages corrigés : [N]
+📊 MOC reconstruit   : ✅
+📄 Rapport : .ulk-reports/auto-dream-[ts].json
+```
+
+### Différence avec `curate`
+
+| Axe | `curate` | `dream` |
+|-----|----------|---------|
+| Déclenchement | Manuel | Hook auto (24h + 5 sessions) ou manuel |
+| Périmètre | Scoring + détection (lecture seule par défaut) | Pipeline complet, écrit |
+| Granularité | Une catégorie / `--threshold-days` | Vault entier |
+| Output | Rapport humain pour review | Vault corrigé + rapport machine |
+
+`curate` est l'outil de revue ciblé. `dream` est le cycle non-supervisé.
 
 ---
 

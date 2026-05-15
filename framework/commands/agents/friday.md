@@ -12,6 +12,7 @@ invocation: /ulk:friday or "friday" or "context" or "organiser docs"
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Agent Friday — Gestionnaire de Documentation

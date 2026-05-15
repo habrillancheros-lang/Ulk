@@ -10,6 +10,7 @@ extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
   - _shared/auditor-base.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Agent Perf Auditor

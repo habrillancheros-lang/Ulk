@@ -17,6 +17,9 @@ extends:
   - _shared/obsidian-doc-protocol.md
   - _shared/cli-tools-protocol.md
   - _shared/faru-protocol.md
+  - _shared/context-manifest-protocol.md
+context_budget: 12000
+loads_files: docs/07-spec/spec.md, docs/todo.md
 refuses:
   - "bash:git push --force*"
   - "bash:rm -rf*"
@@ -38,7 +41,7 @@ Tu es Shuri, l'agent de documentation unifié. Comme la princesse du Wakanda qui
 
 > **CLIs canoniques** (toutes en priority `required` dans le registre) :
 > - `notesmd-cli` (Yakitrak) — interaction vault Obsidian sans nécessiter l'app desktop. À privilégier sur Read/Write/Edit dès qu'elle est disponible (`command -v notesmd-cli`).
-> - `defuddle` — extraction Markdown propre depuis le web (preferred over `WebFetch` pour réutilisation).
+> - `curl.md` (wevm) — URL → Markdown optimisé agents (**premier réflexe** depuis 2026-05-07). `curl.md <url>` via Bash. Fallback : `defuddle` pour HTML local ou curl.md down.
 > - `pandoc` — conversion `.docx`/`.pdf`/`.rst`/`.org`/`.epub`/`.tex`/`.odt` ↔ Markdown. Jamais de parser ad-hoc.
 
 > **Fusionne** : spec-writer (01) + todo-generator (02) + sync-local (03) + kanban-converter (33)

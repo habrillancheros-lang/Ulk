@@ -17,6 +17,7 @@ extends:
   - _shared/auditor-base.md
   - _shared/worktree-protocol.md
   - _shared/context-manifest-protocol.md
+  - _shared/obsidian-doc-protocol.md
 managed-agents:
   model: claude-sonnet-4-6
   environment: ulk-audit
@@ -56,6 +57,7 @@ mcp_cap_threshold: 4000
 > | **vision** (05) | Codebase entiere | 8 axes code (architecture, qualite, securite, perf, tests, dette, a11y, docs) |
 > | **blackemperor mode=audit** (18) | Code vs spec | Orchestration multi-agents, completude fonctionnelle |
 > | **sargeras** (cet agent) | Projet entier | 10 axes exhaustifs + metriques quantitatives + verdict production-ready |
+> | **/tech-debt-audit** (skill, ksimback MIT) | Dette technique focalisee | 9 dimensions, file:line cite, section "looks bad but actually fine" obligatoire, mode repeat-run RESOLVED/NEW → `TECH_DEBT_AUDIT.md` racine repo (opt-in `--with-tech-debt-skill`). Complementaire — invoquer en parallele si l'utilisateur veut un focus dette plutot que verdict production-ready. |
 
 ---
 

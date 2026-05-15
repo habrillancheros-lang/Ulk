@@ -12,6 +12,7 @@ extends:
   - _shared/context-hygiene-protocol.md
   - _shared/memory-protocol.md
   - _shared/token-optimizers-protocol.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Gandalf - Context Guardian
@@ -597,7 +598,10 @@ test -d "$HOME/.claude/skills/context-mode" && echo "skill:yes" || echo "skill:n
 # RTK proxy disponible
 command -v rtk >/dev/null 2>&1 && rtk --version 2>/dev/null | head -1 || echo "rtk:absent"
 
-# defuddle disponible
+# curl.md disponible (required depuis 2026-05-07 — premier réflexe URL→Markdown)
+command -v curl.md >/dev/null 2>&1 && echo "curl-md:yes" || echo "curl-md:no"
+
+# defuddle disponible (fallback HTML local)
 command -v defuddle >/dev/null 2>&1 && echo "defuddle:yes" || echo "defuddle:no"
 
 # Apfel ou Ollama (LLM local — délégation micro-tâches)
@@ -616,7 +620,8 @@ test -d framework/tools/mcp-cache && echo "mcp-cache:yes" || echo "mcp-cache:pen
 | `hook:yes ET DB > 100 entrées sans purge` | 📝 Info | "DB Context Mode contient N entrées — proposer `/context-mode purge --older-than 30d`." |
 | `hook:no ET projet ulk` | ⚠️ Warning | "Context Mode non installé — gain estimé -$8 à -$24/mois manqué. Activer : `./install.sh --with-context-mode`." |
 | `rtk:absent` | ⚠️ Warning | "RTK absent — outputs verbeux non compressés. Install : `brew install rtk`." |
-| `defuddle:no` | ⚠️ Warning | "defuddle absent — `WebFetch` brut consomme inutilement. Install : `npm i -g defuddle`." |
+| `curl-md:no` | ⚠️ Warning | "curl.md absent — premier réflexe URL→Markdown manquant. Install : `curl -fsSL https://curl.md/install.sh \| bash`." |
+| `defuddle:no` | 📝 Info | "defuddle absent — fallback HTML local indisponible. Install : `npm i -g defuddle`." |
 | `apfel:no ET ollama:no` | 📝 Info | "Aucun LLM local — micro-tâches (commit msg, classification) tournent sur Claude. Optionnel mais $0 gratuit avec apfel/ollama." |
 | `mcp-cache:pending` | 📝 Info | "MCP cache wrapper pas encore livré (INTG-003 — bloqué par SPIKE-002)." |
 | Tout OK | ✅ | "Token optimizers : tous actifs." |

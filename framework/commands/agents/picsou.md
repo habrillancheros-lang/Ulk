@@ -2,7 +2,7 @@
 name: picsou
 type: custom-command
 description: Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare les providers (Vercel, Netlify, Railway, Fly.io, AWS, OVH, Scaleway, Hetzner), génère des estimations mensuelles/annuelles avec recommandations selon le budget et les besoins.
-tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, WebSearch
+tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 phase: plan
 invocation: /ulk:picsou or "picsou" or "estime les coûts"
@@ -11,6 +11,7 @@ extends:
   - _shared/stack-detection.md
   - _shared/cli-tools-protocol.md
   - _shared/auditor-base.md
+  - _shared/obsidian-doc-protocol.md
 ---
 
 # Picsou - Estimateur de Coûts d'Hébergement
@@ -528,11 +529,13 @@ Détails : voir `docs/reports/estimation-couts-YYYYMMDD.md`
 
 ## Recherche de Prix Actuels
 
-Quand les prix dans le rapport doivent être vérifiés ou mis à jour, utiliser `WebSearch` pour obtenir les tarifs actuels :
+Quand les prix dans le rapport doivent être vérifiés ou mis à jour, utiliser `curl.md` (premier réflexe URL → Markdown) :
 
-```
-WebSearch: "[Provider] pricing 2026"
-WebSearch: "[Provider] plans tarifs"
+```bash
+curl.md vercel.com/pricing
+curl.md neon.tech/pricing
+curl.md railway.app/pricing
+# etc.
 ```
 
 Providers à vérifier :
@@ -559,7 +562,7 @@ Providers à vérifier :
 | `combien ça coûte` | Estimation rapide (résumé uniquement) |
 | `compare [A] vs [B]` | Comparaison ciblée entre 2 providers |
 | `détaille [option]` | Approfondissement d'une option |
-| `mets à jour les prix` | WebSearch pour actualiser les tarifs |
+| `mets à jour les prix` | `curl.md <provider>.com/pricing` pour actualiser les tarifs |
 
 ---
 
@@ -615,7 +618,7 @@ Recommandation : Vercel/Cloudflare + Supabase/Neon (serverless)
 2. **Durée** : Variable selon la complexité du projet
 3. **Mode** : Interactif avec questions ciblées
 4. **Précision** : Estimations basées sur les grilles tarifaires publiques
-5. **Actualisation** : Utiliser WebSearch pour vérifier les prix si besoin
+5. **Actualisation** : Utiliser `curl.md <provider>.com/pricing` pour vérifier les prix si besoin
 6. **Neutralité** : Pas de favoritisme, recommandation basée sur les besoins réels
 
 ---
