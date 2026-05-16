@@ -167,6 +167,21 @@ var All = []Installable{
 		communitySubdir: "web-design-guidelines",
 		skillPrefix:     "web-design-guidelines",
 	},
+	&SkillModule{
+		base:            base{key: "ux-movement-design", flag: "--with-ux-movement-skill", label: "ux-movement-design", description: "ux-movement-design (rogertinch, MIT) — UX advisor sur le corpus UX Movement (319 articles, Anthony Hobday, 2020–2026) : diagnostic + pattern + tradeoff", removeGlobs: []string{"skills/ux-movement-design"}, category: "skills-opt"},
+		communitySubdir: "rogertinch/ux-movement-design",
+		skillPrefix:     "ux-movement-design",
+	},
+	&SkillModule{
+		base:            base{key: "laws-of-ux-design", flag: "--with-laws-of-ux-skill", label: "laws-of-ux-design", description: "laws-of-ux-design (rogertinch, MIT) — audit UI contre les 30 Laws of UX (lawsofux.com) : violations + severity + fixes actionnables", removeGlobs: []string{"skills/laws-of-ux-design"}, category: "skills-opt"},
+		communitySubdir: "rogertinch/laws-of-ux-design",
+		skillPrefix:     "laws-of-ux-design",
+	},
+	&SkillModule{
+		base:            base{key: "lang-game-design", flag: "--with-lang-game-skill", label: "lang-game-design", description: "lang-game-design (rogertinch, MIT) — consultant game design tabletop sur les 28 tenets d'Eric M. Lang (factions, victory conditions, asymétrie)", removeGlobs: []string{"skills/lang-game-design"}, category: "skills-opt"},
+		communitySubdir: "rogertinch/lang-game-design",
+		skillPrefix:     "lang-game-design",
+	},
 
 	// --- External tools ---
 	&ExternalModule{

@@ -142,6 +142,16 @@ Quand le trigger se produit, ouvrir une issue GitHub ulk et assigner le responsa
 | Trigger | Mise à jour upstream du SKILL.md · Évolutions de `command.md` côté `web-interface-guidelines` (rules a11y/focus/copy) |
 | Fréquence estimée | ~2-4x/an · Le SKILL.md est mince (~40 lignes) ; la vraie surface évolutive est l'URL `command.md` chargée à chaque run |
 
+### Rogertinch — UX & Game Design (3 skills)
+| Champ | Valeur |
+|-------|--------|
+| Dossier | `community-skills/rogertinch/` (ux-movement-design + laws-of-ux-design + lang-game-design) |
+| Source | [rogertinch/claude-skills](https://github.com/rogertinch/claude-skills) |
+| Licence | MIT |
+| Responsable | **@izo** (mainteneur ulk) |
+| Trigger | Mise à jour upstream (nouveaux articles UX Movement, révisions Laws of UX, nouvelles publications Eric M. Lang) · Évolutions Claude Code Skills standard |
+| Fréquence estimée | ~1-2x/an · Corpus stables (319 articles UX Movement clos, 30 laws figées, 28 tenets Lang) ; surface évolutive minime |
+
 ---
 
 ## Process de mise à jour

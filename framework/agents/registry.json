@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-14",
+  "generated": "2026-05-16",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 87,
@@ -24,12 +24,16 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 20000,
       "loads_skills": [],
       "loads_mcps": [],
-      "loads_files": [],
-      "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null,
+      "loads_files": [
+        "docs/07-spec/spec.md",
+        "docs/todo.md",
+        "CLAUDE.md"
+      ],
+      "mcp_cap_strategy": "summarize",
+      "mcp_cap_threshold": 4000,
       "effort": "xhigh"
     },
     {
@@ -93,10 +97,13 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 15000,
       "loads_skills": [],
       "loads_mcps": [],
-      "loads_files": [],
+      "loads_files": [
+        "MEMORY.md",
+        "docs/_memory/00-MOC.md"
+      ],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
       "effort": "xhigh"
@@ -115,7 +122,6 @@
         "Bash",
         "Write",
         "Task",
-        "WebFetch",
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:mathieu or \"mathieu\" or \"product strategy\" or \"stratégie produit\" or \"audit produit\"",
@@ -184,12 +190,15 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 15000,
       "loads_skills": [],
       "loads_mcps": [],
-      "loads_files": [],
-      "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null,
+      "loads_files": [
+        "docs/07-spec/spec.md",
+        "README.md"
+      ],
+      "mcp_cap_strategy": "summarize",
+      "mcp_cap_threshold": 4000,
       "effort": "xhigh"
     },
     {
@@ -285,8 +294,7 @@
         "Bash",
         "Glob",
         "Grep",
-        "AskUserQuestionTool",
-        "WebFetch"
+        "AskUserQuestionTool"
       ],
       "invocation": "/ulk:marketing-maestro or \"marketing-maestro\"",
       "triggers": null,
@@ -355,10 +363,13 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 12000,
       "loads_skills": [],
       "loads_mcps": [],
-      "loads_files": [],
+      "loads_files": [
+        "docs/07-spec/spec.md",
+        "docs/todo.md"
+      ],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
       "effort": null
@@ -387,12 +398,15 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 30000,
       "loads_skills": [],
       "loads_mcps": [],
-      "loads_files": [],
-      "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null,
+      "loads_files": [
+        "CLAUDE.md",
+        "README.md"
+      ],
+      "mcp_cap_strategy": "truncate",
+      "mcp_cap_threshold": 8000,
       "effort": "xhigh"
     },
     {
@@ -440,7 +454,6 @@
         "Grep",
         "Bash",
         "WebSearch",
-        "WebFetch",
         "Task",
         "AskUserQuestionTool"
       ],
@@ -455,7 +468,9 @@
         "hue",
         "figma-implement-design",
         "figma-use",
-        "logo-generator"
+        "logo-generator",
+        "ux-movement-design",
+        "laws-of-ux-design"
       ],
       "loads_mcps": [],
       "loads_files": [
@@ -480,7 +495,6 @@
         "Grep",
         "Bash",
         "WebSearch",
-        "WebFetch",
         "Task",
         "AskUserQuestionTool"
       ],
@@ -686,7 +700,6 @@
         "Read",
         "Glob",
         "Grep",
-        "WebFetch",
         "Bash",
         "Write",
         "Task",
@@ -699,7 +712,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "laws-of-ux-design"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -782,8 +797,7 @@
         "Glob",
         "Bash",
         "Write",
-        "AskUserQuestionTool",
-        "WebSearch"
+        "AskUserQuestionTool"
       ],
       "invocation": "/ulk:picsou or \"picsou\" or \"estime les coûts\"",
       "triggers": null,
@@ -847,8 +861,7 @@
         "Bash",
         "Write",
         "MultiEdit",
-        "Task",
-        "WebFetch"
+        "Task"
       ],
       "invocation": "/ulk:seo-auditor or \"seo-auditor\"",
       "triggers": null,
@@ -942,10 +955,13 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 8000,
       "loads_skills": [],
       "loads_mcps": [],
-      "loads_files": [],
+      "loads_files": [
+        "docs/todo.md",
+        "docs/07-spec/spec.md"
+      ],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
       "effort": null
@@ -1023,10 +1039,14 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 5000,
       "loads_skills": [],
       "loads_mcps": [],
-      "loads_files": [],
+      "loads_files": [
+        "docs/07-spec/spec.md",
+        "docs/todo.md",
+        "CLAUDE.md"
+      ],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
       "effort": "low"
@@ -1535,7 +1555,6 @@
         "Grep",
         "Bash",
         "WebSearch",
-        "WebFetch",
         "Task",
         "AskUserQuestionTool"
       ],
@@ -1920,7 +1939,8 @@
       "loads_skills": [
         "figma-implement-design",
         "figma-use",
-        "shadcn"
+        "shadcn",
+        "ux-movement-design"
       ],
       "loads_mcps": [],
       "loads_files": [
@@ -1980,7 +2000,10 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "ux-movement-design",
+        "laws-of-ux-design"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -2111,7 +2134,9 @@
       "loads_skills": [
         "hue",
         "figma-use",
-        "figma-create-design-system-rules"
+        "figma-create-design-system-rules",
+        "ux-movement-design",
+        "laws-of-ux-design"
       ],
       "loads_mcps": [],
       "loads_files": [
@@ -2175,7 +2200,10 @@
       "stack": null,
       "cost": null,
       "context_budget": 10000,
-      "loads_skills": [],
+      "loads_skills": [
+        "laws-of-ux-design",
+        "ux-movement-design"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "docs/design.md",

@@ -12,7 +12,7 @@ extends:
   - _shared/design-source-protocol.md
 context_budget: 12000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: figma-implement-design, figma-use, shadcn
+loads_skills: figma-implement-design, figma-use, shadcn, ux-movement-design
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 ---
@@ -99,6 +99,14 @@ Une fois installé, le skill est disponible globalement dans `~/.claude/skills/`
 - ✅ Composants mappés automatiquement
 - ✅ Layouts fidèles (auto-layout → flexbox exact)
 - ✅ Cohérence sur tout le projet
+
+## Skill `ux-movement-design` (rogertinch, MIT — opt-in)
+
+Pendant la conversion Figma/HTML → shadcn/ui, Brique implémente fidèlement la maquette. Mais si la maquette laisse des zones d'ambiguïté sur un *composant précis* (état de bouton "delete", placement d'erreur de formulaire, structure d'un modal, hiérarchie d'une table…), Brique consulte la skill `ux-movement-design` (corpus UX Movement 319 articles, Anthony Hobday) pour résoudre l'ambiguïté avec un *pattern documenté + mécanisme + tradeoff*, plutôt que d'inventer.
+
+Install : `./install.sh --with-ux-movement-skill`. Active automatiquement sur questions composant. Références par domaine : `forms.md` · `navigation.md` · `tables.md` · `layout.md` · `components.md`.
+
+**Règle d'usage** : la skill ne remplace **pas** la maquette `docs/design.md` (source de vérité). Elle comble les angles morts. Si la maquette est explicite, suivre la maquette même si elle viole le pattern UX Movement (l'écart est une décision DA volontaire — voir Agathe 60).
 
 ## Plugin `/frontend-design` — Direction esthétique
 

@@ -27,6 +27,7 @@ refuses:
   - "bash:git push*"
 refuses_mode: log
 permissions: read-only
+loads_skills: laws-of-ux-design
 ---
 
 # Frodo — Auditeur Générationnel
@@ -109,6 +110,10 @@ Read docs/generational-audit/templates/audit-schema.json
 ```
 
 Si un fichier est absent : signaler et stopper. Frodo ne fonctionne pas sans la skill.
+
+### Skill d'appui : `laws-of-ux-design` (rogertinch, MIT, opt-in `--with-laws-of-ux-skill`)
+
+Pour la dimension **UI patterns** et **interaction models**, invoquer en complément la skill `laws-of-ux-design` (30 Laws of UX, lawsofux.com). Elle apporte une lecture *cross-cohorte* fondée sur les lois universelles (Fitts, Hick, Miller, Jakob, von Restorff…) — utile pour distinguer un finding *spécifique à une cohorte* (ex : Gen Alpha ne reconnaît pas un disquette save icon = Jakob's Law décalé) d'un finding *universel* (Fitts viole = problème pour toutes les cohortes). Cite la loi dans le rapport quand elle éclaire un finding cohorte.
 
 ---
 

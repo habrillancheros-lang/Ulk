@@ -301,6 +301,22 @@ Invocation : `/web-design-guidelines <file-or-pattern>` (ex: `src/components/**/
 Coexistence : visual-auditor (03) audit visuel (screenshots / regressions via `mb` ou `shot-scraper`) · frontend-qa (02) audit fonctionnel/perf · seo-auditor (32) SEO · agathe (60) DA garante du design system · stark (58) génération design upstream. `/web-design-guidelines` se concentre sur la lecture **code-level** (Tailwind classes, ARIA, semantic HTML) — passe rapide avant de déléguer aux agents pour le visuel/perf/system.
 Source : `framework/community-skills/web-design-guidelines/` (vercel-labs, MIT — github.com/vercel-labs/agent-skills).
 
+## Skills rogertinch — UX & Game Design (opt-in)
+
+Trois skills issues de [rogertinch/claude-skills](https://github.com/rogertinch/claude-skills) (Roger Tinch, MIT) — installées sous `framework/community-skills/rogertinch/` puis déployées dans `~/.claude/skills/` via flags d'install dédiés. Les trois sont **complémentaires** aux agents design ulk : elles fournissent le *corpus de référence*, les agents fournissent l'*orchestration* et la *décision*.
+
+### `ux-movement-design` (opt-in — `--with-ux-movement-skill`)
+
+UX advisor sur le corpus **UX Movement** (319 articles, Anthony Hobday, 2020–2026). Structure de réponse canonique : *diagnostic du pattern violé → mécanisme (cognitif/visuel/usabilité) → pattern de remplacement implémentable → tradeoff explicite*. Références par domaine dans `references/` : `forms.md` · `navigation.md` · `tables.md` · `layout.md` · `components.md`. Auto-invoquée sur les questions UI/UX (forms, navigation, tables, buttons, color, accessibility, "X vs Y", "comment fixer ce composant"). **Hints d'invocation** : agathe (60), stark (58), brique (15-frontend/01), frontend-qa (02).
+
+### `laws-of-ux-design` (opt-in — `--with-laws-of-ux-skill`)
+
+Auditeur UX contre les **30 Laws of UX** ([lawsofux.com](https://lawsofux.com)). Pipeline 4 phases : *orient* (purpose/users/journey) → *law selection* (8–12 lois pertinentes, jamais les 30 mécaniquement) → *assessment* (violations / cautions / strengths) → *severity* (high/medium/low avec fix actionnable). Refs : `laws-summary.md` + `laws-of-ux.json`. Auto-invoquée sur "is this good UX?", "review my design", screenshots/wireframes/Figma soumis. **Hints d'invocation** : visual-auditor (03), agathe (60), frodo (62).
+
+### `lang-game-design` (opt-in, niche — `--with-lang-game-skill`)
+
+Consultant game design tabletop sur les **28 tenets d'Eric M. Lang** (*A Game of Thrones CCG*, *Star Wars: The Card Game*, *Blood Rage*, *Rising Sun*, *Chaos in the Old World*). Application structurée : identifier le vrai problème → sélectionner 2–4 tenets pertinents → recommandation concrète + coût en complexité explicite. Auto-invoquée sur faction design, victory conditions, resource systems, card mechanics, asymétrie. Pas de hook agent (niche) — disponible si un projet ulk dérive vers le game design.
+
 ## caveman-shrink MCP proxy (opt-in — cache write)
 
 Proxy stdio (npm `caveman-shrink`, MIT, JuliusBrussee) qui s'intercale entre Claude Code et chaque serveur MCP, et compresse les `description` de `tools/list` / `prompts/list` / `resources/list`. Cible le poste budget **cache write (44%, ~$153/mois)** — gain estimé **-60%** sur les descriptions MCP, soit **-3 à -7%** du budget total ($10–25/mois).
