@@ -89,7 +89,7 @@ Flags:
       --profile string              Skill profile: web|ios|mobile|full
       --source string               Override source directory
       --with-a11y-skills            Install accessibility skills (RAWeb/RAAM)
-      --with-accountability         Install audit trail hook
+      --with-accountability         Install audit trail hook (mutations + read coverage)
       --with-addy-skills            Install addyosmani community skills
       --with-ai-clis                Install AI CLIs (ollama, apfel, aider…)
       --with-caveman-output-skill   Install /caveman output mode (-79% tokens)
@@ -205,7 +205,7 @@ Modules:
   ○  memory-loop          hooks mémoire inter-sessions
   ○  xavier-hook          vérification contexte SessionStart
   ○  cli-telemetry        analytics usage CLI
-  ○  accountability       audit trail mutations agents
+  ○  accountability       audit trail mutations + read coverage ratio
   ○  context-mode         outputs SQLite -$8 à -$24/mois
   …
   ○  managed-agents       ant CLI + YAML generator (Anthropic beta)

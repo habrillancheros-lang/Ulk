@@ -105,7 +105,7 @@ var All = []Installable{
 		configSrc: "cli-telemetry.json",
 	},
 	&HookModule{
-		base:      base{key: "accountability", flag: "--with-accountability", label: "accountability", description: "audit trail mutations agents (Edit/Write/Bash) → .ulk-reports/accountability.jsonl", category: "hooks"},
+		base:      base{key: "accountability", flag: "--with-accountability", label: "accountability", description: "audit trail mutations (Edit/Write/Bash) + read coverage ratio (Read) → .ulk-reports/{accountability,read-coverage}.jsonl", category: "hooks"},
 		scriptSrc: "log-accountability.sh",
 		configSrc: "accountability.json",
 	},

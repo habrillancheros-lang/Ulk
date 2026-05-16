@@ -99,7 +99,7 @@ func init() {
 	f.Bool("with-caveman-shrink", false, "Install caveman-shrink MCP proxy (-60% cache write on tools/list descriptions)")
 	f.Bool("with-logo-generator-skill", false, "Install logo generator skill (requires GEMINI_API_KEY)")
 	f.Bool("with-web-design-skill", false, "Install /web-design-guidelines skill (vercel-labs, MIT) — UI code review against Web Interface Guidelines")
-	f.Bool("with-accountability", false, "Install accountability audit trail hook")
+	f.Bool("with-accountability", false, "Install accountability audit trail hook (mutations → accountability.jsonl + read coverage ratio → read-coverage.jsonl)")
 	f.Bool("with-context-mode", false, "Install context-mode SQLite hook (saves -$8 to -$24/month)")
 	f.Bool("with-refusal-scope", false, "Install refusal-scope PreToolUse enforcer hook")
 	f.Bool("with-sentinel", false, "Install Sentinel cascade hook (pre-push + pre-deploy gates)")
