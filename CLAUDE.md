@@ -98,9 +98,16 @@ Protocole complet : `framework/agents/_shared/managed-agents-protocol.md`
 
 Audit trail unifié des mutations agents (Edit · Write · MultiEdit · NotebookEdit · Bash) → `<projet>/.ulk-reports/accountability.jsonl`. Activation : `./install.sh --with-accountability` (PostToolUse hook, opt-in, gitignored).
 
-Lecture : `./framework/tools/accountability-report.sh [--since YYYY-MM-DD] [--tool Edit] [--file <pat>] [--json]`
+Le même hook journalise les lectures (`Read`) **séparément** dans `<projet>/.ulk-reports/read-coverage.jsonl` pour mesurer le ratio **doc loadable / doc effectivement lue** (inspiré de `nav-stats`, ULK-280). Le principe "mutations only" du journal de gouvernance reste intact — c'est un journal frère.
 
-Consommateurs prévus : Killbill (56) cost correlation · Gandalf (34) drift detection · Sargeras (45) base factuelle audit · ED-209 (52) écritures suspectes · 2b3 (08) résumé checkpoint · mathieu (61) métriques produit.
+Lecture :
+
+```bash
+./framework/tools/accountability-report.sh [--since YYYY-MM-DD] [--tool Edit] [--file <pat>] [--json]
+./framework/tools/accountability-report.sh --read-coverage [--since YYYY-MM-DD] [--file <pat>] [--json]
+```
+
+Consommateurs prévus : Killbill (56) cost correlation · Gandalf (34) drift detection + token waste via read-coverage · Sargeras (45) base factuelle audit · ED-209 (52) écritures suspectes · 2b3 (08) résumé checkpoint · mathieu (61) métriques produit · `/context-audit` global coverage ratio.
 
 Spec complète : `framework/accountability/protocol.md`
 

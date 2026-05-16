@@ -23,13 +23,47 @@ except (json.JSONDecodeError, ValueError):
 
 tool_name = data.get("tool_name", "")
 TRACKED = {"Edit", "Write", "MultiEdit", "NotebookEdit", "Bash"}
-if tool_name not in TRACKED:
+READ_TRACKED = {"Read"}
+if tool_name not in TRACKED and tool_name not in READ_TRACKED:
     raise SystemExit(0)
 
 tool_input = data.get("tool_input", {}) or {}
 cwd = data.get("cwd") or os.getcwd()
 transcript = data.get("transcript_path", "") or ""
 session = os.path.splitext(os.path.basename(transcript))[0] if transcript else None
+
+# --- Read coverage branch (separate log to honor "mutations only" principle of accountability.jsonl) ---
+if tool_name in READ_TRACKED:
+    file_path = tool_input.get("file_path") or ""
+    if not file_path:
+        raise SystemExit(0)
+    offset = tool_input.get("offset")
+    limit = tool_input.get("limit")
+    try:
+        size_bytes = os.path.getsize(file_path)
+    except OSError:
+        size_bytes = None
+    entry = {
+        "ts": datetime.datetime.now().isoformat(),
+        "tool": "Read",
+        "target": file_path,
+        "cwd": cwd,
+        "session": session,
+        "details": {
+            "size_bytes": size_bytes,
+            "offset": offset,
+            "limit": limit,
+        },
+    }
+    log_dir = os.path.join(cwd, ".ulk-reports")
+    log_file = os.path.join(log_dir, "read-coverage.jsonl")
+    try:
+        os.makedirs(log_dir, exist_ok=True)
+        with open(log_file, "a") as f:
+            f.write(json.dumps(entry) + "\n")
+    except OSError:
+        pass
+    raise SystemExit(0)
 
 target = None
 details = {"bytes_changed": None, "command_head": None}
