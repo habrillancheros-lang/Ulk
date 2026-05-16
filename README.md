@@ -111,6 +111,8 @@ Présentation des écrans : **[docs/installateur-go-ecrans.md](docs/installateur
 | `/ulk:2b3` | Checkpoint fin de session : lint → docs → commit |
 | `/ulk:strange` | Reverse doc (code → docs) · `mode=prompt` : reverse-engineering de prompt (output IA → prompt probable) |
 
+> **Pas besoin de mémoriser les slash commands.** Bruce et les autres orchestrateurs s'invoquent aussi en langage naturel : `"bruce"`, `"ulk"`, `"status"`, `"next"`, `"go"`, `"checkpoint"`, `"wrap up"`. Claude Code détecte l'intent et route vers le bon agent. Les `/ulk:*` restent disponibles pour les usages scriptés.
+
 ## Mobile Natif
 
 Pipeline complet web-vers-mobile en 3 agents :
@@ -175,7 +177,22 @@ Invocation : `ulk ma <agent> "<prompt>"`.
 
 ## Accountability (Audit Trail)
 
-`./install.sh --with-accountability` active un PostToolUse hook qui trace toutes les mutations Edit/Write/MultiEdit/NotebookEdit/Bash dans `<projet>/.ulk-reports/accountability.jsonl` (gitignored). Lecture : `./framework/tools/accountability-report.sh`.
+`./install.sh --with-accountability` active un PostToolUse hook qui trace deux journaux complémentaires dans `<projet>/.ulk-reports/` (gitignored) :
+
+| Journal | Contenu | Tools tracés |
+|---|---|---|
+| `accountability.jsonl` | Mutations agents (taille du diff, head de commande) | `Edit` · `Write` · `MultiEdit` · `NotebookEdit` · `Bash` |
+| `read-coverage.jsonl` | Lectures de fichiers (taille fichier, offset, limit) — calcule le ratio *doc loadable / doc effectivement lue* | `Read` |
+
+```bash
+./framework/tools/accountability-report.sh                  # synthèse mutations
+./framework/tools/accountability-report.sh --read-coverage  # rapport read coverage (ratio par fichier + global)
+./framework/tools/accountability-report.sh --since 2026-05-01 --json
+```
+
+Le journal `read-coverage.jsonl` est inspiré de `nav-stats` (alekspetrov/navigator) — voir spike `docs/09-research/spike-navigator-skills.md` (ULK-280). Il complète Gandalf (34) et `/context-audit` côté détection de token waste : un fichier > 200 lignes lu en entier pour une info ponctuelle devient un candidat à `/symbols` (LSP). Un fichier relu plusieurs fois (ratio > 200%) devient un candidat à `loads_files:` ou à une entrée mémoire `_memory/`.
+
+Spec complète : [`framework/accountability/protocol.md`](framework/accountability/protocol.md).
 
 ## Prérequis
 

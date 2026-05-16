@@ -25,7 +25,7 @@ paths:
 ./install.sh --with-auto-dream            # + hook Auto Dream consolidation REM-style (24h + 5 sessions → merge doublons, normalise horodatages, archive obsolètes, reconstruit MOC) — sandbox stricte, lock multi-instances, background ; voir _shared/auto-dream-protocol.md
 ./install.sh --with-xavier-hook           # + hook SessionStart Xavier (carte contexte + mini-diff, 0 tokens Claude)
 ./install.sh --with-cli-telemetry         # + hook CLI usage tracking → ./framework/tools/cli-report.sh
-./install.sh --with-accountability        # + audit trail mutations (Edit/Write/Bash) → .ulk-reports/accountability.jsonl
+./install.sh --with-accountability        # + audit trail mutations (Edit/Write/Bash) → .ulk-reports/accountability.jsonl + read coverage ratio (doc loadable/lue, inspiré nav-stats ULK-280) → .ulk-reports/read-coverage.jsonl · rapport : `accountability-report.sh --read-coverage`
 ./install.sh --with-context-mode          # + Context Mode hook + skill /context-mode (query/list/stats/purge) → ~/.claude/state/context-mode.sqlite, économie -$8 à -$24/mois sur output tokens
 ./install.sh --with-statusline            # + statusline ulk (cwd · modèle · ctx% · P0 Kanban · git hash) → ~/.claude/statusline-command.sh
 ./install.sh --with-logo-generator-skill  # + skill logo-generator (SVG+PNG logos via Gemini API, requiert GEMINI_API_KEY)

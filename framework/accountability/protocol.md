@@ -57,9 +57,11 @@ Chaque ligne est un objet JSON :
 | `NotebookEdit` | `tool_input.notebook_path` | `bytes_changed` ≈ len(new_source) |
 | `Bash` | premier mot de la commande | `command_head` |
 
-### Outils ignorés
+### Outils ignorés (du journal mutations)
 
-`Read`, `Grep`, `Glob`, `WebFetch`, `WebSearch`, `Task`, `TodoWrite`, `ExitPlanMode`, tous les `mcp__*`. Lecture seule ou métadonnées — pas de mutation.
+`Grep`, `Glob`, `WebFetch`, `WebSearch`, `Task`, `TodoWrite`, `ExitPlanMode`, tous les `mcp__*`. Lecture seule ou métadonnées — pas de mutation.
+
+> Le tool `Read` est journalisé séparément dans `read-coverage.jsonl` (voir section *Read Coverage* ci-dessous). Il n'apparaît jamais dans `accountability.jsonl` — le principe "mutations only" du journal de gouvernance reste intact.
 
 ## Lecture
 
@@ -69,7 +71,67 @@ Chaque ligne est un objet JSON :
 ./framework/tools/accountability-report.sh --tool Edit        # filtrer par outil
 ./framework/tools/accountability-report.sh --file CLAUDE.md   # filtrer par cible
 ./framework/tools/accountability-report.sh --json             # sortie machine-readable
+./framework/tools/accountability-report.sh --read-coverage    # rapport ratio doc loadable / doc lue
 ```
+
+## Read Coverage (depuis 2026-05-16)
+
+> Inspiré de `nav-stats` (alekspetrov/navigator) — voir spike `docs/09-research/spike-navigator-skills.md` (ULK-280).
+
+Journal **séparé** `<projet>/.ulk-reports/read-coverage.jsonl` qui trace **uniquement** les invocations du tool `Read` pour mesurer le ratio "doc loadable / doc effectivement lue".
+
+### Pourquoi un journal séparé
+
+Le principe (1) du protocole — *mutations only* — reste intact. La lecture de fichiers est trop bruyante (10-100× plus fréquente qu'une mutation) pour partager le journal de gouvernance. Mais c'est exactement ce volume qui rend la métrique de couverture utile pour Gandalf et `/context-audit`.
+
+### Format JSONL
+
+```json
+{
+  "ts": "2026-05-16T18:42:01.123456",
+  "tool": "Read",
+  "target": "framework/agents/orchestrators/25-bruce.md",
+  "cwd": "/home/user/Ulk",
+  "session": "abc123",
+  "details": {
+    "size_bytes": 12450,
+    "offset": null,
+    "limit": null
+  }
+}
+```
+
+`offset` et `limit` reflètent les arguments du tool. `null` signifie un Read complet (par défaut 2000 lignes depuis le début).
+
+### Métrique
+
+Pour chaque entrée, le reporter calcule un **bytes_loaded_est** :
+
+- Read complet (`offset = limit = null`) → `loaded = size_bytes`
+- Read partiel → `loaded = min(limit × AVG_LINE_BYTES, size_bytes - offset × AVG_LINE_BYTES)` avec `AVG_LINE_BYTES = 70`
+
+Le **coverage_ratio** par fichier = `sum(bytes_loaded_est) / size_bytes` (peut dépasser 100% en cas de relectures).
+
+### Interprétation
+
+| Signal | Lecture | Action |
+|---|---|---|
+| Ratio > 200% sur un fichier | Relectures multiples → cache contexte gaspillé | Mémoriser via `_memory/` ou pin via `loads_files` |
+| Ratio < 20% sur un fichier > 200 lignes | Lecture exhaustive d'un gros fichier pour une info ponctuelle | Candidat à `/symbols list\|view\|refs` (LSP) |
+| Global ratio > 70% | Lecture quasi-exhaustive de tout fichier ouvert | Session probablement saine côté Read |
+| Global ratio < 30% | Lectures très ciblées | Bonne hygiène ou indice de fragmentation contexte |
+
+### Consommateurs
+
+- **Gandalf (34)** — drift / token waste signaux complémentaires aux 4 règles d'hygiène
+- **`/context-audit`** — score 0-100 enrichi par le global coverage ratio
+- **Killbill (56)** — détecter les fichiers gros + relus souvent comme candidats à compression / `/symbols`
+
+### Limites
+
+- `AVG_LINE_BYTES = 70` est une heuristique. Précision ±30% pour un mix code/prose typique.
+- Pas de prise en compte du cache de lecture Claude Code (réutilisation après un précédent Read). Le ratio mesure les invocations `Read`, pas les bytes effectivement re-tokenisés.
+- Les Reads d'images / PDF passent par le même tool mais leur "taille loadable" en tokens diffère fortement — le ratio reste indicatif.
 
 ## Consommateurs
 

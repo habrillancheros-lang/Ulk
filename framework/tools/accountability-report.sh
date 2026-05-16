@@ -7,10 +7,12 @@
 set -euo pipefail
 
 LOG="${ULK_ACCOUNTABILITY_LOG:-$PWD/.ulk-reports/accountability.jsonl}"
+READ_LOG="${ULK_READ_COVERAGE_LOG:-$PWD/.ulk-reports/read-coverage.jsonl}"
 SINCE=""
 FILTER_TOOL=""
 FILTER_FILE=""
 OUTPUT="text"
+MODE="mutations"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -19,6 +21,7 @@ while [[ $# -gt 0 ]]; do
     --file)  FILTER_FILE="$2"; shift 2 ;;
     --json)  OUTPUT="json"; shift ;;
     --log)   LOG="$2"; shift 2 ;;
+    --read-coverage) MODE="read-coverage"; shift ;;
     --help|-h)
       echo "Usage: ./framework/tools/accountability-report.sh [OPTIONS]"
       echo ""
@@ -27,12 +30,144 @@ while [[ $# -gt 0 ]]; do
       echo "  --file <pattern>     Filtrer par chemin (substring match)"
       echo "  --log <path>         Chemin du journal (défaut: \$PWD/.ulk-reports/accountability.jsonl)"
       echo "  --json               Sortie JSON machine-readable"
+      echo "  --read-coverage      Rapport ratio doc loadable / doc lue (lit read-coverage.jsonl)"
       echo ""
       echo "Spec : framework/accountability/protocol.md"
       exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
 done
+
+# --- Read coverage mode (separate report, separate log) ---
+if [ "$MODE" = "read-coverage" ]; then
+  if [ ! -f "$READ_LOG" ]; then
+    if [ "$OUTPUT" = "json" ]; then
+      echo '{"status":"empty","reason":"no read-coverage journal","log":"'"$READ_LOG"'"}'
+    else
+      echo "Aucun journal read-coverage — activer avec : ./install.sh --with-accountability (puis recharger Claude Code)"
+      echo "Journal attendu : $READ_LOG"
+    fi
+    exit 0
+  fi
+  if ! command -v python3 >/dev/null 2>&1; then
+    echo "python3 requis pour générer le rapport" >&2
+    exit 1
+  fi
+  python3 - "$READ_LOG" "$SINCE" "$FILTER_FILE" "$OUTPUT" <<'PYREAD'
+import json, sys, collections, datetime
+
+log_file, since_str, filter_file, output = sys.argv[1:5]
+since = datetime.datetime.fromisoformat(since_str) if since_str else None
+
+# Average bytes per line used as heuristic when offset/limit provided without full size info.
+# Reads default to 2000 lines; a typical line is ~50-80 bytes for code, ~80-120 for prose.
+AVG_LINE_BYTES = 70
+
+per_file = collections.defaultdict(lambda: {"reads": 0, "size_bytes": 0, "bytes_loaded_est": 0, "full_reads": 0, "partial_reads": 0})
+total_reads = 0
+total_size = 0
+total_loaded_est = 0
+
+with open(log_file) as f:
+    for line in f:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        ts = entry.get("ts", "")
+        if since:
+            try:
+                if datetime.datetime.fromisoformat(ts) < since:
+                    continue
+            except ValueError:
+                pass
+        target = entry.get("target") or ""
+        if filter_file and filter_file not in target:
+            continue
+        details = entry.get("details") or {}
+        size_b = details.get("size_bytes")
+        offset = details.get("offset")
+        limit = details.get("limit")
+
+        if size_b is None:
+            continue
+
+        # Estimate bytes loaded: full read if no offset/limit, else min(limit*avg, size - offset_bytes_est)
+        if offset is None and limit is None:
+            loaded = size_b
+            per_file[target]["full_reads"] += 1
+        else:
+            offset_lines = offset or 0
+            limit_lines = limit or 2000
+            offset_b = min(offset_lines * AVG_LINE_BYTES, size_b)
+            remaining = max(size_b - offset_b, 0)
+            loaded = min(limit_lines * AVG_LINE_BYTES, remaining)
+            per_file[target]["partial_reads"] += 1
+
+        per_file[target]["reads"] += 1
+        # Keep the latest size we observed (file may have grown between reads)
+        per_file[target]["size_bytes"] = max(per_file[target]["size_bytes"], size_b)
+        per_file[target]["bytes_loaded_est"] += loaded
+        total_reads += 1
+        total_size += size_b
+        total_loaded_est += loaded
+
+if output == "json":
+    files_payload = []
+    for path, agg in sorted(per_file.items(), key=lambda kv: -kv[1]["bytes_loaded_est"]):
+        ratio = (agg["bytes_loaded_est"] / agg["size_bytes"]) if agg["size_bytes"] else 0.0
+        files_payload.append({
+            "path": path,
+            "reads": agg["reads"],
+            "full_reads": agg["full_reads"],
+            "partial_reads": agg["partial_reads"],
+            "size_bytes": agg["size_bytes"],
+            "bytes_loaded_est": agg["bytes_loaded_est"],
+            "coverage_ratio": round(ratio, 3),
+        })
+    global_ratio = (total_loaded_est / total_size) if total_size else 0.0
+    print(json.dumps({
+        "total_reads": total_reads,
+        "total_size_bytes": total_size,
+        "total_bytes_loaded_est": total_loaded_est,
+        "global_coverage_ratio": round(global_ratio, 3),
+        "per_file": files_payload,
+        "filters": {"since": since_str or None, "file": filter_file or None},
+        "heuristic": {"avg_line_bytes": AVG_LINE_BYTES, "note": "bytes_loaded_est is an approximation based on line count × AVG_LINE_BYTES for partial reads"},
+    }, indent=2))
+    sys.exit(0)
+
+if total_reads == 0:
+    print("Aucune lecture enregistrée" + (f" depuis {since_str}" if since_str else "") + ".")
+    sys.exit(0)
+
+global_ratio = (total_loaded_est / total_size) if total_size else 0.0
+print(f"\nREAD COVERAGE REPORT")
+print("═" * 70)
+print(f"  Total reads             : {total_reads}")
+print(f"  Unique files            : {len(per_file)}")
+print(f"  Cumulative file size    : ~{total_size:,} bytes")
+print(f"  Cumulative bytes loaded : ~{total_loaded_est:,} bytes (estimate)")
+print(f"  Global coverage ratio   : {global_ratio:.1%}")
+print(f"  Heuristic               : partial reads estimated at {AVG_LINE_BYTES} bytes/line")
+print()
+print(f"  Top files by bytes loaded")
+print("  " + "─" * 66)
+print(f"  {'Reads':>5} {'Cov':>6}  {'Size':>10}  Path")
+top = sorted(per_file.items(), key=lambda kv: -kv[1]["bytes_loaded_est"])[:15]
+for path, agg in top:
+    ratio = (agg["bytes_loaded_est"] / agg["size_bytes"]) if agg["size_bytes"] else 0.0
+    short = path if len(path) <= 45 else "…" + path[-44:]
+    print(f"  {agg['reads']:>5} {ratio:>6.1%}  {agg['size_bytes']:>10,}  {short}")
+print()
+print("  Lecture : un ratio > 100% = relectures multiples. Un ratio < 20% sur un gros fichier")
+print("  = candidat à /symbols (LSP) ou à un Read ciblé avec offset/limit.")
+PYREAD
+  exit 0
+fi
 
 if [ ! -f "$LOG" ]; then
   if [ "$OUTPUT" = "json" ]; then
