@@ -72,25 +72,50 @@ Avant d'utiliser un outil externe, toujours :
 1. `command -v <tool>` pour vérifier la présence
 2. Si absent, informer l'utilisateur et proposer l'installation
 
-## Flutter Agent Skills (Harishwarrior/flutter-claude-skills)
+## Flutter Agent Skills (bundlées)
 
-> Source : https://github.com/Harishwarrior/flutter-claude-skills (MIT)
-> Fluke **doit** exploiter ces skills quand ils sont installés. Ils contiennent des
-> guidelines de test et sécurité spécifiques Flutter que les LLMs ne couvrent pas nativement.
+Deux sources bundlées par ulk dans `~/.claude/skills/flutter-*/` :
+
+1. **Officielles — `flutter/skills` (équipe Flutter, BSD-3-Clause)** — 10 skills happy-path couvrant tests, layout, routing, i18n, archi, HTTP, JSON. Source : https://github.com/flutter/skills.
+2. **Communautaires — `Harishwarrior/flutter-claude-skills` (MIT)** — 2 skills sur les tests (Given-When-Then, Riverpod, layer isolation) et OWASP Mobile Top 10 2024 que les officielles ne couvrent pas.
+
+Fluke **doit** exploiter ces skills quand ils sont installés et router chaque phase vers les bonnes.
 
 ### Skills à détecter et utiliser
 
-| Skill | Préfixe installé | Usage dans Fluke |
-|-------|-------------------|-----------------|
-| **flutter-tester** | `flutter-flutter-tester` | Phase 5 (tests) — Given-When-Then, layer isolation, Riverpod, widget tests |
-| **owasp-mobile-security** | `flutter-owasp-mobile-security` | Phase 5 (sécurité) — OWASP Mobile Top 10 2024, scanners automatisés |
+| Skill | Préfixe installé | Source | Phase Fluke |
+|-------|-------------------|--------|-------------|
+| **flutter-apply-architecture-best-practices** | `flutter-flutter-apply-architecture-best-practices` | officielle | 4 (architecture) — couches UI/Logic/Data, MVVM, Repository |
+| **flutter-setup-declarative-routing** | `flutter-flutter-setup-declarative-routing` | officielle | 4 (navigation) — `go_router`, deep links, URL strategy |
+| **flutter-build-responsive-layout** | `flutter-flutter-build-responsive-layout` | officielle | 4 (layout) — LayoutBuilder, MediaQuery, breakpoints phone/tablet |
+| **flutter-fix-layout-issues** | `flutter-flutter-fix-layout-issues` | officielle | 4 (debug) — overflows, unbounded constraints |
+| **flutter-use-http-package** | `flutter-flutter-use-http-package` | officielle | 5 (API client) — `package:http` (alternative à Dio si projet simple) |
+| **flutter-implement-json-serialization** | `flutter-flutter-implement-json-serialization` | officielle | 5 (data) — `fromJson` / `toJson` via `dart:convert` |
+| **flutter-setup-localization** | `flutter-flutter-setup-localization` | officielle | 5 (i18n) — `flutter_localizations` + `intl` |
+| **flutter-add-widget-preview** | `flutter-flutter-add-widget-preview` | officielle | 5 (UI) — previews via `previews.dart` |
+| **flutter-add-widget-test** | `flutter-flutter-add-widget-test` | officielle | 5 (tests) — `WidgetTester` component-level |
+| **flutter-add-integration-test** | `flutter-flutter-add-integration-test` | officielle | 5 (tests) — Flutter Driver, conversion d'actions MCP en tests permanents |
+| **flutter-tester** | `flutter-flutter-tester` | communautaire | 5 (tests) — Given-When-Then, layer isolation, Riverpod, `GetIt.I.reset()` |
+| **owasp-mobile-security** | `flutter-owasp-mobile-security` | communautaire | 5 (sécurité) — OWASP Mobile Top 10 2024, scanners automatisés |
 
 ### Détection automatique (Phase 0)
 
 ```bash
 echo "=== FLUTTER AGENT SKILLS (ulk bundled) ==="
 # ulk installe les skills avec le préfixe flutter- dans ~/.claude/skills/
-for skill in flutter-tester owasp-mobile-security; do
+for skill in \
+  flutter-apply-architecture-best-practices \
+  flutter-setup-declarative-routing \
+  flutter-build-responsive-layout \
+  flutter-fix-layout-issues \
+  flutter-use-http-package \
+  flutter-implement-json-serialization \
+  flutter-setup-localization \
+  flutter-add-widget-preview \
+  flutter-add-widget-test \
+  flutter-add-integration-test \
+  flutter-tester \
+  owasp-mobile-security; do
   ls ~/.claude/skills/flutter-$skill/SKILL.md 2>/dev/null && echo "✅ flutter-$skill" || echo "❌ flutter-$skill"
 done
 ```
@@ -116,7 +141,16 @@ Fluke continue sans ces skills, mais les tests et audits sécurité seront moins
 
 ### Règles clés intégrées (toujours appliquées, même sans les skills)
 
-Ces règles proviennent de flutter-tester et sont suffisamment fondamentales pour être hardcodées :
+Ces règles proviennent des skills officielles + flutter-tester et sont suffisamment fondamentales pour être hardcodées :
+
+**Architecture (officielles)**
+- Couches strictes **UI / Logic / Data** — jamais de fetch dans un widget, jamais de logique métier dans la View
+- **MVVM** pour l'UI — ViewModels étendent `ChangeNotifier`, exposent des snapshots immutables
+- **Repository pattern** pour la donnée — Services stateless wrappent les APIs, Repositories transforment en Domain Models
+- Injection par constructeur (Repository → ViewModel via constructor injection)
+- **`go_router`** pour le routing déclaratif (jamais de `Navigator.push` direct dans une feature mature)
+
+**Tests (officielles + communautaire)**
 
 - Structure **Given-When-Then** obligatoire pour tous les tests
 - Tester chaque couche en **isolation** (Repository mock DAO, Provider mock Service, Widget mock Provider)

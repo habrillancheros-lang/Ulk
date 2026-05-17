@@ -15,7 +15,7 @@ var All = []Installable{
 		skillPrefix:     "swift-",
 	},
 	&SkillModule{
-		base:            base{key: "flutter-skills", flag: "--with-flutter-skills", label: "flutter-skills", description: "Flutter Tester · OWASP Mobile Security", enabledByDefault: true, removeGlobs: []string{"skills/flutter-*"}, category: "skills"},
+		base:            base{key: "flutter-skills", flag: "--with-flutter-skills", label: "flutter-skills", description: "10 skills officielles flutter/skills (BSD-3) + Tester + OWASP Mobile Security", enabledByDefault: true, removeGlobs: []string{"skills/flutter-*"}, category: "skills"},
 		communitySubdir: "flutter",
 		skillPrefix:     "flutter-",
 	},
