@@ -37,6 +37,7 @@ Ou depuis le dépôt cloné :
 ./install.sh --with-cwb-app-icon             # + AppIcon natif iOS/macOS (SnapAI, OpenAI key)
 ./install.sh --with-caveman-skill            # + /caveman-compress (compression CLAUDE.md, -46%)
 ./install.sh --with-caveman-output-skill     # + /caveman output mode (-79% tokens rapports agents)
+./install.sh --with-session-defaults         # + /session-defaults — env vars token economy (CLAUDE_CODE_DISABLE_1M_CONTEXT + CLAUDE_AUTOCOMPACT_PCT_OVERRIDE)
 ./install.sh --with-web-design-skill         # + /web-design-guidelines (vercel-labs, MIT — review UI a11y/focus/semantics)
 ./install.sh --with-kami-skill               # + kami (documents pro IA — One-Pager, Letter, Slides…)
 ./install.sh --without-obsidian-skills       # opt-out 5 skills kepano (bundlées par défaut)
@@ -157,7 +158,7 @@ brew install ollama && ollama pull gemma3:1b   # multiplateforme
 
 Bundlés par défaut : Figma, Swift, Flutter, Obsidian/kepano, context-audit, symbols, architecture-diagram.  
 Config MCP Figma : `./install.sh --with-figma-mcp` · Opt-out kepano : `--without-obsidian-skills`  
-Opt-in : `--with-nothing-design` · `--with-a11y-skills` · `--with-hue-skill` · `--with-logo-generator-skill` · `--with-cwb-app-icon` · `--with-caveman-output-skill` · `--with-kami-skill`.
+Opt-in : `--with-nothing-design` · `--with-a11y-skills` · `--with-hue-skill` · `--with-logo-generator-skill` · `--with-cwb-app-icon` · `--with-caveman-output-skill` · `--with-session-defaults` · `--with-kami-skill`.
 
 ## Plugins Marketplace
 
