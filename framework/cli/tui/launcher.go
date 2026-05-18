@@ -36,7 +36,7 @@ type launcherItem struct {
 
 var launcherItems = []launcherItem{
 	{"1", "Installer", "Installer agents, skills et CLIs", []string{"install"}},
-	{"2", "Skills", "Gérer les sources de skills", []string{"skills"}},
+	{"2", "Skills", "Gérer les sources de skills", []string{"skills", "list"}},
 	{"3", "Doctor", "Diagnostiquer l'installation", []string{"doctor"}},
 	{"4", "Status", "État et inventaire complet", []string{"status"}},
 	{"5", "Clean", "Supprimer les fichiers orphelins", []string{"clean"}},

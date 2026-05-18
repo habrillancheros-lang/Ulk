@@ -130,27 +130,22 @@ func runDoctor(cmd *cobra.Command, _ []string) error {
 	}
 
 	// Run checks
+	var doctorItems []tui.DoctorItem
 	for _, c := range checks {
-		if c.ok {
-			if !jsonOut {
-				tui.CheckLine(true, false, c.label, "")
+		item := tui.DoctorItem{Label: c.label, Hint: c.hint, OK: c.ok}
+		if !c.ok {
+			if fix && c.fixFn != nil {
+				if c.fixFn() == nil {
+					item.Fixed = true
+					rep.Fixed++
+				}
 			}
+			rep.Fail++
+			rep.Issues = append(rep.Issues, doctorIssue{Label: c.label, Fixed: item.Fixed, Hint: c.hint})
+		} else {
 			rep.Pass++
-			continue
 		}
-		fixed := false
-		if fix && c.fixFn != nil {
-			if err := c.fixFn(); err == nil {
-				fixed = true
-				rep.Fixed++
-			}
-		}
-		rep.Fail++
-		issue := doctorIssue{Label: c.label, Fixed: fixed, Hint: c.hint}
-		rep.Issues = append(rep.Issues, issue)
-		if !jsonOut {
-			tui.CheckLine(false, fixed, c.label, c.hint)
-		}
+		doctorItems = append(doctorItems, item)
 	}
 
 	if jsonOut {
@@ -159,12 +154,11 @@ func runDoctor(cmd *cobra.Command, _ []string) error {
 		return enc.Encode(rep)
 	}
 
-	tui.PrintDoctorSummary(rep.Pass, rep.Fail, rep.Fixed)
-
-	remaining := rep.Fail - rep.Fixed
-	if remaining > 0 && !fix {
-		fmt.Printf("  %s\n\n", tui.PrintCmd("ulk doctor --fix")+" pour corriger automatiquement")
+	content := tui.BuildDoctorContent(doctorItems, rep.Pass, rep.Fail, rep.Fixed)
+	if err := tui.RunPanel("Doctor", content); err != nil {
+		return err
 	}
+	remaining := rep.Fail - rep.Fixed
 	if remaining > 0 {
 		return fmt.Errorf("%d problème(s) à corriger", remaining)
 	}

@@ -79,6 +79,50 @@ func CheckLine(ok, fixed bool, label, hint string) {
 	}
 }
 
+// DoctorItem is one check result for BuildDoctorContent.
+type DoctorItem struct {
+	Label string
+	Hint  string
+	OK    bool
+	Fixed bool
+}
+
+// BuildDoctorContent returns the doctor panel content string.
+func BuildDoctorContent(items []DoctorItem, pass, fail, fixed int) string {
+	var b strings.Builder
+	for _, it := range items {
+		switch {
+		case it.Fixed:
+			fmt.Fprintf(&b, "  %s  %s\n", styleOutWarn.Render("⚡"), styleOutValue.Render(it.Label+" (auto-corrigé)"))
+		case it.OK:
+			fmt.Fprintf(&b, "  %s  %s\n", styleOutOK.Render("✓"), styleOutValue.Render(it.Label))
+		default:
+			line := fmt.Sprintf("  %s  %s", styleOutFail.Render("✗"), styleOutValue.Render(it.Label))
+			if it.Hint != "" {
+				line += "  " + styleOutHint.Render("→ "+it.Hint)
+			}
+			fmt.Fprintln(&b, line)
+		}
+	}
+	fmt.Fprintln(&b)
+	fmt.Fprintln(&b, styleDivider.Render("  "+strings.Repeat("─", 52)))
+	remaining := fail - fixed
+	parts := []string{styleOutOK.Render(fmt.Sprintf("%d passé(s)", pass))}
+	if remaining > 0 {
+		parts = append(parts, styleOutFail.Render(fmt.Sprintf("%d échoué(s)", remaining)))
+	}
+	if fixed > 0 {
+		parts = append(parts, styleOutWarn.Render(fmt.Sprintf("%d corrigé(s)", fixed)))
+	}
+	fmt.Fprintln(&b, "  "+strings.Join(parts, styleOutDim.Render("  ·  ")))
+	if remaining > 0 {
+		fmt.Fprintln(&b)
+		fmt.Fprintf(&b, "  %s\n", styleOutHint.Render("→ ulk doctor --fix  pour corriger automatiquement"))
+	}
+	fmt.Fprintln(&b)
+	return b.String()
+}
+
 // PrintDoctorSummary prints the pass/fail/fixed summary line.
 func PrintDoctorSummary(pass, fail, fixed int) {
 	fmt.Println()
