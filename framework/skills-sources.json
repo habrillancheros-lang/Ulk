@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "find-skills",
+    "repo": "vercel-labs/skills",
+    "skill": "find-skills",
+    "type": "registry",
+    "description": "Discover and install community skills",
+    "license": "MIT"
+  },
+  {
+    "slug": "shadcn",
+    "repo": "shadcn/ui",
+    "skill": "shadcn",
+    "type": "registry",
+    "description": "shadcn/ui components and CLI",
+    "license": "MIT"
+  },
+  {
+    "slug": "gh-cli",
+    "repo": "github/awesome-copilot",
+    "skill": "gh-cli",
+    "type": "registry",
+    "description": "GitHub CLI (gh) — repos, PRs, issues, releases",
+    "license": "MIT"
+  },
+  {
+    "slug": "deploy-to-vercel",
+    "repo": "vercel-labs/agent-skills",
+    "skill": "deploy-to-vercel",
+    "type": "registry",
+    "description": "Deploy projects to Vercel",
+    "license": "MIT"
+  },
+  {
+    "slug": "neon-postgres",
+    "repo": "neondatabase/agent-skills",
+    "skill": "neon-postgres",
+    "type": "registry",
+    "description": "Neon Serverless Postgres — branches, connection strings",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "postgres-best-practices",
+    "repo": "neondatabase/postgres-skills",
+    "skill": "postgres-best-practices",
+    "type": "registry",
+    "description": "Postgres schema design, indexing, query optimization",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "docker-expert",
+    "repo": "sickn33/antigravity-awesome-skills",
+    "skill": "docker-expert",
+    "type": "registry",
+    "description": "Docker containers, images, compose stacks",
+    "license": "MIT"
+  },
+  {
+    "slug": "spip-cli",
+    "source_url": "https://contrib.spip.net/SPIP-Cli",
+    "type": "docs",
+    "description": "SPIP-Cli — interface ligne de commande pour SPIP CMS",
+    "license": "GPL-3.0"
+  },
+  {
+    "slug": "pandoc",
+    "source_url": "https://pandoc.org/MANUAL.html",
+    "type": "docs",
+    "description": "Pandoc — convertisseur universel de documents",
+    "license": "GPL-2.0"
+  }
+]

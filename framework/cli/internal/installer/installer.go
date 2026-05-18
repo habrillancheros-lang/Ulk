@@ -192,7 +192,9 @@ func (i *Installer) compileAgents() {
 	}
 }
 
-// copyUlkSkills copies framework/skills/*/ → ~/.claude/skills/ulk-*/.
+// copyUlkSkills copies internal skills from framework/skills/ → ~/.claude/skills/ulk-*/.
+// Only skills without an external source are kept here (currently: cli-productivity).
+// External skills are declared in framework/skills-sources.json and fetched via `ulk skills update`.
 func (i *Installer) copyUlkSkills() error {
 	src := filepath.Join(i.opts.SourceDir, "framework", "skills")
 	entries, err := os.ReadDir(src)

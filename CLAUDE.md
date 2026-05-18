@@ -29,6 +29,9 @@ node framework/cheatheet/generate-commands.cjs     # Regenerate commands/ from a
 ulk install --audit-only                  # Audit pré-install → .ulk-reports/audit-<ts>.json (sans écrire dans ~/.claude)
 ulk clean                                 # Supprimer les fichiers orphelins (agents/skills renommés ou supprimés)
 ulk clean --dry-run                       # Lister les orphelins sans supprimer
+ulk skills list                           # Lister les sources externes déclarées (framework/skills-sources.json)
+ulk skills update                         # Fetch/refresh toutes les skills externes via npx skills add
+ulk skills update --dry-run              # Simuler sans installer
 ./install.sh --with-statusline            # Statusline ulk (cwd · modèle · ctx% · P0 Kanban · git hash)
 ```
 
