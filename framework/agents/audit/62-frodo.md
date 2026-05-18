@@ -20,6 +20,7 @@ extends:
   - _shared/stack-detection.md
   - _shared/auditor-base.md
   - _shared/context-protocol.md
+context_budget: 20000
 refuses:
   - "edit:*"
   - "write:*"

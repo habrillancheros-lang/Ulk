@@ -5,6 +5,39 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.2.0] - 2026-05-18
+
+### Added
+
+- **Faru** promu mode documentaire par défaut — *une spec = un dossier = un `CARD.md`* dans `docs/backlog/` ; `faru.config.json` ajouté ; migration `docs/07-spec/` + `docs/todo.md` → cartes faru
+- **TUI Mole-style** — `ulk` bare ouvre un menu interactif (launcher) ; panels Bubble Tea viewport pour toutes les commandes display ; sortie styled Catppuccin Mocha sur toutes les sous-commandes
+- **Skill `/session-defaults`** (`--with-session-defaults`) — écrit `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` + `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80` dans `~/.claude/settings.json` ; désactive contexte 1M Opus 4.7, force compact à 80%
+- **Token economy** — règle 5 session lock (invalide cache prefix) + règle PDF (`pdftotext` > `Read`) + règle Task Delegation (Haiku/Sonnet/Opus selon complexité sous-tâche) ; `/effort per-prompt` sur `framework/agents/_shared/`
+- **Caveman auto-activation** sur 4 agents : godspeed (00), 2b3 (08), gandalf (34), ci-guard (54) — mode output télégraphique activé par frontmatter `caveman: true`
+- **`ulk install` didactique** — couche pédagogique sur 4 surfaces (splash, progress, résultats, wizarddrilldown) ; distinction outils déjà présents / n/a OS / échec avec recette
+- **Skills externalisées** — remplacement des skills bundlées par des sources externes vérifiées (`framework/skills-sources.json`) ; skills rogertinch UX & game-design + wire 6 agents (ux-movement-design, laws-of-ux-design, lang-game-design)
+- **`accountability-report.sh --read-coverage`** — rapport frère de l'audit trail (ratio doc loadable / doc effectivement lue)
+
+### Fixed
+
+- **`ulk self-update`** : extraction du binaire depuis l'archive `.tar.gz` avant installation (bug fonctionnel depuis 5.0.0 — binaire corrompu) ; warning explicite quand `checksums.txt` absent d'une release (CWE-345, auparavant skip silencieux)
+- **TUI** : doctor RunPanel + skills list routing (`73323b7`) ; chemin absolu via `os.Executable()` dans le launcher (`074d897`)
+- **Install** : persistance du répertoire source dans `~/.ulk/source-path` après install (`f9bcfee`) ; re-signature binaire ulk après build sur macOS Sequoia+ (`779d565`)
+- **Caveman SKILL.md** : réécrit comme instructions directes — activation immédiate sans lecture préambule
+- **Installer** : robustification des recettes d'install CLI pour 6 outils ; erreurs d'outils non-fatales (pip échoue → warning + continue)
+- **CLI** : affichage version binaire dans le splash (pas la version sauvegardée)
+
+### Changed
+
+- **`docs/`** : suppression des préfixes numériques des dossiers ; réorganisation en `docs/guides/`, `docs/research/`, `docs/audits/`, `docs/backlog/`, `docs/_archive/`
+- **`framework/agents/audit/62-frodo.md`** : ajout `context_budget: 20000`
+
+### Security
+
+- **`selfupdate.go`** : warning `os.Stderr` explicite quand `checksums.txt` absent → SHA256 skip visible (CWE-345, HIGH-3 ED-209 v5.2.0) ; `extractBinary()` ajouté — goreleaser tar.gz extrait avant écriture
+- Skills sources : HIGH-1 (pin SHA/commit sur `npx skills add`) + HIGH-2 (SHA256 tarball obscura/curl.md) documentés comme known issues → hotfix v5.2.1 sous 14j
+- PII dans `read-coverage.jsonl` : chemins `.ssh`/`.aws`/`.env` sans denylist → MEDIUM-1, hotfix v5.2.1
+
 ## [5.0.0] - 2026-05-14
 
 ### Breaking Changes

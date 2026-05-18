@@ -1,8 +1,10 @@
 package cmd
 
 import (
+	"archive/tar"
 	"bufio"
 	"bytes"
+	"compress/gzip"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -84,7 +86,7 @@ func runSelfUpdate(cmd *cobra.Command, _ []string) error {
 		return fmt.Errorf("download: %w", err)
 	}
 
-	// Verify SHA256 before replacing the binary
+	// Verify SHA256 before replacing the binary.
 	if expectedHash != "" {
 		sum := sha256.Sum256(data)
 		actualHash := hex.EncodeToString(sum[:])
@@ -92,6 +94,21 @@ func runSelfUpdate(cmd *cobra.Command, _ []string) error {
 			return fmt.Errorf("SHA256 mismatch — expected %s, got %s", expectedHash, actualHash)
 		}
 		fmt.Println("✓ Checksum verified")
+	} else {
+		fmt.Fprintf(os.Stderr, "⚠ Warning: checksums.txt not available for %s — SHA256 verification skipped\n", release.TagName)
+	}
+
+	// Extract the binary from the downloaded archive before installing.
+	binaryName := "ulk"
+	if runtime.GOOS == "windows" {
+		binaryName = "ulk.exe"
+	}
+	installData := data
+	if strings.HasSuffix(assetName, ".tar.gz") {
+		installData, err = extractBinary(data, binaryName)
+		if err != nil {
+			return fmt.Errorf("extract binary from archive: %w", err)
+		}
 	}
 
 	self, err := os.Executable()
@@ -101,7 +118,7 @@ func runSelfUpdate(cmd *cobra.Command, _ []string) error {
 	self, _ = filepath.EvalSymlinks(self)
 
 	tmp := self + ".new"
-	if err := os.WriteFile(tmp, data, 0755); err != nil {
+	if err := os.WriteFile(tmp, installData, 0755); err != nil {
 		return fmt.Errorf("write new binary: %w", err)
 	}
 
@@ -115,6 +132,30 @@ func runSelfUpdate(cmd *cobra.Command, _ []string) error {
 
 	fmt.Printf("✓ Updated to %s\n", release.TagName)
 	return nil
+}
+
+// extractBinary extracts the named binary from a .tar.gz archive.
+// goreleaser archives contain the binary at root or inside a version-named folder.
+func extractBinary(archive []byte, name string) ([]byte, error) {
+	gr, err := gzip.NewReader(bytes.NewReader(archive))
+	if err != nil {
+		return nil, fmt.Errorf("gzip: %w", err)
+	}
+	defer gr.Close()
+	tr := tar.NewReader(gr)
+	for {
+		h, err := tr.Next()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return nil, fmt.Errorf("tar: %w", err)
+		}
+		if h.Name == name || strings.HasSuffix(h.Name, "/"+name) {
+			return io.ReadAll(tr)
+		}
+	}
+	return nil, fmt.Errorf("binary %q not found in archive", name)
 }
 
 // fetchExpectedHash downloads checksums.txt from the release and returns
