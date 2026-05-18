@@ -157,8 +157,11 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 		return err
 	}
 
-	// Load existing state or create new one
+	// Load existing state or create new one; always stamp the current binary version.
 	state, isFirstRun := loadOrNewState(flags, claudeDir)
+	if version != "dev" {
+		state.Version = version
+	}
 
 	// Merge --with-* flags into modules (additive: flags only enable, never disable)
 	applyFlags(flags, state)
