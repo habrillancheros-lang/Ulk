@@ -227,9 +227,9 @@ Spec : `framework/agents/_shared/auto-dream-protocol.md` · Script : `framework/
 - `cheatheet.md` — doc generator rules (`framework/cheatheet/**`)
 - `packages.md` — build & test commands (`framework/packages/**`)
 - `native-features.md` — /batch, auto memory, /schedule (key agents)
-- `session-practices.md` — **4 règles d'hygiène de contexte** (`/rewind`, `/clear`, sub-agents, `/compact` proactif), Gandalf usage
+- `session-practices.md` — **5 règles d'hygiène de contexte** (`/rewind`, `/clear`, sub-agents, `/compact` proactif, session lock), Gandalf usage
 
-## Hygiène de contexte (4 règles obligatoires)
+## Hygiène de contexte (5 règles obligatoires)
 
 Référence canonique : `framework/agents/_shared/context-hygiene-protocol.md` — héritée par tous les agents via `base-rules.md`.
 
@@ -237,8 +237,50 @@ Référence canonique : `framework/agents/_shared/context-hygiene-protocol.md` �
 2. **`/clear`** quand on change de tâche — nouvelle tâche = nouvelle session (après commit + todo + état externe)
 3. **Sub-agents** pour explorations lourdes — contexte propre, retourne juste la synthèse
 4. **`/compact` proactif à 50-60%** — avec instruction explicite (préserve X, oublie Y), avant le compact auto à 80%
+5. **Session lock** — geler outils + modèle au démarrage ; ne jamais ajouter/retirer un MCP ou `/model` mid-session (invalide le cache prefix)
 
-Audit : agent `gandalf` (34, vérifie les 4 règles) · skill `/context-audit` (score 0-100)
+Audit : agent `gandalf` (34, vérifie les 5 règles) · skill `/context-audit` (score 0-100)
+
+## Performance & Token Economy
+
+### Règle 5 — Session lock (geler outils et modèle)
+
+Ne jamais ajouter, retirer un outil MCP ou changer de modèle en cours de session. Chaque changement invalide le préfixe de cache et force une relecture complète (cache miss). Cache hit = **0.1×** le prix d'entrée ; cache write = **1.25×** (TTL 5 min). Geler dès le démarrage.
+
+```json
+// ~/.claude/settings.json (variables d'environnement recommandées)
+{
+  "env": {
+    "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80"
+  }
+}
+```
+
+- `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` — désactive le contexte 1M d'Opus 4.7, force 200K (compact auto à ~155K, plus prévisible et moins cher)
+- `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80` — déclenche le compact à 80% plutôt qu'à l'overflow
+
+Activation : `./install.sh --with-session-defaults` (opt-in, skill `/session-defaults`).
+
+### PDF — pdftotext > Read
+
+`Read` sur un PDF charge les pages comme images (coût élevé). Utiliser `pdftotext` :
+
+```bash
+pdftotext "$1" -   # texte brut → stdout
+```
+
+Exception : l'utilisateur demande explicitement d'analyser des images ou graphiques dans le PDF → `Read`.
+
+### Task Delegation — tiers modèles
+
+Spawner des sous-agents pour isoler le contexte, paralléliser le travail indépendant, ou déléguer les tâches mécaniques. Choisir le modèle le moins cher capable de faire la sous-tâche :
+
+- **Haiku** : tâches mécaniques en masse, pas de jugement requis
+- **Sonnet** : recherche ciblée, exploration de code, synthèse dans le périmètre
+- **Opus** : sous-tâches nécessitant une vraie planification ou des arbitrages
+
+Si un sous-agent réalise qu'il a besoin d'un modèle supérieur → retourner au parent. Le parent possède l'output final et la synthèse cross-spawn.
 
 ## Context Manifest (ULK-CM1)
 

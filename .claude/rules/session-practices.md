@@ -1,8 +1,8 @@
 # LLM Session Best Practices
 
-> Référence canonique : `agents/_shared/context-hygiene-protocol.md` (4 règles obligatoires).
+> Référence canonique : `agents/_shared/context-hygiene-protocol.md` (5 règles obligatoires).
 
-## Les 4 règles d'hygiène de contexte
+## Les 5 règles d'hygiène de contexte
 
 ### Règle 1 — `/rewind` au lieu de corriger
 Quand Claude part dans la mauvaise direction, n'essayez pas de le corriger avec un message de plus. La mauvaise tentative reste dans le contexte et pollue tout ce qui suit. **Reculez avec `/rewind` et reformulez.**
@@ -20,6 +20,21 @@ Le compact automatique se déclenche au-delà de 80%, mais c'est déjà trop tar
 /compact Préserve : décision archi (option B), fichiers en édition
 (src/auth.ts), bug en cours (#A042). Oublie les pistes abandonnées.
 ```
+
+### Règle 5 — Lock the prefix (démarrage de session)
+Ne jamais ajouter, retirer un serveur MCP ou changer de modèle **en cours de session**. Ces opérations invalident le préfixe de cache et forcent une relecture complète (cache miss = 10× plus cher qu'un hit). **Geler outils + modèle avant la première requête.**
+
+Variables recommandées dans `~/.claude/settings.json` :
+```json
+{
+  "env": {
+    "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80"
+  }
+}
+```
+
+Activation via `./install.sh --with-session-defaults` (skill `/session-defaults`).
 
 ---
 
@@ -62,6 +77,8 @@ Le compact automatique se déclenche au-delà de 80%, mais c'est déjà trop tar
 | Claude oublie ce qui a été dit il y a 5 prompts | `/compact` ou `/clear` selon avancement |
 | Contexte > 50% | `/compact` proactif (Règle 4) |
 | Contexte > 80% | `/clear` immédiat |
+| Ajout/retrait MCP envisagé mid-session | Attendre la prochaine session (Règle 5) |
+| `/model` mid-session | Relancer la session avec le bon modèle (Règle 5) |
 
 ## Anti-Patterns
 
@@ -73,14 +90,20 @@ Le compact automatique se déclenche au-delà de 80%, mais c'est déjà trop tar
 | Multi-tasking | Pollution croisée | Une tâche par session (Règle 2) |
 | Attendre les 80% | Déjà en dérive | `/compact` proactif à 50-60% (Règle 4) |
 | Ignorer le % | Context rot garanti | Surveiller et `/compact`/`/clear` |
+| Ajouter MCP mid-session | Cache miss total | Geler au démarrage (Règle 5) |
 
 ## Commandes Gandalf
-- `gandalf` — Health check complet (vérifie les 4 règles)
+- `gandalf` — Health check complet (vérifie les 5 règles)
 - `gandalf status` — Évaluation rapide du contexte
 - `gandalf save` — Guide pour persister l'état avant `/clear`
-- `gandalf rules` — Rappel des 4 règles d'hygiène
+- `gandalf rules` — Rappel des 5 règles d'hygiène
 
 ## Skill `/context-audit`
 - Score de santé contexte 0-100
 - Détecte le token waste (MCP inutiles, CLAUDE.md bloaté, skills surdimensionnées)
-- Vérifie le respect des 4 règles d'hygiène de contexte
+- Vérifie le respect des 5 règles d'hygiène de contexte
+
+## Skill `/session-defaults` (opt-in)
+- Écrit `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` et `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80` dans `~/.claude/settings.json`
+- Activation : `./install.sh --with-session-defaults`
+- Économie estimée : significant reduction sur les sessions Opus 4.7 longues

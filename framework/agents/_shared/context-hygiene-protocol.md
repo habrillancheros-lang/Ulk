@@ -158,6 +158,31 @@ Avant chaque phase longue (Phase 4 build, Phase 6 ship), vérifier le contexte. 
 
 ---
 
+## Règle 5 — Lock the prefix (geler outils et modèle)
+
+Le prompt cache est le levier le plus puissant dans Claude Code. Chaque cache hit coûte **0.1×** le prix d'entrée ; chaque miss force une relecture complète.
+
+**Ne jamais ajouter ou retirer un serveur MCP, un outil ou changer de modèle en cours de session.** Ces opérations invalident le préfixe mis en cache et imposent un cache write complet (1.25× ou 2× selon le TTL).
+
+| Opération | Effet sur le cache |
+|-----------|-------------------|
+| Ajouter un MCP mid-session | ❌ Invalide le préfixe — cache miss total |
+| Retirer un outil mid-session | ❌ Invalide le préfixe — cache miss total |
+| `/model` mid-session | ❌ Invalide le préfixe — cache miss total |
+| Outil steady, usage continu | ✅ Cache hit répété — reset TTL gratuit |
+
+### À faire
+
+1. **Figer les outils au démarrage** — décider quels MCP servers sont actifs avant la première requête
+2. **Désactiver les MCP inutilisés** — chaque serveur superflu élargit le préfixe et alourdit le cache write
+3. **Ne pas utiliser `/model` en cours de session** — choisir le modèle au démarrage et s'y tenir
+
+### Pour les orchestrateurs
+
+Avant de spawner des sous-agents, vérifier que l'ensemble des outils nécessaires est déjà chargé. Ne pas activer de nouveaux MCP servers en phase build/verify.
+
+---
+
 ## Application pour les skills
 
 Les skills doivent aussi respecter ce protocole :
@@ -180,6 +205,7 @@ Les skills doivent aussi respecter ce protocole :
 | 2. `/clear` | Changement de tâche | Nouvelle session après checklist persist |
 | 3. Sub-agents | Exploration lourde | Déléguer dès le départ |
 | 4. `/compact` proactif | Contexte > 50% | Compacter avec instruction explicite |
+| 5. Lock the prefix | Démarrage de session | Geler outils + modèle — ne pas changer mid-session |
 
 **Règle d'or transversale** : le contexte est une ressource finie. **Ne jamais le polluer pour économiser un message.**
 

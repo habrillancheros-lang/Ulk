@@ -61,8 +61,9 @@ type installFlags struct {
 	withDesignCLIs     bool
 	withDevOpsCLIs     bool
 	withMobileCLIs     bool
-	withCurlMD         bool
-	withMiniBrowser    bool
+	withCurlMD          bool
+	withMiniBrowser     bool
+	withSessionDefaults bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -116,6 +117,7 @@ func init() {
 	f.Bool("without-faru", false, "Skip faru install (keeps project in obsidian legacy mode)")
 	f.Bool("with-kami-skill", false, "Install kami documents skill (npx skills add tw93/kami)")
 	f.Bool("with-code-graph", false, "Print Code Review Graph install instructions (Python 3.10+ required)")
+	f.Bool("with-session-defaults", false, "Install /session-defaults skill (writes CLAUDE_CODE_DISABLE_1M_CONTEXT + CLAUDE_AUTOCOMPACT_PCT_OVERRIDE to settings.json)")
 	f.Bool("with-cloud-clis", false, "Install cloud CLIs (aws, gcloud, doctl, railway, fly…)")
 	f.Bool("with-database-clis", false, "Install database CLIs (neonctl, supabase, psql…)")
 	f.Bool("with-security-clis", false, "Install security CLIs (trivy, snyk, semgrep…)")
@@ -385,6 +387,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-mobile-clis", &flags.withMobileCLIs)
 	boolFlag("with-curl-md", &flags.withCurlMD)
 	boolFlag("with-mini-browser", &flags.withMiniBrowser)
+	boolFlag("with-session-defaults", &flags.withSessionDefaults)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("fast", &flags.fast)
@@ -450,6 +453,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("mobile-clis", flags.withMobileCLIs)
 	set("curl-md", flags.withCurlMD)
 	set("mini-browser", flags.withMiniBrowser)
+	set("session-defaults", flags.withSessionDefaults)
 
 	// --without-* flags: explicit opt-out for modules that are enabledByDefault.
 	// These run AFTER the additive --with-* loop so the user's intent wins.

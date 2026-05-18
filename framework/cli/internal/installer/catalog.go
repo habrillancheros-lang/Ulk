@@ -281,6 +281,16 @@ var All = []Installable{
 		communitySubdir: "caveman/caveman-output",
 		skillPrefix:     "caveman-output",
 	},
+	&SkillModule{
+		base: base{key: "session-defaults", flag: "--with-session-defaults", label: "session-defaults", description: "/session-defaults — écrit CLAUDE_CODE_DISABLE_1M_CONTEXT=1 + CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80 dans settings.json", removeGlobs: []string{"skills/session-defaults"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Désactive le contexte 1M Opus 4.7 (force 200K) et fixe le compact à 80% : cache plus stable, sessions moins coûteuses.",
+				Unlocks: "Skill /session-defaults idempotente pour configurer les env vars token-economy en un run.",
+				Without: "Opus 4.7 utilise 1M de contexte par défaut : cache prefix plus large, compact auto tardif, sessions plus chères.",
+			}},
+		communitySubdir: "session-defaults",
+		skillPrefix:     "session-defaults",
+	},
 	&ExternalModule{
 		base: base{key: "caveman-shrink", flag: "--with-caveman-shrink", label: "caveman-shrink", description: "MCP stdio proxy — compresse tools/list descriptions (-60% cache write, MIT)", category: "tools",
 			pedagogy: Pedagogy{
