@@ -50,26 +50,26 @@ func (m *BundleModule) Install(ctx *Context) error {
 		if _, err := exec.LookPath(t.Command); err == nil {
 			skipped++
 			ctx.progressTool(toolName, subStatusSkipped, "already present")
-			m.record(ctx, toolName, subStatusSkipped, "already present")
+			m.record(ctx, toolName, subStatusSkipped, "already present", "")
 			continue
 		}
 		if altFound(t.AltCheckPaths) {
 			skipped++
 			ctx.progressTool(toolName, subStatusSkipped, "already present")
-			m.record(ctx, toolName, subStatusSkipped, "already present")
+			m.record(ctx, toolName, subStatusSkipped, "already present", "")
 			continue
 		}
 		installCmd := m.installCmd(t)
 		if installCmd == "" {
 			skipped++
 			ctx.progressTool(toolName, subStatusSkipped, "no install recipe for this OS")
-			m.record(ctx, toolName, subStatusSkipped, "no install recipe for this OS")
+			m.record(ctx, toolName, subStatusSkipped, "no install recipe for this OS", "")
 			continue
 		}
 		if ctx.DryRun {
 			ctx.progressTool(toolName, subStatusSkipped, "[dry-run] "+installCmd)
 			skipped++
-			m.record(ctx, toolName, subStatusSkipped, "[dry-run] "+installCmd)
+			m.record(ctx, toolName, subStatusSkipped, "[dry-run] "+installCmd, "")
 			continue
 		}
 		// Announce the in-flight install so the TUI can show a live arrow
@@ -80,11 +80,11 @@ func (m *BundleModule) Install(ctx *Context) error {
 			failed++
 			failures = append(failures, fmt.Sprintf("%s: %s", t.Command, err))
 			ctx.progressTool(toolName, subStatusFailed, err.Error())
-			m.record(ctx, toolName, subStatusFailed, err.Error())
+			m.record(ctx, toolName, subStatusFailed, err.Error(), installCmd)
 		} else {
 			installed++
 			ctx.progressTool(toolName, subStatusInstalled, "")
-			m.record(ctx, toolName, subStatusInstalled, "")
+			m.record(ctx, toolName, subStatusInstalled, "", "")
 		}
 	}
 
@@ -191,9 +191,9 @@ func requiresSudo(stderr string) bool {
 }
 
 // record appends the per-tool outcome to the run-wide Result so the final
-// recap can group results across all bundles. The bundle key (m.key()) is
-// used so a noisy failure can be traced back to its category.
-func (m *BundleModule) record(ctx *Context, tool, status, detail string) {
+// recap can group results across all bundles. recipe carries the install
+// command for failed tools so the Done screen can propose a fix.
+func (m *BundleModule) record(ctx *Context, tool, status, detail, recipe string) {
 	if ctx.Result == nil {
 		return
 	}
@@ -202,6 +202,7 @@ func (m *BundleModule) record(ctx *Context, tool, status, detail string) {
 		Tool:   tool,
 		Status: status,
 		Detail: detail,
+		Recipe: recipe,
 	})
 }
 

@@ -323,6 +323,7 @@ func toToolOutcomes(in []installer.ToolOutcome) []tui.ToolOutcome {
 			Tool:   t.Tool,
 			Status: t.Status,
 			Detail: t.Detail,
+			Recipe: t.Recipe,
 		}
 	}
 	return out

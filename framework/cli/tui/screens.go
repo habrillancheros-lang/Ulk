@@ -100,7 +100,8 @@ type ToolOutcome struct {
 	Bundle string
 	Tool   string
 	Status string // "installed", "skipped", "failed"
-	Detail string
+	Detail string // "already present" | "no install recipe for this OS" | error msg
+	Recipe string // install command to retry (non-empty for failed tools)
 }
 
 // PrintDone prints the success screen after installation.
@@ -248,25 +249,28 @@ func buildUnlockedRecap(outcomes []ModuleOutcome) string {
 // tool outcome, surfaced in Peach so a partial install is never hidden behind
 // an all-green recap. Returns "" when nothing went wrong.
 func buildNotesRecap(tools []ToolOutcome) string {
-	type fail struct{ tool, detail string }
-	var skipped []string
+	type fail struct{ tool, detail, recipe string }
 	var failed []fail
+	var notApplicable []string
 	for _, t := range tools {
 		switch t.Status {
-		case "skipped":
-			skipped = append(skipped, t.Tool)
 		case "failed":
-			failed = append(failed, fail{tool: t.Tool, detail: t.Detail})
+			failed = append(failed, fail{tool: t.Tool, detail: t.Detail, recipe: t.Recipe})
+		case "skipped":
+			if t.Detail == "no install recipe for this OS" {
+				notApplicable = append(notApplicable, t.Tool)
+			}
+			// "already present" is a success — never surfaced in notes
 		}
 	}
-	if len(skipped) == 0 && len(failed) == 0 {
+	if len(failed) == 0 && len(notApplicable) == 0 {
 		return ""
 	}
 
 	var b strings.Builder
 	fmt.Fprintln(&b, "  "+styleDoneNote.Render("À noter :"))
 	if len(failed) > 0 {
-		fmt.Fprintf(&b, "    %s %d outil(s) en échec — relancez ou installez-les à la main :\n",
+		fmt.Fprintf(&b, "    %s %d outil(s) en échec — commande pour réinstaller :\n",
 			sprintPeach("✗"), len(failed))
 		for _, f := range failed {
 			detail := f.detail
@@ -274,12 +278,16 @@ func buildNotesRecap(tools []ToolOutcome) string {
 				detail = "no error message"
 			}
 			fmt.Fprintf(&b, "        %s — %s\n", sprintPeach(f.tool), styleDoneItemDim.Render(detail))
+			if f.recipe != "" {
+				fmt.Fprintf(&b, "          %s %s\n",
+					styleDoneItemDim.Render("→"), styleDoneCmd.Render(f.recipe))
+			}
 		}
 	}
-	if len(skipped) > 0 {
-		fmt.Fprintf(&b, "    %s %d outil(s) ignoré(s) (déjà présents ou non applicables) : %s\n",
-			styleDoneNote.Render("⊘"), len(skipped),
-			styleDoneItemDim.Render(strings.Join(skipped, ", ")))
+	if len(notApplicable) > 0 {
+		fmt.Fprintf(&b, "    %s non disponible sur cet OS : %s\n",
+			sprintDim("—"),
+			styleDoneItemDim.Render(strings.Join(notApplicable, ", ")))
 	}
 	return b.String()
 }
@@ -299,17 +307,25 @@ func buildToolRecap(tools []ToolOutcome) string {
 	if len(tools) == 0 {
 		return ""
 	}
-	var installed, skipped []string
-	type fail struct{ tool, detail string }
+	var installed, alreadyPresent, notApplicable []string
+	type fail struct{ tool, detail, recipe string }
 	var failed []fail
 	for _, t := range tools {
 		switch t.Status {
 		case "installed":
 			installed = append(installed, t.Tool)
 		case "skipped":
-			skipped = append(skipped, t.Tool)
+			switch t.Detail {
+			case "already present":
+				alreadyPresent = append(alreadyPresent, t.Tool)
+			case "no install recipe for this OS":
+				notApplicable = append(notApplicable, t.Tool)
+			// dry-run and others treated as already-present for display purposes
+			default:
+				alreadyPresent = append(alreadyPresent, t.Tool)
+			}
 		case "failed":
-			failed = append(failed, fail{tool: t.Tool, detail: t.Detail})
+			failed = append(failed, fail{tool: t.Tool, detail: t.Detail, recipe: t.Recipe})
 		}
 	}
 
@@ -317,23 +333,29 @@ func buildToolRecap(tools []ToolOutcome) string {
 	fmt.Fprintln(&b, "  "+styleDoneItem.Render("Outils CLI :"))
 
 	if len(installed) > 0 {
-		line := fmt.Sprintf("    %s installed (%d) : %s",
+		fmt.Fprintf(&b, "    %s installés   (%d) : %s\n",
 			sprintGreen("✓"), len(installed), strings.Join(installed, ", "))
-		fmt.Fprintln(&b, line)
 	}
-	if len(skipped) > 0 {
-		line := fmt.Sprintf("    %s skipped   (%d) : %s",
-			sprintDim("⊘"), len(skipped), sprintDim(strings.Join(skipped, ", ")))
-		fmt.Fprintln(&b, line)
+	if len(alreadyPresent) > 0 {
+		fmt.Fprintf(&b, "    %s déjà là     (%d) : %s\n",
+			sprintGreen("✓"), len(alreadyPresent), sprintDim(strings.Join(alreadyPresent, ", ")))
+	}
+	if len(notApplicable) > 0 {
+		fmt.Fprintf(&b, "    %s n/a OS      (%d) : %s\n",
+			sprintDim("—"), len(notApplicable), sprintDim(strings.Join(notApplicable, ", ")))
 	}
 	if len(failed) > 0 {
-		fmt.Fprintf(&b, "    %s failed    (%d) :\n", sprintPeach("✗"), len(failed))
+		fmt.Fprintf(&b, "    %s échecs      (%d) :\n", sprintPeach("✗"), len(failed))
 		for _, f := range failed {
 			detail := f.detail
 			if detail == "" {
 				detail = "no error message"
 			}
 			fmt.Fprintf(&b, "        %s — %s\n", sprintPeach(f.tool), styleDoneItemDim.Render(detail))
+			if f.recipe != "" {
+				fmt.Fprintf(&b, "          %s %s\n",
+					styleDoneItemDim.Render("→"), styleDoneCmd.Render(f.recipe))
+			}
 		}
 	}
 	return b.String()

@@ -33,7 +33,8 @@ type ToolOutcome struct {
 	Bundle string // bundle key (e.g. "container-clis")
 	Tool   string // command name (e.g. "docker")
 	Status string // "installed", "skipped", "failed"
-	Detail string // optional reason ("already present", "timeout after 5m0s", …)
+	Detail string // reason: "already present" | "no install recipe for this OS" | error msg
+	Recipe string // install command to retry (populated for failed tools)
 }
 
 // Installer orchestrates the installation.

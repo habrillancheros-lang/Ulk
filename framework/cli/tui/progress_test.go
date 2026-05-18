@@ -123,12 +123,12 @@ func TestBuildToolRecapGroupsByStatus(t *testing.T) {
 	got := buildToolRecap(tools)
 	for _, want := range []string{
 		"Outils CLI",
-		"installed (2)",
+		"installés   (2)",
 		"docker",
 		"imagemagick",
-		"skipped",
+		"déjà là",
 		"k9s",
-		"failed    (1)",
+		"échecs      (1)",
 		"lazydocker",
 		"timeout after 5m0s",
 	} {
