@@ -270,6 +270,9 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 		return fmt.Errorf("save state: %w", err)
 	}
 
+	// Persist source dir so future invocations from any cwd can find the repo
+	_ = persistSourceDir(sourceDir)
+
 	// Clean up backup now that state is persisted
 	rb.Cleanup(backup)
 
@@ -500,7 +503,7 @@ func resolveClaudeDir() (string, error) {
 }
 
 // resolveSourceDir finds the ulk repo root containing framework/.
-// Priority: explicit flag > ULK_SOURCE env > binary-adjacent > cwd.
+// Priority: explicit flag > ULK_SOURCE env > binary-adjacent > persisted (~/.ulk/source-path) > cwd.
 func resolveSourceDir(explicit string) (string, error) {
 	if explicit != "" {
 		return validateSourceDir(explicit)
@@ -516,12 +519,47 @@ func resolveSourceDir(explicit string) (string, error) {
 			}
 		}
 	}
+	// Persisted path from previous install
+	if dir := loadPersistedSourceDir(); dir != "" && isSourceDir(dir) {
+		return dir, nil
+	}
 	// Fallback: cwd (dev usage)
 	cwd, err := os.Getwd()
 	if err != nil {
 		return "", err
 	}
 	return validateSourceDir(cwd)
+}
+
+func sourcePathFile() string {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(home, ".ulk", "source-path")
+}
+
+func loadPersistedSourceDir() string {
+	p := sourcePathFile()
+	if p == "" {
+		return ""
+	}
+	b, err := os.ReadFile(p)
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(b))
+}
+
+func persistSourceDir(dir string) error {
+	p := sourcePathFile()
+	if p == "" {
+		return nil
+	}
+	if err := os.MkdirAll(filepath.Dir(p), 0755); err != nil {
+		return err
+	}
+	return os.WriteFile(p, []byte(dir+"\n"), 0644)
 }
 
 func validateSourceDir(dir string) (string, error) {
