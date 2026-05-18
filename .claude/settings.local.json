@@ -11,7 +11,16 @@
       "Bash(rtk proxy *)",
       "Bash(rtk ls *)",
       "Bash(rtk git *)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Bash(rtk wc *)",
+      "Bash(rtk diff *)",
+      "Bash(node -e \"const r=require\\('./framework/agents/registry.json'\\); console.log\\(Array.isArray\\(r\\)?r.length:\\(r.agents?r.agents.length:Object.keys\\(r\\).length\\)\\)\")",
+      "Bash(rtk grep *)",
+      "Bash(git check-ignore *)",
+      "Bash(cd *)",
+      "Bash(rtk find *)",
+      "Bash(rtk read *)",
+      "Bash(node -e \"console.log\\(require\\('./framework/agents/registry.json'\\).length\\)\")"
     ]
   }
 }

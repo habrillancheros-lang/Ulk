@@ -99,7 +99,7 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
   section critique lors d'un refactor. Voir `framework/tests/agents/bruce.golden.md`
   comme référence de format.
 
-- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **63**.
+- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **65**.
   Trous individuels (historiques, ne pas réutiliser) : 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37.
   > Note : 12 n'est PAS un trou — `agents/test/` existe (agents de test).
 - **Sous-dossiers collections** (préfixes de groupe, namespace distinct des fichiers racine) :
@@ -144,9 +144,9 @@ Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opu
 | **task-runner** | `taskrunner_metrics` | Vélocité, ajustements catégorie, blocages récurrents |
 | **2b3** | `checkpoint_patterns` | Issues récurrentes, taux succès simplification |
 | **steve** | `steve_project_state` | Décisions API, plateformes cibles, signing, phases |
-| **fluke** | `fluke_project_state` | Stack web, source API, flutter vs kotlin, form factors Android, phases |
+| **alex** | `alex_user_preferences` + `alex_project_history` | Préférences musitech, sources fiables, historique projets conseillés |
 | **tony** | `tony_user_preferences` + `tony_project_history` | Stacks préférées, tech évitées, niveau d'expérience, historique projets conseillés |
-| **xavier** | `xavier_known_projects` + `xavier_recurring_mismatches` | Index global projets connus, fingerprint comptes (GH/Vercel/email/hostname), mismatches récurrents |
+| **agathe** | `agathe_user_aesthetic` + `agathe_project_history` | Goût DA, état design system, historique projets |
 
 ## Protocoles partagés (`agents/_shared/`)
 
