@@ -5,7 +5,7 @@
 # Cible le cache write : compresse les `description` dans tools/list,
 # prompts/list, resources/list — gain ~-60% sur les descriptions MCP.
 #
-# Spec : docs/09-research/spike-caveman-shrink.md
+# Spec : docs/research/spike-caveman-shrink.md
 # Upstream : https://github.com/JuliusBrussee/caveman (npm: caveman-shrink, MIT)
 
 set -euo pipefail

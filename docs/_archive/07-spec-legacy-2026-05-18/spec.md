@@ -183,7 +183,7 @@ Utilisateur: "checkpoint"
 Les agents ulk sont portables vers [Managed Agents Anthropic](https://anthropic.com) pour exécution cloud sans machine locale. 5 agents prioritaires portés : ed209, sargeras, lovecraft, ci-guard, 2b3.
 
 - Spec détaillée : [[spec-managed-agents|Managed Agents — spec]]
-- Guide démarrage : [[13-guides/managed-agents|Getting Started]]
+- Guide démarrage : [[guides/managed-agents|Getting Started]]
 - Protocol de portage : `framework/agents/_shared/managed-agents-protocol.md`
 
 ---
@@ -1436,7 +1436,7 @@ Supprimé en v4.4.0 (un cycle après le freeze).
 **Stack** : Wails v2 (Go + frontend Svelte dans NSApp). Même module `internal/` que le CLI.
 
 > [!NOTE] Apple frameworks (macOS 26+)
-> Lors du spike Wails, envisager d'intégrer : **Apple Vision** (OCR screenshots Figma/a11y, ~100 LOC Swift wrapper) et **FoundationModels** (modèle 3B on-device, ~200ms vs 800ms apfel subprocess, imports conditionnels macOS 26+). Source : `docs/09-research/apple-frameworks-spike.md`. Verdict actuel : MAYBE.
+> Lors du spike Wails, envisager d'intégrer : **Apple Vision** (OCR screenshots Figma/a11y, ~100 LOC Swift wrapper) et **FoundationModels** (modèle 3B on-device, ~200ms vs 800ms apfel subprocess, imports conditionnels macOS 26+). Source : `docs/research/apple-frameworks-spike.md`. Verdict actuel : MAYBE.
 
 **Distribution** : Homebrew Cask dans le même tap `izo/homebrew-tap`.
 
@@ -2058,4 +2058,4 @@ Livrables :
 - [[06-architecture|Architecture]]
 - [[04-user-stories|User Stories]]
 - [[../08-todos/todo|Kanban Monoboard]]
-- [[../00-meta/context|Context LLM]]
+- [[../meta/context|Context LLM]]

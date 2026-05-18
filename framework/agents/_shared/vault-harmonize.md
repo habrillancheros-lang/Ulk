@@ -170,7 +170,7 @@ Options :
 ```bash
 BACKUP_DIR="docs/_archive-$(date +%Y-%m-%d-%H%M)"
 mkdir -p "$BACKUP_DIR"
-cp -r docs/*.md docs/00-meta docs/01-specs "$BACKUP_DIR/" 2>/dev/null || true
+cp -r docs/*.md docs/meta docs/rewrite "$BACKUP_DIR/" 2>/dev/null || true
 
 # Snapshot inventory
 find docs/ -type f -name "*.md" -not -path "*_archive*" | while read f; do
@@ -215,7 +215,7 @@ Toujours dans `docs/` pour rester versionnable par git si l'utilisateur commit.
 | `docs/todo.md` | shuri (01) | mode=todo |
 | `docs/context.md` | friday (09) | mode=context |
 | `docs/README.md` | shuri (01) | mode=sync |
-| `docs/00-meta/index.md` | friday (09) | mode=index |
+| `docs/meta/index.md` | friday (09) | mode=index |
 | `docs/_HOME.md` | obsidian-vault (39) | mode=moc |
 | `docs/01-cahier-des-charges-*.md` | strange (16) | mode=full |
 

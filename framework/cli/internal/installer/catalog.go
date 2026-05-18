@@ -290,7 +290,7 @@ var All = []Installable{
 			}},
 		dep:     "npm",
 		runCmd:  []string{"sh", "-c", "if command -v caveman-shrink >/dev/null 2>&1; then echo \"caveman-shrink déjà présent : $(caveman-shrink --version 2>/dev/null || echo installed)\"; exit 0; fi; npm install -g caveman-shrink"},
-		message: "npm requis : brew install node. Wrap manuel des serveurs MCP : ./framework/tools/caveman-shrink-wrap.sh apply — voir docs/09-research/spike-caveman-shrink.md.",
+		message: "npm requis : brew install node. Wrap manuel des serveurs MCP : ./framework/tools/caveman-shrink-wrap.sh apply — voir docs/research/spike-caveman-shrink.md.",
 	},
 	&SkillModule{
 		base: base{key: "tech-debt-audit", flag: "--with-tech-debt-skill", label: "tech-debt-audit", description: "/tech-debt-audit (ksimback, MIT) — audit de dette technique cité file:line → TECH_DEBT_AUDIT.md", removeGlobs: []string{"skills/tech-debt-audit"}, category: "skills-opt",

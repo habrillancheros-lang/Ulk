@@ -30,4 +30,4 @@ tags: [ulk, skills, community, marketing]
 - [ ] Skill lue et analysée
 - [ ] Verdict : ADOPT / ADOPT-CONDITIONAL / NO-GO
 - [ ] Si ADOPT : plan d'intégration (flag install.sh, hints dans mdr/Tony)
-- [ ] Spike dans `docs/09-research/spike-marketingskills.md`
+- [ ] Spike dans `docs/research/spike-marketingskills.md`

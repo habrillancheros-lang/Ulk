@@ -30,4 +30,4 @@ tags: [ulk, skills, authoring, token-efficiency, cli]
 - [ ] Verdict ADOPT / ADOPT-CONDITIONAL / NO-GO pour chaque outil
 - [ ] Si ADOPT curl.md : ajouté registry + flag install.sh
 - [ ] Si ADOPT getskillify : mention dans agents-authoring.md + workflow skill creation
-- [ ] Spike dans `docs/09-research/`
+- [ ] Spike dans `docs/research/`

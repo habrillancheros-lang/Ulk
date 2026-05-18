@@ -18,7 +18,7 @@ tags: [ulk, apple, macos, vision, wails]
 
 Wrapper Swift pour l'app Wails (ULK-178+) permettant d'utiliser Apple Vision pour l'OCR de screenshots Figma et l'analyse du dashboard d'accessibilité.
 
-Référence : `docs/09-research/apple-frameworks-spike.md` (APPLE-001).
+Référence : `docs/research/apple-frameworks-spike.md` (APPLE-001).
 
 ## Détails techniques
 

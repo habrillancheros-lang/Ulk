@@ -190,7 +190,7 @@ Invocation : `ulk ma <agent> "<prompt>"`.
 ./framework/tools/accountability-report.sh --since 2026-05-01 --json
 ```
 
-Le journal `read-coverage.jsonl` est inspiré de `nav-stats` (alekspetrov/navigator) — voir spike `docs/09-research/spike-navigator-skills.md` (ULK-280). Il complète Gandalf (34) et `/context-audit` côté détection de token waste : un fichier > 200 lignes lu en entier pour une info ponctuelle devient un candidat à `/symbols` (LSP). Un fichier relu plusieurs fois (ratio > 200%) devient un candidat à `loads_files:` ou à une entrée mémoire `_memory/`.
+Le journal `read-coverage.jsonl` est inspiré de `nav-stats` (alekspetrov/navigator) — voir spike `docs/research/spike-navigator-skills.md` (ULK-280). Il complète Gandalf (34) et `/context-audit` côté détection de token waste : un fichier > 200 lignes lu en entier pour une info ponctuelle devient un candidat à `/symbols` (LSP). Un fichier relu plusieurs fois (ratio > 200%) devient un candidat à `loads_files:` ou à une entrée mémoire `_memory/`.
 
 Spec complète : [`framework/accountability/protocol.md`](framework/accountability/protocol.md).
 
@@ -240,6 +240,6 @@ Détails complets : [`framework/agents/_shared/model-policy.md`](framework/agent
 ## Documentation
 
 - **[Guide](docs/guides/guide.md)** — Démarrage, workflows, FAQ
-- **[ADR](docs/00-meta/adr.md)** — Décisions d'architecture et leurs raisons
-- **[Glossaire](docs/00-meta/glossaire.md)** — Terminologie ulk
+- **[ADR](docs/meta/adr.md)** — Décisions d'architecture et leurs raisons
+- **[Glossaire](docs/meta/glossaire.md)** — Terminologie ulk
 - **[Spec projet](docs/spec.md)** — État et roadmap du projet

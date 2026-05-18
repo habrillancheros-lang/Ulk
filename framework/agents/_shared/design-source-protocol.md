@@ -28,7 +28,7 @@ related:
 
 > [!note] Périmètre prescriptif
 > Ce protocole décrit la convention pour les **projets utilisateurs** gérés avec ulk.
-> Le repo ulk lui-même stocke ses artefacts design dans `docs/12-design-system/`
+> Le repo ulk lui-même stocke ses artefacts design dans `docs/design-system/`
 > (généré, régénérable) — `docs/design-wireframe/` n'existe pas dans ulk.
 
 ## 1. Les deux artefacts canoniques

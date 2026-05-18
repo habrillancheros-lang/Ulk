@@ -23,7 +23,7 @@ Feature livrée (PR #160) : module installer `--with-caveman-shrink`, wrapper ba
 1. **Wrap les MCP encore actifs** après application TOK-006 (Figma seul si CLIs natives `gh`/`vercel`/`notion`/`linear.sh` couvrent le reste)
 2. **Mesurer le delta cache write** sur 7 jours via Killbill (56) et accountability trail (`.ulk-reports/accountability.jsonl`)
 3. **Confirmer ou invalider** l'estimation −3 à −7% du budget total ($10–25/mois)
-4. **Mettre à jour** `docs/09-research/spike-caveman-shrink.md` avec verdict final ADOPT / ADOPT-CONDITIONAL / NO-GO selon mesure réelle
+4. **Mettre à jour** `docs/research/spike-caveman-shrink.md` avec verdict final ADOPT / ADOPT-CONDITIONAL / NO-GO selon mesure réelle
 
 ## Critères de done
 

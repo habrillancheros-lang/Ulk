@@ -18,7 +18,7 @@ tags: [ulk, apple, macos, foundation-models, wails]
 
 Appel Swift natif (sans subprocess `apfel`) au modèle on-device Apple FoundationModels pour les micro-tâches in-app. Latence estimée ~200ms vs ~800ms apfel subprocess.
 
-Référence : `docs/09-research/apple-frameworks-spike.md` (APPLE-002).
+Référence : `docs/research/apple-frameworks-spike.md` (APPLE-002).
 
 ## Détails techniques
 

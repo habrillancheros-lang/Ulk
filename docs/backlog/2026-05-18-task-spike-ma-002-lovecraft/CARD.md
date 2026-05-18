@@ -18,7 +18,7 @@ tags: [ulk, managed-agents, spike, memory, lovecraft]
 
 Infra validée, YAML généré, custom tools Pattern 9 documentés (`memory_sync_write` implémenté dans `lovecraft-memory-capture.ts`). 3 gaps frontmatter identifiés (custom_tools, trigger, task_budget).
 
-Rapport : `docs/11-audits/spike-ma-002-lovecraft.md`
+Rapport : `docs/audits/spike-ma-002-lovecraft.md`
 
 ## Blocages actuels
 
@@ -31,4 +31,4 @@ Rapport : `docs/11-audits/spike-ma-002-lovecraft.md`
 - [ ] Combler les 3 gaps frontmatter identifiés (custom_tools, trigger, task_budget)
 - [ ] Lancer `ulk ma lovecraft "memory capture"` et vérifier la capture
 - [ ] Valider que `memory_sync_write` écrit correctement dans `docs/_memory/`
-- [ ] Mettre à jour `docs/11-audits/spike-ma-002-lovecraft.md` avec résultat complet
+- [ ] Mettre à jour `docs/audits/spike-ma-002-lovecraft.md` avec résultat complet

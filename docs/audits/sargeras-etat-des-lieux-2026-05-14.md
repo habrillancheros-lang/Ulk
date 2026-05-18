@@ -5,7 +5,7 @@ category: audit
 date: 2026-05-14
 tags: [audit, sargeras, review]
 status: active
-previous: docs/11-audits/sargeras-2026-04-21.md
+previous: docs/audits/sargeras-2026-04-21.md
 ---
 
 # SARGERAS — Etat des lieux Ulk
@@ -85,7 +85,7 @@ previous: docs/11-audits/sargeras-2026-04-21.md
 - **Structure framework/ mature** : 12 sous-dossiers agents (analyze, audit, deploy, docs, frontend, mobile, orchestrators, routines, session, sync, test, vps) + `_shared/` (51 protocoles) + `blueprints/` + `bundles/` + `specials/`. Catégorisation lisible.
 - **Go CLI (`framework/cli/`)** : 9 771 lignes Go organisées en `cmd/`, `internal/`, `tui/`, `app/`, `homebrew/`, `_archive/`. Architecture cobra-style standard.
 - **Nouvelle app Swift (`apps/macos/Ulk/`)** : 2 379 lignes Swift, sous-arbres `Ulk/`, `Tests/`, `Models/`. Workflows CI dédiés (`macos-app.yml`, `macos-release.yml`). **Non documentée dans CLAUDE.md** Project Overview (régression action #4 d'avril).
-- **`docs/12-design-system/`** : existe, contient `tui-prototype.html` + `ulk-zed/`. Mais **CLAUDE.md ligne 121-154 référence `docs/design-wireframe/`** qui n'existe pas — désync structure documentation.
+- **`docs/design-system/`** : existe, contient `tui-prototype.html` + `ulk-zed/`. Mais **CLAUDE.md ligne 121-154 référence `docs/design-wireframe/`** qui n'existe pas — désync structure documentation.
 - **`docs/spec.md`** : référencé par CLAUDE.md (Phase 4, `loads_files`) mais le fichier réel est `docs/07-spec/spec.md` (97.6K). Path obsolète dans CLAUDE.md.
 - **`docs/design.md` ET `docs/DESIGN.md`** : même inode (18499623) — fichier unique sur macOS HFS+ case-insensitive mais **risque de duplication réelle sur Linux/CI**. CLAUDE.md référence `docs/design.md` (minuscule), git suit l'un ou l'autre selon le commit.
 - **Conflit configurations faru** : `.faru` (port 3000, backlog="backlog") **ET** `faru.config.json` (port 3333, `backlogDir: "./backlog"`, autoSync, cardCategories). Deux fichiers actifs → ambiguïté truth source.
@@ -96,7 +96,7 @@ previous: docs/11-audits/sargeras-2026-04-21.md
 ### Violations
 - **P1** — `apps/macos/Ulk/` (2 379L Swift, 4 fichiers de tests) absent de CLAUDE.md Project Overview.
 - **P1** — Conflit `.faru` vs `faru.config.json` (2 configs avec valeurs divergentes).
-- **P2** — `docs/design-wireframe/` référencé 4 fois dans CLAUDE.md mais inexistant ; structure réelle = `docs/12-design-system/`.
+- **P2** — `docs/design-wireframe/` référencé 4 fois dans CLAUDE.md mais inexistant ; structure réelle = `docs/design-system/`.
 - **P2** — `docs/spec.md` référencé dans CLAUDE.md (ligne 231 frontmatter exemple) mais le fichier réel est `docs/07-spec/spec.md`.
 - **P2** — `specials/` vide depuis 2 audits — supprimer ou peupler.
 - **P2** — `blueprints/` + `bundles/` orphelins du registry depuis 3 audits.
@@ -111,7 +111,7 @@ previous: docs/11-audits/sargeras-2026-04-21.md
 ### Recommandations
 - Mettre à jour CLAUDE.md Project Overview pour inclure `apps/macos/Ulk/`.
 - Résoudre `.faru` ↔ `faru.config.json` (conserver le plus complet, supprimer l'autre).
-- Aligner CLAUDE.md sur la structure réelle de `docs/` (utiliser `docs/07-spec/spec.md` et `docs/12-design-system/`, ou renommer en `docs/spec.md` + `docs/design-wireframe/` si c'est le format cible).
+- Aligner CLAUDE.md sur la structure réelle de `docs/` (utiliser `docs/07-spec/spec.md` et `docs/design-system/`, ou renommer en `docs/spec.md` + `docs/design-wireframe/` si c'est le format cible).
 - Supprimer `specials/` (vide depuis 60+ jours).
 
 ---
@@ -224,7 +224,7 @@ previous: docs/11-audits/sargeras-2026-04-21.md
 
 Ulk est un méta-toolkit (framework d'agents IA + CLI + doc), pas un produit shipped à des utilisateurs finaux. Le seul artefact UI est `apps/macos/Ulk` (en développement) et le site documentation. Cet axe n'est pas applicable.
 
-**Note** : le projet contient lui-même un design system embryonnaire (`docs/12-design-system/ulk-zed/`) qui sert d'exemple pédagogique pour les agents Stark/Agathe/Brique — c'est de l'outillage, pas un produit.
+**Note** : le projet contient lui-même un design system embryonnaire (`docs/design-system/ulk-zed/`) qui sert d'exemple pédagogique pour les agents Stark/Agathe/Brique — c'est de l'outillage, pas un produit.
 
 ---
 
@@ -242,7 +242,7 @@ C'est l'axe le plus dégradé depuis avril, suite à un sprint d'expansion (mini
 
 - **CLAUDE.md ligne 7** : `"monorepo de 85 specialized AI agents"` → **registry réel = 87 agents** (jean-claude 63, benjamin 64, code-graph 63 + agents <60). Désync **−2**.
 - **CLAUDE.md ligne 15** : `"install.sh — Wrapper 6 lignes → ulk install"` → réel = **15 lignes**.
-- **CLAUDE.md ligne 121-154** : référence `docs/design-wireframe/` à 4 endroits → structure réelle = **`docs/12-design-system/`**.
+- **CLAUDE.md ligne 121-154** : référence `docs/design-wireframe/` à 4 endroits → structure réelle = **`docs/design-system/`**.
 - **CLAUDE.md ligne 231 (exemple frontmatter)** : `loads_files: docs/spec.md, docs/todo.md` → fichier réel `docs/spec.md` **n'existe pas** (présent à `docs/07-spec/spec.md`).
 - **CLAUDE.md ligne 162-163** : référence `docs/design.md` (minuscule) → coexistence locale avec `docs/DESIGN.md` (HFS+ same inode, mais Linux verra deux fichiers).
 - **CHANGELOG.md** : dernière version **4.2.0** (2026-04-27) → `package.json` version = **4.3.0**. Aucune entrée pour 4.3.0 dans le CHANGELOG (la 4.3.0 a pourtant été utilisée dans `bun.lock`, `bin/ulk`, .recent.md).
@@ -325,8 +325,8 @@ C'est l'axe le plus dégradé depuis avril, suite à un sprint d'expansion (mini
 - **README.md** : 227 lignes, ligne 204 affirme "Agents (85)" — désync.
 - **docs/_HOME.md** : "80 agents", "v4.1.0", "mis à jour 2026-04-25" — **3 désyncs**.
 - **docs/spec.md** : référencé partout mais le fichier réel est `docs/07-spec/spec.md` (97.6K) — structure obsolète dans CLAUDE.md.
-- **docs/11-audits/** : 15 audits (sargeras × 3, amiral, cutkiller, claude-md-audit, astride × 3, spike-ma × 2, pre-release, engineering, apfel). Bonne discipline d'archivage des audits.
-- **docs/reports/** : persiste à côté de `docs/11-audits/` (2 fichiers token-baseline/progress) — fragmentation (action #3 d'avril partiellement résolue : les sargeras audits ont migré, mais le dossier reports/ n'a pas été absorbé).
+- **docs/audits/** : 15 audits (sargeras × 3, amiral, cutkiller, claude-md-audit, astride × 3, spike-ma × 2, pre-release, engineering, apfel). Bonne discipline d'archivage des audits.
+- **docs/reports/** : persiste à côté de `docs/audits/` (2 fichiers token-baseline/progress) — fragmentation (action #3 d'avril partiellement résolue : les sargeras audits ont migré, mais le dossier reports/ n'a pas été absorbé).
 - **`.claude/rules/`** : 6 fichiers path-specific bien organisés (agents-authoring, frontend-agents, cheatheet, packages, native-features, session-practices, install-reference).
 - **`framework/agents/_shared/`** : 51 protocoles partagés — DRY exemplaire.
 - **JSDoc/docstrings** : non audités exhaustivement, présence variable.
@@ -335,7 +335,7 @@ C'est l'axe le plus dégradé depuis avril, suite à un sprint d'expansion (mini
 ### Violations
 - **P1** — CHANGELOG.md ne couvre pas 4.3.0 alors que le bump a eu lieu (semaine du 2026-05-04 selon `.remember/recent.md`).
 - **P1** — docs/_HOME.md gravement obsolète (3 désyncs : count, version, date).
-- **P2** — docs/reports/ non absorbé dans docs/11-audits/ (action #3 d'avril partielle).
+- **P2** — docs/reports/ non absorbé dans docs/audits/ (action #3 d'avril partielle).
 
 ### Points forts
 - Discipline d'audit régulière (15 audits stockés).
@@ -346,7 +346,7 @@ C'est l'axe le plus dégradé depuis avril, suite à un sprint d'expansion (mini
 ### Recommandations
 - **P1** : ajouter section `## [4.3.0] - 2026-05-XX` au CHANGELOG en consolidant les commits depuis 4.2.0 (429 commits depuis 2026-04-21 — gros backlog à documenter).
 - **P1** : régénérer `docs/_HOME.md` (probablement via lovecraft (47) memory distribute ou shuri (01) mode=sync) pour aligner count/version/date.
-- **P2** : absorber `docs/reports/` dans `docs/11-audits/` ou créer `docs/15-reports/` si distinction utile.
+- **P2** : absorber `docs/reports/` dans `docs/audits/` ou créer `docs/reports/` si distinction utile.
 
 ---
 
@@ -400,7 +400,7 @@ C'est l'axe le plus dégradé depuis avril, suite à un sprint d'expansion (mini
 | 2 | Infrastructure | **P0** | Guard les 3 tests `installer/*` qui dépendent de `shot-scraper` avec `t.Skip()` si binaire absent | `framework/cli/internal/installer/installer_test.go` | XS |
 | 3 | Cohérence | P1 | Corriger compte agents dans CLAUDE.md ligne 7 (85 → 87) + README ligne 204 + docs/_HOME.md | `CLAUDE.md`, `README.md`, `docs/_HOME.md` | XS |
 | 4 | Cohérence | P1 | Corriger "Wrapper 6 lignes" → "Wrapper 15 lignes" ou retirer le chiffre | `CLAUDE.md`:15, `.claude/rules/install-reference.md`:10 | XS |
-| 5 | Cohérence | P1 | Aligner les chemins `docs/design-wireframe/` (4 mentions) sur la structure réelle `docs/12-design-system/` | `CLAUDE.md` lignes 121-154 | S |
+| 5 | Cohérence | P1 | Aligner les chemins `docs/design-wireframe/` (4 mentions) sur la structure réelle `docs/design-system/` | `CLAUDE.md` lignes 121-154 | S |
 | 6 | Cohérence | P1 | Aligner `docs/spec.md` → `docs/07-spec/spec.md` (ou créer un alias) | `CLAUDE.md` ligne 231 et autres | S |
 | 7 | Documentation | P1 | Ajouter section CHANGELOG `## [4.3.0]` consolidant les 429 commits depuis 4.2.0 (2026-04-27 → 2026-05-14) | `CHANGELOG.md` | M |
 | 8 | Documentation | P1 | Régénérer `docs/_HOME.md` (lovecraft memory distribute ou shuri sync) — corriger 80→87 agents, 4.1.0→4.3.0, date | `docs/_HOME.md` | S |
@@ -424,7 +424,7 @@ C'est l'axe le plus dégradé depuis avril, suite à un sprint d'expansion (mini
 - **Tests TypeScript + agents-golden** : 715 tests passants (Vitest 105 + golden 610), exécution sub-200ms — discipline de tests rigoureuse.
 - **Architecture Go CLI** : 9 771 lignes structurées en cmd/internal/tui/homebrew, coverage gate 35%, matrice CI ubuntu+macos. Migration TS→Go (v4.2.0 → v4.3.0) techniquement saine.
 - **Sécurité shell** : install.sh wrapper minimal sécurisé (set -euo pipefail), SHA256 dans install-remote, 0 eval, 0 secret commité sur 969 commits.
-- **Discipline audit** : 15 audits stockés dans `docs/11-audits/`, comparables, datés. Cet audit pointe explicitement les régressions vs précédent.
+- **Discipline audit** : 15 audits stockés dans `docs/audits/`, comparables, datés. Cet audit pointe explicitement les régressions vs précédent.
 - **Knowledge vault** : `docs/_memory/` actif (00-MOC + 8 catégories), lovecraft (47) + shuri (01) capture/distribute opérationnels, hook auto-dream disponible.
 - **Plugins natifs intégrés** : `/feature-dev`, `/simplify`, `/commit`, `/pr-review-toolkit`, `/frontend-design`, `/claude-md-improver` — pas de réinvention de la roue.
 - **5 workflows CI distincts** : test/test-agents/release/macos × 2 — bonne séparation par layer.
@@ -483,4 +483,4 @@ Au-delà du blocage CI, le projet souffre d'une **dette de cohérence accumulée
 
 ---
 
-*Rapport produit en mode direct (lecture filesystem + métriques live). Comparatif établi avec `docs/11-audits/sargeras-2026-04-21.md` (7.7/10). Prochaine passe recommandée : **après fix CI rouge** (action #1) — le reste du top 20 peut être traité en sprint dédié 1-2 jours.*
+*Rapport produit en mode direct (lecture filesystem + métriques live). Comparatif établi avec `docs/audits/sargeras-2026-04-21.md` (7.7/10). Prochaine passe recommandée : **après fix CI rouge** (action #1) — le reste du top 20 peut être traité en sprint dédié 1-2 jours.*

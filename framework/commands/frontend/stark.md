@@ -319,7 +319,7 @@ Audit terminé. Voulez-vous que je génère la skill design complète
 ## Outils de lookup design (complémentaires à Hue)
 
 Pour enrichir les décisions de palette, typographie et UX en cours de design :
-- **`ui-ux-pro-max-skill`** (72.8k stars) — 161 palettes industry-specific, 57 font pairings, 99 UX guidelines priorisées, 25 types de charts × 15 stacks. Actif automatiquement sur requêtes UI/UX si installé. Install : `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`. Spike : `docs/09-research/spike-uiux-pro-max-skill.md`.
+- **`ui-ux-pro-max-skill`** (72.8k stars) — 161 palettes industry-specific, 57 font pairings, 99 UX guidelines priorisées, 25 types de charts × 15 stacks. Actif automatiquement sur requêtes UI/UX si installé. Install : `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`. Spike : `docs/research/spike-uiux-pro-max-skill.md`.
 - **`ux-movement-design`** (rogertinch, MIT) — corpus UX Movement 319 articles d'Anthony Hobday (2020–2026). Pour chaque décision de composant (forms, tables, navigation, modals, color, hierarchy, mobile…), donne un *diagnostic du pattern violé → mécanisme cognitif/visuel → pattern de remplacement implémentable → tradeoff*. Install : `--with-ux-movement-skill`. Active automatiquement sur questions UI/UX précises.
 - **`laws-of-ux-design`** (rogertinch, MIT) — auditeur des 30 Laws of UX (Fitts, Hick, Jakob, Miller, Tesler, von Restorff…). À invoquer avant le handoff `design.md` → Brique pour valider que la direction respecte les lois clés (sélection de 8–12 lois pertinentes, severity high/medium/low + fix actionnable). Install : `--with-laws-of-ux-skill`.
 

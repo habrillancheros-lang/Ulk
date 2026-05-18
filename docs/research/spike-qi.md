@@ -80,7 +80,7 @@ OLLAMA_MODEL=qwen3.6:35b-a3b-mlx-bf16 \
 |---|---|---|---|---|
 | 1 | **lovecraft (47) surface** — "qu'a-t-on décidé sur l'auto-dream ?" | `Read` récursif `docs/_memory/` (~30 fichiers, ~40K tokens cache write) | `qi ask "auto-dream decisions" --collection memory` (synthèse + 3-5 citations, ~2K tokens) | Δ tokens, Δ latence, qualité réponse (0-5) |
 | 2 | **sargeras (45) audit** — repérer agents avec `effort: xhigh` mal calibrés | `Read` 20 agents (~50K tokens) | `qi query "effort xhigh model opus" --collection agents` + Read ciblés | Δ tokens cache write |
-| 3 | **strange (16) reverse-doc** — extraire les decisions architecturales | Scan `docs/07-spec/` + `docs/09-research/` (~80K tokens) | `qi ask "architectural decisions 2026" --collection spec` | Δ tokens, exhaustivité (recall vs gold set) |
+| 3 | **strange (16) reverse-doc** — extraire les decisions architecturales | Scan `docs/07-spec/` + `docs/research/` (~80K tokens) | `qi ask "architectural decisions 2026" --collection spec` | Δ tokens, exhaustivité (recall vs gold set) |
 
 ### Mesure
 

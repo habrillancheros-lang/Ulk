@@ -138,7 +138,7 @@ State files (format Obsidian canonique depuis 2026-04-29 — voir `framework/age
 - `docs/spec.base` — vue agrégée Obsidian Base (filtres + formules + groupBy)
 - `docs/todo.md` — board kanban format plugin Obsidian Kanban (mgmeyers/obsidian-kanban) : `kanban-plugin: board` + `## Colonne` + `- [ ]` carte
 - `docs/design.md` — **mémoire graphique racine, source de vérité unique du design** (frontmatter Obsidian + tokens + wikilinks vers cartes). Voir section *Design Source of Truth* ci-dessous.
-- `docs/12-design-system/` — artefacts générés (design-model.yaml, SKILL.md, previews HTML)
+- `docs/design-system/` — artefacts générés (design-model.yaml, SKILL.md, previews HTML)
 - `CLAUDE.md` — ce fichier
 
 ## Design Source of Truth (depuis 2026-05-05)
@@ -341,7 +341,7 @@ Activation :
 
 Règle TOK-006 : si une CLI native existe (`gh`, `vercel`, `notion`, `linear.sh`) **désinstaller** le MCP plutôt que le wrapper. Wrap réservé aux MCP sans CLI (Figma, etc.).
 
-Spec : `docs/09-research/spike-caveman-shrink.md` · Protocole : `framework/agents/_shared/caveman-shrink-protocol.md`.
+Spec : `docs/research/spike-caveman-shrink.md` · Protocole : `framework/agents/_shared/caveman-shrink-protocol.md`.
 
 ## Concision — Heuristiques Token Efficient
 
@@ -394,7 +394,7 @@ Opt-out : `./install.sh --without-obsidian-skills`
 ## Plugins Marketplace (opt-in, Claude Code marketplace)
 
 Ces plugins s'installent via le marketplace Claude Code (pas via install.sh) :
-- `ui-ux-pro-max-skill` (nextlevelbuilder, 72.8k stars) — lookup design contextuel : 161 palettes industry-specific, 57 font pairings, 99 UX guidelines, 25 chart types × 15 stacks ; complémentaire à `/hue` (génération) vs lookup ; actif automatiquement sur requêtes UI/UX. Install : `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`. Spike : `docs/09-research/spike-uiux-pro-max-skill.md`. Hints : Stark (58) + Agathe (60).
+- `ui-ux-pro-max-skill` (nextlevelbuilder, 72.8k stars) — lookup design contextuel : 161 palettes industry-specific, 57 font pairings, 99 UX guidelines, 25 chart types × 15 stacks ; complémentaire à `/hue` (génération) vs lookup ; actif automatiquement sur requêtes UI/UX. Install : `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`. Spike : `docs/research/spike-uiux-pro-max-skill.md`. Hints : Stark (58) + Agathe (60).
 
 ## Cloud Routines
 

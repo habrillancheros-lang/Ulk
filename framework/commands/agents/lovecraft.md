@@ -155,7 +155,7 @@ Via `AskUserQuestionTool` : choisir entre (a) depuis le code → strange (16), (
 ```
 friday mode=organize    → Réorganiser /docs par catégories
 friday mode=frontmatter → Uniformiser le frontmatter YAML
-friday mode=index       → Générer/mettre à jour docs/00-meta/index.md
+friday mode=index       → Générer/mettre à jour docs/meta/index.md
 ```
 
 **Conventions de nommage :**

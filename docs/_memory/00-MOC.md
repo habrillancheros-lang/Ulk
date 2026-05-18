@@ -19,7 +19,7 @@ tags: [moc, memory]
 - [[04-patterns|Patterns]] — patterns récurrents recommandés
 - [[07-mistakes|Mistakes]] — erreurs à éviter / anti-patterns
 - [[08-insights|Insights]] — insights techniques et produit
-- [[09-research|Research]] — recherches, explorations, benchmarks
+- [[research|Research]] — recherches, explorations, benchmarks
 
 ## Statistiques
 

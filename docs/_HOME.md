@@ -20,27 +20,27 @@ status: active
 
 | Document | Rôle | Lien |
 |----------|------|------|
-| Cahier des charges | Contexte, objectifs, périmètre, contraintes | [[01-rewrite/01-cahier-des-charges]] |
-| Doc technique | Architecture, stack, agents, packages, hooks | [[01-rewrite/02-doc-technique]] |
-| Architecture | Diagrammes Mermaid, flux, orchestration | [[01-rewrite/06-architecture]] |
-| ADR | Architecture Decision Records | [[00-meta/adr]] |
+| Cahier des charges | Contexte, objectifs, périmètre, contraintes | [[rewrite/01-cahier-des-charges]] |
+| Doc technique | Architecture, stack, agents, packages, hooks | [[rewrite/02-doc-technique]] |
+| Architecture | Diagrammes Mermaid, flux, orchestration | [[rewrite/06-architecture]] |
+| ADR | Architecture Decision Records | [[meta/adr]] |
 
 ### Utiliser ulk
 
 | Document | Rôle | Lien |
 |----------|------|------|
-| Guide | Démarrage rapide, workflows, installation | [[13-guides/guide]] |
-| Référence agents | 87 agents par catégorie | [[00-meta/reference]] |
-| Glossaire | Terminologie projet | [[00-meta/glossaire]] |
-| User stories | Cas d'usage fonctionnels | [[01-rewrite/04-user-stories]] |
-| Conventions | Nommage, frontmatter, règles éditoriales | [[00-meta/conventions]] |
+| Guide | Démarrage rapide, workflows, installation | [[guides/guide]] |
+| Référence agents | 87 agents par catégorie | [[meta/reference]] |
+| Glossaire | Terminologie projet | [[meta/glossaire]] |
+| User stories | Cas d'usage fonctionnels | [[rewrite/04-user-stories]] |
+| Conventions | Nommage, frontmatter, règles éditoriales | [[meta/conventions]] |
 
 ### Suivre l'avancement
 
 | Document | Rôle | Lien |
 |----------|------|------|
 | Backlog faru | Cartes tâches/specs/milestones (git-natif) | [[backlog/]] |
-| Context LLM | Snapshot pour injection dans prompt | [[01-rewrite/context]] |
+| Context LLM | Snapshot pour injection dans prompt | [[rewrite/context]] |
 | README docs | Index de navigation docs/ | [[README]] |
 
 ---
@@ -49,45 +49,45 @@ status: active
 
 | Document | Lien |
 |----------|------|
-| Sargeras — État des lieux 2026-05-14 | [[11-audits/sargeras-etat-des-lieux-2026-05-14]] |
-| Sargeras — Release 5.0.0 2026-05-14 | [[11-audits/sargeras-release-5.0.0-2026-05-14]] |
-| ED-209 sécurité 2026-05-14 | [[11-audits/ed209-2026-05-14]] |
-| Code audit 2026-05-14 | [[11-audits/audit-code-2026-05-14]] |
-| Sargeras audit 2026-04-21 | [[11-audits/sargeras-2026-04-21]] |
-| Sargeras audit 2026-04-18 | [[11-audits/sargeras-2026-04-18]] |
-| Sargeras audit 2026-04-10 | [[11-audits/sargeras-2026-04-10]] |
-| CutKiller audit 2026-04-21 | [[11-audits/cutkiller-2026-04-21]] |
-| CutKiller audit 2026-04-20 | [[11-audits/cutkiller-2026-04-20]] |
-| Engineering audit LLM local | [[11-audits/engineering-audit-llm-local]] |
-| Spike MA-001 ED-209 | [[11-audits/spike-ma-001-ed209]] |
-| Spike MA-002 Lovecraft | [[11-audits/spike-ma-002-lovecraft]] |
-| Rapport Amiral 2026-04-18 | [[11-audits/amiral-2026-04-18]] |
-| CLAUDE.md audit 2026-04-18 | [[11-audits/claude-md-audit-2026-04-18]] |
-| Astride — Analyse agents 2026-04-15 | [[11-audits/astride-agent-analysis-2026-04-15]] |
-| Astride — install.sh 2026-04-15 | [[11-audits/astride-install-2026-04-15]] |
-| Astride — Skills & Apfel 2026-04-15 | [[11-audits/astride-skills-apfel-2026-04-15]] |
-| Pre-release 2026-04-13 | [[11-audits/pre-release-2026-04-13]] |
+| Sargeras — État des lieux 2026-05-14 | [[audits/sargeras-etat-des-lieux-2026-05-14]] |
+| Sargeras — Release 5.0.0 2026-05-14 | [[audits/sargeras-release-5.0.0-2026-05-14]] |
+| ED-209 sécurité 2026-05-14 | [[audits/ed209-2026-05-14]] |
+| Code audit 2026-05-14 | [[audits/audit-code-2026-05-14]] |
+| Sargeras audit 2026-04-21 | [[audits/sargeras-2026-04-21]] |
+| Sargeras audit 2026-04-18 | [[audits/sargeras-2026-04-18]] |
+| Sargeras audit 2026-04-10 | [[audits/sargeras-2026-04-10]] |
+| CutKiller audit 2026-04-21 | [[audits/cutkiller-2026-04-21]] |
+| CutKiller audit 2026-04-20 | [[audits/cutkiller-2026-04-20]] |
+| Engineering audit LLM local | [[audits/engineering-audit-llm-local]] |
+| Spike MA-001 ED-209 | [[audits/spike-ma-001-ed209]] |
+| Spike MA-002 Lovecraft | [[audits/spike-ma-002-lovecraft]] |
+| Rapport Amiral 2026-04-18 | [[audits/amiral-2026-04-18]] |
+| CLAUDE.md audit 2026-04-18 | [[audits/claude-md-audit-2026-04-18]] |
+| Astride — Analyse agents 2026-04-15 | [[audits/astride-agent-analysis-2026-04-15]] |
+| Astride — install.sh 2026-04-15 | [[audits/astride-install-2026-04-15]] |
+| Astride — Skills & Apfel 2026-04-15 | [[audits/astride-skills-apfel-2026-04-15]] |
+| Pre-release 2026-04-13 | [[audits/pre-release-2026-04-13]] |
 
 ## Recherche & spikes
 
 | Document | Lien |
 |----------|------|
-| Caveman (output mode) | [[09-research/spike-caveman]] |
-| Caveman Shrink (MCP proxy) | [[09-research/spike-caveman-shrink]] |
-| Context Mode | [[09-research/spike-context-mode]] |
-| Code Review Graph | [[09-research/spike-code-review-graph]] |
-| Feedback Loop | [[09-research/spike-feedback-loop]] |
-| Managed Agents | [[09-research/spike-managed-agents-models]] |
-| Token optimization | [[09-research/spike-token-savior]] |
-| LLM local sprint | [[09-research/llm-local-sprint]] |
-| Apple frameworks | [[09-research/apple-frameworks-spike]] |
+| Caveman (output mode) | [[research/spike-caveman]] |
+| Caveman Shrink (MCP proxy) | [[research/spike-caveman-shrink]] |
+| Context Mode | [[research/spike-context-mode]] |
+| Code Review Graph | [[research/spike-code-review-graph]] |
+| Feedback Loop | [[research/spike-feedback-loop]] |
+| Managed Agents | [[research/spike-managed-agents-models]] |
+| Token optimization | [[research/spike-token-savior]] |
+| LLM local sprint | [[research/llm-local-sprint]] |
+| Apple frameworks | [[research/apple-frameworks-spike]] |
 
 ## Rapports tokens
 
 | Document | Lien |
 |----------|------|
-| Baseline tokens 2026-04 | [[15-reports/token-baseline-2026-04]] |
-| Progression tokens | [[15-reports/token-progress]] |
+| Baseline tokens 2026-04 | [[reports/token-baseline-2026-04]] |
+| Progression tokens | [[reports/token-progress]] |
 
 ---
 
@@ -95,14 +95,14 @@ status: active
 
 ```
 docs/
-├── 00-meta/          Conventions · Référence agents · ADR · Glossaire
-├── 01-rewrite/       Docs narratives (cahier des charges · doc technique · archi · user stories)
-├── 09-research/      Spikes · veille · notes de recherche
-├── 11-audits/        Tous les audits et rapports
-├── 12-design-system/ Design system (TUI prototype · ulk-zed)
-├── 13-guides/        Guides usage (CLI Go · managed agents · portabilité)
-├── 14-presentation/  Blog · slides · vidéo
-├── 15-reports/       Rapports métriques tokens
+├── meta/          Conventions · Référence agents · ADR · Glossaire
+├── rewrite/       Docs narratives (cahier des charges · doc technique · archi · user stories)
+├── research/      Spikes · veille · notes de recherche
+├── audits/        Tous les audits et rapports
+├── design-system/ Design system (TUI prototype · ulk-zed)
+├── guides/        Guides usage (CLI Go · managed agents · portabilité)
+├── presentation/  Blog · slides · vidéo
+├── reports/       Rapports métriques tokens
 ├── backlog/          Cartes faru (tâches · specs · milestones) — ne pas numéroter
 ├── design-wireframe/ Cartes design (wireframes · composants) — ne pas numéroter
 ├── _archive/         Archives (specs legacy · todo kanban legacy)

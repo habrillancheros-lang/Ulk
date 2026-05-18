@@ -123,7 +123,7 @@ ollama pull gemma3:1b
 | `framework/tools/llm-local.sh` | Helper bash (6 fonctions) |
 | `docs/apfel-report.md` | Télémétrie cumulative (appended par 2b3 Phase 5) |
 | `docs/engineering-audit-llm-local.md` | Rapport audit Tony (185L) |
-| `docs/09-research/llm-local-sprint.md` | Ce document |
+| `docs/research/llm-local-sprint.md` | Ce document |
 
 ## Roadmap (future extension)
 

@@ -25,7 +25,7 @@ tags: [ulk, agents, audit, connectivity]
 
 ## Livrables
 
-- Rapport `docs/11-audits/agents-connectivity-audit.md` avec :
+- Rapport `docs/audits/agents-connectivity-audit.md` avec :
   - Tableau agents × (invoqué_par, invoque, mentionné_CLAUDE)
   - Liste des agents isolés (0 connexion entrante restantes)
   - Recommandations de câblage entre agents non-orchestrateurs
@@ -40,5 +40,5 @@ tags: [ulk, agents, audit, connectivity]
 - [ ] Script grep réalisé sur tous les agents
 - [ ] Tableau connexions construit
 - [ ] Agents isolés identifiés
-- [ ] Rapport `docs/11-audits/agents-connectivity-audit.md` livré
+- [ ] Rapport `docs/audits/agents-connectivity-audit.md` livré
 - [ ] Au moins 3 recommandations de câblage actionnables

@@ -215,7 +215,7 @@ Score d'intégrité sur 100.
 
 ## Phase D6 : Index et navigation
 
-Générer/mettre à jour `docs/00-meta/index.md` avec navigation par catégorie, par date, par tag.
+Générer/mettre à jour `docs/meta/index.md` avec navigation par catégorie, par date, par tag.
 
 ## Phase D7 : Métriques
 

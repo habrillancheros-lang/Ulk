@@ -76,7 +76,7 @@ Chaque ligne est un objet JSON :
 
 ## Read Coverage (depuis 2026-05-16)
 
-> Inspiré de `nav-stats` (alekspetrov/navigator) — voir spike `docs/09-research/spike-navigator-skills.md` (ULK-280).
+> Inspiré de `nav-stats` (alekspetrov/navigator) — voir spike `docs/research/spike-navigator-skills.md` (ULK-280).
 
 Journal **séparé** `<projet>/.ulk-reports/read-coverage.jsonl` qui trace **uniquement** les invocations du tool `Read` pour mesurer le ratio "doc loadable / doc effectivement lue".
 

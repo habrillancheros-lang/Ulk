@@ -1,7 +1,7 @@
 # Caveman-Shrink Protocol
 
 > Compresse en place les `description` des MCP `tools/list` / `prompts/list` / `resources/list` — cible le poste budget **cache write (44%, $153/mois)**.
-> Spec : `docs/09-research/spike-caveman-shrink.md` · Module installer : `--with-caveman-shrink`
+> Spec : `docs/research/spike-caveman-shrink.md` · Module installer : `--with-caveman-shrink`
 
 ## Quand wrapper un MCP
 

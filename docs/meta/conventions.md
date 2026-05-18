@@ -54,8 +54,8 @@ La numerotation est **globale et preservee** (prochain : 51). Les trous historiq
 | Reference | `reference.md` | `docs/` |
 | ADR | `adr.md` | `docs/` |
 | Glossaire | `glossaire.md` | `docs/` |
-| Index | `index.md` | `docs/00-meta/` |
-| Conventions | `conventions.md` | `docs/00-meta/` |
+| Index | `index.md` | `docs/meta/` |
+| Conventions | `conventions.md` | `docs/meta/` |
 
 ### 1.4 Regles generales de nommage
 

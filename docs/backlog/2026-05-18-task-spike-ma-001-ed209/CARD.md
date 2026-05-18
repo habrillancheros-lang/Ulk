@@ -18,7 +18,7 @@ tags: [ulk, managed-agents, spike, security]
 
 Infrastructure validée, streaming CLI OK, bug générateur `model:` corrigé ✓.
 
-Rapport : `docs/11-audits/spike-ma-001-ed209.md`
+Rapport : `docs/audits/spike-ma-001-ed209.md`
 
 ## Blocages actuels
 
@@ -31,4 +31,4 @@ Rapport : `docs/11-audits/spike-ma-001-ed209.md`
 - [ ] Exécuter `./install.sh --with-managed-agents`
 - [ ] Lancer `ulk ma ed209 "Audit sécurité framework/agents/"` et vérifier le streaming
 - [ ] Valider les 10 axes sécurité dans le rapport de sortie
-- [ ] Mettre à jour `docs/11-audits/spike-ma-001-ed209.md` avec le résultat complet
+- [ ] Mettre à jour `docs/audits/spike-ma-001-ed209.md` avec le résultat complet

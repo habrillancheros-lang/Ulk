@@ -6,7 +6,7 @@ priority: P3
 assigned: Mathieu Drouet
 created: 2026-05-06
 edited: 2026-05-06
-source: docs/09-research/video-skills.md (gap 2)
+source: docs/research/video-skills.md (gap 2)
 related: framework/agents/_shared/plugins-protocol.md, framework/community-skills/
 description: Nouvel agent (66) ou routine cloud qui surveille les marketplaces (Anthropic, plugins Claude Code, GitHub topics) et produit un rapport hebdomadaire des skills/agents/plugins community pertinents pour ulk, avec verdict initial (ADOPT/SPIKE/REJECT).
 ---

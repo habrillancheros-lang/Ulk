@@ -462,4 +462,4 @@ Installables via `./install.sh --with-memory-loop`. Copies dans `~/.claude/hooks
 - [[06-architecture|Architecture]]
 - [[04-user-stories|User Stories]]
 - [[spec|Specification complete]]
-- [[00-meta/adr|ADR]]
+- [[meta/adr|ADR]]

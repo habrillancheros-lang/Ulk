@@ -21,4 +21,4 @@ Investiguer [`wevm/curl.md`](https://github.com/wevm/curl.md) — CLI qui conver
 - [ ] Spike réalisé (install, test sur 3-5 URLs)
 - [ ] Verdict ADOPT / ADOPT-CONDITIONAL / NO-GO documenté
 - [ ] Si ADOPT : ajouté au registry `framework/tools/cli-registry.json` + flag install.sh si pertinent
-- [ ] Spike enregistré dans `docs/09-research/`
+- [ ] Spike enregistré dans `docs/research/`

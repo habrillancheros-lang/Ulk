@@ -16,7 +16,7 @@ tags: [ulk, skills, community, context-engineering, memory]
 
 **ULK-280**
 
-Verdict spike préalable : **ADOPT-PARTIAL** — 5/29 skills + 2 patterns à porter. Claims marketing "92% token savings" non reproductibles (strawman lazy vs eager load). Spike : `docs/09-research/spike-navigator-skills.md`.
+Verdict spike préalable : **ADOPT-PARTIAL** — 5/29 skills + 2 patterns à porter. Claims marketing "92% token savings" non reproductibles (strawman lazy vs eager load). Spike : `docs/research/spike-navigator-skills.md`.
 
 ## Phases de portage
 
@@ -41,4 +41,4 @@ Verdict spike préalable : **ADOPT-PARTIAL** — 5/29 skills + 2 patterns à por
 - [ ] Phase 1 implémentée + testée
 - [ ] Phase 2 implémentée dans lovecraft + gandalf
 - [ ] Phase 3 définie (peut rester backlog si effort > prévu)
-- [ ] `docs/09-research/spike-navigator-skills.md` mis à jour avec résultats réels
+- [ ] `docs/research/spike-navigator-skills.md` mis à jour avec résultats réels

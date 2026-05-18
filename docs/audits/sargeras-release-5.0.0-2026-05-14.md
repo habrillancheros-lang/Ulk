@@ -5,7 +5,7 @@ category: audit
 date: 2026-05-14
 tags: [audit, sargeras, release, 5.0.0]
 status: active
-previous: docs/11-audits/sargeras-2026-05-14.md
+previous: docs/audits/sargeras-2026-05-14.md
 scope: release-5.0.0
 delta_base: 1937572
 ---
@@ -16,7 +16,7 @@ delta_base: 1937572
 > Stack : Markdown (87 agents) + Go (CLI ~10k lignes) + TypeScript (3 workspaces) + Astro 6 (site) + Swift (apps/macos/Ulk, ~2.4k lignes) + Node.js (cheatheet/tools/tests) + Bash (install wrapper 15L)
 > Auditeur : Sargeras (Claude Code) — mode orchestré (lentille release 5.0.0)
 > Scope : delta `1937572..HEAD` = **35 commits** · 127 fichiers · +5912 / −3829 lignes
-> Audit précédent comparé : `docs/11-audits/sargeras-2026-05-14.md` (même jour, lentille générale, score 6.4/10)
+> Audit précédent comparé : `docs/audits/sargeras-2026-05-14.md` (même jour, lentille générale, score 6.4/10)
 
 ---
 
@@ -58,7 +58,7 @@ delta_base: 1937572
 |----------|--------|------------------|
 | Commits dans le delta | **35** | Brief disait 7 — réalité 35 (merges + fixes inclus) |
 | Fichiers modifiés | 127 | Mix code (Go, JS, Swift) + agents + skills + docs |
-| Insertions | +5912 | Dont +486L pour `docs/11-audits/sargeras-2026-05-14.md` |
+| Insertions | +5912 | Dont +486L pour `docs/audits/sargeras-2026-05-14.md` |
 | Deletions | −3829 | Bruce extraction (`25-bruce.md` − ~300L vers `_shared/banner-mode-protocol.md` + `triple-questioning.md`) |
 | Net | +2083 | Cohérent avec un release de stabilisation + 1 feature CLI (`ulk clean`) |
 | Tests Go CLI | **233 pass / 0 fail** | ✅ Régression précédente (5 fail) résolue par commit ae466fb |
@@ -109,12 +109,12 @@ delta_base: 1937572
 - **Nouvelle commande `ulk clean`** (commit f00558e) ajoutée proprement : `framework/cli/cmd/clean.go` (108L) + `framework/cli/internal/installer/clean.go` (164L) + `clean_test.go` (163L). Implémentation propre, dry-run par défaut, regen automatique des `framework/commands/` avant comparaison.
 - **Bruce extraction** (commit b8cf729) : `25-bruce.md` allégé via extraction vers `_shared/banner-mode-protocol.md` (+68L) et `_shared/triple-questioning.md` (+65L). Bruce passe de 1170L (audit précédent) à 942L (registry confirme). Cible "< 600L" pas encore atteinte mais **progression nette**.
 - **`mini-browser` (`mb`) adopté primaire** (commit 4c5919f) : `_shared/mini-browser-protocol.md` ajouté (+255L), `cli-tools-protocol.md` mis à jour. Cohabite proprement avec curl.md (texte) / shot-scraper (visuel) / obscura (parallèle).
-- **`docs/11-audits/sargeras-2026-05-14.md`** : audit précédent du même jour préservé en `docs/11-audits/` (chemin alternatif). Cet audit-ci respecte la convention canonique `docs/audits/` (cf. `framework/agents/CLAUDE.md` § "Convention `docs/audits/` vs `docs/reports/`").
+- **`docs/audits/sargeras-2026-05-14.md`** : audit précédent du même jour préservé en `docs/audits/` (chemin alternatif). Cet audit-ci respecte la convention canonique `docs/audits/` (cf. `framework/agents/CLAUDE.md` § "Convention `docs/audits/` vs `docs/reports/`").
 
 ### Violations release
 
 - **P2** — Conflit `.faru` (root) ↔ `faru.config.json` (root supprimé dans le delta) : le delta diff montre `faru.config.json` supprimé (`| 7 -`). ✅ Probable résolution implicite, à confirmer.
-- **P3** — `docs/11-audits/` (un audit) vs `docs/audits/` (convention canonique) : duplication de chemin. Décider d'un canonique unique avant 5.0.0.
+- **P3** — `docs/audits/` (un audit) vs `docs/audits/` (convention canonique) : duplication de chemin. Décider d'un canonique unique avant 5.0.0.
 
 ### Points forts release
 
@@ -124,7 +124,7 @@ delta_base: 1937572
 
 ### Recommandations release
 
-- Décider du chemin canonique audits : `docs/audits/` (CLAUDE.md ligne 519+) ou `docs/11-audits/` (Obsidian numbering). Cet audit est à `docs/audits/` conformément à la spec agent + au CLAUDE.md.
+- Décider du chemin canonique audits : `docs/audits/` (CLAUDE.md ligne 519+) ou `docs/audits/` (Obsidian numbering). Cet audit est à `docs/audits/` conformément à la spec agent + au CLAUDE.md.
 - Confirmer la suppression de `faru.config.json` (delta montre `-7L` net).
 
 ---
@@ -227,7 +227,7 @@ delta_base: 1937572
 
 - **P0** — `package.json` non bumpé vers 5.0.0 (toujours 4.3.0). **Blocker tag** si release nommée 5.0.0.
 - **P0** — `CHANGELOG.md` racine sans entrée `[5.0.0] - 2026-05-14`. **Blocker tag** documentaire.
-- **P2** — Audit dupliqué : `docs/11-audits/sargeras-2026-05-14.md` + `docs/audits/sargeras-2026-05-14.md` (le présent fichier). Décider d'un canonique.
+- **P2** — Audit dupliqué : `docs/audits/sargeras-2026-05-14.md` + `docs/audits/sargeras-2026-05-14.md` (le présent fichier). Décider d'un canonique.
 
 ### Points forts release
 
@@ -276,7 +276,7 @@ delta_base: 1937572
 - **`framework/cli/CHANGELOG.md`** : référence déjà `v5.0.0-dev (arc ULK-265 → ULK-271 + GO-001..GO-011)`.
 - **`framework/agents/CLAUDE.md`** : mentionne explicitement la séparation `docs/audits/` (récurrents) vs `docs/reports/` (ponctuels). Conformité respectée par cet audit.
 - **`MIGRATION.md` (framework/cli/)** : présent — guide de migration utilisateur (state.json schema).
-- **`docs/11-audits/sargeras-2026-05-14.md`** : audit précédent du jour (lentille générale, 486L) — référencé dans le frontmatter `previous` du présent rapport.
+- **`docs/audits/sargeras-2026-05-14.md`** : audit précédent du jour (lentille générale, 486L) — référencé dans le frontmatter `previous` du présent rapport.
 
 ### Violations release
 
@@ -387,10 +387,10 @@ Une fois ces 2 actions XS/S faites (effort < 1h cumulé), le projet est **techni
 
 | Audit | Date | Score global | Verdict |
 |-------|------|-------------:|---------|
-| `docs/11-audits/sargeras-2026-04-10.md` | 2026-04-10 | (non chargé) | — |
-| `docs/11-audits/sargeras-2026-04-18.md` | 2026-04-18 | (non chargé) | — |
-| `docs/11-audits/sargeras-2026-04-21.md` | 2026-04-21 | 7.7/10 | Base de comparaison |
-| `docs/11-audits/sargeras-2026-05-14.md` | 2026-05-14 (matin, lentille générale) | 6.4/10 (−1.3) | CI rouge, 5 fail Go, 9 agents sans invocation, 2 vulnerabilities npm |
+| `docs/audits/sargeras-2026-04-10.md` | 2026-04-10 | (non chargé) | — |
+| `docs/audits/sargeras-2026-04-18.md` | 2026-04-18 | (non chargé) | — |
+| `docs/audits/sargeras-2026-04-21.md` | 2026-04-21 | 7.7/10 | Base de comparaison |
+| `docs/audits/sargeras-2026-05-14.md` | 2026-05-14 (matin, lentille générale) | 6.4/10 (−1.3) | CI rouge, 5 fail Go, 9 agents sans invocation, 2 vulnerabilities npm |
 | **`docs/audits/sargeras-2026-05-14.md`** (ce rapport) | 2026-05-14 (release-lens) | **7.8/10 (+1.4)** | Delta 1937572..HEAD a résolu les régressions, prêt 5.0.0 sous réserve P0 documentaires |
 
 **Interprétation** : l'audit du matin (6.4/10) a déclenché les fixes (35 commits du delta). Cet audit confirme la résolution. La lentille release explique le saut +1.4 — on évalue spécifiquement la fitness for tag, pas l'état global cumulé du repo.

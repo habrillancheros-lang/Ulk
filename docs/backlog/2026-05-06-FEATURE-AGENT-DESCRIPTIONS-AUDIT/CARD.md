@@ -6,7 +6,7 @@ priority: P1
 assigned: Mathieu Drouet
 created: 2026-05-06
 edited: 2026-05-06
-source: docs/09-research/video-skills.md (RamZTmlqXCc, point 5)
+source: docs/research/video-skills.md (RamZTmlqXCc, point 5)
 related: ULK-CM1 (context-manifest), framework/agents/_shared/discovery-protocol.md
 description: Réécriture systématique des descriptions frontmatter de 85 agents + ~30 skills internes pour activer l'auto-routing par Claude (intentions naturelles → bonne skill chargée), sur la base de critères mesurables.
 ---
@@ -15,7 +15,7 @@ description: Réécriture systématique des descriptions frontmatter de 85 agent
 
 ## Contexte
 
-La vidéo skills (`docs/09-research/video-skills.md`, ts 07:59) insiste sur **la description comme clé du routage** : c'est elle qui détermine si Claude charge spontanément la bonne skill quand l'utilisateur exprime une intention en langage naturel.
+La vidéo skills (`docs/research/video-skills.md`, ts 07:59) insiste sur **la description comme clé du routage** : c'est elle qui détermine si Claude charge spontanément la bonne skill quand l'utilisateur exprime une intention en langage naturel.
 
 État actuel ulk :
 - **85 agents** (`framework/agents/registry.json`) ont tous une `description:` frontmatter
