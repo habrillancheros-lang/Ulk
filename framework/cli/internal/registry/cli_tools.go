@@ -14,14 +14,15 @@ type CLIInstall struct {
 
 // CLITool represents one entry in cli-registry.json.
 type CLITool struct {
-	ID         string     `json:"id"`
-	Name       string     `json:"name"`
-	Command    string     `json:"command"`
-	Check      string     `json:"check"`
-	Install    CLIInstall `json:"install"`
-	RequiredBy []string   `json:"required_by"`
-	Priority   string     `json:"priority"`
-	Category   string     `json:"category"`
+	ID            string     `json:"id"`
+	Name          string     `json:"name"`
+	Command       string     `json:"command"`
+	Check         string     `json:"check"`
+	Install       CLIInstall `json:"install"`
+	RequiredBy    []string   `json:"required_by"`
+	Priority      string     `json:"priority"`
+	Category      string     `json:"category"`
+	AltCheckPaths []string   `json:"alt_check_paths,omitempty"` // paths to stat when command not in PATH
 }
 
 // CLIRegistry is the top-level structure of cli-registry.json.

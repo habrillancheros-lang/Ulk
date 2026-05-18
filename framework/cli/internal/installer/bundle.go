@@ -53,6 +53,12 @@ func (m *BundleModule) Install(ctx *Context) error {
 			m.record(ctx, toolName, subStatusSkipped, "already present")
 			continue
 		}
+		if altFound(t.AltCheckPaths) {
+			skipped++
+			ctx.progressTool(toolName, subStatusSkipped, "already present")
+			m.record(ctx, toolName, subStatusSkipped, "already present")
+			continue
+		}
 		installCmd := m.installCmd(t)
 		if installCmd == "" {
 			skipped++
@@ -207,3 +213,14 @@ func (m *BundleModule) installCmd(t registry.CLITool) string {
 }
 
 func (m *BundleModule) Uninstall(_ *Context) error { return nil }
+
+// altFound returns true if any of the given filesystem paths exists.
+// Used to detect tools installed outside PATH (e.g. /Applications/Docker.app).
+func altFound(paths []string) bool {
+	for _, p := range paths {
+		if _, err := os.Stat(os.ExpandEnv(p)); err == nil {
+			return true
+		}
+	}
+	return false
+}

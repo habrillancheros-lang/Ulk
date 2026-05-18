@@ -642,7 +642,10 @@
         "deploy:docker"
       ],
       "priority": "optional",
-      "category": "infra"
+      "category": "infra",
+      "alt_check_paths": [
+        "/Applications/Docker.app"
+      ]
     },
     {
       "id": "kubectl",
@@ -2144,8 +2147,8 @@
       "command": "gcalcli",
       "check": "gcalcli --version",
       "install": {
-        "macos": "pip install gcalcli",
-        "linux": "pip install gcalcli",
+        "macos": "uv tool install gcalcli || pip3 install gcalcli",
+        "linux": "uv tool install gcalcli || pip3 install gcalcli",
         "note": "CLI Google Calendar. Source : https://github.com/insanum/gcalcli (MIT). Requiert OAuth Google. Activation ulk : ./install.sh --with-notif-clis."
       },
       "required_by": [
@@ -2221,6 +2224,9 @@
         "docker run -p 3000:3000 my-app",
         "docker compose up -d",
         "docker ps -a"
+      ],
+      "alt_check_paths": [
+        "/Applications/Docker.app"
       ]
     },
     {
@@ -2377,7 +2383,7 @@
       "command": "mtr",
       "check": "mtr --version",
       "install": {
-        "macos": "brew install mtr",
+        "macos": "brew install mtr && (command -v mtr >/dev/null 2>&1 || (mkdir -p $HOME/.local/bin && ln -sf /opt/homebrew/sbin/mtr $HOME/.local/bin/mtr))",
         "linux": "apt install mtr",
         "note": "Diagnostic réseau combinant ping et traceroute. Source : https://www.bitwizard.nl/mtr/ (GPL-2.0, invoqué en sous-processus). Activation ulk : ./install.sh --with-monitoring-clis."
       },
@@ -2736,8 +2742,8 @@
       "command": "terraform",
       "check": "terraform --version",
       "install": {
-        "macos": "brew install terraform",
-        "linux": "brew install terraform",
+        "macos": "brew tap hashicorp/tap && brew install hashicorp/tap/terraform",
+        "linux": "brew tap hashicorp/tap && brew install hashicorp/tap/terraform",
         "note": "Infrastructure as Code (HashiCorp). Source : https://www.terraform.io (BSL 1.1 — non-AGPL, OK pour usage). Activation ulk : ./install.sh --with-devops-clis."
       },
       "required_by": [

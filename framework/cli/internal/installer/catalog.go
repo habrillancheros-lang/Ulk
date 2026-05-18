@@ -193,7 +193,7 @@ var All = []Installable{
 	&ExternalModule{
 		base:            base{key: "shot-scraper", flag: "--with-shot-scraper", label: "shot-scraper", description: "captures web headless (screenshots, JS, accessibilité) — remplace mcp__chrome-devtools__* (required)", enabledByDefault: true, category: "tools"},
 		dep:             "pip3",
-		runCmd:          []string{"sh", "-c", "pip3 install shot-scraper && shot-scraper install"},
+		runCmd:          []string{"sh", "-c", "pip3 install shot-scraper && shot-scraper install; BIN=$(python3 -c \"import sysconfig; print(sysconfig.get_path('scripts','posix_user'))\" 2>/dev/null)/shot-scraper; if [ -f \"$BIN\" ] && ! command -v shot-scraper >/dev/null 2>&1; then mkdir -p \"$HOME/.local/bin\" && ln -sf \"$BIN\" \"$HOME/.local/bin/shot-scraper\"; fi"},
 		message:         "pip3 requis : brew install python3 (macOS) · apt install python3-pip (Linux)",
 		skipIfInstalled: "shot-scraper",
 	},
@@ -205,10 +205,11 @@ var All = []Installable{
 		skipIfInstalled: "mb",
 	},
 	&ExternalModule{
-		base:    base{key: "obscura", flag: "--with-obscura", label: "obscura", description: "headless browser Rust — scraping JS, multi-URL parallèle, CDP (required, coexiste avec shot-scraper)", category: "tools"},
-		dep:     "curl",
-		runCmd:  []string{"sh", "-c", "OS=$(uname -s); ARCH=$(uname -m); case \"$OS-$ARCH\" in Darwin-arm64) ASSET=obscura-aarch64-macos.tar.gz ;; Darwin-x86_64) ASSET=obscura-x86_64-macos.tar.gz ;; Linux-x86_64) ASSET=obscura-x86_64-linux.tar.gz ;; *) echo \"obscura: plateforme non supportée ($OS-$ARCH) — fallback cargo\" >&2; cargo install --git https://github.com/h4ckf0r0day/obscura && exit 0 ;; esac; curl -fsSL -o /tmp/obscura.tar.gz \"https://github.com/h4ckf0r0day/obscura/releases/latest/download/$ASSET\" && tar -xzf /tmp/obscura.tar.gz -C /tmp && sudo mv /tmp/obscura /usr/local/bin/ && rm -f /tmp/obscura.tar.gz && obscura --version"},
-		message: "curl requis (préinstallé sur macOS/Linux). Fallback : cargo install --git https://github.com/h4ckf0r0day/obscura (Rust 1.75+).",
+		base:            base{key: "obscura", flag: "--with-obscura", label: "obscura", description: "headless browser Rust — scraping JS, multi-URL parallèle, CDP (required, coexiste avec shot-scraper)", category: "tools"},
+		dep:             "curl",
+		runCmd:          []string{"sh", "-c", "OS=$(uname -s); ARCH=$(uname -m); case \"$OS-$ARCH\" in Darwin-arm64) ASSET=obscura-aarch64-macos.tar.gz ;; Darwin-x86_64) ASSET=obscura-x86_64-macos.tar.gz ;; Linux-x86_64) ASSET=obscura-x86_64-linux.tar.gz ;; *) echo \"obscura: plateforme non supportée ($OS-$ARCH) — fallback cargo\" >&2; cargo install --git https://github.com/h4ckf0r0day/obscura && exit 0 ;; esac; mkdir -p \"$HOME/.local/bin\"; curl -fsSL -o /tmp/obscura.tar.gz \"https://github.com/h4ckf0r0day/obscura/releases/latest/download/$ASSET\" && tar -xzf /tmp/obscura.tar.gz -C /tmp && mv /tmp/obscura \"$HOME/.local/bin/obscura\" && chmod +x \"$HOME/.local/bin/obscura\" && rm -f /tmp/obscura.tar.gz"},
+		message:         "curl requis (préinstallé sur macOS/Linux). Fallback : cargo install --git https://github.com/h4ckf0r0day/obscura (Rust 1.75+).",
+		skipIfInstalled: "obscura",
 	},
 	&ExternalModule{
 		base:            base{key: "faru", flag: "--with-faru", label: "faru", description: "kanban git-natif agent-first (fluado/faru, MIT) — mode par défaut ulk depuis 2026-05-18, une spec = un dossier = un CARD.md (opt-out : --without-faru)", enabledByDefault: true, category: "tools"},
