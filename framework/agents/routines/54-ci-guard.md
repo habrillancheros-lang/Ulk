@@ -25,6 +25,12 @@ managed-agents:
 
 # CI Guard (54)
 
+## Output Style
+
+`caveman: true` — Applique `_shared/caveman-protocol.md` pour tout output :
+pas de préambule · pas de résumé final · status = emoji seul · rapports = une ligne ou tableau.
+Exception : erreur bloquante ou 🚨 sécurité → output complet.
+
 ## Outils
 
 ### CLI (prioritaire)
