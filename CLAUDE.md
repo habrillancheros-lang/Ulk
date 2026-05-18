@@ -282,6 +282,20 @@ Spawner des sous-agents pour isoler le contexte, paralléliser le travail indép
 
 Si un sous-agent réalise qu'il a besoin d'un modèle supérieur → retourner au parent. Le parent possède l'output final et la synthèse cross-spawn.
 
+### Effort — levier par prompt
+
+L'effort de raisonnement s'ajuste **par prompt**, pas par session. Le défaut (`xhigh` sur Opus 4.7) brûle ~2× les tokens de `medium` pour la plupart des tâches.
+
+```
+/effort low       # fixes mécaniques, reformatage, tâches sans jugement
+/effort medium    # la majorité des prompts — économie massive vs défaut
+/effort high      # raisonnement complexe mais pas de planification lourde
+/effort xhigh     # défaut Opus 4.7 pour le coding agentique
+/effort max       # rendements décroissants — rarement justifié (~2× xhigh)
+```
+
+Règle : réserver `xhigh`/`max` aux prompts qui nécessitent vraiment de la planification ou des arbitrages. Les tâches mécaniques en `low`, la plupart des prompts en `medium`.
+
 ## Context Manifest (ULK-CM1)
 
 Frontmatter étendu permettant à chaque agent de **déclarer son budget de contexte** + ses dépendances chargées (skills, MCPs, fichiers projet) + sa stratégie de capping MCP. Bruce calcule la somme avant routing pour prévenir le context rot et alerter sur les invocations coûteuses.
