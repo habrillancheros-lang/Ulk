@@ -102,7 +102,7 @@ func registeredCmd() *cobra.Command {
 		"with-container-clis", "with-monitoring-clis", "with-ai-clis", "with-doc-clis",
 		"with-data-clis", "with-design-clis", "with-devops-clis", "with-mobile-clis",
 		"with-mini-browser",
-		"dry-run", "no-tui", "fast", "wizard", "audit-only",
+		"dry-run", "no-tui", "fast", "explain", "wizard", "audit-only",
 	} {
 		f.Bool(name, false, "")
 	}

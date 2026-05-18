@@ -7,6 +7,9 @@ package cmd_test
 
 import (
 	"encoding/json"
+	"os"
+	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -128,6 +131,97 @@ func TestCheckJSONContract(t *testing.T) {
 		}
 		if tool.Found && tool.Path == "" {
 			t.Errorf("check --json tools[%d] (%s) found=true but path is empty", i, tool.Name)
+		}
+	}
+}
+
+// ── install --audit-only JSON ────────────────────────────────────────────────
+
+// auditModuleContract mirrors auditModuleEntry, including the pedagogy block
+// added in J4. The macOS app reads --audit-only output as a stable contract.
+type auditModuleContract struct {
+	Key         string `json:"key"`
+	Description string `json:"description"`
+	Enabled     *bool  `json:"enabled"`
+	Pedagogy    *struct {
+		Why     *string `json:"why"`
+		Unlocks *string `json:"unlocks"`
+		Without *string `json:"without"`
+	} `json:"pedagogy"`
+}
+
+type auditReportContract struct {
+	GeneratedAt string                `json:"generatedAt"`
+	Version     string                `json:"version"`
+	Modules     []auditModuleContract `json:"modules"`
+}
+
+// TestAuditJSONContractPedagogy locks the shape of `install --audit-only`:
+// every module entry must carry a `pedagogy` object with why/unlocks/without
+// (J4 — the field was added so governance tooling and the macOS app can read
+// the didactic content without parsing the catalog).
+func TestAuditJSONContractPedagogy(t *testing.T) {
+	tmp := t.TempDir()
+
+	// Locate the repo root so the binary can find framework/commands without
+	// depending on the test's own cwd. Tests run from framework/cli/cmd, so
+	// the source dir (which must contain framework/commands) is three levels up.
+	wd, err := os.Getwd()
+	if err != nil {
+		t.Fatalf("getwd: %v", err)
+	}
+	repoRoot := filepath.Dir(filepath.Dir(filepath.Dir(wd)))
+	if _, err := os.Stat(filepath.Join(repoRoot, "framework", "commands")); err != nil {
+		t.Skipf("repo source dir not found (framework/commands), skipping: %v", err)
+	}
+
+	cmd := exec.Command(ulkBin, "install", "--audit-only", "--no-tui")
+	cmd.Dir = tmp
+	cmd.Env = append(os.Environ(), "ULK_SOURCE="+repoRoot)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("install --audit-only failed: %v\n%s", err, out)
+	}
+
+	entries, err := os.ReadDir(filepath.Join(tmp, ".ulk-reports"))
+	if err != nil {
+		t.Fatalf(".ulk-reports not created: %v", err)
+	}
+	var reportPath string
+	for _, e := range entries {
+		n := e.Name()
+		// Either audit-*.json or ma-audit-*.json depending on whether the
+		// managed-agents module is enabled in the default state.
+		if (strings.HasPrefix(n, "audit-") || strings.HasPrefix(n, "ma-audit-")) &&
+			strings.HasSuffix(n, ".json") {
+			reportPath = filepath.Join(tmp, ".ulk-reports", n)
+			break
+		}
+	}
+	if reportPath == "" {
+		t.Fatalf("no audit report found in: %v", entries)
+	}
+
+	data, err := os.ReadFile(reportPath)
+	if err != nil {
+		t.Fatalf("read report: %v", err)
+	}
+	var got auditReportContract
+	if err := json.Unmarshal(data, &got); err != nil {
+		t.Fatalf("audit JSON does not match contract:\n  err: %v\n  json: %s", err, data)
+	}
+	if len(got.Modules) == 0 {
+		t.Fatal("audit JSON has no modules")
+	}
+	for i, m := range got.Modules {
+		if m.Pedagogy == nil {
+			t.Fatalf("audit JSON modules[%d] (%s) missing required `pedagogy` object", i, m.Key)
+		}
+		if m.Pedagogy.Why == nil || m.Pedagogy.Unlocks == nil || m.Pedagogy.Without == nil {
+			t.Errorf("audit JSON modules[%d] (%s) pedagogy missing why/unlocks/without keys", i, m.Key)
+		}
+		// Anti-drift: every module must explain why it matters.
+		if m.Pedagogy.Why != nil && strings.TrimSpace(*m.Pedagogy.Why) == "" {
+			t.Errorf("audit JSON modules[%d] (%s) has an empty pedagogy.why", i, m.Key)
 		}
 	}
 }

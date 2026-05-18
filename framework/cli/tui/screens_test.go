@@ -58,3 +58,106 @@ func TestPrintDoneReportsCounts(t *testing.T) {
 		}
 	}
 }
+
+// TestPrintDoneShowsUnlockedSection (J4): when DoneResult carries enabled
+// modules, the Done screen renders the « débloqué » section grouped by family.
+func TestPrintDoneShowsUnlockedSection(t *testing.T) {
+	r := DoneResult{
+		Commands: 12, Agents: 85, Skills: 21, Modules: 3, Version: "v6.5.0",
+		Outcomes: []ModuleOutcome{
+			{Key: "swift-skills", Label: "swift-skills", Category: "skills"},
+			{Key: "vps", Label: "vps", Category: "infra"},
+			{Key: "accountability", Label: "accountability", Category: "hooks"},
+			{Key: "context-audit", Label: "context-audit", Category: "skills"},
+			{Key: "cloud-clis", Label: "cloud-clis", Category: "clis"},
+			{Key: "obscura", Label: "obscura", Category: "tools"},
+		},
+	}
+	out := captureOut(func() { PrintDone(r) })
+
+	if !strings.Contains(out, "Ce que vous venez de débloquer") {
+		t.Errorf("done screen missing « débloqué » section: %s", out)
+	}
+	for _, fam := range []string{"Orchestration", "Audits", "Outils réels"} {
+		if !strings.Contains(out, fam) {
+			t.Errorf("done screen missing family %q: %s", fam, out)
+		}
+	}
+	// 3 starter steps must surface the cd / claude / bruce path.
+	for _, want := range []string{"3 pas pour démarrer", "cd mon-projet", "claude", "bruce"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("done screen missing starter step %q: %s", want, out)
+		}
+	}
+}
+
+// TestPrintDoneNoUnlockedSectionWhenEmpty: with no enabled modules the
+// « débloqué » section is skipped entirely (no empty header).
+func TestPrintDoneNoUnlockedSectionWhenEmpty(t *testing.T) {
+	r := DoneResult{Commands: 1, Agents: 1, Skills: 1, Modules: 0, Version: "v6.5.0"}
+	out := captureOut(func() { PrintDone(r) })
+	if strings.Contains(out, "Ce que vous venez de débloquer") {
+		t.Errorf("« débloqué » section must not render with zero modules: %s", out)
+	}
+}
+
+// TestPrintDoneNotesSurfaceFailures (J4): skipped and failed tools land in the
+// « À noter » section — never hidden behind an all-green recap.
+func TestPrintDoneNotesSurfaceFailures(t *testing.T) {
+	r := DoneResult{
+		Commands: 1, Agents: 1, Skills: 1, Modules: 1, Version: "v6.5.0",
+		Tools: []ToolOutcome{
+			{Bundle: "container-clis", Tool: "docker", Status: "installed"},
+			{Bundle: "container-clis", Tool: "ranger", Status: "skipped"},
+			{Bundle: "container-clis", Tool: "lazydocker", Status: "failed", Detail: "timeout after 5m0s"},
+		},
+	}
+	out := captureOut(func() { PrintDone(r) })
+
+	if !strings.Contains(out, "À noter") {
+		t.Errorf("done screen missing « À noter » section despite a failure: %s", out)
+	}
+	if !strings.Contains(out, "lazydocker") || !strings.Contains(out, "timeout after 5m0s") {
+		t.Errorf("« À noter » must surface the failed tool and its detail: %s", out)
+	}
+	if !strings.Contains(out, "ranger") {
+		t.Errorf("« À noter » must surface skipped tools: %s", out)
+	}
+}
+
+// TestPrintDoneNoNotesWhenAllGreen: a clean install shows no « À noter ».
+func TestPrintDoneNoNotesWhenAllGreen(t *testing.T) {
+	r := DoneResult{
+		Commands: 1, Agents: 1, Skills: 1, Modules: 1, Version: "v6.5.0",
+		Tools: []ToolOutcome{
+			{Bundle: "container-clis", Tool: "docker", Status: "installed"},
+		},
+	}
+	out := captureOut(func() { PrintDone(r) })
+	if strings.Contains(out, "À noter") {
+		t.Errorf("« À noter » must not render when nothing failed: %s", out)
+	}
+}
+
+// TestUnlockFamilyClassification locks the family routing: the *-audit skills
+// must land in Audits even though their catalog category is "skills".
+func TestUnlockFamilyClassification(t *testing.T) {
+	cases := []struct {
+		o    ModuleOutcome
+		want string
+	}{
+		{ModuleOutcome{Key: "swift-skills", Category: "skills"}, "orchestration"},
+		{ModuleOutcome{Key: "vps", Category: "infra"}, "orchestration"},
+		{ModuleOutcome{Key: "hue", Category: "skills-opt"}, "orchestration"},
+		{ModuleOutcome{Key: "accountability", Category: "hooks"}, "audits"},
+		{ModuleOutcome{Key: "context-audit", Category: "skills"}, "audits"},
+		{ModuleOutcome{Key: "tech-debt-audit", Category: "skills-opt"}, "audits"},
+		{ModuleOutcome{Key: "cloud-clis", Category: "clis"}, "tools"},
+		{ModuleOutcome{Key: "obscura", Category: "tools"}, "tools"},
+	}
+	for _, c := range cases {
+		if got := unlockFamily(c.o); got != c.want {
+			t.Errorf("unlockFamily(%s) = %q, want %q", c.o.Key, got, c.want)
+		}
+	}
+}

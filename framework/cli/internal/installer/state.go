@@ -27,7 +27,6 @@ type State struct {
 	SchemaVersion int               `json:"schemaVersion"`
 }
 
-
 func statePath() (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {

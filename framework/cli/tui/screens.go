@@ -2,9 +2,12 @@ package tui
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
+
+	"github.com/izo/ulk/internal/installer"
 )
 
 // ── Splash ────────────────────────────────────────────────────────────────────
@@ -75,7 +78,19 @@ type DoneResult struct {
 	Skills   int
 	Modules  int
 	Version  string
-	Tools    []ToolOutcome // optional per-tool recap (empty when no bundle ran)
+	Tools    []ToolOutcome   // optional per-tool recap (empty when no bundle ran)
+	Outcomes []ModuleOutcome // enabled modules with their didactic content (J4)
+}
+
+// ModuleOutcome describes one module that was actually enabled, carrying its
+// pedagogy so the Done screen can tell the user what they just unlocked
+// rather than just listing checkbox names. Caller (cmd/install.go) builds the
+// slice from state.Modules ∩ installer.All.
+type ModuleOutcome struct {
+	Key      string
+	Label    string
+	Category string // raw catalog category: skills|infra|skills-opt|hooks|tools|clis
+	Pedagogy installer.Pedagogy
 }
 
 // ToolOutcome mirrors installer.ToolOutcome at the TUI layer so screens.go
@@ -101,26 +116,52 @@ func PrintDone(r DoneResult) {
 		fmt.Print(recap)
 		fmt.Println()
 	}
+
+	// « Ce que vous venez de débloquer » — 3 familles, une phrase chacune.
+	if unlocked := buildUnlockedRecap(r.Outcomes); unlocked != "" {
+		fmt.Println(styleDivider.Render("  " + strings.Repeat("─", 54)))
+		fmt.Println()
+		fmt.Print(unlocked)
+		fmt.Println()
+	}
+
+	// « À noter » — échecs et skips remontés, jamais cachés.
+	if notes := buildNotesRecap(r.Tools); notes != "" {
+		fmt.Print(notes)
+		fmt.Println()
+	}
+
 	fmt.Println(styleDivider.Render("  " + strings.Repeat("─", 54)))
 	fmt.Println()
 
-	steps := []struct {
-		num, txt, cmd string
+	// 3 pas pour démarrer : cd → claude → bruce.
+	fmt.Println("  " + styleDoneItem.Render("3 pas pour démarrer :"))
+	fmt.Println()
+	starterSteps := []struct {
+		num, txt, cmd, after string
 	}{
-		{"01", "Ouvrez Claude Code dans votre projet", ""},
-		{"02", "Tapez ", "/ulk:bruce"},
-		{"03", "Vérifiez avec ", "ulk status"},
-		{"04", "Mise à jour future : ", "ulk update"},
+		{"01", "Placez-vous dans votre projet", "cd mon-projet", ""},
+		{"02", "Lancez Claude Code", "claude", ""},
+		{"03", "Démarrez l'orchestrateur en tapant ", "bruce", " dans le chat"},
 	}
-	for _, s := range steps {
+	for _, s := range starterSteps {
 		line := fmt.Sprintf("  %s  %s", styleDoneStepNum.Render(s.num), styleDoneItem.Render(s.txt))
 		if s.cmd != "" {
 			line += styleDoneCmd.Render(s.cmd)
+		}
+		if s.after != "" {
+			line += styleDoneItem.Render(s.after)
 		}
 		fmt.Println(line)
 	}
 
 	fmt.Println()
+	fmt.Printf("  %s %s  ·  %s %s\n",
+		styleDoneItemDim.Render("État :"),
+		styleDoneCmd.Render("ulk status"),
+		styleDoneItemDim.Render("Mise à jour :"),
+		styleDoneCmd.Render("ulk update"),
+	)
 	fmt.Printf("  %s %s  ·  %s %s\n",
 		styleDoneItemDim.Render("Backup :"),
 		styleDoneItemDim.Render("~/.ulk/backups/"),
@@ -128,6 +169,119 @@ func PrintDone(r DoneResult) {
 		styleDoneCmd.Render("ulk rollback"),
 	)
 	fmt.Println()
+}
+
+var (
+	styleDoneFamily = lipgloss.NewStyle().Bold(true).Foreground(cMauve)
+	styleDoneNote   = lipgloss.NewStyle().Foreground(cPeach)
+)
+
+// unlockFamily classifies a module into one of the three didactic families
+// shown on the Done screen: "orchestration", "audits" or "tools". The raw
+// catalog category (skills|infra|skills-opt|hooks|tools|clis) is a TUI
+// grouping, not a value framing — so a small per-key override map sharpens a
+// handful of cases (the *-audit skills belong to Audits, governance hooks too)
+// before falling back to the category default.
+func unlockFamily(o ModuleOutcome) string {
+	switch o.Key {
+	case "context-audit", "tech-debt-audit":
+		return "audits"
+	}
+	switch o.Category {
+	case "hooks":
+		// Hooks are governance / audit-trail surfaces (accountability,
+		// sentinel, refusal-scope, context-mode, auto-dream…).
+		return "audits"
+	case "clis", "tools":
+		// Real binaries dropped on the machine.
+		return "tools"
+	default:
+		// skills, infra, skills-opt — agents and workflows.
+		return "orchestration"
+	}
+}
+
+// buildUnlockedRecap renders the « Ce que vous venez de débloquer » section.
+// Modules are grouped into 3 families, each summarised in one sentence with a
+// count — never the raw list of dozens of modules. Returns "" when no module
+// was enabled so PrintDone can skip the section.
+func buildUnlockedRecap(outcomes []ModuleOutcome) string {
+	if len(outcomes) == 0 {
+		return ""
+	}
+	byFamily := map[string][]string{}
+	for _, o := range outcomes {
+		fam := unlockFamily(o)
+		byFamily[fam] = append(byFamily[fam], o.Label)
+	}
+
+	// Stable family order + human framing.
+	families := []struct {
+		key, title, sentence string
+	}{
+		{"orchestration", "Orchestration",
+			"agents et workflows pour piloter votre projet de bout en bout."},
+		{"audits", "Audits",
+			"surfaces de contrôle qualité, sécurité et gouvernance du contexte."},
+		{"tools", "Outils réels",
+			"CLIs installés sur votre machine, utilisables tout de suite."},
+	}
+
+	var b strings.Builder
+	fmt.Fprintln(&b, "  "+styleDoneItem.Render("Ce que vous venez de débloquer :"))
+	fmt.Fprintln(&b)
+	for _, fam := range families {
+		labels := byFamily[fam.key]
+		if len(labels) == 0 {
+			continue
+		}
+		sort.Strings(labels)
+		fmt.Fprintf(&b, "  %s %s\n",
+			styleDoneFamily.Render("▸ "+fam.title),
+			styleDoneItemDim.Render(fmt.Sprintf("(%d)", len(labels))))
+		fmt.Fprintf(&b, "      %s\n", styleDoneItem.Render(fam.sentence))
+	}
+	return b.String()
+}
+
+// buildNotesRecap renders the « À noter » section: every skipped or failed
+// tool outcome, surfaced in Peach so a partial install is never hidden behind
+// an all-green recap. Returns "" when nothing went wrong.
+func buildNotesRecap(tools []ToolOutcome) string {
+	type fail struct{ tool, detail string }
+	var skipped []string
+	var failed []fail
+	for _, t := range tools {
+		switch t.Status {
+		case "skipped":
+			skipped = append(skipped, t.Tool)
+		case "failed":
+			failed = append(failed, fail{tool: t.Tool, detail: t.Detail})
+		}
+	}
+	if len(skipped) == 0 && len(failed) == 0 {
+		return ""
+	}
+
+	var b strings.Builder
+	fmt.Fprintln(&b, "  "+styleDoneNote.Render("À noter :"))
+	if len(failed) > 0 {
+		fmt.Fprintf(&b, "    %s %d outil(s) en échec — relancez ou installez-les à la main :\n",
+			sprintPeach("✗"), len(failed))
+		for _, f := range failed {
+			detail := f.detail
+			if detail == "" {
+				detail = "no error message"
+			}
+			fmt.Fprintf(&b, "        %s — %s\n", sprintPeach(f.tool), styleDoneItemDim.Render(detail))
+		}
+	}
+	if len(skipped) > 0 {
+		fmt.Fprintf(&b, "    %s %d outil(s) ignoré(s) (déjà présents ou non applicables) : %s\n",
+			styleDoneNote.Render("⊘"), len(skipped),
+			styleDoneItemDim.Render(strings.Join(skipped, ", ")))
+	}
+	return b.String()
 }
 
 // buildToolRecap groups every per-tool outcome by status and renders a

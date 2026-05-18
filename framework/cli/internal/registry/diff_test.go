@@ -103,9 +103,9 @@ func TestDiffDetectsNewBucket(t *testing.T) {
 func TestDiffResultIsSorted(t *testing.T) {
 	stored := map[string]string{}
 	fresh := map[string]string{
-		"skills/swift":   "sha256:111",
-		"commands":       "sha256:222",
-		"skills/figma":   "sha256:333",
+		"skills/swift": "sha256:111",
+		"commands":     "sha256:222",
+		"skills/figma": "sha256:333",
 	}
 	changed := Diff(stored, fresh)
 	if len(changed) < 2 {

@@ -60,7 +60,7 @@ func TestByCategoriesFiltersAndDedups(t *testing.T) {
 		{Command: "docker", Category: "container"},
 		{Command: "kubectl", Category: "container"},
 		{Command: "node", Category: "runtime"},
-		{Command: "docker", Category: "devops"},   // duplicate command
+		{Command: "docker", Category: "devops"}, // duplicate command
 	}}
 
 	got := r.ByCategories("container")

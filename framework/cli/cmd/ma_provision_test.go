@@ -11,9 +11,9 @@ import (
 
 // TestRunMAProvisionDryRun exercises the bulk of runMAProvision without
 // touching the real Anthropic API. Setup:
-//   1. cd into a tmp dir
-//   2. seed framework/managed-agents/<name>.agent.yaml with priority agent
-//   3. set --dry-run so we never POST
+//  1. cd into a tmp dir
+//  2. seed framework/managed-agents/<name>.agent.yaml with priority agent
+//  3. set --dry-run so we never POST
 func TestRunMAProvisionDryRun(t *testing.T) {
 	prev, _ := os.Getwd()
 	defer os.Chdir(prev) //nolint:errcheck

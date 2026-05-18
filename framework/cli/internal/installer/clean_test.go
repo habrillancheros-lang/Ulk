@@ -33,7 +33,7 @@ func buildCleanFixture(t *testing.T) (sourceDir, claudeDir string) {
 		"commands/ulk/agents",
 		"agents",
 		"skills/figma-figma-use",
-		"skills/figma-old-skill",      // orphan skill (no matching source)
+		"skills/figma-old-skill", // orphan skill (no matching source)
 		"skills/context-audit",
 	)
 	writeFiles(t, claudeDir, map[string]string{

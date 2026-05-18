@@ -28,9 +28,9 @@ func init() {
 }
 
 type doctorIssue struct {
-	Label   string `json:"label"`
-	Fixed   bool   `json:"fixed,omitempty"`
-	Hint    string `json:"hint,omitempty"`
+	Label string `json:"label"`
+	Fixed bool   `json:"fixed,omitempty"`
+	Hint  string `json:"hint,omitempty"`
 }
 
 type doctorReport struct {

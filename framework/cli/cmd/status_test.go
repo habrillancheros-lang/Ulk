@@ -10,14 +10,14 @@ func buildFakeClaudeForStatus(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
 	files := map[string]string{
-		"commands/ulk/bruce.md":           "# bruce",
-		"commands/ulk/godspeed.md":        "# godspeed",
-		"commands/ulk/sub/other.md":       "# other",
-		"agents/ulk-bruce.md":             "# agent1",
-		"agents/ulk-godspeed.md":          "# agent2",
-		"skills/figma-use/SKILL.md":       "# figma",
-		"skills/swift-swiftui/SKILL.md":   "# swift",
-		"skills/ulk-my/SKILL.md":          "# ulk skill",
+		"commands/ulk/bruce.md":         "# bruce",
+		"commands/ulk/godspeed.md":      "# godspeed",
+		"commands/ulk/sub/other.md":     "# other",
+		"agents/ulk-bruce.md":           "# agent1",
+		"agents/ulk-godspeed.md":        "# agent2",
+		"skills/figma-use/SKILL.md":     "# figma",
+		"skills/swift-swiftui/SKILL.md": "# swift",
+		"skills/ulk-my/SKILL.md":        "# ulk skill",
 	}
 	for p, c := range files {
 		full := filepath.Join(dir, p)

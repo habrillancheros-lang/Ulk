@@ -174,12 +174,12 @@ func collectAgentYAMLs(dir string) []string {
 }
 
 type maCreatePayload struct {
-	Name        string                   `json:"name"`
-	Description string                   `json:"description"`
-	Model       string                   `json:"model"`
-	SystemPrompt string                  `json:"system_prompt"`
-	Tools       []map[string]string      `json:"tools"`
-	Environment string                   `json:"environment"`
+	Name         string              `json:"name"`
+	Description  string              `json:"description"`
+	Model        string              `json:"model"`
+	SystemPrompt string              `json:"system_prompt"`
+	Tools        []map[string]string `json:"tools"`
+	Environment  string              `json:"environment"`
 }
 
 var toolTypeMap = map[string]string{
@@ -271,7 +271,7 @@ func runMAList(cmd *cobra.Command) error {
 }
 
 func runMAProvision(cmd *cobra.Command, _ []string) error {
-	dryRun, _    := cmd.Flags().GetBool("dry-run")
+	dryRun, _ := cmd.Flags().GetBool("dry-run")
 	apiKey := os.Getenv("ANTHROPIC_API_KEY")
 	if apiKey == "" && !dryRun {
 		return fmt.Errorf("ANTHROPIC_API_KEY not set — set it with: export ANTHROPIC_API_KEY=sk-ant-...")
@@ -296,7 +296,9 @@ func runMAProvision(cmd *cobra.Command, _ []string) error {
 	}
 
 	fmt.Printf("\nManaged Agents Provisioning%s\n", func() string {
-		if dryRun { return " [dry-run]" }
+		if dryRun {
+			return " [dry-run]"
+		}
 		return ""
 	}())
 	fmt.Printf("Priority: %s\n\n", strings.Join(maAgentsPriority, ", "))
@@ -362,8 +364,8 @@ type idsFile struct {
 }
 
 type maSSEEvent struct {
-	Type string `json:"type"`
-	Text string `json:"text,omitempty"`
+	Type  string `json:"type"`
+	Text  string `json:"text,omitempty"`
 	Agent *struct {
 		ID        string `json:"id"`
 		Status    string `json:"status"`

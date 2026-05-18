@@ -11,12 +11,12 @@ func buildFakeClaude(t *testing.T) string {
 	dir := t.TempDir()
 
 	paths := map[string]string{
-		"commands/ulk/bruce.md":            "# bruce",
-		"commands/ulk/agents/godspeed.md":  "# godspeed",
-		"agents/ulk-bruce.md":              "# memory bruce",
-		"skills/ulk-my-skill/SKILL.md":     "# my skill",
-		"skills/figma-figma-use/SKILL.md":  "# figma-use",
-		"skills/user-custom/SKILL.md":      "# user custom (not ulk)",
+		"commands/ulk/bruce.md":           "# bruce",
+		"commands/ulk/agents/godspeed.md": "# godspeed",
+		"agents/ulk-bruce.md":             "# memory bruce",
+		"skills/ulk-my-skill/SKILL.md":    "# my skill",
+		"skills/figma-figma-use/SKILL.md": "# figma-use",
+		"skills/user-custom/SKILL.md":     "# user custom (not ulk)",
 	}
 	for p, content := range paths {
 		full := filepath.Join(dir, p)

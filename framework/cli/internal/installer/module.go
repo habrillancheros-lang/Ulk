@@ -10,7 +10,8 @@ type Installable interface {
 	Experimental() bool
 	DependsOn() []string
 	RemoveGlobs() []string
-	Category() string // TUI grouping
+	Category() string   // TUI grouping
+	Pedagogy() Pedagogy // didactic content for `ulk install`
 	Install(ctx *Context) error
 	Uninstall(ctx *Context) error
 }

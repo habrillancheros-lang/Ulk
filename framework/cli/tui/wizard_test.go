@@ -243,6 +243,203 @@ func TestWizardQuitCancelsFromSections(t *testing.T) {
 	}
 }
 
+// ── Modules step (drill-down 2b) ────────────────────────────────────────────────
+
+// firstNonEmptySection renvoie l'index de la première section ayant des modules.
+func firstNonEmptySection(m wizardModel) int {
+	for i, sec := range m.sections {
+		if len(sec.group.modules) > 0 {
+			return i
+		}
+	}
+	return -1
+}
+
+func TestWizardSectionsRightEntersModules(t *testing.T) {
+	m := advanceToSections(t)
+	idx := firstNonEmptySection(m)
+	if idx < 0 {
+		t.Fatal("no non-empty section to drill into")
+	}
+	m.cursor = idx
+	m = pressSpecial(m, tea.KeyRight)
+	if m.step != stepModules {
+		t.Errorf("→ on a section should enter stepModules, got %d", m.step)
+	}
+	if m.drillSection != idx {
+		t.Errorf("drillSection: got %d, want %d", m.drillSection, idx)
+	}
+	if m.modCursor != 0 {
+		t.Errorf("modCursor should reset to 0, got %d", m.modCursor)
+	}
+}
+
+func TestWizardModulesBackToSections(t *testing.T) {
+	m := advanceToSections(t)
+	idx := firstNonEmptySection(m)
+	m.cursor = idx
+	m = pressSpecial(m, tea.KeyRight)
+	if m.step != stepModules {
+		t.Fatalf("expected stepModules, got %d", m.step)
+	}
+	m = pressSpecial(m, tea.KeyLeft)
+	if m.step != stepSections {
+		t.Errorf("← in modules should return to stepSections, got %d", m.step)
+	}
+	if m.cursor != idx {
+		t.Errorf("cursor should restore to drilled section %d, got %d", idx, m.cursor)
+	}
+}
+
+func TestWizardModulesNavigation(t *testing.T) {
+	m := advanceToSections(t)
+	idx := firstNonEmptySection(m)
+	m.cursor = idx
+	m = pressSpecial(m, tea.KeyRight)
+	mods := m.sections[m.drillSection].group.modules
+	m = pressKey(m, "j")
+	want := 0
+	if len(mods) > 1 {
+		want = 1
+	}
+	if m.modCursor != want {
+		t.Errorf("modCursor after down: got %d, want %d", m.modCursor, want)
+	}
+	m = pressKey(m, "k")
+	if m.modCursor != 0 {
+		t.Errorf("modCursor after up: got %d, want 0", m.modCursor)
+	}
+	// clamp at top
+	m = pressKey(m, "k")
+	if m.modCursor != 0 {
+		t.Errorf("modCursor should clamp at 0, got %d", m.modCursor)
+	}
+	// clamp at bottom
+	for i := 0; i < len(mods)+5; i++ {
+		m = pressKey(m, "j")
+	}
+	if m.modCursor != len(mods)-1 {
+		t.Errorf("modCursor should clamp at %d, got %d", len(mods)-1, m.modCursor)
+	}
+}
+
+func TestWizardModulesToggle(t *testing.T) {
+	m := advanceToSections(t)
+	idx := firstNonEmptySection(m)
+	m.cursor = idx
+	m = pressSpecial(m, tea.KeyRight)
+	mod := m.sections[m.drillSection].group.modules[0]
+	before := m.selected[mod.Key()]
+	m = pressKey(m, " ")
+	if m.selected[mod.Key()] == before {
+		t.Error("space should toggle the module under cursor")
+	}
+}
+
+func TestWizardModulesViewContainsPedagogy(t *testing.T) {
+	m := advanceToSections(t)
+	idx := firstNonEmptySection(m)
+	m.cursor = idx
+	m = pressSpecial(m, tea.KeyRight)
+	v := m.View()
+	// The reveal panel must always be present.
+	if !strings.Contains(v, "RÉVÉLATION") {
+		t.Error("modules view should contain the RÉVÉLATION panel")
+	}
+	for _, tag := range []string{"À quoi ça sert", "Débloque", "Sans lui"} {
+		if !strings.Contains(v, tag) {
+			t.Errorf("modules view should contain reveal tag %q", tag)
+		}
+	}
+	// Pick a module that has pedagogy and verify its Why text surfaces.
+	mods := m.sections[m.drillSection].group.modules
+	for i, mod := range mods {
+		ped := mod.Pedagogy()
+		if ped.Why == "" {
+			continue
+		}
+		m.modCursor = i
+		v := m.View()
+		// Why may be truncated to terminal width; check a leading fragment.
+		frag := []rune(ped.Why)
+		probe := string(frag[:minInt(20, len(frag))])
+		if !strings.Contains(v, probe) {
+			t.Errorf("modules view should surface pedagogy Why for %q (probe %q)", mod.Key(), probe)
+		}
+		break
+	}
+}
+
+func TestWizardRapideNeverReachesModules(t *testing.T) {
+	// Rapide goes straight to Confirm and never exposes a Sections step,
+	// so the drill-down (stepModules) is structurally unreachable.
+	m := advanceToConfirm(t)
+	if m.profile != profileRapide {
+		t.Fatal("expected Rapide profile")
+	}
+	if m.step == stepModules {
+		t.Error("Rapide profile must never reach stepModules")
+	}
+	// Even if a Sections-like → key is pressed in confirm, no drill happens.
+	m = pressSpecial(m, tea.KeyRight)
+	if m.step == stepModules {
+		t.Error("→ in confirm must not enter stepModules")
+	}
+}
+
+func minInt(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
+}
+
+func TestWizardModulesOverflowIndicator(t *testing.T) {
+	m := advanceToSections(t)
+	// Find a section large enough to overflow the viewport.
+	idx := -1
+	for i, sec := range m.sections {
+		if len(sec.group.modules) > modulesViewport {
+			idx = i
+			break
+		}
+	}
+	if idx < 0 {
+		t.Skipf("no section exceeds the %d-module viewport", modulesViewport)
+	}
+	m.cursor = idx
+	m = pressSpecial(m, tea.KeyRight)
+	v := m.View()
+	if !strings.Contains(v, "de plus — ↓") {
+		t.Error("an overflowing module list should show the overflow indicator")
+	}
+}
+
+// ── detail.go helpers ───────────────────────────────────────────────────────────
+
+func TestTruncateRunes(t *testing.T) {
+	if got := truncateRunes("café", 10); got != "café" {
+		t.Errorf("no truncation expected, got %q", got)
+	}
+	if got := truncateRunes("café crème", 5); got != "café…" {
+		t.Errorf("truncation: got %q, want %q", got, "café…")
+	}
+	if got := truncateRunes("abc", 0); got != "" {
+		t.Errorf("max 0 should yield empty, got %q", got)
+	}
+}
+
+func TestWrapToLinesStableHeight(t *testing.T) {
+	lines := wrapToLines("un texte didactique relativement long à découper", 12, 4)
+	if len(lines) != 4 {
+		t.Errorf("wrapToLines should always return exactly maxLines, got %d", len(lines))
+	}
+	short := wrapToLines("court", 40, 3)
+	if len(short) != 3 {
+		t.Errorf("short text should still be padded to 3 lines, got %d", len(short))
+	}
+}
+
 // ── Confirm step ──────────────────────────────────────────────────────────────
 
 func TestWizardConfirmEnterSetssDone(t *testing.T) {
@@ -289,7 +486,7 @@ func TestWizardQuitCancelsFromConfirm(t *testing.T) {
 
 func TestWizardViewNonEmpty(t *testing.T) {
 	m := newWizardModel(defaultModules())
-	for _, step := range []wizardStep{stepProfile, stepSections, stepConfirm} {
+	for _, step := range []wizardStep{stepProfile, stepSections, stepModules, stepConfirm} {
 		m.step = step
 		if m.cursor >= len(m.sections) {
 			m.cursor = 0

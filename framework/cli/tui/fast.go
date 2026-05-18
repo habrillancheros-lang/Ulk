@@ -7,6 +7,8 @@ import (
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
+
+	"github.com/izo/ulk/internal/installer"
 )
 
 // PrintFastHeader renders a compact splash for --fast mode (no wizard hints).
@@ -35,9 +37,11 @@ type ProgressCallbacks struct {
 
 // RunInstallProgress runs fn with a Bubbletea animated progress bar.
 // fn receives both a step and a sub-step callback. Used for both default
-// (post-wizard) and --fast modes.
-func RunInstallProgress(total int, fn func(cb ProgressCallbacks) error) error {
-	m := NewProgressModel(total)
+// (post-wizard) and --fast modes. pedagogy carries the didactic content shown
+// for the module currently installing (keyed by module label); pass nil to
+// show no didactic line.
+func RunInstallProgress(total int, pedagogy map[string]installer.Pedagogy, fn func(cb ProgressCallbacks) error) error {
+	m := NewProgressModel(total, pedagogy)
 	p := tea.NewProgram(m, tea.WithOutput(os.Stdout))
 
 	var runErr error

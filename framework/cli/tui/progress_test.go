@@ -1,14 +1,18 @@
 package tui
 
 import (
+	"bytes"
+	"os"
 	"strings"
 	"testing"
 
 	tea "github.com/charmbracelet/bubbletea"
+
+	"github.com/izo/ulk/internal/installer"
 )
 
 func TestProgressModelInit(t *testing.T) {
-	m := NewProgressModel(5)
+	m := NewProgressModel(5, nil)
 	if m.total != 5 {
 		t.Errorf("total: got %d, want 5", m.total)
 	}
@@ -18,7 +22,7 @@ func TestProgressModelInit(t *testing.T) {
 }
 
 func TestProgressModelStep(t *testing.T) {
-	m := NewProgressModel(3)
+	m := NewProgressModel(3, nil)
 	updated, _ := m.Update(StepMsg{Step: "Copying agents", Detail: "ulk-bruce.md"})
 	m2 := updated.(progressModel)
 	if m2.current != 1 {
@@ -33,7 +37,7 @@ func TestProgressModelStep(t *testing.T) {
 }
 
 func TestProgressModelDone(t *testing.T) {
-	m := NewProgressModel(3)
+	m := NewProgressModel(3, nil)
 	updated, _ := m.Update(DoneMsg{Summary: "3 agents installed"})
 	m2 := updated.(progressModel)
 	if !m2.done {
@@ -49,7 +53,7 @@ func TestProgressModelDone(t *testing.T) {
 }
 
 func TestProgressModelView(t *testing.T) {
-	m := NewProgressModel(4)
+	m := NewProgressModel(4, nil)
 	m.Update(StepMsg{Step: "Installing", Detail: "skills"})
 	m2, _ := m.Update(StepMsg{Step: "Installing", Detail: "skills"})
 	view := m2.(progressModel).View()
@@ -59,7 +63,7 @@ func TestProgressModelView(t *testing.T) {
 }
 
 func TestProgressModelCtrlC(t *testing.T) {
-	m := NewProgressModel(5)
+	m := NewProgressModel(5, nil)
 	_, cmd := m.Update(tea.KeyMsg{Type: tea.KeyCtrlC})
 	if cmd == nil {
 		t.Error("ctrl+c should return quit cmd")
@@ -67,7 +71,7 @@ func TestProgressModelCtrlC(t *testing.T) {
 }
 
 func TestProgressModelSubStepAppendsAndUpdatesInPlace(t *testing.T) {
-	m := NewProgressModel(2)
+	m := NewProgressModel(2, nil)
 	updated, _ := m.Update(StepMsg{Step: "container-clis", Detail: ""})
 	m1 := updated.(progressModel)
 
@@ -135,7 +139,7 @@ func TestBuildToolRecapGroupsByStatus(t *testing.T) {
 }
 
 func TestProgressPrinter(t *testing.T) {
-	p := NewProgressPrinter(4)
+	p := NewProgressPrinter(4, nil)
 	if p.total != 4 {
 		t.Errorf("total: got %d, want 4", p.total)
 	}
@@ -151,4 +155,158 @@ func TestProgressPrinter(t *testing.T) {
 	if p.current != 2 {
 		t.Errorf("current after 2nd Step: got %d, want 2", p.current)
 	}
+}
+
+// ── Pedagogy surfacing (J3) ───────────────────────────────────────────────────
+
+// TestProgressModelStepShowsWhy is the J3 lock: a StepMsg whose Step matches a
+// known pedagogy key must surface that module's Why in View().
+func TestProgressModelStepShowsWhy(t *testing.T) {
+	ped := map[string]installer.Pedagogy{
+		"hue": {Why: "Génère un design system complet à partir d'une marque."},
+	}
+	m := NewProgressModel(3, ped)
+	updated, _ := m.Update(StepMsg{Step: "hue", Detail: "1 skill"})
+	view := updated.(progressModel).View()
+	if !strings.Contains(view, "Génère un design system complet à partir d'une marque.") {
+		t.Errorf("View() should contain the module Why\nfull view:\n%s", view)
+	}
+}
+
+// TestProgressModelUnknownStepNoWhy: a StepMsg with no matching pedagogy entry
+// (e.g. an installer-level step like "Agents") degrades to no didactic line.
+func TestProgressModelUnknownStepNoWhy(t *testing.T) {
+	ped := map[string]installer.Pedagogy{
+		"hue": {Why: "Génère un design system."},
+	}
+	m := NewProgressModel(3, ped)
+	updated, _ := m.Update(StepMsg{Step: "Agents", Detail: "87 commandes"})
+	m2 := updated.(progressModel)
+	if m2.why != "" {
+		t.Errorf("unknown step should carry no Why, got %q", m2.why)
+	}
+}
+
+// TestProgressModelDisplayFloorParksNextStep verifies the ≥1.2s display floor:
+// while a Why is inside its floor window, a following StepMsg is parked and
+// only applied when pedagogyFloorMsg fires.
+func TestProgressModelDisplayFloorParksNextStep(t *testing.T) {
+	ped := map[string]installer.Pedagogy{
+		"hue":  {Why: "Premier module."},
+		"faru": {Why: "Second module."},
+	}
+	m := NewProgressModel(3, ped)
+
+	// First step starts the floor timer.
+	updated, cmd := m.Update(StepMsg{Step: "hue", Detail: ""})
+	m1 := updated.(progressModel)
+	if cmd == nil {
+		t.Fatal("a step with a Why should start a floor-timer cmd")
+	}
+	if !m1.floorActive {
+		t.Fatal("floor should be active after a step with a Why")
+	}
+
+	// Second step arrives during the floor → parked, current step unchanged.
+	updated, _ = m1.Update(StepMsg{Step: "faru", Detail: ""})
+	m2 := updated.(progressModel)
+	if m2.step != "hue" {
+		t.Errorf("step should still be 'hue' during the floor, got %q", m2.step)
+	}
+	if m2.pending == nil || m2.pending.Step != "faru" {
+		t.Fatalf("'faru' should be parked as pending, got %+v", m2.pending)
+	}
+
+	// Floor elapses → parked step is applied.
+	updated, _ = m2.Update(pedagogyFloorMsg{})
+	m3 := updated.(progressModel)
+	if m3.step != "faru" {
+		t.Errorf("after floor elapsed step should be 'faru', got %q", m3.step)
+	}
+	if m3.why != "Second module." {
+		t.Errorf("why should follow the released step, got %q", m3.why)
+	}
+	if m3.pending != nil {
+		t.Error("pending should be cleared after release")
+	}
+	// 'hue' must have been archived into history when 'faru' was applied.
+	if len(m3.history) != 1 || m3.history[0].name != "hue" {
+		t.Errorf("'hue' should be in history, got %+v", m3.history)
+	}
+}
+
+// TestProgressModelDoneFlushesPendingStep: DoneMsg arriving while a step is
+// parked behind the floor must still archive that step into history.
+func TestProgressModelDoneFlushesPendingStep(t *testing.T) {
+	ped := map[string]installer.Pedagogy{
+		"hue":  {Why: "Premier module."},
+		"faru": {Why: "Second module."},
+	}
+	m := NewProgressModel(2, ped)
+	updated, _ := m.Update(StepMsg{Step: "hue"})
+	m1 := updated.(progressModel)
+	updated, _ = m1.Update(StepMsg{Step: "faru"}) // parked
+	m2 := updated.(progressModel)
+	updated, _ = m2.Update(DoneMsg{Summary: "done"})
+	m3 := updated.(progressModel)
+	if !m3.done {
+		t.Fatal("DoneMsg should mark the model done")
+	}
+	names := make([]string, len(m3.history))
+	for i, h := range m3.history {
+		names[i] = h.name
+	}
+	if len(m3.history) != 2 {
+		t.Fatalf("both 'hue' and 'faru' should be archived, got history=%v", names)
+	}
+}
+
+// TestProgressPrinterStepPrintsWhy: in --no-tui mode, Step prints the compact
+// didactic line when the module has a Why. Output goes to stdout — we capture
+// it to assert the line is present.
+func TestProgressPrinterStepPrintsWhy(t *testing.T) {
+	ped := map[string]installer.Pedagogy{
+		"hue": {Why: "Génère un design system complet."},
+	}
+	out := captureStdout(t, func() {
+		p := NewProgressPrinter(2, ped)
+		p.Step("hue", "1 skill")
+	})
+	if !strings.Contains(out, "Génère un design system complet.") {
+		t.Errorf("ProgressPrinter.Step output should contain the Why\ngot:\n%s", out)
+	}
+}
+
+// TestProgressPrinterStepNoWhyForUnknownStep: an installer-level step with no
+// backing module prints no didactic line.
+func TestProgressPrinterStepNoWhyForUnknownStep(t *testing.T) {
+	ped := map[string]installer.Pedagogy{
+		"hue": {Why: "Génère un design system."},
+	}
+	out := captureStdout(t, func() {
+		p := NewProgressPrinter(2, ped)
+		p.Step("Agents", "87 commandes")
+	})
+	if strings.Contains(out, "↳") {
+		t.Errorf("unknown step should print no didactic line, got:\n%s", out)
+	}
+}
+
+// captureStdout runs fn and returns everything it wrote to os.Stdout.
+func captureStdout(t *testing.T, fn func()) string {
+	t.Helper()
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatalf("os.Pipe: %v", err)
+	}
+	orig := os.Stdout
+	os.Stdout = w
+	fn()
+	w.Close()
+	os.Stdout = orig
+	var buf bytes.Buffer
+	if _, err := buf.ReadFrom(r); err != nil {
+		t.Fatalf("read captured stdout: %v", err)
+	}
+	return buf.String()
 }

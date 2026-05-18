@@ -18,55 +18,56 @@ import (
 // installFlags holds all parsed flags for `ulk install`.
 type installFlags struct {
 	// module toggles
-	withVPS         bool
-	withTeams       bool
-	withFigmaMCP    bool
-	withAddy        bool
-	withA11y        bool
-	withObsidian    bool
-	withNothing     bool
-	withMemoryLoop  bool
-	withXavier      bool
-	withTelemetry   bool
-	withCWBAppIcon      bool
-	withManagedAgents   bool
-	withHue             bool
-	withCaveman         bool
-	withCavemanOutput   bool
-	withTechDebt        bool
-	withCavemanShrink   bool
-	withLogoGenerator   bool
-	withWebDesign       bool
-	withUXMovement      bool
-	withLawsOfUX        bool
-	withLangGame        bool
-	withAccountability  bool
-	withContextMode     bool
-	withRefusalScope    bool
-	withSentinel        bool
-	withStatusline      bool
-	withFaru            bool
-	withoutFaru         bool
-	withKami            bool
-	withCodeGraph       bool
-	withCloudCLIs       bool
-	withDatabaseCLIs    bool
-	withSecurityCLIs    bool
-	withNotifCLIs       bool
-	withContainerCLIs   bool
-	withMonitoringCLIs  bool
-	withAICLIs          bool
-	withDocCLIs         bool
-	withDataCLIs        bool
-	withDesignCLIs      bool
-	withDevOpsCLIs      bool
-	withMobileCLIs      bool
-	withCurlMD          bool
-	withMiniBrowser     bool
+	withVPS            bool
+	withTeams          bool
+	withFigmaMCP       bool
+	withAddy           bool
+	withA11y           bool
+	withObsidian       bool
+	withNothing        bool
+	withMemoryLoop     bool
+	withXavier         bool
+	withTelemetry      bool
+	withCWBAppIcon     bool
+	withManagedAgents  bool
+	withHue            bool
+	withCaveman        bool
+	withCavemanOutput  bool
+	withTechDebt       bool
+	withCavemanShrink  bool
+	withLogoGenerator  bool
+	withWebDesign      bool
+	withUXMovement     bool
+	withLawsOfUX       bool
+	withLangGame       bool
+	withAccountability bool
+	withContextMode    bool
+	withRefusalScope   bool
+	withSentinel       bool
+	withStatusline     bool
+	withFaru           bool
+	withoutFaru        bool
+	withKami           bool
+	withCodeGraph      bool
+	withCloudCLIs      bool
+	withDatabaseCLIs   bool
+	withSecurityCLIs   bool
+	withNotifCLIs      bool
+	withContainerCLIs  bool
+	withMonitoringCLIs bool
+	withAICLIs         bool
+	withDocCLIs        bool
+	withDataCLIs       bool
+	withDesignCLIs     bool
+	withDevOpsCLIs     bool
+	withMobileCLIs     bool
+	withCurlMD         bool
+	withMiniBrowser    bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
 	fast      bool
+	explain   bool
 	auditOnly bool
 	wizard    bool // deprecated: wizard is now the default
 	profile   string
@@ -132,6 +133,7 @@ func init() {
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("fast", false, "Quick reinstall — skips wizard, plain output")
+	f.Bool("explain", false, "Show didactic micro-explanations during install (re-enables pedagogy in --fast mode)")
 	f.Bool("wizard", false, "Deprecated: wizard is now the default")
 	f.Bool("audit-only", false, "Report what would change, write JSON to .ulk-reports/, no install")
 	f.String("profile", "full", "Skill profile: web|ios|mobile|full")
@@ -216,11 +218,19 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 		Modules:   state.Modules,
 		DryRun:    false,
 	}
+	// Didactic content: shown in TUI (always) and --no-tui (always); in --fast
+	// it is muted by default and only re-enabled with --explain.
+	pedagogy := buildPedagogyMap()
+	tuiPedagogy := pedagogy
+	if flags.fast && !flags.explain {
+		tuiPedagogy = nil
+	}
+
 	var result *installer.Result
 	var installErr error
 	if !flags.noTUI {
 		total := countEnabledModules(state) + 2
-		installErr = tui.RunInstallProgress(total, func(cb tui.ProgressCallbacks) error {
+		installErr = tui.RunInstallProgress(total, tuiPedagogy, func(cb tui.ProgressCallbacks) error {
 			opts.Progress = cb.Step
 			opts.ProgressTool = cb.SubStep
 			var err error
@@ -228,7 +238,9 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 			return err
 		})
 	} else {
-		opts.Progress = printProgress
+		total := countEnabledModules(state) + 2
+		printer := tui.NewProgressPrinter(total, pedagogy)
+		opts.Progress = printer.Step
 		opts.ProgressTool = printSubStep
 		result, installErr = installer.New(opts).Run()
 	}
@@ -270,8 +282,29 @@ func runInstall(cmd *cobra.Command, _ []string) error {
 		Modules:  enabled,
 		Version:  state.Version,
 		Tools:    toToolOutcomes(result.Tools),
+		Outcomes: buildModuleOutcomes(state),
 	})
 	return nil
+}
+
+// buildModuleOutcomes joins the enabled modules in state.Modules with
+// installer.All to produce the didactic ModuleOutcome list consumed by the
+// Done screen. Only enabled modules are included — the recap is filtered, not
+// a wall of 54 lines.
+func buildModuleOutcomes(state *installer.State) []tui.ModuleOutcome {
+	var out []tui.ModuleOutcome
+	for _, m := range installer.All {
+		if !state.Modules[m.Key()] {
+			continue
+		}
+		out = append(out, tui.ModuleOutcome{
+			Key:      m.Key(),
+			Label:    m.Label(),
+			Category: m.Category(),
+			Pedagogy: m.Pedagogy(),
+		})
+	}
+	return out
 }
 
 // toToolOutcomes converts installer.ToolOutcome → tui.ToolOutcome so the
@@ -351,6 +384,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("fast", &flags.fast)
+	boolFlag("explain", &flags.explain)
 	boolFlag("wizard", &flags.wizard)
 	boolFlag("audit-only", &flags.auditOnly)
 	if err != nil {
@@ -498,6 +532,19 @@ func printProgress(step, detail string) {
 	fmt.Printf("  %-20s %s\n", step, detail)
 }
 
+// buildPedagogyMap builds a label → Pedagogy lookup from installer.All.
+// Keyed by module Label because that is the string modules emit as
+// StepMsg.Step (see installer/*.go — ctx.progress(m.label, …)). Installer-level
+// steps that have no backing module ("Agents", "Subagents", "Skills ulk")
+// simply have no entry and degrade gracefully to no didactic line.
+func buildPedagogyMap() map[string]installer.Pedagogy {
+	m := make(map[string]installer.Pedagogy, len(installer.All))
+	for _, mod := range installer.All {
+		m[mod.Label()] = mod.Pedagogy()
+	}
+	return m
+}
+
 // printSubStep is the --no-tui counterpart of the bubbletea SubStepMsg flow.
 // We swallow "installing" events (they would be replaced by a final state and
 // just add noise on a flat stdout) and only print final outcomes indented.
@@ -545,9 +592,19 @@ func printModules(state *installer.State) {
 }
 
 type auditModuleEntry struct {
-	Key         string `json:"key"`
-	Description string `json:"description"`
-	Enabled     bool   `json:"enabled"`
+	Key         string             `json:"key"`
+	Description string             `json:"description"`
+	Enabled     bool               `json:"enabled"`
+	Pedagogy    auditPedagogyEntry `json:"pedagogy"`
+}
+
+// auditPedagogyEntry mirrors installer.Pedagogy in the --audit-only JSON so
+// governance tooling (and the macOS app) can read the didactic content of
+// each module without parsing the catalog.
+type auditPedagogyEntry struct {
+	Why     string `json:"why"`
+	Unlocks string `json:"unlocks"`
+	Without string `json:"without"`
 }
 
 type auditManagedAgentsInfo struct {
@@ -577,7 +634,17 @@ func runAuditReport(state *installer.State, sourceDir, claudeDir string, isFirst
 		if on {
 			enabled++
 		}
-		modules = append(modules, auditModuleEntry{Key: m.Key(), Description: m.Description(), Enabled: on})
+		p := m.Pedagogy()
+		modules = append(modules, auditModuleEntry{
+			Key:         m.Key(),
+			Description: m.Description(),
+			Enabled:     on,
+			Pedagogy: auditPedagogyEntry{
+				Why:     p.Why,
+				Unlocks: p.Unlocks,
+				Without: p.Without,
+			},
+		})
 	}
 
 	now := time.Now().UTC()

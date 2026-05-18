@@ -10,13 +10,13 @@ func buildFakeClaudeForUninstall(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
 	paths := map[string]string{
-		"commands/ulk/bruce.md":           "# bruce",
-		"commands/ulk/vps/securite.md":    "# vps",
-		"agents/ulk-bruce.md":             "# agent",
-		"skills/swift-swiftui/SKILL.md":   "# swift",
-		"skills/figma-use/SKILL.md":       "# figma",
-		"skills/ulk-my/SKILL.md":          "# ulk",
-		"skills/user-custom/SKILL.md":     "# user (should survive)",
+		"commands/ulk/bruce.md":         "# bruce",
+		"commands/ulk/vps/securite.md":  "# vps",
+		"agents/ulk-bruce.md":           "# agent",
+		"skills/swift-swiftui/SKILL.md": "# swift",
+		"skills/figma-use/SKILL.md":     "# figma",
+		"skills/ulk-my/SKILL.md":        "# ulk",
+		"skills/user-custom/SKILL.md":   "# user (should survive)",
 	}
 	for p, c := range paths {
 		full := filepath.Join(dir, p)

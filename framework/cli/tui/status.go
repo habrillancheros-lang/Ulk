@@ -11,15 +11,15 @@ import (
 // ── Styles ──────────────────────────��─────────────────────────��───────────────
 
 var (
-	styleHeader        = lipgloss.NewStyle().Bold(true).Foreground(cMauve).MarginBottom(1)
-	styleEnabled       = lipgloss.NewStyle().Foreground(cGreen)
-	styleDisabled      = lipgloss.NewStyle().Foreground(cSurface2)
-	styleKey           = lipgloss.NewStyle().Foreground(cText).Width(22)
-	styleDesc          = lipgloss.NewStyle().Foreground(cOverlay0)
-	styleMeta          = lipgloss.NewStyle().Foreground(cSurface2)
-	styleSeparator     = lipgloss.NewStyle().Foreground(cSurface1)
-	styleExperimental  = lipgloss.NewStyle().Foreground(cPeach)
-	styleDetail        = lipgloss.NewStyle().Foreground(cOverlay0)
+	styleHeader       = lipgloss.NewStyle().Bold(true).Foreground(cMauve).MarginBottom(1)
+	styleEnabled      = lipgloss.NewStyle().Foreground(cGreen)
+	styleDisabled     = lipgloss.NewStyle().Foreground(cSurface2)
+	styleKey          = lipgloss.NewStyle().Foreground(cText).Width(22)
+	styleDesc         = lipgloss.NewStyle().Foreground(cOverlay0)
+	styleMeta         = lipgloss.NewStyle().Foreground(cSurface2)
+	styleSeparator    = lipgloss.NewStyle().Foreground(cSurface1)
+	styleExperimental = lipgloss.NewStyle().Foreground(cPeach)
+	styleDetail       = lipgloss.NewStyle().Foreground(cOverlay0)
 )
 
 // RenderModuleTable renders the full module status table for `ulk status`.

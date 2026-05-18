@@ -415,3 +415,16 @@ Ulk's layout embraces generous whitespace to reduce cognitive load and emphasize
 9. **Contrast ratios must exceed WCAG AA (4.5:1 normal, 3:1 large text):** Test all text-on-color combinations. Neutral 40 (`#A9AFBC`) on White (`#FFFFFF`) is the lightest acceptable body text.
 
 10. **Responsive breakpoints collapse at 640px (mobile), 1024px (tablet), 1440px (desktop):** Reduce padding, font sizes, and grid columns accordingly. Touch targets expand to `44px` on mobile.
+
+## 10. TUI / CLI
+
+L'installateur `ulk install` rend son wizard interactif selon une **grille à 4
+bandes** (contexte / corps / révélation / touches) et un mapping couleur dérivé
+de la palette syntaxique ci-dessus. L'anatomie complète — bandes, étiquettes du
+panneau RÉVÉLATION, tokens couleur (`cText`, `cSubtext0`, `cMauve`, `cSurface2`,
+Peach pour les échecs) — est consignée dans la carte wireframe
+[[design-wireframe/tui-install/CARD|TUI installateur — grille 4 bandes]].
+
+## Changelog
+
+- 2026-05-18 · task-runner · ajout section TUI/CLI — grille 4 bandes installateur
