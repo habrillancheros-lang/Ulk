@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 
 	"github.com/izo/ulk/internal/installer"
+	"github.com/izo/ulk/tui"
 	"github.com/spf13/cobra"
 )
 
@@ -132,7 +133,7 @@ func runDoctor(cmd *cobra.Command, _ []string) error {
 	for _, c := range checks {
 		if c.ok {
 			if !jsonOut {
-				fmt.Printf("  ✓  %s\n", c.label)
+				tui.CheckLine(true, false, c.label, "")
 			}
 			rep.Pass++
 			continue
@@ -148,15 +149,7 @@ func runDoctor(cmd *cobra.Command, _ []string) error {
 		issue := doctorIssue{Label: c.label, Fixed: fixed, Hint: c.hint}
 		rep.Issues = append(rep.Issues, issue)
 		if !jsonOut {
-			sym := "✗"
-			if fixed {
-				sym = "⚡"
-			}
-			fmt.Printf("  %s  %s", sym, c.label)
-			if c.hint != "" && !fixed {
-				fmt.Printf(" — %s", c.hint)
-			}
-			fmt.Println()
+			tui.CheckLine(false, fixed, c.label, c.hint)
 		}
 	}
 
@@ -166,18 +159,14 @@ func runDoctor(cmd *cobra.Command, _ []string) error {
 		return enc.Encode(rep)
 	}
 
-	fmt.Printf("\n%d passed · %d failed", rep.Pass, rep.Fail)
-	if rep.Fixed > 0 {
-		fmt.Printf(" · %d auto-fixed", rep.Fixed)
-	}
-	fmt.Println()
+	tui.PrintDoctorSummary(rep.Pass, rep.Fail, rep.Fixed)
 
 	remaining := rep.Fail - rep.Fixed
 	if remaining > 0 && !fix {
-		fmt.Println("\nRun `ulk doctor --fix` to auto-fix issues.")
+		fmt.Printf("  %s\n\n", tui.PrintCmd("ulk doctor --fix")+" pour corriger automatiquement")
 	}
 	if remaining > 0 {
-		return fmt.Errorf("%d issue(s) require attention", remaining)
+		return fmt.Errorf("%d problème(s) à corriger", remaining)
 	}
 	return nil
 }

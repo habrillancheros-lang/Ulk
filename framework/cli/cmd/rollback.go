@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/izo/ulk/internal/installer"
+	"github.com/izo/ulk/tui"
 	"github.com/spf13/cobra"
 )
 
@@ -35,12 +36,11 @@ func runRollback(cmd *cobra.Command, _ []string) error {
 	}
 
 	info := state.Backup
-	fmt.Printf("Backup  : %s\n", info.Path)
-	fmt.Printf("Version : %s\n", info.Version)
-	fmt.Printf("Created : %s\n", info.CreatedAt.Format("2006-01-02 15:04:05 UTC"))
+	tui.PrintTitle("Sauvegarde disponible")
+	tui.PrintRollbackInfo(info)
 
 	if dryRun {
-		fmt.Println("\n(dry-run — no changes applied)")
+		tui.PrintRollbackDryRun()
 		return nil
 	}
 
@@ -50,17 +50,16 @@ func runRollback(cmd *cobra.Command, _ []string) error {
 		return fmt.Errorf("init rollback: %w", err)
 	}
 
-	fmt.Println("\nRestoring…")
+	tui.PrintRollbackRestoring()
 	if err := rb.Restore(info, claudeDir); err != nil {
 		return fmt.Errorf("restore: %w", err)
 	}
 
-	// Clear the backup pointer from state so a second rollback doesn't repeat
 	state.Backup = nil
 	if err := installer.Save(state); err != nil {
 		return fmt.Errorf("update state: %w", err)
 	}
 
-	fmt.Println("✓ Rollback complete — previous installation restored")
+	tui.PrintRollbackDone()
 	return nil
 }

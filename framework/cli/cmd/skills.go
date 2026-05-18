@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 
+	"github.com/izo/ulk/tui"
 	"github.com/spf13/cobra"
 )
 
@@ -79,37 +80,38 @@ func runSkillsUpdate(cmd *cobra.Command, _ []string) error {
 		}
 	}
 
-	fmt.Printf("Updating %d registry skill(s)…\n", len(registry))
+	tui.PrintSkillsUpdateHeader(len(registry))
 	ok, failed := 0, 0
 	for _, s := range registry {
 		npxArgs := []string{"skills", "add", s.Repo, "--skill", s.Skill, "-a", "claude-code", "-g", "-y"}
-		fmt.Printf("  npx %v\n", npxArgs)
 		if dryRun {
+			fmt.Printf("  → npx %v\n", npxArgs)
 			ok++
 			continue
 		}
 		out, err := exec.Command("npx", npxArgs...).CombinedOutput()
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "  ✗ %s: %v\n%s\n", s.Slug, err, out)
+			tui.PrintSkillsUpdateResult(s.Slug, false, err.Error())
 			failed++
 		} else {
-			fmt.Printf("  ✓ %s\n", s.Slug)
+			tui.PrintSkillsUpdateResult(s.Slug, true, "")
 			ok++
 		}
 	}
 
 	if len(docs) > 0 {
-		fmt.Printf("\n%d docs-type skill(s) require manual update:\n", len(docs))
+		var docSrcs []tui.SkillSource
 		for _, s := range docs {
-			fmt.Printf("  ~ %s  →  %s\n", s.Slug, s.SourceURL)
+			docSrcs = append(docSrcs, tui.SkillSource{Slug: s.Slug, Source: s.SourceURL})
 		}
-		fmt.Println("  Run `ulk skills regen <slug>` (coming soon) to regenerate from source.")
+		tui.PrintSkillsDocSources(docSrcs)
 	}
 
 	if failed > 0 {
-		return fmt.Errorf("%d skill(s) failed to update", failed)
+		return fmt.Errorf("%d skill(s) en échec", failed)
 	}
-	fmt.Printf("\n✓ %d skill(s) updated\n", ok)
+	tui.PrintSkillsUpdateDone(ok)
 	return nil
 }
 
@@ -124,14 +126,15 @@ func runSkillsList(_ *cobra.Command, _ []string) error {
 		return err
 	}
 
-	fmt.Printf("%-30s %-10s %-10s %s\n", "SLUG", "TYPE", "LICENSE", "SOURCE")
-	fmt.Printf("%-30s %-10s %-10s %s\n", "----", "----", "-------", "------")
+	var rows []tui.SkillSource
 	for _, s := range sources {
 		src := s.Repo
 		if s.SourceURL != "" {
 			src = s.SourceURL
 		}
-		fmt.Printf("%-30s %-10s %-10s %s\n", s.Slug, s.Type, s.License, src)
+		rows = append(rows, tui.SkillSource{Slug: s.Slug, Type: s.Type, License: s.License, Source: src})
 	}
+	tui.PrintTitle("Sources de skills")
+	tui.PrintSkillsList(rows)
 	return nil
 }

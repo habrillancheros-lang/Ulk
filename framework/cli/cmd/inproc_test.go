@@ -47,7 +47,7 @@ func TestRunDoctorNoInstall(t *testing.T) {
 	if !strings.Contains(out, "state.json readable") {
 		t.Errorf("expected state.json check in output, got: %s", out)
 	}
-	if !strings.Contains(out, "passed") || !strings.Contains(out, "failed") {
+	if !strings.Contains(out, "passé") || !strings.Contains(out, "échoué") {
 		t.Errorf("expected pass/fail summary, got: %s", out)
 	}
 }
@@ -118,7 +118,7 @@ func TestRunCheckPlainTextDoesNotPanic(t *testing.T) {
 	out := captureStdout(func() {
 		_ = runCheck(c, nil)
 	})
-	if !strings.Contains(out, "CLI Tools:") {
+	if !strings.Contains(out, "CLI Tools") {
 		t.Errorf("expected CLI Tools header, got: %s", out)
 	}
 	// Each entry begins with ✓ or ○.
@@ -153,10 +153,10 @@ func TestRunVerifyNoInstall(t *testing.T) {
 	out := captureStdout(func() {
 		_ = runVerify(nil, nil)
 	})
-	if !strings.Contains(out, "Verifying installation") {
+	if !strings.Contains(out, "Vérification") {
 		t.Errorf("expected verifying header, got: %s", out)
 	}
-	if !strings.Contains(out, "passed") || !strings.Contains(out, "failed") {
+	if !strings.Contains(out, "passée") || !strings.Contains(out, "échouée") {
 		t.Errorf("expected pass/fail summary, got: %s", out)
 	}
 }

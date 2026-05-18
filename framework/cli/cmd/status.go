@@ -61,10 +61,7 @@ func runStatus(cmd *cobra.Command, _ []string) error {
 		return enc.Encode(out)
 	}
 
-	fmt.Printf("  Commands : %d\n", nCmds)
-	fmt.Printf("  Subagents: %d\n", nAgents)
-	fmt.Printf("  Skills   : %d\n", nSkills)
-	fmt.Println()
+	tui.PrintStatusCounts(nCmds, nAgents, nSkills)
 	fmt.Print(tui.RenderModuleTable(state))
 	return nil
 }
@@ -83,22 +80,19 @@ func runVerify(_ *cobra.Command, _ []string) error {
 
 	pass, fail := 0, 0
 	check := func(label string, ok bool, detail string) {
-		symbol := "✓"
 		if ok {
 			pass++
 		} else {
 			fail++
-			symbol = "✗"
 		}
-		if detail == "" {
-			fmt.Printf("  %s  %s\n", symbol, label)
-		} else {
-			fmt.Printf("  %s  %-24s %s\n", symbol, label, detail)
+		fullLabel := label
+		if detail != "" {
+			fullLabel = label + "  " + detail
 		}
+		tui.CheckLine(ok, false, fullLabel, "")
 	}
 
-	fmt.Println("Verifying installation…")
-	fmt.Println()
+	tui.PrintVerifyHeader()
 
 	// Paths
 	check("Commands dir", dirExists(ulkDir), ulkDir)
@@ -127,22 +121,17 @@ func runVerify(_ *cobra.Command, _ []string) error {
 	claudeVer := cmdOutput("claude", "--version")
 	check("Claude CLI", claudeVer != "", claudeVer)
 
-	// LLM local (optional — does not affect pass/fail count)
-	fmt.Println("\nLLM local (optional — 0 Claude tokens):")
-	if cmdOK("apfel", "-q", "ok") {
-		fmt.Println("  ✓  apfel           Apple Intelligence")
-	} else {
-		fmt.Println("  ○  apfel           brew install Arthur-Ficial/tap/apfel")
-	}
-	if ollamaHasGemma() {
-		fmt.Println("  ✓  ollama gemma3:1b  128K ctx, long diffs")
-	} else {
-		fmt.Println("  ○  ollama gemma3:1b  brew install ollama && ollama pull gemma3:1b")
-	}
+	tui.PrintVerifyOptional()
+	tui.PrintVerifyOptionalItem(cmdOK("apfel", "-q", "ok"),
+		"apfel  Apple Intelligence",
+		"brew install Arthur-Ficial/tap/apfel")
+	tui.PrintVerifyOptionalItem(ollamaHasGemma(),
+		"ollama gemma3:1b  128K ctx",
+		"brew install ollama && ollama pull gemma3:1b")
 
-	fmt.Printf("\n%d passed · %d failed\n", pass, fail)
+	tui.PrintVerifySummary(pass, fail)
 	if fail > 0 {
-		return fmt.Errorf("%d check(s) failed — run `ulk install` to fix", fail)
+		return fmt.Errorf("%d vérification(s) échouée(s) — lancez ulk install pour corriger", fail)
 	}
 	return nil
 }
@@ -226,34 +215,36 @@ func runCheck(cmd *cobra.Command, _ []string) error {
 		return enc.Encode(out)
 	}
 
-	fmt.Println("CLI Tools:")
-	fmt.Println()
+	tui.PrintTitle("CLI Tools")
+
+	var entries []tui.ToolEntry
 	for i, t := range keyTools {
-		r := results[i]
-		if r.Found {
-			fmt.Printf("  ✓  %-14s %s\n", t.name, r.Path)
-		} else {
-			line := fmt.Sprintf("  ○  %-14s %s — not found", t.name, t.hint)
-			if reg != nil {
-				if agents := impactedAgents(reg, t.name); len(agents) > 0 {
-					line += fmt.Sprintf("  [%d agent(s) dégradé(s): %s]",
-						len(agents), strings.Join(agents, ", "))
-				}
+		entries = append(entries, tui.ToolEntry{
+			Name:  t.name,
+			Hint:  t.hint,
+			Found: results[i].Found,
+			Path:  results[i].Path,
+		})
+	}
+
+	var impacts []tui.AgentImpact
+	if reg != nil {
+		for _, t := range keyTools {
+			if agents := impactedAgents(reg, t.name); len(agents) > 0 {
+				impacts = append(impacts, tui.AgentImpact{Command: t.name, Agents: agents})
 			}
-			fmt.Println(line)
 		}
 	}
-	fmt.Printf("\n%d/%d tools found\n", found, total)
+	tui.PrintCheckTools(entries, impacts)
+	tui.PrintCheckSummary(found, total)
 
 	if reg != nil {
 		printRegistryImpact(reg)
 	}
 
-	fmt.Println()
-	fmt.Println("Installed skills:")
-	fmt.Println()
+	tui.PrintTitle("Skills installées")
 	skillsDir := filepath.Join(claudeDir, "skills")
-	n := 0
+	var skillNames []string
 	for _, prefix := range installer.UlkSkillPrefixes() {
 		pattern := filepath.Join(skillsDir, prefix+"*")
 		matches, _ := filepath.Glob(pattern)
@@ -262,15 +253,10 @@ func runCheck(cmd *cobra.Command, _ []string) error {
 			if err != nil || !info.IsDir() {
 				continue
 			}
-			fmt.Printf("  ✓  %s\n", filepath.Base(m))
-			n++
+			skillNames = append(skillNames, filepath.Base(m))
 		}
 	}
-	if n == 0 {
-		fmt.Println("  No ulk skills found — run `ulk install`")
-	} else {
-		fmt.Printf("\n%d skill(s) installed\n", n)
-	}
+	tui.PrintCheckSkills(skillNames)
 	return nil
 }
 

@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 
 	"github.com/izo/ulk/internal/installer"
+	"github.com/izo/ulk/tui"
 	"github.com/spf13/cobra"
 )
 
@@ -54,42 +55,23 @@ func runClean(cmd *cobra.Command, _ []string) error {
 	}
 
 	if report.Total() == 0 {
-		fmt.Println("✓ No orphans — installation is clean.")
+		tui.PrintCleanAlreadyClean()
 		return nil
 	}
 
-	printOrphanReport(report)
+	tui.PrintTitle("Fichiers orphelins")
+	tui.PrintOrphanReport(report)
 
 	if dryRun {
-		fmt.Printf("\n[dry-run] %d orphan(s) found — run without --dry-run to remove.\n", report.Total())
+		tui.PrintCleanDryRun(report.Total())
 		return nil
 	}
 
 	installer.RemoveOrphans(claudeDir, report, false)
-	fmt.Printf("\n✓ %d orphan(s) removed.\n", report.Total())
+	tui.PrintCleanDone(report.Total())
 	return nil
 }
 
-func printOrphanReport(r *installer.OrphanReport) {
-	if len(r.Commands) > 0 {
-		fmt.Printf("Commands (%d):\n", len(r.Commands))
-		for _, rel := range r.Commands {
-			fmt.Printf("  - commands/ulk/%s\n", rel)
-		}
-	}
-	if len(r.Agents) > 0 {
-		fmt.Printf("Agents (%d):\n", len(r.Agents))
-		for _, name := range r.Agents {
-			fmt.Printf("  - agents/%s\n", name)
-		}
-	}
-	if len(r.Skills) > 0 {
-		fmt.Printf("Skills (%d):\n", len(r.Skills))
-		for _, name := range r.Skills {
-			fmt.Printf("  - skills/%s/\n", name)
-		}
-	}
-}
 
 // regenCommands regenerates framework/commands/ from framework/agents/ via generate-commands.cjs.
 // Fail-soft: missing node or missing script is silently ignored.

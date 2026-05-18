@@ -7,6 +7,7 @@ import (
 
 	"github.com/izo/ulk/internal/installer"
 	"github.com/izo/ulk/internal/registry"
+	"github.com/izo/ulk/tui"
 	"github.com/spf13/cobra"
 )
 
@@ -61,18 +62,15 @@ func runUpdate(cmd *cobra.Command, _ []string) error {
 		changed = allKeys(fresh)
 	}
 
+	tui.PrintTitle("Mise à jour")
+
 	if len(changed) == 0 {
-		fmt.Println("✓ Already up to date.")
+		tui.PrintUpdateAlreadyUpToDate()
 		return nil
 	}
 
-	fmt.Printf("%d bucket(s) changed:\n", len(changed))
-	for _, key := range changed {
-		fmt.Printf("  ~ %s\n", key)
-	}
-
+	tui.PrintUpdateChanged(changed, checkOnly)
 	if checkOnly {
-		fmt.Println("\nRun `ulk update` to apply.")
 		return nil
 	}
 
@@ -92,17 +90,17 @@ func runUpdate(cmd *cobra.Command, _ []string) error {
 		SourceDir: sourceDir,
 		ClaudeDir: claudeDir,
 		Modules:   state.Modules,
-		Progress:  printProgress,
+		Progress:  tui.PrintUpdateProgress,
 	}
 	result, installErr := installer.New(opts).Run()
 
 	if installErr != nil {
-		fmt.Fprintf(os.Stderr, "\n✗ Update failed: %v\n", installErr)
-		fmt.Fprintln(os.Stderr, "  Restoring previous state…")
+		fmt.Fprintf(os.Stderr, "\n  Mise à jour échouée: %v\n", installErr)
+		tui.PrintUpdateRestoring()
 		if restoreErr := rb.Restore(backup, claudeDir); restoreErr != nil {
 			fmt.Fprintf(os.Stderr, "  ✗ Restore failed: %v\n", restoreErr)
 		} else {
-			fmt.Fprintln(os.Stderr, "  ✓ Previous state restored")
+			tui.PrintUpdateRestored()
 		}
 		return installErr
 	}
@@ -115,8 +113,7 @@ func runUpdate(cmd *cobra.Command, _ []string) error {
 	}
 	rb.Cleanup(backup)
 
-	fmt.Printf("\n✓ Updated — %d agents · %d skills · %d subagents\n",
-		result.Commands, result.Skills, result.Agents)
+	tui.PrintUpdateDone(result.Commands, result.Skills, result.Agents)
 	return nil
 }
 
