@@ -11,7 +11,7 @@ required_sections:
   - "Mode orchestré (contexte reçu)"
   - "Phase S1 : Exploration"
   - "Phase S2 : Interrogation"
-  - "Phase S3 : Rédaction de docs/spec.md"
+  - "Phase S3 : Rédaction de la spec"
   - "Phase T1 : Lecture de la spec"
   - "Phase T2 : Découpage en tâches"
   - "Phase T3 : Priorisation"

@@ -1,15 +1,26 @@
-# Faru Protocol — mode kanban git-natif pour specs, todos et bases documentaires
+# Faru Protocol — mode par défaut ulk (kanban git-natif, une spec = un dossier = une carte)
 
-> Adopté le 2026-04-29 — alternative à l'Obsidian Kanban plugin pour les projets
-> qui préfèrent le modèle **un fichier = une carte**.
+> **Mode par défaut ulk depuis 2026-05-18.** Tous les nouveaux projets démarrent
+> en mode `faru`. L'ancien mode Obsidian Kanban (`docs/spec.md` + `docs/todo.md`)
+> reste supporté en *legacy* pour les projets antérieurs — voir
+> `_shared/obsidian-doc-protocol.md`.
+>
+> Adopté en alternative le 2026-04-29, promu défaut le 2026-05-18 après
+> retour terrain sur l'engorgement systématique de `docs/spec.md` (> 2 000 lignes
+> en quelques semaines).
 > Source : https://github.com/fluado/faru (MIT)
 
-## Principe
+## Principe — une spec = un dossier = une carte
 
-**faru** est un kanban git-natif agent-first. Contrairement au format Obsidian
-(un fichier `.md` pour tout le board), faru stocke chaque carte comme un dossier
-dans `docs/backlog/` — lisible dans n'importe quel éditeur, versionné atomiquement,
-dispatchable vers un agent Claude.
+**faru** est un kanban git-natif agent-first. Une carte = un dossier
+`docs/backlog/YYYY-MM-DD-TYPE-SLUG/` contenant un unique fichier `CARD.md`
+(frontmatter + contenu). Lisible dans n'importe quel éditeur, versionné
+atomiquement, dispatchable vers un agent Claude.
+
+> **Règle d'or (depuis 2026-05-18)** : *une spec → un dossier → un `CARD.md`*.
+> Pas de fichier `SPEC.md` satellite. Tout le contenu de la spec vit dans le
+> `CARD.md`. Les artefacts annexes (schémas, exports `.pdf`/`.docx`, captures)
+> peuvent vivre dans le dossier — mais la **source narrative est unique**.
 
 Avantages clés face à `docs/todo.md` (Obsidian Kanban) :
 
@@ -27,11 +38,11 @@ Avantages clés face à `docs/todo.md` (Obsidian Kanban) :
 
 ### Trois modes
 
-| Mode | Valeur `doc-mode:` | Comportement |
-|---|---|---|
-| **obsidian** | `obsidian` | Tout dans `docs/todo.md` + `docs/spec.md` (mode historique) |
-| **coexist** | `coexist` ou absent + `docs/backlog/` présent | `docs/todo.md` pour les tasks session · `docs/backlog/` pour specs, kata, milestones |
-| **faru** | `faru` | `docs/backlog/` pour tout (tasks + specs + kata) |
+| Mode | Valeur `doc-mode:` | Comportement | Statut |
+|---|---|---|---|
+| **faru** | `faru` ou absent (nouveau projet) | `docs/backlog/` pour tout — specs + tasks + kata, un `CARD.md` par carte | **défaut depuis 2026-05-18** |
+| **coexist** | `coexist` | `docs/todo.md` (Kanban Obsidian) pour les tasks session · `docs/backlog/` pour specs, kata, milestones | transitoire (migration progressive) |
+| **obsidian** | `obsidian` ou détection legacy | Tout dans `docs/todo.md` + `docs/07-spec/spec.md` | **legacy** (projets antérieurs au 2026-05-18) |
 
 ### Déclarer le mode dans `CLAUDE.md`
 
@@ -39,34 +50,51 @@ Ajouter en frontmatter YAML :
 
 ```yaml
 ---
-doc-mode: coexist    # obsidian | coexist | faru
+doc-mode: faru        # faru | coexist | obsidian
 ---
 ```
 
-Si le champ est absent, les agents appliquent la détection automatique.
+Si le champ est absent, les agents appliquent la détection automatique
+(faru par défaut sauf si artefacts legacy détectés).
 
 ### Algorithme de détection (snippet réutilisable par tous les agents)
 
 ```bash
-# ── Détection du mode documentaire ──────────────────────────────────────────
+# ── Détection du mode documentaire (canonical depuis 2026-05-18) ────────────
 DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null \
   | sed 's/doc-mode:[[:space:]]*//' | tr -d '[:space:]"'"'"')
 if [ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ]; then
-  [ -d docs/backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
+  if [ -d docs/backlog ]; then
+    DOC_MODE="faru"
+  elif [ -f docs/07-spec/spec.md ] || [ -f docs/spec.md ] || [ -f docs/todo.md ]; then
+    # Projet legacy — garder l'organisation existante, Shuri proposera la migration
+    DOC_MODE="obsidian"
+    DOC_MODE_LEGACY=1
+  else
+    # Nouveau projet → faru par défaut
+    DOC_MODE="faru"
+  fi
 fi
-# DOC_MODE = obsidian | coexist | faru
+# DOC_MODE = faru | coexist | obsidian   ·   DOC_MODE_LEGACY=1 si migration suggérée
 ```
 
-### Règle de répartition (mode `coexist` — recommandé)
+### Règle de répartition (mode `faru` — défaut)
 
-| Type de contenu | Durée/Nature | Outil |
-|---|---|---|
-| Tâche de session | < 1 jour, atomique | `docs/todo.md` (Obsidian Kanban) |
-| Epic / milestone | Multi-jours, structuré | `docs/backlog/YYYY-MM-DD-milestone-*/` (faru) |
-| Spec | Documentaire long-courrier | `docs/backlog/YYYY-MM-DD-spec-*/` (faru) |
-| Kata récurrent | Cron, dojo | `docs/backlog/YYYY-MM-DD-kata-*/` (faru) |
+| Type de contenu | Carte |
+|---|---|
+| Spec | `docs/backlog/YYYY-MM-DD-spec-<slug>/CARD.md` |
+| Tâche atomique | `docs/backlog/YYYY-MM-DD-task-<slug>/CARD.md` |
+| Epic / milestone | `docs/backlog/YYYY-MM-DD-milestone-<slug>/CARD.md` (+ `<prefix>-milestones.md`) |
+| Kata récurrent | `docs/backlog/YYYY-MM-DD-kata-<slug>/CARD.md` (+ `schedule:` cron) |
 
-Les deux modes sont **compatibles** dans un même projet grâce à `coexist`.
+Plus de fichier monolithique `docs/spec.md` à 2 000 lignes — chaque carte tient
+dans 50–300 lignes maximum.
+
+### Migration depuis un projet legacy (mode `obsidian` → `faru`)
+
+Voir section *Migration depuis Obsidian* en bas de ce protocole. La migration
+se fait via **Shuri mode=refactor** qui propose : (a) optimisation chirurgicale
+sur place, ou (b) découpe automatique de `docs/spec.md` en cartes `docs/backlog/`.
 
 ## Install
 
@@ -85,8 +113,7 @@ npx github:fluado/faru               # usage ponctuel sans install global
 ```
 docs/backlog/
 ├── 2026-04-29-spec-auth-system/
-│   ├── CARD.md                    # carte principale (frontmatter + description)
-│   └── SPEC.md                    # spec détaillée (optionnel, lié depuis CARD.md)
+│   └── CARD.md                    # source narrative unique (frontmatter + spec complète)
 ├── 2026-04-29-task-setup-ci/
 │   └── CARD.md
 ├── 2026-04-29-kata-daily-audit/
@@ -97,6 +124,13 @@ docs/backlog/
     ├── v2-milestones.md           # suivi progression (PREFIX-milestones.md — lu par faru)
     └── CARD.md
 ```
+
+> **Règle "une carte = un CARD.md"** : la spec narrative tient entièrement
+> dans `CARD.md`. Pas de `SPEC.md` satellite. Si la spec déborde (> ~300 lignes),
+> c'est le signal qu'il faut la **scinder en plusieurs cartes** liées par
+> wikilinks plutôt que de la sortir en fichier annexe. Les seuls fichiers
+> annexes acceptés sont des **artefacts** : exports binaires (`.docx`, `.pdf`),
+> diagrammes (`.canvas`, `.svg`), captures, données (`.json`, `.csv`).
 
 > **Convention milestones** : le fichier de suivi doit suivre le pattern `PREFIX-milestones.md`
 > (ex : `v2-milestones.md`, `auth-milestones.md`). faru le détecte automatiquement et affiche
@@ -146,8 +180,7 @@ assigned: shuri
 description: Spec complète du système d'authentification JWT.
 created: 2026-04-29
 edited: 2026-04-29
-links:
-  - docs/spec.md
+links: []
 priority: high
 effort: L
 tags: [spec, auth, security]
@@ -158,7 +191,21 @@ spec: auth-jwt
 
 > Résumé en 2-3 phrases.
 
-Voir [SPEC.md](./SPEC.md) pour la spec détaillée.
+## Contexte
+
+…
+
+## Architecture proposée
+
+…
+
+## Critères d'acceptation
+
+- [ ] …
+
+## Risques & questions ouvertes
+
+…
 
 ## Statut
 
@@ -166,6 +213,10 @@ Voir [SPEC.md](./SPEC.md) pour la spec détaillée.
 - [ ] Architecture décidée
 - [ ] Implémentation démarrée
 ```
+
+> Le `CARD.md` contient **toute la spec**. Si elle dépasse 300 lignes, scinder
+> en plusieurs cartes liées par wikilinks (`[[2026-04-29-spec-auth-tokens]]`)
+> plutôt qu'ajouter un fichier `SPEC.md` à côté.
 
 ### Carte kata (dojo — tâche récurrente)
 
@@ -320,6 +371,9 @@ Pour une vue riche (tableau, cards, groupBy), utiliser `faru` (board web).
 
 ## Activation dans un projet ulk
 
+`./install.sh` (mode par défaut depuis 2026-05-18) effectue ces étapes
+automatiquement. Pour activation manuelle :
+
 ```bash
 # 1. Initialiser la structure
 mkdir -p docs/backlog
@@ -328,7 +382,7 @@ mkdir -p docs/backlog
 cat > faru.config.json <<EOF
 {
   "backlogDir": "docs/backlog",
-  "autoSync": true,
+  "autoSync": false,
   "port": 3000,
   "cardCategories": ["task", "spec", "kata", "milestone"],
   "archiveDoneAfterDays": 30
@@ -338,9 +392,18 @@ EOF
 # 3. Ajouter docs/backlog/_archive/ au .gitignore (optionnel)
 echo "docs/backlog/_archive/" >> .gitignore
 
-# 4. Lancer le board
+# 4. Déclarer le mode dans CLAUDE.md (frontmatter YAML, en tête du fichier)
+#    doc-mode: faru
+
+# 5. Lancer le board (optionnel — les cartes fonctionnent comme fichiers plats)
 npx github:fluado/faru
 ```
+
+> **`autoSync: false` par défaut depuis 2026-05-18** — faru n'auto-commit plus
+> toutes les 5 secondes. Les commits restent contrôlés explicitement par les
+> agents (Bruce, 2b3, task-runner) selon le protocole ulk. Pour réactiver
+> l'auto-commit faru, mettre `autoSync: true` (déconseillé en collaboration
+> avec ulk : double commit, diffs bruités).
 
 ## Agents impactés
 
@@ -352,25 +415,64 @@ npx github:fluado/faru
 - **ED-209 (52)** — kata `type: kata` pour les audits récurrents (dojo)
 - **Gandalf (34)** — surveiller le drift entre `docs/todo.md` (Obsidian) et `docs/backlog/` (faru) si les deux coexistent
 
-## Coexistence avec Obsidian Kanban
+## Migration depuis Obsidian (mode `obsidian` → `faru`)
 
-Les deux formats peuvent coexister dans le même projet :
+Pour un projet legacy avec `docs/spec.md` et `docs/todo.md`, **Shuri (01)** en
+mode `refactor` propose deux stratégies :
+
+### Stratégie A — Découpe automatique (recommandée)
+
+Shuri scanne `docs/07-spec/spec.md` ou `docs/spec.md`, identifie les sections
+(via les `## Heading 2`) et crée une carte par section :
+
+```
+AVANT                           APRÈS
+docs/                           docs/
+├── spec.md   (2 061 lignes)    ├── backlog/
+└── todo.md                     │   ├── 2026-05-18-spec-auth/CARD.md
+                                │   ├── 2026-05-18-spec-routing/CARD.md
+                                │   ├── 2026-05-18-spec-billing/CARD.md
+                                │   └── 2026-05-18-task-*/CARD.md
+                                └── _archive/
+                                    ├── spec.md.legacy-2026-05-18
+                                    └── todo.md.legacy-2026-05-18
+```
+
+Chaque section `## Foo` de la spec devient une carte avec :
+- `title:` = titre H2
+- `tags:` extraits des `#tags` inline
+- `links:` reconstruits depuis les wikilinks `[[…]]`
+
+Les originaux sont conservés sous `docs/_archive/*.legacy-<date>` (jamais
+supprimés, juste mis hors du chemin de lecture des agents).
+
+### Stratégie B — Coexist progressif
+
+Garder `docs/spec.md` et `docs/todo.md` en lecture/écriture, mais router toutes
+les **nouvelles** specs et tasks vers `docs/backlog/` (mode `coexist`). Les
+anciennes specs vivent leur vie, la nouvelle écriture se fait en cartes.
+Bascule en `faru` pur quand `docs/spec.md` n'a plus de section active.
+
+### Coexistence transitoire
+
+Pendant la migration, les deux formats peuvent coexister :
 
 ```
 docs/
-├── todo.md       ← Obsidian Kanban (session, tâches courtes)
-└── spec.md       ← Obsidian spec (legacy ou référence)
-docs/backlog/
-├── 2026-04-29-spec-auth/   ← faru (specs long-courrier)
-└── 2026-04-29-kata-*/      ← faru (dojo récurrents)
+├── 07-spec/spec.md            ← legacy en lecture seule (ou _archive/)
+├── todo.md                    ← Obsidian Kanban (sessions courtes, vidé progressivement)
+└── backlog/
+    ├── 2026-05-18-spec-*/     ← faru (toutes nouvelles specs ici)
+    ├── 2026-05-18-task-*/     ← faru (toutes nouvelles tasks ici)
+    └── 2026-05-18-kata-*/     ← faru (dojo récurrents)
 ```
 
-**Règle de séparation recommandée** :
-- `docs/todo.md` → tâches de session (durée < 1 jour, gérées par Task Runner)
-- `docs/backlog/` → specs, milestones, kata récurrents (durée > 1 jour ou récurrents)
+**Règle de bascule** : dès que `docs/todo.md` ne contient plus que des cartes
+`## Done` (rien en Backlog/Todo/In Progress), il peut être archivé. Idem pour
+`docs/spec.md`.
 
 ## Référence
 
 - Source : https://github.com/fluado/faru (MIT)
-- Protocole complémentaire : `_shared/obsidian-doc-protocol.md` (Obsidian mode)
+- Mode legacy (avant 2026-05-18) : `_shared/obsidian-doc-protocol.md`
 - CLI registry : `framework/tools/cli-registry.json` (entry `faru`)

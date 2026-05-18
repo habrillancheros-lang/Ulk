@@ -210,8 +210,12 @@ var All = []Installable{
 		runCmd:  []string{"sh", "-c", "OS=$(uname -s); ARCH=$(uname -m); case \"$OS-$ARCH\" in Darwin-arm64) ASSET=obscura-aarch64-macos.tar.gz ;; Darwin-x86_64) ASSET=obscura-x86_64-macos.tar.gz ;; Linux-x86_64) ASSET=obscura-x86_64-linux.tar.gz ;; *) echo \"obscura: plateforme non supportée ($OS-$ARCH) — fallback cargo\" >&2; cargo install --git https://github.com/h4ckf0r0day/obscura && exit 0 ;; esac; curl -fsSL -o /tmp/obscura.tar.gz \"https://github.com/h4ckf0r0day/obscura/releases/latest/download/$ASSET\" && tar -xzf /tmp/obscura.tar.gz -C /tmp && sudo mv /tmp/obscura /usr/local/bin/ && rm -f /tmp/obscura.tar.gz && obscura --version"},
 		message: "curl requis (préinstallé sur macOS/Linux). Fallback : cargo install --git https://github.com/h4ckf0r0day/obscura (Rust 1.75+).",
 	},
-	&NoopModule{
-		base: base{key: "faru", flag: "--with-faru", label: "faru", description: "kanban git-natif agent-first — crée docs/backlog/ (installe faru manuellement : npm install -g faru)", category: "tools"},
+	&ExternalModule{
+		base:            base{key: "faru", flag: "--with-faru", label: "faru", description: "kanban git-natif agent-first (fluado/faru, MIT) — mode par défaut ulk depuis 2026-05-18, une spec = un dossier = un CARD.md (opt-out : --without-faru)", enabledByDefault: true, category: "tools"},
+		dep:             "npm",
+		runCmd:          []string{"sh", "-c", "if command -v faru >/dev/null 2>&1; then echo \"faru déjà présent\"; exit 0; fi; npm install -g github:fluado/faru 2>/dev/null && faru --version 2>/dev/null && echo \"faru installé\" || echo \"faru npm install échoué (non bloquant) — les cartes fonctionnent comme fichiers plats. Réessayer manuellement : npm install -g github:fluado/faru\""},
+		message:         "npm requis : brew install node. faru reste utilisable sans CLI (les CARD.md sont de simples fichiers Markdown). Voir _shared/faru-protocol.md.",
+		skipIfInstalled: "faru",
 	},
 	&ExternalModule{
 		base:    base{key: "kami", flag: "--with-kami-skill", label: "kami", description: "documents pro (One-Pager, Long Doc, Slides…) via npx skills", category: "skills-opt"},

@@ -1,5 +1,14 @@
-# Obsidian Doc Protocol — base canonique pour spec & todo
+# Obsidian Doc Protocol — mode legacy spec & todo
 
+> **⚠️ Mode legacy depuis 2026-05-18.** Le mode par défaut ulk est désormais
+> `faru` (une spec = un dossier = une carte) — voir `_shared/faru-protocol.md`.
+> Ce protocole reste **canonique pour les projets antérieurs au 2026-05-18**
+> (qui exposent un `docs/07-spec/spec.md` ou `docs/spec.md` monolithique).
+>
+> Pour migrer un projet legacy vers faru : `shuri mode=refactor` propose la
+> découpe automatique en cartes (voir `faru-protocol.md` § *Migration depuis
+> Obsidian*).
+>
 > Adopté le 2026-04-29 — remplace l'ancien Monoboard Kanban Markdown ad-hoc.
 > Référence sources : https://github.com/kepano/obsidian-skills (MIT)
 

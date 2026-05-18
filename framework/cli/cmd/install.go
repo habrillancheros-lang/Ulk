@@ -46,6 +46,7 @@ type installFlags struct {
 	withSentinel        bool
 	withStatusline      bool
 	withFaru            bool
+	withoutFaru         bool
 	withKami            bool
 	withCodeGraph       bool
 	withCloudCLIs       bool
@@ -110,7 +111,8 @@ func init() {
 	f.Bool("with-refusal-scope", false, "Install refusal-scope PreToolUse enforcer hook")
 	f.Bool("with-sentinel", false, "Install Sentinel cascade hook (pre-push + pre-deploy gates)")
 	f.Bool("with-statusline", false, "Install ulk statusline (cwd · model · ctx% · P0 Kanban · git hash)")
-	f.Bool("with-faru", false, "Install faru kanban CLI (npm install -g faru)")
+	f.Bool("with-faru", false, "Install faru kanban CLI (default since 2026-05-18; flag kept for compat)")
+	f.Bool("without-faru", false, "Skip faru install (keeps project in obsidian legacy mode)")
 	f.Bool("with-kami-skill", false, "Install kami documents skill (npx skills add tw93/kami)")
 	f.Bool("with-code-graph", false, "Print Code Review Graph install instructions (Python 3.10+ required)")
 	f.Bool("with-cloud-clis", false, "Install cloud CLIs (aws, gcloud, doctl, railway, fly…)")
@@ -329,6 +331,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-sentinel", &flags.withSentinel)
 	boolFlag("with-statusline", &flags.withStatusline)
 	boolFlag("with-faru", &flags.withFaru)
+	boolFlag("without-faru", &flags.withoutFaru)
 	boolFlag("with-kami-skill", &flags.withKami)
 	boolFlag("with-code-graph", &flags.withCodeGraph)
 	boolFlag("with-cloud-clis", &flags.withCloudCLIs)
@@ -409,6 +412,12 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("mobile-clis", flags.withMobileCLIs)
 	set("curl-md", flags.withCurlMD)
 	set("mini-browser", flags.withMiniBrowser)
+
+	// --without-* flags: explicit opt-out for modules that are enabledByDefault.
+	// These run AFTER the additive --with-* loop so the user's intent wins.
+	if flags.withoutFaru {
+		state.Modules["faru"] = false
+	}
 }
 
 // applyProfile adjusts module defaults based on --profile.

@@ -70,13 +70,22 @@ test -f docs/spec.md && echo "spec:yes" || echo "spec:no"
 test -f docs/todo.md && echo "todo:yes" || echo "todo:no"
 test -f CLAUDE.md && echo "claude:yes" || echo "claude:no"
 
-# Mode documentaire (faru-protocol.md)
+# Mode documentaire (faru-protocol.md — faru défaut depuis 2026-05-18)
 DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null \
   | sed 's/doc-mode:[[:space:]]*//' | tr -d '[:space:]"'"'"')
-[ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ] && {
-  [ -d docs/backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
-}
+DOC_MODE_LEGACY=0
+if [ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ]; then
+  if [ -d docs/backlog ]; then
+    DOC_MODE="faru"
+  elif [ -f docs/07-spec/spec.md ] || [ -f docs/spec.md ] || [ -f docs/todo.md ]; then
+    DOC_MODE="obsidian"
+    DOC_MODE_LEGACY=1
+  else
+    DOC_MODE="faru"
+  fi
+fi
 echo "doc_mode:$DOC_MODE"
+[ "$DOC_MODE_LEGACY" = "1" ] && echo "doc_mode_legacy:yes — Shuri mode=refactor peut proposer la migration vers faru"
 test -d docs/backlog && echo "backlog:yes" \
   && find docs/backlog -name "CARD.md" | wc -l | xargs -I{} echo "backlog_cards:{}" \
   || echo "backlog:no"

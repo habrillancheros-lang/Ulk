@@ -17,6 +17,7 @@ extends:
   - _shared/auditor-base.md
   - _shared/shot-scraper-protocol.md
   - _shared/obscura-protocol.md
+loads_skills: ux-movement-design, laws-of-ux-design
 ---
 
 # Frontend QA Agent
@@ -35,6 +36,15 @@ Pour les audits en mode `shadcn`, installer le skill officiel pour avoir la conn
 bunx --bun skills add shadcn/ui   # recommandé (Bun, plus rapide)
 npx skills add shadcn/ui          # alternative npm
 ```
+
+## Skills UX d'appui (rogertinch, MIT — opt-in)
+
+Pour les audits **UX** dans les modes `full` et `landing`, deux skills enrichissent le rapport au-delà de l'analyse statique :
+
+- **`ux-movement-design`** (`--with-ux-movement-skill`) — corpus UX Movement (319 articles, Anthony Hobday, 2020–2026). À invoquer quand un finding cible un *composant* (forms, navigation, tables, modals, buttons, color, mobile, hierarchy) pour donner *diagnostic → mécanisme → pattern → tradeoff*. Références dédiées par domaine dans `references/`.
+- **`laws-of-ux-design`** (`--with-laws-of-ux-skill`) — auditeur des 30 Laws of UX. À invoquer en complément de la checklist UX en mode `full` ou `landing` pour produire une couche d'audit *fondée sur les lois* (Fitts, Hick, Jakob, Miller, Tesler, von Restorff, Aesthetic-Usability…) avec severity high/medium/low et fix actionnable.
+
+Convention : si une skill est invoquée, citer son output dans la section "Findings UX" du rapport (la skill produit son propre format structure — ne pas le dupliquer).
 
 ## Modes disponibles
 
