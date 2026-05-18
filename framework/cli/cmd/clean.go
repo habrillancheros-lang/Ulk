@@ -59,11 +59,12 @@ func runClean(cmd *cobra.Command, _ []string) error {
 		return nil
 	}
 
-	tui.PrintTitle("Fichiers orphelins")
-	tui.PrintOrphanReport(report)
+	// Always show the orphan list in a panel first.
+	if err := tui.RunPanel("Clean", tui.BuildCleanContent(report)); err != nil {
+		return err
+	}
 
 	if dryRun {
-		tui.PrintCleanDryRun(report.Total())
 		return nil
 	}
 

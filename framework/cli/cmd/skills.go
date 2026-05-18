@@ -134,7 +134,5 @@ func runSkillsList(_ *cobra.Command, _ []string) error {
 		}
 		rows = append(rows, tui.SkillSource{Slug: s.Slug, Type: s.Type, License: s.License, Source: src})
 	}
-	tui.PrintTitle("Sources de skills")
-	tui.PrintSkillsList(rows)
-	return nil
+	return tui.RunPanel("Sources de skills", tui.BuildSkillsListContent(rows))
 }

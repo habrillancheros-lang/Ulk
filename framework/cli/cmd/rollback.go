@@ -36,11 +36,11 @@ func runRollback(cmd *cobra.Command, _ []string) error {
 	}
 
 	info := state.Backup
-	tui.PrintTitle("Sauvegarde disponible")
-	tui.PrintRollbackInfo(info)
+	if err := tui.RunPanel("Rollback", tui.BuildRollbackContent(info)); err != nil {
+		return err
+	}
 
 	if dryRun {
-		tui.PrintRollbackDryRun()
 		return nil
 	}
 

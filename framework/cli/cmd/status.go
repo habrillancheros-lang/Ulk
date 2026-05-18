@@ -61,9 +61,8 @@ func runStatus(cmd *cobra.Command, _ []string) error {
 		return enc.Encode(out)
 	}
 
-	tui.PrintStatusCounts(nCmds, nAgents, nSkills)
-	fmt.Print(tui.RenderModuleTable(state))
-	return nil
+	content := tui.BuildStatusContent(nCmds, nAgents, nSkills) + tui.RenderModuleTable(state)
+	return tui.RunPanel("Status", content)
 }
 
 // ── verify ──────────────────────────────────────────────────────────────────
@@ -78,8 +77,10 @@ func runVerify(_ *cobra.Command, _ []string) error {
 	claudeDir, _ := resolveClaudeDir()
 	ulkDir := filepath.Join(claudeDir, "commands", "ulk")
 
+	// Collect all check results first, then render in a panel.
+	var items []tui.VerifyItem
 	pass, fail := 0, 0
-	check := func(label string, ok bool, detail string) {
+	add := func(label string, ok bool, detail string) {
 		if ok {
 			pass++
 		} else {
@@ -89,47 +90,44 @@ func runVerify(_ *cobra.Command, _ []string) error {
 		if detail != "" {
 			fullLabel = label + "  " + detail
 		}
-		tui.CheckLine(ok, false, fullLabel, "")
+		items = append(items, tui.VerifyItem{Label: fullLabel, OK: ok})
 	}
 
-	tui.PrintVerifyHeader()
-
 	// Paths
-	check("Commands dir", dirExists(ulkDir), ulkDir)
-	check("bruce.md", fileExists(filepath.Join(ulkDir, "agents", "bruce.md")) ||
+	add("Commands dir", dirExists(ulkDir), ulkDir)
+	add("bruce.md", fileExists(filepath.Join(ulkDir, "agents", "bruce.md")) ||
 		fileExists(filepath.Join(ulkDir, "bruce.md")), "")
-	check("godspeed.md", fileExists(filepath.Join(ulkDir, "agents", "00-godspeed.md")) ||
+	add("godspeed.md", fileExists(filepath.Join(ulkDir, "agents", "00-godspeed.md")) ||
 		fileExists(filepath.Join(ulkDir, "00-godspeed.md")), "")
 
 	nAgents := countGlob(filepath.Join(claudeDir, "agents"), "ulk-*.md")
-	check("Subagents", nAgents > 0, fmt.Sprintf("%d memory agents", nAgents))
+	add("Subagents", nAgents > 0, fmt.Sprintf("%d memory agents", nAgents))
 
 	nSkills := countUlkSkills(claudeDir)
-	check("Skills (ulk)", nSkills > 0, fmt.Sprintf("%d skills", nSkills))
+	add("Skills (ulk)", nSkills > 0, fmt.Sprintf("%d skills", nSkills))
 
 	nCommunity := countCommunitySkills(claudeDir)
-	check("Skills (community)", nCommunity > 0, fmt.Sprintf("%d skills", nCommunity))
+	add("Skills (community)", nCommunity > 0, fmt.Sprintf("%d skills", nCommunity))
 
-	// State file
-	check("state.json", installer.Exists(), "~/.ulk/state.json")
+	add("state.json", installer.Exists(), "~/.ulk/state.json")
 
 	// Prerequisites
-	fmt.Println()
 	nodeVer := cmdOutput("node", "--version")
-	check("Node.js", nodeVer != "", nodeVer)
+	add("Node.js", nodeVer != "", nodeVer)
 
 	claudeVer := cmdOutput("claude", "--version")
-	check("Claude CLI", claudeVer != "", claudeVer)
+	add("Claude CLI", claudeVer != "", claudeVer)
 
-	tui.PrintVerifyOptional()
-	tui.PrintVerifyOptionalItem(cmdOK("apfel", "-q", "ok"),
-		"apfel  Apple Intelligence",
-		"brew install Arthur-Ficial/tap/apfel")
-	tui.PrintVerifyOptionalItem(ollamaHasGemma(),
-		"ollama gemma3:1b  128K ctx",
-		"brew install ollama && ollama pull gemma3:1b")
+	// Optional LLM tools
+	optional := []tui.VerifyItem{
+		{Label: "apfel  Apple Intelligence", OK: cmdOK("apfel", "-q", "ok")},
+		{Label: "ollama gemma3:1b  128K ctx", OK: ollamaHasGemma()},
+	}
 
-	tui.PrintVerifySummary(pass, fail)
+	content := tui.BuildVerifyContent(items, optional, pass, fail)
+	if err := tui.RunPanel("Verify", content); err != nil {
+		return err
+	}
 	if fail > 0 {
 		return fmt.Errorf("%d vérification(s) échouée(s) — lancez ulk install pour corriger", fail)
 	}
@@ -215,8 +213,6 @@ func runCheck(cmd *cobra.Command, _ []string) error {
 		return enc.Encode(out)
 	}
 
-	tui.PrintTitle("CLI Tools")
-
 	var entries []tui.ToolEntry
 	for i, t := range keyTools {
 		entries = append(entries, tui.ToolEntry{
@@ -235,14 +231,7 @@ func runCheck(cmd *cobra.Command, _ []string) error {
 			}
 		}
 	}
-	tui.PrintCheckTools(entries, impacts)
-	tui.PrintCheckSummary(found, total)
 
-	if reg != nil {
-		printRegistryImpact(reg)
-	}
-
-	tui.PrintTitle("Skills installées")
 	skillsDir := filepath.Join(claudeDir, "skills")
 	var skillNames []string
 	for _, prefix := range installer.UlkSkillPrefixes() {
@@ -256,8 +245,9 @@ func runCheck(cmd *cobra.Command, _ []string) error {
 			skillNames = append(skillNames, filepath.Base(m))
 		}
 	}
-	tui.PrintCheckSkills(skillNames)
-	return nil
+
+	content := tui.BuildCheckContent(entries, impacts, found, total, skillNames)
+	return tui.RunPanel("Check", content)
 }
 
 // impactedAgents returns the list of agents degraded when a CLI is missing.
