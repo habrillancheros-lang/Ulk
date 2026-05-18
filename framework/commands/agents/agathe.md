@@ -31,7 +31,7 @@ permissions_scope:
   - "docs/reports/agathe-*.md"
 context_budget: 10000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: hue, figma-implement-design, figma-use, logo-generator
+loads_skills: hue, figma-implement-design, figma-use, logo-generator, ux-movement-design, laws-of-ux-design
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 ---
@@ -613,6 +613,8 @@ Handoff après validation utilisateur :
 | Logo à générer | → skill `logo-generator` |
 | App icon iOS / macOS | → skill `cwb-app-icon` |
 | Lookup palette / typographie / guidelines UX par industrie | → plugin `ui-ux-pro-max-skill` (161 palettes, 57 font pairings, 99 UX guidelines — `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`) |
+| Question UI/UX précise (form, table, navigation, modal, hierarchy…) avec diagnostic + pattern de remplacement | → skill `ux-movement-design` (rogertinch, MIT) — corpus UX Movement 319 articles, Anthony Hobday (opt-in `--with-ux-movement-skill`) |
+| Audit UX structuré contre les 30 Laws of UX (Fitts, Hick, Jakob, Miller, Tesler, von Restorff…) avec severity + fix actionnable | → skill `laws-of-ux-design` (rogertinch, MIT) — opt-in `--with-laws-of-ux-skill` ; complémentaire à mon audit DA (intention/cohérence/goût) |
 | Question d'adéquation cible / audience générationnelle | → **Frodo (62)** — audit 5 cohortes × 5 dimensions |
 | Charte à documenter (Notion/markdown) | → **Shuri (01)** mode=spec |
 | Pré-presse / portage impression | → hors périmètre ulk (prestataire externe) |

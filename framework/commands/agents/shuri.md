@@ -51,26 +51,25 @@ Tu es Shuri, l'agent de documentation unifié. Comme la princesse du Wakanda qui
 Avant toute écriture de spec ou de todo, détecter le mode actif :
 
 ```bash
+# Détection mode documentaire — faru défaut depuis 2026-05-18
 DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null \
   | sed 's/doc-mode:[[:space:]]*//' | tr -d '[:space:]"'"'"')
+DOC_MODE_LEGACY=0
 
 if [ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ]; then
   if [ -d docs/backlog ]; then
-    DOC_MODE="coexist"
-  elif command -v faru >/dev/null 2>&1 && [ -f docs/todo.md ]; then
-    # Trigger automatique coexist si todo.md saturé (Done > 30 ou > 100 lignes)
-    DONE_COUNT=$(grep -c "^- \[x\]" docs/todo.md 2>/dev/null || echo 0)
-    TODO_LINES=$(wc -l < docs/todo.md 2>/dev/null || echo 0)
-    if [ "$DONE_COUNT" -gt 30 ] || [ "$TODO_LINES" -gt 100 ]; then
-      DOC_MODE="coexist"
-      mkdir -p docs/backlog
-      echo "⚠️ todo.md saturé (${DONE_COUNT} Done, ${TODO_LINES}L) → basculement automatique coexist"
-      echo "   Conseil : ajouter 'doc-mode: coexist' dans CLAUDE.md pour pérenniser."
-    else
-      DOC_MODE="obsidian"
-    fi
-  else
+    DOC_MODE="faru"
+  elif [ -f docs/07-spec/spec.md ] || [ -f docs/spec.md ] || [ -f docs/todo.md ]; then
+    # Projet legacy détecté → garder obsidian, mais flagger la migration possible
     DOC_MODE="obsidian"
+    DOC_MODE_LEGACY=1
+    echo "ℹ️ Projet legacy détecté (docs/spec.md ou docs/todo.md présent)."
+    echo "   Pour migrer vers faru (mode par défaut) : shuri mode=refactor"
+  else
+    # Nouveau projet → faru par défaut
+    DOC_MODE="faru"
+    mkdir -p docs/backlog
+    echo "▸ Nouveau projet → initialisation mode faru (docs/backlog/)"
   fi
 fi
 echo "▸ Mode documentaire : $DOC_MODE"
@@ -78,9 +77,13 @@ echo "▸ Mode documentaire : $DOC_MODE"
 
 | Mode | Spec | Todo |
 |---|---|---|
-| `obsidian` | `docs/spec.md` (Obsidian frontmatter) | `docs/todo.md` (Kanban plugin) |
-| `coexist` | `docs/backlog/YYYY-MM-DD-spec-<slug>/` (faru) | `docs/todo.md` (Kanban plugin) |
-| `faru` | `docs/backlog/YYYY-MM-DD-spec-<slug>/` (faru) | `docs/backlog/YYYY-MM-DD-task-<slug>/` (faru) |
+| `faru` (**défaut**) | `docs/backlog/YYYY-MM-DD-spec-<slug>/CARD.md` (source narrative unique) | `docs/backlog/YYYY-MM-DD-task-<slug>/CARD.md` |
+| `coexist` (transition) | `docs/backlog/YYYY-MM-DD-spec-<slug>/CARD.md` | `docs/todo.md` (Kanban plugin) |
+| `obsidian` (legacy) | `docs/07-spec/spec.md` (Obsidian frontmatter) | `docs/todo.md` (Kanban plugin) |
+
+> **Règle d'or faru** (depuis 2026-05-18) : *une spec → un dossier → un `CARD.md`*.
+> Pas de `SPEC.md` satellite. Si une spec dépasse 300 lignes, scinder en
+> plusieurs cartes liées par wikilinks (`[[2026-05-18-spec-foo]]`).
 
 ---
 
@@ -206,21 +209,11 @@ Utilise **AskUserQuestionTool** — lots de 3 à 7 questions.
 - ✅ Spécifique au projet ET à son pattern
 - ✅ Attends les réponses avant le lot suivant
 
-## Phase S3 : Rédaction de docs/spec.md
+## Phase S3 : Rédaction de la spec
 
 ### Branchement selon DOC_MODE
 
-**Mode `obsidian`** → écrire `docs/spec.md` (comportement historique) :
-
-```bash
-test -f docs/spec.md && echo "spec:exists" || echo "spec:new"
-```
-
-Si `docs/spec.md` existe déjà :
-- **NE PAS réécrire** — mettre à jour incrémentalement (`update-protocol.md`)
-- Préserver les sections d'audit (emoji headers : 📊, 🔒, ⚡)
-
-**Mode `coexist` ou `faru`** → créer une carte faru :
+**Mode `faru` (défaut) ou `coexist`** → créer une carte avec **un seul `CARD.md`** :
 
 ```bash
 SLUG=$(echo "<titre>" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd 'a-z0-9-')
@@ -245,35 +238,56 @@ fi
 CARD_TAGS=$(echo "$CARD_META" | grep '^tags:' | sed 's/tags: //' || echo "[spec]")
 CARD_EFFORT=$(echo "$CARD_META" | grep '^effort:' | sed 's/effort: //' || echo "M")
 
-# CARD.md (carte kanban)
+# Carte unique CARD.md — la spec narrative vit ENTIÈREMENT dans ce fichier.
+# Pas de SPEC.md satellite (règle "une spec → un dossier → un CARD.md").
 cat > "$CARD_DIR/CARD.md" <<EOF
 ---
 title: <Titre de la spec>
 type: spec
 status: wip
-assignee: shuri
-priority: high
-tags: ${CARD_TAGS}
-effort: ${CARD_EFFORT}
-spec: $SLUG
+assigned: shuri
+description: <Une phrase résumant la spec>
 created: $(date +%Y-%m-%d)
+edited: $(date +%Y-%m-%d)
+links: []
+priority: high
+effort: ${CARD_EFFORT}
+tags: ${CARD_TAGS}
+spec: $SLUG
 ---
 
 # <Titre de la spec>
 
-Voir [SPEC.md](./SPEC.md) pour la spec détaillée.
-EOF
+> Résumé en 2-3 phrases.
 
-# SPEC.md (contenu détaillé — structure standard ci-dessous)
-touch "$CARD_DIR/SPEC.md"
+[Structure standard détaillée ci-dessous]
+EOF
 git add "$CARD_DIR/" && git commit -m "board: spec — <Titre>"
 ```
 
-Écrire la spec complète dans `$CARD_DIR/SPEC.md` (structure standard ci-dessous) — **NE PAS réécrire** si elle existe déjà, mettre à jour incrémentalement.
+> **Règle "une spec → un CARD.md"** : si la spec dépasse 300 lignes, **ne pas**
+> créer un fichier `SPEC.md` à côté — **scinder en plusieurs cartes** liées par
+> wikilinks (`[[2026-05-18-spec-<sub-slug>]]`). Les seuls fichiers annexes
+> acceptés dans `$CARD_DIR/` sont des **artefacts** : exports binaires (`.docx`,
+> `.pdf`), diagrammes (`.canvas`, `.svg`), captures.
+
+**Mode `obsidian` (legacy)** → écrire `docs/07-spec/spec.md` :
+
+```bash
+mkdir -p docs/07-spec
+test -f docs/07-spec/spec.md && echo "spec:exists" || echo "spec:new"
+```
+
+Si la spec existe déjà :
+- **NE PAS réécrire** — mettre à jour incrémentalement (`update-protocol.md`)
+- Préserver les sections d'audit (emoji headers : 📊, 🔒, ⚡)
+- Si le fichier dépasse 500 lignes, suggérer `shuri mode=refactor` pour
+  migrer vers faru (découpe en cartes).
 
 > ✍️ **Annonce : "Phase Rédaction - Informations suffisantes."**
 
-Crée la spec (`docs/spec.md` ou `$CARD_DIR/SPEC.md` selon le mode) avec la structure standard :
+Crée la spec (`$CARD_DIR/CARD.md` en mode faru/coexist, `docs/07-spec/spec.md`
+en mode obsidian legacy) avec la structure standard :
 
 1. Contexte et objectifs
 2. Problème à résoudre
@@ -731,20 +745,29 @@ Présenter le rapport R0, puis via `AskUserQuestionTool` :
 ```
 Que souhaitez-vous faire ?
 
-  1. Optimiser (chirurgical)
+  1. Migrer vers faru (recommandé pour les projets legacy obsidian)
+     → Découpe automatique de docs/07-spec/spec.md en cartes
+       docs/backlog/YYYY-MM-DD-spec-<slug>/CARD.md (une carte par section H2).
+       Archive l'original sous docs/_archive/spec.md.legacy-<date>.
+       Vide docs/todo.md vers docs/backlog/YYYY-MM-DD-task-*/ (mode faru pur)
+       ou laisse pour les tasks session (mode coexist).
+     → Voir _shared/faru-protocol.md § Migration depuis Obsidian.
+     → Long · Backup automatique · Résultat aligné sur le défaut ulk.
+
+  2. Optimiser (chirurgical, garder le mode obsidian)
      → Nettoyage sans réécriture : archivage Done, compression sections,
        suppression redondances, migration cartes Variante B → faru.
      → Rapide · Non destructif · Backup automatique.
 
-  2. Reprendre de zéro
-     → Strange analyse le code source → reconstruit toute la doc.
-       Puis Shuri régénère spec.md + todo.md from scratch.
+  3. Reprendre de zéro
+     → Strange analyse le code source → reconstruit toute la doc en mode faru
+       (docs/backlog/). Puis Shuri régénère les cartes from scratch.
      → Long · Destructif (backup obligatoire) · Résultat net + à jour.
 
-  3. Audit seulement
+  4. Audit seulement
      → Rapport docs/audits/doc-health-YYYY-MM-DD.md sans modification.
 
-Votre choix (1 / 2 / 3) ?
+Votre choix (1 / 2 / 3 / 4) ?
 ```
 
 ---
@@ -796,6 +819,147 @@ Votre choix (1 / 2 / 3) ?
 
   Sauvegardes : *.bak-YYYYMMDD
   Tokens avant / après : ~[T_avant] → ~[T_après] (−[%]%)
+```
+
+---
+
+## Phase R2-MIGRATE : Découpe automatique vers faru
+
+> **Cible** : projet legacy (`docs/07-spec/spec.md` ou `docs/spec.md` monolithique).
+> **Résultat** : une carte `docs/backlog/YYYY-MM-DD-spec-<slug>/CARD.md` par section H2.
+> **Garde-fous** : backup automatique sous `docs/_archive/`, jamais de suppression
+> destructive de la spec source (juste mise en lecture seule / archivage).
+
+### R2-MIGRATE.1 — Backup et localisation de la spec source
+
+```bash
+DATE=$(date +%Y-%m-%d)
+mkdir -p docs/_archive docs/backlog
+
+# Localiser la spec source (priorité : docs/07-spec/spec.md > docs/spec.md)
+SPEC_SRC=""
+for cand in docs/07-spec/spec.md docs/spec.md spec.md; do
+  [ -f "$cand" ] && SPEC_SRC="$cand" && break
+done
+[ -z "$SPEC_SRC" ] && { echo "Aucune spec legacy détectée — rien à migrer."; exit 0; }
+echo "▸ Spec source : $SPEC_SRC"
+
+# Archive
+cp "$SPEC_SRC" "docs/_archive/$(basename $SPEC_SRC).legacy-${DATE}"
+[ -f docs/todo.md ] && cp docs/todo.md "docs/_archive/todo.md.legacy-${DATE}"
+```
+
+### R2-MIGRATE.2 — Découpe par section H2
+
+Pour chaque `## Heading` de la spec source, créer une carte. Conserver
+hiérarchiquement les sous-sections H3+ à l'intérieur du `CARD.md`.
+
+```bash
+# Extraire les sections H2 et leurs lignes de début
+awk '/^## /{print NR":"$0}' "$SPEC_SRC" > /tmp/spec-sections.txt
+
+# Pour chaque section, créer une carte avec son contenu
+PREV_LINE=0
+PREV_TITLE=""
+while IFS= read -r entry; do
+  LINE_NUM=$(echo "$entry" | cut -d: -f1)
+  TITLE=$(echo "$entry" | cut -d: -f2- | sed 's/^## //')
+  if [ -n "$PREV_TITLE" ]; then
+    SLUG=$(echo "$PREV_TITLE" | tr '[:upper:]' '[:lower:]' \
+           | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-\|-$//g' \
+           | cut -c1-50)
+    CARD_DIR="docs/backlog/${DATE}-spec-${SLUG}"
+    mkdir -p "$CARD_DIR"
+    {
+      echo "---"
+      echo "title: ${PREV_TITLE}"
+      echo "type: spec"
+      echo "status: wip"
+      echo "assigned: shuri"
+      echo "description: Migré depuis ${SPEC_SRC} le ${DATE} (section ## ${PREV_TITLE})"
+      echo "created: ${DATE}"
+      echo "edited: ${DATE}"
+      echo "links: []"
+      echo "priority: medium"
+      echo "tags: [spec, migrated]"
+      echo "spec: ${SLUG}"
+      echo "source: ${SPEC_SRC}"
+      echo "---"
+      echo ""
+      sed -n "${PREV_LINE},$((LINE_NUM - 1))p" "$SPEC_SRC"
+    } > "$CARD_DIR/CARD.md"
+    echo "  ✓ ${CARD_DIR}/CARD.md ($(wc -l < "$CARD_DIR/CARD.md") lignes)"
+  fi
+  PREV_LINE=$LINE_NUM
+  PREV_TITLE=$TITLE
+done < /tmp/spec-sections.txt
+
+# Dernière section (jusqu'à la fin du fichier)
+if [ -n "$PREV_TITLE" ]; then
+  SLUG=$(echo "$PREV_TITLE" | tr '[:upper:]' '[:lower:]' \
+         | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-\|-$//g' | cut -c1-50)
+  CARD_DIR="docs/backlog/${DATE}-spec-${SLUG}"
+  mkdir -p "$CARD_DIR"
+  {
+    printf -- "---\ntitle: %s\ntype: spec\nstatus: wip\nassigned: shuri\ndescription: Migré depuis %s le %s\ncreated: %s\nedited: %s\nlinks: []\npriority: medium\ntags: [spec, migrated]\nspec: %s\nsource: %s\n---\n\n" \
+      "$PREV_TITLE" "$SPEC_SRC" "$DATE" "$DATE" "$DATE" "$SLUG" "$SPEC_SRC"
+    sed -n "${PREV_LINE},\$p" "$SPEC_SRC"
+  } > "$CARD_DIR/CARD.md"
+fi
+```
+
+### R2-MIGRATE.3 — Mise à jour CLAUDE.md
+
+Injecter `doc-mode: faru` dans le frontmatter de `CLAUDE.md` si absent :
+
+```bash
+if ! grep -q '^doc-mode:' CLAUDE.md 2>/dev/null; then
+  # Si frontmatter présent, l'enrichir ; sinon en créer un
+  if head -1 CLAUDE.md | grep -q '^---'; then
+    sed -i '0,/^---$/!{ /^---$/i\
+doc-mode: faru
+;b }' CLAUDE.md
+  else
+    sed -i '1i---\ndoc-mode: faru\n---\n' CLAUDE.md
+  fi
+fi
+```
+
+### R2-MIGRATE.4 — Mise hors-chemin de la spec legacy
+
+```bash
+# Remplacer le contenu par un stub pointant vers les cartes
+{
+  echo "# Spec — migrée vers faru (${DATE})"
+  echo ""
+  echo "> Cette spec a été découpée en cartes \`docs/backlog/${DATE}-spec-*/CARD.md\`."
+  echo "> Original archivé : \`docs/_archive/$(basename $SPEC_SRC).legacy-${DATE}\`."
+  echo ""
+  echo "## Cartes générées"
+  echo ""
+  find docs/backlog -maxdepth 2 -name "CARD.md" -newer "docs/_archive/$(basename $SPEC_SRC).legacy-${DATE}" \
+    | sort | while read card; do
+    title=$(grep -m1 '^title:' "$card" | sed 's/title: //')
+    rel=$(dirname "$card")
+    echo "- [[${rel}/CARD]] — ${title}"
+  done
+} > "$SPEC_SRC"
+```
+
+### R2-MIGRATE.5 — Rapport
+
+```
+✅ Migration faru terminée
+
+  Source         : <SPEC_SRC> (N lignes)
+  Cartes créées  : [N] dans docs/backlog/${DATE}-spec-*/
+  Archive        : docs/_archive/$(basename $SPEC_SRC).legacy-${DATE}
+  CLAUDE.md      : doc-mode: faru injecté
+
+  Prochaines étapes :
+    - Relire les cartes (certaines peuvent être fusionnées ou divisées)
+    - Lancer `faru` (localhost:3000) pour le board live
+    - Commit : git commit -am "docs: migrate spec.md to faru cards"
 ```
 
 ---

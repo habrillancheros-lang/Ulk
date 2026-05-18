@@ -59,20 +59,26 @@ Pour exécuter **toutes** les tâches restantes de manière autonome jusqu'à co
 ## Phase 0.5 : Détection du mode documentaire
 
 ```bash
-# Détection automatique — voir _shared/faru-protocol.md
+# Détection automatique — voir _shared/faru-protocol.md (faru défaut depuis 2026-05-18)
 DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md 2>/dev/null \
   | sed 's/doc-mode:[[:space:]]*//' | tr -d '[:space:]"'"'"')
-[ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ] && {
-  [ -d docs/backlog ] && DOC_MODE="coexist" || DOC_MODE="obsidian"
-}
+if [ -z "$DOC_MODE" ] || [ "$DOC_MODE" = "auto" ]; then
+  if [ -d docs/backlog ]; then
+    DOC_MODE="faru"
+  elif [ -f docs/07-spec/spec.md ] || [ -f docs/spec.md ] || [ -f docs/todo.md ]; then
+    DOC_MODE="obsidian"
+  else
+    DOC_MODE="faru"
+  fi
+fi
 echo "▸ Mode documentaire : $DOC_MODE"
 ```
 
 | `DOC_MODE` | Source des tâches | Mise à jour statut |
 |---|---|---|
-| `obsidian` | `docs/todo.md` (Kanban) | Déplacer la ligne dans `## Done` |
-| `coexist` | `docs/todo.md` (Kanban) | Idem — `docs/backlog/` réservé aux specs/kata |
-| `faru` | `docs/backlog/*/CARD.md` (`type: task`) | `sed` frontmatter `status: wip/done` |
+| `faru` (défaut) | `docs/backlog/*/CARD.md` (`type: task`) | `sed` frontmatter `status: todo/wip/done` |
+| `coexist` | `docs/todo.md` (Kanban) | Déplacer la ligne dans `## Done` — `docs/backlog/` réservé aux specs/kata |
+| `obsidian` (legacy) | `docs/todo.md` (Kanban) | Déplacer la ligne dans `## Done` |
 
 ---
 
