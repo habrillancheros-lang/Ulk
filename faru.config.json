@@ -1,0 +1,7 @@
+{
+  "backlogDir": "docs/backlog",
+  "port": 3000,
+  "cardCategories": ["task", "spec", "kata", "milestone"],
+  "autoSync": false,
+  "archiveDoneAfterDays": 30
+}
