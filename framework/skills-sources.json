@@ -17,10 +17,9 @@
   },
   {
     "slug": "gh-cli",
-    "repo": "github/awesome-copilot",
-    "skill": "gh-cli",
-    "type": "registry",
-    "description": "GitHub CLI (gh) — repos, PRs, issues, releases",
+    "source_url": "https://cli.github.com/manual/",
+    "type": "docs",
+    "description": "GitHub CLI (gh) — repos, PRs, issues, releases, workflows",
     "license": "MIT"
   },
   {
