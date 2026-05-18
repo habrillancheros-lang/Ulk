@@ -20,8 +20,12 @@ var rootCmd = &cobra.Command{
 		if len(selected) == 0 {
 			return nil
 		}
-		argv := append([]string{os.Args[0]}, selected...)
-		return syscall.Exec(os.Args[0], argv, os.Environ())
+		self, err := os.Executable()
+		if err != nil {
+			self = os.Args[0]
+		}
+		argv := append([]string{self}, selected...)
+		return syscall.Exec(self, argv, os.Environ())
 	},
 }
 
