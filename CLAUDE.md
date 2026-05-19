@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ulk** is an AI-assisted development toolkit — a monorepo of 87 specialized AI agents for Claude Code.
+**ulk** is an AI-assisted development toolkit — a monorepo of 88 specialized AI agents for Claude Code.
 
 - **framework/agents/** — Agent definitions (custom commands)
 - **framework/packages/core** — Shared TypeScript library (parser, types, GitHub client)
@@ -68,11 +68,11 @@ Full registry: `framework/tools/cli-registry.json` · Skills: `~/.claude/skills/
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Key agents: **Bruce (25)** orchestrateur clé de voûte — *Banner Masterpiece* (ULK-258, 2026-05-04) : génie scientifique reconverti en super PM, décompose avant d'agir, triple questionnement *pourquoi/risques/impact aval* avant chaque phase, vérification livrables sous-agents sur 4 critères (scope/complétude/cohérence/aval), **Banner Mode** sur signaux critiques (audit 🚨, scope creep, sécu, contexte > 80%), route les 87 agents sans orphelin · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit · **Routine (53)** cloud routine architect · **CI Guard (54)** CI/CD auto-fix · **Context Audit (55)** token waste + health score · **Killbill (56)** cost killer + killswitch Vercel/GitHub/Neon · **Xavier (57)** vérificateur de contexte de travail (comptes/machine/restrictions) · **Stark (58)** designer en chef (brief/marque/URL → design system complet via Hue) · **Alex (59)** conseiller-auditeur musitech (Laravel + IA + APIs musicales) · **Agathe (60)** DA garante du goût, du design system, de la mise en page (review/conseil/garante) · **Mathieu (61)** Senior Product Strategist (audit/advise/llm-integration/roadmap — strate produit/business/UX, complémentaire à Tony et Stark) · **Frodo (62)** auditeur générationnel (5 cohortes Boomers→Gen Alpha × 5 dimensions UX, code + rendu, skill canonique `docs/generational-audit/`) · **Jean-Claude (63)** agent support virtuel — triage et réponse aux issues depuis Claude Code (GitHub Issues via `gh` + Linear via `linear.sh`/MCP) · **Benjamin (64)** devil's advocate & DD lens — frère d'Alex (59), pensée à contre-courant systématique (bleu→rouge, monolithe→micro-services, SaaS→hardware layer) ; invoqué par Tony (50) Phase 3 pour forcer une deuxième opinion structurée ; modes : challenge (contre-argument + alternative concrète) et dd (investor/due diligence lens)
+Key agents: **Bruce (25)** orchestrateur clé de voûte — *Banner Masterpiece* (ULK-258, 2026-05-04) : génie scientifique reconverti en super PM, décompose avant d'agir, triple questionnement *pourquoi/risques/impact aval* avant chaque phase, vérification livrables sous-agents sur 4 critères (scope/complétude/cohérence/aval), **Banner Mode** sur signaux critiques (audit 🚨, scope creep, sécu, contexte > 80%), route les 87 agents sans orphelin · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit · **Routine (53)** cloud routine architect · **CI Guard (54)** CI/CD auto-fix · **Context Audit (55)** token waste + health score · **Killbill (56)** cost killer + killswitch Vercel/GitHub/Neon · **Xavier (57)** vérificateur de contexte de travail (comptes/machine/restrictions) · **Stark (58)** designer en chef (brief/marque/URL → design system complet via Hue) · **Alex (59)** conseiller-auditeur musitech (Laravel + IA + APIs musicales) · **Agathe (60)** DA garante du goût, du design system, de la mise en page (review/conseil/garante) · **Mathieu (61)** Senior Product Strategist (audit/advise/llm-integration/roadmap — strate produit/business/UX, complémentaire à Tony et Stark) · **Frodo (62)** auditeur générationnel (5 cohortes Boomers→Gen Alpha × 5 dimensions UX, code + rendu, skill canonique `docs/generational-audit/`) · **Jean-Claude (63)** agent support virtuel — triage et réponse aux issues depuis Claude Code (GitHub Issues via `gh` + Linear via `linear.sh`/MCP) · **Benjamin (64)** devil's advocate & DD lens — frère d'Alex (59), pensée à contre-courant systématique (bleu→rouge, monolithe→micro-services, SaaS→hardware layer) ; invoqué par Tony (50) Phase 3 pour forcer une deuxième opinion structurée ; modes : challenge (contre-argument + alternative concrète) et dd (investor/due diligence lens) · **Verify (65)** spec ↔ code conformance — matrice 3 dimensions (completeness × correctness × coherence) × 3 sévérités (CRITICAL/WARNING/SUGGESTION) ; câblé dans 2b3 Phase 4.7 (non-bloquant), Bruce Phase 5.0 (bloque les audits coûteux si CRITICAL), task-runner Phase 3.1.5 (gate pre-done avec override-avec-motif) ; mode Faru + obsidian legacy ; inspiré de `/opsx:verify` (OpenSpec/Fission-AI, MIT)
 
 Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/` · `specials/` (quarantaine, vide)
 
-Agent numbering: numéros globaux préservés, prochain: **65**. Registry: `framework/agents/registry.json` (auto-généré via `node framework/cheatheet/generate-registry.cjs`).
+Agent numbering: numéros globaux préservés, prochain: **66**. Registry: `framework/agents/registry.json` (auto-généré via `node framework/cheatheet/generate-registry.cjs`).
 
 Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `framework/agents/_shared/phase-grid.md`.
 
@@ -210,7 +210,7 @@ Cycle de consolidation mémoire inspiré du sommeil REM, complémentaire à la b
 
 **Activation** : `./install.sh --with-auto-dream` (copie hook + script). Merge manuel du bloc `hooks` dans `~/.claude/settings.json` (settings jamais modifiés automatiquement — par design).
 
-**Pourquoi c'est bien pour les 87 agents du framework** :
+**Pourquoi c'est bien pour les 88 agents du framework** :
 1. **Le vault est partagé** — tous les agents lisent `docs/_memory/`. Le bruit s'amplifie en cascade ; un cycle dream améliore tous les futurs runs (multiplicateur d'effet).
 2. **`distribute` injecte dans `CLAUDE.md`** — chaque entrée périmée/contradictoire devient un faux signal pour Claude à chaque session. Dream coupe la chaîne d'erreur à la source.
 3. **Complémentaire à `curate`** — `curate` détecte (manuel, lecture seule). `dream` corrige (auto, écrit avec sandbox). Les deux coexistent.
@@ -316,6 +316,43 @@ Pilotes : `bruce` (25), `sargeras` (45), `task-runner` (04). Propagation progres
 ## Détection commits hors-ulk (Godspeed phase 1.6)
 
 Godspeed (00) scanne la fenêtre `[dernier checkpoint .. HEAD]` et flagge les commits faits **sans passer par ulk** (Claude Code mobile, dictée vocale, edits IDE manuels, copilotes tiers). Heuristique multi-signaux : absence de trailer `claude.ai/code`, auteur ≠ session, style hors convention, absence dans `.ulk-reports/accountability.jsonl`. Bruce route ensuite vers `doc-mason` (mise en forme) et `chronicler` (archivage) — agents livrés sur la branche `feat/doc-flow`.
+
+## Verify — Spec ↔ Code Conformance (depuis 2026-05-19)
+
+Slash command `/ulk:verify` (agent **65**) qui répond à **une seule question** : *« le code livré correspond-il à ce qui a été spécifié ? »*
+
+Matrice à 3 dimensions × 3 sévérités :
+
+| Dimension | Sources | Question |
+|-----------|---------|----------|
+| **Completeness** | `## Tasks` + `## Requirements` | A-t-on fait tout ce qui était prévu ? |
+| **Correctness** | `## Requirements` + `## Scénarios` + code | Ce qui est fait, est-ce conforme ? |
+| **Coherence** | `## Design` + `docs/design.md` + conventions repo | Le code respecte-t-il les décisions design ? |
+
+Sévérités : 🔴 **CRITICAL** (bloque archive) · 🟠 **WARNING** (note) · 🟡 **SUGGESTION** (nice-to-fix). Règle d'or anti-faux-positifs (héritée de `base-rules.md` § *Dégradation gracieuse*) : en cas de doute, **SUGGESTION > WARNING > CRITICAL**.
+
+**Câblage automatique** :
+
+| Agent | Phase | Comportement |
+|-------|-------|--------------|
+| **2b3 (08)** | Phase 4.7 (checkpoint) | Non-bloquant — signale CRITICAL dans le rapport, le commit passe |
+| **bruce (25)** | Phase 5.0 (pre-audit gate) | Bloque les audits coûteux (sargeras/ed209/perf) si CRITICAL ; bypass possible avec trailer `⚠️ verify-bypassed:<slugs>` |
+| **task-runner (04)** | Phase 3.1.5 (pre-done gate) | Bloque transition `wip → done` si CRITICAL ; override possible avec trailer `verify-overridden:<slug>` + motif |
+| **/ulk:verify (65)** | Sur demande | Slash command direct sur n'importe quelle carte Faru ou spec obsidian |
+
+**Cibles supportées** : mode `faru` (carte unique `docs/backlog/<slug>/CARD.md`) et mode `obsidian` legacy (`docs/07-spec/spec.md` + `docs/todo.md`). Détection auto via `doc-mode:` dans CLAUDE.md.
+
+**Exit codes** : `0` (clean) / `1` (CRITICAL — bloque l'archive) / `2` (carte introuvable ou minimum vital absent).
+
+**Ne pas confondre avec** :
+- `frontend-qa (02)` → tests fonctionnels/perf/visuels (le code marche-t-il ?)
+- `sargeras (45)` → audit 10 axes scoré (qualité globale du repo)
+- `ed209 (52)` → audit sécurité OWASP
+- `robocop (11)` → fix erreurs build/CI
+
+Verify répond à une question **distincte** : conformité spec ↔ code. Comble une lacune nette de l'écosystème — aucun agent ne mappait *requirement → file:line* jusqu'ici.
+
+Spec complète : `framework/agents/_shared/verify-protocol.md` · Agent : `framework/agents/session/65-verify.md`. Inspiré du workflow `/opsx:verify` d'OpenSpec (Fission-AI, MIT).
 
 ## Plugins Officiels Anthropic (intégrés)
 

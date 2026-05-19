@@ -5,6 +5,25 @@ All notable changes to ulk will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **`/ulk:verify` (agent 65)** — spec ↔ code conformance, matrice 3 dimensions (completeness × correctness × coherence) × 3 sévérités (CRITICAL/WARNING/SUGGESTION) ; pipeline 6 étapes ; graceful degradation selon sections présentes dans la carte ; rapport `docs/audits/verify-<slug>-<date>.md` ; exit codes `0` (clean) / `1` (CRITICAL — bloque archive) / `2` (carte introuvable). Mode `faru` (carte unique) + mode `obsidian` legacy supportés. Inspiré du workflow `/opsx:verify` d'OpenSpec (Fission-AI, MIT).
+- **`_shared/verify-protocol.md`** — protocole canonique : matrice, sévérités, gradient de vérification (tasks seul → +requirements → +design), heuristiques anti-faux-positifs, anti-patterns interdits, câblage agents.
+- **2b3 (08) Phase 4.7 — Verify Matrix** — non-bloquant ; détecte les cartes Faru touchées dans la session, run `/ulk:verify` sur chacune, agrège les findings ; rapport `docs/audits/verify-*.md`.
+- **Bruce (25) Phase 5.0 — Verify pre-audit** — bloque les audits coûteux (sargeras/ed209/perf) si CRITICAL trouvé sur les cartes complétées de la session ; bypass possible avec trailer `⚠️ verify-bypassed:<slugs>` en Phase 7.
+- **Task-runner (04) Phase 3.1.5 — Pre-done verify gate** — bloque transition `wip → done` si CRITICAL ; override possible avec trailer `verify-overridden:<slug>` + motif requis.
+- **`base-rules.md` § Sélection ambiguë** — `AskUserQuestion` obligatoire quand ≥ 2 candidats et le contexte ne tranche pas (carte, branche, environnement…). Interdit aux agents l'auto-sélection silencieuse (« le plus récent », « le premier »…). Inspiré d'OpenSpec.
+- **`base-rules.md` § Dégradation gracieuse** — continuer avec les artefacts présents, noter explicitement les checks sautés, ne jamais planter sur champ manquant (sauf minimum vital absent). Règle de tendance : en cas de doute, **SUGGESTION > WARNING > CRITICAL**.
+- **`generate-commands.cjs` adapter pattern** — refactor en pattern adapter pour permettre l'émission vers d'autres outils que Claude Code (Cursor, Codex, Windsurf…) sans toucher au générateur central. Architecture : `lib/parse-agent.cjs` (parser .md → `CommandContent` tool-agnostique) + `adapters/<tool>.cjs` (implémentent `toolId`, `getOutputRoot()`, `getFilePath()`, `formatFile()`). Adapter `claude.cjs` (default, passthrough verbatim — comportement historique préservé) + adapter `cursor.cjs` (proof-of-concept, output gitignored). Usage : `node framework/cheatheet/generate-commands.cjs --target=claude,cursor`. Inspiré de `src/core/command-generation/` d'OpenSpec.
+
+### Changed
+
+- **Total agents** : 87 → 88 (Verify ajouté en `framework/agents/session/65-verify.md`).
+- **Prochain numéro d'agent** : 65 → 66 (`CLAUDE.md` + `.claude/rules/agents-authoring.md`).
+- **`base-rules.md`** : 8 → 10 règles absolues (ajout *Ne jamais auto-sélectionner sur ambiguïté* + *Graceful degradation*).
+
 ## [5.2.0] - 2026-05-18
 
 ### Added
