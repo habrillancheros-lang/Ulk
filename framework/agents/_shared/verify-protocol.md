@@ -245,10 +245,11 @@ Si le rapport est trop confus ou si l'agent dérive : `/rewind` au début de la 
 
 ---
 
-## Évolution prévue
+## Évolution
 
-- **v1.0** (cet ajout) — protocole de base, slash command, câblage 2b3
-- **v1.1** (à venir) — câblage `bruce` pre-archive + `task-runner` pre-done
+- **v1.0** — protocole de base, slash command, câblage 2b3 phase 4.7
+- **v1.1** (cet ajout) — câblage `bruce` Phase 5.0 (pre-audit gate, bloque si CRITICAL)
+  + `task-runner` Phase 3.1.5 (pre-done gate, override possible avec motif)
 - **v2.0** (envisagé) — mode `--ci` (json output, exit code != 0 sur CRITICAL) pour les routines cloud
 
 Source d'inspiration : `src/core/templates/workflows/verify-change.ts` d'OpenSpec
