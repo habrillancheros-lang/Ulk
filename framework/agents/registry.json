@@ -635,7 +635,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub Actions d'un projet, identifie les gaspillages, calcule les économies potentielles et génère un plan d'action priorisé. Modèle de tarification 2026 intégré. Invocation : /ulk:cutkiller ou \"cutkiller\" ou \"coupe les coûts\" ou \"optimise le budget\".",
+      "description": "Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub Actions d'un projet, identifie les gaspillages, calcule les économies potentielles et génère un plan d'action priorisé. Modèle de tarification 2026 intégré. Mode `detach-github` : audit read-only des services GitHub auto-activés (Actions enabled, Dependabot alerts/security-updates, secret scanning, push protection, code scanning default setup, webhooks) — délivre la liste des dépendances serveur à killer via killbill (56). Invocation : /ulk:cutkiller ou \"cutkiller\" ou \"coupe les coûts\" ou \"optimise le budget\" ou \"cutkiller detach-github\" ou \"audit github creep\".",
       "tools": [
         "Read",
         "Glob",
@@ -645,7 +645,7 @@
         "WebSearch",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:cutkiller or \"cutkiller\" or \"coupe les coûts\" or \"optimise le budget\"",
+      "invocation": "/ulk:cutkiller or \"cutkiller\" or \"coupe les coûts\" or \"optimise le budget\" or \"cutkiller detach-github\" or \"audit github creep\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -727,7 +727,7 @@
       "category": "audit",
       "model": "opus",
       "phase": "ship",
-      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux. Mode accountability : correlation des commandes couteuses avec les sessions (lit le journal accountability livre par PR #104, .ulk-reports/accountability.jsonl). Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\" ou \"budget\" ou \"accountability\".",
+      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux. Mode accountability : correlation des commandes couteuses avec les sessions (lit le journal accountability livre par PR #104, .ulk-reports/accountability.jsonl). Mode detach-github : kill les services GitHub auto-actives au niveau repo (Actions enabled, Dependabot alerts/security-updates, secret scanning, push protection, code scanning default setup, webhooks) via gh api. Audit delegue a cutkiller (51) mode detach-github. Double confirmation et restore disponibles. Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\" ou \"budget\" ou \"accountability\" ou \"killbill detach-github\" ou \"detach github\".",
       "tools": [
         "Read",
         "Glob",
@@ -738,7 +738,7 @@
         "AskUserQuestionTool",
         "Task"
       ],
-      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\" or \"budget\" or \"api-budget\" or \"accountability\" or \"cost-correlate\"",
+      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\" or \"budget\" or \"api-budget\" or \"accountability\" or \"cost-correlate\" or \"killbill detach-github\" or \"detach github\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
