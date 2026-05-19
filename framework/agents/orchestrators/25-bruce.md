@@ -579,6 +579,57 @@ Lancer le mode autonome ?
 
 > **Triple questionnement Banner** — voir `_shared/triple-questioning.md` § Phase 5
 
+#### 5.0 - Verify pre-audit (spec ↔ code)
+
+> Vérifie que les cartes complétées dans cette session correspondent à leur intention
+> avant d'engager des audits coûteux. Bloque la progression si findings CRITICAL.
+> Réfèrent : `_shared/verify-protocol.md`.
+
+**Détection des cartes complétées dans la session** :
+
+```bash
+# Mode faru — cartes dont status est passé à "done" depuis le début de session
+git log --since='1 day ago' --pretty=%H --diff-filter=M -- 'docs/backlog/**/CARD.md' \
+  | while read sha; do
+      git show --name-only --pretty='' "$sha" \
+        | grep -E '^docs/backlog/.*/CARD\.md$'
+    done | sort -u
+```
+
+**Run /ulk:verify pour chaque carte** (en parallèle si > 1) :
+
+```bash
+for card_path in $COMPLETED_CARDS; do
+  slug=$(dirname "$card_path" | sed 's|docs/backlog/||')
+  /ulk:verify "$slug" --report
+done
+```
+
+**Agrégation** :
+
+| Verdict | Action Bruce |
+|---------|--------------|
+| 🟢 toutes cartes clean | Passer à Phase 5.1 (audits) |
+| 🟠 warnings seulement | Avertir l'utilisateur, demander confirmation pour continuer |
+| 🔴 N CRITICAL | **🚨 BANNER MODE** — bloquer Phase 5.1, présenter les findings, proposer fix avant audits |
+
+**Output utilisateur** (si CRITICAL trouvés) :
+
+```
+🔴 Verify pre-audit — N CRITICAL trouvés sur M cartes
+
+Cartes concernées :
+- <slug-1> : <N> CRITICAL — docs/audits/verify-<slug-1>-<date>.md
+- <slug-2> : <N> CRITICAL — docs/audits/verify-<slug-2>-<date>.md
+
+Options :
+1. Fix maintenant (recommandé) — j'invoque robocop / task-runner pour résoudre
+2. Voir les détails (afficher les rapports)
+3. Ignorer et continuer vers les audits (non recommandé)
+```
+
+Si l'utilisateur choisit 3, Bruce log un trailer `⚠️ verify-bypassed:<slugs>` dans le rapport final de Phase 7.
+
 #### 5.1 - Alerte coût pré-audit (ULK-186)
 
 Avant de proposer les audits, lire `~/.claude/agent-memory-local/killbill/api-usage.jsonl` (si présent).
