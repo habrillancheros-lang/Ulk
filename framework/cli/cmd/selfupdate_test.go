@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"runtime"
@@ -10,41 +11,27 @@ import (
 
 // ── binaryAssetName ─────────────────────────────────────────────────────────
 
-func TestBinaryAssetNameStripsLeadingV(t *testing.T) {
+func TestBinaryAssetNameFormat(t *testing.T) {
+	// goreleaser template: {{ .ProjectName }}_{{ .Os }}_{{ .Arch }}
+	// → ulk_darwin_arm64.tar.gz (no version, lowercase OS, native arch)
 	got := binaryAssetName("v6.4.2")
-	if !strings.HasPrefix(got, "ulk_6.4.2_") {
-		t.Errorf("expected leading 'v' to be stripped, got %q", got)
+	expected := fmt.Sprintf("ulk_%s_%s", runtime.GOOS, runtime.GOARCH)
+	if !strings.HasPrefix(got, expected) {
+		t.Errorf("expected prefix %q, got %q", expected, got)
 	}
 }
 
-func TestBinaryAssetNameNoLeadingV(t *testing.T) {
-	got := binaryAssetName("6.4.2")
-	if !strings.HasPrefix(got, "ulk_6.4.2_") {
-		t.Errorf("expected version 6.4.2, got %q", got)
-	}
-}
-
-func TestBinaryAssetNamePlatformSuffix(t *testing.T) {
+func TestBinaryAssetNameExtension(t *testing.T) {
 	got := binaryAssetName("v1.0.0")
-
-	// goreleaser uses "Darwin"/"Linux" capitalised + x86_64 (instead of amd64).
 	switch runtime.GOOS {
-	case "darwin":
-		if !strings.Contains(got, "Darwin") {
-			t.Errorf("missing Darwin in %q", got)
-		}
-	case "linux":
-		if !strings.Contains(got, "Linux") {
-			t.Errorf("missing Linux in %q", got)
-		}
 	case "windows":
 		if !strings.HasSuffix(got, ".zip") {
 			t.Errorf("expected .zip on windows, got %q", got)
 		}
-	}
-
-	if runtime.GOARCH == "amd64" && !strings.Contains(got, "x86_64") {
-		t.Errorf("amd64 must be reported as x86_64, got %q", got)
+	default:
+		if !strings.HasSuffix(got, ".tar.gz") {
+			t.Errorf("expected .tar.gz, got %q", got)
+		}
 	}
 }
 

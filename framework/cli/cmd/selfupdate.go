@@ -197,22 +197,14 @@ func fetchLatestRelease(specificVersion string) (*ghRelease, error) {
 	return &rel, nil
 }
 
-func binaryAssetName(tag string) string {
-	goarch := runtime.GOARCH
-	if goarch == "amd64" {
-		goarch = "x86_64"
-	}
-	osName := runtime.GOOS
-	if osName == "darwin" {
-		osName = "Darwin"
-	} else if osName == "linux" {
-		osName = "Linux"
-	}
+// binaryAssetName returns the goreleaser archive name for the current platform.
+// goreleaser template: {{ .ProjectName }}_{{ .Os }}_{{ .Arch }} → ulk_darwin_arm64.tar.gz
+func binaryAssetName(_ string) string {
 	ext := ".tar.gz"
 	if runtime.GOOS == "windows" {
 		ext = ".zip"
 	}
-	return fmt.Sprintf("ulk_%s_%s_%s%s", strings.TrimPrefix(tag, "v"), osName, goarch, ext)
+	return fmt.Sprintf("ulk_%s_%s%s", runtime.GOOS, runtime.GOARCH, ext)
 }
 
 func assetURL(rel *ghRelease, name string) string {
