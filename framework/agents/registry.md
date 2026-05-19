@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-05-18
+date: 2026-05-19
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**87 agents** — machine-readable: `agents/registry.json`
+**88 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -76,6 +76,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:rodin` | **opus**·xhigh | 💡define | Interlocuteur socratique pour discussions sociétales profondes — anti-chambre... |
 | `/ulk:sensei` | sonnet | 💡define | Mode apprentissage - explique le code, génère des visualisations, enseigne le... |
 | `/ulk:task-runner` | sonnet | 🔨build | Implémente les tâches de docs/todo.md une par une et suit l'avancement. Utili... |
+| `/ulk:verify` | sonnet | ✅verify | |- |
 | `/ulk:xavier` | sonnet | 🔍review | Professeur Xavier — vérificateur de contexte de travail. S'assure qu'on est s... |
 
 ## Mobile (iOS / Android)

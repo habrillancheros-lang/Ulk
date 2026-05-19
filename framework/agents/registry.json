@@ -1,8 +1,8 @@
 {
-  "generated": "2026-05-18",
+  "generated": "2026-05-19",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 87,
+  "count": 88,
   "agents": [
     {
       "name": "blackemperor",
@@ -711,7 +711,7 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 20000,
       "loads_skills": [
         "laws-of-ux-design"
       ],
@@ -1202,6 +1202,37 @@
       ],
       "mcp_cap_strategy": "truncate",
       "mcp_cap_threshold": 4000,
+      "effort": null
+    },
+    {
+      "name": "verify",
+      "file": "agents/session/65-verify.md",
+      "category": "session",
+      "model": "sonnet",
+      "phase": "verify",
+      "description": "|-",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "AskUserQuestionTool",
+        "Write"
+      ],
+      "invocation": "/ulk:verify or \"verify\" or \"vérifie cette carte\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": 6000,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [
+        "framework/agents/_shared/verify-protocol.md"
+      ],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
       "effort": null
     },
     {

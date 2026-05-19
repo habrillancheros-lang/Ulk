@@ -1,0 +1,256 @@
+# Verify Protocol — implementation matches spec
+
+> Source de vérité pour la **vérification spec ↔ code** : matrice à 3 dimensions
+> (completeness × correctness × coherence) × 3 sévérités (CRITICAL / WARNING /
+> SUGGESTION), inspirée du workflow `/opsx:verify` d'OpenSpec (Fission-AI, MIT)
+> et adaptée à l'écosystème ulk (Faru cards + mode obsidian legacy).
+>
+> Référence : `framework/agents/session/65-verify.md` (slash command `/ulk:verify`).
+
+---
+
+## Quand l'invoquer
+
+| Contexte | Moment | Action |
+|----------|--------|--------|
+| Fin de tâche sur une carte Faru | Avant `bruce` archive ou `task-runner` close | `/ulk:verify <slug>` |
+| Checkpoint fin de session | 2b3 Phase 4.7 | Automatique sur cartes touchées |
+| Pré-PR | Avant `gh pr create` | `/ulk:verify` (sans arg → liste les cartes en cours) |
+| Doute sur conformité | À tout moment | `/ulk:verify <slug>` |
+
+**Ne pas confondre avec** :
+- `frontend-qa (02)` → tests fonctionnels/perf/visuels (le code marche-t-il ?)
+- `sargeras (45)` → audit 10 axes scoré (qualité globale du repo)
+- `ed209 (52)` → audit sécurité OWASP
+- `robocop (11)` → fix erreurs build/CI
+
+`/ulk:verify` répond à **une seule** question : *« le code livré correspond-il à ce qui a été spécifié ? »*.
+
+---
+
+## Cibles supportées
+
+### Mode faru (défaut depuis 2026-05-18)
+
+Carte unique `docs/backlog/YYYY-MM-DD-TYPE-<slug>/CARD.md` contenant les sections :
+
+| Section CARD.md | Sert à vérifier |
+|-----------------|-----------------|
+| `## Tasks` (cases `- [ ]` / `- [x]`) | **Completeness** |
+| `## Requirements` ou `## Specs` ou `## Critères de done` | **Correctness** |
+| `## Design` ou `## Architecture` ou `## Décisions` | **Coherence** |
+| `## Scénarios` ou `## Acceptance criteria` | **Correctness** (scenarios) |
+
+### Mode obsidian (legacy)
+
+- Tasks : `docs/todo.md` (board Obsidian Kanban — cartes `- [ ]` dans colonne `## In Progress` ou `## Done`)
+- Specs : `docs/07-spec/spec.md` (frontmatter Obsidian + wikilinks + callouts)
+- Design : `docs/design.md` (source de vérité design, `_shared/design-source-protocol.md`)
+
+L'agent **DOIT** détecter le mode via `grep -m1 '^doc-mode:' CLAUDE.md` (cf. faru-protocol.md § Détection du mode) avant de choisir ses sources.
+
+---
+
+## La matrice 3 × 3
+
+| Dimension | Question | Sources | Méthode |
+|-----------|----------|---------|---------|
+| **Completeness** | A-t-on fait tout ce qui était prévu ? | `## Tasks` + `## Requirements` | Parse checkboxes · grep requirements → code |
+| **Correctness** | Ce qui est fait, est-ce conforme à l'intention ? | `## Requirements` + `## Scénarios` + code | Mapping requirement → file:line · check scenarios → tests |
+| **Coherence** | Le code respecte-t-il les décisions design / patterns projet ? | `## Design` + `docs/design.md` + conventions du repo | Extract decisions · vérifier suivi dans le code |
+
+Trois sévérités pour chaque finding :
+
+| Sévérité | Critère | Conséquence |
+|----------|---------|-------------|
+| 🔴 **CRITICAL** | Bloque l'archive de la carte | Doit être corrigé avant `bruce` archive / `gh pr merge` |
+| 🟠 **WARNING** | Devrait être corrigé | Note ajoutée dans le rapport, archive autorisé avec mention |
+| 🟡 **SUGGESTION** | Nice-to-fix | Ajouté en backlog ou ignoré |
+
+**Règle d'or anti-faux-positifs** (héritée de `base-rules.md` § *Dégradation gracieuse*) :
+en cas d'incertitude, préférer **SUGGESTION > WARNING > CRITICAL**. Le but est de
+signaler sans bloquer un flux pour un doute.
+
+---
+
+## Pipeline canonique (6 étapes)
+
+### 1. Sélection de la cible
+
+Si `<slug>` fourni → procéder directement.
+Si absent → **`AskUserQuestion` obligatoire** (cf. `base-rules.md` § *Sélection ambiguë*). Lister les cartes ayant des `## Tasks` non-vides, marquer `(In Progress)` les cartes avec checkboxes non cochées.
+
+**Jamais d'auto-sélection** ("la plus récente", "celle de la branche", etc.).
+
+### 2. Chargement de la carte + détection du gradient
+
+```bash
+# Mode faru
+DOC_MODE=$(grep -m1 '^doc-mode:' CLAUDE.md | sed 's/.*:[[:space:]]*//' | tr -d '"' || echo "faru")
+CARD="docs/backlog/<slug>/CARD.md"
+[ -f "$CARD" ] || { echo "🚨 carte introuvable : $CARD"; exit 2; }
+
+# Détecter les sections présentes
+has_tasks=$(grep -qE '^##[[:space:]]+(Tasks|Sous-tâches|Tâches)' "$CARD" && echo 1 || echo 0)
+has_reqs=$(grep -qE '^##[[:space:]]+(Requirements|Specs|Critères|Acceptance)' "$CARD" && echo 1 || echo 0)
+has_design=$(grep -qE '^##[[:space:]]+(Design|Architecture|Décisions)' "$CARD" && echo 1 || echo 0)
+```
+
+**Gradient de vérification** (graceful degradation, cf. `base-rules.md`) :
+
+| Sections présentes | Checks exécutés | Checks sautés |
+|---|---|---|
+| tasks seules | completeness | correctness, coherence |
+| tasks + requirements | completeness + correctness | coherence |
+| tasks + requirements + design | les 3 | aucun |
+| aucune (carte vide) | 🚨 minimum vital absent → exit 2 | — |
+
+### 3. Vérification **Completeness**
+
+**3.1 — Task completion**
+- Parser `## Tasks` → compter `- [ ]` (open) vs `- [x]` (done)
+- Pour chaque case non cochée → finding **CRITICAL** : *« Tâche non terminée : <description> »*
+- Recommandation : *« Compléter ou marquer fait si déjà implémenté »*
+
+**3.2 — Spec coverage**
+- Pour chaque entry de `## Requirements` :
+  - Extraire 3-5 mots-clés métier
+  - `grep -rE` dans `src/` ou répertoires de code (selon stack)
+  - Si 0 match → **CRITICAL** : *« Requirement non trouvé dans le code : <nom> »*
+  - Si match faible → **WARNING** : *« Implémentation possible mais ambiguë »*
+
+### 4. Vérification **Correctness**
+
+**4.1 — Requirement → file:line mapping**
+- Pour chaque requirement implémenté (étape 3.2) :
+  - Identifier les `file:line` de l'implémentation
+  - Lire le contexte (fonction, classe)
+  - Si l'implémentation semble diverger de l'intention → **WARNING** : *« Possible divergence spec ↔ code à `<file>:<line>` »*
+
+**4.2 — Scenario coverage**
+- Pour chaque entry de `## Scénarios` ou `## Acceptance criteria` :
+  - Chercher un test couvrant le cas (pattern : nom du scenario en mots-clés dans `*test*`, `*spec*`, `*.test.*`)
+  - Si aucun test trouvé → **WARNING** : *« Scénario non couvert par un test : <nom> »*
+  - Recommandation : *« Ajouter un test ou un cas manuel documenté »*
+
+### 5. Vérification **Coherence**
+
+**5.1 — Design adherence**
+- Extraire les décisions de `## Design` (lignes `Décision:`, `Approach:`, `Architecture:`, ou paragraphes contenant *« on choisit »*, *« on n'utilise pas »*)
+- Pour chaque décision → vérifier le suivi dans le code
+- Si contradiction → **WARNING** : *« Décision design non respectée : <décision> à `<file>:<line>` »*
+- Si `## Design` absent → skip cette section (noter dans rapport : *« design adherence skipped — pas de section Design »*)
+
+**5.2 — Pattern consistency**
+- Comparer les fichiers nouveaux/modifiés aux conventions du repo
+- Naming (camelCase vs kebab-case selon stack), structure de dossiers, gestion d'erreurs
+- Déviations → **SUGGESTION** : *« Pattern divergent : <fichier> n'utilise pas la convention <X> vu dans le reste du repo »*
+
+### 6. Rapport final
+
+Format obligatoire (markdown structuré) :
+
+```markdown
+## Verify Report — <slug>
+
+> Carte : `docs/backlog/<slug>/CARD.md`
+> Mode : <faru|obsidian> · Gradient : <tasks|tasks+reqs|full>
+> Date : YYYY-MM-DD HH:MM
+
+### Scorecard
+
+| Dimension    | Statut                                |
+|--------------|---------------------------------------|
+| Completeness | X/Y tâches · Z/W requirements couverts|
+| Correctness  | M/N requirements mappés · K scénarios |
+| Coherence    | <Suivi · ou N issues>                 |
+
+### CRITICAL (bloque l'archive)
+- [ ] <description> — *Recommandation : <action>* — `<file>:<line>` si applicable
+
+### WARNING (à corriger)
+- [ ] <description> — *Recommandation : <action>* — `<file>:<line>`
+
+### SUGGESTION (nice-to-fix)
+- [ ] <description> — *Recommandation : <action>*
+
+### Checks sautés
+- <check> — <raison>
+
+### Verdict
+- Si CRITICAL > 0 : 🔴 **N critical issue(s)** — fix obligatoire avant archive
+- Si WARNING > 0 et CRITICAL = 0 : 🟠 **Ready for archive** (avec N warnings notées)
+- Si tout vert : 🟢 **All checks passed** — ready for archive
+```
+
+**Emplacement du rapport** :
+- Inline (stdout) si invoqué via `/ulk:verify` directement
+- `docs/audits/verify-<slug>-YYYYMMDD.md` si invoqué par 2b3 phase 4.7 (archivage)
+
+---
+
+## Heuristiques
+
+### Anti-faux-positifs
+
+| Situation | Préférer |
+|-----------|----------|
+| Mot-clé absent du code mais sémantique présente | SUGGESTION plutôt que WARNING |
+| Pattern dévie mais code fonctionne | SUGGESTION plutôt que CRITICAL |
+| Requirement vague (*« doit être performant »*) | Noter *« requirement non testable, skip »*, pas de finding |
+| Tâche non cochée mais implémentation visible | WARNING (à cocher) plutôt que CRITICAL |
+
+### Actionabilité
+
+Chaque issue **DOIT** comporter une recommandation concrète. Interdit :
+- *« Considérer une revue »*
+- *« Améliorer la qualité »*
+- *« Optimiser ce code »*
+
+Acceptable :
+- *« Cocher la case dans CARD.md ligne 42 si la tâche est faite »*
+- *« Ajouter un test couvrant le scénario X dans `tests/billing.test.ts` »*
+- *« Renommer `MyClass` en `BillingHandler` pour suivre la convention du module »*
+
+### Recovery / `/rewind`
+
+Si le rapport est trop confus ou si l'agent dérive : `/rewind` au début de la phase 3, demander à l'utilisateur de préciser le scope (ex : *« verify completeness only »*).
+
+---
+
+## Câblage agents
+
+| Agent | Rôle vis-à-vis du verify-protocol |
+|-------|-----------------------------------|
+| **`/ulk:verify` (65)** | Implémentation directe du protocole (cf. `agents/session/65-verify.md`) |
+| **`bruce (25)`** | Avant `archive` d'une carte → invoque `/ulk:verify` ; bloque si CRITICAL |
+| **`2b3 (08)`** | Phase 4.7 (après code review, avant commit) → run automatique sur cartes touchées |
+| **`task-runner (04)`** | Avant marquage `done` d'une carte → run automatique |
+| **`robocop (11)`** | Pas concerné (corrige les builds, pas la conformité spec) |
+| **`frontend-qa (02)`** | Coexiste : QA fonctionnelle ≠ verify spec. Les deux peuvent être enchaînés. |
+| **`sargeras (45)`** | Audit transversal ≠ verify carte. Sargeras peut citer verify mais ne le remplace pas. |
+
+---
+
+## Anti-patterns interdits
+
+| Anti-pattern | Pourquoi c'est mauvais | Bonne pratique |
+|--------------|------------------------|----------------|
+| Auto-sélectionner « la dernière carte » | Risque erreur sur scope (ULK-205 a déjà coûté 4h) | `AskUserQuestion` obligatoire (base-rules.md) |
+| Marquer CRITICAL une convention de style | Faux positif → bruit → désensibilisation | SUGGESTION pour le style, CRITICAL pour code manquant |
+| Sauter silencieusement les checks impossibles | L'utilisateur ne sait pas ce qui a été vérifié | Section **Checks sautés** obligatoire |
+| Reformuler le requirement dans le finding | Tautologie inutile | Citer le requirement par son nom + finding factuel |
+| Recommander un refactor non demandé | Hors scope verify | Verify constate, ne refactore pas — escalader à `simplify` |
+| Verify sans rapport écrit | Pas d'audit trail | Toujours produire le bloc *Verify Report* (inline ou fichier) |
+
+---
+
+## Évolution prévue
+
+- **v1.0** (cet ajout) — protocole de base, slash command, câblage 2b3
+- **v1.1** (à venir) — câblage `bruce` pre-archive + `task-runner` pre-done
+- **v2.0** (envisagé) — mode `--ci` (json output, exit code != 0 sur CRITICAL) pour les routines cloud
+
+Source d'inspiration : `src/core/templates/workflows/verify-change.ts` d'OpenSpec
+(github.com/Fission-AI/OpenSpec, MIT, ~v1.3.1). Adaptation ulk : Faru cards, mode
+obsidian legacy, héritage `base-rules.md` (AskUserQuestion + graceful degradation).
