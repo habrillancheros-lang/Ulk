@@ -56,6 +56,18 @@ paths:
 ./install.sh --with-obscura              # + Obscura headless browser Rust (required, depuis 2026-05-07) — scraping JS-rendered, JS eval, multi-URL parallèle, serveur CDP · coexiste avec shot-scraper
 ./install.sh --with-curl-md              # + curl.md CLI (required, depuis 2026-05-07, activé par défaut) — URL → Markdown pour agents (wevm, MIT) · remplace WebFetch + defuddle parse <url> · service public gratuit, pas d'API key
 ./install.sh --with-mini-browser         # + mb CLI navigateur (required, depuis 2026-05-14, activé par défaut) — **CLI navigateur primaire** pour toute interaction stateful (login/form/multi-étapes, observe→act loop, recording, audit one-shot) · runablehq, MIT · npm install -g @runablehq/mini-browser · démarrer Chrome : `mb-start-chrome`
+# --- Sélection Camille Roux 2026 v3 (skills + plugins externes) ---
+./install.sh --with-token-efficient-skill   # + skill token-efficient (drona23, MIT) — drop-in CLAUDE.md -63% tokens output, merger dans CLAUDE.md projet ou user-global
+./install.sh --with-best-practice-skill     # + skill best-practice (shanraisshan) — référence bonnes pratiques Claude Code production (prompts, decomposition, contexte, hooks, plugins, MCP)
+./install.sh --with-claude-seo-skill        # + skill /claude-seo (AgriciDaniel, MIT) — audit SEO + GEO universel (technique, on-page, moteurs IA, GSC/GA4) ; complément ad-hoc à seo-auditor (32)
+./install.sh --with-claude-health-skill     # + skill /health (tw93, MIT) — audit config Claude Code 6 couches (permissions, hooks, MCP, skills, agents, settings) ; complément à gandalf (34) + /context-audit
+./install.sh --with-understand-anything-skill # + skill /understand-anything (Lum1104, MIT) — codebase → knowledge graph interactif ; complément à code-review-graph
+./install.sh --with-jeffallan-skills        # + skill jeffallan-skills (Jeffallan, MIT) — catalogue référence 66 skills full-stack (cherry-pick uniquement)
+./install.sh --with-claude-hud              # + instructions install plugin claude-hud (jarrodwatts, MIT) — HUD temps réel session, complément statusline ulk
+./install.sh --with-claude-subconscious     # + instructions install claude-subconscious (letta-ai, expérimental) — mémoire persistante inter-sessions, complément à memory loop ulk
+./install.sh --with-codeburn                # + instructions install codeburn (AgentSeal, MIT) — TUI dashboard coût tokens multi-client, complément à killbill (56)
+./install.sh --with-claudoscope             # + instructions install Claudoscope (cordwainersmith) — app macOS native, dashboard inter-sessions
+./install.sh --with-claude-replay           # + instructions install claude-replay (es617) — convertit transcripts en lecteurs HTML autonomes
 ./install.sh --dry-run                    # Simuler sans modifier
 ./install.sh --wizard                     # Forcer le wizard interactif même sur reinstall
 ```

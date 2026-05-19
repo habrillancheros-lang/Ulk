@@ -367,6 +367,42 @@ Invocation : `/web-design-guidelines <file-or-pattern>` (ex: `src/components/**/
 Coexistence : visual-auditor (03) audit visuel (screenshots / regressions via `mb` ou `shot-scraper`) · frontend-qa (02) audit fonctionnel/perf · seo-auditor (32) SEO · agathe (60) DA garante du design system · stark (58) génération design upstream. `/web-design-guidelines` se concentre sur la lecture **code-level** (Tailwind classes, ARIA, semantic HTML) — passe rapide avant de déléguer aux agents pour le visuel/perf/system.
 Source : `framework/community-skills/web-design-guidelines/` (vercel-labs, MIT — github.com/vercel-labs/agent-skills).
 
+## Skills & plugins Camille Roux 2026 v3 (opt-in)
+
+Sélection issue de l'article [Top 13 skills et plugins Claude Code en 2026](https://www.camilleroux.com/top-skills-plugins-claude-code-2026-v3/) (Camille Roux, 2026-05). Sur les 13 outils recensés, **2 sont déjà bundlés** (`tech-debt-audit` via `--with-tech-debt-skill` · `code-review-graph` via `--with-code-graph`) et **11 nouvelles entrées** ont été ajoutées au catalog `ulk install` — **6 SkillModule** (dans `framework/community-skills/`) et **5 ExternalModule** (instructions d'install upstream).
+
+| # | Outil | Flag d'install | Type |
+|---|-------|---------------|------|
+| 1 | drona23/claude-token-efficient | `--with-token-efficient-skill` | Skill (CLAUDE.md drop-in -63% tokens) |
+| 2 | shanraisshan/claude-code-best-practice | `--with-best-practice-skill` | Skill (référence doc) |
+| 3 | AgriciDaniel/claude-seo | `--with-claude-seo-skill` | Skill (SEO + GEO universel) |
+| 4 | tw93/claude-health | `--with-claude-health-skill` | Skill (audit config 6 couches) |
+| 5 | Lum1104/Understand-Anything | `--with-understand-anything-skill` | Skill (graphe codebase) |
+| 6 | Jeffallan/claude-skills | `--with-jeffallan-skills` | Skill (catalogue référence cherry-pick) |
+| 7 | jarrodwatts/claude-hud | `--with-claude-hud` | Plugin (HUD temps réel) |
+| 8 | letta-ai/claude-subconscious | `--with-claude-subconscious` | Plugin (mémoire persistante) |
+| 9 | AgentSeal/codeburn | `--with-codeburn` | TUI (dashboard coût tokens) |
+| 10 | cordwainersmith/Claudoscope | `--with-claudoscope` | App macOS native (dashboard) |
+| 11 | es617/claude-replay | `--with-claude-replay` | Outil HTML replay sessions |
+
+**Règle de routage avec ulk** :
+
+- **token-efficient** (drona23) — alternative globale à `/caveman` + `caveman-shrink`. Merger les conventions dans le CLAUDE.md projet ou user-global. ulk encode déjà la majorité ; utile en démarrage projet hors-ulk.
+- **best-practice** (shanraisshan) — onboarding. ulk encode déjà l'essentiel dans `_shared/base-rules.md`, `_shared/context-hygiene-protocol.md`, `.claude/rules/session-practices.md`.
+- **claude-seo** (AgriciDaniel) — passe rapide ad-hoc URL → `/claude-seo <url>`. Pour audit complet projet → agent `seo-auditor` (32).
+- **claude-health** (tw93) — audit 6 couches config. Complémentaire à `gandalf` (34, runtime) et `/context-audit` (token waste).
+- **understand-anything** (Lum1104) — onboarding/exploration codebase. Pour code review → préférer `code-review-graph` (6.8× moins de tokens).
+- **jeffallan-skills** (Jeffallan) — catalogue 66 skills full-stack. **Cherry-pick uniquement** ; ulk couvre déjà la majorité via ses 87 agents.
+- **claude-hud** (jarrodwatts) — HUD temps réel session. Complémentaire au statusline ulk (`--with-statusline`).
+- **claude-subconscious** (letta-ai, expérimental) — mémoire persistante. ulk a déjà la memory loop via `lovecraft` (47) + auto-dream (`--with-memory-loop` + `--with-auto-dream`).
+- **codeburn** (AgentSeal) — dashboard coût TUI. Complémentaire à `killbill` (56, killswitch) côté ulk.
+- **Claudoscope** (cordwainersmith) — app macOS native, dashboard inter-sessions. Linux : utiliser claude-hud + statusline ulk.
+- **claude-replay** (es617) — replay HTML session, utile pour partage/documentation.
+
+Source des SKILL.md : `framework/community-skills/{token-efficient,best-practice,claude-seo,claude-health,understand-anything,jeffallan-skills}/`. Les externals (claude-hud, claude-subconscious, codeburn, Claudoscope, claude-replay) sont des `ExternalModule msgOnly` — leurs instructions d'install sont affichées par `ulk install --with-<flag>` (pas de fichiers bundlés).
+
+Hints d'invocation propagés : agent `seo-auditor` (32) → claude-seo · `godspeed` (00) phase 1 + `gandalf` (34) phase 6 → claude-health · `lovecraft` (47) modes memory → claude-subconscious · `bruce` (25) registre des outils tokens → table récap.
+
 ## Skills rogertinch — UX & Game Design (opt-in)
 
 Trois skills issues de [rogertinch/claude-skills](https://github.com/rogertinch/claude-skills) (Roger Tinch, MIT) — installées sous `framework/community-skills/rogertinch/` puis déployées dans `~/.claude/skills/` via flags d'install dédiés. Les trois sont **complémentaires** aux agents design ulk : elles fournissent le *corpus de référence*, les agents fournissent l'*orchestration* et la *décision*.

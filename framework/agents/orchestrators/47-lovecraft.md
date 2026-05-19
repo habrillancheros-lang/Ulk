@@ -269,6 +269,8 @@ lovecraft (47) — Orchestrateur central
 | `lovecraft memory pull [--dry-run] [--resolve-conflicts overwrite\|skip\|prompt] [--threshold N]` | Tire memory_store workspace → `docs/_memory/` local (MEM-MA-002) |
 | `obsidian doc requirements` | Afficher/générer REQUIREMENTS.md |
 
+> **Alternative externe (Camille Roux 2026 v3)** : `claude-subconscious` (letta-ai, expérimental, `--with-claude-subconscious`) propose une mémoire persistante "subconsciente" inter-sessions côté plugin Claude Code. **Complémentaire**, pas un remplacement : la memory loop ulk (`MEMORY.md` → `docs/_memory/` → `CLAUDE.md` vault block) reste la source de vérité projet-scoped et auditable. Mentionner `claude-subconscious` si l'utilisateur cherche un store mémoire externe au repo.
+
 ---
 
 ## Mode memory dream

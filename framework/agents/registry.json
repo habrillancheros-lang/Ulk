@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-18",
+  "generated": "2026-05-19",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 87,
@@ -711,7 +711,7 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 20000,
       "loads_skills": [
         "laws-of-ux-design"
       ],

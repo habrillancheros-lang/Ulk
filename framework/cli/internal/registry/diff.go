@@ -39,6 +39,12 @@ var Buckets = []BucketDef{
 	{Key: "skills/architecture-diagram", Module: "architecture-diagram", Path: "framework/community-skills/architecture-diagram"},
 	{Key: "skills/web-design-guidelines", Module: "web-design-guidelines", Path: "framework/community-skills/web-design-guidelines"},
 	{Key: "skills/session-defaults", Module: "session-defaults", Path: "framework/community-skills/session-defaults"},
+	{Key: "skills/token-efficient", Module: "token-efficient", Path: "framework/community-skills/token-efficient"},
+	{Key: "skills/best-practice", Module: "best-practice", Path: "framework/community-skills/best-practice"},
+	{Key: "skills/claude-seo", Module: "claude-seo", Path: "framework/community-skills/claude-seo"},
+	{Key: "skills/claude-health", Module: "claude-health", Path: "framework/community-skills/claude-health"},
+	{Key: "skills/understand-anything", Module: "understand-anything", Path: "framework/community-skills/understand-anything"},
+	{Key: "skills/jeffallan-skills", Module: "jeffallan-skills", Path: "framework/community-skills/jeffallan-skills"},
 }
 
 // ComputeChecksums hashes each active bucket in sourceDir.
