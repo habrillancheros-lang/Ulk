@@ -40,6 +40,7 @@ type installFlags struct {
 	withUXMovement     bool
 	withLawsOfUX       bool
 	withLangGame       bool
+	withVisualExplainer bool
 	withAccountability bool
 	withContextMode    bool
 	withRefusalScope   bool
@@ -108,6 +109,7 @@ func init() {
 	f.Bool("with-ux-movement-skill", false, "Install ux-movement-design skill (rogertinch, MIT) — UX advisor on UX Movement corpus (319 articles, Anthony Hobday)")
 	f.Bool("with-laws-of-ux-skill", false, "Install laws-of-ux-design skill (rogertinch, MIT) — audit UI against the 30 Laws of UX (lawsofux.com)")
 	f.Bool("with-lang-game-skill", false, "Install lang-game-design skill (rogertinch, MIT) — tabletop game design consultant on Eric M. Lang's 28 tenets")
+	f.Bool("with-visual-explainer-skill", false, "Install visual-explainer skill (nicobailon, MIT) — terminal output → self-contained HTML (Mermaid diagrams, diff/plan review, slides, tables) → ~/.agent/diagrams/")
 	f.Bool("with-accountability", false, "Install accountability audit trail hook (mutations → accountability.jsonl + read coverage ratio → read-coverage.jsonl)")
 	f.Bool("with-context-mode", false, "Install context-mode SQLite hook (saves -$8 to -$24/month)")
 	f.Bool("with-refusal-scope", false, "Install refusal-scope PreToolUse enforcer hook")
@@ -367,6 +369,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-ux-movement-skill", &flags.withUXMovement)
 	boolFlag("with-laws-of-ux-skill", &flags.withLawsOfUX)
 	boolFlag("with-lang-game-skill", &flags.withLangGame)
+	boolFlag("with-visual-explainer-skill", &flags.withVisualExplainer)
 	boolFlag("with-accountability", &flags.withAccountability)
 	boolFlag("with-context-mode", &flags.withContextMode)
 	boolFlag("with-refusal-scope", &flags.withRefusalScope)
@@ -434,6 +437,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("ux-movement-design", flags.withUXMovement)
 	set("laws-of-ux-design", flags.withLawsOfUX)
 	set("lang-game-design", flags.withLangGame)
+	set("visual-explainer", flags.withVisualExplainer)
 	set("accountability", flags.withAccountability)
 	set("context-mode", flags.withContextMode)
 	set("refusal-scope", flags.withRefusalScope)
