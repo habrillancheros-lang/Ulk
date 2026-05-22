@@ -2,7 +2,7 @@
   "generated": "2026-05-22",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 89,
+  "count": 90,
   "agents": [
     {
       "name": "blackemperor",
@@ -783,6 +783,42 @@
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
       "effort": "xhigh"
+    },
+    {
+      "name": "minitel",
+      "file": "agents/audit/67-minitel.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "build, review",
+      "description": "minitel — UX Writer · content designer · copywriter d'interface. Écrit la microcopy qui aide l'utilisateur à agir : boutons, messages d'erreur, états vides, onboarding, formulaires, notifications. Quatre modes : write (génère la copy à partir d'un écran/flow/composant), audit (revue de la copy UI existante — clarté, concision, cohérence terminologique, voice → rapport scoré docs/audits/minitel-*.md), voice (établit le voice & tone d'un produit — voice chart, docs/voice.md), localize (adaptation FR/EN jargon-free en gardant le ton). Parcours mode → copywriting → UX writing, esprit marketplace grand public à la française, reader-first. S'appuie sur la skill ux-writing (4 standards : Purposeful · Concise · Conversational · Clear). Complémentaire à Agathe (60, visuels) — duo mots + image. Lille. Invoquer avec \"minitel\", \"ux writing\", \"microcopy\", \"copy interface\", \"messages d'erreur\", \"voice and tone\", \"audit copy\".",
+      "tools": [
+        "Read",
+        "Write",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:minitel or \"minitel\" or \"ux writing\" or \"microcopy\" or \"copy interface\" or \"messages d'erreur\" or \"voice and tone\" or \"audit copy\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": 9000,
+      "loads_skills": [
+        "ux-writing"
+      ],
+      "loads_mcps": [],
+      "loads_files": [
+        "docs/design.md",
+        "docs/voice.md"
+      ],
+      "mcp_cap_strategy": "summarize",
+      "mcp_cap_threshold": 4000,
+      "effort": null
     },
     {
       "name": "perf-auditor",
