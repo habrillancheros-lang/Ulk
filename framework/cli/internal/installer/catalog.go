@@ -362,6 +362,16 @@ var All = []Installable{
 		communitySubdir: "rogertinch/lang-game-design",
 		skillPrefix:     "lang-game-design",
 	},
+	&SkillModule{
+		base: base{key: "visual-explainer", flag: "--with-visual-explainer-skill", label: "visual-explainer", description: "visual-explainer (nicobailon, MIT) — transforme la sortie terminale en pages HTML self-contained (diagrammes Mermaid + slides + diff/plan reviews + tables + recaps)", removeGlobs: []string{"skills/visual-explainer"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Rend en HTML stylé ce qui finirait en ASCII illisible : diagrammes, plans, diff reviews, slides, tables.",
+				Unlocks: "Commandes /visual-explainer:* pour shuri (01), strange (16), mathieu (61), 2b3 (08).",
+				Without: "Les diagrammes et tables > 3 colonnes restent en ASCII : illisibles dès qu'on dépasse la trame.",
+			}},
+		communitySubdir: "visual-explainer",
+		skillPrefix:     "visual-explainer",
+	},
 
 	// --- External tools ---
 	&ExternalModule{

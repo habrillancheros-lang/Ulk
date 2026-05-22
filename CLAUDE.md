@@ -420,6 +420,36 @@ Auditeur UX contre les **30 Laws of UX** ([lawsofux.com](https://lawsofux.com)).
 
 Consultant game design tabletop sur les **28 tenets d'Eric M. Lang** (*A Game of Thrones CCG*, *Star Wars: The Card Game*, *Blood Rage*, *Rising Sun*, *Chaos in the Old World*). Application structurée : identifier le vrai problème → sélectionner 2–4 tenets pertinents → recommandation concrète + coût en complexité explicite. Auto-invoquée sur faction design, victory conditions, resource systems, card mechanics, asymétrie. Pas de hook agent (niche) — disponible si un projet ulk dérive vers le game design.
 
+## Skill /visual-explainer (opt-in — HTML visuel multi-format)
+
+Skill multi-commandes qui transforme la sortie terminale en pages HTML self-contained (`~/.agent/diagrams/`). Source : [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) (MIT). Installée via `./install.sh --with-visual-explainer-skill` dans `~/.claude/skills/visual-explainer/`.
+
+**Pourquoi** : « anything beyond a 3-box flowchart turns into an unreadable mess » en ASCII. Les diagrammes complexes, plans, diff reviews, tables comparatives et restitutions d'audit ne tiennent pas dans le terminal. Cette skill rend en HTML stylé, avec typographie réelle, theme dark/light, Mermaid interactif (zoom/pan), Chart.js pour les dashboards. **Rendu auto des tables** dès 4 lignes ou 3 colonnes (la skill court-circuite l'ASCII).
+
+**Commandes** :
+- `/visual-explainer:generate-web-diagram [contenu]` — diagramme d'architecture / flowchart Mermaid avec zoom-pan-expand
+- `/visual-explainer:generate-visual-plan [intention]` — plan d'implémentation avec analyse de risques visuelle
+- `/visual-explainer:diff-review [diff]` — revue côte-à-côte avec analyse d'architecture
+- `/visual-explainer:plan-review [plan]` — revue critique d'un plan existant
+- `/visual-explainer:project-recap` — recap projet « magazine-quality » (idéal fin de session 2b3)
+- `/visual-explainer:generate-slides [contenu] [--slides]` — slide deck à partir d'une discussion ou d'un audit
+- `/visual-explainer:fact-check [affirmation]` — vérification structurée
+- `/visual-explainer:share-page [fichier.html]` — publication via `scripts/share.sh` (déploie sur Vercel)
+
+**Esthétiques contraintes** (préférées car anti-slop) : *Blueprint* · *Editorial* · *Paper/ink* · IDE themes nommés (Solarized, Dracula, Nord, etc.). Anti-patterns proscrits : Inter/Roboto/Arial seuls comme fonte primaire, indigo/violet `#8b5cf6`, gradient text sur titres, animations glowing, emoji comme icônes de section, cards uniformes parfaitement centrées. « Slop test » : *would this look obviously AI-generated?*
+
+**Coexistence** avec les skills visuelles existantes :
+- `/architecture-diagram` (Cocoon-AI) — HTML+SVG simple, pas de Mermaid, pas de slides. Garder pour les schémas d'archi pures sans interactivité.
+- `/hue` — génère un design language (tokens). Visual-explainer **consomme** un design ; hue **produit** un design system.
+- `kami` — documents pro mis en page (One-Pager, Long Doc, Letter, Resume). Pas de Mermaid ni de diff-review. Visual-explainer = restitution visuelle technique ; kami = livrable éditorial.
+- `architecture-diagram` reste l'option *cheap & local* ; visual-explainer prend le relais dès qu'il faut interactivité, slides ou diff side-by-side.
+
+**Hooks d'invocation naturels** (non câblés automatiquement — laissés aux agents d'opter) : shuri (01) docs visuelles, strange (16) diagrammes reverse-doc, 2b3 (08) project-recap fin de session, mathieu (61) slide deck livrables, sargeras (45) restitution audit en slides, tony (50) plan visuel d'implémentation.
+
+Output : `~/.agent/diagrams/<descriptive-name>.html` — répertoire persistant cross-session, ouverture auto via `open` (macOS) / `xdg-open` (Linux). Pas de dépendances externes runtime (Mermaid + Chart.js + anime.js via CDN). Optionnel : `surf gemini --generate-image` pour les illustrations IA (skippé si `surf` absent — comportement par défaut sur ulk).
+
+Source : `framework/community-skills/visual-explainer/` (Nico Bailon, MIT — github.com/nicobailon/visual-explainer).
+
 ## caveman-shrink MCP proxy (opt-in — cache write)
 
 Proxy stdio (npm `caveman-shrink`, MIT, JuliusBrussee) qui s'intercale entre Claude Code et chaque serveur MCP, et compresse les `description` de `tools/list` / `prompts/list` / `resources/list`. Cible le poste budget **cache write (44%, ~$153/mois)** — gain estimé **-60%** sur les descriptions MCP, soit **-3 à -7%** du budget total ($10–25/mois).
