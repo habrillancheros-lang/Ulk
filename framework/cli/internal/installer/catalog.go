@@ -372,6 +372,16 @@ var All = []Installable{
 		communitySubdir: "visual-explainer",
 		skillPrefix:     "visual-explainer",
 	},
+	&SkillModule{
+		base: base{key: "ehmo-web-platform", flag: "--with-ehmo-web-skill", label: "web-platform-guidelines", description: "web-platform-guidelines (ehmo, MIT) — référentiel design web + WCAG 2.2 (70+ règles, 11 catégories) ; renommée de web-design-guidelines pour éviter la collision avec la skill vercel-labs", removeGlobs: []string{"skills/web-platform-guidelines"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Référentiel design web framework-agnostique (WCAG 2.2, MDN, web.dev) : a11y, responsive, sémantique, perf, dark mode.",
+				Unlocks: "Skill web-platform-guidelines pour agathe (60), stark (58), brique, frontend-qa (02).",
+				Without: "Pas de référentiel design web côté ehmo ; seule la review de code vercel-labs (/web-design-guidelines) reste disponible.",
+			}},
+		communitySubdir: "ehmo-web-platform/web-platform-guidelines",
+		skillPrefix:     "web-platform-guidelines",
+	},
 
 	// --- External tools ---
 	&ExternalModule{
