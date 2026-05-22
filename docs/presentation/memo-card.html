@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ulk — Quick Reference (90 agents)</title>
+<style>
+  :root {
+    --orange: #f97316;
+    --orange-light: #fed7aa;
+    --black: #0f0f0f;
+    --gray-900: #111827;
+    --gray-700: #374151;
+    --gray-500: #6b7280;
+    --gray-200: #e5e7eb;
+    --gray-100: #f3f4f6;
+    --white: #ffffff;
+    --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", ui-monospace, monospace;
+    --font-sans: "Inter", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+    --font-serif: "Georgia", "Palatino Linotype", serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--black);
+    background: var(--white);
+    padding: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* ─── HEADER ─── */
+  .card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--orange);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+
+  .card-header h1 {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--black);
+  }
+
+  .card-header h1 span {
+    color: var(--orange);
+  }
+
+  .card-header .meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-500);
+    text-align: right;
+  }
+
+  /* ─── GRID ─── */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+
+  /* ─── SECTION CARD ─── */
+  .section {
+    border: 1px solid var(--gray-200);
+    border-radius: 4px;
+    padding: 10px 12px;
+    background: var(--white);
+  }
+
+  .section-title {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--orange);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  /* ─── CODE ─── */
+  code {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    background: var(--gray-100);
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: var(--gray-900);
+  }
+
+  .code-block {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    background: var(--gray-100);
+    border-left: 3px solid var(--orange);
+    padding: 6px 8px;
+    border-radius: 0 3px 3px 0;
+    margin: 4px 0;
+    white-space: pre;
+    color: var(--gray-900);
+  }
+
+  /* ─── TABLE ─── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+  }
+
+  th {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray-500);
+    text-align: left;
+    padding: 3px 4px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  td {
+    padding: 3px 4px;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+  }
+
+  td:first-child {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--gray-500);
+    width: 24px;
+  }
+
+  td.agent-name {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--orange);
+    width: 90px;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  /* ─── PIPELINE ─── */
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+  }
+
+  .phase {
+    background: var(--gray-100);
+    border-radius: 3px;
+    padding: 6px 6px 8px;
+    border-top: 2px solid var(--gray-200);
+  }
+
+  .phase.highlight {
+    border-top-color: var(--orange);
+  }
+
+  .phase-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+  }
+
+  .phase.highlight .phase-label {
+    color: var(--orange);
+  }
+
+  .phase-agents {
+    font-size: 9.5px;
+    color: var(--gray-700);
+    line-height: 1.5;
+  }
+
+  .phase-agents strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  /* ─── BULLETS ─── */
+  .rule-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .rule-list li {
+    padding: 2px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.4;
+    font-size: 10px;
+  }
+
+  .rule-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-family: var(--font-mono);
+    font-size: 9px;
+  }
+
+  /* ─── TOKEN HACKS ─── */
+  .hack-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 2px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 10px;
+  }
+
+  .hack-row:last-child { border-bottom: none; }
+
+  .hack-cmd {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--orange);
+    min-width: 120px;
+    font-weight: 600;
+  }
+
+  .hack-desc {
+    color: var(--gray-700);
+    flex: 1;
+  }
+
+  /* ─── INSTALL ─── */
+  .install-steps {
+    counter-reset: step;
+  }
+
+  .install-step {
+    counter-increment: step;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 0;
+  }
+
+  .install-step::before {
+    content: counter(step);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--orange);
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ─── ENTRY POINT BOX ─── */
+  .entry-box {
+    background: var(--gray-900);
+    color: var(--white);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    margin-bottom: 8px;
+  }
+
+  .entry-box .entry-cmd {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--orange);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .entry-box .entry-hint {
+    font-size: 9px;
+    color: #9ca3af;
+  }
+
+  .quick-cmds {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-top: 6px;
+  }
+
+  .quick-cmd {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 9.5px;
+  }
+
+  .quick-cmd code {
+    font-size: 9px;
+    background: rgba(249, 115, 22, 0.15);
+    color: var(--orange);
+    border-radius: 2px;
+  }
+
+  .quick-cmd span {
+    color: var(--gray-500);
+    font-size: 9px;
+  }
+
+  /* ─── FOOTER ─── */
+  .card-footer {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--gray-500);
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    body {
+      padding: 10mm;
+      font-size: 10px;
+    }
+
+    .card-header h1 {
+      font-size: 18px;
+    }
+
+    .section {
+      break-inside: avoid;
+    }
+
+    .pipeline {
+      break-inside: avoid;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm 12mm 12mm 12mm;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .span-2, .span-3 { grid-column: span 1; }
+    .pipeline { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header class="card-header">
+  <h1><span>ulk</span> — Quick Reference <span style="font-size:13px;color:#6b7280;">90 agents</span></h1>
+  <div class="meta">
+    Claude Code framework<br>
+    math.drouet · 2026
+  </div>
+</header>
+
+<!-- ─── ROW 1 : Entry + Pipeline (full width) ─── -->
+<div class="grid" style="margin-bottom:10px;">
+
+  <!-- Section 1 : Point d'entrée -->
+  <div class="section">
+    <div class="section-title">01 · Point d'entrée</div>
+
+    <div class="entry-box">
+      <span class="entry-cmd">/ulk:bruce</span>
+      <span class="entry-hint">orchestrateur principal — auto-détecte + route</span>
+    </div>
+
+    <div class="quick-cmds">
+      <div class="quick-cmd"><code>/ulk:godspeed</code> <span>diagnostic</span></div>
+      <div class="quick-cmd"><code>/ulk:2b3</code> <span>checkpoint</span></div>
+      <div class="quick-cmd"><code>/ulk:sargeras</code> <span>audit 10 axes</span></div>
+      <div class="quick-cmd"><code>/ulk:tony</code> <span>stack+archi</span></div>
+      <div class="quick-cmd"><code>/ulk:shuri</code> <span>pipeline doc</span></div>
+      <div class="quick-cmd"><code>/ulk:killbill</code> <span>cost killer</span></div>
+    </div>
+  </div>
+
+  <!-- Section 4 : Hygiène contexte -->
+  <div class="section">
+    <div class="section-title">04 · Hygiène contexte (5 règles)</div>
+    <ul class="rule-list">
+      <li><strong>Règle 1</strong> — <code>/rewind</code> au lieu de corriger quand Claude dérive</li>
+      <li><strong>Règle 2</strong> — <code>/clear</code> quand on change de tâche (nouvelle session)</li>
+      <li><strong>Règle 3</strong> — Sub-agents pour explorations lourdes (contexte propre)</li>
+      <li><strong>Règle 4</strong> — <code>/compact</code> proactif à 50-60 % (avant le 80 % auto)</li>
+      <li><strong>Règle 5</strong> — Session lock : geler outils + modèle au démarrage</li>
+    </ul>
+  </div>
+
+  <!-- Section 5 + 6 : Install + Token hacks -->
+  <div style="display:flex;flex-direction:column;gap:10px;">
+
+    <!-- Install -->
+    <div class="section">
+      <div class="section-title">05 · Installation</div>
+      <div class="install-steps">
+        <div class="install-step">
+          <div class="code-block" style="margin:0;flex:1;">git clone https://github.com/izo/ulk</div>
+        </div>
+        <div class="install-step">
+          <div class="code-block" style="margin:0;flex:1;">cd ulk</div>
+        </div>
+        <div class="install-step">
+          <div class="code-block" style="margin:0;flex:1;">./install.sh</div>
+        </div>
+      </div>
+      <div style="margin-top:6px;font-size:9px;color:#6b7280;">
+        Options : <code>--with-vps</code> · <code>--with-teams</code> · <code>--with-figma-mcp</code> · <code>--with-memory-loop</code> · <code>--with-xavier-hook</code> · <code>--dry-run</code>
+      </div>
+    </div>
+
+    <!-- Token hacks -->
+    <div class="section">
+      <div class="section-title">06 · Token hacks</div>
+      <div class="hack-row">
+        <span class="hack-cmd">/effort low</span>
+        <span class="hack-desc">fixes mécaniques, reformatage</span>
+      </div>
+      <div class="hack-row">
+        <span class="hack-cmd">/effort medium</span>
+        <span class="hack-desc">la majorité des tâches</span>
+      </div>
+      <div class="hack-row">
+        <span class="hack-cmd">/effort high</span>
+        <span class="hack-desc">raisonnement complexe</span>
+      </div>
+      <div class="hack-row">
+        <span class="hack-cmd">/compact à 50%</span>
+        <span class="hack-desc">proactif, avec instructions</span>
+      </div>
+      <div class="hack-row">
+        <span class="hack-cmd">rtk proxy &lt;cmd&gt;</span>
+        <span class="hack-desc">−60-90% output tokens</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ─── ROW 2 : Pipeline (full width) ─── -->
+<div class="section span-3" style="margin-bottom:10px;">
+  <div class="section-title">02 · Pipeline 6 phases — DEFINE → PLAN → BUILD → VERIFY → REVIEW → SHIP</div>
+  <div class="pipeline">
+
+    <div class="phase highlight">
+      <div class="phase-label">DEFINE</div>
+      <div class="phase-agents">
+        <strong>Tony (50)</strong>
+        stack + archi + timing<br>
+        <strong>Shuri (01)</strong>
+        spec.md + todo.md<br>
+        <strong>Bruce (25)</strong>
+        orchestration
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-label">PLAN</div>
+      <div class="phase-agents">
+        <strong>Shuri (01)</strong>
+        backlog Kanban<br>
+        <strong>project-decomposer</strong>
+        découpage tâches<br>
+        <strong>Strange (16)</strong>
+        reverse doc
+      </div>
+    </div>
+
+    <div class="phase highlight">
+      <div class="phase-label">BUILD</div>
+      <div class="phase-agents">
+        <strong>Task Runner (04)</strong>
+        exécution<br>
+        <strong>Robocop (11)</strong>
+        fix erreurs<br>
+        <strong>CI Guard (54)</strong>
+        CI/CD auto-fix
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-label">VERIFY</div>
+      <div class="phase-agents">
+        <strong>Verify (65)</strong>
+        spec ↔ code<br>
+        <strong>Frontend QA (02)</strong>
+        tests visuels<br>
+        <strong>2b3 (08)</strong>
+        checkpoint
+      </div>
+    </div>
+
+    <div class="phase highlight">
+      <div class="phase-label">REVIEW</div>
+      <div class="phase-agents">
+        <strong>Sargeras (45)</strong>
+        audit 10 axes<br>
+        <strong>ED-209 (52)</strong>
+        sécurité OWASP<br>
+        <strong>Harper (66)</strong>
+        adversarial review
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-label">SHIP</div>
+      <div class="phase-agents">
+        <strong>Killbill (56)</strong>
+        cost killer<br>
+        <strong>Xavier (57)</strong>
+        contexte de travail<br>
+        <strong>Routine (53)</strong>
+        cloud routines
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ─── ROW 3 : Top 10 agents (full width) ─── -->
+<div class="section" style="margin-bottom:10px;">
+  <div class="section-title">03 · Top 10 agents</div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Agent</th>
+        <th>Modèle</th>
+        <th>Rôle</th>
+        <th>Invocation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>25</td>
+        <td class="agent-name">Bruce</td>
+        <td><code>opus</code></td>
+        <td>Orchestrateur principal — auto-détecte état projet et route vers les bons agents</td>
+        <td><code>/ulk:bruce</code></td>
+      </tr>
+      <tr>
+        <td>00</td>
+        <td class="agent-name">Godspeed</td>
+        <td><code>haiku</code></td>
+        <td>Diagnostic rapide — stack, état, tests, CI, fichiers clés. Sous-agent de Bruce</td>
+        <td><code>/ulk:godspeed</code></td>
+      </tr>
+      <tr>
+        <td>50</td>
+        <td class="agent-name">Tony</td>
+        <td><code>opus</code></td>
+        <td>Engineer-in-chief — brief → stack recommandée + architecture + timing</td>
+        <td><code>/ulk:tony</code></td>
+      </tr>
+      <tr>
+        <td>01</td>
+        <td class="agent-name">Shuri</td>
+        <td><code>sonnet</code></td>
+        <td>Pipeline doc — génère spec.md, todo.md Kanban, sync CLAUDE.md + README</td>
+        <td><code>/ulk:shuri</code></td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td class="agent-name">Task Runner</td>
+        <td><code>sonnet</code></td>
+        <td>Exécution tâches depuis le backlog — suit vélocité, estime, livre</td>
+        <td><code>/ulk:task-runner</code></td>
+      </tr>
+      <tr>
+        <td>08</td>
+        <td class="agent-name">2b3</td>
+        <td><code>sonnet</code></td>
+        <td>Checkpoint commit — git status + todo + mémoire + message de commit propre</td>
+        <td><code>/ulk:2b3</code></td>
+      </tr>
+      <tr>
+        <td>45</td>
+        <td class="agent-name">Sargeras</td>
+        <td><code>opus</code></td>
+        <td>Audit omniscient 10 axes — sécu, perf, archi, tests, doc, CI, a11y, coûts</td>
+        <td><code>/ulk:sargeras</code></td>
+      </tr>
+      <tr>
+        <td>52</td>
+        <td class="agent-name">ED-209</td>
+        <td><code>opus</code></td>
+        <td>Audit sécurité dédié — OWASP Top 10, secrets, dépendances vulnérables</td>
+        <td><code>/ulk:ed209</code></td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td class="agent-name">Robocop</td>
+        <td><code>opus</code></td>
+        <td>Détective error fix — runtime, build, tests, lint. Cloud routine CI rouge</td>
+        <td><code>/ulk:robocop</code></td>
+      </tr>
+      <tr>
+        <td>56</td>
+        <td class="agent-name">Killbill</td>
+        <td><code>opus</code></td>
+        <td>Cost killer — audite Vercel + GitHub + Neon, killswitch réel (dry-run par défaut)</td>
+        <td><code>/ulk:killbill</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer class="card-footer">
+  <span>ulk · 90 agents · 12 catégories · 7 phases · Claude Code framework</span>
+  <span>https://izo.github.io/ulk/ · math.drouet@gmail.com</span>
+</footer>
+
+</body>
+</html>
