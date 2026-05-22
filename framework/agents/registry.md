@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-05-19
+date: 2026-05-22
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**88 agents** — machine-readable: `agents/registry.json`
+**89 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -55,6 +55,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:cutkiller` | sonnet | 🔍review | Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub A... |
 | `/ulk:ed209` | **opus**·xhigh | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |
 | `/ulk:frodo` | **opus**·xhigh | 🔍review | Audit générationnel d'un projet tech. Évalue l'adéquation à 5 cohortes (Boome... |
+| `/ulk:harper` | **opus**·xhigh | 🔍review | Adversarial review. Spawn ≥ 2 sous-agents en parallèle qui se concurrencent p... |
 | `/ulk:killbill` | **opus**·xhigh | 🚀ship | Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le g... |
 | `/ulk:perf-auditor` | sonnet | 🔍review | Audit complet de performance frontend et backend. Analyse bundle size, Core W... |
 | `/ulk:picsou` | sonnet | 📋plan | Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare... |

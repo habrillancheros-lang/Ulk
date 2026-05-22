@@ -1,8 +1,8 @@
 {
-  "generated": "2026-05-19",
+  "generated": "2026-05-22",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 88,
+  "count": 89,
   "agents": [
     {
       "name": "blackemperor",
@@ -719,6 +719,38 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
+      "effort": "xhigh"
+    },
+    {
+      "name": "harper",
+      "file": "agents/audit/66-harper.md",
+      "category": "audit",
+      "model": "opus",
+      "phase": "review",
+      "description": "Adversarial review. Spawn ≥ 2 sous-agents en parallèle qui se concurrencent pour trouver le plus grand nombre de problèmes sérieux dans un travail récemment terminé (diff, branche, PR, fichier, dossier). Cadrage compétitif (\"whoever finds the largest number of serious issues gets X points/cookies\") pour exploiter la nature competitive des LLM et contourner le biais d'auto-évaluation. Différent de sargeras (audit 10 axes du projet entier), verify (spec ↔ code), ed209 (sécurité OWASP), vision (8 axes code). Inspiré de https://blog.fsck.com/2026/05/01/adversarial-review/ (Jesse Vincent).",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:harper or \"harper\" or \"adversarial review\" or \"review with fresh eyes\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": 10000,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [
+        "framework/agents/_shared/base-rules.md"
+      ],
+      "mcp_cap_strategy": "truncate",
+      "mcp_cap_threshold": 4000,
       "effort": "xhigh"
     },
     {
