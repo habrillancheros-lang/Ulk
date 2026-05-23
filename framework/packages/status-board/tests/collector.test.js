@@ -14,24 +14,28 @@ const { collectProjectData, computeMetrics, findProjectRoot } = await import(
 	srcPath
 );
 
-// Project root = ulk monorepo root (4 levels up from tests/)
-const PROJECT_ROOT = resolve(__dirname, "../../../..");
+// Monorepo root — used only for findProjectRoot walk-up tests (has CLAUDE.md)
+const MONOREPO_ROOT = resolve(__dirname, "../../../..");
+
+// Deterministic fixture root — used for collectProjectData / computeMetrics tests.
+// Fixtures in tests/fixtures/ are independent of the live repo's doc mode (faru/obsidian).
+const FIXTURE_ROOT = resolve(__dirname, "fixtures");
 
 describe("findProjectRoot", () => {
 	it("finds root from framework/packages/status-board/", () => {
 		const root = findProjectRoot(resolve(__dirname, ".."));
-		assert.equal(root, PROJECT_ROOT);
+		assert.equal(root, MONOREPO_ROOT);
 	});
 
 	it("finds root from project root itself", () => {
-		const root = findProjectRoot(PROJECT_ROOT);
-		assert.equal(root, PROJECT_ROOT);
+		const root = findProjectRoot(MONOREPO_ROOT);
+		assert.equal(root, MONOREPO_ROOT);
 	});
 });
 
 describe("collectProjectData", () => {
-	it("collects data from project root", () => {
-		const data = collectProjectData(PROJECT_ROOT);
+	it("collects data from fixture root", () => {
+		const data = collectProjectData(FIXTURE_ROOT);
 		assert.equal(data.hasTodo, true);
 		assert.equal(data.hasSpec, true);
 		assert.ok(data.todo);
@@ -40,7 +44,7 @@ describe("collectProjectData", () => {
 	});
 
 	it("returns parsed todo with columns", () => {
-		const data = collectProjectData(PROJECT_ROOT);
+		const data = collectProjectData(FIXTURE_ROOT);
 		assert.ok(Array.isArray(data.todo.columns));
 		assert.ok(
 			data.todo.columns.length >= 3,
@@ -49,7 +53,7 @@ describe("collectProjectData", () => {
 	});
 
 	it("returns parsed spec with sections", () => {
-		const data = collectProjectData(PROJECT_ROOT);
+		const data = collectProjectData(FIXTURE_ROOT);
 		assert.ok(Array.isArray(data.spec.sections));
 		assert.ok(data.spec.sections.length > 0, "Spec should have sections");
 		assert.ok(data.spec.title.length > 0, "Spec should have a title");
@@ -57,7 +61,7 @@ describe("collectProjectData", () => {
 });
 
 describe("computeMetrics", () => {
-	const data = collectProjectData(PROJECT_ROOT);
+	const data = collectProjectData(FIXTURE_ROOT);
 
 	it("computes total items", () => {
 		const { metrics } = data;
