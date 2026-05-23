@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -13,7 +14,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-// ── Catppuccin Mocha palette (mirrored from tui/output.go) ───────────────────
+// ── Catppuccin Mocha palette ──────────────────────────────────────────────────
 
 var (
 	cBase    = lipgloss.Color("#1e1e2e")
@@ -26,7 +27,10 @@ var (
 	cPeach   = lipgloss.Color("#fab387")
 	cTeal    = lipgloss.Color("#94e2d5")
 	cBlue    = lipgloss.Color("#89b4fa")
-	cYellow  = lipgloss.Color("#f9e2af")
+	_        = cBase    // suppress unused
+	_        = cSurface // suppress unused
+	_        = cText    // suppress unused
+	_        = cTeal    // suppress unused
 )
 
 // ── Styles ────────────────────────────────────────────────────────────────────
@@ -44,36 +48,37 @@ var (
 			BorderBottom(true).
 			BorderForeground(cMauve)
 
-	styleTitle = lipgloss.NewStyle().
-			Foreground(cMauve).
-			Bold(true).
-			MarginBottom(1)
+	styleTitle  = lipgloss.NewStyle().Foreground(cMauve).Bold(true).MarginBottom(1)
+	styleOK     = lipgloss.NewStyle().Foreground(cGreen)
+	styleFail   = lipgloss.NewStyle().Foreground(cRed)
+	styleMuted  = lipgloss.NewStyle().Foreground(cOverlay)
+	styleKey    = lipgloss.NewStyle().Foreground(cText).Width(24)
+	styleMono   = lipgloss.NewStyle().Foreground(cBlue)
+	styleError  = lipgloss.NewStyle().Foreground(cRed)
+	styleHelp   = lipgloss.NewStyle().Foreground(cOverlay).MarginTop(1)
+	styleCursor = lipgloss.NewStyle().Background(cSurface).Foreground(cMauve).Bold(true)
 
-	styleOK   = lipgloss.NewStyle().Foreground(cGreen)
-	styleFail = lipgloss.NewStyle().Foreground(cRed)
-	styleMuted = lipgloss.NewStyle().Foreground(cOverlay)
-	styleKey  = lipgloss.NewStyle().Foreground(cText).Width(24)
-	styleMono = lipgloss.NewStyle().Foreground(cBlue)
+	styleConfirm = lipgloss.NewStyle().
+			Border(lipgloss.RoundedBorder()).
+			BorderForeground(cPeach).
+			Padding(1, 3).
+			Foreground(cText)
 
 	styleStat = lipgloss.NewStyle().
 			Border(lipgloss.RoundedBorder()).
 			BorderForeground(cSurface).
 			Padding(0, 2).
 			Width(16)
-
-	styleHelp = lipgloss.NewStyle().Foreground(cOverlay).MarginTop(1)
-
-	styleError = lipgloss.NewStyle().Foreground(cRed)
 )
 
 // ── Data models ───────────────────────────────────────────────────────────────
 
 type statusJSON struct {
-	Installed bool           `json:"installed"`
-	Version   string         `json:"version"`
-	Commands  int            `json:"commands"`
-	Agents    int            `json:"agents"`
-	Skills    int            `json:"skills"`
+	Installed bool            `json:"installed"`
+	Version   string          `json:"version"`
+	Commands  int             `json:"commands"`
+	Agents    int             `json:"agents"`
+	Skills    int             `json:"skills"`
 	Modules   map[string]bool `json:"modules"`
 }
 
@@ -91,11 +96,12 @@ type doctorJSON struct {
 }
 
 type cliEntry struct {
-	Name     string
-	Priority string // required / recommended / optional
-	Cmd      string
-	Installed bool
-	Version  string
+	Name        string
+	Priority    string
+	Cmd         string
+	Installed   bool
+	Version     string
+	InstallCmd  string // e.g. "brew install gh"
 }
 
 type mcpEntry struct {
@@ -104,10 +110,11 @@ type mcpEntry struct {
 }
 
 type Snapshot struct {
-	Status  statusJSON
-	Doctor  *doctorJSON
-	CLIs    []cliEntry
-	MCPs    []mcpEntry
+	Status   statusJSON
+	Doctor   *doctorJSON
+	CLIs     []cliEntry
+	MCPs     []mcpEntry
+	Skills   []string
 	LoadedAt time.Time
 }
 
@@ -126,31 +133,47 @@ const (
 
 var tabNames = []string{"Overview", "Modules", "CLIs", "MCPs", "Skills"}
 
+// ── Confirm dialog ────────────────────────────────────────────────────────────
+
+type confirmKind int
+
+const (
+	confirmInstallCLI confirmKind = iota
+	confirmDeleteSkill
+)
+
+type confirmState struct {
+	kind    confirmKind
+	message string // displayed to user
+	cmd     []string // command to run on confirm
+	target  string // skill name to delete, or CLI cmd
+}
+
 // ── Messages ──────────────────────────────────────────────────────────────────
 
 type snapshotMsg struct{ snap Snapshot }
 type errMsg struct{ err error }
-type doctorMsg struct{ report doctorJSON }
+type actionDoneMsg struct{ err error }
 
 // ── Model ─────────────────────────────────────────────────────────────────────
 
 type Model struct {
-	tab      tabID
-	snap     *Snapshot
-	loading  bool
-	err      string
-	width    int
-	height   int
-	scroll   int // row offset within current tab
+	tab       tabID
+	snap      *Snapshot
+	loading   bool
+	err       string
+	width     int
+	height    int
+	cursor    int // selected row within current tab
+	confirm   *confirmState
 	claudeDir string
 }
 
 func New() Model {
-	claudeDir := claudeDirPath()
 	return Model{
-		tab:      tabOverview,
-		loading:  true,
-		claudeDir: claudeDir,
+		tab:       tabOverview,
+		loading:   true,
+		claudeDir: claudeDirPath(),
 	}
 }
 
@@ -160,45 +183,30 @@ func (m Model) Init() tea.Cmd {
 
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
+
 	case tea.WindowSizeMsg:
-		m.width = msg.Width
-		m.height = msg.Height
+		m.width, m.height = msg.Width, msg.Height
 
 	case tea.KeyMsg:
-		switch msg.String() {
-		case "q", "ctrl+c":
-			return m, tea.Quit
-		case "tab", "right", "l":
-			m.tab = (m.tab + 1) % tabCount
-			m.scroll = 0
-		case "shift+tab", "left", "h":
-			m.tab = (m.tab + tabCount - 1) % tabCount
-			m.scroll = 0
-		case "1":
-			m.tab, m.scroll = tabOverview, 0
-		case "2":
-			m.tab, m.scroll = tabModules, 0
-		case "3":
-			m.tab, m.scroll = tabCLIs, 0
-		case "4":
-			m.tab, m.scroll = tabMCPs, 0
-		case "5":
-			m.tab, m.scroll = tabSkills, 0
-		case "r":
-			m.loading = true
-			m.err = ""
-			return m, loadSnapshot(m.claudeDir)
-		case "up", "k":
-			if m.scroll > 0 {
-				m.scroll--
-			}
-		case "down", "j":
-			m.scroll++
+		// Confirm dialog intercepts all keys
+		if m.confirm != nil {
+			return m.updateConfirm(msg)
 		}
+		return m.updateNormal(msg)
 
 	case snapshotMsg:
 		m.loading = false
 		m.snap = &msg.snap
+		m.cursor = 0
+
+	case actionDoneMsg:
+		m.loading = true
+		m.confirm = nil
+		if msg.err != nil {
+			m.err = msg.err.Error()
+			m.loading = false
+		}
+		return m, loadSnapshot(m.claudeDir)
 
 	case errMsg:
 		m.loading = false
@@ -206,6 +214,103 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	}
 	return m, nil
 }
+
+func (m Model) updateNormal(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+	switch msg.String() {
+	case "q", "ctrl+c":
+		return m, tea.Quit
+	case "tab", "right", "l":
+		m.tab = (m.tab + 1) % tabCount
+		m.cursor = 0
+	case "shift+tab", "left", "h":
+		m.tab = (m.tab + tabCount - 1) % tabCount
+		m.cursor = 0
+	case "1":
+		m.tab, m.cursor = tabOverview, 0
+	case "2":
+		m.tab, m.cursor = tabModules, 0
+	case "3":
+		m.tab, m.cursor = tabCLIs, 0
+	case "4":
+		m.tab, m.cursor = tabMCPs, 0
+	case "5":
+		m.tab, m.cursor = tabSkills, 0
+	case "r":
+		m.loading, m.err = true, ""
+		return m, loadSnapshot(m.claudeDir)
+	case "up", "k":
+		if m.cursor > 0 {
+			m.cursor--
+		}
+	case "down", "j":
+		m.cursor++
+	case "i":
+		return m.handleInstall()
+	case "d":
+		return m.handleDelete()
+	}
+	return m, nil
+}
+
+func (m Model) updateConfirm(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+	switch msg.String() {
+	case "y", "Y", "enter":
+		c := m.confirm
+		m.confirm = nil
+		if c.kind == confirmDeleteSkill {
+			return m, deleteSkill(m.claudeDir, c.target)
+		}
+		// install CLI via ExecProcess — hands terminal to the child
+		return m, tea.ExecProcess(
+			exec.Command("sh", "-c", strings.Join(c.cmd, " ")),
+			func(err error) tea.Msg { return actionDoneMsg{err: err} },
+		)
+	case "n", "N", "esc", "q":
+		m.confirm = nil
+	}
+	return m, nil
+}
+
+// handleInstall — `i` key: install selected missing CLI
+func (m Model) handleInstall() (tea.Model, tea.Cmd) {
+	if m.snap == nil || m.tab != tabCLIs {
+		return m, nil
+	}
+	missing := missingCLIs(m.snap.CLIs)
+	if m.cursor >= len(missing) {
+		return m, nil
+	}
+	entry := missing[m.cursor]
+	if entry.InstallCmd == "" {
+		return m, nil
+	}
+	m.confirm = &confirmState{
+		kind:    confirmInstallCLI,
+		message: fmt.Sprintf("Install %s?\n\n  %s", entry.Name, entry.InstallCmd),
+		cmd:     []string{entry.InstallCmd},
+		target:  entry.Cmd,
+	}
+	return m, nil
+}
+
+// handleDelete — `d` key: delete selected skill
+func (m Model) handleDelete() (tea.Model, tea.Cmd) {
+	if m.snap == nil || m.tab != tabSkills {
+		return m, nil
+	}
+	if m.cursor >= len(m.snap.Skills) {
+		return m, nil
+	}
+	name := m.snap.Skills[m.cursor]
+	m.confirm = &confirmState{
+		kind:    confirmDeleteSkill,
+		message: fmt.Sprintf("Delete skill %q?\n\n  rm -rf ~/.claude/skills/%s", name, name),
+		target:  name,
+	}
+	return m, nil
+}
+
+// ── View ──────────────────────────────────────────────────────────────────────
 
 func (m Model) View() string {
 	if m.loading {
@@ -219,16 +324,20 @@ func (m Model) View() string {
 	b.WriteString(m.renderTabs())
 	b.WriteString("\n")
 	b.WriteString(m.renderContent())
-	b.WriteString(m.renderHelp())
+
+	if m.confirm != nil {
+		b.WriteString(m.renderConfirm())
+	} else {
+		b.WriteString(m.renderHelp())
+	}
 	return b.String()
 }
 
 func (m Model) renderTabs() string {
 	var tabs []string
 	for i, name := range tabNames {
-		t := tabID(i)
 		label := fmt.Sprintf("%d:%s", i+1, name)
-		if t == m.tab {
+		if tabID(i) == m.tab {
 			tabs = append(tabs, styleTabActive.Render(label))
 		} else {
 			tabs = append(tabs, styleTab.Render(label))
@@ -245,19 +354,32 @@ func (m Model) renderContent() string {
 	case tabOverview:
 		return renderOverview(m.snap)
 	case tabModules:
-		return renderModules(m.snap, m.scroll)
+		return renderModules(m.snap)
 	case tabCLIs:
-		return renderCLIs(m.snap, m.scroll)
+		return renderCLIs(m.snap, m.cursor)
 	case tabMCPs:
-		return renderMCPs(m.snap, m.scroll)
+		return renderMCPs(m.snap)
 	case tabSkills:
-		return renderSkills(m.snap, m.claudeDir, m.scroll)
+		return renderSkills(m.snap, m.cursor)
 	}
 	return ""
 }
 
+func (m Model) renderConfirm() string {
+	body := fmt.Sprintf("%s\n\n  [y] confirm  [n/esc] cancel", m.confirm.message)
+	return "\n" + styleConfirm.Render(body)
+}
+
 func (m Model) renderHelp() string {
-	return styleHelp.Render("  tab/←→ navigate · ↑↓/jk scroll · r refresh · q quit")
+	base := "  tab/←→ navigate · ↑↓/jk select · r refresh · q quit"
+	extras := ""
+	switch m.tab {
+	case tabCLIs:
+		extras = " · i install missing"
+	case tabSkills:
+		extras = " · d delete skill"
+	}
+	return styleHelp.Render(base + extras)
 }
 
 // ── Tab renderers ─────────────────────────────────────────────────────────────
@@ -265,7 +387,6 @@ func (m Model) renderHelp() string {
 func renderOverview(snap *Snapshot) string {
 	var b strings.Builder
 
-	// Stat cards
 	cards := []struct {
 		label string
 		value string
@@ -289,18 +410,15 @@ func renderOverview(snap *Snapshot) string {
 	b.WriteString(lipgloss.JoinHorizontal(lipgloss.Top, cardRow...))
 	b.WriteString("\n\n")
 
-	// Health from doctor
 	if snap.Doctor != nil {
 		b.WriteString(styleTitle.Render("  System Health"))
 		d := snap.Doctor
 		b.WriteString(fmt.Sprintf("  %s %d pass  %s %d fail",
-			styleOK.Render("✓"),
-			d.Pass,
-			styleFail.Render("✗"),
-			d.Fail,
+			styleOK.Render("✓"), d.Pass,
+			styleFail.Render("✗"), d.Fail,
 		))
 		if d.Fixed > 0 {
-			b.WriteString(fmt.Sprintf("  %s %d fixed", styleKey.Render("~"), d.Fixed))
+			b.WriteString(fmt.Sprintf("  ~ %d fixed", d.Fixed))
 		}
 		b.WriteString("\n")
 		for _, issue := range d.Issues {
@@ -318,26 +436,19 @@ func renderOverview(snap *Snapshot) string {
 		b.WriteString(styleMuted.Render("  Press r to refresh and run doctor check.\n\n"))
 	}
 
-	// Loaded at
 	b.WriteString(styleMuted.Render(fmt.Sprintf("  Loaded %s", snap.LoadedAt.Format("15:04:05"))))
 	return b.String()
 }
 
-func renderModules(snap *Snapshot, _ int) string {
+func renderModules(snap *Snapshot) string {
 	var b strings.Builder
-	enabled, disabled := []string{}, []string{}
-	for k, v := range snap.Status.Modules {
-		if v {
-			enabled = append(enabled, k)
-		} else {
-			disabled = append(disabled, k)
-		}
-	}
+	enabled := sortedKeys(snap.Status.Modules, true)
+	disabled := sortedKeys(snap.Status.Modules, false)
 
 	b.WriteString(styleTitle.Render(fmt.Sprintf("  Modules — %d enabled / %d disabled", len(enabled), len(disabled))))
 	b.WriteString("\n")
 
-	for _, k := range sortedKeys(snap.Status.Modules, true) {
+	for _, k := range enabled {
 		b.WriteString(fmt.Sprintf("  %s  %s  %s\n",
 			styleOK.Render("✓"),
 			styleKey.Render(k),
@@ -347,7 +458,7 @@ func renderModules(snap *Snapshot, _ int) string {
 	if len(enabled) > 0 && len(disabled) > 0 {
 		b.WriteString(styleMuted.Render("  ─────────────────────────────────\n"))
 	}
-	for _, k := range sortedKeys(snap.Status.Modules, false) {
+	for _, k := range disabled {
 		b.WriteString(fmt.Sprintf("  %s  %s  %s\n",
 			styleMuted.Render("○"),
 			styleMuted.Render(fmt.Sprintf("%-24s", k)),
@@ -357,15 +468,18 @@ func renderModules(snap *Snapshot, _ int) string {
 	return b.String()
 }
 
-func renderCLIs(snap *Snapshot, _ int) string {
+func renderCLIs(snap *Snapshot, cursor int) string {
 	var b strings.Builder
-	b.WriteString(styleTitle.Render("  CLIs"))
+	b.WriteString(styleTitle.Render("  CLIs  (i = install missing)"))
 	b.WriteString("\n")
 
+	missing := missingCLIs(snap.CLIs)
 	groups := map[string][]cliEntry{}
 	for _, c := range snap.CLIs {
 		groups[c.Priority] = append(groups[c.Priority], c)
 	}
+
+	missingIdx := 0
 	for _, prio := range []string{"required", "recommended", "optional"} {
 		items, ok := groups[prio]
 		if !ok {
@@ -376,8 +490,19 @@ func renderCLIs(snap *Snapshot, _ int) string {
 			icon := styleOK.Render("✓")
 			ver := styleMuted.Render(c.Version)
 			if !c.Installed {
+				// show cursor on missing CLIs
+				prefix := "  "
+				if missingIdx < len(missing) && missing[missingIdx].Cmd == c.Cmd {
+					if missingIdx == cursor {
+						prefix = styleCursor.Render(">")
+						prefix += " "
+					}
+					missingIdx++
+				}
 				icon = styleFail.Render("✗")
 				ver = styleMuted.Render("not found")
+				b.WriteString(fmt.Sprintf("%s%s  %s  %s\n", prefix, icon, styleKey.Render(c.Cmd), ver))
+				continue
 			}
 			b.WriteString(fmt.Sprintf("  %s  %s  %s\n", icon, styleKey.Render(c.Cmd), ver))
 		}
@@ -386,7 +511,7 @@ func renderCLIs(snap *Snapshot, _ int) string {
 	return b.String()
 }
 
-func renderMCPs(snap *Snapshot, _ int) string {
+func renderMCPs(snap *Snapshot) string {
 	var b strings.Builder
 	b.WriteString(styleTitle.Render(fmt.Sprintf("  MCPs — %d configured", len(snap.MCPs))))
 	b.WriteString("\n")
@@ -405,27 +530,33 @@ func renderMCPs(snap *Snapshot, _ int) string {
 	return b.String()
 }
 
-func renderSkills(snap *Snapshot, claudeDir string, _ int) string {
+func renderSkills(snap *Snapshot, cursor int) string {
 	var b strings.Builder
-	b.WriteString(styleTitle.Render(fmt.Sprintf("  Skills — %d installed", snap.Status.Skills)))
+	b.WriteString(styleTitle.Render(fmt.Sprintf("  Skills — %d installed  (d = delete)", len(snap.Skills))))
 	b.WriteString("\n")
 
-	skillsDir := filepath.Join(claudeDir, "skills")
-	entries, err := os.ReadDir(skillsDir)
-	if err != nil {
-		b.WriteString(styleMuted.Render("  Skills directory not found.\n"))
-		return b.String()
-	}
-	for _, e := range entries {
-		if !e.IsDir() {
-			continue
+	for i, name := range snap.Skills {
+		prefix := "  "
+		if i == cursor {
+			prefix = styleCursor.Render(">") + " "
 		}
-		b.WriteString(fmt.Sprintf("  %s  %s\n",
+		b.WriteString(fmt.Sprintf("%s%s  %s\n",
+			prefix,
 			styleOK.Render("✓"),
-			styleKey.Render(e.Name()),
+			styleKey.Render(name),
 		))
 	}
 	return b.String()
+}
+
+// ── Actions ───────────────────────────────────────────────────────────────────
+
+func deleteSkill(claudeDir, name string) tea.Cmd {
+	return func() tea.Msg {
+		path := filepath.Join(claudeDir, "skills", name)
+		err := os.RemoveAll(path)
+		return actionDoneMsg{err: err}
+	}
 }
 
 // ── Data loading ──────────────────────────────────────────────────────────────
@@ -434,35 +565,25 @@ func loadSnapshot(claudeDir string) tea.Cmd {
 	return func() tea.Msg {
 		snap := Snapshot{LoadedAt: time.Now()}
 
-		// ulk status --json
-		out, err := exec.Command("ulk", "status", "--json").Output()
-		if err != nil {
-			// fallback: not installed
-			snap.Status = statusJSON{Installed: false, Version: "unknown"}
-		} else {
-			_ = json.Unmarshal(out, &snap.Status)
-		}
+		out, _ := exec.Command("ulk", "status", "--json").Output()
+		_ = json.Unmarshal(out, &snap.Status)
 
-		// ulk doctor --json (best-effort)
-		if dout, derr := exec.Command("ulk", "doctor", "--json").Output(); derr == nil {
+		if dout, err := exec.Command("ulk", "doctor", "--json").Output(); err == nil {
 			var dr doctorJSON
 			if json.Unmarshal(dout, &dr) == nil {
 				snap.Doctor = &dr
 			}
 		}
 
-		// MCPs from claude mcp list (best-effort)
 		snap.MCPs = loadMCPs(claudeDir)
-
-		// CLIs from PATH probe of known tools
 		snap.CLIs = probeCLIs()
+		snap.Skills = listSkills(claudeDir)
 
 		return snapshotMsg{snap: snap}
 	}
 }
 
 func loadMCPs(claudeDir string) []mcpEntry {
-	// Try reading ~/.claude/mcp.json
 	data, err := os.ReadFile(filepath.Join(claudeDir, "mcp.json"))
 	if err != nil {
 		return nil
@@ -486,34 +607,55 @@ func loadMCPs(claudeDir string) []mcpEntry {
 	return entries
 }
 
-// probeCLIs checks a hardcoded list of ulk-relevant CLIs.
-func probeCLIs() []cliEntry {
-	tools := []struct {
-		cmd, name, prio string
-	}{
-		{"gh", "GitHub CLI", "required"},
-		{"rtk", "Rust Token Killer", "required"},
-		{"curl.md", "curl.md", "required"},
-		{"notesmd-cli", "NotesMD CLI", "required"},
-		{"pandoc", "Pandoc", "required"},
-		{"shot-scraper", "Shot Scraper", "required"},
-		{"mb", "mini-browser", "required"},
-		{"vercel", "Vercel CLI", "recommended"},
-		{"neonctl", "Neon CLI", "recommended"},
-		{"defuddle", "Defuddle", "recommended"},
-		{"obscura", "Obscura", "recommended"},
-		{"ollama", "Ollama", "optional"},
-		{"apfel", "Apfel", "optional"},
-		{"faru", "Faru", "optional"},
+func listSkills(claudeDir string) []string {
+	entries, err := os.ReadDir(filepath.Join(claudeDir, "skills"))
+	if err != nil {
+		return nil
 	}
+	var skills []string
+	for _, e := range entries {
+		if e.IsDir() {
+			skills = append(skills, e.Name())
+		}
+	}
+	return skills
+}
+
+func probeCLIs() []cliEntry {
+	goos := runtime.GOOS
+	tools := []struct {
+		cmd, name, prio, macos, linux string
+	}{
+		{"gh", "GitHub CLI", "required", "brew install gh", "see cli.github.com"},
+		{"rtk", "RTK", "required", "brew install rtk", "curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh"},
+		{"curl.md", "curl.md", "required", "npm install -g curl.md", "npm install -g curl.md"},
+		{"notesmd-cli", "NotesMD CLI", "required", "brew install yakitrak/yakitrak/notesmd-cli", "go install github.com/yakitrak/notesmd-cli@latest"},
+		{"pandoc", "Pandoc", "required", "brew install pandoc", "apt install pandoc"},
+		{"shot-scraper", "Shot Scraper", "required", "pip install shot-scraper", "pip install shot-scraper"},
+		{"mb", "mini-browser", "required", "npm install -g @runablehq/mini-browser", "npm install -g @runablehq/mini-browser"},
+		{"vercel", "Vercel CLI", "recommended", "npm install -g vercel", "npm install -g vercel"},
+		{"neonctl", "Neon CLI", "recommended", "npm install -g neonctl", "npm install -g neonctl"},
+		{"defuddle", "Defuddle", "recommended", "npm install -g defuddle", "npm install -g defuddle"},
+		{"obscura", "Obscura", "recommended", "", ""},
+		{"ollama", "Ollama", "optional", "brew install ollama", "curl -fsSL https://ollama.ai/install.sh | sh"},
+		{"apfel", "Apfel", "optional", "", ""},
+		{"faru", "Faru", "optional", "npm install -g github:fluado/faru", "npm install -g github:fluado/faru"},
+	}
+
 	var result []cliEntry
 	for _, t := range tools {
+		installCmd := t.macos
+		if goos == "linux" {
+			installCmd = t.linux
+		}
+
 		path, err := exec.LookPath(t.cmd)
 		e := cliEntry{
-			Name:      t.name,
-			Cmd:       t.cmd,
-			Priority:  t.prio,
-			Installed: err == nil,
+			Name:       t.name,
+			Cmd:        t.cmd,
+			Priority:   t.prio,
+			Installed:  err == nil,
+			InstallCmd: installCmd,
 		}
 		if err == nil {
 			out, verr := exec.Command(path, "--version").Output()
@@ -530,6 +672,17 @@ func probeCLIs() []cliEntry {
 	return result
 }
 
+// missingCLIs returns only the uninstalled entries, preserving order.
+func missingCLIs(clis []cliEntry) []cliEntry {
+	var out []cliEntry
+	for _, c := range clis {
+		if !c.Installed {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 func claudeDirPath() string {
@@ -544,7 +697,6 @@ func sortedKeys(m map[string]bool, enabled bool) []string {
 			keys = append(keys, k)
 		}
 	}
-	// simple sort
 	for i := 0; i < len(keys); i++ {
 		for j := i + 1; j < len(keys); j++ {
 			if keys[i] > keys[j] {
