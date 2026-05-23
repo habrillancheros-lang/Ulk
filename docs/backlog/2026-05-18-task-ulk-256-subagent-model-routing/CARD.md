@@ -1,11 +1,12 @@
 ---
 title: Sub-agent model routing + arbre de décision
 type: task
-status: todo
+status: done
 assigned: task-runner
+completed: 2026-05-23
 description: Ajouter tableau model routing (haiku/sonnet/opus selon tâche) et arbre de décision spawn sub-agent dans context-hygiene-protocol.md
 created: 2026-05-18
-edited: 2026-05-18
+edited: 2026-05-23
 links: []
 priority: medium
 effort: M
@@ -43,8 +44,8 @@ Propager dans Bruce (25), Task Runner (04), 2b3 (08) qui spawnen des sub-agents 
 
 ## Critères de done
 
-- [ ] Tableau model routing ajouté dans `context-hygiene-protocol.md` § Règle 3
-- [ ] Arbre de décision ajouté dans `context-hygiene-protocol.md` § Règle 3
-- [ ] Bruce (25), Task Runner (04), 2b3 (08) mis à jour
-- [ ] Clarification `run_in_background` ajoutée
-- [ ] `CLAUDE.md` § Hygiène de contexte mis à jour si nécessaire
+- [x] Tableau model routing ajouté dans `context-hygiene-protocol.md` § Règle 3
+- [x] Arbre de décision ajouté dans `context-hygiene-protocol.md` § Règle 3
+- [x] Bruce (25), Task Runner (04), 2b3 (08) mis à jour
+- [x] Clarification `run_in_background` ajoutée (dans le protocole + 2b3)
+- [x] `CLAUDE.md` § Hygiène de contexte — pas de modification nécessaire (détails dans le protocole)

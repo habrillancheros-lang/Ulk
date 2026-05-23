@@ -504,6 +504,18 @@ Prompt: "Read [agents/<fichier>.md] then follow its instructions.
 > Toujours injecter le `CONTEXTE PROJET:` pour éviter les re-scans (-3 à -10K tokens/agent).
 > Répertoire complet : `agents/registry.md` · Spec frontmatter : `_shared/discovery-protocol.md`
 
+### Model routing des sous-agents
+
+Par défaut `subagent_type: "general-purpose"` utilise Sonnet. Adapter selon la tâche :
+
+| Type de tâche | Modèle | Usage |
+|---|---|---|
+| Collecte, inventaire, grep, listing | `model: haiku` | godspeed, tools-checker, gandalf |
+| Analyse, synthèse, audit ciblé | `model: sonnet` | 2b3, shuri, robocop, audits |
+| Orchestration complexe, spec ouverte | `model: opus` | tony, strange, blackemperor |
+
+Règle : si le sous-agent n'a besoin d'aucun jugement (lire + compiler) → Haiku. Jugement borné → Sonnet. Jugement ouvert → Opus.
+
 ### Agents clés par rôle
 
 | Rôle | Fichier | Mode(s) |

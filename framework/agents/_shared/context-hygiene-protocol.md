@@ -113,6 +113,40 @@ Prompt sub-agent :
 
 > Voir `_shared/context-protocol.md` pour le bloc CONTEXTE PROJET et `claude-code-mastery.md` §7 pour le pattern subagents.
 
+### Model routing des sub-agents
+
+Par défaut, `subagent_type: "general-purpose"` utilise Sonnet. Choisir le modèle selon la tâche :
+
+| Type de tâche | Modèle | Ratio coût vs Opus |
+|---|---|---|
+| Collecte mécanique, grep, inventaire, listing | `model: haiku` | ~10× moins cher |
+| Analyse ciblée, synthèse, décision de routine | `model: sonnet` | ~3× moins cher |
+| Orchestration complexe, arbitrage, spec critique | `model: opus` | référence |
+
+Règle de sélection rapide :
+- **Haiku** si le sub-agent n'a besoin d'aucun jugement (juste lire et compiler des infos)
+- **Sonnet** si le sub-agent doit analyser ou recommander dans un périmètre borné
+- **Opus** uniquement si le sub-agent doit lui-même orchestrer ou arbitrer un problème ouvert
+
+### Arbre de décision — Quand spawner un sub-agent ?
+
+```
+La tâche produit-elle une sortie volumineuse non nécessaire dans le contexte principal ?
+  → OUI : sub-agent (protège le contexte principal)
+
+La tâche est-elle triviale ET courte (< 3 étapes, output < 200 tokens) ?
+  → OUI : rester dans l'agent principal
+
+Y a-t-il plusieurs tâches indépendantes réalisables en parallèle ?
+  → OUI : sub-agents multiples lancés simultanément (Task tool × N)
+
+La tâche nécessite-t-elle un rôle ou un corpus spécialisé (audit a11y, sécurité, UX…) ?
+  → OUI : sub-agent dédié avec prompt ciblé + modèle adapté
+  → NON : agent principal
+```
+
+**Clarification `run_in_background`** : `run_in_background: true` signifie que l'agent principal n'attend pas la réponse immédiatement — ce n'est **pas** de la parallélisation. La parallélisation réelle s'obtient en lançant plusieurs `Task tool` dans le même message (ils s'exécutent simultanément). `run_in_background` est utile pour les tâches dont le résultat n'est pas nécessaire avant de continuer (ex : un checkpoint non-bloquant).
+
 ---
 
 ## Règle 4 — `/compact` proactif à 50-60%
@@ -203,7 +237,7 @@ Les skills doivent aussi respecter ce protocole :
 |-------|---------|--------|
 | 1. `/rewind` | Claude dérive | Reculer + reformuler (pas corriger) |
 | 2. `/clear` | Changement de tâche | Nouvelle session après checklist persist |
-| 3. Sub-agents | Exploration lourde | Déléguer dès le départ |
+| 3. Sub-agents | Exploration lourde | Déléguer dès le départ · choisir le modèle (haiku/sonnet/opus) |
 | 4. `/compact` proactif | Contexte > 50% | Compacter avec instruction explicite |
 | 5. Lock the prefix | Démarrage de session | Geler outils + modèle — ne pas changer mid-session |
 

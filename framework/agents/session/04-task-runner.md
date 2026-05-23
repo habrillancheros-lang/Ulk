@@ -178,6 +178,14 @@ Selon la complexité de la tâche :
 | XS / S (< 2h) | Implémentation directe (phases 2.1-2.3) |
 | M / L / XL (> 2h) | Déléguer au plugin `/feature-dev` (workflow 7 phases) |
 
+**Model routing pour les sous-agents** (quand `/feature-dev` n'est pas disponible et qu'on spawne directement) :
+
+| Tâche déléguée | Modèle |
+|---|---|
+| Exploration codebase, grep, inventaire fichiers | `model: haiku` |
+| Analyse de code, synthèse, décision d'archi bornée | `model: sonnet` |
+| Conception ouverte, spec complexe | `model: opus` |
+
 **Pour les tâches M/L/XL** : invoquer `/feature-dev` avec la description de la tâche comme argument.
 
 ```
