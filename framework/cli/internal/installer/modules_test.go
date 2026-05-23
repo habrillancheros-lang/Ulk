@@ -48,7 +48,7 @@ func TestDefaultModules(t *testing.T) {
 		t.Errorf("DefaultModules len: got %d, want %d", len(defaults), len(All))
 	}
 	// modules enabled by default (faru added 2026-05-18 — default doc mode)
-	for _, key := range []string{"figma-skills", "swift-skills", "flutter-skills", "context-audit", "obsidian-skills", "symbols", "architecture-diagram", "rtk-hook", "curl-md", "shot-scraper", "faru"} {
+	for _, key := range []string{"figma-skills", "swift-skills", "flutter-skills", "context-audit", "obsidian-skills", "symbols", "architecture-diagram", "rtk-hook", "curl-md", "shot-scraper", "faru", "update-check"} {
 		if !defaults[key] {
 			t.Errorf("%s should be enabled by default", key)
 		}

@@ -131,7 +131,7 @@ Skill `/context-mode` (installée avec `--with-context-mode`) : `query <id>` · 
 
 À la **première invocation de Bruce dans la journée**, vérification **propose-only** des mises à jour disponibles : binaire ulk (`ulk self-update --check`) · agents + skills bundlées (`ulk update --check`) · skills externes (`ulk skills update --dry-run`) · CLIs `required` manquantes (probe `command -v` → `ulk install-deps --recommended`). Le check est fait en **pur shell** (`framework/tools/hooks/update-check.sh`, **0 token Claude**), gated **1×/jour calendaire** via `.claude/state/ulk-update-check.json`. Bruce affiche le résumé et **propose** les commandes — rien n'est jamais appliqué sans accord. Silencieux quand tout est à jour ou si `ulk`/le script sont absents.
 
-Activation : `./install.sh --with-update-check` (copie le script dans `~/.claude/hooks/`). Sans le flag, Bruce dégrade en fallback inline best-effort. Subcommands : `update-check.sh tick|force|status|reset`. Protocole : `framework/agents/_shared/update-check-protocol.md`.
+**Activé par défaut** (`./install.sh` copie le script dans `~/.claude/hooks/`) — opt-out : `--without-update-check`. Sans le script, Bruce dégrade en fallback inline best-effort. Subcommands : `update-check.sh tick|force|status|reset`. Protocole : `framework/agents/_shared/update-check-protocol.md`.
 
 ## Memory
 

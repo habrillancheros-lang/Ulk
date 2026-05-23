@@ -96,7 +96,7 @@ var All = []Installable{
 		injectStatusLine: true,
 	},
 	&ConfigModule{
-		base: base{key: "update-check", flag: "--with-update-check", label: "update-check", description: "vérification quotidienne propose-only des mises à jour (CLIs · skills · binaire ulk) — pilotée par Bruce (25) Phase 0.6 ; voir _shared/update-check-protocol.md", category: "hooks",
+		base: base{key: "update-check", flag: "--with-update-check", label: "update-check", description: "vérification quotidienne propose-only des mises à jour (CLIs · skills · binaire ulk) — pilotée par Bruce (25) Phase 0.6 ; voir _shared/update-check-protocol.md", enabledByDefault: true, category: "hooks",
 			pedagogy: Pedagogy{
 				Why:     "Script gated 1×/jour qui détecte les mises à jour disponibles (binaire ulk, skills, CLIs manquantes) en pur shell.",
 				Unlocks: "Bruce (25) Phase 0.6 : propose les mises à jour quotidiennes, sans les appliquer.",

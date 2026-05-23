@@ -55,6 +55,7 @@ Variable : `ULK_UPDATE_CHECK_TIMEOUT` (défaut `12` s) — plafond des appels r�
 
 ## Installation
 
-`./install.sh --with-update-check` copie le script dans `~/.claude/hooks/`.
+**Activé par défaut** — `./install.sh` copie le script dans `~/.claude/hooks/`.
+Opt-out : `./install.sh --without-update-check`.
 Si le script n'est pas installé, Bruce dégrade en fallback inline best-effort
 (`ulk self-update --check` + `ulk update --check`) sans gating persistant.
