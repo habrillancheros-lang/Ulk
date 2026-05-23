@@ -144,3 +144,24 @@ jobs:
             Merging deploys the updated appcast to https://ulk.regrets.app/appcast.xml.
           commit-message: "chore(site): publish appcast for Ulk.app ${{ steps.version.outputs.version }}"
           add-paths: site/public/appcast.xml
+
+      - name: Update Homebrew Cask in izo/homebrew-tap
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          [ -n "$HOMEBREW_TAP_TOKEN" ] || { echo "ℹ️  HOMEBREW_TAP_TOKEN not set — skipping Cask update"; exit 0; }
+          DMG="apps/macos/Ulk/build/Ulk-${VERSION}.dmg"
+          SHA256=$(shasum -a 256 "$DMG" | awk '{print $1}')
+          git clone "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/izo/homebrew-tap.git" /tmp/homebrew-tap
+          CASK=/tmp/homebrew-tap/Casks/ulk-app.rb
+          cp apps/macos/Ulk/scripts/homebrew-cask-ulk-app.rb "$CASK"
+          sed -i '' "s/PLACEHOLDER_VERSION/${VERSION}/" "$CASK"
+          sed -i '' "s/PLACEHOLDER_SHA256/${SHA256}/" "$CASK"
+          cd /tmp/homebrew-tap
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Casks/ulk-app.rb
+          git diff --cached --quiet || git commit -m "chore: bump ulk-app to ${VERSION}"
+          git push origin main
+          echo "✅ Homebrew Cask updated — brew install --cask izo/tap/ulk-app"

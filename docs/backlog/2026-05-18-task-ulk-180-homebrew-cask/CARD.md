@@ -1,7 +1,8 @@
 ---
 title: Homebrew Cask izo/tap/ulk-app
 type: task
-status: todo
+status: done
+completed: 2026-05-23
 assigned: task-runner
 description: Formule Cask Homebrew pour l'app macOS ulk — brew install --cask izo/tap/ulk-app, signing Developer ID + notarisation
 created: 2026-05-18

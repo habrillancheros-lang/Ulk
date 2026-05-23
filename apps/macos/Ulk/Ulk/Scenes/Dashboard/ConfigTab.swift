@@ -8,6 +8,7 @@ struct ConfigTab: View {
     enum Section: String, CaseIterable, Identifiable {
         case settings = "Settings"
         case activity = "Activity"
+        case actions  = "Actions"
         var id: String { rawValue }
     }
 
@@ -25,6 +26,7 @@ struct ConfigTab: View {
             switch section {
             case .settings: SettingsSubsection()
             case .activity: ActivitySubsection()
+            case .actions:  ActionsSubsection()
             }
         }
     }
@@ -184,6 +186,156 @@ private struct ActivitySubsection: View {
         case "Write": .blue
         case "Edit":  .purple
         default:      .gray
+        }
+    }
+}
+
+// MARK: - Actions (Update CLI · Uninstall)
+
+private enum StreamTaskResult { case success, failure(String) }
+
+private struct ActionsSubsection: View {
+    @EnvironmentObject var systemState: SystemState
+    @State private var activeTask: ActiveTask?
+    @State private var logLines: [String] = []
+    @State private var running = false
+    @State private var result: StreamTaskResult?
+    @State private var showUninstallConfirm = false
+
+    enum ActiveTask { case update, uninstall }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                updateGroup
+                uninstallGroup
+                if activeTask != nil {
+                    StreamLogView(lines: logLines, running: running, result: result)
+                }
+            }
+            .padding(20)
+        }
+        .confirmationDialog(
+            "Uninstall ulk?",
+            isPresented: $showUninstallConfirm,
+            titleVisibility: .visible
+        ) {
+            Button("Uninstall", role: .destructive) { run(.uninstall) }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This removes all agents, skills, hooks and config from ~/.claude/. This cannot be undone.")
+        }
+    }
+
+    private var updateGroup: some View {
+        GroupBox {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Update ulk CLI", systemImage: "arrow.down.circle")
+                    .font(.headline)
+                Text("Runs `ulk self-update` to install the latest Go binary. Separate from app updates, which are managed by Sparkle in the sidebar.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                Button("Update CLI now") { run(.update) }
+                    .disabled(running)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(4)
+        }
+    }
+
+    private var uninstallGroup: some View {
+        GroupBox {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Uninstall ulk", systemImage: "trash")
+                    .font(.headline)
+                    .foregroundStyle(.red)
+                Text("Removes all agents, skills, MCPs and hooks from `~/.claude/`. The ulk binary and this app are not removed.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                Button("Uninstall…") { showUninstallConfirm = true }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.red)
+                    .disabled(running)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(4)
+        }
+    }
+
+    private func run(_ task: ActiveTask) {
+        activeTask = task
+        logLines = []
+        running = true
+        result = nil
+        Task {
+            let stream: AsyncThrowingStream<String, Error>
+            switch task {
+            case .update:    stream = await UlkBridge.shared.selfUpdate()
+            case .uninstall: stream = await UlkBridge.shared.uninstall()
+            }
+            do {
+                for try await line in stream {
+                    await MainActor.run { logLines.append(line) }
+                }
+                await MainActor.run {
+                    running = false
+                    result = .success
+                    if task == .uninstall { Task { await systemState.reload() } }
+                }
+            } catch {
+                await MainActor.run {
+                    running = false
+                    result = .failure(error.localizedDescription)
+                }
+            }
+        }
+    }
+}
+
+private struct StreamLogView: View {
+    let lines: [String]
+    let running: Bool
+    let result: StreamTaskResult?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            statusRow
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        ForEach(Array(lines.enumerated()), id: \.offset) { idx, line in
+                            Text(line)
+                                .font(.system(.caption, design: .monospaced))
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.horizontal, 8).padding(.vertical, 1)
+                                .id(idx)
+                        }
+                    }
+                }
+                .frame(minHeight: 120, maxHeight: 240)
+                .background(Color.black.opacity(0.04))
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .onChange(of: lines.count) { _, count in
+                    withAnimation { proxy.scrollTo(count - 1, anchor: .bottom) }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var statusRow: some View {
+        if running {
+            HStack(spacing: 6) {
+                ProgressView().controlSize(.small)
+                Text("Running… (\(lines.count) lines)").foregroundStyle(.secondary)
+            }
+            .font(.callout)
+        } else if case .failure(let msg) = result {
+            Label(msg, systemImage: "xmark.octagon.fill")
+                .foregroundStyle(.red).font(.callout)
+        } else if result != nil {
+            Label("Completed", systemImage: "checkmark.seal.fill")
+                .foregroundStyle(.green).font(.callout)
         }
     }
 }

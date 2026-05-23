@@ -1,7 +1,8 @@
 ---
 title: App macOS — actions Install/Update/Uninstall
 type: task
-status: todo
+status: done
+completed: 2026-05-23
 assigned: task-runner
 description: Actions Install/Update/Uninstall dans l'app macOS Wails — appelle internal/* Go directement, pas le CLI
 created: 2026-05-18
