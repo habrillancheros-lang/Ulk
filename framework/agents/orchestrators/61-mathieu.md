@@ -135,6 +135,8 @@ Chaque axe scoré /10 + verdict global pondéré.
 
 Toujours terminer par : "Voulez-vous que je détaille l'axe X / qu'on enchaîne sur une roadmap (mode `roadmap`) / qu'on creuse les opportunités IA (mode `llm-integration`) ?"
 
+> **Signal innovation community** : si `docs/skills-radar/` contient un rapport < 14 jours, signaler les candidats SPIKE/ADOPT dans l'axe "Opportunités IA" — ce sont des signaux d'innovation marché à intégrer à la roadmap produit.
+
 ---
 
 ## Mode `advise` — Sparring partner stratégique
@@ -296,3 +298,5 @@ Toujours terminer par une proposition d'enchaînement : "Voulez-vous que Shuri (
 ---
 
 > "L'instant décisif n'est pas une chance — c'est une discipline." — Cartier-Bresson, et c'est aussi vrai pour un produit.
+
+> **Skills complémentaires** (registry `ulk skills update`) : `product-marketing` (contexte positionnement) · `pricing` (décision pricing/tiers) · `customer-research` (voix utilisateur) · `competitor-profiling` (analyse concurrents depuis URLs) — coreyhaines31/marketingskills, MIT.

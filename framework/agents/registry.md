@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**90 agents** — machine-readable: `agents/registry.json`
+**93 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -49,11 +49,12 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:agathe` | **opus**·xhigh | 🔍review, 🎭orchestrator | Design system guardian — reviews visual consistency, typography, palette, lay... |
 | `/ulk:alex` | sonnet | 🔍review | Audit and advise on music-tech projects — Laravel / AI / music APIs (Spotify,... |
 | `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité + greffe de modules entre projets. mode=audit (défa... |
-| `/ulk:astride` | sonnet | 💡define | Strategic coaching and organizational analysis — reads code as organizational... |
+| `/ulk:astride` | sonnet | 💡define | Audit organizational dynamics and human factors — reads code for bus factor, ... |
 | `/ulk:claude-md-optimizer [split|audit|optimize]` | sonnet | 🔍review | Audite et optimise le CLAUDE.md d'un projet. Trois modes — audit (scoring A-F... |
 | `/ulk:code-graph` | sonnet | 🔍review | Navigate AST monorepo via Code Review Graph MCP — reduces tokens 8× for targe... |
 | `/ulk:cutkiller` | sonnet | 🔍review | Audit cloud spend (Vercel / Neon / GitHub Actions) — identifies waste, calcul... |
 | `/ulk:ed209` | **opus**·xhigh | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |
+| `/ulk:feedback-loop` | sonnet | 🔍review | Detect recurring failure patterns across sessions — reverted commits, robocop... |
 | `/ulk:frodo` | **opus**·xhigh | 🔍review | Audit UX/UI across 5 generations (Boomers → Gen Alpha) — friction, cognitive ... |
 | `/ulk:harper` | **opus**·xhigh | 🔍review | Adversarial review — spawns ≥ 2 competing sub-agents to find flaws in code / ... |
 | `/ulk:killbill` | **opus**·xhigh | 🚀ship | Audit and kill cloud waste — Vercel / GitHub / Neon cost analysis + kill swit... |
@@ -62,6 +63,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:picsou` | sonnet | 📋plan | Estimate hosting costs and compare providers — Vercel / Netlify / Railway / F... |
 | `/ulk:sargeras` | **opus**·xhigh | 🔍review | Audit omniscient complet d'un projet. Auto-detecte le stack, la structure, le... |
 | `/ulk:seo-auditor` | sonnet | 🔍review | Audit SEO and GEO — technical (meta, sitemap, schema.org), on-page, Core Web ... |
+| `/ulk:skills-radar` | sonnet | 🔍review | Scan GitHub topics and community marketplaces for new Claude Code skills/plug... |
 | `/ulk:tools-checker` | haiku·low | 🔍review | Vérifie l'état des CLI et Skills ulk installés sur la machine. Lit tools/cli-... |
 | `/ulk:vision` | sonnet | 🔍review, 🔨build | Audit de code étendu : audit complet (architecture, qualité, sécurité, perfor... |
 
@@ -71,6 +73,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 |-------|--------|-------|---------|
 | `/ulk:2b3` | sonnet | 🚀ship | Use for session checkpoints — typecheck, lint, tests, doc update, security sc... |
 | `/ulk:context-audit` | sonnet | 🔍review | Audit Claude Code setup for token waste — MCP servers (~15-20K tokens each), ... |
+| `/ulk:doc-reset` | sonnet | 🔍review | Audit and repair project documentation — checks spec/backlog existence and fo... |
 | `/ulk:gandalf` | haiku·low | 🔍review | Monitor context usage and enforce session hygiene — warns at 50% / blocks at ... |
 | `/ulk:godspeed` | haiku·low | 🔍review | Diagnostic sub-agent — scans project, detects stack, classifies state (NEW/PL... |
 | `/ulk:jean-claude` | sonnet | 🔍review | Triage and respond to GitHub Issues / Linear tickets from Claude Code — 4-ste... |
@@ -122,7 +125,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:ci-guard` | sonnet | ✅verify | Auto-fix CI failures triggered by GitHub events — correlates failures with re... |
+| `/ulk:ci-guard` | sonnet | ✅verify | Auto-fix CI failures for GitHub Actions, CircleCI, Netlify, Vercel CI — corre... |
 | `/ulk:routine` | sonnet | 📋plan | Convert any ulk agent into a Claude Code cloud routine — cron / webhook confi... |
 
 ## Tests (test/)

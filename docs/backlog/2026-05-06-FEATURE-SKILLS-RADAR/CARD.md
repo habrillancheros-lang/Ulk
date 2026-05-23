@@ -1,8 +1,9 @@
 ---
 title: Skills-radar — agent veille marketplaces & innovations community
 type: feature
-status: backlog
+status: done
 priority: P3
+completed: 2026-05-23
 assigned: Mathieu Drouet
 created: 2026-05-06
 edited: 2026-05-06

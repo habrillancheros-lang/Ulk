@@ -2,7 +2,7 @@
   "generated": "2026-05-23",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 90,
+  "count": 93,
   "agents": [
     {
       "name": "blackemperor",
@@ -550,11 +550,12 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "define",
-      "description": "Strategic coaching and organizational analysis — reads code as organizational text (Palo Alto systemic approach), RSE, gender lens, social dialogue, governance. Use for 'strategic audit' / 'organizational review' / 'astride'. Not for technical code audit (sargeras).",
+      "description": "Audit organizational dynamics and human factors — reads code for bus factor, governance gaps, gender lens, user exclusion, UX friction, churn signals, team misalignment (Palo Alto systemic approach, RSE, social dialogue). Use for 'strategic audit' / 'organizational review' / 'human audit' / 'user frustration' / 'astride'. Not for technical audit (sargeras) or code quality (vision).",
       "tools": [
         "Read",
         "Glob",
         "Grep",
+        "Task",
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:astride or \"astride\"",
@@ -688,6 +689,36 @@
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
       "effort": "xhigh"
+    },
+    {
+      "name": "feedback-loop",
+      "file": "agents/audit/69-feedback-loop.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Detect recurring failure patterns across sessions — reverted commits, robocop-after-agent signals, edit loops — and propose targeted patches on agent prompts. Use for 'agent failure analysis' / 'improve agents' / 'feedback loop' / 'why does X keep failing'. Not for single-session debugging (gandalf) or code errors (robocop).",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:feedback-loop or \"feedback loop\" or \"improve agents\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "frodo",
@@ -946,6 +977,32 @@
       "effort": null
     },
     {
+      "name": "skills-radar",
+      "file": "agents/audit/70-skills-radar.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Scan GitHub topics and community marketplaces for new Claude Code skills/plugins. Use for 'skills radar' / 'community skills veille' / 'weekly skills scan' / 'ulk skills refresh'. Produces scored weekly report in docs/skills-radar/. Not for installing skills (ulk skills update) or auditing installed skills (tools-checker).",
+      "tools": [
+        "Bash",
+        "Read",
+        "Glob"
+      ],
+      "invocation": "/ulk:skills-radar or \"skills radar\" or \"veille skills\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": null
+    },
+    {
       "name": "tools-checker",
       "file": "agents/audit/43-tools-checker.md",
       "category": "audit",
@@ -1049,6 +1106,34 @@
         "AskUserQuestionTool"
       ],
       "invocation": "/ulk:context-audit or \"context audit\" or \"audit contexte\" or \"audit setup claude\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": null
+    },
+    {
+      "name": "doc-reset",
+      "file": "agents/session/68-doc-reset.md",
+      "category": "session",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Audit and repair project documentation — checks spec/backlog existence and format, todo.md Kanban validity, CLAUDE.md required sections, detects dead links and missing file references, applies minimal fixes with --fix. Use for 'doc drift' / 'doc inconsistency' / 'dead links' / 'doc-reset' / 'documentation broken'. Not for full reverse documentation (strange) or spec generation (shuri).",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Edit"
+      ],
+      "invocation": "/ulk:doc-reset or \"doc-reset\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1857,7 +1942,7 @@
       "category": "routines",
       "model": "sonnet",
       "phase": "verify",
-      "description": "Auto-fix CI failures triggered by GitHub events — correlates failures with recent commits, diagnoses root cause, proposes fix + draft PR. Use for 'fix CI' / 'ci-guard'. Runs as cloud routine or direct invocation.",
+      "description": "Auto-fix CI failures for GitHub Actions, CircleCI, Netlify, Vercel CI — correlates failures with recent commits, diagnoses root cause, proposes fix + draft PR, alerts Sentinel on failure. Use for 'fix CI' / 'ci-guard' / 'CI failure'. Not for local build errors (robocop).",
       "tools": [
         "Read",
         "Grep",
