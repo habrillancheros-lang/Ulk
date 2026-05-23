@@ -160,12 +160,14 @@ type actionDoneMsg struct{ err error }
 type Model struct {
 	tab       tabID
 	snap      *Snapshot
+	cache     updateCache
 	loading   bool
 	err       string
 	width     int
 	height    int
 	cursor    int // selected row within current tab
 	confirm   *confirmState
+	noCheck   bool // --no-update-check flag
 	claudeDir string
 }
 
@@ -174,11 +176,22 @@ func New() Model {
 		tab:       tabOverview,
 		loading:   true,
 		claudeDir: claudeDirPath(),
+		cache:     loadCache(),
 	}
 }
 
+func NewWithOptions(noCheck bool) Model {
+	m := New()
+	m.noCheck = noCheck
+	return m
+}
+
 func (m Model) Init() tea.Cmd {
-	return loadSnapshot(m.claudeDir)
+	// version unknown at start — update check will re-run after snapshotMsg
+	return tea.Batch(
+		loadSnapshot(m.claudeDir),
+		checkUpdatesCmd("", m.noCheck),
+	)
 }
 
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
@@ -198,6 +211,11 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.loading = false
 		m.snap = &msg.snap
 		m.cursor = 0
+		// re-run update check now that we know the current version
+		return m, checkUpdatesCmd(m.snap.Status.Version, m.noCheck)
+
+	case updatesCheckedMsg:
+		m.cache = msg.cache
 
 	case actionDoneMsg:
 		m.loading = true
@@ -352,11 +370,11 @@ func (m Model) renderContent() string {
 	}
 	switch m.tab {
 	case tabOverview:
-		return renderOverview(m.snap)
+		return renderOverview(m.snap, m.cache)
 	case tabModules:
 		return renderModules(m.snap)
 	case tabCLIs:
-		return renderCLIs(m.snap, m.cursor)
+		return renderCLIs(m.snap, m.cursor, m.cache)
 	case tabMCPs:
 		return renderMCPs(m.snap)
 	case tabSkills:
@@ -384,8 +402,15 @@ func (m Model) renderHelp() string {
 
 // ── Tab renderers ─────────────────────────────────────────────────────────────
 
-func renderOverview(snap *Snapshot) string {
+var styleUpdateBadge = lipgloss.NewStyle().Foreground(cPeach).Bold(true)
+
+func renderOverview(snap *Snapshot, cache updateCache) string {
 	var b strings.Builder
+
+	versionLabel := snap.Status.Version
+	if u := cache.Ulk; u != nil && u.HasUpdate {
+		versionLabel += styleUpdateBadge.Render(fmt.Sprintf(" ↑ %s", u.Latest))
+	}
 
 	cards := []struct {
 		label string
@@ -395,7 +420,7 @@ func renderOverview(snap *Snapshot) string {
 		{"Agents", fmt.Sprintf("%d", snap.Status.Agents), cBlue},
 		{"Skills", fmt.Sprintf("%d", snap.Status.Skills), cMauve},
 		{"Commands", fmt.Sprintf("%d", snap.Status.Commands), cTeal},
-		{"Version", snap.Status.Version, cGreen},
+		{"Version", versionLabel, cGreen},
 	}
 
 	var cardRow []string
@@ -468,7 +493,7 @@ func renderModules(snap *Snapshot) string {
 	return b.String()
 }
 
-func renderCLIs(snap *Snapshot, cursor int) string {
+func renderCLIs(snap *Snapshot, cursor int, cache updateCache) string {
 	var b strings.Builder
 	b.WriteString(styleTitle.Render("  CLIs  (i = install missing)"))
 	b.WriteString("\n")
@@ -487,24 +512,31 @@ func renderCLIs(snap *Snapshot, cursor int) string {
 		}
 		b.WriteString(styleMuted.Render(fmt.Sprintf("  — %s\n", prio)))
 		for _, c := range items {
-			icon := styleOK.Render("✓")
-			ver := styleMuted.Render(c.Version)
 			if !c.Installed {
-				// show cursor on missing CLIs
 				prefix := "  "
 				if missingIdx < len(missing) && missing[missingIdx].Cmd == c.Cmd {
 					if missingIdx == cursor {
-						prefix = styleCursor.Render(">")
-						prefix += " "
+						prefix = styleCursor.Render(">") + " "
 					}
 					missingIdx++
 				}
-				icon = styleFail.Render("✗")
-				ver = styleMuted.Render("not found")
-				b.WriteString(fmt.Sprintf("%s%s  %s  %s\n", prefix, icon, styleKey.Render(c.Cmd), ver))
+				b.WriteString(fmt.Sprintf("%s%s  %s  %s\n",
+					prefix, styleFail.Render("✗"),
+					styleKey.Render(c.Cmd), styleMuted.Render("not found"),
+				))
 				continue
 			}
-			b.WriteString(fmt.Sprintf("  %s  %s  %s\n", icon, styleKey.Render(c.Cmd), ver))
+			// update badge
+			updateCol := ""
+			if u := cache.CLIs[c.Cmd]; u != nil && u.HasUpdate {
+				updateCol = styleUpdateBadge.Render(fmt.Sprintf(" ↑ %s", u.Latest))
+			}
+			b.WriteString(fmt.Sprintf("  %s  %s  %s%s\n",
+				styleOK.Render("✓"),
+				styleKey.Render(c.Cmd),
+				styleMuted.Render(c.Version),
+				updateCol,
+			))
 		}
 		b.WriteString("\n")
 	}
