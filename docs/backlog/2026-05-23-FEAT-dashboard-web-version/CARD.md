@@ -1,7 +1,8 @@
 ---
 title: "ulk dashboard — Version web (serve local vs export statique vs cloud)"
 type: feature
-status: todo
+status: done
+completed: 2026-05-23
 priority: P1
 assigned: izo
 created: 2026-05-23

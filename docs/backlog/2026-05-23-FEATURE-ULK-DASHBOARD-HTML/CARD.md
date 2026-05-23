@@ -1,7 +1,8 @@
 ---
 title: ulk dashboard --html — Export rapport statique HTML
 type: feature
-status: todo
+status: done
+completed: 2026-05-23
 priority: P2
 assigned: izo
 created: 2026-05-23

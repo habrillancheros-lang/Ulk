@@ -1,0 +1,337 @@
+package dashboard
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"os"
+	"os/exec"
+	"os/signal"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"sync"
+	"syscall"
+	"time"
+
+	"github.com/fsnotify/fsnotify"
+)
+
+// ── SSE broadcaster ───────────────────────────────────────────────────────────
+
+type broadcaster struct {
+	mu      sync.Mutex
+	clients map[chan struct{}]struct{}
+}
+
+func (b *broadcaster) subscribe() chan struct{} {
+	ch := make(chan struct{}, 1)
+	b.mu.Lock()
+	b.clients[ch] = struct{}{}
+	b.mu.Unlock()
+	return ch
+}
+
+func (b *broadcaster) unsubscribe(ch chan struct{}) {
+	b.mu.Lock()
+	delete(b.clients, ch)
+	b.mu.Unlock()
+}
+
+func (b *broadcaster) broadcast() {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	for ch := range b.clients {
+		select {
+		case ch <- struct{}{}:
+		default:
+		}
+	}
+}
+
+// ── Action whitelist ──────────────────────────────────────────────────────────
+
+var allowedActions = map[string]bool{
+	"toggle_module": true,
+	"install_cli":   true,
+	"delete_skill":  true,
+	"update_ulk":    true,
+}
+
+type actionRequest struct {
+	Action string `json:"action"`
+	Target string `json:"target,omitempty"`
+}
+
+// ── File watcher ──────────────────────────────────────────────────────────────
+
+func startWatcher(claudeDir string, b *broadcaster) {
+	watcher, err := fsnotify.NewWatcher()
+	if err != nil {
+		return
+	}
+
+	skillsDir := filepath.Join(claudeDir, "skills")
+	mcpJSON := filepath.Join(claudeDir, "mcp.json")
+
+	_ = watcher.Add(skillsDir)
+	_ = watcher.Add(mcpJSON)
+
+	go func() {
+		defer watcher.Close()
+		debounce := time.NewTimer(0)
+		<-debounce.C // drain initial fire
+
+		for {
+			select {
+			case _, ok := <-watcher.Events:
+				if !ok {
+					return
+				}
+				debounce.Reset(300 * time.Millisecond)
+			case <-debounce.C:
+				b.broadcast()
+			case _, ok := <-watcher.Errors:
+				if !ok {
+					return
+				}
+			}
+		}
+	}()
+}
+
+// ── ServeLocal ────────────────────────────────────────────────────────────────
+
+func ServeLocal(port int, noOpen bool) error {
+	home, _ := os.UserHomeDir()
+	claudeDir := filepath.Join(home, ".claude")
+
+	b := &broadcaster{clients: make(map[chan struct{}]struct{})}
+	startWatcher(claudeDir, b)
+
+	mux := http.NewServeMux()
+
+	// GET / — dashboard HTML with embedded SSE client
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/" {
+			http.NotFound(w, r)
+			return
+		}
+		snap, _ := collectSnapshot()
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		html, err := renderServeHTML(snap, port)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		_, _ = w.Write([]byte(html))
+	})
+
+	// GET /api/snapshot — JSON snapshot
+	mux.HandleFunc("/api/snapshot", func(w http.ResponseWriter, r *http.Request) {
+		snap, err := collectSnapshot()
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(snap)
+	})
+
+	// GET /api/stream — SSE
+	mux.HandleFunc("/api/stream", func(w http.ResponseWriter, r *http.Request) {
+		flusher, ok := w.(http.Flusher)
+		if !ok {
+			http.Error(w, "streaming unsupported", 500)
+			return
+		}
+
+		w.Header().Set("Content-Type", "text/event-stream")
+		w.Header().Set("Cache-Control", "no-cache")
+		w.Header().Set("X-Accel-Buffering", "no")
+		w.Header().Set("Connection", "keep-alive")
+
+		ch := b.subscribe()
+		defer b.unsubscribe(ch)
+
+		_, _ = fmt.Fprintf(w, "data: connected\n\n")
+		flusher.Flush()
+
+		for {
+			select {
+			case <-r.Context().Done():
+				return
+			case <-ch:
+				_, _ = fmt.Fprintf(w, "data: updated\n\n")
+				flusher.Flush()
+			}
+		}
+	})
+
+	// POST /api/action — whitelisted actions only
+	mux.HandleFunc("/api/action", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			http.Error(w, "method not allowed", 405)
+			return
+		}
+
+		var req actionRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			http.Error(w, "invalid JSON", 400)
+			return
+		}
+
+		if !allowedActions[req.Action] {
+			http.Error(w, "action not allowed", 403)
+			return
+		}
+
+		go func() {
+			executeAction(req.Action, req.Target, claudeDir)
+			b.broadcast()
+		}()
+
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"ok":true}`))
+	})
+
+	addr := fmt.Sprintf("127.0.0.1:%d", port)
+	srv := &http.Server{
+		Addr:         addr,
+		Handler:      mux,
+		ReadTimeout:  5 * time.Second,
+		WriteTimeout: 0, // SSE connections are long-lived
+		IdleTimeout:  60 * time.Second,
+	}
+
+	url := fmt.Sprintf("http://localhost:%d", port)
+	fmt.Printf("ulk dashboard · %s · Ctrl+C to stop\n", url)
+
+	if !noOpen {
+		go func() {
+			time.Sleep(200 * time.Millisecond)
+			openURL(url)
+		}()
+	}
+
+	// Graceful shutdown on Ctrl+C
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	go func() {
+		<-ctx.Done()
+		shutCtx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		defer cancel()
+		_ = srv.Shutdown(shutCtx)
+	}()
+
+	if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		return err
+	}
+	return nil
+}
+
+// ── Actions ───────────────────────────────────────────────────────────────────
+
+func executeAction(action, target, claudeDir string) {
+	switch action {
+	case "delete_skill":
+		if target == "" || strings.Contains(target, "..") {
+			return
+		}
+		skillPath := filepath.Join(claudeDir, "skills", target)
+		// Verify path is inside skills dir before removing
+		if !strings.HasPrefix(skillPath, filepath.Join(claudeDir, "skills")) {
+			return
+		}
+		_ = os.RemoveAll(skillPath)
+
+	case "install_cli":
+		// target is the CLI name; look up install command from registry
+		installCmd := lookupInstallCmd(target)
+		if installCmd == "" {
+			return
+		}
+		cmd := exec.Command("sh", "-c", installCmd)
+		cmd.Stdout = os.Stdout
+		cmd.Stderr = os.Stderr
+		_ = cmd.Run()
+
+	case "update_ulk":
+		cmd := exec.Command("sh", "-c", "brew upgrade ulk 2>/dev/null || ulk update 2>/dev/null")
+		_ = cmd.Run()
+
+	case "toggle_module":
+		// target is the module name — delegate to ulk CLI
+		if target == "" || strings.Contains(target, "..") || strings.ContainsAny(target, ";|&$`") {
+			return
+		}
+		cmd := exec.Command("ulk", "module", "toggle", target)
+		_ = cmd.Run()
+	}
+}
+
+func lookupInstallCmd(cliName string) string {
+	// Minimal fallback registry — matches cliEntry.InstallCmd from snapshot
+	installCmds := map[string]string{
+		"gh":           "brew install gh",
+		"rtk":          "brew install rtk",
+		"pandoc":       "brew install pandoc",
+		"shot-scraper": "pip install shot-scraper && shot-scraper install",
+		"faru":         "npm install -g github:fluado/faru",
+		"notesmd-cli":  "brew tap yakitrak/yakitrak && brew install yakitrak/yakitrak/notesmd-cli",
+		"curl.md":      "npm install -g curl.md",
+		"mb":           "npm install -g @runablehq/mini-browser",
+		"defuddle":     "npm install -g defuddle",
+	}
+	return installCmds[cliName]
+}
+
+func openURL(url string) {
+	var cmd *exec.Cmd
+	switch runtime.GOOS {
+	case "darwin":
+		cmd = exec.Command("open", url)
+	case "linux":
+		cmd = exec.Command("xdg-open", url)
+	default:
+		cmd = exec.Command("cmd", "/c", "start", url)
+	}
+	_ = cmd.Run()
+}
+
+// ── renderServeHTML ───────────────────────────────────────────────────────────
+
+func renderServeHTML(snap *Snapshot, port int) (string, error) {
+	// Re-use html.go's static render then inject SSE client script
+	static, err := renderHTML(snap)
+	if err != nil {
+		return "", err
+	}
+
+	sseScript := fmt.Sprintf(`
+<script>
+(function() {
+  const port = %d;
+  const es = new EventSource('http://127.0.0.1:' + port + '/api/stream');
+  es.onmessage = function(e) {
+    if (e.data === 'updated') {
+      fetch('http://127.0.0.1:' + port + '/api/snapshot')
+        .then(r => r.json())
+        .then(snap => {
+          // Simple reload for now — a full reactive render would parse snap
+          window.location.reload();
+        });
+    }
+  };
+  es.onerror = function() {
+    console.warn('ulk dashboard: SSE connection lost, retrying...');
+  };
+})();
+</script>
+`, port)
+
+	// Inject before closing </body>
+	return strings.Replace(static, "</body>", sseScript+"</body>", 1), nil
+}

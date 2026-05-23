@@ -9,9 +9,11 @@ import (
 func init() {
 	dashboardCmd.Flags().Bool("html", false, "Generate a self-contained HTML report instead of launching the TUI")
 	dashboardCmd.Flags().String("output", "", "Output path for --html (default: ~/.ulk-reports/dashboard-<ts>.html)")
-	dashboardCmd.Flags().Bool("no-open", false, "With --html: generate but do not open in browser")
+	dashboardCmd.Flags().Bool("no-open", false, "With --html or --serve: do not open in browser")
 	dashboardCmd.Flags().Bool("no-update-check", false, "Skip network update checks (useful offline or in CI)")
 	dashboardCmd.Flags().Bool("force-update-check", false, "Ignore cache TTL and force re-check")
+	dashboardCmd.Flags().Bool("serve", false, "Start a local HTTP server with live reload")
+	dashboardCmd.Flags().Int("port", 7171, "Port for --serve (bound to 127.0.0.1 only)")
 	rootCmd.AddCommand(dashboardCmd)
 }
 
@@ -30,11 +32,17 @@ With --html: generate a self-contained HTML report and open it in the browser.`,
 
 func runDashboard(cmd *cobra.Command, _ []string) error {
 	htmlMode, _ := cmd.Flags().GetBool("html")
+	serveMode, _ := cmd.Flags().GetBool("serve")
+	noOpen, _ := cmd.Flags().GetBool("no-open")
 
 	if htmlMode {
 		output, _ := cmd.Flags().GetString("output")
-		noOpen, _ := cmd.Flags().GetBool("no-open")
 		return dashboard.GenerateHTML(output, !noOpen)
+	}
+
+	if serveMode {
+		port, _ := cmd.Flags().GetInt("port")
+		return dashboard.ServeLocal(port, noOpen)
 	}
 
 	noCheck, _ := cmd.Flags().GetBool("no-update-check")
