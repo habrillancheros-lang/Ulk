@@ -1,8 +1,9 @@
 ---
 title: Ajouter obscura au registry en statut WATCH
 type: task
-status: todo
+status: done
 assigned: task-runner
+completed: 2026-05-23
 description: Ajouter obscura (navigateur headless Rust, CDP-compatible) au cli-registry.json en statut WATCH — pas de flag install.sh ni CLAUDE.md
 created: 2026-05-18
 edited: 2026-05-18
@@ -48,6 +49,6 @@ Ajouter [`h4ckf0r0day/obscura`](https://github.com/h4ckf0r0day/obscura) (9 100�
 
 ## Critères de done
 
-- [ ] JSON ajouté dans `cli-registry.json` après `hyperbrowser`
-- [ ] Pas de flag install.sh
-- [ ] Pas de mention dans CLAUDE.md (statut WATCH pur)
+- [x] Déjà dans `cli-registry.json` lignes 2968-2994 — en `priority: required` (mieux que WATCH, adopté 2026-05-07)
+- [x] Flag `--with-obscura` dans install.sh (opt-in)
+- [-] CLAUDE.md mentionne obscura (statut required, pas WATCH) — cohérent avec l'adoption
