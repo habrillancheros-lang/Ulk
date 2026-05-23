@@ -23,16 +23,18 @@ tags: [moc, memory]
 
 ## Statistiques
 
-Stats : Total 3 · Dernière capture 2026-04-20 · Dernière distribution jamais
+Stats : Total 5 · Dernière capture 2026-05-23 · Dernière distribution jamais
 
 ## Entrées
 
-### Lessons (2)
+### Lessons (3)
 - [[03-lessons/npm-workspaces-peerdeps-typescript-conflict|npm workspaces + peerDeps — conflit TypeScript silencieux]] — `critical` · 2026-04-20
 - [[03-lessons/ci-rouge-chronique-signal-mort|CI rouge chronique = signal mort]] — `high` · 2026-04-20
+- [[03-lessons/installateur-go-interface-installable-6-types|Installateur Go — interface Installable + 6 types concrets]] — `high` · 2026-05-04
 
-### Patterns (1)
+### Patterns (2)
 - [[04-patterns/ci-hardening-checklist-4-lignes-yaml|CI hardening checklist — 4 lignes YAML à fort impact]] · 2026-04-20
+- [[04-patterns/wrapper-bash-go-cli|Wrapper Bash → Go CLI (pattern minimal)]] · 2026-05-04
 
 ## Usage
 
