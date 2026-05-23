@@ -13,6 +13,8 @@ FILTER_TOOL=""
 FILTER_FILE=""
 OUTPUT="text"
 MODE="mutations"
+BY_AGENT=""
+SHOW_COST=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -22,6 +24,8 @@ while [[ $# -gt 0 ]]; do
     --json)  OUTPUT="json"; shift ;;
     --log)   LOG="$2"; shift 2 ;;
     --read-coverage) MODE="read-coverage"; shift ;;
+    --by-agent) BY_AGENT="1"; shift ;;
+    --cost)     SHOW_COST="1"; shift ;;
     --help|-h)
       echo "Usage: ./framework/tools/accountability-report.sh [OPTIONS]"
       echo ""
@@ -31,6 +35,8 @@ while [[ $# -gt 0 ]]; do
       echo "  --log <path>         Chemin du journal (défaut: \$PWD/.ulk-reports/accountability.jsonl)"
       echo "  --json               Sortie JSON machine-readable"
       echo "  --read-coverage      Rapport ratio doc loadable / doc lue (lit read-coverage.jsonl)"
+      echo "  --by-agent           Grouper les mutations par agent (attribution v1.1)"
+      echo "  --cost               Afficher le coût estimé par agent (1 tok ≈ 4 bytes, \$1.25/MTok cache write)"
       echo ""
       echo "Spec : framework/accountability/protocol.md"
       exit 0 ;;
@@ -184,20 +190,26 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit 1
 fi
 
-python3 - "$LOG" "$SINCE" "$FILTER_TOOL" "$FILTER_FILE" "$OUTPUT" <<'PY'
+python3 - "$LOG" "$SINCE" "$FILTER_TOOL" "$FILTER_FILE" "$OUTPUT" "$BY_AGENT" "$SHOW_COST" <<'PY'
 import json, sys, collections, datetime
 
-log_file, since_str, filter_tool, filter_file, output = sys.argv[1:6]
+log_file, since_str, filter_tool, filter_file, output, by_agent, show_cost = sys.argv[1:8]
+by_agent = by_agent == "1"
+show_cost = show_cost == "1"
+# Cache write rate: $1.25 / 1M tokens (Sonnet approximation — conservative floor)
+COST_PER_MTOKEN = 1.25
 
 since = datetime.datetime.fromisoformat(since_str) if since_str else None
 
 per_tool = collections.Counter()
 per_target = collections.Counter()
 total_bytes = 0
+total_tokens = 0
 total = 0
 last_per_tool = {}
 samples = collections.defaultdict(list)
 sessions = set()
+per_agent = collections.defaultdict(lambda: {"mutations": 0, "bytes": 0, "tokens": 0})
 
 with open(log_file) as f:
     for line in f:
@@ -213,6 +225,7 @@ with open(log_file) as f:
         target = entry.get("target") or "—"
         details = entry.get("details") or {}
         session = entry.get("session")
+        agent = entry.get("agent") or "unknown"
 
         if since:
             try:
@@ -229,23 +242,43 @@ with open(log_file) as f:
         per_tool[tool] += 1
         per_target[target] += 1
         b = details.get("bytes_changed")
+        tok = entry.get("token_estimate")
         if isinstance(b, int):
             total_bytes += b
+        if isinstance(tok, (int, float)):
+            total_tokens += tok
         last_per_tool[tool] = ts
         if session:
             sessions.add(session)
         if len(samples[tool]) < 3:
             head = details.get("command_head") or target
             samples[tool].append(f"{ts[:19]}  {head}")
+        per_agent[agent]["mutations"] += 1
+        per_agent[agent]["bytes"] += b if isinstance(b, int) else 0
+        per_agent[agent]["tokens"] += tok if isinstance(tok, (int, float)) else 0
+
+agent_rows = sorted(per_agent.items(), key=lambda kv: -kv[1]["tokens"])
 
 if output == "json":
+    agent_payload = []
+    for ag, agg in agent_rows:
+        cost_usd = (agg["tokens"] / 1_000_000) * COST_PER_MTOKEN
+        agent_payload.append({
+            "agent": ag,
+            "mutations": agg["mutations"],
+            "bytes_changed": agg["bytes"],
+            "token_estimate": round(agg["tokens"]),
+            "cost_usd_estimate": round(cost_usd, 6),
+        })
     print(json.dumps({
         "total": total,
         "per_tool": dict(per_tool),
         "top_targets": per_target.most_common(10),
         "total_bytes_changed": total_bytes,
+        "total_token_estimate": round(total_tokens),
         "sessions": len(sessions),
         "last_per_tool": last_per_tool,
+        "by_agent": agent_payload,
         "filters": {
             "since": since_str or None,
             "tool": filter_tool or None,
@@ -269,7 +302,27 @@ print("═" * 60)
 print(f"  Total mutations : {total}")
 print(f"  Sessions        : {len(sessions)}")
 print(f"  Bytes changed   : ~{total_bytes:,}")
+print(f"  Token estimate  : ~{round(total_tokens):,}")
 print()
+
+if by_agent:
+    cost_col = show_cost
+    header = f"  {'Agent':<22} {'Mutations':>9} {'Tokens':>10}"
+    if cost_col:
+        header += f"  {'Cost (USD)':>12}"
+    print(f"  By agent (sorted by token estimate)")
+    print("  " + "─" * (50 + (14 if cost_col else 0)))
+    print(header)
+    print("  " + "─" * (50 + (14 if cost_col else 0)))
+    for ag, agg in agent_rows:
+        cost_usd = (agg["tokens"] / 1_000_000) * COST_PER_MTOKEN
+        ag_short = ag if len(ag) <= 22 else ag[:21] + "…"
+        line = f"  {ag_short:<22} {agg['mutations']:>9} {round(agg['tokens']):>10,}"
+        if cost_col:
+            line += f"  ${cost_usd:>11.6f}"
+        print(line)
+    print()
+
 print(f"  {'Tool':<14} {'Count':>7}   {'Last':>20}")
 print("  " + "─" * 50)
 for tool, n in per_tool.most_common():
