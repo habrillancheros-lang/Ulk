@@ -4,20 +4,24 @@ struct DashboardShell: View {
     @EnvironmentObject var systemState: SystemState
     @StateObject private var updateChecker = UpdateChecker.shared
     @State private var search = ""
-    @State private var selectedTab: Tab = .skills
+    @State private var selectedTab: Tab = .overview
 
     enum Tab: String, CaseIterable, Identifiable {
-        case skills = "Skills"
-        case mcps = "MCPs"
-        case clis = "CLIs"
-        case config = "Config"
+        case overview = "Overview"
+        case skills   = "Skills"
+        case mcps     = "MCPs"
+        case clis     = "CLIs"
+        case modules  = "Modules"
+        case config   = "Config"
         var id: String { rawValue }
         var icon: String {
             switch self {
-            case .skills: "sparkles"
-            case .mcps:   "network"
-            case .clis:   "terminal"
-            case .config: "gearshape"
+            case .overview: "gauge.with.dots.needle.50percent"
+            case .skills:   "sparkles"
+            case .mcps:     "network"
+            case .clis:     "terminal"
+            case .modules:  "puzzlepiece.fill"
+            case .config:   "gearshape"
             }
         }
     }
@@ -32,10 +36,12 @@ struct DashboardShell: View {
                 Divider()
                 Group {
                     switch selectedTab {
-                    case .skills: SkillsTab(searchQuery: search)
-                    case .mcps:   MCPsTab(searchQuery: search)
-                    case .clis:   CLIsTab(searchQuery: search)
-                    case .config: ConfigTab()
+                    case .overview: OverviewTab()
+                    case .skills:   SkillsTab(searchQuery: search)
+                    case .mcps:     MCPsTab(searchQuery: search)
+                    case .clis:     CLIsTab(searchQuery: search)
+                    case .modules:  ModulesTab(searchQuery: search)
+                    case .config:   ConfigTab()
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

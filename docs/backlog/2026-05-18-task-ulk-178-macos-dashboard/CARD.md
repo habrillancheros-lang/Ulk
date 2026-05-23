@@ -1,7 +1,8 @@
 ---
 title: App macOS — vues Dashboard + Modules
 type: task
-status: todo
+status: done
+completed: 2026-05-23
 assigned: task-runner
 description: Vues Dashboard et Modules pour l'app macOS Wails — lit ~/.ulk/state.json via fsnotify en temps réel
 created: 2026-05-18
