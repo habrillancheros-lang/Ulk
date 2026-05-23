@@ -185,7 +185,7 @@ var (
 // before falling back to the category default.
 func unlockFamily(o ModuleOutcome) string {
 	switch o.Key {
-	case "context-audit", "tech-debt-audit":
+	case "context-audit", "tech-debt-audit", "ai-adoption":
 		return "audits"
 	}
 	switch o.Category {
