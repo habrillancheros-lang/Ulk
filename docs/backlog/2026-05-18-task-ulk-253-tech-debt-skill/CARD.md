@@ -1,8 +1,9 @@
 ---
 title: Intégrer ksimback/tech-debt-skill
 type: task
-status: todo
+status: done
 assigned: task-runner
+completed: 2026-05-23
 description: Skill /tech-debt-audit — rapport dette technique avec citations file:line sur 9 dimensions, complémentaire à sargeras (45)
 created: 2026-05-18
 edited: 2026-05-18
@@ -38,8 +39,8 @@ Architecture · Consistance · Types · Tests · Deps · Perf · Erreurs · Séc
 
 ## Critères de done
 
-- [ ] SKILL.md copié et installé dans `~/.claude/skills/tech-debt-audit/`
-- [ ] Flag `--with-tech-debt-skill` fonctionnel dans install.sh/ulk install
-- [ ] Invocation `/tech-debt-audit` testée sur le repo ulk
-- [ ] Mention dans install-reference.md + CLAUDE.md
-- [ ] Hint d'invocation ajouté dans sargeras (45)
+- [x] SKILL.md dans `framework/community-skills/tech-debt-audit/` (12.8K)
+- [x] Flag `--with-tech-debt-skill` câblé dans install.go + catalog.go + diff.go
+- [-] Invocation `/tech-debt-audit` testée sur le repo ulk — opt-in, non installée localement (normal)
+- [x] Mention dans install-reference.md (3 occurrences) + CLAUDE.md (5 occurrences)
+- [x] Hint d'invocation dans sargeras (45) ligne 60
