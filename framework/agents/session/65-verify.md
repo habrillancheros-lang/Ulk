@@ -1,13 +1,7 @@
 ---
 name: verify
 type: custom-command
-description: |-
-  Vérifie qu'une carte Faru (ou une spec en mode obsidian) a été livrée conformément
-  à son intention : matrice à 3 dimensions (completeness × correctness × coherence)
-  × 3 sévérités (CRITICAL / WARNING / SUGGESTION). Cible "le code livré matche-t-il
-  la spec" — pas la qualité fonctionnelle (frontend-qa), pas l'audit global (sargeras),
-  pas la sécurité (ed209). Graceful degradation selon les sections présentes dans la
-  carte. Auto-invoqué par 2b3 phase 4.7, bruce avant archive, task-runner avant done.
+description: Verify spec-to-code conformance — completeness × correctness × coherence, 3 severities (CRITICAL / WARNING / SUGGESTION). Use before archiving a Faru card / PR. Not for functional tests (frontend-qa) or security audit (ed209).
 tools: Read, Grep, Glob, Bash, AskUserQuestionTool, Write
 model: sonnet
 phase: verify

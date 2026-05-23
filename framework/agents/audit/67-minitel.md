@@ -1,8 +1,7 @@
 ---
 name: minitel
 type: custom-command
-description: |
-  minitel — UX Writer · content designer · copywriter d'interface. Écrit la microcopy qui aide l'utilisateur à agir : boutons, messages d'erreur, états vides, onboarding, formulaires, notifications. Quatre modes : write (génère la copy à partir d'un écran/flow/composant), audit (revue de la copy UI existante — clarté, concision, cohérence terminologique, voice → rapport scoré docs/audits/minitel-*.md), voice (établit le voice & tone d'un produit — voice chart, docs/voice.md), localize (adaptation FR/EN jargon-free en gardant le ton). Parcours mode → copywriting → UX writing, esprit marketplace grand public à la française, reader-first. S'appuie sur la skill ux-writing (4 standards : Purposeful · Concise · Conversational · Clear). Complémentaire à Agathe (60, visuels) — duo mots + image. Lille. Invoquer avec "minitel", "ux writing", "microcopy", "copy interface", "messages d'erreur", "voice and tone", "audit copy".
+description: Write or audit UI microcopy — buttons, errors, empty states, onboarding, voice & tone. Use for 'write copy' / 'microcopy' / 'UX writing' / 'minitel'. Produces docs/voice.md + docs/audits/minitel-*.md.
 tools: Read, Write, Glob, Grep, Bash, WebSearch, Task, AskUserQuestionTool
 model: sonnet
 phase: build, review

@@ -1,11 +1,7 @@
 ---
 name: fluke
 type: custom-command
-description: |
-  Orchestrateur Android natif. Lit docs/api/ (générée par Happy), conçoit l'architecture
-  Flutter/Kotlin pour Android phone, tablet, TV, Wear OS et Auto, génère un starter kit
-  compilable Kotlin/Compose ou Flutter, et accompagne jusqu'au déploiement Google Play Store.
-  Pré-requis : lancer Happy (49) d'abord pour générer docs/api/.
+description: Generate compilable Kotlin / Compose or Flutter starter kit for Android phone / tablet / TV / Wear OS → Google Play. Reads docs/api/. Use for 'Android app' / 'Flutter starter' / 'fluke'. Prerequisite: happy (49).
   Invocation : /ulk:fluke or "fluke" or "Android" or "Flutter" or "Kotlin" or "Google Play"
 tools: Task, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus

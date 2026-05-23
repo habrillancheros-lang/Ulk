@@ -1,8 +1,7 @@
 ---
 name: tony
 type: custom-command
-description: |
-  Tony — Ingénieur en chef. Analyse un brief/intention et propose via questionnaire : stack recommandée, architecture, timing de développement et blueprint. Deux modes : from-scratch (nouveau projet à partir de briefs textuels) et audit (analyse stack existante et propose améliorations/migrations). Handoff automatique vers Shuri (01) pour la génération de spec. Appelé par Bruce (25) quand l'état est NEW ou LEGACY.
+description: Recommend tech stack and architecture for new / legacy projects — questionnaire, comparison matrix, blueprint, timing estimate. Use for 'what stack' / 'choose tech' / 'from-scratch'. Hands off to Shuri.
 tools: Read, Write, Glob, Grep, Bash, Task, AskUserQuestionTool
 model: opus
 effort: xhigh

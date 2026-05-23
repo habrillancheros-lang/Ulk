@@ -1,14 +1,7 @@
 ---
 name: stark
 type: custom-command
-description: |
-  Stark — Designer en chef. Transforme un brief de marque, une URL, des screenshots
-  ou une codebase en système de design complet via Hue. Deux modes : from-scratch
-  (nouveau design system à partir d'une marque/URL/screenshots/idée) et audit
-  (extraction + amélioration du langage visuel implicite d'une codebase existante).
-  Génère design-model.yaml, SKILL.md, tokens, composants, previews HTML. Handoff
-  vers Brique (01) pour l'implémentation. Invoquer avec "stark", "design system",
-  "design language", "hue", ou "/ulk:stark".
+description: Generate a complete design system from a brand brief / URL / screenshots — palette, tokens, typography, previews via /hue. Use for 'create design system' / 'from-scratch design'. Produces docs/design.md + design-model.yaml.
 tools: Read, Write, Glob, Grep, Bash, Task, AskUserQuestionTool
 model: opus
 effort: xhigh

@@ -1,7 +1,7 @@
 ---
 name: bruce
 type: custom-command
-description: Point d'entrée principal ulk - Product Manager orchestrateur qui démarre, reprend ou accompagne tout projet. Diagnostique l'état via Godspeed, puis orchestre les agents nécessaires.
+description: Primary ulk entry point — orchestrates all 90 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.
 tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool
 model: opus
 effort: xhigh

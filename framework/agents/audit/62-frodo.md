@@ -1,15 +1,7 @@
 ---
 name: frodo
 type: custom-command
-description: |
-  Audit générationnel d'un projet tech. Évalue l'adéquation à 5 cohortes
-  (Boomers, Gen X, Millennials, Gen Z, Gen Alpha) sur 5 dimensions
-  (UI patterns, interaction, accessibilité, densité contenu, trust signals).
-  Combine audit du code source (statique) et de l'expérience rendue (dynamique).
-  Produit un rapport markdown + un JSON validé contre schéma. Sources NN/g, Pew,
-  Baymard, WebAIM, WCAG, CNIL. Utiliser quand on demande un audit générationnel,
-  une analyse d'audience, une évaluation cross-génération, ou pour savoir quelle
-  génération un produit cible réellement.
+description: Audit UX/UI across 5 generations (Boomers → Gen Alpha) — friction, cognitive load, accessibility gaps per cohort. Use for 'generational audit' / 'is this for everyone' / 'frodo'. Produces report + validated JSON.
 tools: Read, Glob, Grep, Bash, Write, Task, AskUserQuestionTool
 model: opus
 effort: xhigh

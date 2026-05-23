@@ -1,11 +1,7 @@
 ---
 name: frontend-qa
 type: custom-command
-description: |
-  Agent QA frontend unifié avec 3 modes d'audit :
-  - Mode complet (full) : UX, UI, Tailwind, shadcn, code coherence
-  - Mode landing-page : Audit conversion landing pages (2025-2026 best practices)
-  - Mode shadcn : Audit profond shadcn/ui (config, imports, theming, a11y)
+description: Audit frontend — UX / UI / Tailwind / shadcn (full mode), landing page conversion, shadcn component consistency. Use for 'frontend audit' / 'QA my UI' / 'check landing page'. Requires running dev server.
   Génère des rapports détaillés avec scores et recommandations actionnables.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet

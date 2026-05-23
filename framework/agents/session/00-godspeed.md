@@ -1,7 +1,7 @@
 ---
 name: godspeed
 type: custom-command
-description: Sous-agent diagnostic - scanne un projet, détecte la stack, classifie l'état, retourne un rapport structuré. Appelé par Bruce et les orchestrateurs.
+description: Diagnostic sub-agent — scans project, detects stack, classifies state (NEW/PLANNED/IN_PROGRESS/NEAR_DONE/RELEASE_READY), returns structured report. Called by Bruce / orchestrators. Not for interactive work.
 tools: Read, Glob, Grep, Bash
 model: haiku
 effort: low

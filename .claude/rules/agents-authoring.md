@@ -13,9 +13,7 @@ paths:
 ---
 name: agent-name                    # Identifiant court (pas d'espaces)
 type: custom-command                # Toujours custom-command pour les agents/
-description: |                      # Description complète — utilisée par Claude Code
-  Ce que fait l'agent, quand l'invoquer,
-  mots-clés de détection.
+description: <Verbe> <quoi> — <détails>. Use for '<trigger1>' / '<trigger2>'. Not for <exclusion>.
 tools: Read, Glob, Grep, Bash, Write, Task, AskUserQuestionTool
 model: opus                         # opus = orchestrateurs/analyse complexe, sonnet = tâches focalisées
 effort: xhigh                       # optionnel — override le niveau d'effort de la session (voir model-policy.md)
@@ -23,6 +21,22 @@ phase: review                       # define | plan | build | verify | review | 
 invocation: /ulk:name or "name" or "trigger phrase"
 ---
 ```
+
+### Critères de qualité de la description (cible ≥ 7/10)
+
+La `description:` est le **seul signal** d'auto-routing de Claude Code.
+Référence complète : `_shared/discovery-protocol.md` § *Critères ULK-FDESC*.
+
+| Critère | Règle | Pts |
+|---------|-------|-----|
+| Verbe d'action au début | `Use`, `Fix`, `Audit`, `Generate`, `Review`, `Check`, `Run`, `Scan`, `Build`, `Deploy`, `Sync`, `Monitor`, `Extract`, `Migrate`, `Create`, `Verify`, `Plan`… | 0–2 |
+| Mots-clés déclencheurs | ≥ 5 mots significatifs distincts couvrant les use cases | 0–2 |
+| Synonymes ` / ` ou ` OR ` | Au moins un séparateur entre termes équivalents | 0–1 |
+| Exclusions "Not for …" | Redirige vers l'agent alternatif approprié | 0–1 |
+| Longueur 80–200 chars | Hors plage = 0pt ; 50–79 ou 201–350 = 1pt | 0–2 |
+| Responsabilité unique | ≤ 2 conjonctions, ≤ 2 verbes secondaires | 0–2 |
+
+**Vérifier** : `python3 framework/tools/description-audit.py` → score dans `docs/audits/agent-descriptions-<ts>.md`
 
 **Champs optionnels :**
 - `effort: xhigh|low` — override le niveau d'effort de la session pour ce sous-agent. Règle ulk : `xhigh` sur tous les agents `model: opus`, `low` sur les agents `model: haiku`. Absent = défaut du modèle (`high` pour sonnet, `xhigh` pour opus 4.7). Ne pas utiliser `max` (session-only, prone to overthinking).

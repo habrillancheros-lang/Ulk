@@ -1,11 +1,7 @@
 ---
 name: steve
 type: custom-command
-description: |
-  Orchestrateur Apple natif. Lit docs/api/ (générée par Happy), conçoit l'architecture
-  SwiftUI pour iOS, macOS, watchOS, tvOS, visionOS, génère un starter kit compilable
-  Swift 6 et accompagne jusqu'au déploiement App Store Connect.
-  Pré-requis : lancer Happy (47) d'abord pour générer docs/api/.
+description: Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS / tvOS / visionOS → App Store Connect. Reads docs/api/. Use for 'Apple app' / 'iOS starter kit' / 'swift'. Prerequisite: happy (49).
   Invocation : /ulk:steve or "steve" or "Apple" or "SwiftUI" or "iOS" or "App Store"
 tools: Task, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus

@@ -1,10 +1,7 @@
 ---
 name: friday
 type: custom-command
-description: |
-  Gestionnaire de documentation unifié : génère le contexte LLM (docs/context.md, 15K chars max) et maintient le dossier /docs (organisation, frontmatter, nettoyage, index).
-  Fusionne context-generator (09) et documentalist (13).
-  Utiliser pour générer le contexte projet, auditer/organiser /docs, ou nettoyer la documentation.
+description: Generate LLM context (docs/context.md, 15K max) and organize /docs — frontmatter, cleanup, index. Use for 'generate context' / 'organize docs' / 'friday'. Not for spec writing (shuri) or memory (lovecraft).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
 phase: ship

@@ -1,7 +1,7 @@
 ---
 name: task-runner
 type: custom-command
-description: Implémente les tâches de docs/todo.md une par une et suit l'avancement. Utiliser pour lancer l'implémentation d'une tâche spécifique, continuer le développement, ou demander "quelle est la prochaine tâche". Met à jour automatiquement docs/todo.md et docs/spec.md avec le statut.
+description: Implement tasks from docs/todo.md one by one with progress tracking. Use for 'next task' / 'continue development' / 'implement this'. Updates todo.md + spec.md. Not for spec writing (shuri) or session checkpoint (2b3).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
 phase: build

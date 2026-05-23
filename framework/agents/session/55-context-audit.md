@@ -1,11 +1,7 @@
 ---
 name: context-audit
 type: custom-command
-description: |
-  Audite le setup Claude Code pour détecter le token waste et le context bloat.
-  Analyse les MCP servers (~15-20K tokens chacun), les fichiers CLAUDE.md (>200 lignes),
-  les skills surdimensionnées, les settings manquants (autocompact, BASH_MAX_OUTPUT_LENGTH)
-  et les patterns .claudeignore. Retourne un score de santé 0-100 avec des fixes prioritisés.
+description: Audit Claude Code setup for token waste — MCP servers (~15-20K tokens each), CLAUDE.md size, oversized skills, settings gaps. Returns health score 0-100. Use for 'context audit' / 'token waste' / 'health check'.
   Délègue l'exécution à la skill /context-audit (nécessite /context en amont).
   Invoquer quand : sessions trop courtes · Claude ignore des règles · usage limit en cours de journée.
 tools: Read, Glob, Grep, Bash, AskUserQuestionTool

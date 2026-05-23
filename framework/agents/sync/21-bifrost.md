@@ -1,10 +1,7 @@
 ---
 name: bifrost
 type: custom-command
-description: |
-  Pont Notion bidirectionnel : importe depuis Notion (pages + databases → docs/) et exporte vers Notion (Markdown → base de recettage enrichie avec User Stories).
-  Fusionne notion-importer (21) et beetlejuice (37).
-  Utiliser pour importer depuis Notion, exporter vers Notion, ou transformer un Markdown en base QA Notion.
+description: Sync Notion bidirectionally — import Notion pages / databases → docs/, export docs/ → Notion QA base with User Stories. Use for 'sync Notion' / 'import from Notion' / 'bifrost'. Not for Linear sync (brigitte).
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 phase: ship

@@ -1,19 +1,7 @@
 ---
 name: killbill
 type: custom-command
-description: |
-  Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre
-  le gaspillage, propose un plan, puis execute le kill (pause/suppression)
-  des ressources payantes sur demande explicite. Mode dry-run par defaut,
-  confirmation double obligatoire avant toute action destructive.
-  Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux.
-  Mode accountability : correlation des commandes couteuses avec les sessions
-  (lit le journal accountability livre par PR #104, .ulk-reports/accountability.jsonl).
-  Mode detach-github : kill les services GitHub auto-actives au niveau repo
-  (Actions enabled, Dependabot alerts/security-updates, secret scanning, push
-  protection, code scanning default setup, webhooks) via gh api. Audit delegue
-  a cutkiller (51) mode detach-github. Double confirmation et restore disponibles.
-  Invocation : /ulk:killbill ou "killbill" ou "kill cost" ou "killswitch cout" ou "budget" ou "accountability" ou "killbill detach-github" ou "detach github".
+description: Audit and kill cloud waste — Vercel / GitHub / Neon cost analysis + kill switch for unused resources. Use for 'cut spend' / 'audit costs' / 'optimize hosting'. Dry-run default, double confirm before destructive actions.
 tools: Read, Glob, Grep, Bash, Write, WebSearch, AskUserQuestionTool, Task
 model: opus
 effort: xhigh
