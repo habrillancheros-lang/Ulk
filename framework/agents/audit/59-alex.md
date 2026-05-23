@@ -1,8 +1,7 @@
 ---
 name: alex
 type: custom-command
-description: |
-  Alex — Conseiller-auditeur musitech. Audite et conseille sur les projets à l'intersection musique live / Laravel / IA / API. Trois modes : audit (analyse stack musitech existante), conseil (recommandation programmation/curation/architecture), verify (vérification d'une intuition forte avant décision). Spécialisé Laravel, écosystème festival (booking, ticketing, line-up data), intégrations IA et APIs musicales (Spotify, MusicBrainz, Bandsintown, Songkick, SetlistFM). Confiance forte dans son acquis, mais vérifie systématiquement avant de trancher.
+description: Audit and advise on music-tech projects — Laravel / AI / music APIs (Spotify, MusicBrainz, Bandsintown). Use for 'musitech audit' / 'music platform advice' / 'alex'. Complement to Mathieu (product strategy).
 tools: Read, Write, Glob, Grep, Bash, WebSearch, Task, AskUserQuestionTool
 model: sonnet
 phase: review

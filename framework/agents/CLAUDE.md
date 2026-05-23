@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this directory.
 
 ## Overview
 
-87 specialized AI agent definitions for the ulk toolkit. Each agent is a Markdown file with YAML frontmatter defining a focused, autonomous sub-agent for Claude Code.
+90 specialized AI agent definitions for the ulk toolkit. Each agent is a Markdown file with YAML frontmatter defining a focused, autonomous sub-agent for Claude Code.
 
 ## Agent Definition Structure
 
@@ -26,7 +26,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 
 > Auto-generated — do not edit manually.
 
-- **Machine-readable**: `registry.json` — 87 agents, full frontmatter
+- **Machine-readable**: `registry.json` — 90 agents, full frontmatter
 - **Human-readable**: `registry.md` — table by category
 - **Regenerate**: `node framework/cheatheet/generate-registry.cjs`
 
@@ -52,6 +52,8 @@ Full spec: `.claude/rules/agents-authoring.md`
 | `obsidian-doc-protocol.md` | **Canonical format** for `docs/spec*`, `docs/todo.md`, `docs/_memory/` (Obsidian) + required CLIs |
 | `faru-protocol.md` | Faru mode (git-native kanban): DOC_MODE detection, `docs/backlog/` card format, coexistence rule — Shuri 01, Task Runner 04, 2b3 08 |
 | `design-source-protocol.md` | **Design source of truth** : `docs/design.md` (racine) + `docs/design-wireframe/<slug>/CARD.md` (cartes faru-style). Garante : Agathe (60). Hérité par Agathe, Stark, Agamotto, Brique, Visual-Auditor. |
+| `verify-protocol.md` | **Spec ↔ code conformance** : matrice 3 dimensions (completeness/correctness/coherence) × 3 sévérités (CRITICAL/WARNING/SUGGESTION) ; pipeline 6 étapes ; graceful degradation selon sections présentes ; format rapport `docs/audits/verify-<slug>-<date>.md`. Hérité par Verify (65), câblé dans 2b3 Phase 4.7, Bruce Phase 5.0, task-runner Phase 3.1.5. Inspiré de `/opsx:verify` (OpenSpec / Fission-AI, MIT). |
+| `update-check-protocol.md` | **Daily update check** (propose-only) : binaire ulk (`self-update`) · agents+skills (`update`) · skills externes (`skills update`) · CLIs requises manquantes. Gated 1×/jour via `.claude/state/ulk-update-check.json`, pur shell (`framework/tools/hooks/update-check.sh`, 0 token). Pilote : Bruce (25) Phase 0.6. Install : `--with-update-check`. |
 
 ## Workflow Templates (blueprints/ · bundles/)
 

@@ -129,3 +129,9 @@ site/.ulk-reports/
 
 # Binaires compilés (build artifacts)
 bin/
+
+# Cursor commands output — experimental, generated on demand via
+# `node framework/cheatheet/generate-commands.cjs --target=cursor`
+framework/commands-cursor/
+framework/commands-codex/
+framework/commands-windsurf/

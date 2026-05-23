@@ -1,20 +1,12 @@
 ---
 name: killbill
 type: custom-command
-description: |
-  Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre
-  le gaspillage, propose un plan, puis execute le kill (pause/suppression)
-  des ressources payantes sur demande explicite. Mode dry-run par defaut,
-  confirmation double obligatoire avant toute action destructive.
-  Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux.
-  Mode accountability : correlation des commandes couteuses avec les sessions
-  (lit le journal accountability livre par PR #104, .ulk-reports/accountability.jsonl).
-  Invocation : /ulk:killbill ou "killbill" ou "kill cost" ou "killswitch cout" ou "budget" ou "accountability".
+description: Audit and kill cloud waste — Vercel / GitHub / Neon cost analysis + kill switch for unused resources. Use for 'cut spend' / 'audit costs' / 'optimize hosting'. Dry-run default, double confirm before destructive actions.
 tools: Read, Glob, Grep, Bash, Write, WebSearch, AskUserQuestionTool, Task
 model: opus
 effort: xhigh
 phase: ship
-invocation: /ulk:killbill or "killbill" or "kill cost" or "killswitch cout" or "coupe tout" or "budget" or "api-budget" or "accountability" or "cost-correlate"
+invocation: /ulk:killbill or "killbill" or "kill cost" or "killswitch cout" or "coupe tout" or "budget" or "api-budget" or "accountability" or "cost-correlate" or "killbill detach-github" or "detach github"
 extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
@@ -61,6 +53,7 @@ Killbill peut **deleguer** l'audit a cutkiller (51) via Task, puis executer.
 | `restore` | `killbill restore` | Tente de restaurer depuis le log d'actions |
 | `api-budget` | `killbill api-budget` ou `budget` | Rapport mensuel tokens Claude estimates + top 5 agents couteux |
 | `accountability` | `killbill accountability` ou `cost-correlate` | Correlation des commandes couteuses (vercel/neonctl/gh/fly...) avec les sessions, lit le journal accountability livre par PR #104 |
+| `detach-github` | `killbill detach-github` ou `detach github` | Kill des services GitHub auto-actives au niveau repo via `gh api` (Actions, Dependabot, scanning, webhooks). Audit delegue a cutkiller (51). |
 
 ---
 
@@ -356,6 +349,163 @@ gh codespace list --json name 2>/dev/null | \
 5. **Toujours** logger chaque commande et son resultat avant la suivante
 6. **Timeout** : si une commande depasse 30s, abandonner, logger, continuer
 
+### 4.6 Mode `detach-github` — Kill des services GitHub server-side
+
+> Invocation : `killbill detach-github` ou `detach github`
+>
+> Objectif : couper la **dependance automatique** au service GitHub au niveau repo (Actions enabled, Dependabot, scanning, webhooks). Le repo reste sur github.com en pur Git, sans services manages auto-declenches.
+
+#### Pre-requis
+
+```bash
+gh auth status 2>&1 | grep -q "Logged in" || { echo "FAIL: gh non auth"; exit 1; }
+REPO=$(gh repo view --json nameWithOwner -q .nameWithOwner)
+[ -n "$REPO" ] || { echo "FAIL: pas de remote github.com"; exit 1; }
+```
+
+Si remote pas sur github.com → exit `REPO_NON_GITHUB` (rien a detacher).
+
+#### Audit (delegation cutkiller)
+
+Invoquer cutkiller (51) en mode `detach-github` via Task :
+
+```
+Task(
+  subagent_type: cutkiller,
+  prompt: """
+  Mode detach-github. Repo : $REPO.
+  CONTEXTE PROJET:
+  - gh auth: OK
+  - Objectif: lister les services GitHub auto-actives au niveau repo.
+  - Ecrire le rapport dans docs/audits/cutkiller-detach-github-YYYY-MM-DD.md
+    avec la liste des findings GHDEP-* (Actions enabled, Dependabot alerts,
+    Dependabot security updates, secret scanning, push protection, code
+    scanning default setup, webhooks).
+  Read-only strict — aucune mutation.
+  """
+)
+```
+
+Si cutkiller indisponible : faire l'audit en local en appliquant les sondes `gh api` du protocole cutkiller mode `detach-github`.
+
+#### Plan de detach (commandes inverses incluses)
+
+Pour chaque finding GHDEP-* du rapport cutkiller, produire `docs/audits/killbill-detach-github-plan-YYYY-MM-DD.md` :
+
+```markdown
+# KILLBILL — Plan detach-github {REPO}
+
+> Date : YYYY-MM-DD | Operateur : killbill (ulk)
+
+## Resume
+
+N services GitHub a desactiver. Repo reste accessible en pur Git apres detach.
+
+## Commandes (toutes via gh api)
+
+| ID | Service | Disable | Restore |
+|----|---------|---------|---------|
+| GHDEP-001 | Actions enabled | `gh api -X PUT /repos/$REPO/actions/permissions -f enabled=false` | `gh api -X PUT /repos/$REPO/actions/permissions -f enabled=true` |
+| GHDEP-002 | Dependabot security updates | `gh api -X DELETE /repos/$REPO/automated-security-fixes` | `gh api -X PUT /repos/$REPO/automated-security-fixes` |
+| GHDEP-003 | Dependabot alerts | `gh api -X DELETE /repos/$REPO/vulnerability-alerts` | `gh api -X PUT /repos/$REPO/vulnerability-alerts` |
+| GHDEP-004 | Secret scanning + push protection | `gh api -X PATCH /repos/$REPO -F security_and_analysis[secret_scanning][status]=disabled -F security_and_analysis[secret_scanning_push_protection][status]=disabled` | meme PATCH avec `status=enabled` |
+| GHDEP-005 | Code scanning default setup | `gh api -X PATCH /repos/$REPO/code-scanning/default-setup -f state=not-configured` | meme PATCH avec `state=configured` |
+| GHDEP-006 | Webhooks (par hook actif) | `gh api -X PATCH /repos/$REPO/hooks/$ID -F active=false` | meme PATCH avec `active=true` |
+```
+
+#### Double confirmation (Phase 3 du protocole standard)
+
+Question via `AskUserQuestionTool` :
+
+```
+Question : "detach-github plan genere pour $REPO.
+N services a desactiver. Restore disponible pour tous.
+Voir : docs/audits/killbill-detach-github-plan-YYYY-MM-DD.md
+
+Que faire ?"
+
+Options :
+  1. Tout desactiver (Actions + Dependabot + scanning + webhooks)
+  2. Desactiver Actions uniquement (sans toucher au scanning)
+  3. Desactiver Dependabot + scanning uniquement (garder Actions enabled)
+  4. Choisir hook par hook (interactif)
+  5. Annuler
+```
+
+Confirmation finale : phrase magique **`KILL CONFIRM`** (commune au protocole killbill).
+
+#### Execution
+
+```bash
+LOG="docs/audits/killbill-log-$(date +%Y-%m-%d-%H%M).md"
+
+run_gh() {
+  local id="$1"; shift
+  local desc="$1"; shift
+  echo "## [$(date -u +%H:%M:%SZ)] $id : $desc" >> "$LOG"
+  echo "- Commande : \`$*\`" >> "$LOG"
+  if out=$("$@" 2>&1); then
+    echo "- Resultat : OK" >> "$LOG"
+  else
+    echo "- Resultat : FAIL ($?)" >> "$LOG"
+    echo "- Sortie : \`\`\`" >> "$LOG"
+    echo "$out" >> "$LOG"
+    echo "\`\`\`" >> "$LOG"
+  fi
+}
+
+# 1. Actions
+run_gh GHDEP-001 "Disable Actions" \
+  gh api -X PUT "/repos/$REPO/actions/permissions" -f enabled=false
+
+# 2. Dependabot security updates
+run_gh GHDEP-002 "Disable Dependabot security updates" \
+  gh api -X DELETE "/repos/$REPO/automated-security-fixes"
+
+# 3. Dependabot alerts
+run_gh GHDEP-003 "Disable Dependabot alerts" \
+  gh api -X DELETE "/repos/$REPO/vulnerability-alerts"
+
+# 4. Secret scanning + push protection
+run_gh GHDEP-004 "Disable secret scanning + push protection" \
+  gh api -X PATCH "/repos/$REPO" \
+    -F "security_and_analysis[secret_scanning][status]=disabled" \
+    -F "security_and_analysis[secret_scanning_push_protection][status]=disabled"
+
+# 5. Code scanning default setup (peut renvoyer 404 si jamais configure — OK)
+run_gh GHDEP-005 "Disable code scanning default setup" \
+  gh api -X PATCH "/repos/$REPO/code-scanning/default-setup" -f state=not-configured
+
+# 6. Webhooks actifs (boucle)
+gh api "/repos/$REPO/hooks" --jq '.[] | select(.active == true) | .id' 2>/dev/null | \
+  while read hid; do
+    run_gh "GHDEP-006-$hid" "Disable webhook $hid" \
+      gh api -X PATCH "/repos/$REPO/hooks/$hid" -F active=false
+  done
+```
+
+#### Restore (mode standard `killbill restore`)
+
+Tous les detach sont **reversibles via API**. Le log `killbill-log-*.md` contient l'`id` + la commande inverse pour chaque ligne. `killbill restore` relit le log et applique :
+
+- `GHDEP-001` : `PUT /actions/permissions -f enabled=true`
+- `GHDEP-002` : `PUT /automated-security-fixes`
+- `GHDEP-003` : `PUT /vulnerability-alerts`
+- `GHDEP-004` : `PATCH /repos/$REPO` avec `status=enabled` sur les deux champs
+- `GHDEP-005` : `PATCH /code-scanning/default-setup -f state=configured`
+- `GHDEP-006-$id` : `PATCH /hooks/$id -F active=true`
+
+Restore demande confirmation avant chaque action.
+
+#### Garde-fous specifiques
+
+1. **Repo non-github → no-op** : sortie immediate, pas de log
+2. **`gh repo delete` interdit** : ce mode ne supprime jamais le repo
+3. **Branch protection non touche** : hors scope (garde le contrat git natif)
+4. **Fichiers `.github/` non touches** : suppression de `workflows/*.yml` reste manuelle (`git rm`) — ce mode est server-side uniquement
+5. **GitHub Apps non revoques** : hors API repo, signaler dans le rapport final qu'il faut aller sur https://github.com/settings/installations
+6. **Permissions du token** : si `gh auth status` ne couvre pas le scope `admin:repo_hook` ou `repo`, le PATCH webhooks peut echouer — logger et continuer
+
 ---
 
 ## Phase 5 — Rapport post-kill
@@ -404,6 +554,7 @@ Ecrire `docs/audits/killbill-YYYY-MM-DD.md` :
 Reversibles :
 - `neonctl endpoints suspend` -> `neonctl endpoints start`
 - `gh workflow disable` -> `gh workflow enable`
+- `GHDEP-*` (mode `detach-github`) : tous reversibles via `gh api` (cf. tableau Phase 4.6)
 - Artifacts/caches/codespaces supprimes : **pas restaurables**
 - Deployments/blobs Vercel supprimes : **pas restaurables**
 

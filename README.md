@@ -220,20 +220,20 @@ ulk tire parti des features récentes de Claude Code :
 | `effort:` frontmatter | 2.1.111+ | Override le niveau d'effort par sous-agent (`xhigh` opus, `low` haiku) — protège la qualité même si la session est sur un effort plus bas |
 | `opusplan` model alias | 2.1.x | Opus en plan mode, Sonnet en exécution — **non recommandé pour ulk** (Bruce orchestre hors plan mode) |
 
-## Agents (87)
+## Agents (88)
 
 Liste complète par catégorie : **[framework/agents/registry.md](framework/agents/registry.md)**
 
 Catégories : `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` · `frontend/` · `analyze/` · `deploy/` · `test/` · `vps/`
 
-Derniers ajouts (56-64) : Killbill (cost killer + killswitch) · Xavier (vérif contexte) · Stark (designer en chef) · Alex (musitech) · Agathe (DA garante du goût) · Mathieu (Senior Product Strategist) · Frodo (audit générationnel) · Jean-Claude (support virtuel issues) · Benjamin (devil's advocate & DD lens).
+Derniers ajouts (56-65) : Killbill (cost killer + killswitch) · Xavier (vérif contexte) · Stark (designer en chef) · Alex (musitech) · Agathe (DA garante du goût) · Mathieu (Senior Product Strategist) · Frodo (audit générationnel) · Jean-Claude (support virtuel issues) · Benjamin (devil's advocate & DD lens) · **Verify (65)** (spec ↔ code conformance, câblé dans 2b3/bruce/task-runner).
 
 ### Distribution modèle & effort
 
 | Tier | Effort | # agents | Usage |
 |------|--------|----------|-------|
 | `opus` | `xhigh` | 20 | Orchestration multi-agents, audits exhaustifs, génération specs/archi (bruce, blackemperor, sargeras, ed209, tony…) |
-| `sonnet` | défaut (high) | 64 | Tâches focalisées, audits ciblés, automation (2b3, shuri, vision, frontend/*…) |
+| `sonnet` | défaut (high) | 65 | Tâches focalisées, audits ciblés, automation (2b3, shuri, vision, verify, frontend/*…) |
 | `haiku` | `low` | 3 | Diagnostic read-only, output structuré (godspeed, gandalf, tools-checker) |
 
 Détails complets : [`framework/agents/_shared/model-policy.md`](framework/agents/_shared/model-policy.md). Pour la session Claude Code, **rester sur `/model opus`** (Bruce orchestre — la qualité dépend d'opus en continu, pas seulement en plan mode). **Ne jamais setter** `CLAUDE_CODE_SUBAGENT_MODEL` (écraserait tous les `model:` frontmatter).

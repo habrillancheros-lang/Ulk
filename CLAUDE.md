@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ulk** is an AI-assisted development toolkit — a monorepo of 87 specialized AI agents for Claude Code.
+**ulk** is an AI-assisted development toolkit — a monorepo of 90 specialized AI agents for Claude Code.
 
 - **framework/agents/** — Agent definitions (custom commands)
 - **framework/packages/core** — Shared TypeScript library (parser, types, GitHub client)
@@ -68,11 +68,11 @@ Full registry: `framework/tools/cli-registry.json` · Skills: `~/.claude/skills/
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Key agents: **Bruce (25)** orchestrateur clé de voûte — *Banner Masterpiece* (ULK-258, 2026-05-04) : génie scientifique reconverti en super PM, décompose avant d'agir, triple questionnement *pourquoi/risques/impact aval* avant chaque phase, vérification livrables sous-agents sur 4 critères (scope/complétude/cohérence/aval), **Banner Mode** sur signaux critiques (audit 🚨, scope creep, sécu, contexte > 80%), route les 87 agents sans orphelin · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit · **Routine (53)** cloud routine architect · **CI Guard (54)** CI/CD auto-fix · **Context Audit (55)** token waste + health score · **Killbill (56)** cost killer + killswitch Vercel/GitHub/Neon · **Xavier (57)** vérificateur de contexte de travail (comptes/machine/restrictions) · **Stark (58)** designer en chef (brief/marque/URL → design system complet via Hue) · **Alex (59)** conseiller-auditeur musitech (Laravel + IA + APIs musicales) · **Agathe (60)** DA garante du goût, du design system, de la mise en page (review/conseil/garante) · **Mathieu (61)** Senior Product Strategist (audit/advise/llm-integration/roadmap — strate produit/business/UX, complémentaire à Tony et Stark) · **Frodo (62)** auditeur générationnel (5 cohortes Boomers→Gen Alpha × 5 dimensions UX, code + rendu, skill canonique `docs/generational-audit/`) · **Jean-Claude (63)** agent support virtuel — triage et réponse aux issues depuis Claude Code (GitHub Issues via `gh` + Linear via `linear.sh`/MCP) · **Benjamin (64)** devil's advocate & DD lens — frère d'Alex (59), pensée à contre-courant systématique (bleu→rouge, monolithe→micro-services, SaaS→hardware layer) ; invoqué par Tony (50) Phase 3 pour forcer une deuxième opinion structurée ; modes : challenge (contre-argument + alternative concrète) et dd (investor/due diligence lens)
+Key agents: **Bruce (25)** orchestrateur clé de voûte — *Banner Masterpiece* (ULK-258, 2026-05-04) : génie scientifique reconverti en super PM, décompose avant d'agir, triple questionnement *pourquoi/risques/impact aval* avant chaque phase, vérification livrables sous-agents sur 4 critères (scope/complétude/cohérence/aval), **Banner Mode** sur signaux critiques (audit 🚨, scope creep, sécu, contexte > 80%), route les 90 agents sans orphelin · Godspeed (00) diagnostic · Shuri (01) docs pipeline · Task Runner (04) · 2b3 (08) checkpoint · Robocop (11) error fix · Blackemperor (18) multi-mode · Sargeras (45) 10-axis audit · Rodin (46) Socratic · Tony (50) engineer-in-chief (brief → stack + archi + timing) · Strange (16) reverse doc + **prompt reverse-engineering** · ED-209 (52) security audit · **Routine (53)** cloud routine architect · **CI Guard (54)** CI/CD auto-fix · **Context Audit (55)** token waste + health score · **Killbill (56)** cost killer + killswitch Vercel/GitHub/Neon (+ mode `detach-github` server-side : Actions/Dependabot/scanning/webhooks via `gh api`, audit délégué à cutkiller 51 mode `detach-github`) · **Xavier (57)** vérificateur de contexte de travail (comptes/machine/restrictions) · **Stark (58)** designer en chef (brief/marque/URL → design system complet via Hue) · **Alex (59)** conseiller-auditeur musitech (Laravel + IA + APIs musicales) · **Agathe (60)** DA garante du goût, du design system, de la mise en page (review/conseil/garante) · **Mathieu (61)** Senior Product Strategist (audit/advise/llm-integration/roadmap — strate produit/business/UX, complémentaire à Tony et Stark) · **Frodo (62)** auditeur générationnel (5 cohortes Boomers→Gen Alpha × 5 dimensions UX, code + rendu, skill canonique `docs/generational-audit/`) · **Jean-Claude (63)** agent support virtuel — triage et réponse aux issues depuis Claude Code (GitHub Issues via `gh` + Linear via `linear.sh`/MCP) · **Benjamin (64)** devil's advocate & DD lens — frère d'Alex (59), pensée à contre-courant systématique (bleu→rouge, monolithe→micro-services, SaaS→hardware layer) ; invoqué par Tony (50) Phase 3 pour forcer une deuxième opinion structurée ; modes : challenge (contre-argument + alternative concrète) et dd (investor/due diligence lens) · **Verify (65)** spec ↔ code conformance — matrice 3 dimensions (completeness × correctness × coherence) × 3 sévérités (CRITICAL/WARNING/SUGGESTION) ; câblé dans 2b3 Phase 4.7 (non-bloquant), Bruce Phase 5.0 (bloque les audits coûteux si CRITICAL), task-runner Phase 3.1.5 (gate pre-done avec override-avec-motif) ; mode Faru + obsidian legacy ; inspiré de `/opsx:verify` (OpenSpec/Fission-AI, MIT) · **Harper (66)** adversarial review agent · **minitel (67)** UX Writer — microcopy/voice & tone (modes write/audit/voice/localize), s'appuie sur la skill externe `ux-writing` (4 standards : Purposeful/Concise/Conversational/Clear), persona composite reader-first (Lille), complémentaire à Agathe (60) — duo mots + image ; rapports `docs/audits/minitel-*.md` + voice chart `docs/voice.md`
 
 Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/` · `specials/` (quarantaine, vide)
 
-Agent numbering: numéros globaux préservés, prochain: **65**. Registry: `framework/agents/registry.json` (auto-généré via `node framework/cheatheet/generate-registry.cjs`).
+Agent numbering: numéros globaux préservés (66 = harper, 67 = minitel), prochain: **68**. Registry: `framework/agents/registry.json` (auto-généré via `node framework/cheatheet/generate-registry.cjs`).
 
 Agent phases (frontmatter `phase:`): define · plan · build · verify · review · ship · orchestrator. Grille complète: `framework/agents/_shared/phase-grid.md`.
 
@@ -126,6 +126,12 @@ Spec complète : `framework/accountability/protocol.md`
 Hook PostToolUse opt-in qui intercepte les outputs > 2 000 tokens (`Bash`, `mcp__github__*`) et les stocke dans `~/.claude/state/context-mode.sqlite`, retournant un pointeur compact `[context-mode#<id>]`. Activation : `./install.sh --with-context-mode`. Économie estimée : **-$8 à -$24/mois** sur les output tokens (cf. `docs/research/spike-context-mode.md`). Requiert `python3` + `sqlite3` (présents par défaut macOS/Linux).
 
 Skill `/context-mode` (installée avec `--with-context-mode`) : `query <id>` · `list [--limit N] [--tool X]` · `stats` · `purge [--older-than Nd|--all]` — lit directement la DB SQLite via `sqlite3`.
+
+## Daily Update Check (Bruce Phase 0.6)
+
+À la **première invocation de Bruce dans la journée**, vérification **propose-only** des mises à jour disponibles : binaire ulk (`ulk self-update --check`) · agents + skills bundlées (`ulk update --check`) · skills externes (`ulk skills update --dry-run`) · CLIs `required` manquantes (probe `command -v` → `ulk install-deps --recommended`). Le check est fait en **pur shell** (`framework/tools/hooks/update-check.sh`, **0 token Claude**), gated **1×/jour calendaire** via `.claude/state/ulk-update-check.json`. Bruce affiche le résumé et **propose** les commandes — rien n'est jamais appliqué sans accord. Silencieux quand tout est à jour ou si `ulk`/le script sont absents.
+
+**Activé par défaut** (`./install.sh` copie le script dans `~/.claude/hooks/`) — opt-out : `--without-update-check`. Sans le script, Bruce dégrade en fallback inline best-effort. Subcommands : `update-check.sh tick|force|status|reset`. Protocole : `framework/agents/_shared/update-check-protocol.md`.
 
 ## Memory
 
@@ -210,7 +216,7 @@ Cycle de consolidation mémoire inspiré du sommeil REM, complémentaire à la b
 
 **Activation** : `./install.sh --with-auto-dream` (copie hook + script). Merge manuel du bloc `hooks` dans `~/.claude/settings.json` (settings jamais modifiés automatiquement — par design).
 
-**Pourquoi c'est bien pour les 87 agents du framework** :
+**Pourquoi c'est bien pour les 90 agents du framework** :
 1. **Le vault est partagé** — tous les agents lisent `docs/_memory/`. Le bruit s'amplifie en cascade ; un cycle dream améliore tous les futurs runs (multiplicateur d'effet).
 2. **`distribute` injecte dans `CLAUDE.md`** — chaque entrée périmée/contradictoire devient un faux signal pour Claude à chaque session. Dream coupe la chaîne d'erreur à la source.
 3. **Complémentaire à `curate`** — `curate` détecte (manuel, lecture seule). `dream` corrige (auto, écrit avec sandbox). Les deux coexistent.
@@ -317,6 +323,43 @@ Pilotes : `bruce` (25), `sargeras` (45), `task-runner` (04). Propagation progres
 
 Godspeed (00) scanne la fenêtre `[dernier checkpoint .. HEAD]` et flagge les commits faits **sans passer par ulk** (Claude Code mobile, dictée vocale, edits IDE manuels, copilotes tiers). Heuristique multi-signaux : absence de trailer `claude.ai/code`, auteur ≠ session, style hors convention, absence dans `.ulk-reports/accountability.jsonl`. Bruce route ensuite vers `doc-mason` (mise en forme) et `chronicler` (archivage) — agents livrés sur la branche `feat/doc-flow`.
 
+## Verify — Spec ↔ Code Conformance (depuis 2026-05-19)
+
+Slash command `/ulk:verify` (agent **65**) qui répond à **une seule question** : *« le code livré correspond-il à ce qui a été spécifié ? »*
+
+Matrice à 3 dimensions × 3 sévérités :
+
+| Dimension | Sources | Question |
+|-----------|---------|----------|
+| **Completeness** | `## Tasks` + `## Requirements` | A-t-on fait tout ce qui était prévu ? |
+| **Correctness** | `## Requirements` + `## Scénarios` + code | Ce qui est fait, est-ce conforme ? |
+| **Coherence** | `## Design` + `docs/design.md` + conventions repo | Le code respecte-t-il les décisions design ? |
+
+Sévérités : 🔴 **CRITICAL** (bloque archive) · 🟠 **WARNING** (note) · 🟡 **SUGGESTION** (nice-to-fix). Règle d'or anti-faux-positifs (héritée de `base-rules.md` § *Dégradation gracieuse*) : en cas de doute, **SUGGESTION > WARNING > CRITICAL**.
+
+**Câblage automatique** :
+
+| Agent | Phase | Comportement |
+|-------|-------|--------------|
+| **2b3 (08)** | Phase 4.7 (checkpoint) | Non-bloquant — signale CRITICAL dans le rapport, le commit passe |
+| **bruce (25)** | Phase 5.0 (pre-audit gate) | Bloque les audits coûteux (sargeras/ed209/perf) si CRITICAL ; bypass possible avec trailer `⚠️ verify-bypassed:<slugs>` |
+| **task-runner (04)** | Phase 3.1.5 (pre-done gate) | Bloque transition `wip → done` si CRITICAL ; override possible avec trailer `verify-overridden:<slug>` + motif |
+| **/ulk:verify (65)** | Sur demande | Slash command direct sur n'importe quelle carte Faru ou spec obsidian |
+
+**Cibles supportées** : mode `faru` (carte unique `docs/backlog/<slug>/CARD.md`) et mode `obsidian` legacy (`docs/07-spec/spec.md` + `docs/todo.md`). Détection auto via `doc-mode:` dans CLAUDE.md.
+
+**Exit codes** : `0` (clean) / `1` (CRITICAL — bloque l'archive) / `2` (carte introuvable ou minimum vital absent).
+
+**Ne pas confondre avec** :
+- `frontend-qa (02)` → tests fonctionnels/perf/visuels (le code marche-t-il ?)
+- `sargeras (45)` → audit 10 axes scoré (qualité globale du repo)
+- `ed209 (52)` → audit sécurité OWASP
+- `robocop (11)` → fix erreurs build/CI
+
+Verify répond à une question **distincte** : conformité spec ↔ code. Comble une lacune nette de l'écosystème — aucun agent ne mappait *requirement → file:line* jusqu'ici.
+
+Spec complète : `framework/agents/_shared/verify-protocol.md` · Agent : `framework/agents/session/65-verify.md`. Inspiré du workflow `/opsx:verify` d'OpenSpec (Fission-AI, MIT).
+
 ## Plugins Officiels Anthropic (intégrés)
 
 Principe : **ne pas réinventer** — déléguer aux plugins officiels quand ils couvrent le besoin.
@@ -419,6 +462,36 @@ Auditeur UX contre les **30 Laws of UX** ([lawsofux.com](https://lawsofux.com)).
 
 Consultant game design tabletop sur les **28 tenets d'Eric M. Lang** (*A Game of Thrones CCG*, *Star Wars: The Card Game*, *Blood Rage*, *Rising Sun*, *Chaos in the Old World*). Application structurée : identifier le vrai problème → sélectionner 2–4 tenets pertinents → recommandation concrète + coût en complexité explicite. Auto-invoquée sur faction design, victory conditions, resource systems, card mechanics, asymétrie. Pas de hook agent (niche) — disponible si un projet ulk dérive vers le game design.
 
+## Skill /visual-explainer (opt-in — HTML visuel multi-format)
+
+Skill multi-commandes qui transforme la sortie terminale en pages HTML self-contained (`~/.agent/diagrams/`). Source : [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) (MIT). Installée via `./install.sh --with-visual-explainer-skill` dans `~/.claude/skills/visual-explainer/`.
+
+**Pourquoi** : « anything beyond a 3-box flowchart turns into an unreadable mess » en ASCII. Les diagrammes complexes, plans, diff reviews, tables comparatives et restitutions d'audit ne tiennent pas dans le terminal. Cette skill rend en HTML stylé, avec typographie réelle, theme dark/light, Mermaid interactif (zoom/pan), Chart.js pour les dashboards. **Rendu auto des tables** dès 4 lignes ou 3 colonnes (la skill court-circuite l'ASCII).
+
+**Commandes** :
+- `/visual-explainer:generate-web-diagram [contenu]` — diagramme d'architecture / flowchart Mermaid avec zoom-pan-expand
+- `/visual-explainer:generate-visual-plan [intention]` — plan d'implémentation avec analyse de risques visuelle
+- `/visual-explainer:diff-review [diff]` — revue côte-à-côte avec analyse d'architecture
+- `/visual-explainer:plan-review [plan]` — revue critique d'un plan existant
+- `/visual-explainer:project-recap` — recap projet « magazine-quality » (idéal fin de session 2b3)
+- `/visual-explainer:generate-slides [contenu] [--slides]` — slide deck à partir d'une discussion ou d'un audit
+- `/visual-explainer:fact-check [affirmation]` — vérification structurée
+- `/visual-explainer:share-page [fichier.html]` — publication via `scripts/share.sh` (déploie sur Vercel)
+
+**Esthétiques contraintes** (préférées car anti-slop) : *Blueprint* · *Editorial* · *Paper/ink* · IDE themes nommés (Solarized, Dracula, Nord, etc.). Anti-patterns proscrits : Inter/Roboto/Arial seuls comme fonte primaire, indigo/violet `#8b5cf6`, gradient text sur titres, animations glowing, emoji comme icônes de section, cards uniformes parfaitement centrées. « Slop test » : *would this look obviously AI-generated?*
+
+**Coexistence** avec les skills visuelles existantes :
+- `/architecture-diagram` (Cocoon-AI) — HTML+SVG simple, pas de Mermaid, pas de slides. Garder pour les schémas d'archi pures sans interactivité.
+- `/hue` — génère un design language (tokens). Visual-explainer **consomme** un design ; hue **produit** un design system.
+- `kami` — documents pro mis en page (One-Pager, Long Doc, Letter, Resume). Pas de Mermaid ni de diff-review. Visual-explainer = restitution visuelle technique ; kami = livrable éditorial.
+- `architecture-diagram` reste l'option *cheap & local* ; visual-explainer prend le relais dès qu'il faut interactivité, slides ou diff side-by-side.
+
+**Hooks d'invocation naturels** (non câblés automatiquement — laissés aux agents d'opter) : shuri (01) docs visuelles, strange (16) diagrammes reverse-doc, 2b3 (08) project-recap fin de session, mathieu (61) slide deck livrables, sargeras (45) restitution audit en slides, tony (50) plan visuel d'implémentation.
+
+Output : `~/.agent/diagrams/<descriptive-name>.html` — répertoire persistant cross-session, ouverture auto via `open` (macOS) / `xdg-open` (Linux). Pas de dépendances externes runtime (Mermaid + Chart.js + anime.js via CDN). Optionnel : `surf gemini --generate-image` pour les illustrations IA (skippé si `surf` absent — comportement par défaut sur ulk).
+
+Source : `framework/community-skills/visual-explainer/` (Nico Bailon, MIT — github.com/nicobailon/visual-explainer).
+
 ## caveman-shrink MCP proxy (opt-in — cache write)
 
 Proxy stdio (npm `caveman-shrink`, MIT, JuliusBrussee) qui s'intercale entre Claude Code et chaque serveur MCP, et compresse les `description` de `tools/list` / `prompts/list` / `resources/list`. Cible le poste budget **cache write (44%, ~$153/mois)** — gain estimé **-60%** sur les descriptions MCP, soit **-3 à -7%** du budget total ($10–25/mois).
@@ -454,6 +527,15 @@ Règles applicables à tous les agents et à Claude lui-même dans cette session
 **Exceptions obligatoires (jamais de compression)** : décision architecturale (expliquer le WHY pour le futur lecteur) · erreur bloquante (`fichier:ligne:pattern` complet) · sécurité/secrets (détails exhaustifs).
 
 **Outils** : `/caveman` (session, −79% tokens rapports) · frontmatter `caveman: true` (per-agent) · `rtk proxy <cmd>` (output commandes, −60 à −90%). Référence agent : `framework/agents/_shared/base-rules.md` § Concision.
+
+## Skills platform-design (ehmo, opt-in — référentiels HIG/Material par plateforme)
+
+Référentiels de design par plateforme issus de [ehmo/platform-design-skills](https://github.com/ehmo/platform-design-skills) (MIT) — Apple HIG (5 plateformes) + Material Design 3 (Android) + design web. **Référentiels** (le code respecte-t-il les conventions natives de la plateforme ?), à ne pas confondre avec `/web-design-guidelines` (vercel-labs, *review de code* `file:line`).
+
+- **6 skills natives (registry)** : `macos-` · `ios-` · `ipados-` · `watchos-` · `tvos-design-guidelines` (Apple HIG) + `android-design-guidelines` (Material 3 / Jetpack Compose). Déclarées dans `framework/skills-sources.json`, installées à la demande via `ulk skills update` (pas de flag `--with-X`). **Hints d'invocation** : steve (27) pour les 5 plateformes Apple, fluke (48) pour Android.
+- **1 skill web vendorée** : `web-platform-guidelines` (WCAG 2.2 + responsive + perf + PWA, 70+ règles). Renommée de `web-design-guidelines` → `web-platform-guidelines` pour éviter la collision avec la skill vercel-labs homonyme. Bundlée opt-in : `./install.sh --with-ehmo-web-skill` → `~/.claude/skills/web-platform-guidelines/`. **Hints** : agathe (60), stark (58), brique, frontend-qa (02).
+
+Coexistence : ces skills couvrent le **design natif** par plateforme (complément des agents mobile steve/fluke et design agathe/stark) ; `web-design-guidelines` (vercel-labs) reste la passe **code-level** sur les Vercel Web Interface Guidelines. Détail : `@.claude/rules/install-reference.md`.
 
 ## Skills Figma (bundlées)
 

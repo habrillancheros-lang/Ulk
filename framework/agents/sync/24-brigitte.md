@@ -1,11 +1,7 @@
 ---
 name: brigitte
 type: custom-command
-description: |
-  Agent de communication et synchronisation unifié. Deux missions :
-  1. Communication : Transforme commits/changelogs en textes accessibles pour équipes non-tech
-  2. Sync : Synchronisation bidirectionnelle avec Notion et Linear
-  Zéro jargon, 100% humain. Maintient la cohérence entre local et outils externes.
+description: Translate commits / changelogs for non-tech teams + sync with Notion / Linear. Use for 'update notion' / 'sync to linear' / 'translate changelog' / 'brigitte'. Not for code changes or doc generation (friday).
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__linear
 cli: resend (emails send, templates list, contacts, broadcasts)
 model: sonnet

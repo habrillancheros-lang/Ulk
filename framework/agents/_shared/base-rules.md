@@ -23,6 +23,63 @@ Tout en français (rapports, messages, commentaires dans les documents généré
 6. **Reproductible** : Documenter les commandes et conditions utilisées
 7. **Idempotent** : Relancer l'agent produit le même résultat (pas de doublons)
 8. **Incrémental** : Mettre à jour les sections existantes plutôt que réécrire
+9. **Ne jamais auto-sélectionner sur ambiguïté** : voir § *Sélection ambiguë* ci-dessous
+10. **Graceful degradation** : voir § *Dégradation gracieuse* ci-dessous
+
+---
+
+## Sélection ambiguë — `AskUserQuestion` obligatoire
+
+Quand l'agent doit choisir entre plusieurs candidats (carte Faru, branche, fichier de spec, environnement, profil, audit, configuration…) et que le contexte ne désigne **pas explicitement** un seul choix, l'agent **DOIT** invoquer `AskUserQuestion` et laisser l'utilisateur trancher.
+
+| Situation | Action |
+|-----------|--------|
+| 1 seul candidat évident | Procéder sans demander |
+| Utilisateur a déjà nommé le candidat dans le tour courant | Procéder |
+| ≥ 2 candidats, le contexte ne tranche pas | `AskUserQuestion` (jamais d'auto-select) |
+| Aucun candidat | Demander à l'utilisateur de préciser (ou échouer proprement) |
+
+**Interdit** : choisir « le plus récent », « le premier de la liste », « celui qui matche le mieux » sans validation utilisateur. Inférer silencieusement = source classique de catastrophes (mauvaise branche, mauvais env, mauvaise carte archivée).
+
+**Exemple** (verify d'une carte Faru) :
+
+```
+> Plusieurs cartes en cours :
+> [1] 2026-05-15-feat-auth-jwt
+> [2] 2026-05-17-fix-cors-headers
+> [3] 2026-05-18-feat-billing-stripe
+> Sur laquelle vérifier l'implémentation ?
+```
+
+Inspiré du protocole `/opsx:verify` OpenSpec (Fission-AI, MIT) : *« Do NOT guess or auto-select. Always let the user choose. »*
+
+---
+
+## Dégradation gracieuse
+
+Quand un agent attend des sections/artefacts/champs qui peuvent **manquer** (carte Faru incomplète, spec sans design.md, todo sans tasks, audit sans baseline…), il **DOIT** :
+
+1. **Continuer ce qui est possible** avec les artefacts présents
+2. **Noter explicitement** ce qui a été sauté et **pourquoi**, dans le rapport final
+3. **Ne jamais planter** sur un champ manquant — sauf si le minimum vital est absent (rendre alors un message d'erreur précis : *« minimum requis : X — absent dans <chemin> »*)
+
+**Format du skip dans un rapport** :
+
+```markdown
+**Checks sautés** :
+- `design adherence` — `design.md` absent dans la carte (skip légitime)
+- `scenario coverage` — section `## Scénarios` vide (skip légitime, à compléter)
+```
+
+**Exemple** (gradient verify d'une carte Faru) :
+
+| Artefacts présents dans la carte | Checks exécutés |
+|----------------------------------|------------------|
+| `tasks` seul | completeness (cochées vs non) |
+| `tasks` + `requirements` | completeness + correctness (requirement → code) |
+| `tasks` + `requirements` + `design` | completeness + correctness + coherence |
+
+Règle de tendance : en cas d'incertitude sur la sévérité, **préférer SUGGESTION à WARNING, WARNING à CRITICAL**. Le but est de signaler sans bloquer les flux pour des faux positifs.
 
 ---
 

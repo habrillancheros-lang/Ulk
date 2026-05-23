@@ -40,6 +40,8 @@ type installFlags struct {
 	withUXMovement     bool
 	withLawsOfUX       bool
 	withLangGame       bool
+	withVisualExplainer bool
+	withEhmoWeb        bool
 	withAccountability bool
 	withContextMode    bool
 	withRefusalScope   bool
@@ -47,6 +49,8 @@ type installFlags struct {
 	withStatusline     bool
 	withFaru           bool
 	withoutFaru        bool
+	withUpdateCheck    bool
+	withoutUpdateCheck bool
 	withKami           bool
 	withCodeGraph      bool
 	withCloudCLIs      bool
@@ -119,6 +123,8 @@ func init() {
 	f.Bool("with-ux-movement-skill", false, "Install ux-movement-design skill (rogertinch, MIT) — UX advisor on UX Movement corpus (319 articles, Anthony Hobday)")
 	f.Bool("with-laws-of-ux-skill", false, "Install laws-of-ux-design skill (rogertinch, MIT) — audit UI against the 30 Laws of UX (lawsofux.com)")
 	f.Bool("with-lang-game-skill", false, "Install lang-game-design skill (rogertinch, MIT) — tabletop game design consultant on Eric M. Lang's 28 tenets")
+	f.Bool("with-visual-explainer-skill", false, "Install visual-explainer skill (nicobailon, MIT) — terminal output → self-contained HTML (Mermaid diagrams, diff/plan review, slides, tables) → ~/.agent/diagrams/")
+	f.Bool("with-ehmo-web-skill", false, "Install web-platform-guidelines skill (ehmo, MIT) — web platform design + WCAG 2.2 reference (renamed from web-design-guidelines to avoid the vercel-labs collision)")
 	f.Bool("with-accountability", false, "Install accountability audit trail hook (mutations → accountability.jsonl + read coverage ratio → read-coverage.jsonl)")
 	f.Bool("with-context-mode", false, "Install context-mode SQLite hook (saves -$8 to -$24/month)")
 	f.Bool("with-refusal-scope", false, "Install refusal-scope PreToolUse enforcer hook")
@@ -126,6 +132,8 @@ func init() {
 	f.Bool("with-statusline", false, "Install ulk statusline (cwd · model · ctx% · P0 Kanban · git hash)")
 	f.Bool("with-faru", false, "Install faru kanban CLI (default since 2026-05-18; flag kept for compat)")
 	f.Bool("without-faru", false, "Skip faru install (keeps project in obsidian legacy mode)")
+	f.Bool("with-update-check", false, "Install daily update-check hook (default on; flag kept for compat)")
+	f.Bool("without-update-check", false, "Skip the daily update-check hook (Bruce Phase 0.6)")
 	f.Bool("with-kami-skill", false, "Install kami documents skill (npx skills add tw93/kami)")
 	f.Bool("with-code-graph", false, "Print Code Review Graph install instructions (Python 3.10+ required)")
 	f.Bool("with-session-defaults", false, "Install /session-defaults skill (writes CLAUDE_CODE_DISABLE_1M_CONTEXT + CLAUDE_AUTOCOMPACT_PCT_OVERRIDE to settings.json)")
@@ -389,6 +397,8 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-ux-movement-skill", &flags.withUXMovement)
 	boolFlag("with-laws-of-ux-skill", &flags.withLawsOfUX)
 	boolFlag("with-lang-game-skill", &flags.withLangGame)
+	boolFlag("with-visual-explainer-skill", &flags.withVisualExplainer)
+	boolFlag("with-ehmo-web-skill", &flags.withEhmoWeb)
 	boolFlag("with-accountability", &flags.withAccountability)
 	boolFlag("with-context-mode", &flags.withContextMode)
 	boolFlag("with-refusal-scope", &flags.withRefusalScope)
@@ -396,6 +406,8 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-statusline", &flags.withStatusline)
 	boolFlag("with-faru", &flags.withFaru)
 	boolFlag("without-faru", &flags.withoutFaru)
+	boolFlag("with-update-check", &flags.withUpdateCheck)
+	boolFlag("without-update-check", &flags.withoutUpdateCheck)
 	boolFlag("with-kami-skill", &flags.withKami)
 	boolFlag("with-code-graph", &flags.withCodeGraph)
 	boolFlag("with-cloud-clis", &flags.withCloudCLIs)
@@ -467,6 +479,8 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("ux-movement-design", flags.withUXMovement)
 	set("laws-of-ux-design", flags.withLawsOfUX)
 	set("lang-game-design", flags.withLangGame)
+	set("visual-explainer", flags.withVisualExplainer)
+	set("ehmo-web-platform", flags.withEhmoWeb)
 	set("accountability", flags.withAccountability)
 	set("context-mode", flags.withContextMode)
 	set("refusal-scope", flags.withRefusalScope)
@@ -506,6 +520,9 @@ func applyFlags(flags installFlags, state *installer.State) {
 	// These run AFTER the additive --with-* loop so the user's intent wins.
 	if flags.withoutFaru {
 		state.Modules["faru"] = false
+	}
+	if flags.withoutUpdateCheck {
+		state.Modules["update-check"] = false
 	}
 }
 

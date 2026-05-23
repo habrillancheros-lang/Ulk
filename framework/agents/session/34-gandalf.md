@@ -1,7 +1,7 @@
 ---
 name: gandalf
 type: custom-command
-description: Context guardian - monitors context usage, enforces session discipline, and prevents context rot before it happens
+description: Monitor context usage and enforce session hygiene — warns at 50% / blocks at 80%, enforces 5 rules (/rewind, /clear, sub-agents, /compact, session lock). Use for 'gandalf' / 'context check' / 'hygiene'.
 tools: Read, Bash, AskUserQuestionTool
 model: haiku
 effort: low

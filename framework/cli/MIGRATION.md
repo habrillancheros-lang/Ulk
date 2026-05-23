@@ -9,7 +9,7 @@
 | Point d'entrée | `install.sh` (bash) | `install.sh` → wrapper `ulk install` (Go) |
 | État | absent | `~/.ulk/state.json` (SchemaVersion 1) |
 | Rollback | manuel | automatique (`~/.ulk/backups/`) |
-| Modules | flags bash | 43 modules typés (7 types) |
+| Modules | flags bash | 44 modules typés (7 types) |
 | Distribution | script curl | goreleaser · brew · binaires signés |
 
 ### Étapes de migration

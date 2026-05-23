@@ -31,6 +31,7 @@ required_patterns:
   - "agents/08-2b3.md"
   - "shuri mode=spec"
   - "shuri mode=todo"
+  - "update-check.sh"
 
 forbidden_patterns:
   - "TODO:"

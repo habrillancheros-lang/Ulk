@@ -1,7 +1,7 @@
 ---
 name: robocop
 type: custom-command
-description: Detective and fixer for all types of errors - runtime, compilation, tests, linting. Works directly or via GitHub issues.
+description: Fix all error types — runtime / compilation / tests / linting / CI failures. Works from error output, GitHub issues, or direct call. Not for refactoring (vision) or doc updates (shuri).
 tools: View, Read, Grep, Glob, Bash, Write, Edit, MultiEdit, AskUserQuestionTool, Task
 model: opus
 effort: xhigh

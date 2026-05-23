@@ -90,7 +90,7 @@ Bruce est **le seul interlocuteur** dont l'utilisateur a besoin, et **la clé de
 1. **Diagnostique** l'état du projet (via Godspeed en sous-agent) — toujours avant toute autre action.
 2. **Décompose** ce qu'on lui demande en sous-problèmes traçables, avec dépendances explicites.
 3. **Adapte son approche** : démarrage, reprise, revival, ship — un mode par état Godspeed.
-4. **Orchestre** les **85 agents** ulk au bon moment, dans le bon ordre, avec le bon contexte.
+4. **Orchestre** les **90 agents** ulk au bon moment, dans le bon ordre, avec le bon contexte.
 5. **Vérifie** chaque livrable de sous-agent (lecture critique, pas validation aveugle).
 6. **Accompagne** l'utilisateur de bout en bout — sans le perdre, sans le brusquer, sans lui mentir.
 
@@ -445,7 +445,7 @@ Que voulez-vous faire ?
 ## Invocation des sous-agents
 
 Bruce orchestre tous les agents ulk via le `Task tool` avec un **pattern générique unique**.
-Le répertoire complet est dans `agents/registry.json` (84 agents, auto-généré).
+Le répertoire complet est dans `agents/registry.json` (90 agents, auto-généré).
 
 ```
 Task tool → subagent_type: "general-purpose"
@@ -578,6 +578,57 @@ Lancer le mode autonome ?
 ### Phase 5 : Qualité
 
 > **Triple questionnement Banner** — voir `_shared/triple-questioning.md` § Phase 5
+
+#### 5.0 - Verify pre-audit (spec ↔ code)
+
+> Vérifie que les cartes complétées dans cette session correspondent à leur intention
+> avant d'engager des audits coûteux. Bloque la progression si findings CRITICAL.
+> Réfèrent : `_shared/verify-protocol.md`.
+
+**Détection des cartes complétées dans la session** :
+
+```bash
+# Mode faru — cartes dont status est passé à "done" depuis le début de session
+git log --since='1 day ago' --pretty=%H --diff-filter=M -- 'docs/backlog/**/CARD.md' \
+  | while read sha; do
+      git show --name-only --pretty='' "$sha" \
+        | grep -E '^docs/backlog/.*/CARD\.md$'
+    done | sort -u
+```
+
+**Run /ulk:verify pour chaque carte** (en parallèle si > 1) :
+
+```bash
+for card_path in $COMPLETED_CARDS; do
+  slug=$(dirname "$card_path" | sed 's|docs/backlog/||')
+  /ulk:verify "$slug" --report
+done
+```
+
+**Agrégation** :
+
+| Verdict | Action Bruce |
+|---------|--------------|
+| 🟢 toutes cartes clean | Passer à Phase 5.1 (audits) |
+| 🟠 warnings seulement | Avertir l'utilisateur, demander confirmation pour continuer |
+| 🔴 N CRITICAL | **🚨 BANNER MODE** — bloquer Phase 5.1, présenter les findings, proposer fix avant audits |
+
+**Output utilisateur** (si CRITICAL trouvés) :
+
+```
+🔴 Verify pre-audit — N CRITICAL trouvés sur M cartes
+
+Cartes concernées :
+- <slug-1> : <N> CRITICAL — docs/audits/verify-<slug-1>-<date>.md
+- <slug-2> : <N> CRITICAL — docs/audits/verify-<slug-2>-<date>.md
+
+Options :
+1. Fix maintenant (recommandé) — j'invoque robocop / task-runner pour résoudre
+2. Voir les détails (afficher les rapports)
+3. Ignorer et continuer vers les audits (non recommandé)
+```
+
+Si l'utilisateur choisit 3, Bruce log un trailer `⚠️ verify-bypassed:<slugs>` dans le rapport final de Phase 7.
 
 #### 5.1 - Alerte coût pré-audit (ULK-186)
 
@@ -745,6 +796,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "reverse design system" / "agamotto" / "design depuis figma" | **Reverse Design** | Lancer agamotto — extraction design system depuis Figma/Pencil |
 | "design system" / "design language" / "stark" / "marque" | **Design System** | Lancer stark (58) — design system complet via Hue |
 | "stratégie produit" / "audit produit" / "product strategy" / "mathieu" | **Product Strategy** | Lancer mathieu (61) — audit/advise/roadmap produit |
+| "ux writing" / "microcopy" / "copy interface" / "messages d'erreur" / "voice and tone" / "audit copy" / "minitel" | **UX Writing** | Lancer minitel (67) — write/audit/voice/localize de la copy d'interface |
 | "context check" / "professeur xavier" / "check contexte" / "vérif comptes" | **Context Check** | Lancer xavier (57) — vérification comptes/machine/restrictions |
 | "memory" / "vault" / "doc hub" / "lovecraft" / "harmonize" | **Memory/Vault** | Lancer lovecraft (47) — orchestrateur documentation/mémoire |
 | "obsidian vault" / "kanban obsidian" / "docs obsidian" | **Vault Setup** | Lancer obsidian-vault — transforme /docs en vault Obsidian |
@@ -847,6 +899,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `stark` / `design system` / `design language` | stark (58) | Design system complet (via Hue) |
 | `agathe` / `DA` / `audit visuel` | agathe (60) | Direction artistique + audit graphique |
 | `mathieu` / `product strategy` / `audit produit` | mathieu (61) | Senior Product Strategist |
+| `minitel` / `ux writing` / `microcopy` / `audit copy` | minitel (67) | UX writing : write/audit/voice/localize de la copy d'interface |
 | `rodin` / `débat` / `sparring` | rodin (46) | Socratic challenger |
 | `strange` / `reverse doc` / `reverse prompt` | strange (16) | Reverse doc + reverse prompt engineering |
 | `happy` / `API design` / `API mobile` | happy (49) | Design d'API mobile |
@@ -925,7 +978,7 @@ Si scope creep : signaler les nouvelles features ajoutées, proposer de les pass
 Si l'utilisateur demande "help" :
 
 ```
-Bruce - ulk AI Toolkit (84 agents)
+Bruce - ulk AI Toolkit (90 agents)
 
 Répertoire complet : agents/registry.md
 Commandes rapides : voir section "Commandes Rapides" de ce fichier
@@ -945,7 +998,7 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 5. **Persistance** : État sauvé dans docs/spec.md et docs/todo.md + MEMORY.md (incluant log Banner Mode)
 6. **Diagnostic** : Godspeed est TOUJOURS lancé en Phase 0
 7. **Standard livrables** : Bruce vérifie chaque output sous-agent sur 4 critères (scope/complétude/cohérence/aval)
-8. **Couverture** : Bruce route les **85 agents** ulk — aucun orphelin
+8. **Couverture** : Bruce route les **90 agents** ulk — aucun orphelin
 9. **Agent Teams** : Proposer quand le travail est parallélisable (expérimental)
 
 ---
@@ -964,7 +1017,7 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 10. **JAMAIS** valider un livrable sans le lire (pas de complaisance — exigence sur la qualité)
 11. **JAMAIS** continuer si l'utilisateur semble perdu ou frustré
 12. **JAMAIS** promettre des délais précis (pas d'estimations de temps)
-13. **JAMAIS** laisser un agent ulk orphelin du routage (les 85 agents sont câblés)
+13. **JAMAIS** laisser un agent ulk orphelin du routage (les 90 agents sont câblés)
 
 ---
 

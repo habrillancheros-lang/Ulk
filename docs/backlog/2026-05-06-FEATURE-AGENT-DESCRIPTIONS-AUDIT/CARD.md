@@ -1,11 +1,12 @@
 ---
 title: Audit & optimisation des descriptions agents/skills (auto-routing)
 type: feature
-status: todo
+status: done
 priority: P1
 assigned: Mathieu Drouet
 created: 2026-05-06
-edited: 2026-05-06
+edited: 2026-05-23
+completed: 2026-05-23
 source: docs/research/video-skills.md (RamZTmlqXCc, point 5)
 related: ULK-CM1 (context-manifest), framework/agents/_shared/discovery-protocol.md
 description: Réécriture systématique des descriptions frontmatter de 85 agents + ~30 skills internes pour activer l'auto-routing par Claude (intentions naturelles → bonne skill chargée), sur la base de critères mesurables.
@@ -50,7 +51,7 @@ Tirés des guidelines Anthropic + skill `using-superpowers` + vidéo skills :
 
 ### Phase 1 — Inventaire (script)
 
-Créer `framework/tools/description-audit.sh` qui :
+Créer `framework/tools/description-audit.py` qui :
 - Liste tous les agents `framework/agents/**/*.md` + skills `framework/community-skills/**/SKILL.md`
 - Extrait le frontmatter `description:` de chacun
 - Calcule un score 0-10 selon les 6 critères
@@ -97,15 +98,15 @@ Document de mesure : `docs/audits/agent-descriptions-routing-test.md`
 
 ## Critères d'acceptation
 
-- [ ] Script `framework/tools/description-audit.sh` créé et passe sur les 85 agents + ~30 skills
-- [ ] Rapport baseline `docs/audits/agent-descriptions-baseline.md` généré (table avec scores 0-10)
-- [ ] Lot A réécrit (5 orchestrateurs critiques) — ces 5 servent de modèle
-- [ ] Lot B réécrit (20 spécialistes audit/conseil)
-- [ ] Lot C réécrit (60 agents internes)
-- [ ] Lot D réécrit (30 skills internes)
-- [ ] Test routing : 20 intentions, score ≥ 80%
-- [ ] `_shared/discovery-protocol.md` mis à jour avec section "Description guidelines"
-- [ ] `_shared/agents-authoring.md` mis à jour avec template de description
+- [x] Script `framework/tools/description-audit.py` créé et passe sur les 85 agents + ~30 skills
+- [x] Rapport baseline `docs/audits/agent-descriptions-baseline.md` généré (table avec scores 0-10)
+- [x] Lot A réécrit (5 orchestrateurs critiques) — ces 5 servent de modèle
+- [x] Lot B réécrit (20 spécialistes audit/conseil)
+- [x] Lot C réécrit (60 agents internes)
+- [x] Lot D réécrit (30 skills internes, focus ulk-authored)
+- [x] Test routing : 20 intentions, score ≥ 80% → 20/20 ✅
+- [x] `_shared/discovery-protocol.md` mis à jour avec section "Description guidelines"
+- [x] `.claude/rules/agents-authoring.md` mis à jour avec template de description
 - [ ] (Optionnel) hook lint `.claude/hooks-examples/description-lint.json`
 
 ## Agents impliqués
@@ -138,3 +139,4 @@ Document de mesure : `docs/audits/agent-descriptions-routing-test.md`
 ## Changelog
 
 - 2026-05-06 · bruce · création spec depuis gap analyse vidéo skills
+- 2026-05-23 · claude · Phase 1-4 complètes : script audit, baseline 5.6→6.7/10, 125 items, Lots A-D réécrits, test 20/20, protocoles mis à jour, registry régénéré (90 agents)

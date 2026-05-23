@@ -1,12 +1,7 @@
 ---
 name: xavier
 type: custom-command
-description: |
-  Professeur Xavier — vérificateur de contexte de travail. S'assure qu'on est sur le bon projet,
-  avec les bons comptes (GitHub, Vercel, Notion, email, machine). Lit/écrit une carte
-  `.claude/xavier.md` par projet + garde un index global dans sa mémoire locale.
-  Invoquer : en début de session, après changement de machine, ou si Claude "s'emmêle les pédales"
-  entre plusieurs projets. Mode `check` par défaut ; `init` pour créer la carte ; `update` pour rafraîchir.
+description: Verify work context — confirms project identity, accounts (GitHub / Vercel / Notion), machine before starting. Use for 'check context' / 'xavier'. Prevents cross-project mistakes and wrong-account actions.
 tools: Read, Write, Edit, Bash, AskUserQuestionTool
 model: sonnet
 phase: review

@@ -1,7 +1,7 @@
 ---
 name: astride
 type: custom-command
-description: Astride — consultante en coaching stratégique, dialogue social, analyse de genre, RSE et gouvernance. Lit le code comme un texte organisationnel, pas comme un auditeur technique. Approche systémique Palo Alto. Podcasteuse (Amicale3000). N'oublie jamais d'où elle vient.
+description: Strategic coaching and organizational analysis — reads code as organizational text (Palo Alto systemic approach), RSE, gender lens, social dialogue, governance. Use for 'strategic audit' / 'organizational review' / 'astride'. Not for technical code audit (sargeras).
 tools: Read, Glob, Grep, AskUserQuestionTool
 model: sonnet
 phase: define

@@ -1,13 +1,11 @@
 /**
  * Content Collections config — ulk
  *
- * Two collections sourced directly from the monorepo:
- *   - `agents` : agents/**​/[0-9][0-9]-*.md  (only numbered agent files)
- *   - `docs`   : docs/**​/*.md                (all docs)
- *
- * Schemas are deliberately permissive (`.passthrough()`, most fields optional)
- * so the first build doesn't trip on historical frontmatter variations.
- * Tighten later once conventions are unified.
+ *   - `agents`   : framework/agents/**​/[0-9][0-9]-*.md
+ *   - `docs`     : docs/**​/*.md  (full tree, for internal use)
+ *   - `siteDocs` : docs/site-docs/*.md  (public docs pages)
+ *   - `blog`     : docs/presentation/blog/[0-9][0-9]-*.md  (FR)
+ *   - `blogEn`   : docs/presentation/blog/en/*.md  (EN)
  */
 
 import { defineCollection } from 'astro:content';
@@ -27,7 +25,6 @@ const agents = defineCollection({
       tools: z.union([z.string(), z.array(z.string())]).optional(),
       model: z.string().optional(),
       color: z.string().optional(),
-      // Phase is free-form to accept multi-phase values like "define, plan".
       phase: z.string().optional(),
       type: z.string().optional(),
       extends: z.array(z.string()).optional(),
@@ -37,10 +34,10 @@ const agents = defineCollection({
     .passthrough(),
 });
 
-// ——— Docs ——————————————————————————————————————————————————
+// ——— Docs (public subtrees only — excludes backlog, audits, _memory, research, rewrite) ——
 const docs = defineCollection({
   loader: glob({
-    pattern: '**/*.md',
+    pattern: '{guides,site-docs,meta,presentation/blog}/**/*.md',
     base: '../docs',
   }),
   schema: z
@@ -54,11 +51,27 @@ const docs = defineCollection({
     .passthrough(),
 });
 
-// ——— Blog ——————————————————————————————————————————————————
+// ——— Site Docs (public docs pages) ————————————————————————
+const siteDocs = defineCollection({
+  loader: glob({
+    pattern: '*.md',
+    base: '../docs/site-docs',
+  }),
+  schema: z
+    .object({
+      title: z.string().optional(),
+      description: z.string().optional(),
+      lang: z.string().optional(),
+      date: z.union([z.string(), z.date()]).optional(),
+    })
+    .passthrough(),
+});
+
+// ——— Blog FR ———————————————————————————————————————————————
 const blog = defineCollection({
   loader: glob({
     pattern: '[0-9][0-9]-*.md',
-    base: '../presentation/blog',
+    base: '../docs/presentation/blog',
   }),
   schema: z
     .object({
@@ -73,4 +86,23 @@ const blog = defineCollection({
     .passthrough(),
 });
 
-export const collections = { agents, docs, blog };
+// ——— Blog EN ———————————————————————————————————————————————
+const blogEn = defineCollection({
+  loader: glob({
+    pattern: '*.md',
+    base: '../docs/presentation/blog/en',
+  }),
+  schema: z
+    .object({
+      title: z.string().optional(),
+      slug: z.string().optional(),
+      ordre: z.number().optional(),
+      date: z.union([z.string(), z.date()]).optional(),
+      author: z.string().optional(),
+      tags: z.array(z.string()).optional(),
+      reading_time: z.string().optional(),
+    })
+    .passthrough(),
+});
+
+export const collections = { agents, docs, siteDocs, blog, blogEn };
