@@ -1,6 +1,6 @@
 ---
 name: obsidian-cli
-description: Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes.
+description: Run Obsidian CLI commands — read, create, search, manage notes / tasks / properties from command line. Supports plugin dev (reload, JS eval, DOM inspect, screenshot). Use for 'obsidian vault' / 'manage notes' / 'vault operations' / 'obsidian plugin dev'. Requires Obsidian app open.
 metadata:
   author: kepano
   source: https://github.com/kepano/obsidian-skills

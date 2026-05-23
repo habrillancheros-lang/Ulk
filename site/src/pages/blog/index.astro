@@ -1,7 +1,7 @@
 ---
 /**
- * /blog — liste des articles de présentation ulk.
- * Source : presentation/blog/ (content collection 'blog').
+ * /blog — articles EN (primary) + FR.
+ * Sources : blogEn collection (EN) + blog collection (FR).
  */
 import { getCollection } from 'astro:content';
 
@@ -9,61 +9,117 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import Divider from '~/components/srcl/Divider.astro';
 import Badge from '~/components/srcl/Badge.astro';
 
-const entries = (await getCollection('blog')).sort((a, b) => {
+const enEntries = (await getCollection('blogEn')).sort((a, b) => {
   const ao = (a.data.ordre as number | undefined) ?? 99;
   const bo = (b.data.ordre as number | undefined) ?? 99;
   return ao - bo;
 });
+
+const frEntries = (await getCollection('blog')).sort((a, b) => {
+  const ao = (a.data.ordre as number | undefined) ?? 99;
+  const bo = (b.data.ordre as number | undefined) ?? 99;
+  return ao - bo;
+});
+
+const fmtDate = (d: unknown, locale: string) =>
+  d
+    ? new Date(d as string).toLocaleDateString(locale, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
+    : '';
 ---
 
 <BaseLayout
   title="blog — ulk"
-  description="Articles de présentation du framework ulk : architecture, agents majeurs, use cases, avantages."
+  description="6-part series on ulk: architecture, major agents, use cases, pros and cons. Available in French and English."
 >
   <section class="u-container-wide">
     <header class="u-stack">
       <p class="u-label">PUBLICATION</p>
       <h1 class="u-h1">Blog</h1>
       <p class="u-muted">
-        Série de {entries.length} articles sur ulk — comment ça marche, les agents clés, les use cases, les avantages et les limites.
+        A {enEntries.length}-part series on ulk — how it works, the key agents, use cases, and trade-offs.
+        Available in English and French.
       </p>
     </header>
   </section>
 
   <Divider />
 
-  <section class="u-container-wide blog-list">
-    {entries.map((entry) => {
-      const titre = (entry.data.titre as string | undefined) ?? entry.id;
-      const tags = (entry.data.tags as string[] | undefined) ?? [];
-      const duree = entry.data.duree_lecture as string | undefined;
-      const ordre = (entry.data.ordre as number | undefined)?.toString().padStart(2, '0') ?? '—';
-      const date = entry.data.date
-        ? new Date(entry.data.date as string).toLocaleDateString('fr-FR', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-          })
-        : '';
+  {/* ── EN ── */}
+  <section class="u-container-wide blog-section">
+    <header class="blog-section__head">
+      <h2 class="u-label">ENGLISH</h2>
+      <Badge tone="muted">{enEntries.length} articles</Badge>
+    </header>
+    <div class="blog-list">
+      {enEntries.map((entry) => {
+        const title = (entry.data.title as string | undefined) ?? entry.id;
+        const tags = (entry.data.tags as string[] | undefined) ?? [];
+        const reading = entry.data.reading_time as string | undefined;
+        const ordre = (entry.data.ordre as number | undefined)?.toString().padStart(2, '0') ?? '—';
+        const date = fmtDate(entry.data.date, 'en-US');
 
-      return (
-        <a href={`/blog/${entry.id}`} class="blog-card">
-          <div class="blog-card__top">
-            <span class="blog-card__num">{ordre}</span>
-            {duree && <span class="blog-card__duration">{duree}</span>}
-          </div>
-          <h2 class="blog-card__title">{titre}</h2>
-          {date && <p class="blog-card__date u-muted">{date}</p>}
-          {tags.length > 0 && (
-            <div class="blog-card__tags">
-              {tags.map((tag: string) => (
-                <Badge tone="muted">{tag}</Badge>
-              ))}
+        return (
+          <a href={`/blog/en/${entry.id}`} class="blog-card">
+            <div class="blog-card__top">
+              <span class="blog-card__num">{ordre}</span>
+              {reading && <span class="blog-card__duration">{reading}</span>}
+              <Badge tone="muted">EN</Badge>
             </div>
-          )}
-        </a>
-      );
-    })}
+            <h2 class="blog-card__title">{title}</h2>
+            {date && <p class="blog-card__date u-muted">{date}</p>}
+            {tags.length > 0 && (
+              <div class="blog-card__tags">
+                {tags.map((tag: string) => (
+                  <Badge tone="muted">{tag}</Badge>
+                ))}
+              </div>
+            )}
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <Divider />
+
+  {/* ── FR ── */}
+  <section class="u-container-wide blog-section">
+    <header class="blog-section__head">
+      <h2 class="u-label">FRANÇAIS</h2>
+      <Badge tone="muted">{frEntries.length} articles</Badge>
+    </header>
+    <div class="blog-list">
+      {frEntries.map((entry) => {
+        const titre = (entry.data.titre as string | undefined) ?? entry.id;
+        const tags = (entry.data.tags as string[] | undefined) ?? [];
+        const duree = entry.data.duree_lecture as string | undefined;
+        const ordre = (entry.data.ordre as number | undefined)?.toString().padStart(2, '0') ?? '—';
+        const date = fmtDate(entry.data.date, 'fr-FR');
+
+        return (
+          <a href={`/blog/${entry.id}`} class="blog-card">
+            <div class="blog-card__top">
+              <span class="blog-card__num">{ordre}</span>
+              {duree && <span class="blog-card__duration">{duree}</span>}
+              <Badge tone="muted">FR</Badge>
+            </div>
+            <h2 class="blog-card__title">{titre}</h2>
+            {date && <p class="blog-card__date u-muted">{date}</p>}
+            {tags.length > 0 && (
+              <div class="blog-card__tags">
+                {tags.map((tag: string) => (
+                  <Badge tone="muted">{tag}</Badge>
+                ))}
+              </div>
+            )}
+          </a>
+        );
+      })}
+    </div>
   </section>
 </BaseLayout>
 
@@ -143,6 +199,17 @@ const entries = (await getCollection('blog')).sort((a, b) => {
     flex-wrap: wrap;
     gap: var(--uz-space-xs);
     margin-top: var(--uz-space-xs);
+  }
+
+  .blog-section {
+    padding-block: var(--uz-space-xl);
+  }
+
+  .blog-section__head {
+    display: flex;
+    align-items: center;
+    gap: var(--uz-space-sm);
+    margin-bottom: var(--uz-space-lg);
   }
 
   @media (max-width: 640px) {

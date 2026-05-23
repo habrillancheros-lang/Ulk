@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-05-18
+date: 2026-05-23
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,49 +17,51 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**87 agents** — machine-readable: `agents/registry.json`
+**90 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:blackemperor` | **opus**·xhigh | 🎭orchestrator | Unified orchestrator with 5 modes - audit, legacy, release, review, ship |
-| `/ulk:bruce` | **opus**·xhigh | 🎭orchestrator | Point d'entrée principal ulk - Product Manager orchestrateur qui démarre, rep... |
-| `/ulk:lovecraft` | **opus**·xhigh | 🎭orchestrator | Super agent documentation Obsidian — orchestre l'analyse, la reconstruction e... |
-| `/ulk:mathieu` | **opus**·xhigh | 🎭orchestrator | Mathieu — Senior Product Strategist. 10+ ans en SaaS B2B, IoT, mobile et sant... |
+| `/ulk:bruce` | **opus**·xhigh | 🎭orchestrator | Primary ulk entry point — orchestrates all 90 agents for any project. Use for... |
+| `/ulk:lovecraft` | **opus**·xhigh | 🎭orchestrator | Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), dist... |
+| `/ulk:mathieu` | **opus**·xhigh | 🎭orchestrator | Senior product strategist — product audit, roadmap, LLM integration, business... |
 | `/ulk:project-decomposer` | sonnet | 📋plan | Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdo... |
-| `/ulk:tony` | **opus**·xhigh | 💡define | Tony — Ingénieur en chef. Analyse un brief/intention et propose via questionn... |
+| `/ulk:tony` | **opus**·xhigh | 💡define | Recommend tech stack and architecture for new / legacy projects — questionnai... |
 
 ## Documentation
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:agamotto` | **opus**·xhigh | 🔍review | Reverse design system agent - analyse un fichier Figma, Pencil ou Penpot pour... |
-| `/ulk:friday` | sonnet | 🚀ship | Gestionnaire de documentation unifié : génère le contexte LLM (docs/context.m... |
+| `/ulk:agamotto` | **opus**·xhigh | 🔍review | Extract design system from Figma / Pencil / Penpot files — generates docs/des... |
+| `/ulk:friday` | sonnet | 🚀ship | Generate LLM context (docs/context.md, 15K max) and organize /docs — frontmat... |
 | `/ulk:marketing-maestro` | sonnet | 🚀ship | Orchestrateur marketing pour sites vitrines - audite, optimise et améliore la... |
-| `/ulk:obsidian-vault` | sonnet | 🚀ship | Transforme le dossier /docs en vault Obsidian complet — structure, frontmatte... |
-| `/ulk:shuri` | sonnet | 💡define, 📋plan | Pipeline documentaire unifié : analyse projet → spec.md → todo.md Kanban → sy... |
-| `/ulk:strange` | **opus**·xhigh | 🔍review | Reverse documentation agent. Deux modes : - (défaut) Analyse le code source d... |
+| `/ulk:obsidian-vault` | sonnet | 🚀ship | Transform /docs into a complete Obsidian vault — structure, frontmatter, wiki... |
+| `/ulk:shuri` | sonnet | 💡define, 📋plan | Generate or update project documentation — spec.md, todo.md Kanban, CLAUDE.md... |
+| `/ulk:strange` | **opus**·xhigh | 🔍review | Reverse-document a codebase or reverse-engineer AI prompts — generates docs/r... |
 
 ## Audit & Quality
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:a11y-auditor` | sonnet | 🔍review | Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le co... |
-| `/ulk:agathe` | **opus**·xhigh | 🔍review, 🎭orchestrator | Agathe — DA · Graphic designer · UI · UX · Print + chef d'orchestre design. G... |
-| `/ulk:alex` | sonnet | 🔍review | Alex — Conseiller-auditeur musitech. Audite et conseille sur les projets à l'... |
+| `/ulk:agathe` | **opus**·xhigh | 🔍review, 🎭orchestrator | Design system guardian — reviews visual consistency, typography, palette, lay... |
+| `/ulk:alex` | sonnet | 🔍review | Audit and advise on music-tech projects — Laravel / AI / music APIs (Spotify,... |
 | `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité + greffe de modules entre projets. mode=audit (défa... |
-| `/ulk:astride` | sonnet | 💡define | Astride — consultante en coaching stratégique, dialogue social, analyse de ge... |
+| `/ulk:astride` | sonnet | 💡define | Strategic coaching and organizational analysis — reads code as organizational... |
 | `/ulk:claude-md-optimizer [split|audit|optimize]` | sonnet | 🔍review | Audite et optimise le CLAUDE.md d'un projet. Trois modes — audit (scoring A-F... |
-| `/ulk:code-graph` | sonnet | 🔍review | Navigateur AST monorepo via Code Review Graph MCP. Réduit de 8× les tokens po... |
-| `/ulk:cutkiller` | sonnet | 🔍review | Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub A... |
+| `/ulk:code-graph` | sonnet | 🔍review | Navigate AST monorepo via Code Review Graph MCP — reduces tokens 8× for targe... |
+| `/ulk:cutkiller` | sonnet | 🔍review | Audit cloud spend (Vercel / Neon / GitHub Actions) — identifies waste, calcul... |
 | `/ulk:ed209` | **opus**·xhigh | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |
-| `/ulk:frodo` | **opus**·xhigh | 🔍review | Audit générationnel d'un projet tech. Évalue l'adéquation à 5 cohortes (Boome... |
-| `/ulk:killbill` | **opus**·xhigh | 🚀ship | Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le g... |
+| `/ulk:frodo` | **opus**·xhigh | 🔍review | Audit UX/UI across 5 generations (Boomers → Gen Alpha) — friction, cognitive ... |
+| `/ulk:harper` | **opus**·xhigh | 🔍review | Adversarial review — spawns ≥ 2 competing sub-agents to find flaws in code / ... |
+| `/ulk:killbill` | **opus**·xhigh | 🚀ship | Audit and kill cloud waste — Vercel / GitHub / Neon cost analysis + kill swit... |
+| `/ulk:minitel` | sonnet | 🔨build, 🔍review | Write or audit UI microcopy — buttons, errors, empty states, onboarding, voic... |
 | `/ulk:perf-auditor` | sonnet | 🔍review | Audit complet de performance frontend et backend. Analyse bundle size, Core W... |
-| `/ulk:picsou` | sonnet | 📋plan | Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare... |
+| `/ulk:picsou` | sonnet | 📋plan | Estimate hosting costs and compare providers — Vercel / Netlify / Railway / F... |
 | `/ulk:sargeras` | **opus**·xhigh | 🔍review | Audit omniscient complet d'un projet. Auto-detecte le stack, la structure, le... |
-| `/ulk:seo-auditor` | sonnet | 🔍review | Audit SEO et GEO complet. Analyse technique (meta, sitemap, schema.org), on-p... |
+| `/ulk:seo-auditor` | sonnet | 🔍review | Audit SEO and GEO — technical (meta, sitemap, schema.org), on-page, Core Web ... |
 | `/ulk:tools-checker` | haiku·low | 🔍review | Vérifie l'état des CLI et Skills ulk installés sur la machine. Lit tools/cli-... |
 | `/ulk:vision` | sonnet | 🔍review, 🔨build | Audit de code étendu : audit complet (architecture, qualité, sécurité, perfor... |
 
@@ -67,31 +69,32 @@ Prompt: "Read [agent.file] then follow its instructions.
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:2b3` | sonnet | 🚀ship | |- |
-| `/ulk:context-audit` | sonnet | 🔍review | Audite le setup Claude Code pour détecter le token waste et le context bloat.... |
-| `/ulk:gandalf` | haiku·low | 🔍review | Context guardian - monitors context usage, enforces session discipline, and p... |
-| `/ulk:godspeed` | haiku·low | 🔍review | Sous-agent diagnostic - scanne un projet, détecte la stack, classifie l'état,... |
-| `/ulk:jean-claude` | sonnet | 🔍review | "Agent support virtuel généraliste — triage et réponse aux issues depuis Clau... |
-| `/ulk:robocop` | **opus**·xhigh | 🔍review | Detective and fixer for all types of errors - runtime, compilation, tests, li... |
-| `/ulk:rodin` | **opus**·xhigh | 💡define | Interlocuteur socratique pour discussions sociétales profondes — anti-chambre... |
+| `/ulk:2b3` | sonnet | 🚀ship | Use for session checkpoints — typecheck, lint, tests, doc update, security sc... |
+| `/ulk:context-audit` | sonnet | 🔍review | Audit Claude Code setup for token waste — MCP servers (~15-20K tokens each), ... |
+| `/ulk:gandalf` | haiku·low | 🔍review | Monitor context usage and enforce session hygiene — warns at 50% / blocks at ... |
+| `/ulk:godspeed` | haiku·low | 🔍review | Diagnostic sub-agent — scans project, detects stack, classifies state (NEW/PL... |
+| `/ulk:jean-claude` | sonnet | 🔍review | Triage and respond to GitHub Issues / Linear tickets from Claude Code — 4-ste... |
+| `/ulk:robocop` | **opus**·xhigh | 🔍review | Fix all error types — runtime / compilation / tests / linting / CI failures. ... |
+| `/ulk:rodin` | **opus**·xhigh | 💡define | Socratic sparring partner — challenges assumptions, explores philosophy / eth... |
 | `/ulk:sensei` | sonnet | 💡define | Mode apprentissage - explique le code, génère des visualisations, enseigne le... |
-| `/ulk:task-runner` | sonnet | 🔨build | Implémente les tâches de docs/todo.md une par une et suit l'avancement. Utili... |
-| `/ulk:xavier` | sonnet | 🔍review | Professeur Xavier — vérificateur de contexte de travail. S'assure qu'on est s... |
+| `/ulk:task-runner` | sonnet | 🔨build | Implement tasks from docs/todo.md one by one with progress tracking. Use for ... |
+| `/ulk:verify` | sonnet | ✅verify | Verify spec-to-code conformance — completeness × correctness × coherence, 3 s... |
+| `/ulk:xavier` | sonnet | 🔍review | Verify work context — confirms project identity, accounts (GitHub / Vercel / ... |
 
 ## Mobile (iOS / Android)
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:fluke` | **opus**·xhigh | 🔨build | Orchestrateur Android natif. Lit docs/api/ (générée par Happy), conçoit l'arc... |
-| `/ulk:happy` | **opus**·xhigh | 🔨build | Architecte API exhaustif. Audite un projet web, congoit une API REST complete... |
-| `/ulk:steve` | **opus**·xhigh | 🔨build | Orchestrateur Apple natif. Lit docs/api/ (générée par Happy), conçoit l'archi... |
+| `/ulk:fluke` | **opus**·xhigh | 🔨build | Generate compilable Kotlin / Compose or Flutter starter kit for Android phone... |
+| `/ulk:happy` | **opus**·xhigh | 🔨build | Design complete REST / GraphQL API — OpenAPI 3.1, schemas, auth, push (APNs/F... |
+| `/ulk:steve` | **opus**·xhigh | 🔨build | Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS /... |
 
 ## Sync & Integrations
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:bifrost` | sonnet | 🚀ship | Pont Notion bidirectionnel : importe depuis Notion (pages + databases → docs/... |
-| `/ulk:brigitte` | sonnet | 🚀ship | Agent de communication et synchronisation unifié. Deux missions : 1. Communic... |
+| `/ulk:bifrost` | sonnet | 🚀ship | Sync Notion bidirectionally — import Notion pages / databases → docs/, export... |
+| `/ulk:brigitte` | sonnet | 🚀ship | Translate commits / changelogs for non-tech teams + sync with Notion / Linear... |
 
 ## Stack Analyzers (analyze/)
 
@@ -102,7 +105,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:analyze:nuxt` | sonnet | 🔍review | Analyse un projet Nuxt (3.x/4.x) pour inventorier tous les composants, compte... |
 | `/ulk:analyze:spip` | sonnet | 🔍review | Analyse un projet SPIP pour inventorier les squelettes, boucles, inclusions, ... |
 | `/ulk:analyze:swiftui` | sonnet | 🔍review | Analyse un projet SwiftUI pour inventorier les Views, Modifiers, composants c... |
-| `/ulk:benjamin` | **opus**·xhigh | 🔍review | Benjamin — Devil's advocate & due diligence lens. Frère d'Alex (59). Pensée s... |
+| `/ulk:benjamin` | **opus**·xhigh | 🔍review | Challenge assumptions with devil's advocate + due diligence lens — counter-ar... |
 
 ## Deploy (deploy/)
 
@@ -110,7 +113,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 |-------|--------|-------|---------|
 | `/ulk:deploy-aws` | sonnet | 🚀ship | Déploie sur AWS (S3 + CloudFront pour sites statiques, ou ECS/Elastic Beansta... |
 | `/ulk:deploy-cloudflare` | sonnet | 🚀ship | Déploie sur Cloudflare Pages ou Workers. Configure les Pages avec builds auto... |
-| `/ulk:deploy-docker` | sonnet | 🚀ship | Créé et déploie des containers Docker. Génère Dockerfile et docker-compose.ym... |
+| `/ulk:deploy-docker` | sonnet | 🚀ship | Generate and deploy Docker containers — creates optimized Dockerfile / docker... |
 | `/ulk:deploy:fly` | sonnet | 🚀ship | Déploie automatiquement un projet sur Fly.io. Configure l'app, gère les secre... |
 | `/ulk:deploy-netlify` | sonnet | 🚀ship | Déploie automatiquement un projet sur Netlify. Configure le site, gère les va... |
 | `/ulk:deploy-vercel` | sonnet | 🚀ship | Déploie automatiquement un projet sur Vercel. Configure le projet, gère les v... |
@@ -119,8 +122,8 @@ Prompt: "Read [agent.file] then follow its instructions.
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:ci-guard` | sonnet | ✅verify | CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_... |
-| `/ulk:routine` | sonnet | 📋plan | Routine Architect — convertit n'importe quel agent ULK en configuration de Ro... |
+| `/ulk:ci-guard` | sonnet | ✅verify | Auto-fix CI failures triggered by GitHub events — correlates failures with re... |
+| `/ulk:routine` | sonnet | 📋plan | Convert any ulk agent into a Claude Code cloud routine — cron / webhook confi... |
 
 ## Tests (test/)
 
@@ -133,14 +136,14 @@ Prompt: "Read [agent.file] then follow its instructions.
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:frontend:backoffice-auditor` | sonnet | 🔍review | Senior Product Designer & Tech Lead spécialisé dans l'audit de Back Offices (... |
+| `/ulk:frontend:backoffice-auditor` | sonnet | 🔍review | Audit Back Office UI/UX consistency — Next.js (App Router) + Shadcn UI, ident... |
 | `/ulk:frontend:brique` | sonnet | 🔨build | Transforms Figma designs OR Tailwind/HTML into shadcn/ui components (React/Vue) |
 | `/ulk:frontend:orchestrateur` | **opus**·xhigh | 🎭orchestrator | Orchestrateur frontend - route vers le bon sous-agent selon l'intention (tran... |
-| `/ulk:frontend:frontend-qa` | sonnet | ✅verify, 🔍review | Agent QA frontend unifié avec 3 modes d'audit : - Mode complet (full) : UX, U... |
+| `/ulk:frontend:frontend-qa` | sonnet | ✅verify, 🔍review | Audit frontend — UX / UI / Tailwind / shadcn (full mode), landing page conver... |
 | `/ulk:frontend:pencil-generator` | sonnet | 🔨build | Analyse un projet Next.js et génère des fichiers .pen (Pencil) pour chaque pa... |
-| `/ulk:ranma` | sonnet | 📋plan | Planificateur de migration technologique - analyse un projet source et génère... |
+| `/ulk:ranma` | sonnet | 📋plan | Plan tech stack migration — analyzes source project, generates detailed migra... |
 | `/ulk:frontend:shadcn-migrator` | sonnet | 🔍review | Audit et plan de migration shadcn/ui. Analyse le code source (composants, pag... |
-| `/ulk:stark` | **opus**·xhigh | 💡define | Stark — Designer en chef. Transforme un brief de marque, une URL, des screens... |
+| `/ulk:stark` | **opus**·xhigh | 💡define | Generate a complete design system from a brand brief / URL / screenshots — pa... |
 | `/ulk:frontend:svg-analyzer` | sonnet | 🔨build | Analyse exhaustive d'un projet React/Next.js - identifie pages, layouts et co... |
 | `/ulk:frontend:visual-auditor` | sonnet | ✅verify | Audit visuel complet via shot-scraper (screenshots, PDF, a11y) + Obscura (JS ... |
 

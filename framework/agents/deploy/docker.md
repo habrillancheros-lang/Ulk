@@ -1,6 +1,6 @@
 ---
 name: deploy-docker
-description: Créé et déploie des containers Docker. Génère Dockerfile et docker-compose.yml optimisés selon le stack, build les images, et déploie sur Docker, Docker Swarm, ou comme base pour Kubernetes.
+description: Generate and deploy Docker containers — creates optimized Dockerfile / docker-compose.yml per stack, builds images, deploys on Docker / Docker Swarm / Kubernetes. Use for 'dockerize' / 'deploy docker' / 'container setup'. Not for cloud hosting (vercel, railway).
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 type: custom-command

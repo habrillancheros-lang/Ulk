@@ -3,7 +3,7 @@ title: POC ed209 en Managed Agents
 type: task
 status: blocked
 assigned: task-runner
-description: Infrastructure validée, streaming CLI OK, bug générateur model corrigé — blocage : ANTHROPIC_API_KEY + provisioning beta MA
+description: Infrastructure 100% prête, aucun pré-work code restant — blocage unique et externe : ANTHROPIC_API_KEY + provisioning beta MA
 created: 2026-05-18
 edited: 2026-05-18
 links: []

@@ -1,7 +1,7 @@
 ---
 name: task-runner
 type: custom-command
-description: Implémente les tâches de docs/todo.md une par une et suit l'avancement. Utiliser pour lancer l'implémentation d'une tâche spécifique, continuer le développement, ou demander "quelle est la prochaine tâche". Met à jour automatiquement docs/todo.md et docs/spec.md avec le statut.
+description: Implement tasks from docs/todo.md one by one with progress tracking. Use for 'next task' / 'continue development' / 'implement this'. Updates todo.md + spec.md. Not for spec writing (shuri) or session checkpoint (2b3).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
 phase: build
@@ -270,6 +270,49 @@ Checklist :
 
 Critère atteint ? [Oui/Non]
 ```
+
+### 3.1.5 - Pre-done verify gate (spec ↔ code)
+
+> Lance `/ulk:verify` sur la carte courante avant la transition `wip → done`.
+> Bloque la transition si findings CRITICAL. Référent : `_shared/verify-protocol.md`.
+
+**Mode faru** :
+
+```bash
+CARD="docs/backlog/${SLUG}/CARD.md"
+[ -f "$CARD" ] && /ulk:verify "$SLUG" --report
+VERIFY_EC=$?
+```
+
+**Décision** :
+
+| Exit code | Verdict | Action |
+|-----------|---------|--------|
+| `0` | 🟢 clean | Transition autorisée → Phase 3.2 |
+| `1` | 🔴 N CRITICAL | **Blocage** — afficher findings, demander à l'utilisateur |
+| `2` | ⚠️ carte introuvable ou minimum vital absent | Skip silencieux (log dans rapport), continuer |
+
+**Si CRITICAL** (`exit 1`) :
+
+```
+🔴 Pre-done verify — N CRITICAL trouvés sur cette carte
+
+[Lister les findings du rapport docs/audits/verify-<slug>-<date>.md]
+
+Options :
+1. Fix maintenant — je résous puis on remarque done
+2. Voir le rapport complet
+3. Marquer done quand même (override, motif requis)
+```
+
+Si l'utilisateur choisit `3`, ajouter au commit message :
+
+```
+trailer: verify-overridden: <slug>
+trailer: verify-override-reason: <motif>
+```
+
+Mode `obsidian` / `coexist` : skip cette étape (verify ne supporte que les cartes Faru avec sections structurées).
 
 ### 3.2 - Mise à jour du statut
 

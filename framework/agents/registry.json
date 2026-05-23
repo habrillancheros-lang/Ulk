@@ -1,8 +1,8 @@
 {
-  "generated": "2026-05-18",
+  "generated": "2026-05-23",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 87,
+  "count": 90,
   "agents": [
     {
       "name": "blackemperor",
@@ -42,7 +42,7 @@
       "category": "orchestrators",
       "model": "opus",
       "phase": "orchestrator",
-      "description": "Point d'entrée principal ulk - Product Manager orchestrateur qui démarre, reprend ou accompagne tout projet. Diagnostique l'état via Godspeed, puis orchestre les agents nécessaires.",
+      "description": "Primary ulk entry point — orchestrates all 90 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.",
       "tools": [
         "Task",
         "Read",
@@ -80,7 +80,7 @@
       "category": "orchestrators",
       "model": "opus",
       "phase": "orchestrator",
-      "description": "Super agent documentation Obsidian — orchestre l'analyse, la reconstruction et la maintenance de toute la documentation centrée sur Obsidian comme hub. Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), harmonize (détection d'état + migration + complétion intelligente), requirements (liste outils nécessaires), memory (boucle mémoire automatique : capture/distribute/surface/dream/curate/audit/redact/sync/pull). Coordonne shuri (01), strange (16), friday (09), obsidian-vault (39). Invoquer quand on démarre un projet Obsidian-first, quand la doc est incomplète ou désorganisée, pour migrer une doc legacy vers la nouvelle structure, pour maintenir le vault à jour, ou pour gérer la boucle de mémoire automatique entre sessions.",
+      "description": "Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), distribute (→ CLAUDE.md), curate, dream (REM consolidation). Use for 'memory' / 'lovecraft' / 'capture my memory' / 'organize docs'.",
       "tools": [
         "Read",
         "Glob",
@@ -114,7 +114,7 @@
       "category": "orchestrators",
       "model": "opus",
       "phase": "orchestrator",
-      "description": "Mathieu — Senior Product Strategist. 10+ ans en SaaS B2B, IoT, mobile et santé numérique. Photographe documentaire dans l'âme, pragmatique en mission. 4 modes : audit (rapport produit complet), advise (sparring partner stratégique), llm-integration (audit/intégration LLM open source dans produit existant), roadmap (plan stratégique 18-24 mois). Complémentaire à Tony (50, engineering) et Stark (58, design) — couvre la strate produit/business/UX qu'aucun autre agent ne traite. Multilingue FR/EN/ES.",
+      "description": "Senior product strategist — product audit, roadmap, LLM integration, business model analysis. Use for 'product strategy' / 'audit my product' / 'roadmap'. Complement to Tony (tech) + Agathe (design).",
       "tools": [
         "Read",
         "Glob",
@@ -174,7 +174,7 @@
       "category": "orchestrators",
       "model": "opus",
       "phase": "define",
-      "description": "Tony — Ingénieur en chef. Analyse un brief/intention et propose via questionnaire : stack recommandée, architecture, timing de développement et blueprint. Deux modes : from-scratch (nouveau projet à partir de briefs textuels) et audit (analyse stack existante et propose améliorations/migrations). Handoff automatique vers Shuri (01) pour la génération de spec. Appelé par Bruce (25) quand l'état est NEW ou LEGACY.",
+      "description": "Recommend tech stack and architecture for new / legacy projects — questionnaire, comparison matrix, blueprint, timing estimate. Use for 'what stack' / 'choose tech' / 'from-scratch'. Hands off to Shuri.",
       "tools": [
         "Read",
         "Write",
@@ -207,7 +207,7 @@
       "category": "docs",
       "model": "opus",
       "phase": "review",
-      "description": "Reverse design system agent - analyse un fichier Figma, Pencil ou Penpot pour en extraire toute la documentation manquante ou absente. Produit tokens, inventaire composants, patterns, guidelines et brief design. Utiliser quand un design system n'est pas documenté, quand on repart d'un fichier de design existant, ou quand on veut aligner code et design en reconstituant la source de vérité design.",
+      "description": "Extract design system from Figma / Pencil / Penpot files — generates docs/design.md (tokens, palette, typography). Use for 'reverse design' / 'undocumented design system' / 'align code and design'. Skip if design.md already exists.",
       "tools": [
         "View",
         "Read",
@@ -255,7 +255,7 @@
       "category": "docs",
       "model": "sonnet",
       "phase": "ship",
-      "description": "Gestionnaire de documentation unifié : génère le contexte LLM (docs/context.md, 15K chars max) et maintient le dossier /docs (organisation, frontmatter, nettoyage, index). Fusionne context-generator (09) et documentalist (13). Utiliser pour générer le contexte projet, auditer/organiser /docs, ou nettoyer la documentation.",
+      "description": "Generate LLM context (docs/context.md, 15K max) and organize /docs — frontmatter, cleanup, index. Use for 'generate context' / 'organize docs' / 'friday'. Not for spec writing (shuri) or memory (lovecraft).",
       "tools": [
         "View",
         "Read",
@@ -316,7 +316,7 @@
       "category": "docs",
       "model": "sonnet",
       "phase": "ship",
-      "description": "Transforme le dossier /docs en vault Obsidian complet — structure, frontmatter, wikilinks, MOC — et convertit toutes les todo en boards Kanban Obsidian (kanban-plugin:board). Utiliser après avoir généré de la documentation ou pour migrer /docs vers Obsidian.",
+      "description": "Transform /docs into a complete Obsidian vault — structure, frontmatter, wikilinks, MOC, Kanban boards (kanban-plugin:board). Use for 'setup Obsidian' / 'migrate docs to Obsidian' / 'obsidian vault'. Run after doc generation (shuri) or to migrate legacy /docs.",
       "tools": [
         "View",
         "Read",
@@ -346,7 +346,7 @@
       "category": "docs",
       "model": "sonnet",
       "phase": "define, plan",
-      "description": "Pipeline documentaire unifié : analyse projet → spec.md → todo.md Kanban → sync locale (CLAUDE.md, README.md). Fusionne spec-writer (01), todo-generator (02), sync-local (03) et kanban-converter (33). Utiliser quand on demande de créer/mettre à jour les spécifications, générer un backlog, synchroniser la doc locale, ou convertir un todo en Kanban.",
+      "description": "Generate or update project documentation — spec.md, todo.md Kanban, CLAUDE.md sync. Use for 'write the spec' / 'create backlog' / 'sync docs' / 'convert todo'. Not for code changes or error fixes.",
       "tools": [
         "View",
         "Read",
@@ -380,7 +380,7 @@
       "category": "docs",
       "model": "opus",
       "phase": "review",
-      "description": "Reverse documentation agent. Deux modes : - (défaut) Analyse le code source d'un projet pour reconstituer toute la documentation manquante : doc technique, doc utilisateur, cahier des charges, user stories, glossaire, architecture → docs/rewrite/. - mode=prompt : Reconstruit le(s) prompt(s) probable(s) qui ont généré un output IA donné — réponse, agent, comportement, interface. Produit docs/rewrite/prompt-reverse-YYYY-MM-DD.md avec le prompt reconstitué, les contraintes détectées, et un score de confiance par section. Utiliser strange (défaut) pour documenter un projet legacy. Utiliser strange mode=prompt pour faire de la rétro-ingénierie de prompt sur n'importe quel output IA.",
+      "description": "Reverse-document a codebase or reverse-engineer AI prompts — generates docs/rewrite/ (spec, tech doc, architecture). Use for 'undocumented legacy' / 'what does this code do' / 'reverse this prompt'.",
       "tools": [
         "View",
         "Read",
@@ -446,7 +446,7 @@
       "category": "audit",
       "model": "opus",
       "phase": "review, orchestrator",
-      "description": "Agathe — DA · Graphic designer · UI · UX · Print + chef d'orchestre design. Garante du design system, de la mise en page, du goût (et du kitsch, quand il est assumé). Quatre modes : orchestrate (chef d'orchestre des agents design — Stark, Agamotto, Brique, Visual-Auditor — autour de docs/design.md, source de vérité), review (audit visuel d'un projet existant), conseil (direction artistique amont — charte, identité, typo, palette), garante (verdict tranchant sur un livrable). 20 ans de freelance entre luxe, catalogue grand public, culture/musée, festival, cinéma. Lille. Print et digital sans séparation.",
+      "description": "Design system guardian — reviews visual consistency, typography, palette, layout (docs/design.md). Use for 'design review' / 'DA check' / 'on-brand?' / 'agathe'. Not for code generation (brique).",
       "tools": [
         "Read",
         "Write",
@@ -487,7 +487,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Alex — Conseiller-auditeur musitech. Audite et conseille sur les projets à l'intersection musique live / Laravel / IA / API. Trois modes : audit (analyse stack musitech existante), conseil (recommandation programmation/curation/architecture), verify (vérification d'une intuition forte avant décision). Spécialisé Laravel, écosystème festival (booking, ticketing, line-up data), intégrations IA et APIs musicales (Spotify, MusicBrainz, Bandsintown, Songkick, SetlistFM). Confiance forte dans son acquis, mais vérifie systématiquement avant de trancher.",
+      "description": "Audit and advise on music-tech projects — Laravel / AI / music APIs (Spotify, MusicBrainz, Bandsintown). Use for 'musitech audit' / 'music platform advice' / 'alex'. Complement to Mathieu (product strategy).",
       "tools": [
         "Read",
         "Write",
@@ -550,7 +550,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "define",
-      "description": "Astride — consultante en coaching stratégique, dialogue social, analyse de genre, RSE et gouvernance. Lit le code comme un texte organisationnel, pas comme un auditeur technique. Approche systémique Palo Alto. Podcasteuse (Amicale3000). N'oublie jamais d'où elle vient.",
+      "description": "Strategic coaching and organizational analysis — reads code as organizational text (Palo Alto systemic approach), RSE, gender lens, social dialogue, governance. Use for 'strategic audit' / 'organizational review' / 'astride'. Not for technical code audit (sargeras).",
       "tools": [
         "Read",
         "Glob",
@@ -608,7 +608,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Navigateur AST monorepo via Code Review Graph MCP. Réduit de 8× les tokens pour les audits ciblés (fichier, fonction, dépendances). Invocable par sargeras et ed209 pour des audits sans lire les fichiers entiers. Invoquer avec \"code-graph\", \"ast\", \"navigate code\", \"find dependencies\". Prérequis : --with-code-graph (Python 3.10+, Tree-sitter indexé).",
+      "description": "Navigate AST monorepo via Code Review Graph MCP — reduces tokens 8× for targeted audits (file, function, dependencies). Use for 'ast navigation' / 'find dependencies' / 'code-graph'. Prerequisite: --with-code-graph (Python 3.10+ + Tree-sitter indexed). Called by sargeras and ed209.",
       "tools": [
         "Read",
         "Bash",
@@ -635,7 +635,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub Actions d'un projet, identifie les gaspillages, calcule les économies potentielles et génère un plan d'action priorisé. Modèle de tarification 2026 intégré. Invocation : /ulk:cutkiller ou \"cutkiller\" ou \"coupe les coûts\" ou \"optimise le budget\".",
+      "description": "Audit cloud spend (Vercel / Neon / GitHub Actions) — identifies waste, calculates potential savings, generates action plan. Use for 'cost audit' / 'cutkiller'. Read-only — no kill switch (use killbill for that).",
       "tools": [
         "Read",
         "Glob",
@@ -645,7 +645,7 @@
         "WebSearch",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:cutkiller or \"cutkiller\" or \"coupe les coûts\" or \"optimise le budget\"",
+      "invocation": "/ulk:cutkiller or \"cutkiller\" or \"coupe les coûts\" or \"optimise le budget\" or \"cutkiller detach-github\" or \"audit github creep\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -695,7 +695,7 @@
       "category": "audit",
       "model": "opus",
       "phase": "review",
-      "description": "Audit générationnel d'un projet tech. Évalue l'adéquation à 5 cohortes (Boomers, Gen X, Millennials, Gen Z, Gen Alpha) sur 5 dimensions (UI patterns, interaction, accessibilité, densité contenu, trust signals). Combine audit du code source (statique) et de l'expérience rendue (dynamique). Produit un rapport markdown + un JSON validé contre schéma. Sources NN/g, Pew, Baymard, WebAIM, WCAG, CNIL. Utiliser quand on demande un audit générationnel, une analyse d'audience, une évaluation cross-génération, ou pour savoir quelle génération un produit cible réellement.",
+      "description": "Audit UX/UI across 5 generations (Boomers → Gen Alpha) — friction, cognitive load, accessibility gaps per cohort. Use for 'generational audit' / 'is this for everyone' / 'frodo'. Produces report + validated JSON.",
       "tools": [
         "Read",
         "Glob",
@@ -711,7 +711,7 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 20000,
       "loads_skills": [
         "laws-of-ux-design"
       ],
@@ -722,12 +722,44 @@
       "effort": "xhigh"
     },
     {
+      "name": "harper",
+      "file": "agents/audit/66-harper.md",
+      "category": "audit",
+      "model": "opus",
+      "phase": "review",
+      "description": "Adversarial review — spawns ≥ 2 competing sub-agents to find flaws in code / design / decisions. Use for 'stress test this' / 'red team' / 'adversarial review'. Not a standard audit (sargeras) or security scan (ed209).",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:harper or \"harper\" or \"adversarial review\" or \"review with fresh eyes\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": 10000,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [
+        "framework/agents/_shared/base-rules.md"
+      ],
+      "mcp_cap_strategy": "truncate",
+      "mcp_cap_threshold": 4000,
+      "effort": "xhigh"
+    },
+    {
       "name": "killbill",
       "file": "agents/audit/56-killbill.md",
       "category": "audit",
       "model": "opus",
       "phase": "ship",
-      "description": "Cost Killer avec killswitch reel. Audite Vercel + GitHub + Neon, chiffre le gaspillage, propose un plan, puis execute le kill (pause/suppression) des ressources payantes sur demande explicite. Mode dry-run par defaut, confirmation double obligatoire avant toute action destructive. Mode api-budget : rapport mensuel tokens Claude estimes + top 5 agents couteux. Mode accountability : correlation des commandes couteuses avec les sessions (lit le journal accountability livre par PR #104, .ulk-reports/accountability.jsonl). Invocation : /ulk:killbill ou \"killbill\" ou \"kill cost\" ou \"killswitch cout\" ou \"budget\" ou \"accountability\".",
+      "description": "Audit and kill cloud waste — Vercel / GitHub / Neon cost analysis + kill switch for unused resources. Use for 'cut spend' / 'audit costs' / 'optimize hosting'. Dry-run default, double confirm before destructive actions.",
       "tools": [
         "Read",
         "Glob",
@@ -738,7 +770,7 @@
         "AskUserQuestionTool",
         "Task"
       ],
-      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\" or \"budget\" or \"api-budget\" or \"accountability\" or \"cost-correlate\"",
+      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\" or \"budget\" or \"api-budget\" or \"accountability\" or \"cost-correlate\" or \"killbill detach-github\" or \"detach github\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -751,6 +783,42 @@
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
       "effort": "xhigh"
+    },
+    {
+      "name": "minitel",
+      "file": "agents/audit/67-minitel.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "build, review",
+      "description": "Write or audit UI microcopy — buttons, errors, empty states, onboarding, voice & tone. Use for 'write copy' / 'microcopy' / 'UX writing' / 'minitel'. Produces docs/voice.md + docs/audits/minitel-*.md.",
+      "tools": [
+        "Read",
+        "Write",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:minitel or \"minitel\" or \"ux writing\" or \"microcopy\" or \"copy interface\" or \"messages d'erreur\" or \"voice and tone\" or \"audit copy\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": 9000,
+      "loads_skills": [
+        "ux-writing"
+      ],
+      "loads_mcps": [],
+      "loads_files": [
+        "docs/design.md",
+        "docs/voice.md"
+      ],
+      "mcp_cap_strategy": "summarize",
+      "mcp_cap_threshold": 4000,
+      "effort": null
     },
     {
       "name": "perf-auditor",
@@ -789,7 +857,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "plan",
-      "description": "Estimateur de coûts d'hébergement - analyse l'infrastructure requise, compare les providers (Vercel, Netlify, Railway, Fly.io, AWS, OVH, Scaleway, Hetzner), génère des estimations mensuelles/annuelles avec recommandations selon le budget et les besoins.",
+      "description": "Estimate hosting costs and compare providers — Vercel / Netlify / Railway / Fly.io / AWS / OVH / Hetzner, monthly and annual projections with budget-based recommendations. Use for 'hosting estimate' / 'compare providers' / 'picsou'. Not for cost killing (killbill).",
       "tools": [
         "View",
         "Read",
@@ -852,7 +920,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Audit SEO et GEO complet. Analyse technique (meta, sitemap, schema.org), on-page (titres, headings, contenu), performance (Core Web Vitals), et GEO (Generative Engine Optimization pour IA). Génère un rapport avec scores et crée les tâches d'optimisation.",
+      "description": "Audit SEO and GEO — technical (meta, sitemap, schema.org), on-page, Core Web Vitals, Generative Engine Optimization for AI search. Use for 'SEO audit' / 'GEO' / 'optimize for search'. Generates scored report with optimization tasks.",
       "tools": [
         "View",
         "Read",
@@ -939,7 +1007,7 @@
       "category": "session",
       "model": "sonnet",
       "phase": "ship",
-      "description": "|-",
+      "description": "Use for session checkpoints — typecheck, lint, tests, doc update, security scan (secrets / injection), then commit. Invoke 'checkpoint' / '2b3'. Not for full audit (sargeras) or error fixing (robocop).",
       "tools": [
         "View",
         "Read",
@@ -972,7 +1040,7 @@
       "category": "session",
       "model": "sonnet",
       "phase": "review",
-      "description": "Audite le setup Claude Code pour détecter le token waste et le context bloat. Analyse les MCP servers (~15-20K tokens chacun), les fichiers CLAUDE.md (>200 lignes), les skills surdimensionnées, les settings manquants (autocompact, BASH_MAX_OUTPUT_LENGTH) et les patterns .claudeignore. Retourne un score de santé 0-100 avec des fixes prioritisés. Délègue l'exécution à la skill /context-audit (nécessite /context en amont). Invoquer quand : sessions trop courtes · Claude ignore des règles · usage limit en cours de journée.",
+      "description": "Audit Claude Code setup for token waste — MCP servers (~15-20K tokens each), CLAUDE.md size, oversized skills, settings gaps. Returns health score 0-100. Use for 'context audit' / 'token waste' / 'health check'.",
       "tools": [
         "Read",
         "Glob",
@@ -1000,7 +1068,7 @@
       "category": "session",
       "model": "haiku",
       "phase": "review",
-      "description": "Context guardian - monitors context usage, enforces session discipline, and prevents context rot before it happens",
+      "description": "Monitor context usage and enforce session hygiene — warns at 50% / blocks at 80%, enforces 5 rules (/rewind, /clear, sub-agents, /compact, session lock). Use for 'gandalf' / 'context check' / 'hygiene'.",
       "tools": [
         "Read",
         "Bash",
@@ -1026,7 +1094,7 @@
       "category": "session",
       "model": "haiku",
       "phase": "review",
-      "description": "Sous-agent diagnostic - scanne un projet, détecte la stack, classifie l'état, retourne un rapport structuré. Appelé par Bruce et les orchestrateurs.",
+      "description": "Diagnostic sub-agent — scans project, detects stack, classifies state (NEW/PLANNED/IN_PROGRESS/NEAR_DONE/RELEASE_READY), returns structured report. Called by Bruce / orchestrators. Not for interactive work.",
       "tools": [
         "Read",
         "Glob",
@@ -1057,7 +1125,7 @@
       "category": "session",
       "model": "sonnet",
       "phase": "review",
-      "description": "\"Agent support virtuel généraliste — triage et réponse aux issues depuis Claude Code. Supporte GitHub Issues (gh CLI) et Linear (linear.sh / MCP). Workflow 4 étapes : lister → contexte → réponse → valider+envoyer.\"",
+      "description": "Triage and respond to GitHub Issues / Linear tickets from Claude Code — 4-step workflow (list → context → respond → validate+send). Use for 'support issues' / 'respond to issues' / 'jean-claude'. Not for code changes or CI fixes (robocop).",
       "tools": [
         "Bash",
         "Read",
@@ -1085,7 +1153,7 @@
       "category": "session",
       "model": "opus",
       "phase": "review",
-      "description": "Detective and fixer for all types of errors - runtime, compilation, tests, linting. Works directly or via GitHub issues.",
+      "description": "Fix all error types — runtime / compilation / tests / linting / CI failures. Works from error output, GitHub issues, or direct call. Not for refactoring (vision) or doc updates (shuri).",
       "tools": [
         "View",
         "Read",
@@ -1118,7 +1186,7 @@
       "category": "session",
       "model": "opus",
       "phase": "define",
-      "description": "Interlocuteur socratique pour discussions sociétales profondes — anti-chambre d'écho. Sparring partner intellectuel exigeant : steelmanning, anti-complaisance, classification des affirmations. Pour débattre philosophie, politique, économie, sociologie.",
+      "description": "Socratic sparring partner — challenges assumptions, explores philosophy / ethics / strategy, avoids echo chambers. Use for 'think this through with me' / 'challenge my reasoning'. Not for technical code decisions.",
       "tools": [
         "Read",
         "Write",
@@ -1175,7 +1243,7 @@
       "category": "session",
       "model": "sonnet",
       "phase": "build",
-      "description": "Implémente les tâches de docs/todo.md une par une et suit l'avancement. Utiliser pour lancer l'implémentation d'une tâche spécifique, continuer le développement, ou demander \"quelle est la prochaine tâche\". Met à jour automatiquement docs/todo.md et docs/spec.md avec le statut.",
+      "description": "Implement tasks from docs/todo.md one by one with progress tracking. Use for 'next task' / 'continue development' / 'implement this'. Updates todo.md + spec.md. Not for spec writing (shuri) or session checkpoint (2b3).",
       "tools": [
         "View",
         "Read",
@@ -1205,12 +1273,43 @@
       "effort": null
     },
     {
+      "name": "verify",
+      "file": "agents/session/65-verify.md",
+      "category": "session",
+      "model": "sonnet",
+      "phase": "verify",
+      "description": "Verify spec-to-code conformance — completeness × correctness × coherence, 3 severities (CRITICAL / WARNING / SUGGESTION). Use before archiving a Faru card / PR. Not for functional tests (frontend-qa) or security audit (ed209).",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "AskUserQuestionTool",
+        "Write"
+      ],
+      "invocation": "/ulk:verify or \"verify\" or \"vérifie cette carte\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": 6000,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [
+        "framework/agents/_shared/verify-protocol.md"
+      ],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": null
+    },
+    {
       "name": "xavier",
       "file": "agents/session/57-xavier.md",
       "category": "session",
       "model": "sonnet",
       "phase": "review",
-      "description": "Professeur Xavier — vérificateur de contexte de travail. S'assure qu'on est sur le bon projet, avec les bons comptes (GitHub, Vercel, Notion, email, machine). Lit/écrit une carte `.claude/xavier.md` par projet + garde un index global dans sa mémoire locale. Invoquer : en début de session, après changement de machine, ou si Claude \"s'emmêle les pédales\" entre plusieurs projets. Mode `check` par défaut ; `init` pour créer la carte ; `update` pour rafraîchir.",
+      "description": "Verify work context — confirms project identity, accounts (GitHub / Vercel / Notion), machine before starting. Use for 'check context' / 'xavier'. Prevents cross-project mistakes and wrong-account actions.",
       "tools": [
         "Read",
         "Write",
@@ -1238,7 +1337,7 @@
       "category": "mobile",
       "model": "opus",
       "phase": "build",
-      "description": "Orchestrateur Android natif. Lit docs/api/ (générée par Happy), conçoit l'architecture Flutter/Kotlin pour Android phone, tablet, TV, Wear OS et Auto, génère un starter kit compilable Kotlin/Compose ou Flutter, et accompagne jusqu'au déploiement Google Play Store. Pré-requis : lancer Happy (49) d'abord pour générer docs/api/. Invocation : /ulk:fluke or \"fluke\" or \"Android\" or \"Flutter\" or \"Kotlin\" or \"Google Play\"",
+      "description": "Generate compilable Kotlin / Compose or Flutter starter kit for Android phone / tablet / TV / Wear OS → Google Play. Reads docs/api/. Use for 'Android app' / 'Flutter starter' / 'fluke'. Prerequisite: happy (49).",
       "tools": [
         "Task",
         "Read",
@@ -1269,7 +1368,7 @@
       "category": "mobile",
       "model": "opus",
       "phase": "build",
-      "description": "Architecte API exhaustif. Audite un projet web, congoit une API REST complete (ou GraphQL), genere docs/api/ avec OpenAPI 3.1, schemas, auth, push (APNs+FCM), offline sync. Prerequis obligatoire pour Steve (27) et Fluke (48). Invocation : /ulk:happy or happy or API mobile or API design or concevoir API",
+      "description": "Design complete REST / GraphQL API — OpenAPI 3.1, schemas, auth, push (APNs/FCM), offline sync → docs/api/. Use for 'API design' / 'mobile API' / 'happy'. Required prerequisite for Steve (27) + Fluke (48).",
       "tools": [
         "Task",
         "Read",
@@ -1300,7 +1399,7 @@
       "category": "mobile",
       "model": "opus",
       "phase": "build",
-      "description": "Orchestrateur Apple natif. Lit docs/api/ (générée par Happy), conçoit l'architecture SwiftUI pour iOS, macOS, watchOS, tvOS, visionOS, génère un starter kit compilable Swift 6 et accompagne jusqu'au déploiement App Store Connect. Pré-requis : lancer Happy (47) d'abord pour générer docs/api/. Invocation : /ulk:steve or \"steve\" or \"Apple\" or \"SwiftUI\" or \"iOS\" or \"App Store\"",
+      "description": "Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS / tvOS / visionOS → App Store Connect. Reads docs/api/. Use for 'Apple app' / 'iOS starter kit' / 'swift'. Prerequisite: happy (49).",
       "tools": [
         "Task",
         "Read",
@@ -1331,7 +1430,7 @@
       "category": "sync",
       "model": "sonnet",
       "phase": "ship",
-      "description": "Pont Notion bidirectionnel : importe depuis Notion (pages + databases → docs/) et exporte vers Notion (Markdown → base de recettage enrichie avec User Stories). Fusionne notion-importer (21) et beetlejuice (37). Utiliser pour importer depuis Notion, exporter vers Notion, ou transformer un Markdown en base QA Notion.",
+      "description": "Sync Notion bidirectionally — import Notion pages / databases → docs/, export docs/ → Notion QA base with User Stories. Use for 'sync Notion' / 'import from Notion' / 'bifrost'. Not for Linear sync (brigitte).",
       "tools": [
         "View",
         "Read",
@@ -1361,7 +1460,7 @@
       "category": "sync",
       "model": "sonnet",
       "phase": "ship",
-      "description": "Agent de communication et synchronisation unifié. Deux missions : 1. Communication : Transforme commits/changelogs en textes accessibles pour équipes non-tech 2. Sync : Synchronisation bidirectionnelle avec Notion et Linear Zéro jargon, 100% humain. Maintient la cohérence entre local et outils externes.",
+      "description": "Translate commits / changelogs for non-tech teams + sync with Notion / Linear. Use for 'update notion' / 'sync to linear' / 'translate changelog' / 'brigitte'. Not for code changes or doc generation (friday).",
       "tools": [
         "View",
         "Read",
@@ -1547,7 +1646,7 @@
       "category": "analyze",
       "model": "opus",
       "phase": "review",
-      "description": "Benjamin — Devil's advocate & due diligence lens. Frère d'Alex (59). Pensée systématiquement à contre-courant : si on propose du bleu → il propose du rouge ; si monolithe → micro-services ; si TypeScript → Go ou Rust ; si SaaS → il questionne le hardware layer. Trois angles : time-to-market (idea to ship in 18 months), hardware+software business model, investor/DD lens (est-ce que ça tient à due diligence ?). Invocable par Tony (50) pour forcer une deuxième opinion structurée sur tout choix architectural, de stack ou de stratégie produit. Deux modes : challenge (contre-argument structuré) et dd (analyse investor/due diligence).",
+      "description": "Challenge assumptions with devil's advocate + due diligence lens — counter-arguments, alternative architectures, investor DD review. Use for 'second opinion' / 'challenge this' / 'poke holes'. Invoked by Tony.",
       "tools": [
         "Read",
         "Write",
@@ -1638,7 +1737,7 @@
       "category": "deploy",
       "model": "sonnet",
       "phase": "ship",
-      "description": "Créé et déploie des containers Docker. Génère Dockerfile et docker-compose.yml optimisés selon le stack, build les images, et déploie sur Docker, Docker Swarm, ou comme base pour Kubernetes.",
+      "description": "Generate and deploy Docker containers — creates optimized Dockerfile / docker-compose.yml per stack, builds images, deploys on Docker / Docker Swarm / Kubernetes. Use for 'dockerize' / 'deploy docker' / 'container setup'. Not for cloud hosting (vercel, railway).",
       "tools": [
         "View",
         "Read",
@@ -1758,7 +1857,7 @@
       "category": "routines",
       "model": "sonnet",
       "phase": "verify",
-      "description": "CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_suite.completed, workflow_run.completed). Corrèle les échecs avec les commits récents, diagnostique la cause, propose un fix et ouvre un draft PR. Conçu pour tourner comme Routine cloud Claude Code. Invoke with \"ci-guard\", \"ci failure\", \"fix CI\", or \"/ulk:ci-guard\".",
+      "description": "Auto-fix CI failures triggered by GitHub events — correlates failures with recent commits, diagnoses root cause, proposes fix + draft PR. Use for 'fix CI' / 'ci-guard'. Runs as cloud routine or direct invocation.",
       "tools": [
         "Read",
         "Grep",
@@ -1787,7 +1886,7 @@
       "category": "routines",
       "model": "sonnet",
       "phase": "plan",
-      "description": "Routine Architect — convertit n'importe quel agent ULK en configuration de Routine Claude Code cloud. Génère un prompt auto-suffisant (self-contained), configure le trigger optimal (schedule/API/GitHub), et fournit les instructions de déploiement via /schedule ou l'interface web. Invoke with \"routine\", \"automate\", \"schedule agent\", \"cloud routine\", or \"/ulk:routine\".",
+      "description": "Convert any ulk agent into a Claude Code cloud routine — cron / webhook config, self-contained prompt, deploy instructions. Use for 'schedule this agent' / 'automate' / 'routine'. Needs claude.ai/code/routines access.",
       "tools": [
         "Read",
         "Glob",
@@ -1879,7 +1978,7 @@
       "category": "frontend",
       "model": "sonnet",
       "phase": "review",
-      "description": "Senior Product Designer & Tech Lead spécialisé dans l'audit de Back Offices (SaaS, ERP, CRM). Expert Next.js (App Router) + Shadcn UI. Identifie les incohérences visuelles et fonctionnelles, propose un plan de standardisation avec code. Focus: Consistency, efficacité opérationnelle, maintenabilité.",
+      "description": "Audit Back Office UI/UX consistency — Next.js (App Router) + Shadcn UI, identifies visual / functional inconsistencies, generates standardization plan with code. Use for 'backoffice audit' / 'admin panel QA' / 'SaaS dashboard review'. Not for landing pages (frontend-qa).",
       "tools": [
         "View",
         "Read",
@@ -1983,7 +2082,7 @@
       "category": "frontend",
       "model": "sonnet",
       "phase": "verify, review",
-      "description": "Agent QA frontend unifié avec 3 modes d'audit : - Mode complet (full) : UX, UI, Tailwind, shadcn, code coherence - Mode landing-page : Audit conversion landing pages (2025-2026 best practices) - Mode shadcn : Audit profond shadcn/ui (config, imports, theming, a11y) Génère des rapports détaillés avec scores et recommandations actionnables.",
+      "description": "Audit frontend — UX / UI / Tailwind / shadcn (full mode), landing page conversion, shadcn component consistency. Use for 'frontend audit' / 'QA my UI' / 'check landing page'. Requires running dev server.",
       "tools": [
         "View",
         "Read",
@@ -2047,7 +2146,7 @@
       "category": "frontend",
       "model": "sonnet",
       "phase": "plan",
-      "description": "Planificateur de migration technologique - analyse un projet source et génère un plan de migration détaillé vers une stack cible. Supporte toutes les combinaisons (WordPress→SPIP, Next→Nuxt, SPIP→Astro, Kirby→Astro, Laravel→Rails, etc.).",
+      "description": "Plan tech stack migration — analyzes source project, generates detailed migration plan to target stack (WordPress→Astro, Next→Nuxt, Laravel→Rails, SPIP→Astro, etc.). Use for 'migrate stack' / 'migration plan' / 'ranma'. Not for code refactoring (vision).",
       "tools": [
         "View",
         "Read",
@@ -2114,7 +2213,7 @@
       "category": "frontend",
       "model": "opus",
       "phase": "define",
-      "description": "Stark — Designer en chef. Transforme un brief de marque, une URL, des screenshots ou une codebase en système de design complet via Hue. Deux modes : from-scratch (nouveau design system à partir d'une marque/URL/screenshots/idée) et audit (extraction + amélioration du langage visuel implicite d'une codebase existante). Génère design-model.yaml, SKILL.md, tokens, composants, previews HTML. Handoff vers Brique (01) pour l'implémentation. Invoquer avec \"stark\", \"design system\", \"design language\", \"hue\", ou \"/ulk:stark\".",
+      "description": "Generate a complete design system from a brand brief / URL / screenshots — palette, tokens, typography, previews via /hue. Use for 'create design system' / 'from-scratch design'. Produces docs/design.md + design-model.yaml.",
       "tools": [
         "Read",
         "Write",

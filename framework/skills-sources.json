@@ -55,6 +55,62 @@
     "license": "MIT"
   },
   {
+    "slug": "ux-writing",
+    "repo": "content-designer/ux-writing-skill",
+    "skill": "ux-writing",
+    "type": "registry",
+    "description": "UX writing / microcopy — boutons, erreurs, empty states, formulaires, voice & tone. 4 standards (Purposeful, Concise, Conversational, Clear). Utilisée par minitel (67).",
+    "license": "MIT"
+  },
+  {
+    "slug": "macos-design-guidelines",
+    "repo": "ehmo/platform-design-skills",
+    "skill": "macos-design-guidelines",
+    "type": "registry",
+    "description": "Apple HIG pour Mac — menu bars, toolbars, fenêtres, raccourcis clavier (SwiftUI/AppKit). Hint d'invocation : steve (27).",
+    "license": "MIT"
+  },
+  {
+    "slug": "ios-design-guidelines",
+    "repo": "ehmo/platform-design-skills",
+    "skill": "ios-design-guidelines",
+    "type": "registry",
+    "description": "Apple HIG pour iPhone — composants iOS, Dynamic Type, Dark Mode, conformité HIG (SwiftUI/UIKit). Hint d'invocation : steve (27).",
+    "license": "MIT"
+  },
+  {
+    "slug": "ipados-design-guidelines",
+    "repo": "ehmo/platform-design-skills",
+    "skill": "ipados-design-guidelines",
+    "type": "registry",
+    "description": "Apple HIG pour iPad — multitâche, Split View, Stage Manager, pointeur/trackpad, sidebar. Hint d'invocation : steve (27).",
+    "license": "MIT"
+  },
+  {
+    "slug": "watchos-design-guidelines",
+    "repo": "ehmo/platform-design-skills",
+    "skill": "watchos-design-guidelines",
+    "type": "registry",
+    "description": "Apple HIG pour Apple Watch — complications, Digital Crown, interfaces glanceable, workout. Hint d'invocation : steve (27).",
+    "license": "MIT"
+  },
+  {
+    "slug": "tvos-design-guidelines",
+    "repo": "ehmo/platform-design-skills",
+    "skill": "tvos-design-guidelines",
+    "type": "registry",
+    "description": "Apple HIG pour Apple TV — navigation focus-based, Siri Remote, 10-foot UI, lecture média. Hint d'invocation : steve (27).",
+    "license": "MIT"
+  },
+  {
+    "slug": "android-design-guidelines",
+    "repo": "ehmo/platform-design-skills",
+    "skill": "android-design-guidelines",
+    "type": "registry",
+    "description": "Material Design 3 / Android — Jetpack Compose, Material You (dynamic color), navigation, a11y. Hint d'invocation : fluke (48).",
+    "license": "MIT"
+  },
+  {
     "slug": "spip-cli",
     "source_url": "https://contrib.spip.net/SPIP-Cli",
     "type": "docs",

@@ -28,6 +28,38 @@ invocation: /ulk:name or "keyword" or "trigger phrase"
 ---
 ```
 
+---
+
+## Critères de qualité d'une description (0–10) — ULK-FDESC
+
+La `description:` est le **seul signal** qu'utilise Claude Code pour choisir
+d'invoquer un agent. Une description médiocre = agent jamais déclenché.
+
+| # | Critère | Pts | Règle |
+|---|---------|-----|-------|
+| 1 | **Verbe d'action au début** | 0–2 | Commence par : `Use`, `Fix`, `Audit`, `Generate`, `Review`, `Check`, `Run`, `Scan`, `Build`, `Deploy`, `Sync`, `Monitor`, `Extract`, `Migrate`, `Create`, `Verify`, `Plan`, `Simplify`, etc. |
+| 2 | **Mots-clés déclencheurs** | 0–2 | ≥ 5 mots significatifs (> 4 lettres, distincts) couvrant les use cases principaux |
+| 3 | **Synonymes / variantes** | 0–1 | Au moins un séparateur ` / ` ou ` OR ` entre des termes équivalents |
+| 4 | **Exclusions explicites** | 0–1 | Contient "Not for", "do not use", "Skip if", ou "Ne pas utiliser" |
+| 5 | **Longueur** | 0–2 | 80–200 chars (2pts) · 50–79 ou 201–350 (1pt) · hors plage (0pt) |
+| 6 | **Responsabilité unique** | 0–2 | ≤ 2 conjonctions de coordination · ≤ 2 verbes d'action secondaires |
+
+**Score cible** : ≥ 8/10 pour les orchestrateurs et audits critiques · ≥ 7/10 pour tous les autres.
+
+**Template canonique** :
+
+```
+<Verbe d'action> <quoi> — <détail 1> / <détail 2>. Use for '<trigger1>' / '<trigger2>' / '<trigger3>'. Not for <exclusion> (<agent-alternatif>).
+```
+
+Exemple :
+
+```
+Audit SEO and GEO — technical (meta, sitemap, schema.org), on-page, Core Web Vitals, Generative Engine Optimization for AI search. Use for 'SEO audit' / 'GEO' / 'optimize for search'. Generates scored report with optimization tasks.
+```
+
+**Outil d'audit** : `python3 framework/tools/description-audit.py` → `docs/audits/agent-descriptions-<ts>.md`
+
 ## Frontmatter — Champs optionnels (étendus, ULK-044)
 
 Ces champs enrichissent le registre et permettent le routing dynamique.

@@ -95,6 +95,16 @@ var All = []Installable{
 		scriptDst:        "statusline-command.sh",
 		injectStatusLine: true,
 	},
+	&ConfigModule{
+		base: base{key: "update-check", flag: "--with-update-check", label: "update-check", description: "vérification quotidienne propose-only des mises à jour (CLIs · skills · binaire ulk) — pilotée par Bruce (25) Phase 0.6 ; voir _shared/update-check-protocol.md", enabledByDefault: true, category: "hooks",
+			pedagogy: Pedagogy{
+				Why:     "Script gated 1×/jour qui détecte les mises à jour disponibles (binaire ulk, skills, CLIs manquantes) en pur shell.",
+				Unlocks: "Bruce (25) Phase 0.6 : propose les mises à jour quotidiennes, sans les appliquer.",
+				Without: "Les mises à jour de ulk, des skills et des CLIs passent inaperçues jusqu'à un `git pull && ./install.sh` manuel.",
+			}},
+		scriptSrc: "hooks/update-check.sh",
+		scriptDst: "hooks/update-check.sh",
+	},
 	&MCPModule{
 		base: base{key: "figma-mcp", flag: "--with-figma-mcp", label: "figma-mcp", description: "serveur MCP officiel Figma (transport HTTP)", category: "infra",
 			pedagogy: Pedagogy{
@@ -361,6 +371,26 @@ var All = []Installable{
 			}},
 		communitySubdir: "rogertinch/lang-game-design",
 		skillPrefix:     "lang-game-design",
+	},
+	&SkillModule{
+		base: base{key: "visual-explainer", flag: "--with-visual-explainer-skill", label: "visual-explainer", description: "visual-explainer (nicobailon, MIT) — transforme la sortie terminale en pages HTML self-contained (diagrammes Mermaid + slides + diff/plan reviews + tables + recaps)", removeGlobs: []string{"skills/visual-explainer"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Rend en HTML stylé ce qui finirait en ASCII illisible : diagrammes, plans, diff reviews, slides, tables.",
+				Unlocks: "Commandes /visual-explainer:* pour shuri (01), strange (16), mathieu (61), 2b3 (08).",
+				Without: "Les diagrammes et tables > 3 colonnes restent en ASCII : illisibles dès qu'on dépasse la trame.",
+			}},
+		communitySubdir: "visual-explainer",
+		skillPrefix:     "visual-explainer",
+	},
+	&SkillModule{
+		base: base{key: "ehmo-web-platform", flag: "--with-ehmo-web-skill", label: "web-platform-guidelines", description: "web-platform-guidelines (ehmo, MIT) — référentiel design web + WCAG 2.2 (70+ règles, 11 catégories) ; renommée de web-design-guidelines pour éviter la collision avec la skill vercel-labs", removeGlobs: []string{"skills/web-platform-guidelines"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Référentiel design web framework-agnostique (WCAG 2.2, MDN, web.dev) : a11y, responsive, sémantique, perf, dark mode.",
+				Unlocks: "Skill web-platform-guidelines pour agathe (60), stark (58), brique, frontend-qa (02).",
+				Without: "Pas de référentiel design web côté ehmo ; seule la review de code vercel-labs (/web-design-guidelines) reste disponible.",
+			}},
+		communitySubdir: "ehmo-web-platform/web-platform-guidelines",
+		skillPrefix:     "web-platform-guidelines",
 	},
 
 	// --- External tools ---

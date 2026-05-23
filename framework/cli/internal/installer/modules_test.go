@@ -48,13 +48,13 @@ func TestDefaultModules(t *testing.T) {
 		t.Errorf("DefaultModules len: got %d, want %d", len(defaults), len(All))
 	}
 	// modules enabled by default (faru added 2026-05-18 — default doc mode)
-	for _, key := range []string{"figma-skills", "swift-skills", "flutter-skills", "context-audit", "obsidian-skills", "symbols", "architecture-diagram", "rtk-hook", "curl-md", "shot-scraper", "faru"} {
+	for _, key := range []string{"figma-skills", "swift-skills", "flutter-skills", "context-audit", "obsidian-skills", "symbols", "architecture-diagram", "rtk-hook", "curl-md", "shot-scraper", "faru", "update-check"} {
 		if !defaults[key] {
 			t.Errorf("%s should be enabled by default", key)
 		}
 	}
 	// modules disabled by default
-	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "caveman-shrink", "tech-debt-audit", "logo-generator", "web-design-guidelines", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "kami", "code-graph", "session-defaults", "cloud-clis", "database-clis", "security-clis", "notif-clis", "container-clis", "monitoring-clis", "ai-clis", "doc-clis", "data-clis", "design-clis", "devops-clis", "mobile-clis", "vllm-mlx"} {
+	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "caveman-shrink", "tech-debt-audit", "logo-generator", "web-design-guidelines", "ehmo-web-platform", "visual-explainer", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "kami", "code-graph", "session-defaults", "cloud-clis", "database-clis", "security-clis", "notif-clis", "container-clis", "monitoring-clis", "ai-clis", "doc-clis", "data-clis", "design-clis", "devops-clis", "mobile-clis", "vllm-mlx"} {
 		if defaults[key] {
 			t.Errorf("%s should be disabled by default", key)
 		}

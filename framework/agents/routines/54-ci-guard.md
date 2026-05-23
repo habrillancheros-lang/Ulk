@@ -1,11 +1,7 @@
 ---
 name: ci-guard
 type: custom-command
-description: |
-  CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_suite.completed,
-  workflow_run.completed). Corrèle les échecs avec les commits récents, diagnostique la cause,
-  propose un fix et ouvre un draft PR. Conçu pour tourner comme Routine cloud Claude Code.
-  Invoke with "ci-guard", "ci failure", "fix CI", or "/ulk:ci-guard".
+description: Auto-fix CI failures triggered by GitHub events — correlates failures with recent commits, diagnoses root cause, proposes fix + draft PR. Use for 'fix CI' / 'ci-guard'. Runs as cloud routine or direct invocation.
 tools: Read, Grep, Glob, Bash, Write, Task
 model: sonnet
 phase: verify

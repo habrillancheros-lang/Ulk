@@ -1,11 +1,7 @@
 ---
 name: routine
 type: custom-command
-description: |
-  Routine Architect — convertit n'importe quel agent ULK en configuration de Routine Claude Code cloud.
-  Génère un prompt auto-suffisant (self-contained), configure le trigger optimal (schedule/API/GitHub),
-  et fournit les instructions de déploiement via /schedule ou l'interface web.
-  Invoke with "routine", "automate", "schedule agent", "cloud routine", or "/ulk:routine".
+description: Convert any ulk agent into a Claude Code cloud routine — cron / webhook config, self-contained prompt, deploy instructions. Use for 'schedule this agent' / 'automate' / 'routine'. Needs claude.ai/code/routines access.
 tools: Read, Glob, Grep, Bash, Write, AskUserQuestionTool, Task
 model: sonnet
 phase: plan

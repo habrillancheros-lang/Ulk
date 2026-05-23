@@ -196,7 +196,7 @@ const totalOptIn = groups.filter((g) => g.optIn).reduce((n, g) => n + g.count, 0
       <header class="u-cluster skill-group__header">
         <h2 class="u-label">{group.title}</h2>
         <Badge tone="muted">{group.count} skill{group.count > 1 ? 's' : ''}</Badge>
-        {group.optIn && <Badge tone="warn">opt-in</Badge>}
+        {group.optIn && <Badge tone="brand">opt-in</Badge>}
       </header>
       <p class="u-muted skill-group__intro">{group.intro}</p>
       <p class="skill-group__install">

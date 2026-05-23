@@ -1,179 +1,219 @@
 ---
 /**
- * /docs — documentation landing.
- * Allowlist: guides/**, design-system/**, + 4 top-level project docs.
- * Internal files (todo, spec, audits, reports, _memory, context…) are excluded.
- * The full collection is still loaded so /docs/[...slug] pages remain accessible.
+ * /docs — documentation hub.
+ * 6 cards → site-docs/*.md rendered via /docs/site-docs/[slug].
+ * Internal docs still accessible via /docs/[...slug].
  */
-import { getCollection } from 'astro:content';
-
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Divider from '~/components/srcl/Divider.astro';
-import Badge from '~/components/srcl/Badge.astro';
 
-const docs = await getCollection('docs');
-
-const ALLOWED_PREFIXES = ['guides/', 'design-system/'];
-const ALLOWED_ROOT_FILES = new Set([
-  '01-cahier-des-charges.md',
-  '02-doc-technique.md',
-  '04-user-stories.md',
-  '06-architecture.md',
-]);
-
-const isPublic = (id: string) =>
-  ALLOWED_PREFIXES.some((p) => id.startsWith(p)) || ALLOWED_ROOT_FILES.has(id);
-
-const titleFor = (id: string, data: Record<string, unknown>) => {
-  if (data.title) return data.title as string;
-  const base = id.split('/').pop() ?? id;
-  return base.replace(/\.md$/i, '').replace(/[-_]/g, ' ');
-};
-
-const sectionFor = (id: string) => {
-  const parts = id.split('/');
-  if (parts.length === 1) return 'root';
-  return parts[0];
-};
-
-const sectionLabels: Record<string, string> = {
-  root: 'PROJET',
-  guides: 'GUIDES',
-  'design-system': 'DESIGN SYSTEM',
-};
-
-const items = docs
-  .filter((d) => isPublic(d.id))
-  .map((d) => ({
-    id: d.id,
-    slug: d.id,
-    title: titleFor(d.id, d.data),
-    description: (d.data.description as string | undefined) ?? '',
-    section: sectionFor(d.id),
-  }))
-  .sort((a, b) => a.id.localeCompare(b.id));
-
-const sections: Record<string, typeof items> = {};
-for (const d of items) {
-  (sections[d.section] ??= []).push(d);
-}
-
-const sectionOrder = Object.keys(sections).sort((a, b) => {
-  if (a === 'root') return -1;
-  if (b === 'root') return 1;
-  return a.localeCompare(b);
-});
-
-const sectionLabel = (s: string) =>
-  sectionLabels[s] ?? s.toUpperCase().replace(/[-_]/g, ' ');
+const sections = [
+  {
+    slug: 'site-docs/getting-started',
+    title: 'Getting Started',
+    icon: 'carbon:rocket',
+    desc: 'Install, verify, first command. 5 minutes to a working setup.',
+    kicker: '01',
+  },
+  {
+    slug: 'site-docs/agents',
+    title: 'Agents',
+    icon: 'carbon:bot',
+    desc: '90 agents, 7 categories, 6 phases. How to invoke, how to chain.',
+    kicker: '02',
+  },
+  {
+    slug: 'site-docs/workflows',
+    title: 'Workflows',
+    icon: 'carbon:flow',
+    desc: '5 complete workflows: new project, audit, daily session, release, team onboarding.',
+    kicker: '03',
+  },
+  {
+    slug: 'site-docs/token-economy',
+    title: 'Token Economy',
+    icon: 'carbon:chart-line',
+    desc: 'The 5 context hygiene rules. /effort, /compact, /clear, RTK, caveman.',
+    kicker: '04',
+  },
+  {
+    slug: 'site-docs/customization',
+    title: 'Customization',
+    icon: 'carbon:settings',
+    desc: 'Create your own agent. Install flags. External skills. Agent Teams.',
+    kicker: '05',
+  },
+  {
+    slug: 'site-docs/reference',
+    title: 'Reference',
+    icon: 'carbon:bookmark',
+    desc: 'All commands. Env vars. File paths. Models. Glossary.',
+    kicker: '06',
+  },
+];
 ---
 
 <BaseLayout
   title="docs — ulk"
-  description="Documentation ulk — guides d'utilisation, architecture, design system."
+  description="Complete documentation for ulk: getting started, agents, workflows, token economy, customization, and reference."
 >
   <section class="u-container-wide">
-    <header class="u-stack">
+    <header class="dh-header">
       <p class="u-label">DOCUMENTATION</p>
-      <h1 class="u-h1">Docs ({items.length})</h1>
-      <p class="u-muted">
-        Documentation du toolkit ulk — guides d'utilisation, architecture,
-        design system. Sourced depuis le monorepo.
+      <h1 class="u-h1">docs</h1>
+      <p class="u-muted dh-header__sub">
+        Everything you need to use, extend, and understand ulk.
+        90 agents · 6 pipeline phases · MIT licensed.
       </p>
     </header>
   </section>
 
   <Divider />
 
-  {
-    sectionOrder.map((section) => (
-      <section class="u-container-wide u-section">
-        <header class="u-cluster u-section__header">
-          <h2 class="u-label">{sectionLabel(section)}</h2>
-          <Badge tone="muted">{sections[section].length}</Badge>
-        </header>
+  <section class="u-container-wide dh-grid-wrap">
+    <div class="dh-grid">
+      {sections.map((s) => (
+        <a href={`/docs/${s.slug}`} class="dh-card">
+          <div class="dh-card__top">
+            <span class="dh-card__kicker">{s.kicker}</span>
+            <iconify-icon icon={s.icon} width="18" height="18" class="dh-card__icon" aria-hidden="true"></iconify-icon>
+          </div>
+          <h2 class="dh-card__title">{s.title}</h2>
+          <p class="dh-card__desc">{s.desc}</p>
+          <span class="dh-card__cta">Read →</span>
+        </a>
+      ))}
+    </div>
+  </section>
 
-        <ul class="doc-list">
-          {sections[section].map((d) => (
-            <li class="doc-list__item">
-              <a class="doc-list__link" href={`/docs/${d.slug}`}>
-                {d.title}
-              </a>
-              {d.description && (
-                <p class="doc-list__desc u-muted">{d.description}</p>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+  <Divider />
+
+  <section class="u-container dh-also">
+    <h2 class="u-label">Also available</h2>
+    <ul class="dh-also__list">
+      <li>
+        <a href="/agents">Agent registry</a>
+        <span class="u-muted"> — browse all 90 agents with phase, model and invocation</span>
+      </li>
+      <li>
+        <a href="/install">Install reference</a>
+        <span class="u-muted"> — all <code>./install.sh</code> flags, optional skills, CLIs</span>
+      </li>
+      <li>
+        <a href="/blog">Blog</a>
+        <span class="u-muted"> — 6-part series on Claude Code agents (FR + EN)</span>
+      </li>
+    </ul>
+  </section>
 </BaseLayout>
 
 <style>
-  .u-section {
-    margin-block: var(--uz-space-xl);
+  .dh-header {
+    padding-block: var(--uz-space-xl) var(--uz-space-lg);
   }
 
-  .u-section__header {
-    margin-bottom: var(--uz-space-md);
+  .dh-header__sub {
+    margin-top: var(--uz-space-sm);
+    max-width: 560px;
   }
 
-  .doc-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  .dh-grid-wrap {
+    padding-block: var(--uz-space-2xl);
+  }
+
+  .dh-grid {
     display: grid;
-    gap: 0;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--uz-space-xl);
   }
 
-  .doc-list__item {
-    padding: var(--uz-space-sm) var(--uz-space-md);
-    border-bottom: 1px solid var(--uz-border);
-    transition: background var(--uz-motion-fast);
-  }
-
-  .doc-list__item:first-child {
-    border-top: 1px solid var(--uz-border);
-  }
-
-  .doc-list__item:hover {
+  .dh-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uz-space-sm);
+    padding: var(--uz-space-xl);
+    border: 1px solid var(--uz-border);
+    border-top: 2px solid var(--uz-accent);
     background: var(--uz-surface-1);
+    text-decoration: none;
+    transition: border-color var(--uz-motion-fast), background var(--uz-motion-fast);
   }
 
-  .doc-list__link {
-    font-family: var(--uz-font-sans);
+  .dh-card:hover {
+    border-color: var(--uz-accent);
+    background: var(--uz-surface-2);
+    text-decoration: none;
+  }
+
+  .dh-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--uz-space-xs);
+  }
+
+  .dh-card__kicker {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--uz-accent);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .dh-card__icon {
+    color: var(--uz-text-3);
+  }
+
+  .dh-card__title {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-body);
+    font-weight: 600;
+    color: var(--uz-text-1);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+
+  .dh-card__desc {
     font-size: var(--uz-body-sm);
     color: var(--uz-text-2);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color var(--uz-motion-fast);
+    line-height: 1.5;
+    flex: 1;
+    margin: 0;
   }
 
-  .doc-list__link:hover {
-    color: var(--uz-accent);
-    text-decoration: none;
-  }
-
-  .doc-list__desc {
-    margin: var(--uz-space-xs) 0 0;
-    font-size: var(--uz-label);
-    color: var(--uz-text-3);
+  .dh-card__cta {
     font-family: var(--uz-font-mono);
-    letter-spacing: 0.02em;
+    font-size: var(--uz-caption);
+    color: var(--uz-accent);
+    letter-spacing: 0.04em;
+    margin-top: var(--uz-space-xs);
+  }
+
+  .dh-also {
+    padding-block: var(--uz-space-2xl);
+  }
+
+  .dh-also__list {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--uz-space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--uz-space-sm);
+    font-size: var(--uz-body-sm);
+  }
+
+  .dh-also__list a {
+    color: var(--uz-text-1);
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .dh-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (max-width: 640px) {
-    .doc-list__item {
-      padding: var(--uz-space-sm);
-    }
-
-    .doc-list__link {
-      display: block;
-      padding-block: var(--uz-space-xs);
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-    }
+    .dh-grid { grid-template-columns: 1fr; }
   }
 </style>

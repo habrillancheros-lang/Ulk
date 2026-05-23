@@ -1,11 +1,7 @@
 ---
 name: strange
 type: custom-command
-description: |
-  Reverse documentation agent. Deux modes :
-  - (défaut) Analyse le code source d'un projet pour reconstituer toute la documentation manquante : doc technique, doc utilisateur, cahier des charges, user stories, glossaire, architecture → docs/rewrite/.
-  - mode=prompt : Reconstruit le(s) prompt(s) probable(s) qui ont généré un output IA donné — réponse, agent, comportement, interface. Produit docs/rewrite/prompt-reverse-YYYY-MM-DD.md avec le prompt reconstitué, les contraintes détectées, et un score de confiance par section.
-  Utiliser strange (défaut) pour documenter un projet legacy. Utiliser strange mode=prompt pour faire de la rétro-ingénierie de prompt sur n'importe quel output IA.
+description: Reverse-document a codebase or reverse-engineer AI prompts — generates docs/rewrite/ (spec, tech doc, architecture). Use for 'undocumented legacy' / 'what does this code do' / 'reverse this prompt'.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool, Task
 model: opus
 effort: xhigh
