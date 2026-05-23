@@ -3011,6 +3011,70 @@
         "obscura serve --port 9222 --stealth",
         "obscura fetch https://example.com --wait-until networkidle --timeout 10000 --stealth"
       ]
+    },
+    {
+      "id": "psql",
+      "name": "PostgreSQL CLI",
+      "command": "psql",
+      "check": "psql --version",
+      "install": {
+        "macos": "brew install postgresql",
+        "linux": "apt install postgresql-client",
+        "note": "Client PostgreSQL en ligne de commande. Utilisé pour les migrations, dumps, et requêtes directes en développement et CI. Préférer neonctl pour les projets Neon."
+      },
+      "required_by": [
+        "deploy:database",
+        "neon-postgres"
+      ],
+      "priority": "optional",
+      "category": "database",
+      "examples": [
+        "psql $DATABASE_URL -c 'SELECT count(*) FROM users'",
+        "psql $DATABASE_URL < migration.sql",
+        "pg_dump $DATABASE_URL > backup.sql"
+      ]
+    },
+    {
+      "id": "sqlite3",
+      "name": "SQLite CLI",
+      "command": "sqlite3",
+      "check": "sqlite3 --version",
+      "install": {
+        "macos": "brew install sqlite",
+        "linux": "apt install sqlite3",
+        "note": "Client SQLite en ligne de commande. Requis pour inspecter les bases SQLite locales (context-mode.sqlite, auto-dream state, pomodoro DB)."
+      },
+      "required_by": [
+        "context-mode",
+        "pomodoro-skill"
+      ],
+      "priority": "optional",
+      "category": "database",
+      "examples": [
+        "sqlite3 ~/.claude/state/context-mode.sqlite '.tables'",
+        "sqlite3 ~/.claude/state/context-mode.sqlite 'SELECT * FROM context_entries LIMIT 10'",
+        "sqlite3 mydb.sqlite '.schema'"
+      ]
+    },
+    {
+      "id": "pagerduty",
+      "name": "PagerDuty CLI (pd)",
+      "command": "pd",
+      "check": "pd --version",
+      "install": {
+        "macos": "brew tap martindstone/pagerduty && brew install pd",
+        "note": "CLI officielle PagerDuty — gestion incidents, on-call, alertes. Optionnel pour les équipes utilisant PagerDuty comme système d'alerte."
+      },
+      "required_by": [
+        "routines:monitoring"
+      ],
+      "priority": "optional",
+      "category": "monitoring",
+      "examples": [
+        "pd incident list --open",
+        "pd service list",
+        "pd oncall show"
+      ]
     }
   ]
 }

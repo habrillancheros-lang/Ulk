@@ -1,7 +1,8 @@
 ---
 title: Investiguer getskillify.dev + wevm curl.md
 type: task
-status: todo
+status: done
+completed: 2026-05-23
 assigned: task-runner
 description: Évaluer getskillify.dev (SKILL.md generator via Jina AI) et wevm curl.md (URL→Markdown) — deux outils complémentaires à defuddle
 created: 2026-05-18

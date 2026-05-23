@@ -123,5 +123,69 @@
     "type": "docs",
     "description": "Pandoc — convertisseur universel de documents",
     "license": "GPL-2.0"
+  },
+  {
+    "slug": "product-marketing",
+    "repo": "coreyhaines31/marketingskills",
+    "skill": "product-marketing",
+    "type": "registry",
+    "description": "Fondation marketing — contexte produit/audience/positioning. Hint : tony (50), mathieu (61).",
+    "license": "MIT"
+  },
+  {
+    "slug": "customer-research",
+    "repo": "coreyhaines31/marketingskills",
+    "skill": "customer-research",
+    "type": "registry",
+    "description": "Analyse qualitative utilisateur — interviews, synthèse, jobs-to-be-done. Complémentaire à frodo (62), mathieu (61).",
+    "license": "MIT"
+  },
+  {
+    "slug": "pricing",
+    "repo": "coreyhaines31/marketingskills",
+    "skill": "pricing",
+    "type": "registry",
+    "description": "Décision pricing/packaging — stratégie, tiers, freemium. Hint : mathieu (61).",
+    "license": "MIT"
+  },
+  {
+    "slug": "churn-prevention",
+    "repo": "coreyhaines31/marketingskills",
+    "skill": "churn-prevention",
+    "type": "registry",
+    "description": "Flows de rétention, save offers, recovery de paiement, cancellation UX. Hint : marketing-maestro (36).",
+    "license": "MIT"
+  },
+  {
+    "slug": "launch",
+    "repo": "coreyhaines31/marketingskills",
+    "skill": "launch",
+    "type": "registry",
+    "description": "Plan de lancement produit/feature — stratégie GO, checklist, annonces. Complémentaire à marketing-maestro (36).",
+    "license": "MIT"
+  },
+  {
+    "slug": "ai-seo",
+    "repo": "coreyhaines31/marketingskills",
+    "skill": "ai-seo",
+    "type": "registry",
+    "description": "Optimisation pour les moteurs IA — GEO, AI Overviews, être cité par des LLMs. Complémentaire à seo-auditor (32).",
+    "license": "MIT"
+  },
+  {
+    "slug": "competitor-profiling",
+    "repo": "coreyhaines31/marketingskills",
+    "skill": "competitor-profiling",
+    "type": "registry",
+    "description": "Profiling concurrents depuis URLs — positionnement, forces/faiblesses. Hint : mathieu (61), benjamin (64).",
+    "license": "MIT"
+  },
+  {
+    "slug": "referrals",
+    "repo": "coreyhaines31/marketingskills",
+    "skill": "referrals",
+    "type": "registry",
+    "description": "Programme referral/affiliation — mécanique, incentives, tracking. Hint : marketing-maestro (36).",
+    "license": "MIT"
   }
 ]

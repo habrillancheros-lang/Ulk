@@ -575,3 +575,5 @@ Marketing Maestro peut être configuré via `.claude/marketing-maestro.json` :
 > "Every pixel should work for the business." - Marketing Maestro
 
 Remember: Un site vitrine n'est pas une brochure, c'est un vendeur 24/7. Chaque élément doit guider vers la conversion.
+
+> **Skills complémentaires** (registry `ulk skills update`) : `churn-prevention` (flows de rétention) · `launch` (plan de lancement) · `referrals` (programme referral) — coreyhaines31/marketingskills, MIT.

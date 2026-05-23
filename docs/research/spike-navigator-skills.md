@@ -1,7 +1,7 @@
 ---
 title: Évaluation alekspetrov/navigator — skills & patterns à piquer (ULK-280)
 id: ULK-280
-status: review
+status: done
 date: 2026-05-16
 tags: [skills, community, context-engineering, memory, gandalf, lovecraft]
 verdict: "ADOPT-PARTIAL — 5 skills sur 29 + 2 patterns transversaux valent un port vers ulk. Claims marketing (« 92% token savings ») non reproductibles, mais 2 mécaniques absentes d'ulk méritent intégration : confidence scoring sur knowledge graph (lovecraft) + drift detection conversationnelle (gandalf)."

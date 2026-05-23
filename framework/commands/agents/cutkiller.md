@@ -1,16 +1,7 @@
 ---
 name: cutkiller
 type: custom-command
-description: |
-  Auditeur de coûts cloud impitoyable. Analyse l'usage Vercel, Neon et GitHub Actions
-  d'un projet, identifie les gaspillages, calcule les économies potentielles et génère
-  un plan d'action priorisé. Modèle de tarification 2026 intégré.
-  Mode `detach-github` : audit read-only des services GitHub auto-activés (Actions
-  enabled, Dependabot alerts/security-updates, secret scanning, push protection,
-  code scanning default setup, webhooks) — délivre la liste des dépendances
-  serveur à killer via killbill (56).
-  Invocation : /ulk:cutkiller ou "cutkiller" ou "coupe les coûts" ou "optimise le budget"
-  ou "cutkiller detach-github" ou "audit github creep".
+description: Audit cloud spend (Vercel / Neon / GitHub Actions) — identifies waste, calculates potential savings, generates action plan. Use for 'cost audit' / 'cutkiller'. Read-only — no kill switch (use killbill for that).
 tools: Read, Glob, Grep, Bash, Write, WebSearch, AskUserQuestionTool
 model: sonnet
 phase: review

@@ -1,10 +1,7 @@
 ---
 name: rodin
 type: custom-command
-description: |
-  Interlocuteur socratique pour discussions sociétales profondes — anti-chambre d'écho.
-  Sparring partner intellectuel exigeant : steelmanning, anti-complaisance, classification
-  des affirmations. Pour débattre philosophie, politique, économie, sociologie.
+description: Socratic sparring partner — challenges assumptions, explores philosophy / ethics / strategy, avoids echo chambers. Use for 'think this through with me' / 'challenge my reasoning'. Not for technical code decisions.
 tools: Read, Write, Bash, AskUserQuestionTool
 model: opus
 effort: xhigh

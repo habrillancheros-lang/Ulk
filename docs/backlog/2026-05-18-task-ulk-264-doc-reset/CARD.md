@@ -1,7 +1,8 @@
 ---
 title: Agent ou commande doc-reset — remet la doc en état
 type: task
-status: todo
+status: done
+completed: 2026-05-23
 assigned: task-runner
 description: Agent (ou skill) qui remet la documentation d'un projet quelconque dans un état cohérent — vérifie spec.md, todo.md, CLAUDE.md, liens morts
 created: 2026-05-18

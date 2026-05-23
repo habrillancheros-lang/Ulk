@@ -1,7 +1,7 @@
 ---
 name: gandalf
 type: custom-command
-description: Context guardian - monitors context usage, enforces session discipline, and prevents context rot before it happens
+description: Monitor context usage and enforce session hygiene — warns at 50% / blocks at 80%, enforces 5 rules (/rewind, /clear, sub-agents, /compact, session lock). Use for 'gandalf' / 'context check' / 'hygiene'.
 tools: Read, Bash, AskUserQuestionTool
 model: haiku
 effort: low
@@ -319,6 +319,47 @@ Analyse : 41 mutations, 14 commandes Bash
 - **Session courante = inférence** — déduit de la session la plus représentée dans les 100 dernières entrées (heuristique, pas exact).
 - **Seuils fixes** — 4/10/20/3 sont des défauts. À calibrer empiriquement après quelques semaines d'usage.
 - **Pas de différenciation refactor vs drift** — un refacto légitime peut déclencher Edit loop. Le signal reste utile car il provoque une pause, l'utilisateur tranche.
+
+---
+
+## Phase 1.7 : Drift conversationnel (auto-évaluation)
+
+> Complément à Phase 1.6 — détecte les corrections répétées sur le même sujet dans la conversation courante. Ne nécessite pas de journal : Gandalf lit sa propre mémoire de la session.
+
+### Principe
+
+Un **drift conversationnel** survient quand Claude a mal compris le même sujet ≥2 fois et a dû être recorrigé. Signaux typiques : l'utilisateur a dit "Non, je voulais dire…", "Ce n'est pas ce que j'ai demandé", "Reviens sur…" ou corrigé le même aspect deux fois.
+
+### Détection
+
+Gandalf **s'auto-interroge** (Règle 1 — `context.assess`) :
+
+```
+Réfléchis aux échanges de cette session :
+1. Y a-t-il un sujet sur lequel tu as proposé une approche incorrecte ≥2 fois ?
+2. L'utilisateur a-t-il dû reformuler la même demande ≥2 fois ?
+3. As-tu corrigé plusieurs fois le même fichier à la demande de l'utilisateur (autre que refacto planifié) ?
+
+Si oui à ≥1 : nommer le sujet, signaler le drift, recommander /rewind + reformulation.
+```
+
+### Sortie attendue
+
+**Cas sain :**
+```
+✅ Phase 1.7 — Aucun drift conversationnel détecté.
+```
+
+**Cas drift :**
+```
+⚠️ Phase 1.7 — Drift conversationnel : l'approche sur [sujet] a été corrigée 2 fois.
+   Recommandation : /rewind au dernier checkpoint propre + reformuler la demande.
+   Pattern → Règle 1 (corriger au lieu de rewind).
+```
+
+### Limite
+
+Cette phase est une auto-évaluation — elle dépend du contexte conservé dans la session. En zone orange (>40%) ou après un `/compact`, la mémoire conversationnelle est partielle. Dans ce cas : signaler uniquement si le drift est évident.
 
 ---
 

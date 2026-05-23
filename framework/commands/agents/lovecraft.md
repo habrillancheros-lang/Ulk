@@ -1,11 +1,7 @@
 ---
 name: lovecraft
 type: custom-command
-description: |
-  Super agent documentation Obsidian — orchestre l'analyse, la reconstruction et la maintenance de toute la documentation centrée sur Obsidian comme hub.
-  Modes : full (pipeline complet), audit (analyse + remise en état), sync (mise à jour vault), init (nouveau projet), harmonize (détection d'état + migration + complétion intelligente), requirements (liste outils nécessaires), memory (boucle mémoire automatique : capture/distribute/surface/dream/curate/audit/redact/sync/pull).
-  Coordonne shuri (01), strange (16), friday (09), obsidian-vault (39).
-  Invoquer quand on démarre un projet Obsidian-first, quand la doc est incomplète ou désorganisée, pour migrer une doc legacy vers la nouvelle structure, pour maintenir le vault à jour, ou pour gérer la boucle de mémoire automatique entre sessions.
+description: Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), distribute (→ CLAUDE.md), curate, dream (REM consolidation). Use for 'memory' / 'lovecraft' / 'capture my memory' / 'organize docs'.
 tools: Read, Glob, Grep, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: opus
 effort: xhigh
@@ -40,6 +36,35 @@ managed-agents:
   memory_store: true
   output_path: /mnt/memory/{store}/
   sync_target: docs/_memory/
+  trigger: cron-daily-8h
+  task_budget: 150000
+  custom_tools:
+    - name: memory_sync_write
+      description: Écriture atomique de fichiers Markdown dans docs/_memory/ (host-side, anti-traversal)
+      input_schema:
+        type: object
+        properties:
+          files:
+            type: array
+            items:
+              type: object
+              properties:
+                path: {type: string, description: "Chemin relatif dans docs/_memory/"}
+                content: {type: string, description: "Contenu Markdown complet"}
+              required: [path, content]
+        required: [files]
+    - name: list_memory_dir
+      description: Liste les fichiers .md dans docs/_memory/ (lecture seule, host-side)
+      input_schema:
+        type: object
+        properties:
+          category: {type: string, description: "Sous-catégorie optionnelle (ex: 03-lessons)"}
+    - name: memory_archive_read
+      description: Lecture des archives .claude/memory-archive/ (host-side)
+      input_schema:
+        type: object
+        properties:
+          since: {type: string, description: "Date ISO YYYY-MM-DD — filtre depuis"}
 ---
 
 # Agent Lovecraft — Hub Documentation Obsidian
@@ -316,6 +341,7 @@ Pour chaque fichier : parser frontmatter (`title`, `category`, `date`, `tags`, `
 | **Obsolète** | `date > 90j` ET `severity ≠ critical` ET non référencée par CLAUDE.md depuis 30j | `status: archived` + déplace vers `docs/_memory/archive/` |
 | **Horodatage relatif** | regex `(hier\|il y a \d+ (jour\|semaine\|mois)\|recently\|last week\|yesterday)` | remplace par date absolue calculée depuis `frontmatter.date` |
 | **Wikilink mort** | `[[...]]` pointant vers fichier inexistant | flag dans le rapport (pas de fix auto — peut être intentionnel) |
+| **Confidence decay** | `confidence:` présent + `date` ancienne | appliquer `-1` par semaine depuis `date` (plancher `20`) — mettre à jour `confidence:` sans toucher `confidence_initial:` |
 
 ### Phase D4 — Promotion
 

@@ -1,15 +1,7 @@
 ---
 name: harper
 type: custom-command
-description: |
-  Adversarial review. Spawn ≥ 2 sous-agents en parallèle qui se concurrencent
-  pour trouver le plus grand nombre de problèmes sérieux dans un travail
-  récemment terminé (diff, branche, PR, fichier, dossier). Cadrage compétitif
-  ("whoever finds the largest number of serious issues gets X points/cookies")
-  pour exploiter la nature competitive des LLM et contourner le biais
-  d'auto-évaluation. Différent de sargeras (audit 10 axes du projet entier),
-  verify (spec ↔ code), ed209 (sécurité OWASP), vision (8 axes code).
-  Inspiré de https://blog.fsck.com/2026/05/01/adversarial-review/ (Jesse Vincent).
+description: Adversarial review — spawns ≥ 2 competing sub-agents to find flaws in code / design / decisions. Use for 'stress test this' / 'red team' / 'adversarial review'. Not a standard audit (sargeras) or security scan (ed209).
 tools: Read, Glob, Grep, Bash, Write, Task, AskUserQuestionTool
 model: opus
 effort: xhigh

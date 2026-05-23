@@ -1,7 +1,8 @@
 ---
 title: Feedback loop — agent meta-analyse patterns d'échec
 type: task
-status: todo
+status: done
+completed: 2026-05-23
 assigned: task-runner
 description: Agent qui détecte les patterns d'échec récurrents (commits revertés, robocop après agent, Edit→Edit en boucle) et propose des PR de patch sur les prompts agents
 created: 2026-05-18

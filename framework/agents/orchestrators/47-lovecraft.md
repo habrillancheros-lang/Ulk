@@ -341,6 +341,7 @@ Pour chaque fichier : parser frontmatter (`title`, `category`, `date`, `tags`, `
 | **Obsolète** | `date > 90j` ET `severity ≠ critical` ET non référencée par CLAUDE.md depuis 30j | `status: archived` + déplace vers `docs/_memory/archive/` |
 | **Horodatage relatif** | regex `(hier\|il y a \d+ (jour\|semaine\|mois)\|recently\|last week\|yesterday)` | remplace par date absolue calculée depuis `frontmatter.date` |
 | **Wikilink mort** | `[[...]]` pointant vers fichier inexistant | flag dans le rapport (pas de fix auto — peut être intentionnel) |
+| **Confidence decay** | `confidence:` présent + `date` ancienne | appliquer `-1` par semaine depuis `date` (plancher `20`) — mettre à jour `confidence:` sans toucher `confidence_initial:` |
 
 ### Phase D4 — Promotion
 

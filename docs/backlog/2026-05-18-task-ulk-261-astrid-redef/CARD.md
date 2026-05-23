@@ -1,7 +1,8 @@
 ---
 title: Astrid — Redéfinition périmètre humain + invocation agents analyse
 type: task
-status: todo
+status: done
+completed: 2026-05-23
 assigned: task-runner
 description: Recentrer Astrid sur les compétences humaines non techniques (friction UX, churn, désalignement produit) et lui donner la capacité d'invoquer les agents analyse UX
 created: 2026-05-18

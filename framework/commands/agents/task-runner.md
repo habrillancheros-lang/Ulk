@@ -1,7 +1,7 @@
 ---
 name: task-runner
 type: custom-command
-description: Implémente les tâches de docs/todo.md une par une et suit l'avancement. Utiliser pour lancer l'implémentation d'une tâche spécifique, continuer le développement, ou demander "quelle est la prochaine tâche". Met à jour automatiquement docs/todo.md et docs/spec.md avec le statut.
+description: Implement tasks from docs/todo.md one by one with progress tracking. Use for 'next task' / 'continue development' / 'implement this'. Updates todo.md + spec.md. Not for spec writing (shuri) or session checkpoint (2b3).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
 phase: build
@@ -177,6 +177,14 @@ Selon la complexité de la tâche :
 |--------|----------------|
 | XS / S (< 2h) | Implémentation directe (phases 2.1-2.3) |
 | M / L / XL (> 2h) | Déléguer au plugin `/feature-dev` (workflow 7 phases) |
+
+**Model routing pour les sous-agents** (quand `/feature-dev` n'est pas disponible et qu'on spawne directement) :
+
+| Tâche déléguée | Modèle |
+|---|---|
+| Exploration codebase, grep, inventaire fichiers | `model: haiku` |
+| Analyse de code, synthèse, décision d'archi bornée | `model: sonnet` |
+| Conception ouverte, spec complexe | `model: opus` |
 
 **Pour les tâches M/L/XL** : invoquer `/feature-dev` avec la description de la tâche comme argument.
 

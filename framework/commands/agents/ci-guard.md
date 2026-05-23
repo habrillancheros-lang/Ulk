@@ -1,11 +1,7 @@
 ---
 name: ci-guard
 type: custom-command
-description: |
-  CI/CD Guard — réagit automatiquement aux échecs CI via GitHub trigger (check_suite.completed,
-  workflow_run.completed). Corrèle les échecs avec les commits récents, diagnostique la cause,
-  propose un fix et ouvre un draft PR. Conçu pour tourner comme Routine cloud Claude Code.
-  Invoke with "ci-guard", "ci failure", "fix CI", or "/ulk:ci-guard".
+description: Auto-fix CI failures for GitHub Actions, CircleCI, Netlify, Vercel CI — correlates failures with recent commits, diagnoses root cause, proposes fix + draft PR, alerts Sentinel on failure. Use for 'fix CI' / 'ci-guard' / 'CI failure'. Not for local build errors (robocop).
 tools: Read, Grep, Glob, Bash, Write, Task
 model: sonnet
 phase: verify
@@ -85,12 +81,27 @@ Demander si nécessaire : "Coller le message d'erreur ou le lien vers le run CI 
 
 ## Phase 1 : Reconnaissance du repo
 
+### 1.0 — Détection du provider CI actif
+
+```bash
+# Détecter les providers CI présents dans le repo
+CI_PROVIDERS=""
+[ -d ".github/workflows" ] && CI_PROVIDERS="$CI_PROVIDERS github-actions"
+[ -f ".circleci/config.yml" ] && CI_PROVIDERS="$CI_PROVIDERS circleci"
+[ -f "netlify.toml" ] || [ -f "netlify/netlify.toml" ] && CI_PROVIDERS="$CI_PROVIDERS netlify"
+[ -f "vercel.json" ] || [ -f ".vercelignore" ] && CI_PROVIDERS="$CI_PROVIDERS vercel"
+echo "▸ CI providers détectés : ${CI_PROVIDERS:-aucun}"
+```
+
+Patterns de logs et signaux spécifiques par plateforme : `framework/agents/routines/ci-guard-patterns.md` § Multi-CI.
+
 ```bash
 # Stack et structure
 ls package.json pyproject.toml Cargo.toml go.mod pom.xml 2>/dev/null | head -5
 
 # Fichiers de CI
-find .github/workflows -name "*.yml" -o -name "*.yaml" 2>/dev/null | head -10
+find .github/workflows .circleci -name "*.yml" -o -name "*.yaml" 2>/dev/null | head -10
+ls netlify.toml vercel.json 2>/dev/null
 
 # Commits récents depuis le dernier succès CI (si branche connue)
 git log --oneline -10 --format="%h %s %ae"
@@ -155,6 +166,8 @@ echo "▸ Catégorie détectée : ${CATEGORY:-à classer manuellement}"
 | **Deps** | `Cannot resolve`, `MODULE_NOT_FOUND`, lock file conflict | `package.json`, `*.lock` |
 | **Config** | `env variable`, `secret`, `token` | `.github/workflows/`, config files |
 | **Infra** | `Connection refused`, `timeout`, `rate limit` | Problème transitoire |
+
+Référence détaillée des patterns auto-fixables (35+ patterns) : `framework/agents/routines/ci-guard-patterns.md`.
 
 ### 3.2 — Corrélation commits → échec
 
@@ -315,19 +328,74 @@ ISSUEEOF
 
 ---
 
-## Phase 7 : Log de run
+## Phase 7 : Rapport structuré + alerte Sentinel
 
-Écrire systématiquement dans `docs/routines/ci-guard-log.md` :
+### 7.1 — Rapport JSON (consommable par 2b3)
+
+Écrire systématiquement dans `.ulk-reports/ci-guard-<TS>.json` :
+
+```bash
+TS=$(date +%Y%m%dT%H%M%S)
+REPORT_JSON=".ulk-reports/ci-guard-${TS}.json"
+mkdir -p .ulk-reports
+
+cat > "$REPORT_JSON" <<JSONEOF
+{
+  "ts": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+  "agent": "ci-guard",
+  "version": "54",
+  "ci_provider": "<github-actions|circleci|netlify|vercel>",
+  "workflow": "<nom_workflow>",
+  "commit": "<SHA>",
+  "branch": "<branche>",
+  "category": "<Build|Tests|Lint|Deps|Config|Infra>",
+  "pattern_id": "<BUILD-001|DEPS-002|…>",
+  "cause": "<description courte>",
+  "action": "<fix-applied|issue-created|none|infra-transient>",
+  "pr_url": "<url ou null>",
+  "issue_url": "<url ou null>",
+  "files_modified": [],
+  "sentinel_alerted": <true|false>
+}
+JSONEOF
+
+echo "▸ Rapport JSON : $REPORT_JSON"
+```
+
+Ce rapport est consommé par **2b3 Phase 5** (checkpoint) : si un rapport JSON existe dans `.ulk-reports/ci-guard-*.json` depuis le dernier commit, 2b3 l'inclut dans le résumé de checkpoint.
+
+### 7.2 — Alerte Sentinel (si échec CI non résolu)
+
+Si l'action est `issue-created` ou `none` (fix non automatisable) :
+
+```bash
+SENTINEL_LOG=".ulk-reports/sentinel-log.jsonl"
+mkdir -p .ulk-reports
+
+# Alerte Sentinel
+cat >> "$SENTINEL_LOG" <<SENTEOF
+{"ts":"$(date -u +%Y-%m-%dT%H:%M:%SZ)","source":"ci-guard","event":"ci_failure_unresolved","workflow":"<workflow>","commit":"<SHA>","category":"<catégorie>","action":"<action>","pr_url":null,"issue_url":"<issue_url>"}
+SENTEOF
+
+echo "⚠️  Sentinel alerté — échec CI non résolu loggé dans $SENTINEL_LOG"
+```
+
+Sentinel (hook `--with-sentinel`) lira ce log lors du prochain `pre-push` ou `pre-deploy` et alertera Xavier + ED-209 si nécessaire.
+
+### 7.3 — Log human-readable
+
+Ajouter dans `docs/routines/ci-guard-log.md` :
 
 ```markdown
 ## <DATE> — Run ci-guard
 
+- **Provider CI** : `<github-actions|circleci|netlify|vercel>`
 - **Commit** : `<SHA>`
 - **Workflow** : `<nom>`
-- **Cause** : `<catégorie> — <description>`
+- **Cause** : `<catégorie> — <pattern_id> — <description>`
 - **Action** : `<fix appliqué | issue créée | rien | infra transitoire>`
 - **PR/Issue** : `<lien ou "N/A">`
-- **Durée** : `<estimation>`
+- **Sentinel** : `<alerté | non>`
 ```
 
 ---

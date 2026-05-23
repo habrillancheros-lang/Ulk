@@ -262,3 +262,5 @@ Si un `CONTEXTE PROJET:` block est fourni, sauter la détection de stack (Phase 
 **Mode prompt** : P1 collecte → P2 forensique 8 dimensions → P3 triangulation (si nécessaire) → P4 reconstruction annotée → P5 écriture `docs/rewrite/prompt-reverse-YYYY-MM-DD.md`.
 
 **Détection automatique** : code source / structure de projet → mode par défaut · outputs IA / comportements / mots-clés "prompt/reverse prompt/retroingénierie" → `mode=prompt` · ambiguïté → demander.
+
+> **Si la documentation existe déjà mais est incohérente** (liens morts, sections manquantes, format invalide) → préférer **doc-reset (68)** qui répare l'existant sans régénérer depuis le code.

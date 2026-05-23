@@ -1,10 +1,7 @@
 ---
 name: shuri
 type: custom-command
-description: |
-  Pipeline documentaire unifié : analyse projet → spec.md → todo.md Kanban → sync locale (CLAUDE.md, README.md).
-  Fusionne spec-writer (01), todo-generator (02), sync-local (03) et kanban-converter (33).
-  Utiliser quand on demande de créer/mettre à jour les spécifications, générer un backlog, synchroniser la doc locale, ou convertir un todo en Kanban.
+description: Generate or update project documentation — spec.md, todo.md Kanban, CLAUDE.md sync. Use for 'write the spec' / 'create backlog' / 'sync docs' / 'convert todo'. Not for code changes or error fixes.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
 phase: define, plan
@@ -1143,3 +1140,5 @@ ls docs/.obsidian/ 2>/dev/null && echo "VAULT_PRESENT" || echo "VAULT_ABSENT"
 💡 Pas de vault Obsidian. Créer un vault depuis cette documentation ?
    → Lancer "obsidian vault" ou "obsidian doc init"
 ```
+
+> **Si la documentation générée devient incohérente** (liens morts, frontmatter invalide, colonnes kanban corrompues) → **doc-reset (68)** peut auditer et corriger sans régénérer.

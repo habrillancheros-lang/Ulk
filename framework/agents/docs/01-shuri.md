@@ -1140,3 +1140,5 @@ ls docs/.obsidian/ 2>/dev/null && echo "VAULT_PRESENT" || echo "VAULT_ABSENT"
 💡 Pas de vault Obsidian. Créer un vault depuis cette documentation ?
    → Lancer "obsidian vault" ou "obsidian doc init"
 ```
+
+> **Si la documentation générée devient incohérente** (liens morts, frontmatter invalide, colonnes kanban corrompues) → **doc-reset (68)** peut auditer et corriger sans régénérer.

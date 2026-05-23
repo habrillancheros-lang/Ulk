@@ -1,7 +1,7 @@
 ---
 name: bruce
 type: custom-command
-description: Point d'entrée principal ulk - Product Manager orchestrateur qui démarre, reprend ou accompagne tout projet. Diagnostique l'état via Godspeed, puis orchestre les agents nécessaires.
+description: Primary ulk entry point — orchestrates all 90 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.
 tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool
 model: opus
 effort: xhigh
@@ -457,6 +457,18 @@ Prompt: "Read [agents/<fichier>.md] then follow its instructions.
 
 > Toujours injecter le `CONTEXTE PROJET:` pour éviter les re-scans (-3 à -10K tokens/agent).
 > Répertoire complet : `agents/registry.md` · Spec frontmatter : `_shared/discovery-protocol.md`
+
+### Model routing des sous-agents
+
+Par défaut `subagent_type: "general-purpose"` utilise Sonnet. Adapter selon la tâche :
+
+| Type de tâche | Modèle | Usage |
+|---|---|---|
+| Collecte, inventaire, grep, listing | `model: haiku` | godspeed, tools-checker, gandalf |
+| Analyse, synthèse, audit ciblé | `model: sonnet` | 2b3, shuri, robocop, audits |
+| Orchestration complexe, spec ouverte | `model: opus` | tony, strange, blackemperor |
+
+Règle : si le sous-agent n'a besoin d'aucun jugement (lire + compiler) → Haiku. Jugement borné → Sonnet. Jugement ouvert → Opus.
 
 ### Agents clés par rôle
 

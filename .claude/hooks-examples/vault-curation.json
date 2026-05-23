@@ -1,0 +1,40 @@
+{
+  "_comment": "Hook optionnel de curation automatique du vault mémoire (post-session).",
+  "_install": "Copier le bloc 'hooks' dans ~/.claude/settings.json (merge manuel).",
+  "_activation": "./install.sh --with-memory-loop (inclus dans la boucle mémoire)",
+  "_standalone": "Activable indépendamment si memory-loop n'est pas installé.",
+
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '${CLAUDE_CODE_REPO_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || echo .)}'/framework/tools/vault-curate.sh --threshold-days=90 2>/dev/null | grep -E '(archivé|doublon|✅|❌)' || true",
+            "_comment": "Curation silencieuse en fin de session — n'archive que les entrées > 90j avec confidence ≤ 20. Mode dry-run par défaut (aucune écriture). Passer --execute dans la commande pour activer les modifications.",
+            "_cost": "~0 tokens Claude (Bash pur, sans LLM)",
+            "_safe": true
+          }
+        ]
+      }
+    ]
+  },
+
+  "_execute_variant": {
+    "_description": "Variante --execute (écrit réellement dans le vault). À utiliser avec précaution.",
+    "hooks": {
+      "Stop": [
+        {
+          "matcher": "",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "bash '${CLAUDE_CODE_REPO_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || echo .)}'/framework/tools/vault-curate.sh --execute --threshold-days=90 2>/dev/null | grep -E '(archivé|doublon|✅|❌)' || true"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

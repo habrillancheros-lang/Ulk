@@ -1,7 +1,8 @@
 ---
 title: Spike alekspetrov/navigator — portage skills + patterns
 type: task
-status: todo
+status: done
+completed: 2026-05-23
 assigned: task-runner
 description: Porter 5/29 skills + 2 patterns navigator vers ulk — ratio doc loadable/lue, confidence scoring, drift detection
 created: 2026-05-18

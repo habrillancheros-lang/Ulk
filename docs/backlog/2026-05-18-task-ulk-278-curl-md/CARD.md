@@ -1,7 +1,8 @@
 ---
 title: Investiguer wevm/curl.md
 type: task
-status: todo
+status: done
+completed: 2026-05-23
 assigned: task-runner
 description: Évaluer curl.md (wevm) — URL→Markdown optimisé pour agents, service public gratuit
 created: 2026-05-18

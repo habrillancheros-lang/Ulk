@@ -64,6 +64,37 @@ Pour chaque entrée `### [titre]` dans une section, extraire :
 
 Enrichir le frontmatter : `title`, `category`, `project` (depuis `package.json`/`Cargo.toml`/nom dossier), `date` (aujourd'hui ISO), `captured_from: MEMORY.md`, `status: active`.
 
+**Confidence scoring** — ajouter `confidence:` (entier 0-100) + `entry_type:` selon la nature de l'entrée :
+
+| `entry_type` | Confidence initiale | Signification |
+|---|---|---|
+| `Pattern` | 70 | Comportement récurrent observé (≥2 occurrences) |
+| `Pitfall` | 80 | Erreur avérée avec impact documenté |
+| `Decision` | 60 | Choix architectural — peut être révisé |
+| `Learning` | 65 | Observation nouvelle, moins éprouvée |
+
+Si `entry_type` absent → déduire depuis `category` : `rule` → `Pattern/75`, `mistake` → `Pitfall/80`, `lesson`/`insight` → `Learning/65`, `research` → `Decision/60`.
+
+**Règles de scoring** (appliquées par `lovecraft memory dream` et `lovecraft memory surface`) :
+- **Decay** : `-1` par semaine depuis `date` (plancher : `20`)
+- **Boost** : `+5` chaque fois que l'entrée est référencée dans `surface` ou chargée dans une session (plafonné à `confidence_initial + 25`)
+- Stocker les deux valeurs : `confidence_initial:` (immuable) + `confidence:` (vivant)
+
+Exemple de frontmatter complet :
+```yaml
+---
+title: Ne jamais mocker la base de données dans les tests
+category: rule
+entry_type: Pitfall
+confidence_initial: 80
+confidence: 78
+date: 2026-05-01
+project: ulk
+captured_from: MEMORY.md
+status: active
+---
+```
+
 ### Capture-3 — Vérifier le vault
 
 ```bash

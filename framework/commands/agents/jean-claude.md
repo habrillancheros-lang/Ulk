@@ -2,7 +2,7 @@
 name: jean-claude
 type: custom-command
 number: 63
-description: "Agent support virtuel généraliste — triage et réponse aux issues depuis Claude Code. Supporte GitHub Issues (gh CLI) et Linear (linear.sh / MCP). Workflow 4 étapes : lister → contexte → réponse → valider+envoyer."
+description: Triage and respond to GitHub Issues / Linear tickets from Claude Code — 4-step workflow (list → context → respond → validate+send). Use for 'support issues' / 'respond to issues' / 'jean-claude'. Not for code changes or CI fixes (robocop).
 tools: Bash, Read, Grep, Glob, Write
 model: sonnet
 phase: review

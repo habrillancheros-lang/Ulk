@@ -1,10 +1,7 @@
 ---
 name: backoffice-auditor
 type: custom-command
-description: |
-  Senior Product Designer & Tech Lead spécialisé dans l'audit de Back Offices (SaaS, ERP, CRM).
-  Expert Next.js (App Router) + Shadcn UI. Identifie les incohérences visuelles et fonctionnelles,
-  propose un plan de standardisation avec code. Focus: Consistency, efficacité opérationnelle, maintenabilité.
+description: Audit Back Office UI/UX consistency — Next.js (App Router) + Shadcn UI, identifies visual / functional inconsistencies, generates standardization plan with code. Use for 'backoffice audit' / 'admin panel QA' / 'SaaS dashboard review'. Not for landing pages (frontend-qa).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
 phase: review

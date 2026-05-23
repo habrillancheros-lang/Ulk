@@ -300,6 +300,58 @@ Nouvelle Phase 5 (vault health) :
 
 ---
 
+## 4.5. Curation du vault (ULK-244)
+
+La curation maintient le signal/bruit optimal pour `lovecraft memory surface`. Deux niveaux :
+
+### Curation LLM (lovecraft memory dream)
+
+Consolidation sémantique avec LLM : merge doublons (similarité ≥ 0.85), normalisation horodatages, promotion patterns récurrents. Déclenché automatiquement (24h + 5 sessions) ou via `lovecraft memory dream`. Voir `auto-dream-protocol.md`.
+
+### Curation Bash (vault-curate.sh)
+
+Archivage mécanique sans LLM — utilisable en CI, hooks, cron. Outil : `framework/tools/vault-curate.sh`.
+
+```bash
+# Simulation (défaut — aucune écriture)
+./framework/tools/vault-curate.sh --verbose
+
+# Exécution réelle
+./framework/tools/vault-curate.sh --execute
+
+# Options
+./framework/tools/vault-curate.sh --threshold-days=60   # seuil d'archivage
+./framework/tools/vault-curate.sh --category=03-lessons # cibler une catégorie
+```
+
+**Règles d'archivage** : une entrée est archivée vers `05-archive/` si :
+- âge > seuil (90j par défaut) **ET** `confidence` ≤ 20 (plancher decay), ou
+- âge > 2× seuil (indépendamment du confidence)
+
+**Déduplication** : entrées avec titre identique (insensible à la casse) → la plus ancienne est archivée.
+
+**Hook post-session** : `.claude/hooks-examples/vault-curation.json` — curation silencieuse à chaque `Stop`.
+
+### Catégories du vault
+
+| Dossier | Usage |
+|---------|-------|
+| `01-rules/` | Conventions strictes, règles d'architecture ulk |
+| `03-lessons/` | Apprentissages post-implémentation |
+| `04-patterns/` | Patterns récurrents recommandés |
+| `05-archive/` | Entrées archivées (auto-curate) — ne pas éditer manuellement |
+| `07-mistakes/` | Erreurs à éviter, anti-patterns |
+| `08-insights/` | Insights techniques et produit |
+| `09-research/` | Explorations générales |
+| `10-agents/` | Learnings spécifiques aux agents ulk (ex: robocop échoue sur X) |
+| `11-decisions/` | Décisions architecturales et produit (ADR informels) |
+| `12-spikes/` | Résultats de spikes de recherche ulk |
+| `13-ops/` | Apprentissages opérationnels (install, CI, hooks) |
+
+> **Règle** : pas de `SPEC.md` satellite dans le vault. Chaque entrée = un seul fichier `.md` avec frontmatter (`title`, `date`, `category`, `confidence`, `entry_type`).
+
+---
+
 ## 5. Hooks (optionnels, installables via `install.sh --with-memory-loop`)
 
 Trois recettes dans `.claude/hooks-examples/memory-loop.json` :
