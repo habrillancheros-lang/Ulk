@@ -1,11 +1,12 @@
 ---
 title: Audit interconnexions agents — aucun agent isolé
 type: task
-status: todo
+status: done
 assigned: task-runner
+completed: 2026-05-23
 description: Vérifier que chaque agent non-orchestrateur invoque et est invoqué de manière cohérente — rapport tableau agents × connexions
 created: 2026-05-18
-edited: 2026-05-18
+edited: 2026-05-23
 links: []
 priority: medium
 effort: S
@@ -37,8 +38,8 @@ tags: [ulk, agents, audit, connectivity]
 
 ## Critères de done
 
-- [ ] Script grep réalisé sur tous les agents
-- [ ] Tableau connexions construit
-- [ ] Agents isolés identifiés
-- [ ] Rapport `docs/audits/agents-connectivity-audit.md` livré
-- [ ] Au moins 3 recommandations de câblage actionnables
+- [x] Script grep réalisé sur tous les agents (62 analysés)
+- [x] Tableau connexions construit (hubs majeurs : Bruce 39, Minitel 9, Frodo 8, Blackemperor 7)
+- [x] Agents isolés identifiés (5 : svg-analyzer, shadcn-migrator, backoffice-auditor, context-audit, routine)
+- [x] Rapport `docs/audits/agents-connectivity-audit.md` livré
+- [x] 5 recommandations de câblage — 2 appliquées (svg-analyzer→visual-auditor, backoffice-auditor→minitel), 1 déjà câblé (project-decomposer→bruce), 2 ticketés (context-audit/gandalf, shadcn-migrator/minitel)

@@ -610,6 +610,19 @@ Apres la capture visuelle et l'analyse DOM/CSS, deux skills complementaires peuv
 
 Convention : citer la skill et la loi/le pattern dans la section "Findings" du rapport, sans dupliquer son contenu (la skill produit son propre output structure).
 
+### Délégation SVG (svg-analyzer)
+
+Si l'inventaire initial détecte **> 5 SVG custom** (icônes inline, illustrations, animations SVG) :
+
+```
+Task tool → subagent_type: "general-purpose"
+Prompt: "Read framework/agents/frontend/05-svg-analyzer.md then follow its instructions.
+CONTEXTE: [liste des SVG détectés, chemins]
+Retourne : inventaire composants, problèmes a11y SVG, opportunités d'optimisation."
+```
+
+Le rapport visual-auditor intègre la synthèse svg-analyzer dans la section "Assets & Performance" (ne pas dupliquer le détail — pointer vers le sous-rapport).
+
 ---
 
 ## Commandes Utilisateur

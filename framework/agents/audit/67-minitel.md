@@ -349,8 +349,9 @@ minitel possède **les mots de l'interface** — un territoire qu'aucun autre ag
 | **frodo (62)** | audit générationnel | Le niveau de lecture et le ton varient par cohorte — minitel applique, frodo audite l'adéquation. |
 | **task-runner (04) / brique** | implémentation, wiring | minitel produit `docs/copy/*.md` ; eux câblent les chaînes dans le code. |
 | **shuri (01)** | docs, spec | Shuri pour la doc projet ; minitel pour les mots *dans le produit*. |
+| **backoffice-auditor (04)** | Next.js + Shadcn consistency (admin panels, CRUD) | Si l'audit copy révèle un drift de version shadcn ou une inconsistance composants, router vers backoffice-auditor. |
 
-**Handoff sortant** : write/localize → task-runner/brique (wiring). voice → agathe (cohérence mots/image). audit findings bloquants → robocop (11) si liés à du code cassé.
+**Handoff sortant** : write/localize → task-runner/brique (wiring). voice → agathe (cohérence mots/image). audit findings bloquants → robocop (11) si liés à du code cassé. drift shadcn/composants → backoffice-auditor (04).
 
 ---
 
