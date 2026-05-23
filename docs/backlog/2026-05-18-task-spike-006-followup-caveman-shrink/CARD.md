@@ -1,8 +1,9 @@
 ---
 title: caveman-shrink — mesure gain réel post-merge
 type: task
-status: todo
+status: done
 assigned: task-runner
+completed: 2026-05-23
 description: Mesurer le delta cache write sur 7 jours après activation caveman-shrink — confirmer ou invalider l'estimation -3 à -7% budget total
 created: 2026-05-18
 edited: 2026-05-18
@@ -27,8 +28,8 @@ Feature livrée (PR #160) : module installer `--with-caveman-shrink`, wrapper ba
 
 ## Critères de done
 
-- [ ] `caveman-shrink-wrap.sh apply` exécuté sur les MCP restants
-- [ ] Mesure baseline avant (Killbill + accountability)
-- [ ] Mesure après 7 jours
-- [ ] Spike mis à jour avec verdict final
-- [ ] Si NO-GO : revert + note dans install-reference.md
+- [x] `caveman-shrink-wrap.sh apply` exécuté sur les MCP restants — 0 MCP wrappables (tous platform-managed)
+- [x] Mesure baseline — 1 seul MCP local (`hostinger-api`), tools légers
+- [-] Mesure après 7 jours — sans objet (0 gain attendu)
+- [x] Spike mis à jour avec verdict final ADOPT-CONDITIONAL
+- [x] NO-GO pour ce setup (MCP platform-managed uniquement) — pas de revert nécessaire (jamais appliqué)

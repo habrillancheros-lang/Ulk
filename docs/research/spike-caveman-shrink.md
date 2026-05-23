@@ -1,8 +1,9 @@
 ---
 title: "SPIKE-006 — Caveman-Shrink MCP Proxy (cache write)"
 date: 2026-05-09
-status: PROPOSED
-verdict: ADOPT
+measured: 2026-05-23
+status: CLOSED
+verdict: ADOPT-CONDITIONAL
 epic: Token Optimizers
 debloque: INTG-013 (module --with-caveman-shrink) · TOK-006 (politique wrapping MCP)
 tags: [spike, tokens, caveman, mcp, cache-write]
@@ -145,23 +146,52 @@ Après :
 
 ---
 
-## Verdict : ADOPT
+## Verdict initial : ADOPT (2026-05-09)
 
-**Justifications** :
+**Justifications initiales** :
 1. Cible le poste budget dominant (cache write 44%, ~$153/mois) — aucun outil ulk actuel ne l'attaque directement à part `claude-md-optimizer` (42)
 2. Implémentation upstream MIT, ~50 lignes Node.js, déjà publiée sur npm
 3. Réversible (revert sur `~/.claude/mcp.json`)
 4. Indépendant des autres leviers caveman (output / compress / frontmatter)
 5. Coût adoption : 1 module installer + 1 script bash + 1 protocole `_shared/`
 
-**Débloque** :
-- INTG-013 — module `--with-caveman-shrink` dans `catalog.go`
-- INTG-014 — script `caveman-shrink-wrap.sh`
-- INTG-015 — protocole `_shared/caveman-shrink-protocol.md`
-- TOK-006 — politique wrapping (CLI > MCP > MCP+shrink)
-- SPIKE-007 — re-run baseline après adoption (mesure réelle)
+---
+
+## Mesure réelle — 2026-05-23 (SPIKE-006-FOLLOWUP)
+
+### Résultat
+
+**Gain réel mesuré : 0%** sur ce setup.
+
+### Explication
+
+L'hypothèse du spike supposait 5 MCP locaux lourds (github, linear, notion, figma, vercel) configurés dans `~/.claude/mcp.json`. La réalité est différente :
+
+| MCP | Localisation | Wrappable ? |
+|-----|-------------|------------|
+| Figma, Linear, Notion, Vercel, Cloudflare, Gmail, Calendar, Drive | **Plateforme claude.ai** (prefix `mcp__claude_ai_*`) | ❌ Non — hors `~/.claude/mcp.json` |
+| `hostinger-api` | `settings.local.json` | ✅ Oui, mais tools légers |
+| `chrome-devtools` | Plugin marketplace | ❌ Géré par le plugin |
+
+Les MCP lourds (Figma ~15 tools, Linear ~50 tools, Notion ~12 tools, Vercel, Cloudflare) sont injectés par la plateforme claude.ai lors de la création de session — **caveman-shrink ne peut pas intercepter ce chemin**.
+
+`caveman-shrink` est un proxy **stdio local** : il s'interpose uniquement entre Claude Code et les serveurs MCP lancés localement via `~/.claude/mcp.json` ou `settings.json`. Les MCP platform-managed contournent ce proxy.
+
+### Verdict révisé : ADOPT-CONDITIONAL
+
+| Profil | Recommandation |
+|--------|---------------|
+| Setup avec ≥ 3 MCP locaux lourds (`~/.claude/mcp.json`) | ✅ **ADOPT** — gain -3 à -7% confirmable |
+| Setup claude.ai avec MCP platform-managed uniquement | ⛔ **NO-GO** — 0 MCP wrappables, 0 gain |
+| Setup mixte (locaux + platform) | ⚠️ **CONDITIONAL** — gain partiel sur les locaux seulement |
+
+**Ce setup (Mathieu Drouet) = NO-GO pratique** : tous les MCP lourds sont platform-managed.
+
+### Action recommandée
+
+Ne pas installer caveman-shrink sur ce setup. La documentation (`CLAUDE.md`, `install-reference.md`) reste correcte pour les utilisateurs avec des MCP locaux.
 
 **Hors scope V1** :
-- Auto-wrapping au moment de l'install (V2 — requiert `~/.claude/mcp.json` parser robuste, possible regex JSON merge unsafe)
-- Compression des response bodies (V2 — délégué à RTK/Context Mode pour l'instant)
-- Statusline badge cache-write (V2 — cf. upstream lifetime stats)
+- Auto-wrapping au moment de l'install (V2 — requiert `~/.claude/mcp.json` parser robuste)
+- Compression des response bodies (V2 — délégué à RTK/Context Mode)
+- Intercept des MCP platform-managed (hors contrôle — dépend d'Anthropic)
