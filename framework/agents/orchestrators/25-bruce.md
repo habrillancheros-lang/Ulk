@@ -19,6 +19,7 @@ extends:
   - _shared/context-manifest-protocol.md
   - _shared/banner-mode-protocol.md
   - _shared/triple-questioning.md
+  - _shared/update-check-protocol.md
 context_budget: 16000
 loads_mcps: linear, notion, figma
 loads_files: docs/spec.md, docs/todo.md, CLAUDE.md
@@ -251,6 +252,51 @@ Voulez-vous le convertir en format Obsidian Kanban plugin avant de continuer ?
 1. Oui, convertir maintenant (shuri mode=convert)
 2. Non, continuer sans convertir
 ```
+
+### Phase 0.6 : Vérification des mises à jour (1×/jour, propose-only)
+
+> Réfèrent : `_shared/update-check-protocol.md`. Vérifie une fois par jour si des
+> mises à jour sont disponibles (CLIs · skills · binaire ulk). **N'applique jamais
+> rien sans confirmation.** Non-bloquant — exécuté après le diagnostic, avant le routing.
+
+À la première invocation de la journée, lancer la vérification. Le script s'auto-limite
+à 1×/jour (stamp `.claude/state/ulk-update-check.json`), donc l'appeler à chaque
+démarrage est sans risque — il renvoie le cache le reste du temps. Le check est fait
+en pur shell (**0 token Claude**) :
+
+```bash
+if [ -x "$HOME/.claude/hooks/update-check.sh" ]; then
+  "$HOME/.claude/hooks/update-check.sh" tick
+elif command -v ulk >/dev/null 2>&1; then
+  # Fallback inline (best-effort, pas de gating persistant)
+  ulk self-update --check 2>/dev/null || true
+  ulk update --check 2>/dev/null || true
+fi
+```
+
+**Si le script signale `tout est à jour`, ou si `ulk`/le script sont absents** →
+continuer silencieusement vers le routing (ne pas encombrer l'accueil).
+
+**Si des mises à jour sont disponibles** → afficher le résumé du script puis proposer
+(sans rien exécuter) :
+
+```
+🔄 Des mises à jour ulk sont disponibles :
+
+[résumé du script — ulk binaire / agents-skills / skills externes / CLIs]
+
+Je ne touche à rien sans votre accord. Voulez-vous les appliquer ?
+1. Tout mettre à jour (self-update + update + skills update + install-deps --recommended)
+2. Choisir quoi mettre à jour
+3. Plus tard
+```
+
+Choix 1 → exécuter en séquence les commandes proposées (chacune confirmée par sa sortie).
+Choix 2 → AskUserQuestionTool pour sélectionner les cibles, puis exécuter celles retenues.
+Choix 3 → continuer sans rien appliquer (le check ne se reproposera pas avant demain).
+
+> Règle : cette phase ne **bloque jamais** le travail. En cas de doute (réseau lent,
+> `ulk` absent), passer directement au routing.
 
 ### Routing basé sur le diagnostic
 

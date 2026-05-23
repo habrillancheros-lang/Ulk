@@ -95,6 +95,16 @@ var All = []Installable{
 		scriptDst:        "statusline-command.sh",
 		injectStatusLine: true,
 	},
+	&ConfigModule{
+		base: base{key: "update-check", flag: "--with-update-check", label: "update-check", description: "vérification quotidienne propose-only des mises à jour (CLIs · skills · binaire ulk) — pilotée par Bruce (25) Phase 0.6 ; voir _shared/update-check-protocol.md", category: "hooks",
+			pedagogy: Pedagogy{
+				Why:     "Script gated 1×/jour qui détecte les mises à jour disponibles (binaire ulk, skills, CLIs manquantes) en pur shell.",
+				Unlocks: "Bruce (25) Phase 0.6 : propose les mises à jour quotidiennes, sans les appliquer.",
+				Without: "Les mises à jour de ulk, des skills et des CLIs passent inaperçues jusqu'à un `git pull && ./install.sh` manuel.",
+			}},
+		scriptSrc: "hooks/update-check.sh",
+		scriptDst: "hooks/update-check.sh",
+	},
 	&MCPModule{
 		base: base{key: "figma-mcp", flag: "--with-figma-mcp", label: "figma-mcp", description: "serveur MCP officiel Figma (transport HTTP)", category: "infra",
 			pedagogy: Pedagogy{
