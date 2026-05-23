@@ -40,6 +40,35 @@ managed-agents:
   memory_store: true
   output_path: /mnt/memory/{store}/
   sync_target: docs/_memory/
+  trigger: cron-daily-8h
+  task_budget: 150000
+  custom_tools:
+    - name: memory_sync_write
+      description: Écriture atomique de fichiers Markdown dans docs/_memory/ (host-side, anti-traversal)
+      input_schema:
+        type: object
+        properties:
+          files:
+            type: array
+            items:
+              type: object
+              properties:
+                path: {type: string, description: "Chemin relatif dans docs/_memory/"}
+                content: {type: string, description: "Contenu Markdown complet"}
+              required: [path, content]
+        required: [files]
+    - name: list_memory_dir
+      description: Liste les fichiers .md dans docs/_memory/ (lecture seule, host-side)
+      input_schema:
+        type: object
+        properties:
+          category: {type: string, description: "Sous-catégorie optionnelle (ex: 03-lessons)"}
+    - name: memory_archive_read
+      description: Lecture des archives .claude/memory-archive/ (host-side)
+      input_schema:
+        type: object
+        properties:
+          since: {type: string, description: "Date ISO YYYY-MM-DD — filtre depuis"}
 ---
 
 # Agent Lovecraft — Hub Documentation Obsidian
