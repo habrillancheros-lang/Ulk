@@ -59,6 +59,7 @@ paths:
 ./install.sh --with-obscura              # + Obscura headless browser Rust (required, depuis 2026-05-07) — scraping JS-rendered, JS eval, multi-URL parallèle, serveur CDP · coexiste avec shot-scraper
 ./install.sh --with-curl-md              # + curl.md CLI (required, depuis 2026-05-07, activé par défaut) — URL → Markdown pour agents (wevm, MIT) · remplace WebFetch + defuddle parse <url> · service public gratuit, pas d'API key
 ./install.sh --with-mini-browser         # + mb CLI navigateur (required, depuis 2026-05-14, activé par défaut) — **CLI navigateur primaire** pour toute interaction stateful (login/form/multi-étapes, observe→act loop, recording, audit one-shot) · runablehq, MIT · npm install -g @runablehq/mini-browser · démarrer Chrome : `mb-start-chrome`
+./install.sh --with-vllm-mlx             # + vllm-mlx (waybarrios, Apache-2.0) — serveur d'inférence MLX Apple Silicon ; endpoint /v1/messages Anthropic-compat (Claude Code 100% local) ; opt-in expérimental ; voir _shared/vllm-mlx-protocol.md + docs/research/spike-vllm-mlx.md
 ./install.sh --dry-run                    # Simuler sans modifier
 ./install.sh --wizard                     # Forcer le wizard interactif même sur reinstall
 ```

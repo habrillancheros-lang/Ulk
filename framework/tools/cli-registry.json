@@ -2441,6 +2441,26 @@
       ]
     },
     {
+      "id": "vllm-mlx",
+      "name": "vLLM-MLX (Apple Silicon inference server)",
+      "command": "vllm-mlx",
+      "check": "vllm-mlx --version",
+      "install": {
+        "macos": "pip install vllm-mlx",
+        "note": "Serveur d'inférence MLX pour Apple Silicon. Endpoints OpenAI + Anthropic (/v1/messages) — permet de faire tourner Claude Code sur un modèle MLX local. Source : https://github.com/waybarrios/vllm-mlx (Apache-2.0). Activation ulk : ./install.sh --with-vllm-mlx. Voir _shared/vllm-mlx-protocol.md."
+      },
+      "required_by": [
+        "--with-vllm-mlx"
+      ],
+      "priority": "optional",
+      "category": "ai",
+      "examples": [
+        "vllm-mlx serve mlx-community/Qwen2.5-Coder-3B-Instruct-4bit",
+        "vllm-mlx serve mlx-community/GLM-4.7-Flash-4bit --warm-prompts",
+        "ANTHROPIC_BASE_URL=http://127.0.0.1:8000 ANTHROPIC_AUTH_TOKEN=dummy claude --model mlx-community/GLM-4.7-Flash-4bit"
+      ]
+    },
+    {
       "id": "aider",
       "name": "aider (AI pair programmer)",
       "command": "aider",

@@ -68,6 +68,7 @@ type installFlags struct {
 	withCurlMD          bool
 	withMiniBrowser     bool
 	withSessionDefaults bool
+	withVLLMMLX         bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -140,6 +141,7 @@ func init() {
 	f.Bool("with-mobile-clis", false, "Install mobile CLIs (fastlane, expo, eas-cli…)")
 	f.Bool("with-curl-md", false, "Install curl.md CLI (URL → Markdown for agents — enabled by default)")
 	f.Bool("with-mini-browser", false, "Install mb (mini-browser) CLI — primary browser tool for agents (enabled by default)")
+	f.Bool("with-vllm-mlx", false, "Install vllm-mlx (Apache-2.0) — local inference server on Apple Silicon, Anthropic-compatible /v1/messages endpoint (opt-in, see vllm-mlx-protocol.md)")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("fast", false, "Quick reinstall — skips wizard, plain output")
@@ -403,6 +405,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-curl-md", &flags.withCurlMD)
 	boolFlag("with-mini-browser", &flags.withMiniBrowser)
 	boolFlag("with-session-defaults", &flags.withSessionDefaults)
+	boolFlag("with-vllm-mlx", &flags.withVLLMMLX)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("fast", &flags.fast)
@@ -471,6 +474,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("curl-md", flags.withCurlMD)
 	set("mini-browser", flags.withMiniBrowser)
 	set("session-defaults", flags.withSessionDefaults)
+	set("vllm-mlx", flags.withVLLMMLX)
 
 	// --without-* flags: explicit opt-out for modules that are enabledByDefault.
 	// These run AFTER the additive --with-* loop so the user's intent wins.
