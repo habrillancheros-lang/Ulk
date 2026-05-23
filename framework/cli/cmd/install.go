@@ -49,6 +49,8 @@ type installFlags struct {
 	withStatusline     bool
 	withFaru           bool
 	withoutFaru        bool
+	withUpdateCheck    bool
+	withoutUpdateCheck bool
 	withKami           bool
 	withCodeGraph      bool
 	withCloudCLIs      bool
@@ -119,6 +121,8 @@ func init() {
 	f.Bool("with-statusline", false, "Install ulk statusline (cwd · model · ctx% · P0 Kanban · git hash)")
 	f.Bool("with-faru", false, "Install faru kanban CLI (default since 2026-05-18; flag kept for compat)")
 	f.Bool("without-faru", false, "Skip faru install (keeps project in obsidian legacy mode)")
+	f.Bool("with-update-check", false, "Install daily update-check hook (default on; flag kept for compat)")
+	f.Bool("without-update-check", false, "Skip the daily update-check hook (Bruce Phase 0.6)")
 	f.Bool("with-kami-skill", false, "Install kami documents skill (npx skills add tw93/kami)")
 	f.Bool("with-code-graph", false, "Print Code Review Graph install instructions (Python 3.10+ required)")
 	f.Bool("with-session-defaults", false, "Install /session-defaults skill (writes CLAUDE_CODE_DISABLE_1M_CONTEXT + CLAUDE_AUTOCOMPACT_PCT_OVERRIDE to settings.json)")
@@ -380,6 +384,8 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-statusline", &flags.withStatusline)
 	boolFlag("with-faru", &flags.withFaru)
 	boolFlag("without-faru", &flags.withoutFaru)
+	boolFlag("with-update-check", &flags.withUpdateCheck)
+	boolFlag("without-update-check", &flags.withoutUpdateCheck)
 	boolFlag("with-kami-skill", &flags.withKami)
 	boolFlag("with-code-graph", &flags.withCodeGraph)
 	boolFlag("with-cloud-clis", &flags.withCloudCLIs)
@@ -470,6 +476,9 @@ func applyFlags(flags installFlags, state *installer.State) {
 	// These run AFTER the additive --with-* loop so the user's intent wins.
 	if flags.withoutFaru {
 		state.Modules["faru"] = false
+	}
+	if flags.withoutUpdateCheck {
+		state.Modules["update-check"] = false
 	}
 }
 

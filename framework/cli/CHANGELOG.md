@@ -1,5 +1,21 @@
 # Changelog — ulk CLI Go
 
+## Unreleased
+
+### Daily update check (Bruce Phase 0.6)
+
+Vérification quotidienne **propose-only** des mises à jour disponibles, pilotée par Bruce (25) à la première invocation de la journée. Rien n'est jamais appliqué sans confirmation.
+
+- **Nouveau module `update-check`** (`ConfigModule`, `enabledByDefault: true`) — copie `framework/tools/hooks/update-check.sh` → `~/.claude/hooks/update-check.sh`. Catalogue : 43 → **44 modules**.
+- **Flags `--with-update-check`** (compat, no-op — activé par défaut) et **`--without-update-check`** (opt-out), câblés dans `applyFlags` sur le modèle de `--without-faru`.
+- **Script `update-check.sh`** (pur shell, 0 token Claude) — gated **1×/jour calendaire** via `.claude/state/ulk-update-check.json`. Subcommands `tick|force|status|reset`. Chaque check est best-effort (timeout `ULK_UPDATE_CHECK_TIMEOUT`, défaut 12 s, + `|| true`). Cibles :
+  - binaire ulk → `ulk self-update --check`
+  - agents + skills bundlées → `ulk update --check`
+  - skills externes (registry) → `ulk skills update --dry-run`
+  - CLIs `required` manquantes → probe `command -v` → propose `ulk install-deps --recommended`
+- **Bruce Phase 0.6** (`framework/agents/orchestrators/25-bruce.md`) — invoque le script au démarrage, affiche le résumé et **propose** les commandes d'application (apply confirmé par l'utilisateur) ; fallback inline best-effort si le script n'est pas installé.
+- **Protocole** : `framework/agents/_shared/update-check-protocol.md`. Golden test Bruce verrouille le pattern `update-check.sh`.
+
 ## v5.0.0-dev (arc ULK-265 → ULK-271 + GO-001..GO-011)
 
 ### Nouvelles commandes
