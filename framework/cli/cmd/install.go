@@ -33,8 +33,9 @@ type installFlags struct {
 	withHue            bool
 	withCaveman        bool
 	withCavemanOutput  bool
-	withTechDebt       bool
-	withCavemanShrink  bool
+	withTechDebt            bool
+	withEngineeringRules    bool
+	withCavemanShrink       bool
 	withLogoGenerator  bool
 	withWebDesign      bool
 	withUXMovement     bool
@@ -107,6 +108,7 @@ func init() {
 	f.Bool("with-caveman-skill", false, "Install caveman token compression skill")
 	f.Bool("with-caveman-output-skill", false, "Install /caveman output mode skill (-79% tokens)")
 	f.Bool("with-tech-debt-skill", false, "Install /tech-debt-audit skill (ksimback, MIT) — file-cited tech debt audit → TECH_DEBT_AUDIT.md")
+	f.Bool("with-engineering-rules", false, "Install path-scoped engineering rules (Clean Code, Clean Arch, DDD Distilled, Pragmatic Programmer, Release It! — ciembor/agent-rules-books, MIT) → ~/.claude/rules/books/")
 	f.Bool("with-caveman-shrink", false, "Install caveman-shrink MCP proxy (-60% cache write on tools/list descriptions)")
 	f.Bool("with-logo-generator-skill", false, "Install logo generator skill (requires GEMINI_API_KEY)")
 	f.Bool("with-web-design-skill", false, "Install /web-design-guidelines skill (vercel-labs, MIT) — UI code review against Web Interface Guidelines")
@@ -371,6 +373,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-caveman-skill", &flags.withCaveman)
 	boolFlag("with-caveman-output-skill", &flags.withCavemanOutput)
 	boolFlag("with-tech-debt-skill", &flags.withTechDebt)
+	boolFlag("with-engineering-rules", &flags.withEngineeringRules)
 	boolFlag("with-caveman-shrink", &flags.withCavemanShrink)
 	boolFlag("with-logo-generator-skill", &flags.withLogoGenerator)
 	boolFlag("with-web-design-skill", &flags.withWebDesign)
@@ -443,6 +446,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("caveman", flags.withCaveman)
 	set("caveman-output", flags.withCavemanOutput)
 	set("tech-debt-audit", flags.withTechDebt)
+	set("engineering-rules", flags.withEngineeringRules)
 	set("caveman-shrink", flags.withCavemanShrink)
 	set("logo-generator", flags.withLogoGenerator)
 	set("web-design-guidelines", flags.withWebDesign)

@@ -34,6 +34,7 @@ paths:
 ./install.sh --with-caveman-skill         # + skill caveman-compress (compression CLAUDE.md -46% tokens, MIT)
 ./install.sh --with-caveman-output-skill  # + skill /caveman output mode (-79% tokens rapports agents, ADOPT-CONDITIONAL)
 ./install.sh --with-tech-debt-skill       # + skill /tech-debt-audit (ksimback, MIT) — audit dette technique cité file:line → TECH_DEBT_AUDIT.md (complémentaire à sargeras 45)
+./install.sh --with-engineering-rules     # + 5 livres fondamentaux en règles MUST/SHOULD path-scoped (Clean Code, Clean Architecture, DDD Distilled, Pragmatic Programmer, Release It! — ciembor/agent-rules-books, MIT) → ~/.claude/rules/books/
 ./install.sh --with-web-design-skill      # + skill /web-design-guidelines (vercel-labs, MIT) — review UI code (a11y, focus, semantics, copy) contre les Vercel Web Interface Guidelines (complémentaire à visual-auditor 03 / frontend-qa 02 / agathe 60)
 ./install.sh --with-ux-movement-skill     # + skill ux-movement-design (rogertinch, MIT) — UX advisor sur le corpus UX Movement (319 articles, Anthony Hobday, 2020–2026) : diagnostic → mécanisme → pattern → tradeoff (complémentaire à agathe 60 / stark 58 / frontend-qa 02 / brique)
 ./install.sh --with-laws-of-ux-skill      # + skill laws-of-ux-design (rogertinch, MIT) — audit UI contre les 30 Laws of UX (lawsofux.com) : violations + severity + fixes actionnables (complémentaire à visual-auditor 03 / frodo 62 / agathe 60)

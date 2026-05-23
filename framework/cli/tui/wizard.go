@@ -119,7 +119,7 @@ type sectionState struct {
 
 // ── Category ordering ─────────────────────────────────────────────────────────
 
-var categoryOrder = []string{"skills", "infra", "skills-opt", "hooks", "tools", "clis"}
+var categoryOrder = []string{"skills", "infra", "skills-opt", "hooks", "tools", "clis", "rules"}
 
 var categoryLabels = map[string]string{
 	"skills":     "Skills — activées par défaut",
@@ -128,6 +128,7 @@ var categoryLabels = map[string]string{
 	"hooks":      "Hooks",
 	"tools":      "Outils externes",
 	"clis":       "Bundles CLI",
+	"rules":      "Règles qualité (path-scoped)",
 }
 
 type moduleGroup struct {

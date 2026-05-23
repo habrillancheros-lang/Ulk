@@ -1,8 +1,9 @@
 ---
 title: Intégrer ciembor/agent-rules-books
 type: task
-status: todo
+status: done
 assigned: task-runner
+completed: 2026-05-23
 description: 13 livres fondamentaux (Clean Code, DDD, DDIA…) transcrits en règles MUST/SHOULD/MUST NOT — variantes mini path-scoped sur framework/agents et framework/packages
 created: 2026-05-18
 edited: 2026-05-18
@@ -39,7 +40,7 @@ Clean Code · Clean Architecture · Refactoring · Pragmatic Programmer · DDD +
 
 ## Critères de done
 
-- [ ] 5 livres mini copiés dans `.claude/rules/books/`
-- [ ] Flag `--with-engineering-rules` fonctionnel
-- [ ] Path-scoping vérifié (pas de chargement global)
-- [ ] Mention dans install-reference.md + CLAUDE.md
+- [x] 5 livres mini dans `.claude/rules/books/` (frontmatter paths: framework/agents/**, framework/packages/**)
+- [x] Flag `--with-engineering-rules` câblé (install.go + catalog.go + RulesModule + wizard.go catégorie "rules")
+- [x] Path-scoping vérifié — frontmatter paths: sur chaque fichier
+- [x] Mention dans install-reference.md + CLAUDE.md · tests CLI 100% verts

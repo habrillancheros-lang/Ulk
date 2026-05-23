@@ -312,6 +312,16 @@ var All = []Installable{
 		runCmd:  []string{"sh", "-c", "if command -v caveman-shrink >/dev/null 2>&1; then echo \"caveman-shrink déjà présent : $(caveman-shrink --version 2>/dev/null || echo installed)\"; exit 0; fi; npm install -g caveman-shrink"},
 		message: "npm requis : brew install node. Wrap manuel des serveurs MCP : ./framework/tools/caveman-shrink-wrap.sh apply — voir docs/research/spike-caveman-shrink.md.",
 	},
+	&RulesModule{
+		base: base{key: "engineering-rules", flag: "--with-engineering-rules", label: "engineering-rules", description: "5 livres fondamentaux en règles MUST/SHOULD (Clean Code, Clean Arch, DDD Distilled, Pragmatic Programmer, Release It!) — path-scoped framework/agents/**+packages/**", removeGlobs: []string{"rules/books"}, category: "rules",
+			pedagogy: Pedagogy{
+				Why:     "5 livres fondamentaux (ciembor, MIT) en règles MUST/SHOULD — variante mini, path-scoped agents+packages.",
+				Unlocks: "Rules ~/.claude/rules/books/ — chargées auto sur framework/agents/**.",
+				Without: "Pas de référentiel qualité structuré — Clean Code/DDD non enforced.",
+			}},
+		srcSubdir: "books",
+		dstSubdir: "books",
+	},
 	&SkillModule{
 		base: base{key: "tech-debt-audit", flag: "--with-tech-debt-skill", label: "tech-debt-audit", description: "/tech-debt-audit (ksimback, MIT) — audit de dette technique cité file:line → TECH_DEBT_AUDIT.md", removeGlobs: []string{"skills/tech-debt-audit"}, category: "skills-opt",
 			pedagogy: Pedagogy{

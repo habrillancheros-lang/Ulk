@@ -401,6 +401,16 @@ Règles strictes : `file:line` cité pour **chaque** finding · pas de rewrites 
 Coexistence : sargeras (45) reste l'audit 10 axes scoré et verdict production-ready (`docs/audits/sargeras-*.md`) · ed209 (52) reste l'audit OWASP sécurité · `/tech-debt-audit` produit `TECH_DEBT_AUDIT.md` à la racine, focus dette + cité, mode repeat-run pour suivi temporel.
 Source : `framework/community-skills/tech-debt-audit/` (ksimback, MIT — github.com/ksimback/tech-debt-skill).
 
+## Rules engineering (opt-in — qualité code, path-scoped)
+
+5 livres fondamentaux transcrits en règles MUST/SHOULD/MUST NOT (variante `mini`), installées via `./install.sh --with-engineering-rules` dans `~/.claude/rules/books/`. Source : [`ciembor/agent-rules-books`](https://github.com/ciembor/agent-rules-books) (765★, MIT).
+
+**Livres** : Clean Code · Clean Architecture · DDD Distilled · The Pragmatic Programmer · Release It!
+
+**Path-scoping** : les règles ne se déclenchent que quand le fichier actif correspond à `framework/agents/**` ou `framework/packages/**` — pas de pollution globale.
+
+Source : `.claude/rules/books/` (fichiers du repo) · Commit source : `ciembor/agent-rules-books main/_rule-workbench/*/mini.md`.
+
 ## Skill /web-design-guidelines (opt-in — UI code review)
 
 Review code UI contre les **Vercel Web Interface Guidelines** (a11y, focus states, semantics, performance, copy). La skill fetch les règles **live** depuis `https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md` à chaque run (via `curl.md`, fallback `defuddle` puis `WebFetch` per politique ulk). Installée via `./install.sh --with-web-design-skill` dans `~/.claude/skills/web-design-guidelines/`.
