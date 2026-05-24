@@ -55,8 +55,8 @@ func TestAgentsTab(t *testing.T) {
 		Agents: agents,
 	}
 
-	// render with cursor on first agent, height 24
-	view := renderAgents(snap, 0, 24)
+	// render with cursor on first agent, height 24, no filter
+	view := renderAgents(snap, 0, 24, "")
 	if !containsStr(view, "bruce") {
 		t.Error("expected bruce in agents view")
 	}
@@ -68,7 +68,7 @@ func TestAgentsTab(t *testing.T) {
 	}
 
 	// empty registry → fallback message
-	empty := renderAgents(&Snapshot{}, 0, 24)
+	empty := renderAgents(&Snapshot{}, 0, 24, "")
 	if !containsStr(empty, "Registry not found") {
 		t.Error("expected fallback message for empty agents")
 	}
@@ -103,6 +103,99 @@ func TestMaxCursor(t *testing.T) {
 	m2 := next(next(next(next(m, "j"), "j"), "j"), "j") // press j 4 times
 	if m2.cursor > 2 {
 		t.Fatalf("cursor should be capped at 2, got %d", m2.cursor)
+	}
+}
+
+func TestFiltering(t *testing.T) {
+	// CLIs
+	clis := []cliEntry{
+		{Cmd: "gh", Name: "GitHub CLI", Priority: "required", Installed: true},
+		{Cmd: "rtk", Name: "RTK", Priority: "required", Installed: false},
+		{Cmd: "pandoc", Name: "Pandoc", Priority: "required", Installed: true},
+	}
+	got := filteredCLIs(clis, "rt")
+	if len(got) != 1 || got[0].Cmd != "rtk" {
+		t.Fatalf("filteredCLIs: expected [rtk], got %v", got)
+	}
+	if len(filteredCLIs(clis, "")) != 3 {
+		t.Fatal("empty query should return all")
+	}
+
+	// Skills
+	skills := []string{"figma-use", "swift-pro", "figma-code-connect"}
+	fs := filteredSkills(skills, "figma")
+	if len(fs) != 2 {
+		t.Fatalf("filteredSkills: expected 2 figma skills, got %d", len(fs))
+	}
+
+	// Agents
+	agents := []agentEntry{
+		{Name: "bruce", Category: "orchestrators", Description: "banner masterpiece", Invocation: `/ulk:bruce`},
+		{Name: "shuri", Category: "docs", Description: "documentation pipeline", Invocation: "/ulk:shuri"},
+		{Name: "godspeed", Category: "session", Description: "diagnostic", Invocation: "/ulk:godspeed"},
+	}
+	fa := filteredAgents(agents, "doc")
+	if len(fa) != 1 || fa[0].Name != "shuri" {
+		t.Fatalf("filteredAgents: expected [shuri], got %v", fa)
+	}
+	fa2 := filteredAgents(agents, "ULK")
+	if len(fa2) != 3 {
+		t.Fatal("case-insensitive: all agents have /ulk: in invocation")
+	}
+}
+
+func TestFilterStateKeyHandling(t *testing.T) {
+	m := New()
+	m.loading = false
+	m.tab = tabAgents
+	m.snap = &Snapshot{
+		Status: statusJSON{Installed: true},
+		Agents: []agentEntry{
+			{Name: "bruce", Invocation: `/ulk:bruce`},
+			{Name: "shuri", Invocation: "/ulk:shuri"},
+		},
+	}
+
+	press := func(mm Model, key string) Model {
+		updated, _ := mm.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune(key)})
+		return updated.(Model)
+	}
+	pressSpecial := func(mm Model, t tea.KeyType) Model {
+		updated, _ := mm.Update(tea.KeyMsg{Type: t})
+		return updated.(Model)
+	}
+
+	// activate filter with /
+	m2 := press(m, "/")
+	if !m2.filter.active {
+		t.Fatal("/ should activate filter")
+	}
+
+	// type query
+	m3 := press(press(m2, "b"), "r")
+	if m3.filter.query != "br" {
+		t.Fatalf("expected query 'br', got %q", m3.filter.query)
+	}
+
+	// backspace
+	m4 := pressSpecial(m3, tea.KeyBackspace)
+	if m4.filter.query != "b" {
+		t.Fatalf("expected query 'b' after backspace, got %q", m4.filter.query)
+	}
+
+	// enter closes bar but keeps query
+	m5 := pressSpecial(m4, tea.KeyEnter)
+	if m5.filter.active {
+		t.Fatal("Enter should close filter bar")
+	}
+	if m5.filter.query != "b" {
+		t.Fatal("Enter should preserve query")
+	}
+
+	// esc clears everything
+	m6 := pressSpecial(m5, tea.KeyEsc)
+	if m6.filter.query != "" || m6.filter.active {
+		t.Fatal("Esc should clear filter")
 	}
 }
 

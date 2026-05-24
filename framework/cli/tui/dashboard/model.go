@@ -144,6 +144,13 @@ const (
 
 var tabNames = []string{"Overview", "Modules", "CLIs", "MCPs", "Skills", "Agents"}
 
+// ── Filter state ─────────────────────────────────────────────────────────────
+
+type filterState struct {
+	active bool
+	query  string
+}
+
 // ── Confirm dialog ────────────────────────────────────────────────────────────
 
 type confirmKind int
@@ -177,8 +184,9 @@ type Model struct {
 	err       string
 	width     int
 	height    int
-	cursor    int // selected row within current tab
+	cursor    int // selected row within current tab (filtered list when filter active)
 	confirm   *confirmState
+	filter    filterState
 	noCheck   bool // --no-update-check flag
 	claudeDir string
 }
@@ -216,9 +224,11 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.width, m.height = msg.Width, msg.Height
 
 	case tea.KeyMsg:
-		// Confirm dialog intercepts all keys
 		if m.confirm != nil {
 			return m.updateConfirm(msg)
+		}
+		if m.filter.active {
+			return m.updateFilter(msg)
 		}
 		return m.updateNormal(msg)
 
@@ -258,22 +268,30 @@ func (m Model) updateNormal(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return m, tea.Quit
 	case "tab", "right", "l":
 		m.tab = (m.tab + 1) % tabCount
-		m.cursor = 0
+		m.cursor, m.filter = 0, filterState{}
 	case "shift+tab", "left", "h":
 		m.tab = (m.tab + tabCount - 1) % tabCount
-		m.cursor = 0
+		m.cursor, m.filter = 0, filterState{}
 	case "1":
-		m.tab, m.cursor = tabOverview, 0
+		m.tab, m.cursor, m.filter = tabOverview, 0, filterState{}
 	case "2":
-		m.tab, m.cursor = tabModules, 0
+		m.tab, m.cursor, m.filter = tabModules, 0, filterState{}
 	case "3":
-		m.tab, m.cursor = tabCLIs, 0
+		m.tab, m.cursor, m.filter = tabCLIs, 0, filterState{}
 	case "4":
-		m.tab, m.cursor = tabMCPs, 0
+		m.tab, m.cursor, m.filter = tabMCPs, 0, filterState{}
 	case "5":
-		m.tab, m.cursor = tabSkills, 0
+		m.tab, m.cursor, m.filter = tabSkills, 0, filterState{}
 	case "6":
-		m.tab, m.cursor = tabAgents, 0
+		m.tab, m.cursor, m.filter = tabAgents, 0, filterState{}
+	case "/":
+		if m.tab == tabCLIs || m.tab == tabSkills || m.tab == tabAgents {
+			m.filter.active = true
+			m.cursor = 0
+		}
+	case "esc":
+		m.filter = filterState{}
+		m.cursor = 0
 	case "r":
 		m.loading, m.err = true, ""
 		return m, loadSnapshot(m.claudeDir)
@@ -314,12 +332,43 @@ func (m Model) updateConfirm(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
+func (m Model) updateFilter(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+	switch msg.Type {
+	case tea.KeyEsc:
+		m.filter = filterState{}
+		m.cursor = 0
+	case tea.KeyEnter:
+		m.filter.active = false
+	case tea.KeyBackspace, tea.KeyDelete:
+		runes := []rune(m.filter.query)
+		if len(runes) > 0 {
+			m.filter.query = string(runes[:len(runes)-1])
+			m.cursor = 0
+		}
+	case tea.KeyUp:
+		if m.cursor > 0 {
+			m.cursor--
+		}
+	case tea.KeyDown:
+		if max := m.maxCursor(); max < 0 || m.cursor < max {
+			m.cursor++
+		}
+	case tea.KeyTab, tea.KeyShiftTab:
+		m.filter = filterState{}
+		return m.updateNormal(msg)
+	case tea.KeyRunes:
+		m.filter.query += string(msg.Runes)
+		m.cursor = 0
+	}
+	return m, nil
+}
+
 // handleInstall — `i` key: install selected missing CLI
 func (m Model) handleInstall() (tea.Model, tea.Cmd) {
 	if m.snap == nil || m.tab != tabCLIs {
 		return m, nil
 	}
-	missing := missingCLIs(m.snap.CLIs)
+	missing := filteredMissingCLIs(m.snap.CLIs, m.filter.query)
 	if m.cursor >= len(missing) {
 		return m, nil
 	}
@@ -341,13 +390,14 @@ func (m Model) maxCursor() int {
 	if m.snap == nil {
 		return 0
 	}
+	q := m.filter.query
 	switch m.tab {
 	case tabAgents:
-		return len(m.snap.Agents) - 1
+		return len(filteredAgents(m.snap.Agents, q)) - 1
 	case tabSkills:
-		return len(m.snap.Skills) - 1
+		return len(filteredSkills(m.snap.Skills, q)) - 1
 	case tabCLIs:
-		return len(missingCLIs(m.snap.CLIs)) - 1
+		return len(filteredMissingCLIs(m.snap.CLIs, q)) - 1
 	}
 	return -1
 }
@@ -357,10 +407,11 @@ func (m Model) handleDelete() (tea.Model, tea.Cmd) {
 	if m.snap == nil || m.tab != tabSkills {
 		return m, nil
 	}
-	if m.cursor >= len(m.snap.Skills) {
+	skills := filteredSkills(m.snap.Skills, m.filter.query)
+	if m.cursor >= len(skills) {
 		return m, nil
 	}
-	name := m.snap.Skills[m.cursor]
+	name := skills[m.cursor]
 	m.confirm = &confirmState{
 		kind:    confirmDeleteSkill,
 		message: fmt.Sprintf("Delete skill %q?\n\n  rm -rf ~/.claude/skills/%s", name, name),
@@ -371,11 +422,14 @@ func (m Model) handleDelete() (tea.Model, tea.Cmd) {
 
 // handleCopy — `c` key: copy invocation of selected agent to clipboard
 func (m Model) handleCopy() (tea.Model, tea.Cmd) {
-	if m.snap == nil || m.tab != tabAgents || m.cursor >= len(m.snap.Agents) {
+	if m.snap == nil || m.tab != tabAgents {
 		return m, nil
 	}
-	inv := m.snap.Agents[m.cursor].Invocation
-	return m, copyToClipboard(inv)
+	agents := filteredAgents(m.snap.Agents, m.filter.query)
+	if m.cursor >= len(agents) {
+		return m, nil
+	}
+	return m, copyToClipboard(agents[m.cursor].Invocation)
 }
 
 // ── View ──────────────────────────────────────────────────────────────────────
@@ -392,6 +446,7 @@ func (m Model) View() string {
 	b.WriteString(m.renderTabs())
 	b.WriteString("\n")
 	b.WriteString(m.renderContent())
+	b.WriteString(m.renderFilterBar())
 
 	if m.confirm != nil {
 		b.WriteString(m.renderConfirm())
@@ -424,13 +479,13 @@ func (m Model) renderContent() string {
 	case tabModules:
 		return renderModules(m.snap)
 	case tabCLIs:
-		return renderCLIs(m.snap, m.cursor, m.cache)
+		return renderCLIs(m.snap, m.cursor, m.cache, m.filter.query)
 	case tabMCPs:
 		return renderMCPs(m.snap)
 	case tabSkills:
-		return renderSkills(m.snap, m.cursor)
+		return renderSkills(m.snap, m.cursor, m.filter.query)
 	case tabAgents:
-		return renderAgents(m.snap, m.cursor, m.height)
+		return renderAgents(m.snap, m.cursor, m.height, m.filter.query)
 	}
 	return ""
 }
@@ -440,16 +495,48 @@ func (m Model) renderConfirm() string {
 	return "\n" + styleConfirm.Render(body)
 }
 
+func (m Model) renderFilterBar() string {
+	if !m.filter.active && m.filter.query == "" {
+		return ""
+	}
+	count := m.filteredCount()
+	blink := ""
+	if m.filter.active {
+		blink = lipgloss.NewStyle().Foreground(cBlue).Render("▋")
+	}
+	return "\n" +
+		lipgloss.NewStyle().Foreground(cBlue).Bold(true).Render("  / ") +
+		lipgloss.NewStyle().Foreground(cText).Render(m.filter.query) +
+		blink +
+		styleMuted.Render(fmt.Sprintf("  [%d]", count))
+}
+
+func (m Model) filteredCount() int {
+	if m.snap == nil {
+		return 0
+	}
+	q := m.filter.query
+	switch m.tab {
+	case tabCLIs:
+		return len(filteredCLIs(m.snap.CLIs, q))
+	case tabSkills:
+		return len(filteredSkills(m.snap.Skills, q))
+	case tabAgents:
+		return len(filteredAgents(m.snap.Agents, q))
+	}
+	return 0
+}
+
 func (m Model) renderHelp() string {
 	base := "  tab/←→ navigate · ↑↓/jk scroll · r refresh · q quit"
 	extras := ""
 	switch m.tab {
 	case tabCLIs:
-		extras = " · i install missing"
+		extras = " · / filter · i install missing"
 	case tabSkills:
-		extras = " · d delete skill"
+		extras = " · / filter · d delete skill"
 	case tabAgents:
-		extras = " · c copy invocation"
+		extras = " · / filter · c copy invocation"
 	}
 	return styleHelp.Render(base + extras)
 }
@@ -547,14 +634,23 @@ func renderModules(snap *Snapshot) string {
 	return b.String()
 }
 
-func renderCLIs(snap *Snapshot, cursor int, cache updateCache) string {
+func renderCLIs(snap *Snapshot, cursor int, cache updateCache, query string) string {
 	var b strings.Builder
 	b.WriteString(styleTitle.Render("  CLIs  (i = install missing)"))
 	b.WriteString("\n")
 
-	missing := missingCLIs(snap.CLIs)
+	clis := snap.CLIs
+	if query != "" {
+		clis = filteredCLIs(clis, query)
+	}
+	if len(clis) == 0 {
+		b.WriteString(styleMuted.Render("  No results.\n"))
+		return b.String()
+	}
+
+	missingInView := missingCLIs(clis)
 	groups := map[string][]cliEntry{}
-	for _, c := range snap.CLIs {
+	for _, c := range clis {
 		groups[c.Priority] = append(groups[c.Priority], c)
 	}
 
@@ -568,7 +664,7 @@ func renderCLIs(snap *Snapshot, cursor int, cache updateCache) string {
 		for _, c := range items {
 			if !c.Installed {
 				prefix := "  "
-				if missingIdx < len(missing) && missing[missingIdx].Cmd == c.Cmd {
+				if missingIdx < len(missingInView) && missingInView[missingIdx].Cmd == c.Cmd {
 					if missingIdx == cursor {
 						prefix = styleCursor.Render(">") + " "
 					}
@@ -580,7 +676,6 @@ func renderCLIs(snap *Snapshot, cursor int, cache updateCache) string {
 				))
 				continue
 			}
-			// update badge
 			updateCol := ""
 			if u := cache.CLIs[c.Cmd]; u != nil && u.HasUpdate {
 				updateCol = styleUpdateBadge.Render(fmt.Sprintf(" ↑ %s", u.Latest))
@@ -616,27 +711,38 @@ func renderMCPs(snap *Snapshot) string {
 	return b.String()
 }
 
-func renderSkills(snap *Snapshot, cursor int) string {
+func renderSkills(snap *Snapshot, cursor int, query string) string {
+	skills := snap.Skills
+	if query != "" {
+		skills = filteredSkills(skills, query)
+	}
 	var b strings.Builder
-	b.WriteString(styleTitle.Render(fmt.Sprintf("  Skills — %d installed  (d = delete)", len(snap.Skills))))
+	title := fmt.Sprintf("  Skills — %d installed  (d = delete)", len(snap.Skills))
+	if query != "" {
+		title = fmt.Sprintf("  Skills — %d/%d  (d = delete)", len(skills), len(snap.Skills))
+	}
+	b.WriteString(styleTitle.Render(title))
 	b.WriteString("\n")
 
-	for i, name := range snap.Skills {
+	if len(skills) == 0 {
+		b.WriteString(styleMuted.Render("  No results.\n"))
+		return b.String()
+	}
+	for i, name := range skills {
 		prefix := "  "
 		if i == cursor {
 			prefix = styleCursor.Render(">") + " "
 		}
-		b.WriteString(fmt.Sprintf("%s%s  %s\n",
-			prefix,
-			styleOK.Render("✓"),
-			styleKey.Render(name),
-		))
+		b.WriteString(fmt.Sprintf("%s%s  %s\n", prefix, styleOK.Render("✓"), styleKey.Render(name)))
 	}
 	return b.String()
 }
 
-func renderAgents(snap *Snapshot, cursor, height int) string {
+func renderAgents(snap *Snapshot, cursor, height int, query string) string {
 	agents := snap.Agents
+	if query != "" {
+		agents = filteredAgents(agents, query)
+	}
 	var b strings.Builder
 
 	if len(agents) == 0 {
@@ -647,7 +753,11 @@ func renderAgents(snap *Snapshot, cursor, height int) string {
 		return b.String()
 	}
 
-	b.WriteString(styleTitle.Render(fmt.Sprintf("  Agents — %d  (↑↓ scroll · c copy invocation)", len(agents))))
+	title := fmt.Sprintf("  Agents — %d  (↑↓ scroll · c copy invocation)", len(snap.Agents))
+	if query != "" {
+		title = fmt.Sprintf("  Agents — %d/%d  (↑↓ scroll · c copy invocation)", len(agents), len(snap.Agents))
+	}
+	b.WriteString(styleTitle.Render(title))
 	b.WriteString("\n")
 
 	pageSize := height - 8
@@ -872,6 +982,53 @@ func missingCLIs(clis []cliEntry) []cliEntry {
 		}
 	}
 	return out
+}
+
+func filteredCLIs(clis []cliEntry, query string) []cliEntry {
+	if query == "" {
+		return clis
+	}
+	q := strings.ToLower(query)
+	var out []cliEntry
+	for _, c := range clis {
+		if strings.Contains(strings.ToLower(c.Cmd+" "+c.Name), q) {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+func filteredSkills(skills []string, query string) []string {
+	if query == "" {
+		return skills
+	}
+	q := strings.ToLower(query)
+	var out []string
+	for _, s := range skills {
+		if strings.Contains(strings.ToLower(s), q) {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+func filteredAgents(agents []agentEntry, query string) []agentEntry {
+	if query == "" {
+		return agents
+	}
+	q := strings.ToLower(query)
+	var out []agentEntry
+	for _, a := range agents {
+		text := strings.ToLower(a.Name + " " + a.Description + " " + a.Invocation + " " + a.Category)
+		if strings.Contains(text, q) {
+			out = append(out, a)
+		}
+	}
+	return out
+}
+
+func filteredMissingCLIs(clis []cliEntry, query string) []cliEntry {
+	return missingCLIs(filteredCLIs(clis, query))
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
