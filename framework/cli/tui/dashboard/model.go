@@ -109,12 +109,22 @@ type mcpEntry struct {
 	Transport string
 }
 
+type agentEntry struct {
+	Number      string
+	Name        string
+	Category    string
+	Model       string
+	Description string
+	Invocation  string
+}
+
 type Snapshot struct {
 	Status   statusJSON
 	Doctor   *doctorJSON
 	CLIs     []cliEntry
 	MCPs     []mcpEntry
 	Skills   []string
+	Agents   []agentEntry
 	LoadedAt time.Time
 }
 
@@ -128,10 +138,11 @@ const (
 	tabCLIs
 	tabMCPs
 	tabSkills
+	tabAgents
 	tabCount
 )
 
-var tabNames = []string{"Overview", "Modules", "CLIs", "MCPs", "Skills"}
+var tabNames = []string{"Overview", "Modules", "CLIs", "MCPs", "Skills", "Agents"}
 
 // ── Confirm dialog ────────────────────────────────────────────────────────────
 
@@ -253,6 +264,8 @@ func (m Model) updateNormal(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.tab, m.cursor = tabMCPs, 0
 	case "5":
 		m.tab, m.cursor = tabSkills, 0
+	case "6":
+		m.tab, m.cursor = tabAgents, 0
 	case "r":
 		m.loading, m.err = true, ""
 		return m, loadSnapshot(m.claudeDir)
@@ -261,11 +274,15 @@ func (m Model) updateNormal(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			m.cursor--
 		}
 	case "down", "j":
-		m.cursor++
+		if max := m.maxCursor(); max < 0 || m.cursor < max {
+			m.cursor++
+		}
 	case "i":
 		return m.handleInstall()
 	case "d":
 		return m.handleDelete()
+	case "c":
+		return m.handleCopy()
 	}
 	return m, nil
 }
@@ -311,6 +328,22 @@ func (m Model) handleInstall() (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
+// maxCursor returns the maximum valid cursor index for the current tab (-1 = no bound).
+func (m Model) maxCursor() int {
+	if m.snap == nil {
+		return 0
+	}
+	switch m.tab {
+	case tabAgents:
+		return len(m.snap.Agents) - 1
+	case tabSkills:
+		return len(m.snap.Skills) - 1
+	case tabCLIs:
+		return len(missingCLIs(m.snap.CLIs)) - 1
+	}
+	return -1
+}
+
 // handleDelete — `d` key: delete selected skill
 func (m Model) handleDelete() (tea.Model, tea.Cmd) {
 	if m.snap == nil || m.tab != tabSkills {
@@ -326,6 +359,15 @@ func (m Model) handleDelete() (tea.Model, tea.Cmd) {
 		target:  name,
 	}
 	return m, nil
+}
+
+// handleCopy — `c` key: copy invocation of selected agent to clipboard
+func (m Model) handleCopy() (tea.Model, tea.Cmd) {
+	if m.snap == nil || m.tab != tabAgents || m.cursor >= len(m.snap.Agents) {
+		return m, nil
+	}
+	inv := m.snap.Agents[m.cursor].Invocation
+	return m, copyToClipboard(inv)
 }
 
 // ── View ──────────────────────────────────────────────────────────────────────
@@ -379,6 +421,8 @@ func (m Model) renderContent() string {
 		return renderMCPs(m.snap)
 	case tabSkills:
 		return renderSkills(m.snap, m.cursor)
+	case tabAgents:
+		return renderAgents(m.snap, m.cursor, m.height)
 	}
 	return ""
 }
@@ -389,13 +433,15 @@ func (m Model) renderConfirm() string {
 }
 
 func (m Model) renderHelp() string {
-	base := "  tab/←→ navigate · ↑↓/jk select · r refresh · q quit"
+	base := "  tab/←→ navigate · ↑↓/jk scroll · r refresh · q quit"
 	extras := ""
 	switch m.tab {
 	case tabCLIs:
 		extras = " · i install missing"
 	case tabSkills:
 		extras = " · d delete skill"
+	case tabAgents:
+		extras = " · c copy invocation"
 	}
 	return styleHelp.Render(base + extras)
 }
@@ -581,6 +627,86 @@ func renderSkills(snap *Snapshot, cursor int) string {
 	return b.String()
 }
 
+func renderAgents(snap *Snapshot, cursor, height int) string {
+	agents := snap.Agents
+	var b strings.Builder
+
+	if len(agents) == 0 {
+		b.WriteString(styleTitle.Render("  Agents"))
+		b.WriteString("\n")
+		b.WriteString(styleMuted.Render("  Registry not found. Set ULK_REPO or run:\n"))
+		b.WriteString(styleMono.Render("    node framework/cheatheet/generate-registry.cjs\n"))
+		return b.String()
+	}
+
+	b.WriteString(styleTitle.Render(fmt.Sprintf("  Agents — %d  (↑↓ scroll · c copy invocation)", len(agents))))
+	b.WriteString("\n")
+
+	pageSize := height - 8
+	if pageSize < 5 {
+		pageSize = 5
+	}
+	start := cursor - pageSize/2
+	if start < 0 {
+		start = 0
+	}
+	end := start + pageSize
+	if end > len(agents) {
+		end = len(agents)
+		start = end - pageSize
+		if start < 0 {
+			start = 0
+		}
+	}
+
+	if start > 0 {
+		b.WriteString(styleMuted.Render(fmt.Sprintf("  … %d above\n", start)))
+	}
+
+	prevCat := ""
+	for i := start; i < end; i++ {
+		a := agents[i]
+		if a.Category != prevCat {
+			if prevCat != "" {
+				b.WriteString("\n")
+			}
+			b.WriteString(styleMuted.Render(fmt.Sprintf("  — %s\n", a.Category)))
+			prevCat = a.Category
+		}
+		prefix := "  "
+		if i == cursor {
+			prefix = styleCursor.Render(">") + " "
+		}
+		numName := fmt.Sprintf("%s:%s", a.Number, a.Name)
+		inv := a.Invocation
+		if len(inv) > 46 {
+			inv = inv[:43] + "…"
+		}
+		b.WriteString(fmt.Sprintf("%s%s  %s  %s\n",
+			prefix,
+			lipgloss.NewStyle().Foreground(cText).Width(22).Render(numName),
+			lipgloss.NewStyle().Foreground(agentModelColor(a.Model)).Width(7).Render(a.Model),
+			styleMuted.Render(inv),
+		))
+	}
+
+	if end < len(agents) {
+		b.WriteString(styleMuted.Render(fmt.Sprintf("\n  … %d more (↓)\n", len(agents)-end)))
+	}
+	return b.String()
+}
+
+func agentModelColor(model string) lipgloss.Color {
+	switch model {
+	case "opus":
+		return cMauve
+	case "haiku":
+		return cGreen
+	default:
+		return cBlue
+	}
+}
+
 // ── Actions ───────────────────────────────────────────────────────────────────
 
 func deleteSkill(claudeDir, name string) tea.Cmd {
@@ -588,6 +714,30 @@ func deleteSkill(claudeDir, name string) tea.Cmd {
 		path := filepath.Join(claudeDir, "skills", name)
 		err := os.RemoveAll(path)
 		return actionDoneMsg{err: err}
+	}
+}
+
+func copyToClipboard(text string) tea.Cmd {
+	return func() tea.Msg {
+		var cmd *exec.Cmd
+		switch runtime.GOOS {
+		case "darwin":
+			cmd = exec.Command("pbcopy")
+		case "windows":
+			cmd = exec.Command("clip")
+		default:
+			if _, err := exec.LookPath("xclip"); err == nil {
+				cmd = exec.Command("xclip", "-selection", "clipboard")
+			} else if _, err := exec.LookPath("xsel"); err == nil {
+				cmd = exec.Command("xsel", "--clipboard", "--input")
+			}
+		}
+		if cmd == nil {
+			return nil
+		}
+		cmd.Stdin = strings.NewReader(text)
+		_ = cmd.Run()
+		return nil
 	}
 }
 
@@ -610,6 +760,7 @@ func loadSnapshot(claudeDir string) tea.Cmd {
 		snap.MCPs = loadMCPs(claudeDir)
 		snap.CLIs = probeCLIs()
 		snap.Skills = listSkills(claudeDir)
+		snap.Agents = loadAgents()
 
 		return snapshotMsg{snap: snap}
 	}
@@ -720,6 +871,76 @@ func missingCLIs(clis []cliEntry) []cliEntry {
 func claudeDirPath() string {
 	home, _ := os.UserHomeDir()
 	return filepath.Join(home, ".claude")
+}
+
+func loadAgents() []agentEntry {
+	registryPath := findRegistryPath()
+	if registryPath == "" {
+		return nil
+	}
+	data, err := os.ReadFile(registryPath)
+	if err != nil {
+		return nil
+	}
+	var raw struct {
+		Agents []struct {
+			Name        string `json:"name"`
+			File        string `json:"file"`
+			Category    string `json:"category"`
+			Model       string `json:"model"`
+			Description string `json:"description"`
+			Invocation  string `json:"invocation"`
+		} `json:"agents"`
+	}
+	if json.Unmarshal(data, &raw) != nil {
+		return nil
+	}
+	entries := make([]agentEntry, 0, len(raw.Agents))
+	for _, a := range raw.Agents {
+		entries = append(entries, agentEntry{
+			Number:      extractAgentNumber(a.File),
+			Name:        a.Name,
+			Category:    a.Category,
+			Model:       a.Model,
+			Description: a.Description,
+			Invocation:  a.Invocation,
+		})
+	}
+	return entries
+}
+
+func findRegistryPath() string {
+	candidates := []string{}
+	if repo := os.Getenv("ULK_REPO"); repo != "" {
+		candidates = append(candidates, filepath.Join(repo, "framework", "agents", "registry.json"))
+	}
+	home, _ := os.UserHomeDir()
+	candidates = append(candidates, filepath.Join(home, ".ulk", "repo", "framework", "agents", "registry.json"))
+	if ulkPath, err := exec.LookPath("ulk"); err == nil {
+		// ulk binary is typically at <repo>/bin/ulk or <repo>/framework/cli/bin/ulk
+		// walk up looking for framework/agents/registry.json
+		dir := filepath.Dir(ulkPath)
+		for i := 0; i < 4; i++ {
+			p := filepath.Join(dir, "framework", "agents", "registry.json")
+			candidates = append(candidates, p)
+			dir = filepath.Dir(dir)
+		}
+	}
+	for _, p := range candidates {
+		if _, err := os.Stat(p); err == nil {
+			return p
+		}
+	}
+	return ""
+}
+
+func extractAgentNumber(file string) string {
+	base := filepath.Base(file)
+	parts := strings.SplitN(base, "-", 2)
+	if len(parts) > 0 {
+		return parts[0]
+	}
+	return ""
 }
 
 func sortedKeys(m map[string]bool, enabled bool) []string {

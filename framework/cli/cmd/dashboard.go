@@ -19,12 +19,13 @@ func init() {
 
 var dashboardCmd = &cobra.Command{
 	Use:   "dashboard",
-	Short: "Interactive TUI dashboard — skills, CLIs, MCPs, modules",
+	Short: "Interactive TUI dashboard — skills, CLIs, MCPs, modules, agents",
 	Long: `Launch an interactive terminal dashboard showing the current ulk installation state.
 
-Tabs: Overview · Modules · CLIs · MCPs · Skills
+Tabs: Overview · Modules · CLIs · MCPs · Skills · Agents
 
-Keys: tab/←→ navigate tabs · ↑↓/jk scroll · r refresh · q quit
+Keys: tab/←→/1-6 navigate tabs · ↑↓/jk scroll · r refresh · q quit
+      i install missing CLI · d delete skill · c copy agent invocation
 
 With --html: generate a self-contained HTML report and open it in the browser.`,
 	RunE: runDashboard,

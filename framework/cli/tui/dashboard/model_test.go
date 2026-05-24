@@ -35,6 +35,88 @@ func TestTabNavigation(t *testing.T) {
 	if m4.tab != tabCLIs {
 		t.Fatalf("expected tabCLIs after 3, got %d", m4.tab)
 	}
+
+	// direct key 6 → agents tab
+	m5 := next(m, "6")
+	if m5.tab != tabAgents {
+		t.Fatalf("expected tabAgents after 6, got %d", m5.tab)
+	}
+}
+
+func TestAgentsTab(t *testing.T) {
+	agents := []agentEntry{
+		{Number: "25", Name: "bruce", Category: "orchestrators", Model: "opus", Invocation: `/ulk:bruce or "bruce"`},
+		{Number: "01", Name: "shuri", Category: "docs", Model: "sonnet", Invocation: "/ulk:shuri"},
+		{Number: "00", Name: "godspeed", Category: "session", Model: "haiku", Invocation: "/ulk:godspeed"},
+	}
+	snap := &Snapshot{
+		Status: statusJSON{Installed: true, Version: "test"},
+		Agents: agents,
+	}
+
+	// render with cursor on first agent, height 24
+	view := renderAgents(snap, 0, 24)
+	if !containsStr(view, "bruce") {
+		t.Error("expected bruce in agents view")
+	}
+	if !containsStr(view, "shuri") {
+		t.Error("expected shuri in agents view")
+	}
+	if !containsStr(view, "opus") {
+		t.Error("expected model in agents view")
+	}
+
+	// empty registry → fallback message
+	empty := renderAgents(&Snapshot{}, 0, 24)
+	if !containsStr(empty, "Registry not found") {
+		t.Error("expected fallback message for empty agents")
+	}
+}
+
+func TestMaxCursor(t *testing.T) {
+	m := New()
+	m.loading = false
+	m.snap = &Snapshot{
+		Status: statusJSON{Installed: true},
+		Skills: []string{"skill-a", "skill-b"},
+		Agents: []agentEntry{
+			{Name: "bruce"}, {Name: "shuri"}, {Name: "godspeed"},
+		},
+	}
+
+	m.tab = tabSkills
+	if m.maxCursor() != 1 {
+		t.Fatalf("expected maxCursor 1 for 2 skills, got %d", m.maxCursor())
+	}
+
+	m.tab = tabAgents
+	if m.maxCursor() != 2 {
+		t.Fatalf("expected maxCursor 2 for 3 agents, got %d", m.maxCursor())
+	}
+
+	// down key respects bound
+	next := func(mm Model, key string) Model {
+		updated, _ := mm.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune(key)})
+		return updated.(Model)
+	}
+	m2 := next(next(next(next(m, "j"), "j"), "j"), "j") // press j 4 times
+	if m2.cursor > 2 {
+		t.Fatalf("cursor should be capped at 2, got %d", m2.cursor)
+	}
+}
+
+func TestExtractAgentNumber(t *testing.T) {
+	cases := [][2]string{
+		{"agents/orchestrators/18-blackemperor.md", "18"},
+		{"agents/session/08-2b3.md", "08"},
+		{"agents/docs/01-shuri.md", "01"},
+	}
+	for _, c := range cases {
+		got := extractAgentNumber(c[0])
+		if got != c[1] {
+			t.Errorf("extractAgentNumber(%q) = %q, want %q", c[0], got, c[1])
+		}
+	}
 }
 
 func TestViewNoSnap(t *testing.T) {
