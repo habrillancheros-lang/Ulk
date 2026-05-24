@@ -125,6 +125,7 @@ type Snapshot struct {
 	MCPs     []mcpEntry
 	Skills   []string
 	Agents   []agentEntry
+	Cache    *updateCache
 	LoadedAt time.Time
 }
 

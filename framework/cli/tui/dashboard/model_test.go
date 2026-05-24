@@ -254,18 +254,38 @@ func TestSortedKeys(t *testing.T) {
 }
 
 func TestHTMLGeneration(t *testing.T) {
+	cache := &updateCache{
+		Ulk: &updateStatus{HasUpdate: true, Current: "5.0.0", Latest: "5.1.0"},
+		CLIs: map[string]*updateStatus{
+			"gh": {HasUpdate: true, Current: "2.0.0", Latest: "2.1.0"},
+		},
+	}
 	snap := &Snapshot{
 		Status: statusJSON{
 			Installed: true, Version: "test",
 			Agents: 5, Skills: 3, Commands: 10,
 			Modules: map[string]bool{"vps": true, "teams": false},
 		},
+		Skills: []string{"figma-use", "swift-pro"},
+		Agents: []agentEntry{
+			{Number: "25", Name: "bruce", Category: "orchestrators", Model: "opus", Invocation: `/ulk:bruce`},
+			{Number: "00", Name: "godspeed", Category: "session", Model: "haiku", Invocation: "/ulk:godspeed"},
+		},
+		Cache: cache,
 	}
 	html, err := renderHTML(snap)
 	if err != nil {
 		t.Fatalf("renderHTML error: %v", err)
 	}
-	for _, want := range []string{"ulk dashboard", "Modules", "CLIs", "vps", "teams"} {
+	for _, want := range []string{
+		"ulk dashboard", "Modules", "CLIs", "vps", "teams",
+		// Skills section
+		"figma-use", "swift-pro",
+		// Agents section
+		"bruce", "godspeed", "orchestrators", "haiku",
+		// Update badges
+		"5.1.0",
+	} {
 		if !containsStr(html, want) {
 			t.Errorf("HTML missing expected string %q", want)
 		}
