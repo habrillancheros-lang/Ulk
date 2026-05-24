@@ -1098,6 +1098,13 @@ func findRegistryPath() string {
 		candidates = append(candidates, filepath.Join(repo, "framework", "agents", "registry.json"))
 	}
 	home, _ := os.UserHomeDir()
+	// ~/.ulk/source-path written by install.sh — most reliable pointer to the repo
+	if data, err := os.ReadFile(filepath.Join(home, ".ulk", "source-path")); err == nil {
+		repo := strings.TrimSpace(string(data))
+		if repo != "" {
+			candidates = append(candidates, filepath.Join(repo, "framework", "agents", "registry.json"))
+		}
+	}
 	candidates = append(candidates, filepath.Join(home, ".ulk", "repo", "framework", "agents", "registry.json"))
 	if ulkPath, err := exec.LookPath("ulk"); err == nil {
 		// ulk binary is typically at <repo>/bin/ulk or <repo>/framework/cli/bin/ulk
