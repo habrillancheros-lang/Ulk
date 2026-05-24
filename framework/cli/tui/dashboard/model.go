@@ -165,6 +165,7 @@ type confirmState struct {
 type snapshotMsg struct{ snap Snapshot }
 type errMsg struct{ err error }
 type actionDoneMsg struct{ err error }
+type autoRefreshMsg struct{}
 
 // ── Model ─────────────────────────────────────────────────────────────────────
 
@@ -198,11 +199,14 @@ func NewWithOptions(noCheck bool) Model {
 }
 
 func (m Model) Init() tea.Cmd {
-	// version unknown at start — update check will re-run after snapshotMsg
-	return tea.Batch(
+	cmds := []tea.Cmd{
 		loadSnapshot(m.claudeDir),
 		checkUpdatesCmd("", m.noCheck),
-	)
+	}
+	if interval := refreshInterval(); interval > 0 {
+		cmds = append(cmds, scheduleRefresh(interval))
+	}
+	return tea.Batch(cmds...)
 }
 
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
@@ -236,6 +240,10 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.loading = false
 		}
 		return m, loadSnapshot(m.claudeDir)
+
+	case autoRefreshMsg:
+		interval := refreshInterval()
+		return m, tea.Batch(loadSnapshot(m.claudeDir), scheduleRefresh(interval))
 
 	case errMsg:
 		m.loading = false
@@ -871,6 +879,23 @@ func missingCLIs(clis []cliEntry) []cliEntry {
 func claudeDirPath() string {
 	home, _ := os.UserHomeDir()
 	return filepath.Join(home, ".claude")
+}
+
+// refreshInterval reads ULK_DASHBOARD_REFRESH (e.g. "30s", "1m"). Returns 0 to disable.
+func refreshInterval() time.Duration {
+	raw := os.Getenv("ULK_DASHBOARD_REFRESH")
+	if raw == "" {
+		return 30 * time.Second
+	}
+	d, err := time.ParseDuration(raw)
+	if err != nil || d <= 0 {
+		return 0
+	}
+	return d
+}
+
+func scheduleRefresh(interval time.Duration) tea.Cmd {
+	return tea.Every(interval, func(time.Time) tea.Msg { return autoRefreshMsg{} })
 }
 
 func loadAgents() []agentEntry {

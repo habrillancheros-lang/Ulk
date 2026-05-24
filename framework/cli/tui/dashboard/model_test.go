@@ -2,6 +2,7 @@ package dashboard
 
 import (
 	"testing"
+	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
 )
@@ -102,6 +103,25 @@ func TestMaxCursor(t *testing.T) {
 	m2 := next(next(next(next(m, "j"), "j"), "j"), "j") // press j 4 times
 	if m2.cursor > 2 {
 		t.Fatalf("cursor should be capped at 2, got %d", m2.cursor)
+	}
+}
+
+func TestRefreshInterval(t *testing.T) {
+	t.Setenv("ULK_DASHBOARD_REFRESH", "")
+	if refreshInterval() != 30*time.Second {
+		t.Fatal("expected 30s default")
+	}
+	t.Setenv("ULK_DASHBOARD_REFRESH", "1m")
+	if refreshInterval() != time.Minute {
+		t.Fatal("expected 1m from env")
+	}
+	t.Setenv("ULK_DASHBOARD_REFRESH", "0")
+	if refreshInterval() != 0 {
+		t.Fatal("expected 0 (disabled) for '0'")
+	}
+	t.Setenv("ULK_DASHBOARD_REFRESH", "invalid")
+	if refreshInterval() != 0 {
+		t.Fatal("expected 0 (disabled) for invalid value")
 	}
 }
 
