@@ -55,6 +55,28 @@ Inspiré du protocole `/opsx:verify` OpenSpec (Fission-AI, MIT) : *« Do NOT gue
 
 ---
 
+## Changements chirurgicaux
+
+> Inspiré des observations de Karpathy sur les LLM coding pitfalls (2026-05).
+
+**Toucher uniquement ce qui est nécessaire. Nettoyer uniquement sa propre dette.**
+
+Quand un agent modifie du code existant :
+
+| Situation | Règle |
+|-----------|-------|
+| Code adjacent qui pourrait être amélioré | Ne pas toucher — mentionner si vraiment notable |
+| Formatting / style différent des préférences de l'agent | Garder le style existant |
+| Commentaires ou code non directement concernés | Ne pas modifier |
+| Code mort créé par MES changements (import inutilisé, variable orpheline) | **Supprimer** — c'est ma responsabilité |
+| Code mort pré-existant non lié à la tâche | **Mentionner** dans le rapport, ne pas supprimer |
+
+**Test de conformité** : chaque ligne modifiée doit tracer directement vers la demande. Si une modification ne peut pas être justifiée par la tâche → l'annuler.
+
+**Interdit** : refactorer "en passant", reformater des blocs entiers, renommer des variables non impactées, améliorer des fonctions adjacentes. Ces actions créent du bruit dans les diffs et introduisent des risques sans lien avec la tâche.
+
+---
+
 ## Dégradation gracieuse
 
 Quand un agent attend des sections/artefacts/champs qui peuvent **manquer** (carte Faru incomplète, spec sans design.md, todo sans tasks, audit sans baseline…), il **DOIT** :

@@ -205,6 +205,39 @@ Le plugin `/feature-dev` orchestre automatiquement :
 
 ---
 
+### 2.0.5 - Pré-vol : hypothèses + plan vérifiable
+
+> Obligatoire pour les tâches directes (XS/S/M). Sauter uniquement si `/feature-dev` orchestre.
+
+**Étape A — Lister les hypothèses**
+
+Parcourir la CARD et noter explicitement toute interprétation ambiguë ou choix implicite :
+
+```
+Hypothèses :
+- [H1] "format de sortie" non précisé → j'utilise le format existant dans <fichier:ligne>
+- [H2] "mettre à jour X" → j'interprète comme modifier, pas recréer (alternative : recréer)
+```
+
+Si une hypothèse est **forte** (changement d'architecture, suppression de code existant, interprétation non évidente) → `AskUserQuestionTool` avant de continuer. Ne jamais choisir silencieusement — voir `_shared/base-rules.md` § *Sélection ambiguë*.
+
+Si aucune ambiguïté → `Hypothèses : aucune — CARD est claire.`
+
+**Étape B — Plan vérifiable**
+
+Décomposer en étapes avec un critère de succès explicite par étape :
+
+```
+Plan :
+1. [action] → verify: [test X passe / fichier Y créé / commande Z retourne OK]
+2. [action] → verify: [...]
+3. [action] → verify: [...]
+```
+
+Ce plan est la **référence d'autonomie** : task-runner boucle sur chaque étape jusqu'à ce que le `verify:` soit satisfait — sans interruption utilisateur entre étapes.
+
+---
+
 ### 2.1 - Démarrage (mode direct)
 
 Avant de coder, marque la tâche comme "en cours" :
@@ -220,17 +253,18 @@ Avant de coder, marque la tâche comme "en cours" :
 
 ### 2.2 - Exécution
 
-Pour chaque sous-tâche :
+Pour chaque étape du plan (Phase 2.0.5) :
 
-1. **Analyser** : Comprendre ce qui doit être fait
-2. **Implémenter** : Écrire le code / créer les fichiers
-3. **Vérifier** : Tester que ça fonctionne
-4. **Cocher** : Marquer la sous-tâche comme faite
+1. **Implémenter** l'étape
+2. **Vérifier** le critère `verify:` défini — boucler jusqu'à satisfaction (ne pas passer à l'étape suivante si le `verify:` échoue)
+3. **Cocher** la sous-tâche correspondante
 
 ```markdown
-- [x] Sous-tâche 1 ✓ [heure]
+- [x] Sous-tâche 1 ✓ [heure] — verify: tests passent ✓
 - [ ] Sous-tâche 2
 ```
+
+**Règle chirurgicale** (voir `_shared/base-rules.md` § *Changements chirurgicaux*) : ne modifier que les fichiers directement concernés par l'étape courante. Si du code adjacent semble améliorable → noter dans le rapport final, ne pas toucher.
 
 ### 2.3 - Gestion des blocages
 
