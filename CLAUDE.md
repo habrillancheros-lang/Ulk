@@ -32,6 +32,8 @@ ulk skills list                           # Lister les sources externes déclar�
 ulk skills update                         # Fetch/refresh toutes les skills externes via npx skills add
 ulk skills update --dry-run              # Simuler sans installer
 ./install.sh --with-statusline            # Statusline ulk (cwd · modèle · ctx% · P0 Kanban · git hash)
+ulk export --target all                   # Export context files pour Codex CLI + Gemini CLI + Mistral Vibe
+ulk export --target codex|gemini|mistral  # Export ciblé (+ --output <dir> --dry-run)
 ```
 
 Options et community skills : @.claude/rules/install-reference.md
@@ -542,6 +544,53 @@ Opt-out : `./install.sh --without-obsidian-skills`
 
 Ces plugins s'installent via le marketplace Claude Code (pas via install.sh) :
 - `ui-ux-pro-max-skill` (nextlevelbuilder, 72.8k stars) — lookup design contextuel : 161 palettes industry-specific, 57 font pairings, 99 UX guidelines, 25 chart types × 15 stacks ; complémentaire à `/hue` (génération) vs lookup ; actif automatiquement sur requêtes UI/UX. Install : `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`. Spike : `docs/research/spike-uiux-pro-max-skill.md`. Hints : Stark (58) + Agathe (60).
+
+## Multi-LLM Support (V6 — Codex CLI · Gemini CLI · Mistral Vibe)
+
+ulk V6 est portable vers trois CLI IA alternatives via `ulk export`. Les fichiers de contexte et agents adaptés sont versionnés dans le repo.
+
+### Fichiers de contexte (racine)
+
+| Fichier | Plateforme | Format |
+|---------|-----------|--------|
+| `AGENTS.md` | OpenAI Codex CLI + Mistral Vibe | Markdown (32 KiB max pour Codex) |
+| `GEMINI.md` | Google Gemini CLI | Markdown + référence `.gemini/agents/` |
+
+### Sous-agents et configs
+
+| Répertoire | Plateforme | Contenu |
+|------------|-----------|---------|
+| `.gemini/agents/` | Gemini CLI | 6 agents `.md` (frontmatter YAML + Markdown) |
+| `.vibe/agents/` | Mistral Vibe | 5 configs `.toml` (model, system prompt, tools) |
+
+**Agents portés** : bruce · godspeed · sargeras · 2b3 · task-runner · verify
+
+### Commande `ulk export`
+
+```bash
+ulk export --target codex    # → AGENTS.md (régénéré depuis registry.json)
+ulk export --target gemini   # → GEMINI.md + copie .gemini/agents/
+ulk export --target mistral  # → copie .vibe/agents/
+ulk export --target all      # → tous les formats
+ulk export --target all --output /path/to/project  # → autre répertoire
+ulk export --target all --dry-run  # simuler sans écrire
+```
+
+### Mapping modèles
+
+| Alias ulk | Claude Code | Codex CLI | Gemini CLI | Mistral Vibe |
+|-----------|-------------|-----------|------------|--------------|
+| `opus` | claude-opus-4-7 | o3 | gemini-2.5-pro | mistral-medium-3-5 |
+| `sonnet` | claude-sonnet-4-6 | gpt-4o | gemini-2.5-flash | mistral-small-3-1 |
+| `haiku` | claude-haiku-4-5 | gpt-4o-mini | gemini-2.0-flash | mistral-nemo |
+
+### Limitations connues par plateforme
+
+- **Codex** : pas de `Task` tool (sous-agents) natif · limite 32 KiB AGENTS.md · worktree non supporté
+- **Gemini** : sous-agents parallèles disponibles · `AskUserQuestionTool` → `ask_user()` · MCP supportés
+- **Mistral Vibe** : remote agents disponibles (cloud Mistral Medium 3.5) · worktree non natif
+
+Référence protocole : `framework/agents/_shared/multi-provider-protocol.md`
 
 ## Cloud Routines
 
