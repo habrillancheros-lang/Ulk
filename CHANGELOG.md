@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.0] — 2026-05-25
+
+### Added
+
+- **Multi-LLM support** — ulk est désormais portable vers trois CLI IA alternatives via `ulk export` :
+  - **`AGENTS.md`** — contexte ulk pour OpenAI Codex CLI + Mistral Vibe (93 agents groupés par catégorie, 17 KB, dans la limite 32 KiB Codex)
+  - **`GEMINI.md`** — contexte pour Google Gemini CLI avec 6 sub-agents dans `.gemini/agents/` (bruce · godspeed · sargeras · 2b3 · task-runner · verify)
+  - **`.vibe/agents/`** — 5 configurations TOML pour Mistral Vibe (bruce · godspeed · sargeras · 2b3 · task-runner) avec mapping modèle `mistral-medium-3-5` / `mistral-small-3-1` / `mistral-nemo`
+  - **`ulk export --target codex|gemini|mistral|all`** — commande CLI Go qui régénère les fichiers de contexte depuis `registry.json` ; options `--output <dir>` et `--dry-run`
+  - **`framework/agents/_shared/multi-provider-protocol.md`** — protocole canonique multi-provider : mapping outils (Read→read_file, Task→remote agents…), mapping modèles, limitations par plateforme, format sub-agent Gemini, format TOML Mistral
+
 ### Added
 
 - **`/ulk:verify` (agent 65)** — spec ↔ code conformance, matrice 3 dimensions (completeness × correctness × coherence) × 3 sévérités (CRITICAL/WARNING/SUGGESTION) ; pipeline 6 étapes ; graceful degradation selon sections présentes dans la carte ; rapport `docs/audits/verify-<slug>-<date>.md` ; exit codes `0` (clean) / `1` (CRITICAL — bloque archive) / `2` (carte introuvable). Mode `faru` (carte unique) + mode `obsidian` legacy supportés. Inspiré du workflow `/opsx:verify` d'OpenSpec (Fission-AI, MIT).

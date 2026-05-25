@@ -1,0 +1,175 @@
+# Multi-Provider Protocol — ulk V6
+
+> Référence canonique pour l'adaptation des agents ulk vers OpenAI Codex CLI, Google Gemini CLI et Mistral Vibe.
+> Les agents Claude Code héritent de ce protocole via `extends: _shared/multi-provider-protocol.md`.
+
+## Vue d'ensemble
+
+ulk est architecturé autour du format Claude Code (frontmatter YAML + custom-commands) mais conçu pour être **compilé** vers d'autres plateformes LLM via `ulk export --target <plateforme>`.
+
+```
+┌─────────────────────────────────────────────────────┐
+│  Source canonique : framework/agents/**/*.md        │
+│  (frontmatter Claude Code + corps Markdown)         │
+└──────────────────────┬──────────────────────────────┘
+                       │ ulk export --target
+         ┌─────────────┼──────────────┬──────────────┐
+         ▼             ▼              ▼              ▼
+    AGENTS.md      GEMINI.md    .gemini/agents/   .vibe/agents/
+    (Codex CLI)    (Gemini)     (sous-agents)     (Mistral Vibe)
+```
+
+## Fichiers de contexte par plateforme
+
+| Plateforme | Fichier contexte projet | Agents spécifiques | Limite |
+|------------|------------------------|--------------------|--------|
+| OpenAI Codex CLI | `AGENTS.md` | — (skills séparés) | 32 KiB |
+| Google Gemini CLI | `GEMINI.md` | `.gemini/agents/<name>.md` | illimité |
+| Mistral Vibe | `AGENTS.md` + `.vibe/agents/<name>.toml` | configs TOML | — |
+
+### Discovery
+
+- **Codex** : lit `AGENTS.md` depuis la racine git jusqu'au CWD, puis `~/.codex/AGENTS.md`
+- **Gemini** : lit `GEMINI.md` (+ AGENTS.md, CONTEXT.md reconnus), puis `.gemini/agents/` pour les sous-agents
+- **Mistral** : lit `AGENTS.md` à la racine + `~/.vibe/agents/*.toml` pour les configs personnalisées
+
+## Mapping des outils Claude Code → autres CLI
+
+### Outils de lecture/écriture fichiers
+
+| Claude Code | Codex CLI | Gemini CLI | Mistral Vibe |
+|-------------|-----------|------------|--------------|
+| `Read` | `read_file` | `read_file` | `read_file` |
+| `Write` | `write_file` | `write_file` | `write_file` |
+| `Edit` | `edit_file` | `edit_file` | `edit_file` |
+| `Glob` | `list_files` | `list_files` | `glob` |
+| `Grep` | `search_files` | `grep` | `search_files` |
+| `Bash` | `shell` | `run_code` | `run_command` |
+| `WebSearch` | `web_search` | `google_search` | `web_search` |
+| `WebFetch` | `http_fetch` | `fetch_url` | `fetch_url` |
+
+### Outils d'orchestration
+
+| Claude Code | Codex CLI | Gemini CLI | Mistral Vibe |
+|-------------|-----------|------------|--------------|
+| `Task` (sous-agent) | skills | subagents | remote agents |
+| `AskUserQuestionTool` | `ask_user` | `ask_user` | `ask_user` (interactif) |
+| `/rewind` | `codex --rewind` | n/a | n/a |
+| `/compact` | n/a | n/a | n/a |
+
+## Mapping des modèles
+
+| Alias ulk | Claude Code | OpenAI Codex | Gemini CLI | Mistral Vibe |
+|-----------|-------------|--------------|------------|--------------|
+| `opus` | claude-opus-4-7 | o3 | gemini-2.5-pro | mistral-medium-3-5 |
+| `sonnet` | claude-sonnet-4-6 | gpt-4o | gemini-2.5-flash | mistral-small-3-1 |
+| `haiku` | claude-haiku-4-5 | gpt-4o-mini | gemini-2.0-flash | mistral-nemo |
+
+## Format des sous-agents Gemini (`.gemini/agents/<name>.md`)
+
+```markdown
+---
+name: agent-name
+description: "Verbe quoi — description 80-200 chars. Use for X. Not for Y."
+model: gemini-2.5-pro
+tools:
+  - read_file
+  - write_file
+  - run_code
+  - google_search
+context_budget: 16000
+---
+
+# Agent Name
+
+## Rôle
+[Description du rôle]
+
+## Workflow
+[Étapes d'exécution]
+
+## Conventions
+- Langue : français
+- Format output : [...]
+```
+
+## Format des configs agents Mistral (`.vibe/agents/<name>.toml`)
+
+```toml
+[agent]
+name = "agent-name"
+description = "Description courte"
+model = "mistral-medium-3-5"
+
+[agent.system]
+prompt = """
+[Rôle et instructions de l'agent]
+"""
+
+[agent.tools]
+enabled = ["read_file", "write_file", "run_command", "web_search"]
+disabled = []
+
+[agent.context]
+budget = 16000
+```
+
+## Invariants à préserver lors du portage
+
+Ces règles de `base-rules.md` s'appliquent à toutes les plateformes :
+
+1. **Exhaustif** — couvrir l'intégralité du périmètre
+2. **Factuel** — chaque finding avec fichier:ligne
+3. **Actionnable** — chaque issue = une recommandation concrète
+4. **Priorisé** — Sécurité > Performance > Qualité > Style
+5. **Non destructif** — ne pas supprimer sans archiver
+6. **Reproductible** — documenter les commandes utilisées
+7. **Idempotent** — relancer produit le même résultat
+8. **Incrémental** — mettre à jour les sections existantes
+9. **Jamais auto-sélectionner sur ambiguïté** — toujours demander à l'utilisateur
+10. **Dégradation gracieuse** — section absente = skip (jamais erreur fatale)
+
+## Limitations connues par plateforme
+
+### Codex CLI
+- Pas de `Task` tool natif (sous-agents) — compenser via skills
+- `AskUserQuestionTool` → interactions via `--interactive` flag
+- Limite 32 KiB pour `AGENTS.md` (Codex ignore au-delà)
+- Worktree isolation non supportée
+
+### Gemini CLI
+- Sous-agents parallèles disponibles mais syntaxe différente
+- `AskUserQuestionTool` → `ask_user()` dans le contexte gemini
+- MCP servers supportés (Linear, Notion, Figma — même config)
+- Mémoire persistante via `.gemini/memory.md`
+
+### Mistral Vibe
+- Remote agents disponibles (Mistral Medium 3.5, cloud)
+- `AskUserQuestionTool` → mode interactif Textual TUI
+- `Task` → remote agent dispatch (via ACP — Agent Client Protocol)
+- Isolation worktree non native (émuler via scripts)
+
+## Régénération
+
+```bash
+ulk export --target codex    # → AGENTS.md
+ulk export --target gemini   # → GEMINI.md + .gemini/agents/
+ulk export --target mistral  # → .vibe/agents/
+ulk export --target all      # → tous les formats
+ulk export --target all --dry-run  # simuler
+```
+
+## Agents portés en priorité
+
+Ordre de priorité pour le portage multi-plateforme (impact × universalité) :
+
+| # | Agent | Raison |
+|---|-------|--------|
+| 1 | **bruce** | Orchestrateur principal — point d'entrée universel |
+| 2 | **godspeed** | Diagnostic projet — utile dès la première session |
+| 3 | **sargeras** | Audit 10 axes — valeur immédiate pour tout projet |
+| 4 | **2b3** | Checkpoint session — discipline de base |
+| 5 | **task-runner** | Exécution tâches todo — workflow quotidien |
+| 6 | **verify** | Conformité spec ↔ code — gate qualité |
+| 7 | **robocop** | Fix erreurs — réflexe debug universel |
+| 8 | **shuri** | Documentation — applicable partout |
