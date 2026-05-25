@@ -34,7 +34,14 @@
       "Bash(git merge *)",
       "Bash(echo \"BUILD_EXIT=$?\")",
       "Bash(git rev-list *)",
-      "Bash(echo \"merge exit=$? \\(1=conflits\\)\")"
+      "Bash(echo \"merge exit=$? \\(1=conflits\\)\")",
+      "Bash(awk '/ *)",
+      "Bash(awk '{print $5, $NF}')",
+      "Bash(git branch *)",
+      "Bash(awk '$3 != \"\" {print $3, $4}')",
+      "Bash(git -C /Users/izo/Dev/Docs/Ulk add CLAUDE.md .claude/rules/install-reference.md)",
+      "Bash(git -C /Users/izo/Dev/Docs/Ulk commit -m ' *)",
+      "Bash(git -C /Users/izo/Dev/Docs/Ulk merge --no-ff origin/claude/install-skills-modify-agents-AKk2r)"
     ]
   }
 }
