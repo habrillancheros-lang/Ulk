@@ -20,7 +20,21 @@
       "Bash(cd *)",
       "Bash(rtk find *)",
       "Bash(rtk read *)",
-      "Bash(node -e \"console.log\\(require\\('./framework/agents/registry.json'\\).length\\)\")"
+      "Bash(node -e \"console.log\\(require\\('./framework/agents/registry.json'\\).length\\)\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\('Total agents:', d['count']\\)\")",
+      "Bash(python3)",
+      "Bash(python3 *)",
+      "Bash(command -v gh)",
+      "Bash(gh auth *)",
+      "Bash(gh pr *)",
+      "Bash(rtk gh *)",
+      "Bash(git merge-tree *)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(git add *)",
+      "Bash(git merge *)",
+      "Bash(echo \"BUILD_EXIT=$?\")",
+      "Bash(git rev-list *)",
+      "Bash(echo \"merge exit=$? \\(1=conflits\\)\")"
     ]
   }
 }
