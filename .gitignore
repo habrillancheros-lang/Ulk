@@ -67,6 +67,9 @@ packages/core/coverage/
 
 # Claude Code hooks cache (simplify-ignore)
 .claude/.simplify-ignore-cache/
+# Claude Code local state (session-specific, non partageable)
+.claude/settings.local.json
+.claude/state/
 
 # Status Board
 packages/status-board/public/data/
