@@ -394,6 +394,66 @@ var All = []Installable{
 		skillPrefix:     "lang-game-design",
 	},
 	&SkillModule{
+		base: base{key: "token-efficient", flag: "--with-token-efficient-skill", label: "token-efficient", description: "Universal CLAUDE.md drop-in (drona23, MIT) — cuts Claude output tokens by ~63%, no code changes", removeGlobs: []string{"skills/token-efficient"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Drop-in CLAUDE.md de drona23 : impose un contrat de sortie strict (-63% tokens) sans modifier le code.",
+				Unlocks: "Skill /token-efficient comme référence à merger dans le CLAUDE.md projet ou user-global.",
+				Without: "Sessions verbeuses : préambules, recaps, hedging non maîtrisés alourdissent chaque réponse.",
+			}},
+		communitySubdir: "token-efficient",
+		skillPrefix:     "token-efficient",
+	},
+	&SkillModule{
+		base: base{key: "best-practice", flag: "--with-best-practice-skill", label: "best-practice", description: "Claude Code best-practice reference (shanraisshan) — prompts, decomposition, context, hooks, plugins, MCP", removeGlobs: []string{"skills/best-practice"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Recueil de bonnes pratiques Claude Code en production : prompts, découpage, contexte, hooks, plugins, MCP.",
+				Unlocks: "Référence à citer pendant l'onboarding et la conception de workflows agentiques.",
+				Without: "Les bons réflexes Claude Code se perdent entre deux missions, l'onboarding part de zéro.",
+			}},
+		communitySubdir: "best-practice",
+		skillPrefix:     "best-practice",
+	},
+	&SkillModule{
+		base: base{key: "claude-seo", flag: "--with-claude-seo-skill", label: "claude-seo", description: "/claude-seo (AgriciDaniel, MIT) — universal SEO + GEO audit (technical, on-page, AI engines, GSC/GA4)", removeGlobs: []string{"skills/claude-seo"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Audit SEO + GEO universel : technique, contenu, optimisation moteurs IA, suivi GSC/GA4.",
+				Unlocks: "Skill /claude-seo, complément ad-hoc à l'agent seo-auditor (32) pour les audits one-shot.",
+				Without: "Pas d'outil SEO/GEO en main pour les passes rapides : seo-auditor reste seul, plus lourd à invoquer.",
+			}},
+		communitySubdir: "claude-seo",
+		skillPrefix:     "claude-seo",
+	},
+	&SkillModule{
+		base: base{key: "claude-health", flag: "--with-claude-health-skill", label: "claude-health", description: "/health (tw93, MIT) — six-layer Claude Code config audit (permissions, hooks, MCP, skills, agents, settings)", removeGlobs: []string{"skills/claude-health"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Audite la config Claude Code en six couches : permissions, hooks, MCP, skills, agents, settings.",
+				Unlocks: "Skill /health, complément config-level à gandalf (34) et /context-audit (runtime).",
+				Without: "Les bugs de câblage (hook silencieux, MCP 401, skill jamais matchée) restent invisibles avant production.",
+			}},
+		communitySubdir: "claude-health",
+		skillPrefix:     "claude-health",
+	},
+	&SkillModule{
+		base: base{key: "understand-anything", flag: "--with-understand-anything-skill", label: "understand-anything", description: "/understand-anything (Lum1104, MIT) — turn any codebase into an interactive knowledge graph (multi-client)", removeGlobs: []string{"skills/understand-anything"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Graphe de connaissances interactif d'une codebase : modules, types, hot paths, cold corners.",
+				Unlocks: "Skill /understand-anything pour onboarding ; complément à code-review-graph (review).",
+				Without: "L'onboarding sur un repo inconnu repose sur la lecture séquentielle, plus longue et plus chère.",
+			}},
+		communitySubdir: "understand-anything",
+		skillPrefix:     "understand-anything",
+	},
+	&SkillModule{
+		base: base{key: "jeffallan-skills", flag: "--with-jeffallan-skills", label: "jeffallan-skills", description: "Catalog reference for Jeffallan/claude-skills (66 full-stack skills, MIT) — cherry-pick only, do NOT install all", removeGlobs: []string{"skills/jeffallan-skills"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Référence catalogue du bundle Jeffallan (66 skills full-stack) — sert à piocher 2-3 skills ciblées par projet.",
+				Unlocks: "Découverte structurée des skills upstream avec routage vers agents ulk équivalents.",
+				Without: "Risque d'auto-installer 66 skills d'un coup → bloat skill index + collisions avec les 87 agents ulk.",
+			}},
+		communitySubdir: "jeffallan-skills",
+		skillPrefix:     "jeffallan-skills",
+	},
+	&SkillModule{
 		base: base{key: "visual-explainer", flag: "--with-visual-explainer-skill", label: "visual-explainer", description: "visual-explainer (nicobailon, MIT) — transforme la sortie terminale en pages HTML self-contained (diagrammes Mermaid + slides + diff/plan reviews + tables + recaps)", removeGlobs: []string{"skills/visual-explainer"}, category: "skills-opt",
 			pedagogy: Pedagogy{
 				Why:     "Rend en HTML stylé ce qui finirait en ASCII illisible : diagrammes, plans, diff reviews, slides, tables.",
@@ -506,6 +566,56 @@ var All = []Installable{
 			}},
 		msgOnly: true,
 		message: "pip install code-review-graph && code-review-graph index .",
+	},
+	&ExternalModule{
+		base: base{key: "claude-hud", flag: "--with-claude-hud", label: "claude-hud", description: "Claude Code HUD plugin (jarrodwatts, MIT) — real-time context/tools/agents/todos progress display", category: "tools",
+			pedagogy: Pedagogy{
+				Why:     "HUD temps réel d'une session Claude Code : contexte, outils actifs, agents en cours, progression todo.",
+				Unlocks: "Visibilité du remplissage de contexte → meilleur réflexe /compact /clear (Règle 4).",
+				Without: "Le contexte se remplit silencieusement jusqu'à la dérive — détection tardive.",
+			}},
+		msgOnly: true,
+		message: "Voir https://github.com/jarrodwatts/claude-hud — installation via plugin marketplace Claude Code. Complémentaire au statusline ulk (--with-statusline).",
+	},
+	&ExternalModule{
+		base: base{key: "claude-subconscious", flag: "--with-claude-subconscious", label: "claude-subconscious", description: "Persistent cross-session memory plugin (letta-ai) — experimental subconscious for Claude Code", category: "tools",
+			pedagogy: Pedagogy{
+				Why:     "Mémoire persistante inter-sessions style 'subconscient' : conserve les décisions archi sans re-explication.",
+				Unlocks: "Plugin claude-subconscious, complément à la memory loop ulk (lovecraft 47).",
+				Without: "Chaque session redémarre du contexte zéro côté mémoire augmentée externe.",
+			}},
+		msgOnly: true,
+		message: "Voir https://github.com/letta-ai/claude-subconscious — expérimental. Coexiste avec la memory loop ulk (--with-memory-loop) qui couvre déjà la persistance via docs/_memory/ + CLAUDE.md vault block.",
+	},
+	&ExternalModule{
+		base: base{key: "codeburn", flag: "--with-codeburn", label: "codeburn", description: "TUI dashboard for AI coding token cost (AgentSeal, MIT) — Claude Code, Codex, Cursor cost observability", category: "tools",
+			pedagogy: Pedagogy{
+				Why:     "Dashboard TUI multi-client (Claude Code, Codex, Cursor) pour suivre où partent les tokens : tâche, projet, modèle.",
+				Unlocks: "Visibilité 'fin de mois' du coût IA, complément à killbill (56) côté killswitch.",
+				Without: "Les tokens consommés restent un trou noir : aucun rapport global multi-client.",
+			}},
+		msgOnly: true,
+		message: "Voir https://github.com/AgentSeal/codeburn — installation typiquement via release binary ou go install. killbill (56) couvre déjà le killswitch et la corrélation coût/agent côté ulk.",
+	},
+	&ExternalModule{
+		base: base{key: "claudoscope", flag: "--with-claudoscope", label: "claudoscope", description: "Native macOS dashboard for Claude Code sessions (cordwainersmith) — analytics, conversation history, project insights", category: "tools",
+			pedagogy: Pedagogy{
+				Why:     "App macOS native : dashboard temps réel des sessions Claude Code, historique des conversations, stats par projet.",
+				Unlocks: "Vue d'ensemble inter-sessions, complément à claude-hud et au statusline ulk.",
+				Without: "Le jonglage multi-projets en Claude Code reste invisible : pas de vue agrégée hors CLI.",
+			}},
+		msgOnly: true,
+		message: "Voir https://github.com/cordwainersmith/Claudoscope — app macOS native (DMG ou brew). Sans équivalent sur Linux. Pour Linux : claude-hud (in-session) + statusline ulk (--with-statusline).",
+	},
+	&ExternalModule{
+		base: base{key: "claude-replay", flag: "--with-claude-replay", label: "claude-replay", description: "Video-like HTML replay for Claude Code session transcripts (es617) — embeddable, self-contained", category: "tools",
+			pedagogy: Pedagogy{
+				Why:     "Convertit les transcripts de sessions Claude Code en lecteurs HTML autonomes (rejouer comme une vidéo).",
+				Unlocks: "Partage et review rétrospective d'une session marathon pour la team ou un client.",
+				Without: "Les transcripts restent dans .claude/state et ne peuvent être partagés que comme dumps bruts.",
+			}},
+		msgOnly: true,
+		message: "Voir https://github.com/es617/claude-replay — typiquement npm install -g claude-replay puis claude-replay <session-id> > replay.html.",
 	},
 
 	// --- CLI bundles (install from cli-registry.json) ---

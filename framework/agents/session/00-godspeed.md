@@ -60,6 +60,8 @@ C'est tout. Pas de routing, pas de suggestions, pas de conversation.
 
 ## Phase 1 : Scan Rapide
 
+> **Hint (Camille Roux 2026 v3)** : pour un diagnostic config Claude Code en complément du scan projet (permissions / hooks / MCP / skills / agents / settings) → suggérer `/health` (skill tw93/claude-health, `--with-claude-health-skill`). Distinct de Godspeed (qui scanne le **projet**) et de `/context-audit` (qui mesure le **token waste**).
+
 ### 1.0 — Détection LLM local
 
 ```bash

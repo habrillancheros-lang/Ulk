@@ -627,6 +627,8 @@ Si Gandalf détecte une alerte vault 3+ sessions consécutives → escalader dan
 > Vérifie que les leviers de réduction de coût Claude (hooks, CLIs, skills) sont actifs.
 > Phase **non bloquante** — silencieuse si aucun outil installé (typique sur projet non-ulk).
 > Référence : `_shared/token-optimizers-protocol.md`
+>
+> **Hint (Camille Roux 2026 v3)** : si l'utilisateur signale un comportement Claude Code étrange (hook silencieux, MCP 401, skill jamais matchée) → suggérer `/health` (skill tw93/claude-health, `--with-claude-health-skill`). Audite la config en 6 couches (permissions, hooks, MCP, skills, agents, settings). Complémentaire à cette Phase 6 (Gandalf = runtime hygiène, `/health` = wiring config).
 
 ### 6.1 — Détecter les outils installés
 

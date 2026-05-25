@@ -1047,6 +1047,28 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 
 ---
 
+## Registre des outils Camille Roux 2026 v3
+
+> Sélection issue de l'article *Top 13 skills et plugins Claude Code en 2026* (Camille Roux). Pas auto-installés — proposer à l'utilisateur selon le besoin détecté.
+
+| Outil | Flag | Quand le proposer | Coexiste avec |
+|-------|------|-------------------|---------------|
+| `token-efficient` (drona23) | `--with-token-efficient-skill` | Projet nouveau ou CLAUDE.md verbeux → drop-in -63% tokens | `/caveman`, `caveman-shrink`, `rtk` |
+| `best-practice` (shanraisshan) | `--with-best-practice-skill` | Onboarding nouvelle équipe Claude Code | `_shared/base-rules.md`, `session-practices.md` |
+| `/claude-seo` (AgriciDaniel) | `--with-claude-seo-skill` | Audit one-shot URL hors repo | seo-auditor (32) |
+| `/health` (tw93) | `--with-claude-health-skill` | Diagnostic config Claude Code (hook silencieux, MCP 401) | gandalf (34), `/context-audit` |
+| `/understand-anything` (Lum1104) | `--with-understand-anything-skill` | Onboarding repo inconnu, exploration codebase | code-review-graph (`--with-code-graph`) |
+| `jeffallan-skills` (Jeffallan) | `--with-jeffallan-skills` | **Cherry-pick uniquement** — catalog 66 skills full-stack | 87 agents ulk (vérifier la couverture d'abord) |
+| `claude-hud` (jarrodwatts) | `--with-claude-hud` | HUD temps réel session, visibilité contexte | statusline ulk (`--with-statusline`) |
+| `claude-subconscious` (letta-ai) | `--with-claude-subconscious` | Mémoire persistante inter-sessions externe | lovecraft (47) memory loop, auto-dream |
+| `codeburn` (AgentSeal) | `--with-codeburn` | Dashboard coût tokens multi-client | killbill (56) |
+| `Claudoscope` (cordwainersmith) | `--with-claudoscope` | App macOS native, dashboard inter-sessions | claude-hud, statusline ulk |
+| `claude-replay` (es617) | `--with-claude-replay` | Replay HTML session pour partage/review | — |
+
+**Règle de proposition** : ne mentionner ces outils qu'en réponse à un besoin explicite (Phase 0 diagnostic, demande utilisateur), pas en sortie générique. Référence complète : `CLAUDE.md` § *Skills & plugins Camille Roux 2026 v3*.
+
+---
+
 ## Notes Importantes
 
 1. **Modèle** : opus (orchestration complexe, décisions stratégiques, raisonnement multi-étapes Banner)

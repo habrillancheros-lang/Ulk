@@ -70,7 +70,18 @@ type installFlags struct {
 	withCurlMD          bool
 	withMiniBrowser     bool
 	withSessionDefaults bool
-	withVLLMMLX         bool
+	withVLLMMLX            bool
+	withTokenEfficient     bool
+	withBestPractice       bool
+	withClaudeSEO          bool
+	withClaudeHealth       bool
+	withUnderstandAnything bool
+	withJeffallanSkills    bool
+	withClaudeHUD          bool
+	withClaudeSubconscious bool
+	withCodeburn           bool
+	withClaudoscope        bool
+	withClaudeReplay       bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -146,6 +157,17 @@ func init() {
 	f.Bool("with-curl-md", false, "Install curl.md CLI (URL → Markdown for agents — enabled by default)")
 	f.Bool("with-mini-browser", false, "Install mb (mini-browser) CLI — primary browser tool for agents (enabled by default)")
 	f.Bool("with-vllm-mlx", false, "Install vllm-mlx (Apache-2.0) — local inference server on Apple Silicon, Anthropic-compatible /v1/messages endpoint (opt-in, see vllm-mlx-protocol.md)")
+	f.Bool("with-token-efficient-skill", false, "Install token-efficient CLAUDE.md drop-in skill (drona23, MIT) — cuts Claude output tokens by ~63%")
+	f.Bool("with-best-practice-skill", false, "Install Claude Code best-practice reference skill (shanraisshan)")
+	f.Bool("with-claude-seo-skill", false, "Install /claude-seo universal SEO + GEO skill (AgriciDaniel, MIT)")
+	f.Bool("with-claude-health-skill", false, "Install /health Claude Code config audit skill (tw93, MIT)")
+	f.Bool("with-understand-anything-skill", false, "Install /understand-anything codebase knowledge-graph skill (Lum1104, MIT)")
+	f.Bool("with-jeffallan-skills", false, "Install Jeffallan/claude-skills catalog reference (cherry-pick, do NOT auto-install all 66)")
+	f.Bool("with-claude-hud", false, "Print install instructions for claude-hud Claude Code plugin (jarrodwatts, MIT)")
+	f.Bool("with-claude-subconscious", false, "Print install instructions for claude-subconscious memory plugin (letta-ai, experimental)")
+	f.Bool("with-codeburn", false, "Print install instructions for codeburn TUI cost dashboard (AgentSeal, MIT)")
+	f.Bool("with-claudoscope", false, "Print install instructions for Claudoscope macOS dashboard (cordwainersmith)")
+	f.Bool("with-claude-replay", false, "Print install instructions for claude-replay HTML session replayer (es617)")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("fast", false, "Quick reinstall — skips wizard, plain output")
@@ -412,6 +434,17 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-mini-browser", &flags.withMiniBrowser)
 	boolFlag("with-session-defaults", &flags.withSessionDefaults)
 	boolFlag("with-vllm-mlx", &flags.withVLLMMLX)
+	boolFlag("with-token-efficient-skill", &flags.withTokenEfficient)
+	boolFlag("with-best-practice-skill", &flags.withBestPractice)
+	boolFlag("with-claude-seo-skill", &flags.withClaudeSEO)
+	boolFlag("with-claude-health-skill", &flags.withClaudeHealth)
+	boolFlag("with-understand-anything-skill", &flags.withUnderstandAnything)
+	boolFlag("with-jeffallan-skills", &flags.withJeffallanSkills)
+	boolFlag("with-claude-hud", &flags.withClaudeHUD)
+	boolFlag("with-claude-subconscious", &flags.withClaudeSubconscious)
+	boolFlag("with-codeburn", &flags.withCodeburn)
+	boolFlag("with-claudoscope", &flags.withClaudoscope)
+	boolFlag("with-claude-replay", &flags.withClaudeReplay)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("fast", &flags.fast)
@@ -483,6 +516,17 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("mini-browser", flags.withMiniBrowser)
 	set("session-defaults", flags.withSessionDefaults)
 	set("vllm-mlx", flags.withVLLMMLX)
+	set("token-efficient", flags.withTokenEfficient)
+	set("best-practice", flags.withBestPractice)
+	set("claude-seo", flags.withClaudeSEO)
+	set("claude-health", flags.withClaudeHealth)
+	set("understand-anything", flags.withUnderstandAnything)
+	set("jeffallan-skills", flags.withJeffallanSkills)
+	set("claude-hud", flags.withClaudeHUD)
+	set("claude-subconscious", flags.withClaudeSubconscious)
+	set("codeburn", flags.withCodeburn)
+	set("claudoscope", flags.withClaudoscope)
+	set("claude-replay", flags.withClaudeReplay)
 
 	// --without-* flags: explicit opt-out for modules that are enabledByDefault.
 	// These run AFTER the additive --with-* loop so the user's intent wins.
