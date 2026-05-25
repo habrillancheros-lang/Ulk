@@ -9,7 +9,7 @@ expect_model: opus
 
 required_sections:
   - "Outils CLI (prioritaire)"
-  - "Flutter Agent Skills (Harishwarrior/flutter-claude-skills)"
+  - "Flutter Agent Skills (bundlées)"
   - "Personnalité"
   - "Mission"
   - "Phase 0 : Diagnostic"
