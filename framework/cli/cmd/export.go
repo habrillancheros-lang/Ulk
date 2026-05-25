@@ -98,20 +98,15 @@ func runExport(cmd *cobra.Command, _ []string) error {
 // ─── Codex CLI ────────────────────────────────────────────────────────────────
 
 func exportCodex(registry agentRegistry, output string, dryRun bool) error {
-	content := buildAgentsMD(registry)
+	// AGENTS.md is maintained manually — richer than what the generator can produce.
+	// ulk export --target codex is a no-op for this file to preserve idempotence.
+	_ = registry
 	destPath := filepath.Join(output, "AGENTS.md")
-
 	if dryRun {
-		fmt.Printf("[dry-run] would write %s (%d bytes)\n", destPath, len(content))
-		return nil
+		fmt.Printf("[dry-run] %s skipped (maintained manually — see multi-provider-protocol.md)\n", destPath)
+	} else {
+		fmt.Printf("ℹ AGENTS.md skipped (maintained manually — edit directly to update)\n")
 	}
-	if err := os.MkdirAll(output, 0755); err != nil {
-		return err
-	}
-	if err := os.WriteFile(destPath, []byte(content), 0644); err != nil {
-		return err
-	}
-	fmt.Printf("✓ wrote %s (%d bytes, %d agents)\n", destPath, len(content), len(registry.Agents))
 	return nil
 }
 
@@ -166,12 +161,12 @@ ulk est un monorepo de **%d agents IA spécialisés** pour Claude Code, portable
 		b.WriteString("|-------|--------|------------|------|\n")
 		for _, a := range agents {
 			desc := a.Description
-			if len(desc) > 90 {
-				desc = desc[:87] + "..."
+			if descRunes := []rune(desc); len(descRunes) > 90 {
+				desc = string(descRunes[:87]) + "..."
 			}
 			inv := a.Invocation
-			if len(inv) > 40 {
-				inv = inv[:37] + "..."
+			if invRunes := []rune(inv); len(invRunes) > 40 {
+				inv = string(invRunes[:37]) + "..."
 			}
 			b.WriteString(fmt.Sprintf("| **%s** | %s | %s | %s |\n",
 				a.Name, a.Model, inv, desc))
@@ -210,23 +205,17 @@ Référence protocole : framework/agents/_shared/multi-provider-protocol.md
 // ─── Gemini CLI ───────────────────────────────────────────────────────────────
 
 func exportGemini(registry agentRegistry, sourceDir, output string, dryRun bool) error {
-	// 1. GEMINI.md
-	geminiMD := buildGeminiMD(registry)
+	// GEMINI.md is maintained manually — richer than what the generator can produce.
+	// ulk export --target gemini is a no-op for this file to preserve idempotence.
+	_ = registry
 	geminiPath := filepath.Join(output, "GEMINI.md")
-
 	if dryRun {
-		fmt.Printf("[dry-run] would write %s (%d bytes)\n", geminiPath, len(geminiMD))
+		fmt.Printf("[dry-run] %s skipped (maintained manually — see multi-provider-protocol.md)\n", geminiPath)
 	} else {
-		if err := os.MkdirAll(output, 0755); err != nil {
-			return err
-		}
-		if err := os.WriteFile(geminiPath, []byte(geminiMD), 0644); err != nil {
-			return err
-		}
-		fmt.Printf("✓ wrote %s\n", geminiPath)
+		fmt.Printf("ℹ GEMINI.md skipped (maintained manually — edit directly to update)\n")
 	}
 
-	// 2. .gemini/agents/ — copy existing agent files from the repo
+	// .gemini/agents/ — copy existing agent files from the repo
 	geminiAgentsDir := filepath.Join(output, ".gemini", "agents")
 	srcAgentsDir := filepath.Join(sourceDir, ".gemini", "agents")
 

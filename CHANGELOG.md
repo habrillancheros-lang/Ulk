@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.1] — 2026-05-25
+
+### Fixed
+
+- **C1 — Troncature UTF-8 rune-safe** (`framework/cli/cmd/export.go`) — `buildAgentsMD` tronquait les descriptions/invocations au byte, produisant `U+FFFD` sur les chaînes accentuées (ex: `frodo` — « audit générationnel »). Remplacé par `[]rune(s)[:n]` sur les deux troncatures (descriptions > 90 chars, invocations > 40 chars). Ajout de 3 tests unitaires vérifiant `utf8.ValidString` sur des strings accentuées.
+- **C2 — Idempotence `ulk export`** (`framework/cli/cmd/export.go`) — `ulk export --target codex|gemini` écrasait `AGENTS.md` / `GEMINI.md` maintenus manuellement (contenu enrichi perdu). Option B retenue : `exportCodex` et `exportGemini` skippent désormais ces fichiers et affichent un message informatif. Périmètre export = sous-agents `.gemini/agents/` et `.vibe/agents/` uniquement. Invariant d'idempotence (Principe 7 de `multi-provider-protocol.md`) restauré.
+
+### Added
+
+- **W1 — `.vibe/agents/verify.toml`** — agent `verify` portés côté Mistral Vibe (modèle `mistral-small-3-1`), portant la matrice 3 dimensions (completeness × correctness × coherence) depuis `.gemini/agents/verify.md`. Parité Gemini 6 ↔ Mistral 6 agents atteinte.
+
 ## [6.0.0] — 2026-05-25
 
 ### Added
@@ -14,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Multi-LLM support** — ulk est désormais portable vers trois CLI IA alternatives via `ulk export` :
   - **`AGENTS.md`** — contexte ulk pour OpenAI Codex CLI + Mistral Vibe (93 agents groupés par catégorie, 17 KB, dans la limite 32 KiB Codex)
   - **`GEMINI.md`** — contexte pour Google Gemini CLI avec 6 sub-agents dans `.gemini/agents/` (bruce · godspeed · sargeras · 2b3 · task-runner · verify)
-  - **`.vibe/agents/`** — 5 configurations TOML pour Mistral Vibe (bruce · godspeed · sargeras · 2b3 · task-runner) avec mapping modèle `mistral-medium-3-5` / `mistral-small-3-1` / `mistral-nemo`
+  - **`.vibe/agents/`** — 5 configurations TOML pour Mistral Vibe (bruce · godspeed · sargeras · 2b3 · task-runner) avec mapping modèle `mistral-medium-3-5` / `mistral-small-3-1` / `mistral-nemo` *(verify ajouté en v6.0.1)*
   - **`ulk export --target codex|gemini|mistral|all`** — commande CLI Go qui régénère les fichiers de contexte depuis `registry.json` ; options `--output <dir>` et `--dry-run`
   - **`framework/agents/_shared/multi-provider-protocol.md`** — protocole canonique multi-provider : mapping outils (Read→read_file, Task→remote agents…), mapping modèles, limitations par plateforme, format sub-agent Gemini, format TOML Mistral
 

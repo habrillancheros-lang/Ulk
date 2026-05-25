@@ -561,7 +561,7 @@ ulk V6 est portable vers trois CLI IA alternatives via `ulk export`. Les fichier
 | Répertoire | Plateforme | Contenu |
 |------------|-----------|---------|
 | `.gemini/agents/` | Gemini CLI | 6 agents `.md` (frontmatter YAML + Markdown) |
-| `.vibe/agents/` | Mistral Vibe | 5 configs `.toml` (model, system prompt, tools) |
+| `.vibe/agents/` | Mistral Vibe | 6 configs `.toml` (model, system prompt, tools) |
 
 **Agents portés** : bruce · godspeed · sargeras · 2b3 · task-runner · verify
 

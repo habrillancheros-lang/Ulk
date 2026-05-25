@@ -152,12 +152,23 @@ Ces règles de `base-rules.md` s'appliquent à toutes les plateformes :
 ## Régénération
 
 ```bash
-ulk export --target codex    # → AGENTS.md
-ulk export --target gemini   # → GEMINI.md + .gemini/agents/
-ulk export --target mistral  # → .vibe/agents/
+ulk export --target codex    # → skip AGENTS.md (maintenu main) — log informatif
+ulk export --target gemini   # → skip GEMINI.md (maintenu main) + copie .gemini/agents/
+ulk export --target mistral  # → copie .vibe/agents/
 ulk export --target all      # → tous les formats
 ulk export --target all --dry-run  # simuler
 ```
+
+**Périmètre `ulk export` (Option B, v6.0.1)** :
+
+| Fichier | Géré par | Comportement |
+|---------|----------|-------------|
+| `AGENTS.md` | Manuel | Skippé par `ulk export --target codex` — éditer directement |
+| `GEMINI.md` | Manuel | Skippé par `ulk export --target gemini` — éditer directement |
+| `.gemini/agents/*.md` | `ulk export` | Copié depuis `.gemini/agents/` du repo source |
+| `.vibe/agents/*.toml` | `ulk export` | Copié depuis `.vibe/agents/` du repo source |
+
+Invariant d'idempotence (`Principe 7`) : relancer `ulk export` ne détruit aucun contenu enrichi.
 
 ## Agents portés en priorité
 
