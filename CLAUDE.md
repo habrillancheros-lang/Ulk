@@ -412,6 +412,17 @@ Source : `framework/community-skills/tech-debt-audit/` (ksimback, MIT — github
 
 Source : `.claude/rules/books/` (fichiers du repo) · Commit source : `ciembor/agent-rules-books main/_rule-workbench/*/mini.md`.
 
+## Skill /ai-adoption (opt-in — métrique d'adoption IA)
+
+Répond à une seule question : **quelle part du repo est écrite avec assistance IA, et comment ça évolue ?** Tourne entièrement sur l'historique git local — aucune API, rien ne sort de la machine. Installée via `./install.sh --with-ai-adoption-skill` dans `~/.claude/skills/ai-adoption/`.
+
+Détection **haute-confiance uniquement** (signaux directs, pas d'inférence) : footers `Generated with [Claude Code]`/`[opencode]`, trailers `Co-Authored-By:` (claude/aider/copilot/cursor/devin/gemini/jules), identités bot (`copilot[bot]`, `devin-ai-integration[bot]`, `gemini-code-assist[bot]`, `google-labs-jules[bot]`), **+ l'ajout ulk du trailer URL `claude.ai/code`** (que loupe upstream ne matche pas). Le moteur (`scripts/ai-adoption.sh`, pur shell + git, 0 token) émet un JSON unique : `totals` · `by_source` · `weekly` (par semaine ISO) · `accountability`. Rendu du deck **délégué à visual-explainer** (slides + dashboards Chart.js), fallback table Markdown si absent.
+
+Pipeline : `/ai-adoption` → run engine → lecture honnête (`adoption_pct` = part d'attribution commit, **pas** « % de code » ni productivité) → deck → hand-off mathieu (61)/killbill (56)/2b3 (08).
+
+Coexistence : c'est le pendant **local mono-repo** de loupe (StephanSchmidt/loupe, MIT). Reproduit sa détection de signaux de commit **sans** son ingestion org-wide multi-plateforme (GitHub/GitLab/Jira/Linear) — pour ça, wrapper le binaire `loupe`, ne pas réimplémenter ses connecteurs. Sur un repo ulk, **plus précis que loupe** : `.ulk-reports/accountability.jsonl` et le trailer `claude.ai/code` sont *ground truth* là où loupe doit *inférer*. La propagation « seat-holder » medium-confidence de loupe est **volontairement non implémentée** (elle gonfle les chiffres par inférence).
+Source : `framework/community-skills/ai-adoption/` (ulk, MIT — méthodo de détection portée de github.com/StephanSchmidt/loupe, MIT).
+
 ## Skill /web-design-guidelines (opt-in — UI code review)
 
 Review code UI contre les **Vercel Web Interface Guidelines** (a11y, focus states, semantics, performance, copy). La skill fetch les règles **live** depuis `https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md` à chaque run (via `curl.md`, fallback `defuddle` puis `WebFetch` per politique ulk). Installée via `./install.sh --with-web-design-skill` dans `~/.claude/skills/web-design-guidelines/`.

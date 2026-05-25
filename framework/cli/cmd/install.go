@@ -42,6 +42,7 @@ type installFlags struct {
 	withLawsOfUX       bool
 	withLangGame       bool
 	withVisualExplainer bool
+	withAIAdoption     bool
 	withEhmoWeb        bool
 	withAccountability bool
 	withContextMode    bool
@@ -116,6 +117,7 @@ func init() {
 	f.Bool("with-laws-of-ux-skill", false, "Install laws-of-ux-design skill (rogertinch, MIT) — audit UI against the 30 Laws of UX (lawsofux.com)")
 	f.Bool("with-lang-game-skill", false, "Install lang-game-design skill (rogertinch, MIT) — tabletop game design consultant on Eric M. Lang's 28 tenets")
 	f.Bool("with-visual-explainer-skill", false, "Install visual-explainer skill (nicobailon, MIT) — terminal output → self-contained HTML (Mermaid diagrams, diff/plan review, slides, tables) → ~/.agent/diagrams/")
+	f.Bool("with-ai-adoption-skill", false, "Install /ai-adoption skill (ulk, MIT; methodology from StephanSchmidt/loupe) — measure AI authorship from git commit signals, render deck via visual-explainer")
 	f.Bool("with-ehmo-web-skill", false, "Install web-platform-guidelines skill (ehmo, MIT) — web platform design + WCAG 2.2 reference (renamed from web-design-guidelines to avoid the vercel-labs collision)")
 	f.Bool("with-accountability", false, "Install accountability audit trail hook (mutations → accountability.jsonl + read coverage ratio → read-coverage.jsonl)")
 	f.Bool("with-context-mode", false, "Install context-mode SQLite hook (saves -$8 to -$24/month)")
@@ -381,6 +383,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-laws-of-ux-skill", &flags.withLawsOfUX)
 	boolFlag("with-lang-game-skill", &flags.withLangGame)
 	boolFlag("with-visual-explainer-skill", &flags.withVisualExplainer)
+	boolFlag("with-ai-adoption-skill", &flags.withAIAdoption)
 	boolFlag("with-ehmo-web-skill", &flags.withEhmoWeb)
 	boolFlag("with-accountability", &flags.withAccountability)
 	boolFlag("with-context-mode", &flags.withContextMode)
@@ -454,6 +457,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("laws-of-ux-design", flags.withLawsOfUX)
 	set("lang-game-design", flags.withLangGame)
 	set("visual-explainer", flags.withVisualExplainer)
+	set("ai-adoption", flags.withAIAdoption)
 	set("ehmo-web-platform", flags.withEhmoWeb)
 	set("accountability", flags.withAccountability)
 	set("context-mode", flags.withContextMode)

@@ -334,6 +334,16 @@ var All = []Installable{
 		skillPrefix:     "tech-debt-audit",
 	},
 	&SkillModule{
+		base: base{key: "ai-adoption", flag: "--with-ai-adoption-skill", label: "ai-adoption", description: "/ai-adoption (ulk, MIT; methodo loupe) - mesure l'authorship IA depuis les signaux de commit, deck via visual-explainer", removeGlobs: []string{"skills/ai-adoption"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Mesure la part de code ecrit avec IA depuis les signaux de commit (trailers, footers, bots), en local.",
+				Unlocks: "Skill /ai-adoption ; deck via visual-explainer, metriques mathieu (61)/killbill (56).",
+				Without: "Pas de mesure d'adoption IA : la part humain/IA et sa tendance restent invisibles.",
+			}},
+		communitySubdir: "ai-adoption",
+		skillPrefix:     "ai-adoption",
+	},
+	&SkillModule{
 		base: base{key: "logo-generator", flag: "--with-logo-generator-skill", label: "logo-generator", description: "génère logos SVG+PNG via Gemini API (~$0.01-0.05, requiert GEMINI_API_KEY)", removeGlobs: []string{"skills/logo-generator"}, category: "skills-opt",
 			pedagogy: Pedagogy{
 				Why:     "Génère des logos SVG et PNG via l'API Gemini, avec showcase multi-fonds (requiert GEMINI_API_KEY).",
