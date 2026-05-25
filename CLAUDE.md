@@ -457,7 +457,7 @@ Sélection issue de l'article [Top 13 skills et plugins Claude Code en 2026](htt
 - **claude-seo** (AgriciDaniel) — passe rapide ad-hoc URL → `/claude-seo <url>`. Pour audit complet projet → agent `seo-auditor` (32).
 - **claude-health** (tw93) — audit 6 couches config. Complémentaire à `gandalf` (34, runtime) et `/context-audit` (token waste).
 - **understand-anything** (Lum1104) — onboarding/exploration codebase. Pour code review → préférer `code-review-graph` (6.8× moins de tokens).
-- **jeffallan-skills** (Jeffallan) — catalogue 66 skills full-stack. **Cherry-pick uniquement** ; ulk couvre déjà la majorité via ses 87 agents.
+- **jeffallan-skills** (Jeffallan) — catalogue 66 skills full-stack. **Cherry-pick uniquement** ; ulk couvre déjà la majorité via ses 93 agents.
 - **claude-hud** (jarrodwatts) — HUD temps réel session. Complémentaire au statusline ulk (`--with-statusline`).
 - **claude-subconscious** (letta-ai, expérimental) — mémoire persistante. ulk a déjà la memory loop via `lovecraft` (47) + auto-dream (`--with-memory-loop` + `--with-auto-dream`).
 - **codeburn** (AgentSeal) — dashboard coût TUI. Complémentaire à `killbill` (56, killswitch) côté ulk.

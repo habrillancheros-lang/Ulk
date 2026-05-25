@@ -31,9 +31,14 @@ def load(path):
                     entries.append(json.loads(line))
                 except json.JSONDecodeError:
                     pass
+    valid = []
     for e in entries:
-        e["_ts"] = datetime.fromisoformat(e["ts"])
-    return sorted(entries, key=lambda x: x["_ts"])
+        try:
+            e["_ts"] = datetime.fromisoformat(e["ts"])
+            valid.append(e)
+        except (KeyError, ValueError):
+            pass
+    return sorted(valid, key=lambda x: x["_ts"])
 
 
 def detect_p1(entries, min_edits=5, window_min=15):
