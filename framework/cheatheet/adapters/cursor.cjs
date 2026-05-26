@@ -38,7 +38,10 @@ function escapeYaml(value) {
 	const s = String(value);
 	// quote if contains YAML special chars or starts/ends with whitespace
 	if (/[:\n\r#{}[\],&*!|>'"%@`]|^\s|\s$/.test(s)) {
-		const escaped = s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
+		const escaped = s
+			.replace(/\\/g, "\\\\")
+			.replace(/"/g, '\\"')
+			.replace(/\n/g, "\\n");
 		return `"${escaped}"`;
 	}
 	return s;
@@ -46,7 +49,10 @@ function escapeYaml(value) {
 
 function firstLine(str) {
 	if (!str) return "";
-	const lines = str.split("\n").map((l) => l.trim()).filter(Boolean);
+	const lines = str
+		.split("\n")
+		.map((l) => l.trim())
+		.filter(Boolean);
 	return lines[0] || "";
 }
 
@@ -59,7 +65,10 @@ const adapter = {
 
 	getFilePath(content /* , hints */) {
 		// All commands go to a flat directory (Cursor convention)
-		return path.join(this.getOutputRoot(), `${PROXY_PREFIX}-${content.name}.md`);
+		return path.join(
+			this.getOutputRoot(),
+			`${PROXY_PREFIX}-${content.name}.md`,
+		);
 	},
 
 	formatFile(content) {
