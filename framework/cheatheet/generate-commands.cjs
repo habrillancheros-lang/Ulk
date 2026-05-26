@@ -96,7 +96,9 @@ function loadAdapter(toolId) {
 		}
 		return mod.adapter;
 	} catch (e) {
-		console.error(`  ✗ adapter "${toolId}" not found or invalid (${e.message})`);
+		console.error(
+			`  ✗ adapter "${toolId}" not found or invalid (${e.message})`,
+		);
 		return null;
 	}
 }

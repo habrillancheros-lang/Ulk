@@ -39,7 +39,13 @@ function readField(yaml, key) {
 	const m = yaml.match(lineRe);
 	if (!m) return null;
 	const inline = m[1].trim();
-	if (inline && inline !== "|" && inline !== "|-" && inline !== ">" && inline !== ">-") {
+	if (
+		inline &&
+		inline !== "|" &&
+		inline !== "|-" &&
+		inline !== ">" &&
+		inline !== ">-"
+	) {
 		// strip surrounding quotes if any
 		return inline.replace(/^["'](.*)["']$/, "$1");
 	}
