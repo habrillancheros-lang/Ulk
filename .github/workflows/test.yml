@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: lts/*
 
-      - run: npm ci
+      - run: npm install
 
       - name: Biome check
         run: npm run lint
