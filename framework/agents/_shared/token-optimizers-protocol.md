@@ -42,7 +42,7 @@ Les **4 règles d'hygiène de contexte** (`_shared/context-hygiene-protocol.md`)
 | **defuddle** | HTML local / fallback URL | ✅ Recommended (2026-05-07, demoted) | `defuddle parse page.html` | (fallback de curl.md) |
 | **CLI > MCP** | Cache write/read MCP | ✅ Continu | `gh`, `vercel`, `wrangler`, `gws`, `notion`, `linear.sh` | -10 à -20K tokens/turn par MCP retiré |
 | **`extends:` modulaire** | Cache write agents | ✅ Sargeras sprint | Frontmatter `extends:` | Variable (extraction god-files) |
-| **Apfel / Ollama local** | Délégation micro-tâches | ✅ Optionnel | godspeed (00), 2b3 (08) | $0 sur les tâches déléguées |
+| **Apfel / Ollama local** | Délégation micro-tâches | ✅ Optionnel | godspeed (00), 2b3 (08), shuri (01), task-runner (04), ci-guard (54), sargeras (45), ed209 (52), robocop (11), blackemperor (18) | $0 sur les tâches déléguées |
 
 ### Leviers en attente
 

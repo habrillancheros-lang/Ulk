@@ -144,6 +144,30 @@ Tous les agents et skills doivent appliquer ces 4 règles :
 
 **Outils** : `/caveman` (session) · frontmatter `caveman: true` (per-agent) · `rtk proxy <cmd>` (compression outputs).
 
+> **Forme canonique** : un agent qui déclare `caveman: true` **doit** aussi lister `extends: _shared/caveman-protocol.md` (les deux vont ensemble — `caveman: true` active le mode, `extends:` documente l'héritage du protocole). Exception explicite possible : `caveman: false` avec commentaire justificatif (ex: `65-verify` requiert un rapport structuré complet).
+
+### Délégation micro-tâches — LLM local (apfel / ollama)
+
+> Détails complets : `_shared/local-llm-protocol.md`. Optionnel — fallback Claude si absent.
+
+Pour les micro-tâches mécaniques (classification, extraction de tags, synthèse JSON, commit message), déléguer à un LLM local **gratuit** plutôt que de consommer des tokens Claude. Pattern standard : **sonde unique en Phase 0** + **double guard** (présence + seuil taille) + **fallback cascade** apfel → ollama → Claude :
+
+```bash
+# Sonde une seule fois (Phase 0), réutilisée dans toutes les phases
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+OLLAMA=$(ollama list 2>/dev/null | grep -q "gemma3:1b" && echo "yes" || echo "no")
+
+# Invocation gardée (présence + < 4000 chars)
+if [ "$APFEL" = "yes" ] && [ "${#INPUT}" -lt 4000 ]; then
+  RESULT=$(echo "$INPUT" | apfel -q "$PROMPT" 2>/dev/null)
+elif [ "$OLLAMA" = "yes" ] && [ "${#INPUT}" -lt 4000 ]; then
+  RESULT=$(echo "$INPUT" | ollama run gemma3:1b "$PROMPT" 2>/dev/null)
+# sinon : fallback Claude (comportement identique sans LLM local)
+fi
+```
+
+**Ne jamais déléguer** : orchestration, audit complexe, génération de specs, décisions GO/NO-GO, taint analysis sécurité — toujours Claude.
+
 ---
 
 ## Consultation web — premier réflexe `curl.md`

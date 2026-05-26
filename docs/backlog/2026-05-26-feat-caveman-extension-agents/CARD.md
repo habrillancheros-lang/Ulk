@@ -1,7 +1,7 @@
 ---
 title: "feat(agents): étendre caveman:true aux agents verbose + pattern extends"
 type: feat
-status: in_progress
+status: done
 priority: P1
 created: 2026-05-26
 source: audit token-optimizers 2026-05-26 — SUGGESTION #3 + stratégie extension
@@ -42,8 +42,8 @@ La skill `/caveman` économise **-79% tokens** sur les rapports d'agents. Le fro
 - [x] Ajouter `caveman: true` au frontmatter de `18-blackemperor` ✓ 2026-05-26
 - [x] Ajouter `caveman: true` au frontmatter de `50-tony` ✓ 2026-05-26
 - [x] Standardiser `extends: _shared/caveman-protocol.md` pour TOUS les agents avec `caveman: true` (sargeras, ed209, blackemperor, robocop) ✓ 2026-05-26
-- [ ] Vérifier que `_shared/caveman-protocol.md` existe et est à jour
-- [ ] Mettre à jour `base-rules.md` — documenter que `extends: _shared/caveman-protocol.md` est la forme canonique
+- [x] Vérifier que `_shared/caveman-protocol.md` existe et est à jour ✓ 2026-05-26 (19 lignes, règles actives + exceptions obligatoires — complet)
+- [x] Mettre à jour `base-rules.md` — documenter que `extends: _shared/caveman-protocol.md` est la forme canonique ✓ 2026-05-26 (§ Concision, callout « Forme canonique »)
 - [x] Régénérer registry.json après modifications frontmatter ✓ 2026-05-26
 
 ## Requirements
