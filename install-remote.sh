@@ -31,10 +31,8 @@ fi
 
 if [ -n "$VERSION" ]; then
   BRANCH="v${VERSION}"
-  EXTRACT_DIR="ulk-${VERSION}"
 else
   BRANCH="main"
-  EXTRACT_DIR="ulk-main"
 fi
 
 cleanup() { rm -rf "$TMP_DIR"; }
@@ -57,9 +55,11 @@ printf "  ${D}→${NC} Downloading from GitHub...\n"
 TARBALL="$TMP_DIR/ulk.tar.gz"
 curl -sfL "https://github.com/$REPO/archive/$BRANCH.tar.gz" -o "$TARBALL"
 tar xz -C "$TMP_DIR" -f "$TARBALL"
+# Auto-detect directory name — GitHub uses the repo display name (may differ in case from slug)
+EXTRACT_DIR=$(tar tzf "$TARBALL" 2>/dev/null | head -1 | cut -d/ -f1)
 SOURCE_DIR="$TMP_DIR/$EXTRACT_DIR"
 
-if [ ! -d "$SOURCE_DIR/commands" ]; then
+if [ ! -f "$SOURCE_DIR/install.sh" ]; then
   printf "  ✗ Failed to extract repository (ref: %s)\n" "$BRANCH" >&2
   exit 1
 fi
