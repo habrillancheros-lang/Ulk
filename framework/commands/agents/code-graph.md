@@ -1,7 +1,7 @@
 ---
 name: code-graph
 type: custom-command
-description: Navigate AST monorepo via Code Review Graph MCP — reduces tokens 8× for targeted audits (file, function, dependencies). Use for 'ast navigation' / 'find dependencies' / 'code-graph'. Prerequisite: --with-code-graph (Python 3.10+ + Tree-sitter indexed). Called by sargeras and ed209.
+description: "Navigate AST monorepo via Code Review Graph MCP — reduces tokens 8× for targeted audits (file, function, dependencies). Use for 'ast navigation' / 'find dependencies' / 'code-graph'. Prerequisite: --with-code-graph (Python 3.10+ + Tree-sitter indexed). Called by sargeras and ed209."
 tools: Read, Bash, Glob, Grep
 model: sonnet
 phase: review

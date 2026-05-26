@@ -10,7 +10,7 @@ agents:
   - ulk:steve
   - ulk:bill
   - ulk:agamotto
-invocation: "bundle mobile" or "mobile bundle"
+invocation: bundle mobile or mobile bundle
 ---
 
 # Bundle Mobile (ULK-025)

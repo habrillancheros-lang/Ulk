@@ -10,7 +10,7 @@ agents:
   - ulk:brique
   - ulk:frontend-qa
   - ulk:visual-auditor
-invocation: "bundle frontend" or "frontend bundle"
+invocation: bundle frontend or frontend bundle
 ---
 
 # Bundle Frontend (ULK-023)

@@ -4,12 +4,11 @@ description: Déploie automatiquement un projet sur Fly.io. Configure l'app, gè
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
 type: custom-command
-invocation: /ulk:deploy-fly
+invocation: /ulk:deploy:fly or "deploy fly" or "déployer sur fly"
 extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
 phase: ship
-invocation: /ulk:deploy:fly or "deploy fly" or "déployer sur fly"
 ---
 
 # Agent Deploy Fly.io

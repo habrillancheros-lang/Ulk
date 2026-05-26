@@ -10,7 +10,7 @@ agents:
   - ulk:robocop
   - ulk:vision
   - ulk:perf-auditor
-invocation: "bundle backend" or "backend bundle"
+invocation: bundle backend or backend bundle
 ---
 
 # Bundle Backend (ULK-024)

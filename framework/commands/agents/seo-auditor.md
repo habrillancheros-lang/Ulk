@@ -44,6 +44,10 @@ Analyser tous les aspects SEO et GEO d'un projet web, mesurer les métriques cl�
 
 > Protocole général : `agents/_shared/auditor-base.md`. COMMENCER à la Phase 2 (Audit Technique). Si `NE PAS modifier` : sauter Phase 8. Si `FOCUS PRE-RELEASE` : critères bloquants indexation uniquement (robots, HTTPS, meta critiques).
 
+## Skill ad-hoc complémentaire (Camille Roux 2026 v3)
+
+Pour les audits **one-shot URL** sans contexte projet local (devis, prospect, page isolée) : invoquer `/claude-seo <url>` (skill `~/.claude/skills/claude-seo/`, `--with-claude-seo-skill`). Plus pédagogique, recommandations actionnables pour non-spécialistes. Pour l'audit projet complet et scoré (rapport `docs/audits/audit-seo-*.md` + tâches P0/P1/P2), **rester sur cet agent**.
+
 ---
 
 ## Phase 1 : Reconnaissance
