@@ -25,10 +25,12 @@ done
 
 # Resolve version: explicit > latest release > fallback to main
 if [ -z "$VERSION" ]; then
-  # exec 0</dev/null guards bash's stdin (script pipe) against accidental consumption
-  # by subshell processes in the pipeline (head -1 timing issue with curl|bash).
-  VERSION="$(exec 0</dev/null; curl -sL "https://api.github.com/repos/$REPO/releases/latest" \
-    | grep -oE '"tag_name":\s*"v?[^"]*"' | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)"
+  # Download to file to avoid stdin pipe consumption in bash -s mode (bash 3.2 macOS).
+  # $() with head-based pipelines can corrupt bash's stdin read position when piped.
+  _RELS_JSON="$TMP_DIR/releases.json"
+  curl -sL "https://api.github.com/repos/$REPO/releases/latest" -o "$_RELS_JSON" 2>/dev/null || true
+  [ -f "$_RELS_JSON" ] && VERSION=$(grep -oE '"tag_name":\s*"v?[^"]*"' "$_RELS_JSON" \
+    | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)
 fi
 
 if [ -n "$VERSION" ]; then
@@ -58,7 +60,7 @@ TARBALL="$TMP_DIR/ulk.tar.gz"
 curl -sfL "https://github.com/$REPO/archive/$BRANCH.tar.gz" -o "$TARBALL"
 tar xz -C "$TMP_DIR" -f "$TARBALL"
 # Auto-detect directory name — GitHub uses the repo display name (may differ in case from slug)
-EXTRACT_DIR=$(exec 0</dev/null; tar tzf "$TARBALL" 2>/dev/null | head -1 | cut -d/ -f1)
+EXTRACT_DIR=$(tar tzf "$TARBALL" 2>/dev/null | head -1 | cut -d/ -f1)
 SOURCE_DIR="$TMP_DIR/$EXTRACT_DIR"
 
 if [ ! -f "$SOURCE_DIR/install.sh" ]; then
