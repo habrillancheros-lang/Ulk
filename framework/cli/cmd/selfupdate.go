@@ -55,7 +55,7 @@ func runSelfUpdate(cmd *cobra.Command, _ []string) error {
 		return fmt.Errorf("fetch release info: %w", err)
 	}
 
-	if release.TagName == version {
+	if strings.TrimPrefix(release.TagName, "v") == strings.TrimPrefix(version, "v") {
 		fmt.Printf("Already at %s — up to date.\n", version)
 		return nil
 	}
