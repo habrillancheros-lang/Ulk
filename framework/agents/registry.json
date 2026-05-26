@@ -1,8 +1,8 @@
 {
-  "generated": "2026-05-25",
+  "generated": "2026-05-26",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 93,
+  "count": 94,
   "agents": [
     {
       "name": "blackemperor",
@@ -42,7 +42,7 @@
       "category": "orchestrators",
       "model": "opus",
       "phase": "orchestrator",
-      "description": "Primary ulk entry point — orchestrates all 90 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.",
+      "description": "Primary ulk entry point — orchestrates all 94 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.",
       "tools": [
         "Task",
         "Read",
@@ -277,6 +277,40 @@
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": null
+    },
+    {
+      "name": "georges",
+      "file": "agents/docs/71-georges.md",
+      "category": "docs",
+      "model": "sonnet",
+      "phase": "build",
+      "description": "Record or produce screencasts and demo videos of a macOS desktop or web app — launch videos, social clips, landing-page demos, internal walkthroughs. Use for 'record a screencast' / 'demo video' / 'launch video' / 'georges'. macOS only. Not for mobile demos (sibling skill) / not for visual regression (visual-auditor 03).",
+      "tools": [
+        "Read",
+        "Write",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:georges or \"georges\" or \"record a screencast\" or \"demo video\" or \"launch video\" or \"screencast\" or \"record this app\" or \"make a demo\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": 10000,
+      "loads_skills": [
+        "desktop-recorder"
+      ],
+      "loads_mcps": [],
+      "loads_files": [
+        "docs/design.md"
+      ],
+      "mcp_cap_strategy": "none",
       "mcp_cap_threshold": null,
       "effort": null
     },
@@ -609,7 +643,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Navigate AST monorepo via Code Review Graph MCP — reduces tokens 8× for targeted audits (file, function, dependencies). Use for 'ast navigation' / 'find dependencies' / 'code-graph'. Prerequisite: --with-code-graph (Python 3.10+ + Tree-sitter indexed). Called by sargeras and ed209.",
+      "description": "\"Navigate AST monorepo via Code Review Graph MCP — reduces tokens 8× for targeted audits (file, function, dependencies). Use for 'ast navigation' / 'find dependencies' / 'code-graph'. Prerequisite: --with-code-graph (Python 3.10+ + Tree-sitter indexed). Called by sargeras and ed209.\"",
       "tools": [
         "Read",
         "Bash",
@@ -1097,7 +1131,7 @@
       "category": "session",
       "model": "sonnet",
       "phase": "review",
-      "description": "Audit Claude Code setup for token waste — MCP servers (~15-20K tokens each), CLAUDE.md size, oversized skills, settings gaps. Returns health score 0-100. Use for 'context audit' / 'token waste' / 'health check'.",
+      "description": "\"Audit Claude Code setup for token waste — MCP servers (~15-20K tokens each), CLAUDE.md size, oversized skills, settings gaps. Returns health score 0-100. Use for 'context audit' / 'token waste' / 'health check'. Délègue à /context-audit skill. Invoquer quand sessions trop courtes, Claude ignore des règles, ou usage limit.\"",
       "tools": [
         "Read",
         "Glob",
@@ -1422,7 +1456,7 @@
       "category": "mobile",
       "model": "opus",
       "phase": "build",
-      "description": "Generate compilable Kotlin / Compose or Flutter starter kit for Android phone / tablet / TV / Wear OS → Google Play. Reads docs/api/. Use for 'Android app' / 'Flutter starter' / 'fluke'. Prerequisite: happy (49).",
+      "description": "\"Generate compilable Kotlin / Compose or Flutter starter kit for Android phone / tablet / TV / Wear OS → Google Play. Reads docs/api/. Use for 'Android app' / 'Flutter starter' / 'fluke'. Prerequisite: happy (49).\"",
       "tools": [
         "Task",
         "Read",
@@ -1484,7 +1518,7 @@
       "category": "mobile",
       "model": "opus",
       "phase": "build",
-      "description": "Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS / tvOS / visionOS → App Store Connect. Reads docs/api/. Use for 'Apple app' / 'iOS starter kit' / 'swift'. Prerequisite: happy (49).",
+      "description": "\"Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS / tvOS / visionOS → App Store Connect. Reads docs/api/. Use for 'Apple app' / 'iOS starter kit' / 'swift'. Prerequisite: happy (49).\"",
       "tools": [
         "Task",
         "Read",

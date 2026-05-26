@@ -617,6 +617,18 @@ var All = []Installable{
 		msgOnly: true,
 		message: "Voir https://github.com/es617/claude-replay — typiquement npm install -g claude-replay puis claude-replay <session-id> > replay.html.",
 	},
+	&ExternalModule{
+		base: base{key: "desktop-recorder", flag: "--with-desktop-recorder-skill", label: "desktop-recorder (georges)", description: "screencasts macOS via deskagent (MobAI-App, MIT) — skill desktop-recorder + CLI natif ScreenCaptureKit/AXPress/OCR, pipeline explore→screenplay→record→export, agent georges (71)", category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Screencasts déterministes d'apps macOS/web via ScreenCaptureKit + AXPress + OCR. Screenplay.json versionnable.",
+				Unlocks: "Agent georges (71) — screencasts, démos, walkthroughs. Scénariste hors Apple Silicon.",
+				Without: "Aucun pipeline agent pour produire des vidéos de démo structurées ; georges reste en mode scénariste sans deskagent.",
+			}},
+		dep:             "npx",
+		runCmd:          []string{"sh", "-c", "npx skills add https://github.com/MobAI-App/desktop-recorder-skill --skill desktop-recorder -a claude-code -g -y; if [ \"$(uname -s)\" = \"Darwin\" ] && command -v brew >/dev/null 2>&1; then brew tap mobai-app/tap 2>/dev/null || true; brew install mobai-app/tap/deskagent 2>/dev/null && deskagent doctor 2>/dev/null || echo 'deskagent doctor : accordez les permissions Screen Recording + Accessibility dans Préférences Système, puis relancez deskagent doctor'; else echo 'deskagent : macOS 14+ Apple Silicon uniquement. Skill desktop-recorder installée — georges disponible en mode scénariste (screenplay.json sans enregistrement).'; fi"},
+		message:         "npx requis : brew install node. deskagent : macOS 14+ Apple Silicon — brew tap mobai-app/tap && brew install mobai-app/tap/deskagent && deskagent doctor. Voir https://github.com/MobAI-App/desktop-recorder-skill.",
+		skipIfInstalled: "deskagent",
+	},
 
 	// --- CLI bundles (install from cli-registry.json) ---
 	&BundleModule{

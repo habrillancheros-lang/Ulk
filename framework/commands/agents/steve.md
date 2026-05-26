@@ -1,8 +1,7 @@
 ---
 name: steve
 type: custom-command
-description: Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS / tvOS / visionOS → App Store Connect. Reads docs/api/. Use for 'Apple app' / 'iOS starter kit' / 'swift'. Prerequisite: happy (49).
-  Invocation : /ulk:steve or "steve" or "Apple" or "SwiftUI" or "iOS" or "App Store"
+description: "Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS / tvOS / visionOS → App Store Connect. Reads docs/api/. Use for 'Apple app' / 'iOS starter kit' / 'swift'. Prerequisite: happy (49)."
 tools: Task, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus
 effort: xhigh

@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-05-25
+date: 2026-05-26
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,14 +17,14 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**93 agents** — machine-readable: `agents/registry.json`
+**94 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:blackemperor` | **opus**·xhigh | 🎭orchestrator | Unified orchestrator with 5 modes - audit, legacy, release, review, ship |
-| `/ulk:bruce` | **opus**·xhigh | 🎭orchestrator | Primary ulk entry point — orchestrates all 90 agents for any project. Use for... |
+| `/ulk:bruce` | **opus**·xhigh | 🎭orchestrator | Primary ulk entry point — orchestrates all 94 agents for any project. Use for... |
 | `/ulk:lovecraft` | **opus**·xhigh | 🎭orchestrator | Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), dist... |
 | `/ulk:mathieu` | **opus**·xhigh | 🎭orchestrator | Senior product strategist — product audit, roadmap, LLM integration, business... |
 | `/ulk:project-decomposer` | sonnet | 📋plan | Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdo... |
@@ -36,6 +36,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 |-------|--------|-------|---------|
 | `/ulk:agamotto` | **opus**·xhigh | 🔍review | Extract design system from Figma / Pencil / Penpot files — generates docs/des... |
 | `/ulk:friday` | sonnet | 🚀ship | Generate LLM context (docs/context.md, 15K max) and organize /docs — frontmat... |
+| `/ulk:georges` | sonnet | 🔨build | Record or produce screencasts and demo videos of a macOS desktop or web app —... |
 | `/ulk:marketing-maestro` | sonnet | 🚀ship | Orchestrateur marketing pour sites vitrines - audite, optimise et améliore la... |
 | `/ulk:obsidian-vault` | sonnet | 🚀ship | Transform /docs into a complete Obsidian vault — structure, frontmatter, wiki... |
 | `/ulk:shuri` | sonnet | 💡define, 📋plan | Generate or update project documentation — spec.md, todo.md Kanban, CLAUDE.md... |
@@ -51,7 +52,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité + greffe de modules entre projets. mode=audit (défa... |
 | `/ulk:astride` | sonnet | 💡define | Audit organizational dynamics and human factors — reads code for bus factor, ... |
 | `/ulk:claude-md-optimizer [split|audit|optimize]` | sonnet | 🔍review | Audite et optimise le CLAUDE.md d'un projet. Trois modes — audit (scoring A-F... |
-| `/ulk:code-graph` | sonnet | 🔍review | Navigate AST monorepo via Code Review Graph MCP — reduces tokens 8× for targe... |
+| `/ulk:code-graph` | sonnet | 🔍review | "Navigate AST monorepo via Code Review Graph MCP — reduces tokens 8× for targ... |
 | `/ulk:cutkiller` | sonnet | 🔍review | Audit cloud spend (Vercel / Neon / GitHub Actions) — identifies waste, calcul... |
 | `/ulk:ed209` | **opus**·xhigh | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |
 | `/ulk:feedback-loop` | sonnet | 🔍review | Detect recurring failure patterns across sessions — reverted commits, robocop... |
@@ -72,7 +73,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:2b3` | sonnet | 🚀ship | Use for session checkpoints — typecheck, lint, tests, doc update, security sc... |
-| `/ulk:context-audit` | sonnet | 🔍review | Audit Claude Code setup for token waste — MCP servers (~15-20K tokens each), ... |
+| `/ulk:context-audit` | sonnet | 🔍review | "Audit Claude Code setup for token waste — MCP servers (~15-20K tokens each),... |
 | `/ulk:doc-reset` | sonnet | 🔍review | Audit and repair project documentation — checks spec/backlog existence and fo... |
 | `/ulk:gandalf` | haiku·low | 🔍review | Monitor context usage and enforce session hygiene — warns at 50% / blocks at ... |
 | `/ulk:godspeed` | haiku·low | 🔍review | Diagnostic sub-agent — scans project, detects stack, classifies state (NEW/PL... |
@@ -88,9 +89,9 @@ Prompt: "Read [agent.file] then follow its instructions.
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:fluke` | **opus**·xhigh | 🔨build | Generate compilable Kotlin / Compose or Flutter starter kit for Android phone... |
+| `/ulk:fluke` | **opus**·xhigh | 🔨build | "Generate compilable Kotlin / Compose or Flutter starter kit for Android phon... |
 | `/ulk:happy` | **opus**·xhigh | 🔨build | Design complete REST / GraphQL API — OpenAPI 3.1, schemas, auth, push (APNs/F... |
-| `/ulk:steve` | **opus**·xhigh | 🔨build | Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS /... |
+| `/ulk:steve` | **opus**·xhigh | 🔨build | "Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS ... |
 
 ## Sync & Integrations
 

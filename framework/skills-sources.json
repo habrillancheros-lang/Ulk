@@ -187,5 +187,13 @@
     "type": "registry",
     "description": "Programme referral/affiliation — mécanique, incentives, tracking. Hint : marketing-maestro (36).",
     "license": "MIT"
+  },
+  {
+    "slug": "desktop-recorder",
+    "repo": "MobAI-App/desktop-recorder-skill",
+    "skill": "desktop-recorder",
+    "type": "registry",
+    "description": "Screencasts macOS — enregistre/produit des vidéos de démo d'apps desktop ou web via le CLI natif deskagent (ScreenCaptureKit + AXPress + Vision OCR). Pipeline explore→screenplay→dry-run→record→export. macOS 14+ Apple Silicon. Utilisée par georges (71).",
+    "license": "MIT"
   }
 ]

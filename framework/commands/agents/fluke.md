@@ -1,8 +1,7 @@
 ---
 name: fluke
 type: custom-command
-description: Generate compilable Kotlin / Compose or Flutter starter kit for Android phone / tablet / TV / Wear OS → Google Play. Reads docs/api/. Use for 'Android app' / 'Flutter starter' / 'fluke'. Prerequisite: happy (49).
-  Invocation : /ulk:fluke or "fluke" or "Android" or "Flutter" or "Kotlin" or "Google Play"
+description: "Generate compilable Kotlin / Compose or Flutter starter kit for Android phone / tablet / TV / Wear OS → Google Play. Reads docs/api/. Use for 'Android app' / 'Flutter starter' / 'fluke'. Prerequisite: happy (49)."
 tools: Task, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus
 effort: xhigh

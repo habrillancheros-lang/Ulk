@@ -3075,6 +3075,30 @@
         "pd service list",
         "pd oncall show"
       ]
+    },
+    {
+      "id": "deskagent",
+      "name": "deskagent (Desktop Recorder)",
+      "command": "deskagent",
+      "check": "deskagent --version",
+      "install": {
+        "macos": "brew install mobai-app/tap/deskagent && deskagent doctor",
+        "note": "macOS 14+ Apple Silicon uniquement. CLI natif (ScreenCaptureKit + AXPress + Vision OCR) qui enregistre des screencasts déterministes d'apps desktop/web. Requiert les grants Screen Recording + Accessibility (vérifiés par `deskagent doctor`). Couple avec la skill desktop-recorder (framework/skills-sources.json). Pipeline : explore → screenplay → dry-run → record → edit → export. Source : https://github.com/MobAI-App/desktop-recorder-skill (MIT)."
+      },
+      "replaces_mcp": null,
+      "required_by": [
+        "georges"
+      ],
+      "priority": "optional",
+      "category": "media",
+      "examples": [
+        "deskagent doctor",
+        "deskagent list --json",
+        "deskagent inspect --window $ID",
+        "deskagent assert --window $ID --label 'Settings'",
+        "deskagent record demo.raw.mp4",
+        "deskagent control demo.screenplay.json --background"
+      ]
     }
   ]
 }

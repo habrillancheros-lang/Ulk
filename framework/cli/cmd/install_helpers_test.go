@@ -105,6 +105,7 @@ func registeredCmd() *cobra.Command {
 		"with-token-efficient-skill", "with-best-practice-skill", "with-claude-seo-skill",
 		"with-claude-health-skill", "with-understand-anything-skill", "with-jeffallan-skills",
 		"with-claude-hud", "with-claude-subconscious", "with-codeburn", "with-claudoscope", "with-claude-replay",
+		"with-desktop-recorder-skill",
 		"dry-run", "no-tui", "fast", "explain", "wizard", "audit-only",
 	} {
 		f.Bool(name, false, "")

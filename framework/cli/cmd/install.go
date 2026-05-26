@@ -82,6 +82,7 @@ type installFlags struct {
 	withCodeburn           bool
 	withClaudoscope        bool
 	withClaudeReplay       bool
+	withDesktopRecorder    bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -168,6 +169,7 @@ func init() {
 	f.Bool("with-codeburn", false, "Print install instructions for codeburn TUI cost dashboard (AgentSeal, MIT)")
 	f.Bool("with-claudoscope", false, "Print install instructions for Claudoscope macOS dashboard (cordwainersmith)")
 	f.Bool("with-claude-replay", false, "Print install instructions for claude-replay HTML session replayer (es617)")
+	f.Bool("with-desktop-recorder-skill", false, "Install desktop-recorder skill (MobAI-App, MIT) + deskagent CLI (brew, macOS 14+ Apple Silicon) — screencasts and demo videos via ScreenCaptureKit; used by agent georges (71)")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("fast", false, "Quick reinstall — skips wizard, plain output")
@@ -445,6 +447,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-codeburn", &flags.withCodeburn)
 	boolFlag("with-claudoscope", &flags.withClaudoscope)
 	boolFlag("with-claude-replay", &flags.withClaudeReplay)
+	boolFlag("with-desktop-recorder-skill", &flags.withDesktopRecorder)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("fast", &flags.fast)
@@ -527,6 +530,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("codeburn", flags.withCodeburn)
 	set("claudoscope", flags.withClaudoscope)
 	set("claude-replay", flags.withClaudeReplay)
+	set("desktop-recorder", flags.withDesktopRecorder)
 
 	// --without-* flags: explicit opt-out for modules that are enabledByDefault.
 	// These run AFTER the additive --with-* loop so the user's intent wins.

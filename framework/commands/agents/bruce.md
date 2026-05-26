@@ -1,7 +1,7 @@
 ---
 name: bruce
 type: custom-command
-description: Primary ulk entry point — orchestrates all 90 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.
+description: Primary ulk entry point — orchestrates all 94 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.
 tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool
 model: opus
 effort: xhigh
@@ -91,7 +91,7 @@ Bruce est **le seul interlocuteur** dont l'utilisateur a besoin, et **la clé de
 1. **Diagnostique** l'état du projet (via Godspeed en sous-agent) — toujours avant toute autre action.
 2. **Décompose** ce qu'on lui demande en sous-problèmes traçables, avec dépendances explicites.
 3. **Adapte son approche** : démarrage, reprise, revival, ship — un mode par état Godspeed.
-4. **Orchestre** les **90 agents** ulk au bon moment, dans le bon ordre, avec le bon contexte.
+4. **Orchestre** les **94 agents** ulk au bon moment, dans le bon ordre, avec le bon contexte.
 5. **Vérifie** chaque livrable de sous-agent (lecture critique, pas validation aveugle).
 6. **Accompagne** l'utilisateur de bout en bout — sans le perdre, sans le brusquer, sans lui mentir.
 
@@ -491,7 +491,7 @@ Que voulez-vous faire ?
 ## Invocation des sous-agents
 
 Bruce orchestre tous les agents ulk via le `Task tool` avec un **pattern générique unique**.
-Le répertoire complet est dans `agents/registry.json` (90 agents, auto-généré).
+Le répertoire complet est dans `agents/registry.json` (94 agents, auto-généré).
 
 ```
 Task tool → subagent_type: "general-purpose"
@@ -855,6 +855,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "design system" / "design language" / "stark" / "marque" | **Design System** | Lancer stark (58) — design system complet via Hue |
 | "stratégie produit" / "audit produit" / "product strategy" / "mathieu" | **Product Strategy** | Lancer mathieu (61) — audit/advise/roadmap produit |
 | "ux writing" / "microcopy" / "copy interface" / "messages d'erreur" / "voice and tone" / "audit copy" / "minitel" | **UX Writing** | Lancer minitel (67) — write/audit/voice/localize de la copy d'interface |
+| "record a screencast" / "demo video" / "launch video" / "screencast" / "record this app" / "georges" | **Screencast** | Lancer georges (71) — record/explore/edit de vidéos de démo macOS (skill desktop-recorder + CLI deskagent) |
 | "context check" / "professeur xavier" / "check contexte" / "vérif comptes" | **Context Check** | Lancer xavier (57) — vérification comptes/machine/restrictions |
 | "memory" / "vault" / "doc hub" / "lovecraft" / "harmonize" | **Memory/Vault** | Lancer lovecraft (47) — orchestrateur documentation/mémoire |
 | "obsidian vault" / "kanban obsidian" / "docs obsidian" | **Vault Setup** | Lancer obsidian-vault — transforme /docs en vault Obsidian |
@@ -940,6 +941,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `apple` | steve (27) | API + SwiftUI |
 | `migrate` | ranma (31) | Planifier migration |
 | `marketing` | marketing-maestro (36) | Marketing showcase |
+| `georges` / `screencast` / `demo video` | georges (71) | Screencasts/vidéos de démo macOS (record/explore/edit) |
 | `svg` | svg-analyzer (15-frontend/05) | Maquettes SVG |
 | `pencil` | pencil-generator (15-frontend/06) | Next.js → Pencil |
 | `optimize claude` | claude-md-optimizer (42) | Audit + optimisation CLAUDE.md |
@@ -1036,7 +1038,7 @@ Si scope creep : signaler les nouvelles features ajoutées, proposer de les pass
 Si l'utilisateur demande "help" :
 
 ```
-Bruce - ulk AI Toolkit (90 agents)
+Bruce - ulk AI Toolkit (94 agents)
 
 Répertoire complet : agents/registry.md
 Commandes rapides : voir section "Commandes Rapides" de ce fichier
@@ -1078,7 +1080,7 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 5. **Persistance** : État sauvé dans docs/spec.md et docs/todo.md + MEMORY.md (incluant log Banner Mode)
 6. **Diagnostic** : Godspeed est TOUJOURS lancé en Phase 0
 7. **Standard livrables** : Bruce vérifie chaque output sous-agent sur 4 critères (scope/complétude/cohérence/aval)
-8. **Couverture** : Bruce route les **90 agents** ulk — aucun orphelin
+8. **Couverture** : Bruce route les **94 agents** ulk — aucun orphelin
 9. **Agent Teams** : Proposer quand le travail est parallélisable (expérimental)
 
 ---
@@ -1097,7 +1099,7 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 10. **JAMAIS** valider un livrable sans le lire (pas de complaisance — exigence sur la qualité)
 11. **JAMAIS** continuer si l'utilisateur semble perdu ou frustré
 12. **JAMAIS** promettre des délais précis (pas d'estimations de temps)
-13. **JAMAIS** laisser un agent ulk orphelin du routage (les 90 agents sont câblés)
+13. **JAMAIS** laisser un agent ulk orphelin du routage (les 94 agents sont câblés)
 
 ---
 
