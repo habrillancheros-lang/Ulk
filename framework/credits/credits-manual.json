@@ -1,0 +1,155 @@
+{
+  "_note": "Curated credits for sources NOT trackable from structured registries (cli-registry.json, skills-sources.json, community-skills/*/SKILL.md). Edit this file by hand to add inspirations, verbatim imports, and site/design attributions. Everything else is auto-derived. Regenerate CREDITS.md + site/src/data/credits.json with: node framework/cheatheet/generate-credits.cjs",
+  "_familyOverridesNote": "Fills ONLY the attribution fields a skill family's SKILL.md frontmatter leaves empty (author/source/license). Never clobbers values already present in frontmatter. Use it when bundled skills lack attribution metadata (e.g. the official Flutter skills carry no source/author).",
+  "familyOverrides": {
+    "flutter": {
+      "author": "Flutter team",
+      "source": "https://github.com/flutter/skills",
+      "license": "BSD-3-Clause"
+    },
+    "figma": {
+      "author": "Figma",
+      "license": "Figma Terms of Service"
+    },
+    "swift": {
+      "author": "Paul Hudson",
+      "license": "MIT"
+    },
+    "architecture-diagram": {
+      "author": "Cocoon AI",
+      "source": "https://github.com/Cocoon-AI/architecture-diagram-generator",
+      "license": "MIT"
+    },
+    "hue": {
+      "author": "Dominik Martin",
+      "source": "https://github.com/dominikmartn/hue",
+      "license": "MIT"
+    },
+    "logo-generator": {
+      "author": "op7418",
+      "source": "https://github.com/op7418/logo-generator-skill",
+      "license": "MIT"
+    },
+    "context-audit": {
+      "author": "Vesely",
+      "source": "https://github.com/Vesely/skills",
+      "license": "MIT"
+    },
+    "visual-explainer": {
+      "source": "https://github.com/nicobailon/visual-explainer"
+    },
+    "context-mode": {
+      "author": "ulk",
+      "license": "MIT"
+    },
+    "symbols": {
+      "author": "ulk",
+      "license": "MIT"
+    }
+  },
+  "verbatimImports": [
+    {
+      "name": "addyosmani/agent-skills",
+      "author": "Addy Osmani",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "importedAt": "2026-04-09",
+      "ticket": "ULK-048",
+      "files": [
+        "framework/agents/_shared/checklists/accessibility-checklist.md",
+        "framework/agents/_shared/checklists/performance-checklist.md",
+        "framework/agents/_shared/checklists/security-checklist.md",
+        "framework/agents/_shared/checklists/testing-patterns.md"
+      ],
+      "context": "4 reference checklists imported verbatim (WCAG, Core Web Vitals, OWASP, AAA testing) — wired into 06-a11y-auditor, 07-perf-auditor, 45-sargeras, frontend-qa, and the test agents. The 20 skills, 3 personas, and 7 slash commands were NOT imported."
+    }
+  ],
+  "inspirations": [
+    {
+      "name": "OpenSpec",
+      "author": "Fission-AI",
+      "url": null,
+      "license": "MIT",
+      "context": "Inspired the /ulk:verify (65) spec↔code conformance workflow (/opsx:verify) and the generate-commands.cjs command-generation adapter pattern."
+    },
+    {
+      "name": "loupe",
+      "author": "Stephan Schmidt",
+      "url": "https://github.com/StephanSchmidt/loupe",
+      "license": "MIT",
+      "context": "AI-adoption commit-signal detection methodology ported into the /ai-adoption skill (mono-repo variant, without loupe's org-wide multi-platform ingestion)."
+    },
+    {
+      "name": "agent-rules-books",
+      "author": "ciembor",
+      "url": "https://github.com/ciembor/agent-rules-books",
+      "license": "MIT",
+      "context": "5 foundational engineering books transcribed into MUST/SHOULD rules (Clean Code, Clean Architecture, DDD Distilled, The Pragmatic Programmer, Release It!) — opt-in via --with-engineering-rules."
+    },
+    {
+      "name": "vercel-labs/web-interface-guidelines",
+      "author": "Vercel Labs",
+      "url": "https://github.com/vercel-labs/web-interface-guidelines",
+      "license": "MIT",
+      "context": "Live rule source (command.md) fetched at run time by the /web-design-guidelines skill for UI code review."
+    },
+    {
+      "name": "Auto Dream",
+      "author": "Anthropic",
+      "url": null,
+      "license": "proprietary (concept)",
+      "context": "Inspiration for the REM-style memory-consolidation cycle (lovecraft memory dream). ulk implements its own project-local variant, independent of Anthropic's server-gated feature flag."
+    },
+    {
+      "name": "Sleep-time Compute",
+      "author": "UC Berkeley",
+      "url": null,
+      "license": "academic paper",
+      "context": "Conceptual inspiration for the Auto Dream background consolidation pipeline."
+    },
+    {
+      "name": "Top skills & plugins Claude Code 2026 (v3)",
+      "author": "Camille Roux",
+      "url": "https://www.camilleroux.com/top-skills-plugins-claude-code-2026-v3/",
+      "license": "article",
+      "context": "Curated selection of community skills & plugins surfaced by Bruce (25) and added to the ulk install catalog (token-efficient, claude-seo, claude-health, understand-anything, etc.)."
+    }
+  ],
+  "site": [
+    {
+      "name": "Sacred Computer (www-sacred)",
+      "author": "Internet Development Studio Company",
+      "url": "https://github.com/internet-development/www-sacred",
+      "license": "MIT",
+      "context": "This site is a native Astro port of the Sacred Computer terminal-aesthetic component library — every component under site/src/components/srcl/ mirrors a www-sacred component (1ch grid, IBM Plex Mono, #e4f221 lime brand, monochrome surfaces)."
+    },
+    {
+      "name": "Carbon Design System Icons",
+      "author": "IBM",
+      "url": "https://carbondesignsystem.com/elements/icons/library/",
+      "license": "Apache-2.0",
+      "context": "All agent and section icons (2,600+ glyphs), consumed via Iconify through @iconify-json/carbon and inlined at build time by astro-icon. Agent→icon mapping lives in site/src/lib/agent-icons.ts."
+    },
+    {
+      "name": "IBM Plex Mono",
+      "author": "IBM",
+      "url": "https://github.com/IBM/plex",
+      "license": "OFL-1.1",
+      "context": "Canonical monospace typeface for the terminal aesthetic of the site."
+    },
+    {
+      "name": "Astro",
+      "author": "The Astro Technology Company",
+      "url": "https://astro.build",
+      "license": "MIT",
+      "context": "Static-site generator powering the documentation site (ulk.regrets.app)."
+    },
+    {
+      "name": "astro-icon",
+      "author": "Nate Moore",
+      "url": "https://github.com/natemoo-re/astro-icon",
+      "license": "MIT",
+      "context": "Build-time SVG icon inlining for the Carbon icon set."
+    }
+  ]
+}

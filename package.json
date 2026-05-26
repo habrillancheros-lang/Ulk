@@ -16,6 +16,8 @@
     "clean": "npm run clean --workspaces --if-present",
     "dev:site": "npm run dev -w @ulk/site",
     "status-board": "npm run start -w @ulk/status-board --",
+    "gen:credits": "node framework/cheatheet/generate-credits.cjs",
+    "gen:credits:check": "node framework/cheatheet/generate-credits.cjs --check",
     "lint": "biome check framework/packages framework/cheatheet"
   },
   "devDependencies": {

@@ -20,6 +20,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 node framework/cheatheet/generate-registry.cjs     # Regenerate framework/agents/registry.json + registry.md
 node framework/cheatheet/generate-commands.cjs     # Regenerate commands/ from agents/ (auto-run by install.sh)
+node framework/cheatheet/generate-credits.cjs      # Regenerate CREDITS.md + site/src/data/credits.json (sources: cli-registry.json, skills-sources.json, community-skills SKILL.md, framework/credits/credits-manual.json, CHANGELOG.md)
 ./install.sh                              # Install agents (compile + run ulk install)
 ./install.sh --with-vps --with-teams     # With VPS + Agent Teams
 ./uninstall.sh                            # Remove installation
