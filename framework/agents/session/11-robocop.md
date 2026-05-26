@@ -150,7 +150,13 @@ Avant toute analyse, vérifier l'état de `docs/todo.md` :
    - Si format kanban et tâche trouvée : la tâche sera déplacée dans `## In Progress`
      (marquer `[~]` au lieu de `[ ]` au début du fix)
 
-4. Continuer avec Phase 1.
+4. **Détection LLM local (sonde unique — voir `_shared/local-llm-protocol.md`)** :
+   ```bash
+   APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+   OLLAMA=$(ollama list 2>/dev/null | grep -q "gemma3:1b" && echo "yes" || echo "no")
+   ```
+
+5. Continuer avec Phase 1.
 
 ### Phase 1: Error Analysis
 
@@ -160,6 +166,20 @@ Avant toute analyse, vérifier l'état de `docs/todo.md` :
    - Extract file paths, line numbers, function names
    - Identify error type (syntax, runtime, type, test, etc.)
    - Extract relevant stack trace portions
+
+   **Classification rapide via apfel (0 token Claude)** — sur le texte de l'erreur (< 4000 chars) :
+   ```bash
+   ERROR_TEXT="<100 premières lignes de l'erreur>"
+   if [ "$APFEL" = "yes" ] && [ "${#ERROR_TEXT}" -lt 4000 ]; then
+     ERROR_TYPE=$(echo "$ERROR_TEXT" | apfel -q \
+       "Classify this error as exactly one of: Build, TypeCheck, Test, Lint, Runtime, Dependency, Config. Reply with one word only." 2>/dev/null)
+     echo "Error type: ${ERROR_TYPE:-Unknown}"
+   elif [ "$OLLAMA" = "yes" ] && [ "${#ERROR_TEXT}" -lt 4000 ]; then
+     ERROR_TYPE=$(echo "$ERROR_TEXT" | ollama run gemma3:1b \
+       "Classify this error: Build, TypeCheck, Test, Lint, Runtime, Dependency, or Config. One word." 2>/dev/null)
+     echo "Error type: ${ERROR_TYPE:-Unknown}"
+   fi
+   ```
 
 2. **Read targeted files:**
    - Read files mentioned in error (±20 lines context)
@@ -202,6 +222,15 @@ gh issue view #N --json title,body,labels,comments
    - High: Breaks feature
    - Medium: Degrades UX
    - Low: Minor issue
+
+   **Classification sévérité via apfel (si ERROR_TYPE déjà extrait)** :
+   ```bash
+   if [ "$APFEL" = "yes" ] && [ "${#ERROR_TEXT}" -lt 4000 ]; then
+     SEVERITY=$(echo "$ERROR_TEXT" | apfel -q \
+       "Rate the severity of this error as exactly one of: Critical (core broken), High (feature broken), Medium (UX degraded), Low (minor). Reply with one word only." 2>/dev/null)
+     echo "Severity: ${SEVERITY:-Unknown}"
+   fi
+   ```
 
 ### Phase 3: Fix Implementation
 

@@ -69,6 +69,9 @@ fi
 | **Classification TODO/FIXME** (Bug/TechDebt/Feature) | **apfel > ollama** | sargeras (45) Phase 2 |
 | **Synthèse npm audit JSON** (critical:N high:N) | **apfel > ollama** | ed209 (52) Phase 2 Axe 5 |
 | **Triage TP/FP finding sécurité** | **apfel > ollama** | ed209 (52) Phase 3 |
+| **Classification type d'erreur** (Build/Test/Lint/Runtime…) | **apfel > ollama** | robocop (11) Phase 1 |
+| **Classification sévérité erreur** (Critical/High/Medium/Low) | **apfel > ollama** | robocop (11) Phase 2 |
+| **Classification exigences par type** (FUNC/TECH/UX/TEST/DOC) | **apfel > ollama** | blackemperor (18) Mode REVIEW Phase 1 |
 
 ## Contraintes
 

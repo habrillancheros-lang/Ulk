@@ -1,7 +1,7 @@
 ---
 title: "feat(agents): standardiser le pattern apfel dans l'écosystème ulk"
 type: feat
-status: todo
+status: in_progress
 priority: P1
 created: 2026-05-26
 source: audit token-optimizers 2026-05-26 — analyse intégration apfel
@@ -45,12 +45,12 @@ fi
 
 ## Tasks
 
-- [ ] Documenter le **pattern standard apfel** dans `_shared/local-llm-protocol.md` (sonde unique + double guard + fallback cascade)
+- [x] Documenter le **pattern standard apfel** dans `_shared/local-llm-protocol.md` (sonde unique + double guard + fallback cascade) ✓ 2026-05-26
 - [ ] Ajouter `loads_skills: apfel` au frontmatter des agents qui l'utilisent (context manifest)
-- [ ] Implémenter le pattern dans `45-sargeras` (résumé par axe)
-- [ ] Implémenter le pattern dans `52-ed209` (classif sévérité)
-- [ ] Implémenter le pattern dans `11-robocop` (type d'erreur)
-- [ ] Implémenter le pattern dans `18-blackemperor` (routing decision)
+- [x] Implémenter le pattern dans `45-sargeras` (classif TODO/FIXME Phase 2) ✓ 2026-05-26
+- [x] Implémenter le pattern dans `52-ed209` (synthèse npm audit Phase 2 Axe 5 + triage TP/FP Phase 3) ✓ 2026-05-26
+- [x] Implémenter le pattern dans `11-robocop` (type d'erreur Phase 1 + sévérité Phase 2) ✓ 2026-05-26
+- [x] Implémenter le pattern dans `18-blackemperor` (sonde Phase 0 + classif exigences Mode REVIEW Phase 1) ✓ 2026-05-26
 - [ ] Ajouter la sonde apfel dans `_shared/base-rules.md` (section outils token) comme best practice
 - [ ] Mettre à jour le tableau token-optimizers-protocol.md avec les agents qui utilisent apfel
 

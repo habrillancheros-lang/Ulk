@@ -1,7 +1,7 @@
 ---
 title: "feat(agents): étendre caveman:true aux agents verbose + pattern extends"
 type: feat
-status: todo
+status: in_progress
 priority: P1
 created: 2026-05-26
 source: audit token-optimizers 2026-05-26 — SUGGESTION #3 + stratégie extension
@@ -35,16 +35,16 @@ La skill `/caveman` économise **-79% tokens** sur les rapports d'agents. Le fro
 
 ## Tasks
 
-- [ ] Ajouter `caveman: true` + `extends: _shared/caveman-protocol.md` au frontmatter de `45-sargeras`
-- [ ] Ajouter `caveman: true` + `extends: _shared/caveman-protocol.md` au frontmatter de `52-ed209`
-- [ ] Ajouter `caveman: true` au frontmatter de `04-task-runner`
-- [ ] Ajouter `caveman: true` au frontmatter de `11-robocop`
-- [ ] Ajouter `caveman: true` au frontmatter de `18-blackemperor`
-- [ ] Ajouter `caveman: true` au frontmatter de `50-tony`
-- [ ] Standardiser `extends: _shared/caveman-protocol.md` pour TOUS les agents avec `caveman: true` (pas seulement gandalf)
+- [x] Ajouter `caveman: true` + `extends: _shared/caveman-protocol.md` au frontmatter de `45-sargeras` ✓ 2026-05-26
+- [x] Ajouter `caveman: true` + `extends: _shared/caveman-protocol.md` au frontmatter de `52-ed209` ✓ 2026-05-26
+- [x] Ajouter `caveman: true` au frontmatter de `04-task-runner` ✓ 2026-05-26
+- [x] Ajouter `caveman: true` au frontmatter de `11-robocop` ✓ 2026-05-26
+- [x] Ajouter `caveman: true` au frontmatter de `18-blackemperor` ✓ 2026-05-26
+- [x] Ajouter `caveman: true` au frontmatter de `50-tony` ✓ 2026-05-26
+- [x] Standardiser `extends: _shared/caveman-protocol.md` pour TOUS les agents avec `caveman: true` (sargeras, ed209, blackemperor, robocop) ✓ 2026-05-26
 - [ ] Vérifier que `_shared/caveman-protocol.md` existe et est à jour
 - [ ] Mettre à jour `base-rules.md` — documenter que `extends: _shared/caveman-protocol.md` est la forme canonique
-- [ ] Régénérer registry.json après modifications frontmatter
+- [x] Régénérer registry.json après modifications frontmatter ✓ 2026-05-26
 
 ## Requirements
 

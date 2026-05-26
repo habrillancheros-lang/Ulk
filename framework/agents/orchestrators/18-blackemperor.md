@@ -84,7 +84,13 @@ Avant de lancer tout workflow, quel que soit le mode :
    | **review** | Sera créé si score < 100% | Source possible (noter format legacy dans rapport) | Source principale + mise à jour post-review |
    | **ship** | Sera mis à jour par todo-generator en Phase 2 | Convertir via kanban-converter avant Phase 2 | Lire + mettre à jour en Phase 2 |
 
-4. **Si format legacy ET mode nécessitant création/mise à jour** (audit, legacy, ship) :
+4. **Détection LLM local (sonde unique — voir `_shared/local-llm-protocol.md`)** :
+   ```bash
+   APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+   OLLAMA=$(ollama list 2>/dev/null | grep -q "gemma3:1b" && echo "yes" || echo "no")
+   ```
+
+5. **Si format legacy ET mode nécessitant création/mise à jour** (audit, legacy, ship) :
    ```
    ⚠️  docs/todo.md est au format legacy.
    Pour garantir la compatibilité Obsidian Kanban, je vais le convertir d'abord.
@@ -214,6 +220,21 @@ Quelle est la référence pour cette review ?
    - Lire la source (spec, issue, prompt)
    - Découper en exigences atomiques numérotées (`REQ-001`, `REQ-002`, ...)
    - Classifier chaque exigence : fonctionnelle, technique, UX, test, doc
+
+   **Classification automatique via apfel (si $APFEL = "yes")** — sur le texte de chaque exigence (< 4000 chars) :
+   ```bash
+   for req_text in "${REQUIREMENTS[@]}"; do
+     if [ "$APFEL" = "yes" ] && [ "${#req_text}" -lt 4000 ]; then
+       REQ_TYPE=$(echo "$req_text" | apfel -q \
+         "Classify this requirement as exactly one of: FUNC, TECH, UX, TEST, DOC. Reply with one word only." 2>/dev/null)
+       echo "  → ${REQ_TYPE:-FUNC}"
+     elif [ "$OLLAMA" = "yes" ] && [ "${#req_text}" -lt 4000 ]; then
+       REQ_TYPE=$(echo "$req_text" | ollama run gemma3:1b \
+         "Classify: FUNC, TECH, UX, TEST, or DOC. One word." 2>/dev/null)
+       echo "  → ${REQ_TYPE:-FUNC}"
+     fi
+   done
+   ```
    - Présenter la liste à l'utilisateur pour validation
 
 2. **Phase 2 (PARALLEL)** : Analyse de complétude par exigence
