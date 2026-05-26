@@ -1182,8 +1182,11 @@
       },
       "replaces_mcp": null,
       "required_by": [
-        "2b3",
-        "godspeed"
+        "00-godspeed",
+        "01-shuri",
+        "04-task-runner",
+        "08-2b3",
+        "54-ci-guard"
       ],
       "priority": "optional",
       "category": "llm-local",
@@ -1191,7 +1194,8 @@
         "apfel -f file.md \"extract YAML frontmatter as JSON\"",
         "apfel -q -f file.ts \"list TODO and FIXME with line numbers\"",
         "apfel -q \"commit message for: $(git diff --stat)\"",
-        "apfel -f doc.md \"summarize in 3 bullets\""
+        "apfel -f doc.md \"summarize in 3 bullets\"",
+        "apfel 'Classify: bug|feature|docs'"
       ]
     },
     {
@@ -2382,46 +2386,6 @@
         "ollama run gemma3:1b 'Summarize this text: ...'",
         "ollama list",
         "ollama serve   # démarrer le serveur API local"
-      ]
-    },
-    {
-      "id": "apfel",
-      "name": "apfel (Apple Silicon local LLM)",
-      "command": "apfel",
-      "check": "apfel --version",
-      "install": {
-        "macos": "brew install Arthur-Ficial/tap/apfel",
-        "note": "LLM local Apple Silicon (macOS 26+). Délègue les micro-tâches (classification, TODO/secrets, commit message) sans coût API. Source : Arthur-Ficial/tap (MIT). Activation ulk : ./install.sh --with-ai-clis. Voir local-llm-protocol.md."
-      },
-      "required_by": [
-        "--with-ai-clis"
-      ],
-      "priority": "optional",
-      "category": "ai",
-      "examples": [
-        "apfel 'Is this a TODO comment? // FIXME: broken'",
-        "apfel 'Generate a commit message for: added user auth'",
-        "apfel --model fast 'Classify: bug|feature|docs'"
-      ]
-    },
-    {
-      "id": "vllm-mlx",
-      "name": "vLLM-MLX (Apple Silicon inference server)",
-      "command": "vllm-mlx",
-      "check": "vllm-mlx --version",
-      "install": {
-        "macos": "pip install vllm-mlx",
-        "note": "Serveur d'inférence MLX pour Apple Silicon. Endpoints OpenAI + Anthropic (/v1/messages) — permet de faire tourner Claude Code sur un modèle MLX local. Source : https://github.com/waybarrios/vllm-mlx (Apache-2.0). Activation ulk : ./install.sh --with-vllm-mlx. Voir _shared/vllm-mlx-protocol.md."
-      },
-      "required_by": [
-        "--with-vllm-mlx"
-      ],
-      "priority": "optional",
-      "category": "ai",
-      "examples": [
-        "vllm-mlx serve mlx-community/Qwen2.5-Coder-3B-Instruct-4bit",
-        "vllm-mlx serve mlx-community/GLM-4.7-Flash-4bit --warm-prompts",
-        "ANTHROPIC_BASE_URL=http://127.0.0.1:8000 ANTHROPIC_AUTH_TOKEN=dummy claude --model mlx-community/GLM-4.7-Flash-4bit"
       ]
     },
     {

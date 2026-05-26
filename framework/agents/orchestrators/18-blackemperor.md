@@ -5,6 +5,7 @@ description: Unified orchestrator with 5 modes - audit, legacy, release, review,
 tools: Task, Read, Write, Bash, AskUserQuestionTool
 model: opus
 effort: xhigh
+caveman: true
 phase: orchestrator
 invocation: /ulk:blackemperor or "audit-complet" or "legacy-revival" or "pre-release" or "review" or "ship"
 extends:
@@ -14,6 +15,7 @@ extends:
   - _shared/agent-teams.md
   - _shared/obsidian-doc-protocol.md
   - _shared/context-manifest-protocol.md
+  - _shared/caveman-protocol.md
 context_budget: 20000
 loads_files: docs/07-spec/spec.md, docs/todo.md, CLAUDE.md
 mcp_cap_strategy: summarize

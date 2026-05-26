@@ -5,6 +5,7 @@ description: Fix all error types — runtime / compilation / tests / linting / C
 tools: View, Read, Grep, Glob, Bash, Write, Edit, MultiEdit, AskUserQuestionTool, Task
 model: opus
 effort: xhigh
+caveman: true
 phase: review
 isolation: worktree
 invocation: /ulk:robocop or "robocop"
@@ -13,6 +14,7 @@ extends:
   - _shared/cli-tools-protocol.md
   - _shared/worktree-protocol.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/caveman-protocol.md
 ---
 
 # Robocop - Error Hunter & Fixer

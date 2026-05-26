@@ -8,6 +8,7 @@ description: |
 tools: Read, Grep, Glob, Bash, Write, Task, AskUserQuestionTool
 model: opus
 effort: xhigh
+caveman: true
 phase: review
 isolation: worktree
 invocation: /ulk:sargeras or "sargeras" or "audit omniscient" or "etat des lieux"
@@ -18,6 +19,7 @@ extends:
   - _shared/worktree-protocol.md
   - _shared/context-manifest-protocol.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/caveman-protocol.md
 managed-agents:
   model: claude-sonnet-4-6
   environment: ulk-audit
