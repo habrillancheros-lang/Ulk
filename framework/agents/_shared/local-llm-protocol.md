@@ -66,6 +66,9 @@ fi
 | **Commit message** | **ollama > apfel** | 2b3 (08) Phase 5 · task-runner (04) |
 | **Classification erreur CI** | **apfel > ollama** | ci-guard (54) Phase 3.1 |
 | **Extraction tags/effort spec** | **apfel > ollama** | shuri (01) CARD.md faru |
+| **Classification TODO/FIXME** (Bug/TechDebt/Feature) | **apfel > ollama** | sargeras (45) Phase 2 |
+| **Synthèse npm audit JSON** (critical:N high:N) | **apfel > ollama** | ed209 (52) Phase 2 Axe 5 |
+| **Triage TP/FP finding sécurité** | **apfel > ollama** | ed209 (52) Phase 3 |
 
 ## Contraintes
 
