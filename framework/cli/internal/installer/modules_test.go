@@ -54,7 +54,7 @@ func TestDefaultModules(t *testing.T) {
 		}
 	}
 	// modules disabled by default
-	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "caveman-shrink", "tech-debt-audit", "ai-adoption", "logo-generator", "web-design-guidelines", "ehmo-web-platform", "visual-explainer", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "kami", "code-graph", "session-defaults", "cloud-clis", "database-clis", "security-clis", "notif-clis", "container-clis", "monitoring-clis", "ai-clis", "doc-clis", "data-clis", "design-clis", "devops-clis", "mobile-clis", "vllm-mlx", "token-efficient", "best-practice", "claude-seo", "claude-health", "understand-anything", "jeffallan-skills", "claude-hud", "claude-subconscious", "codeburn", "claudoscope", "claude-replay"} {
+	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "caveman-shrink", "tech-debt-audit", "ai-adoption", "logo-generator", "web-design-guidelines", "ehmo-web-platform", "visual-explainer", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "kami", "code-graph", "session-defaults", "cloud-clis", "database-clis", "security-clis", "notif-clis", "container-clis", "monitoring-clis", "ai-clis", "doc-clis", "data-clis", "design-clis", "devops-clis", "mobile-clis", "token-efficient", "best-practice", "claude-seo", "claude-health", "understand-anything", "jeffallan-skills", "claude-hud", "claude-subconscious", "codeburn", "claudoscope", "claude-replay"} {
 		if defaults[key] {
 			t.Errorf("%s should be disabled by default", key)
 		}

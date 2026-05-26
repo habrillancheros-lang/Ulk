@@ -2,8 +2,6 @@
 
 > Deux options de LLM local pour déléguer les micro-tâches mécaniques.
 > Toutes deux optionnelles — fallback Claude si absentes.
->
-> **Tier serveur long-running** (opt-in, Apple Silicon, multimodal + Anthropic-compat) : voir `vllm-mlx-protocol.md`. N'écrase pas le routage one-shot ci-dessous — tier complémentaire pour vision, embeddings, batching, sessions Claude Code 100% locales.
 
 ## Détection (une fois par agent, avant toute phase)
 

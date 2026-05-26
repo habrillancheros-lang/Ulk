@@ -70,7 +70,6 @@ type installFlags struct {
 	withCurlMD             bool
 	withMiniBrowser        bool
 	withSessionDefaults    bool
-	withVLLMMLX            bool
 	withTokenEfficient     bool
 	withBestPractice       bool
 	withClaudeSEO          bool
@@ -157,7 +156,6 @@ func init() {
 	f.Bool("with-mobile-clis", false, "Install mobile CLIs (fastlane, expo, eas-cli…)")
 	f.Bool("with-curl-md", false, "Install curl.md CLI (URL → Markdown for agents — enabled by default)")
 	f.Bool("with-mini-browser", false, "Install mb (mini-browser) CLI — primary browser tool for agents (enabled by default)")
-	f.Bool("with-vllm-mlx", false, "Install vllm-mlx (Apache-2.0) — local inference server on Apple Silicon, Anthropic-compatible /v1/messages endpoint (opt-in, see vllm-mlx-protocol.md)")
 	f.Bool("with-token-efficient-skill", false, "Install token-efficient CLAUDE.md drop-in skill (drona23, MIT) — cuts Claude output tokens by ~63%")
 	f.Bool("with-best-practice-skill", false, "Install Claude Code best-practice reference skill (shanraisshan)")
 	f.Bool("with-claude-seo-skill", false, "Install /claude-seo universal SEO + GEO skill (AgriciDaniel, MIT)")
@@ -435,7 +433,6 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-curl-md", &flags.withCurlMD)
 	boolFlag("with-mini-browser", &flags.withMiniBrowser)
 	boolFlag("with-session-defaults", &flags.withSessionDefaults)
-	boolFlag("with-vllm-mlx", &flags.withVLLMMLX)
 	boolFlag("with-token-efficient-skill", &flags.withTokenEfficient)
 	boolFlag("with-best-practice-skill", &flags.withBestPractice)
 	boolFlag("with-claude-seo-skill", &flags.withClaudeSEO)
@@ -518,7 +515,6 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("curl-md", flags.withCurlMD)
 	set("mini-browser", flags.withMiniBrowser)
 	set("session-defaults", flags.withSessionDefaults)
-	set("vllm-mlx", flags.withVLLMMLX)
 	set("token-efficient", flags.withTokenEfficient)
 	set("best-practice", flags.withBestPractice)
 	set("claude-seo", flags.withClaudeSEO)

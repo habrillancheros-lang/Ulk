@@ -523,18 +523,6 @@ var All = []Installable{
 		skipIfInstalled: "obscura",
 	},
 	&ExternalModule{
-		base: base{key: "vllm-mlx", flag: "--with-vllm-mlx", label: "vllm-mlx", description: "serveur d'inférence local Apple Silicon (waybarrios/vllm-mlx, Apache-2.0) — endpoint /v1/messages Anthropic-compat, multimodal, opt-in", experimental: true, category: "tools",
-			pedagogy: Pedagogy{
-				Why:     "Serveur MLX avec endpoint /v1/messages Anthropic-compat : Claude Code peut tourner sur un modèle local.",
-				Unlocks: "Sessions Claude Code 100% locales, embeddings RAG, vision multimodale Apple Silicon.",
-				Without: "Pas de serveur batché local ; ollama couvre seulement le one-shot CLI.",
-			}},
-		dep:             "pip3",
-		runCmd:          []string{"sh", "-c", "if command -v vllm-mlx >/dev/null 2>&1; then echo \"vllm-mlx déjà présent : $(vllm-mlx --version 2>/dev/null || echo installed)\"; exit 0; fi; pip3 install vllm-mlx"},
-		message:         "pip3 requis : brew install python3. Démarrer un serveur : vllm-mlx serve mlx-community/GLM-4.7-Flash-4bit (port 8000). Apple Silicon uniquement (M1+), modèle ≤ 3B-4bit sur RAM < 36 Go. Voir _shared/vllm-mlx-protocol.md.",
-		skipIfInstalled: "vllm-mlx",
-	},
-	&ExternalModule{
 		base: base{key: "faru", flag: "--with-faru", label: "faru", description: "kanban git-natif agent-first (fluado/faru, MIT) — mode par défaut ulk depuis 2026-05-18, une spec = un dossier = un CARD.md (opt-out : --without-faru)", enabledByDefault: true, category: "tools",
 			pedagogy: Pedagogy{
 				Why:     "Kanban git-natif agent-first : une spec = un dossier = un CARD.md, mode documentaire par défaut d'ulk.",

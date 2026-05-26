@@ -101,7 +101,7 @@ func registeredCmd() *cobra.Command {
 		"with-cloud-clis", "with-database-clis", "with-security-clis", "with-notif-clis",
 		"with-container-clis", "with-monitoring-clis", "with-ai-clis", "with-doc-clis",
 		"with-data-clis", "with-design-clis", "with-devops-clis", "with-mobile-clis",
-		"with-mini-browser", "with-session-defaults", "with-vllm-mlx",
+		"with-mini-browser", "with-session-defaults",
 		"with-token-efficient-skill", "with-best-practice-skill", "with-claude-seo-skill",
 		"with-claude-health-skill", "with-understand-anything-skill", "with-jeffallan-skills",
 		"with-claude-hud", "with-claude-subconscious", "with-codeburn", "with-claudoscope", "with-claude-replay",
