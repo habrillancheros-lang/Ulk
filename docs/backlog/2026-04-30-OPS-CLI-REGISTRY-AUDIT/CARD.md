@@ -23,7 +23,7 @@ Les tickets ULK-235 à ULK-240 couvrent l'intégration de plusieurs CLIs optionn
 | ULK-236 | Database | `neonctl`, `psql`, `sqlite3` |
 | ULK-237 | Sécurité | `gh secret`, `1password-cli` |
 | ULK-238 | Notifications | `resend`, `ntfy` |
-| ULK-239 | Monitoring | `rtk`, `pagerduty` |
+| ULK-239 | Monitoring | `rtk` |
 | ULK-240 | Documentation | `pandoc`, `defuddle` |
 
 ## Critères d'acceptation
