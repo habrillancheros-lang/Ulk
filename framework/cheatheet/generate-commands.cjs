@@ -166,7 +166,8 @@ function runTarget(adapter) {
 			if (!content) continue;
 			// Preserve subdirectory structure (e.g., frontend/checklists/)
 			const rel = path.relative(src, file);
-			const subdir = path.dirname(rel) === "." ? cat : path.join(cat, path.dirname(rel));
+			const subdir =
+				path.dirname(rel) === "." ? cat : path.join(cat, path.dirname(rel));
 			const destPath = path.join(
 				ROOT,
 				adapter.getFilePath(content, { kind: "mirror", destSubdir: subdir }),
@@ -260,5 +261,7 @@ for (const adapter of adapters) {
 if (DRY_RUN) {
 	console.log("\n  dry-run complete — no files written\n");
 } else {
-	console.log(`\n  ✓ regenerated — ${writes} files written (${cleared} dirs cleared)\n`);
+	console.log(
+		`\n  ✓ regenerated — ${writes} files written (${cleared} dirs cleared)\n`,
+	);
 }
