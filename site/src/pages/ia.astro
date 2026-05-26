@@ -244,6 +244,53 @@ ollama list | grep gemma3`}</code></pre>
 
   <Divider />
 
+  {/* ── Multi-LLM v6 ─────────────────────────────────── */}
+  <section class="u-container-wide ia-section">
+    <h2 class="u-label">Multi-LLM (v6) — Codex CLI · Gemini CLI · Mistral Vibe</h2>
+    <p class="u-muted ia-intro">
+      Depuis v6, ulk est portable vers trois CLI IA alternatives via <code>ulk export</code>.
+      Six agents couvrent le cycle complet sur chaque plateforme.
+    </p>
+
+    <div class="ia-multilm">
+      <article class="ia-lm-card">
+        <header>
+          <span class="ia-lm-badge">Codex CLI</span>
+          <Badge tone="muted">OpenAI · gpt-4o / o3</Badge>
+        </header>
+        <p>Contexte via <code>AGENTS.md</code> (93 agents, 17 KB, limite 32 KiB).</p>
+        <pre class="ia-code"><code>ulk export --target codex</code></pre>
+        <p class="u-muted">Limite : pas de Task tool natif (sous-agents). Worktree non supporté.</p>
+      </article>
+
+      <article class="ia-lm-card">
+        <header>
+          <span class="ia-lm-badge">Gemini CLI</span>
+          <Badge tone="muted">Google · gemini-2.5-pro / flash</Badge>
+        </header>
+        <p>Contexte <code>GEMINI.md</code> + 6 sous-agents dans <code>.gemini/agents/</code>.</p>
+        <pre class="ia-code"><code>ulk export --target gemini</code></pre>
+        <p class="u-muted">Sous-agents parallèles supportés. MCP supportés. <code>ask_user()</code> remplace <code>AskUserQuestion</code>.</p>
+      </article>
+
+      <article class="ia-lm-card">
+        <header>
+          <span class="ia-lm-badge">Mistral Vibe</span>
+          <Badge tone="muted">Mistral · medium-3-5 / small-3-1</Badge>
+        </header>
+        <p>6 configs TOML dans <code>.vibe/agents/</code> (remote agents cloud Mistral).</p>
+        <pre class="ia-code"><code>ulk export --target mistral</code></pre>
+        <p class="u-muted">Agents portés : bruce · godspeed · sargeras · 2b3 · task-runner · verify.</p>
+      </article>
+    </div>
+
+    <p class="u-muted" style="margin-top: var(--uz-space-md);">
+      Protocole complet : <code>framework/agents/_shared/multi-provider-protocol.md</code>
+    </p>
+  </section>
+
+  <Divider />
+
   {/* ── Bénéfices ─────────────────────────────────────── */}
   <section class="u-container-wide ia-section">
     <h2 class="u-label">Pourquoi cette stratégie hybride ?</h2>
@@ -288,6 +335,57 @@ ollama list | grep gemma3`}</code></pre>
   .ia-intro {
     max-width: 720px;
     margin-bottom: var(--uz-space-lg);
+  }
+
+  /* ── Multi-LLM grid ────────────────────────────────── */
+  .ia-multilm {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--uz-border);
+    border-top: 2px solid var(--uz-accent);
+    margin-top: var(--uz-space-md);
+  }
+
+  .ia-lm-card {
+    padding: var(--uz-space-lg);
+    border-right: 1px solid var(--uz-border);
+  }
+
+  .ia-lm-card:last-child {
+    border-right: none;
+  }
+
+  .ia-lm-card header {
+    display: flex;
+    align-items: center;
+    gap: var(--uz-space-sm);
+    margin-bottom: var(--uz-space-md);
+  }
+
+  .ia-lm-badge {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-body);
+    font-weight: 600;
+  }
+
+  .ia-lm-card p {
+    font-size: var(--uz-body-sm);
+    line-height: 1.6;
+    color: var(--uz-text-2);
+  }
+
+  @media (max-width: 900px) {
+    .ia-multilm {
+      grid-template-columns: 1fr;
+    }
+    .ia-lm-card {
+      border-right: none;
+      border-bottom: 1px solid var(--uz-border);
+    }
+    .ia-lm-card:last-child {
+      border-bottom: none;
+    }
   }
 
   /* ── Layers (Claude / apfel / ollama) ─────────────── */

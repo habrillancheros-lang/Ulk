@@ -52,6 +52,8 @@ const pipeline = [
     icon: 'carbon:checkmark-outline',
     desc: 'Validate correctness',
     agents: [
+      { label: 'Verify',   note: 'spec ↔ code' },
+      { label: 'Harper',   note: 'adversarial review' },
       { label: 'Visual',   note: 'screenshot diff' },
       { label: 'CI Guard', note: 'CI auto-fix' },
     ],
@@ -137,7 +139,7 @@ const useCases = [
           <Button theme="primary" href="/install">Install →</Button>
           <Button theme="secondary" href="https://github.com/izo/ulk">GitHub</Button>
         </div>
-        <p class="hz-hero-platform">Claude Code 2.1+ · macOS · Linux · Windows</p>
+        <p class="hz-hero-platform">Claude Code 2.1+ · macOS · Linux · Windows · Codex CLI · Gemini CLI · Mistral Vibe</p>
       </div>
     </div>
   </section>

@@ -27,7 +27,7 @@ import Badge from '~/components/srcl/Badge.astro';
       </p>
       <div class="u-cluster">
         <Badge tone="success">MIT</Badge>
-        <Badge tone="brand">v5.2.0</Badge>
+        <Badge tone="brand">v6.0.1</Badge>
         <Badge tone="muted">macOS · Linux · WSL</Badge>
       </div>
     </header>
@@ -62,9 +62,16 @@ cd ulk`}</CodeBlock>
 ./install.sh --with-logo-generator-skill     # + logo generator (Gemini API)
 ./install.sh --with-caveman-skill            # + caveman-compress (CLAUDE.md, -46% tokens)
 ./install.sh --with-caveman-output-skill     # + caveman output mode (-79% tokens agent reports)
-./install.sh --with-session-defaults         # + /session-defaults — token economy env vars (CLAUDE_CODE_DISABLE_1M_CONTEXT + CLAUDE_AUTOCOMPACT_PCT_OVERRIDE)
+./install.sh --with-session-defaults         # + /session-defaults — token economy env vars
 ./install.sh --with-web-design-skill         # + /web-design-guidelines (vercel-labs, MIT — UI a11y/focus/semantics)
 ./install.sh --with-kami-skill               # + kami (pro docs: One-Pager, Letter, Slides…)
+./install.sh --with-visual-explainer-skill   # + /visual-explainer — terminal → HTML (Mermaid, diff-review, slides, project-recap)
+./install.sh --with-ai-adoption-skill        # + /ai-adoption — AI authorship metric from git signals (0 tokens)
+./install.sh --with-ehmo-web-skill           # + web-platform-guidelines (WCAG 2.2, 70+ rules)
+# Camille Roux 2026 v3 (opt-in)
+./install.sh --with-token-efficient-skill    # + CLAUDE.md drop-in -63% output tokens
+./install.sh --with-claude-seo-skill         # + SEO + GEO universal audit (AgriciDaniel)
+./install.sh --with-claude-health-skill      # + Claude Code config audit 6 layers (tw93)
 ./install.sh --without-obsidian-skills       # opt-out 5 kepano skills (bundled by default)
 ./install.sh --without-update-check          # opt-out daily update check (Bruce Phase 0.6, on by default)
 
@@ -107,22 +114,24 @@ cd ulk`}</CodeBlock>
       <CodeBlock language="bash">brew install Arthur-Ficial/tap/apfel</CodeBlock>
     </Card>
 
-    <Card title="2b. CLI GO (v5+)">
+    <Card title="2b. CLI GO (v6)">
       <p>
         From v5, ulk ships as a single Go binary (<code>ulk</code>) that
-        progressively replaces <code>install.sh</code>. The shell script
-        stays as a thin wrapper for backwards compatibility.
+        progressively replaces <code>install.sh</code>. V6 adds multi-LLM export
+        and a live dashboard.
       </p>
       <CodeBlock language="bash">{`ulk install [--with-*]    # install — interactive TUI wizard on first run
 ulk update [--check]      # diff checksums + auto-rollback on error
 ulk uninstall [--module]  # remove one module, or --all
 ulk status                # modules ✓/○ + version
 ulk verify                # paths + prereqs + local LLMs
-ulk check                 # detected CLIs + installed skills`}</CodeBlock>
+ulk check                 # detected CLIs + installed skills
+ulk clean [--dry-run]     # remove orphaned agents / skills
+ulk dashboard [--serve]   # TUI dashboard — CLIs, Skills, Agents, updates`}</CodeBlock>
       <p class="u-muted">
-        State lives in <code>~/.ulk/state.json</code> (atomic write). 14 opt-in
-        modules; backup &amp; rollback are automatic. The TUI wizard
-        (bubbletea + lipgloss) lets you pick modules at first install.
+        State lives in <code>~/.ulk/state.json</code> (atomic write). 72 typed
+        modules; backup &amp; rollback are automatic. The Mole-style TUI launcher
+        (Bubble Tea + Catppuccin) opens on bare <code>ulk</code>.
       </p>
       <p class="u-muted">
         Architecture &amp; flow:
@@ -131,8 +140,45 @@ ulk check                 # detected CLIs + installed skills`}</CodeBlock>
       <p class="u-muted"><strong>Build locally:</strong></p>
       <CodeBlock language="bash">{`cd framework/cli
 make build        # → ./bin/ulk
-make test         # 75+ unit tests
+make test         # 275+ unit tests
 make release-dry  # simulate goreleaser release`}</CodeBlock>
+    </Card>
+
+    <Card title="2c. MULTI-LLM EXPORT (v6)">
+      <p>
+        ulk v6 runs on three AI CLI alternatives in addition to Claude Code.
+        Generate the context files once; commit them for your whole team.
+      </p>
+      <CodeBlock language="bash">{`ulk export --target codex    # → AGENTS.md (OpenAI Codex CLI + Mistral Vibe)
+ulk export --target gemini   # → GEMINI.md + .gemini/agents/ (6 sub-agents)
+ulk export --target mistral  # → .vibe/agents/ (6 TOML configs)
+ulk export --target all      # → all platforms at once
+ulk export --target all --dry-run  # preview without writing`}</CodeBlock>
+      <p class="u-muted">
+        Ported agents (bruce · godspeed · sargeras · 2b3 · task-runner · verify)
+        cover the full dev cycle on Codex, Gemini, and Mistral Vibe.
+        Model mapping: <code>opus → o3 / gemini-2.5-pro / mistral-medium-3-5</code>.
+      </p>
+      <p class="u-muted">
+        Protocol: <code>framework/agents/_shared/multi-provider-protocol.md</code>
+      </p>
+    </Card>
+
+    <Card title="2d. MANAGED AGENTS (Anthropic beta)">
+      <p>
+        Cloud Claude Code sessions — no local machine needed. Five agents ported
+        to run server-side via the Anthropic Managed Agents beta.
+      </p>
+      <CodeBlock language="bash">{`./install.sh --with-managed-agents   # activate + generate YAML configs
+ulk ma sargeras "Audit the repo — 10 axes"
+ulk ma ed209 "OWASP security scan framework/agents/"
+ulk ma 2b3 "End-of-session checkpoint"
+ulk ma ci-guard "Fix failing CI on branch feat/x"`}</CodeBlock>
+      <p class="u-muted">
+        Agents: <strong>ed209</strong> · <strong>sargeras</strong> · <strong>2b3</strong> · <strong>ci-guard</strong> · <strong>lovecraft-memory-capture</strong>.
+        IDs stored in <code>.ulk/managed-agents/ids.json</code>.
+        Protocol: <code>framework/agents/_shared/managed-agents-protocol.md</code>
+      </p>
     </Card>
 
     <Card title="3. VERIFY">

@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-5.2.0-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-6.0.1-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -40,6 +40,14 @@ Ou depuis le dépôt cloné :
 ./install.sh --with-session-defaults         # + /session-defaults — env vars token economy (CLAUDE_CODE_DISABLE_1M_CONTEXT + CLAUDE_AUTOCOMPACT_PCT_OVERRIDE)
 ./install.sh --with-web-design-skill         # + /web-design-guidelines (vercel-labs, MIT — review UI a11y/focus/semantics)
 ./install.sh --with-kami-skill               # + kami (documents pro IA — One-Pager, Letter, Slides…)
+./install.sh --with-visual-explainer-skill   # + /visual-explainer — sortie terminal → HTML (Mermaid, diff-review, slides, project-recap)
+./install.sh --with-ai-adoption-skill        # + /ai-adoption — part de code IA détectée depuis git (méthodo loupe, 0 token)
+./install.sh --with-ehmo-web-skill           # + web-platform-guidelines (WCAG 2.2 + MDN, 70+ règles)
+# Sélection Camille Roux 2026 v3 (opt-in)
+./install.sh --with-token-efficient-skill    # + drop-in CLAUDE.md -63% tokens output (drona23)
+./install.sh --with-claude-seo-skill         # + audit SEO + GEO universel (AgriciDaniel)
+./install.sh --with-claude-health-skill      # + audit config Claude Code 6 couches (tw93)
+./install.sh --with-understand-anything-skill # + knowledge graph interactif codebase (Lum1104)
 ./install.sh --without-obsidian-skills       # opt-out 5 skills kepano (bundlées par défaut)
 
 # Hooks et modes
@@ -78,26 +86,29 @@ brew install Arthur-Ficial/tap/apfel         # LLM local Apple Intelligence
 
 Mise à jour : `git pull && ./install.sh` — Désinstallation : `./install.sh --uninstall`
 
-## CLI Go (v5)
+## CLI Go (v6)
 
 Binaire Go unique distribué via Homebrew. `install.sh` reste un wrapper de compatibilité.
 
 ```bash
-ulk install [--with-*]        # TUI wizard au premier run — 43 modules typés
+ulk install [--with-*]        # TUI wizard au premier run — 72 modules typés
 ulk update [--check]          # diff SHA256 checksums, rollback auto sur erreur
 ulk rollback                  # restaure le backup précédent (~/.ulk/backups/)
 ulk status [--json]           # modules ✓/○ + version
 ulk verify                    # chemins + prérequis + LLM locaux
 ulk check [--impact] [--json] # CLIs + skills installés
 ulk doctor [--fix]            # diagnostic + auto-fix (state, schema, prérequis)
+ulk clean [--dry-run]         # supprimer les fichiers orphelins (agents/skills renommés)
 ulk migrate                   # migration state.json v0→v1
 ulk self-update [--check]     # mise à jour binaire avec vérification SHA256
 ulk install-deps              # installer les CLIs manquants (sélecteur interactif)
-ulk ma <agent> "<prompt>"     # Managed Agents — session cloud SSE
+ulk dashboard [--serve]       # TUI dashboard — CLIs, Skills, Agents, mises à jour
+ulk export --target all       # exporter le contexte ulk pour Codex CLI / Gemini CLI / Mistral Vibe
+ulk ma <agent> "<prompt>"     # Managed Agents Anthropic — session cloud SSE
 ulk completion bash|zsh|fish  # autocomplétion shell
 ```
 
-État persistant dans `~/.ulk/state.json` (écriture atomique, SchemaVersion 1). Backup/rollback automatique dans `~/.ulk/backups/`. 43 modules typés (Skill, Hook, Config, MCP, External, Bundle).
+État persistant dans `~/.ulk/state.json` (écriture atomique, SchemaVersion 1). Backup/rollback automatique dans `~/.ulk/backups/`. 72 modules typés (Skill, Hook, Config, MCP, External, Bundle, Rules).
 
 Présentation des écrans : **[docs/installateur-go-ecrans.md](docs/installateur-go-ecrans.md)**
 
@@ -169,6 +180,27 @@ Skills installées via le marketplace Claude Code intégré (pas via `install.sh
 - **`pomodoro`** (jakedahn) — timer + mémoire SQLite (sessions, analytics, patterns).
   Install : `/plugin marketplace add jakedahn/pomodoro`
 
+## Multi-LLM (v6) — Codex CLI · Gemini CLI · Mistral Vibe
+
+ulk est désormais portable vers trois CLI IA alternatives via `ulk export`. Les fichiers de contexte et sous-agents sont versionnés dans le repo.
+
+| Fichier | Plateforme | Contenu |
+|---------|-----------|---------|
+| `AGENTS.md` | OpenAI Codex CLI + Mistral Vibe | 93 agents groupés, 17 KB (limite 32 KiB Codex) |
+| `GEMINI.md` | Google Gemini CLI | Contexte + 6 sous-agents dans `.gemini/agents/` |
+| `.vibe/agents/` | Mistral Vibe | 6 configs TOML (mistral-medium-3-5 / small-3-1 / nemo) |
+| `.gemini/agents/` | Gemini CLI | 6 agents Markdown (bruce · godspeed · sargeras · 2b3 · task-runner · verify) |
+
+```bash
+ulk export --target codex    # → AGENTS.md
+ulk export --target gemini   # → GEMINI.md + .gemini/agents/
+ulk export --target mistral  # → .vibe/agents/
+ulk export --target all      # → tous les formats
+ulk export --target all --output /path/to/project  # → autre répertoire
+```
+
+Protocole : `framework/agents/_shared/multi-provider-protocol.md`
+
 ## Managed Agents (Anthropic beta)
 
 Sessions Claude Code cloud — pas besoin de machine locale. Activation : `./install.sh --with-managed-agents`.
@@ -220,20 +252,20 @@ ulk tire parti des features récentes de Claude Code :
 | `effort:` frontmatter | 2.1.111+ | Override le niveau d'effort par sous-agent (`xhigh` opus, `low` haiku) — protège la qualité même si la session est sur un effort plus bas |
 | `opusplan` model alias | 2.1.x | Opus en plan mode, Sonnet en exécution — **non recommandé pour ulk** (Bruce orchestre hors plan mode) |
 
-## Agents (88)
+## Agents (93)
 
 Liste complète par catégorie : **[framework/agents/registry.md](framework/agents/registry.md)**
 
 Catégories : `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` · `frontend/` · `analyze/` · `deploy/` · `test/` · `vps/`
 
-Derniers ajouts (56-65) : Killbill (cost killer + killswitch) · Xavier (vérif contexte) · Stark (designer en chef) · Alex (musitech) · Agathe (DA garante du goût) · Mathieu (Senior Product Strategist) · Frodo (audit générationnel) · Jean-Claude (support virtuel issues) · Benjamin (devil's advocate & DD lens) · **Verify (65)** (spec ↔ code conformance, câblé dans 2b3/bruce/task-runner).
+Derniers ajouts (56-70) : Killbill (cost killer + killswitch) · Xavier (vérif contexte) · Stark (designer en chef) · Alex (musitech) · Agathe (DA garante du goût) · Mathieu (Senior Product Strategist) · Frodo (audit générationnel) · Jean-Claude (support virtuel issues) · Benjamin (devil's advocate & DD lens) · **Verify (65)** (spec ↔ code conformance, câblé dans 2b3/bruce/task-runner) · **Harper (66)** (adversarial review — N reviewers en compétition, carrot + stick) · **Minitel (67)** (UX Writer — microcopy, voice & tone, modes write/audit/voice/localize) · **doc-reset (68)** (audit + réparation documentaire, mode `--fix`) · **feedback-loop (69)** (méta-analyse patterns d'échec inter-sessions via accountability.jsonl) · **skills-radar (70)** (veille community skills hebdomadaire).
 
 ### Distribution modèle & effort
 
 | Tier | Effort | # agents | Usage |
 |------|--------|----------|-------|
 | `opus` | `xhigh` | 20 | Orchestration multi-agents, audits exhaustifs, génération specs/archi (bruce, blackemperor, sargeras, ed209, tony…) |
-| `sonnet` | défaut (high) | 65 | Tâches focalisées, audits ciblés, automation (2b3, shuri, vision, verify, frontend/*…) |
+| `sonnet` | défaut (high) | 70 | Tâches focalisées, audits ciblés, automation (2b3, shuri, vision, verify, harper, minitel…) |
 | `haiku` | `low` | 3 | Diagnostic read-only, output structuré (godspeed, gandalf, tools-checker) |
 
 Détails complets : [`framework/agents/_shared/model-policy.md`](framework/agents/_shared/model-policy.md). Pour la session Claude Code, **rester sur `/model opus`** (Bruce orchestre — la qualité dépend d'opus en continu, pas seulement en plan mode). **Ne jamais setter** `CLAUDE_CODE_SUBAGENT_MODEL` (écraserait tous les `model:` frontmatter).
