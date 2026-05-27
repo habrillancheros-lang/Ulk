@@ -1,8 +1,17 @@
 #!/bin/sh
-# Biome lint — bloque le commit si le format est incorrect
-# Fix: node_modules/.bin/biome check --write framework/packages framework/cheatheet
+# pre-commit dispatcher — enchaîne tous les hooks de scripts/hooks/
+# Chaque hook est exécuté en séquence ; le premier qui échoue bloque le commit.
+
+HOOKS_DIR="$(git rev-parse --show-toplevel)/scripts/hooks"
+
+# --- 1. Biome lint ---
 if [ ! -f node_modules/.bin/biome ]; then
   echo "⚠️  Biome absent — lance npm install d'abord"
   exit 1
 fi
-node_modules/.bin/biome check framework/packages framework/cheatheet
+node_modules/.bin/biome check framework/packages framework/cheatheet || exit 1
+
+# --- 2. Hardcode check ---
+if [ -f "$HOOKS_DIR/hardcode-check.sh" ]; then
+  sh "$HOOKS_DIR/hardcode-check.sh" || exit 1
+fi
