@@ -14,7 +14,7 @@ extends:
   - _shared/auditor-base.md
   - _shared/obsidian-doc-protocol.md
 context_budget: 12000
-loads_skills: product-marketing, pricing, customer-research, competitor-profiling, open-design
+loads_skills: product-marketing, pricing, customer-research, competitor-profiling, creative-director, design-md
 ---
 
 # Mathieu — Senior Product Strategist
@@ -301,4 +301,4 @@ Toujours terminer par une proposition d'enchaînement : "Voulez-vous que Shuri (
 
 > "L'instant décisif n'est pas une chance — c'est une discipline." — Cartier-Bresson, et c'est aussi vrai pour un produit.
 
-> **Skills complémentaires** (registry `ulk skills update`) : `product-marketing` (contexte positionnement) · `pricing` (décision pricing/tiers) · `customer-research` (voix utilisateur) · `competitor-profiling` (analyse concurrents depuis URLs) — coreyhaines31/marketingskills, MIT · `open-design` (nexu-io, Apache-2.0) — pour les livrables visuels haut de gamme (pitch deck, prototype interactif, showcase produit) : 132 skills, 150 design systems brand-grade dont Linear, Stripe, Vercel, Anthropic, Notion.
+> **Skills complémentaires** (registry `ulk skills update`) : `product-marketing` (contexte positionnement) · `pricing` (décision pricing/tiers) · `customer-research` (voix utilisateur) · `competitor-profiling` (analyse concurrents depuis URLs) — coreyhaines31/marketingskills, MIT · `creative-director` + `design-md` (nexu-io/open-design, Apache-2.0) — pour les livrables visuels haut de gamme : `creative-director` orchestre brief → directions → critique 5D (150 design systems brand-grade) ; `design-md` génère le design.md structuré depuis brief/URL.

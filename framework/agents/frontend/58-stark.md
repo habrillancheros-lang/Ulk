@@ -27,7 +27,7 @@ permissions_scope:
   - "framework/community-skills/**"
 context_budget: 14000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: hue, figma-use, figma-create-design-system-rules, ux-movement-design, laws-of-ux-design, open-design
+loads_skills: hue, figma-use, figma-create-design-system-rules, ux-movement-design, laws-of-ux-design, creative-director, design-md
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 ---
@@ -315,7 +315,8 @@ Pour enrichir les décisions de palette, typographie et UX en cours de design :
 - **`ui-ux-pro-max-skill`** (72.8k stars) — 161 palettes industry-specific, 57 font pairings, 99 UX guidelines priorisées, 25 types de charts × 15 stacks. Actif automatiquement sur requêtes UI/UX si installé. Install : `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`. Spike : `docs/research/spike-uiux-pro-max-skill.md`.
 - **`ux-movement-design`** (rogertinch, MIT) — corpus UX Movement 319 articles d'Anthony Hobday (2020–2026). Pour chaque décision de composant (forms, tables, navigation, modals, color, hierarchy, mobile…), donne un *diagnostic du pattern violé → mécanisme cognitif/visuel → pattern de remplacement implémentable → tradeoff*. Install : `--with-ux-movement-skill`. Active automatiquement sur questions UI/UX précises.
 - **`laws-of-ux-design`** (rogertinch, MIT) — auditeur des 30 Laws of UX (Fitts, Hick, Jakob, Miller, Tesler, von Restorff…). À invoquer avant le handoff `design.md` → Brique pour valider que la direction respecte les lois clés (sélection de 8–12 lois pertinentes, severity high/medium/low + fix actionnable). Install : `--with-laws-of-ux-skill`.
-- **`open-design`** (nexu-io, Apache-2.0) — alternative open-source à Claude Design. 132 skills (prototype web/mobile/deck), 150 design systems brand-grade (Linear, Stripe, Vercel, Anthropic, Notion, Apple…), 5 directions visuelles déterministes, génération image/vidéo (gpt-image-2, Seedance, HyperFrames), export HTML/PDF/PPTX/MP4. À invoquer quand le brief demande un *prototype interactif complet* ou un *slide deck magistral* au-delà de ce que `/hue` + `design.md` produisent seuls. Install : `ulk skills update` (ou `npx skills add nexu-io/open-design`) — app daemon locale : `pnpm tools-dev`.
+- **`creative-director`** (nexu-io/open-design, Apache-2.0) — orchestration design brief → directions visuelles → prototype → critique 5D → artefact. 150 design systems brand-grade (Linear, Stripe, Vercel, Anthropic, Notion…), 5 directions visuelles déterministes (Editorial Monocle · Modern Minimal · Warm Soft · Tech Utility · Brutalist Experimental). À invoquer quand le brief demande une *direction créative complète* ou une *critique structurée* de la production. Install : `ulk skills update`.
+- **`design-md`** (nexu-io/open-design, Apache-2.0) — génère un `design.md` complet (tokens, palette, typographie, guidelines) depuis un brief, URL ou screenshots. Pipeline naturel **`/hue` → `design-md`** : Hue produit le design language, `design-md` le matérialise en artefact Markdown structuré pour les agents. Install : `ulk skills update`.
 
 ---
 
