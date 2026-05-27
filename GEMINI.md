@@ -93,6 +93,7 @@ gh pr list                      # GitHub CLI
 | `creative-director` | Stark, Agathe, Mathieu — direction créative brief → critique 5D (nexu-io/open-design, 150 design systems) |
 | `design-md` | Stark, Agathe, Mathieu — design.md structuré depuis brief/URL, pipeline `/hue` → `design-md` |
 | `android-design-guidelines` | Fluke (48) — Material Design 3 |
+| `gstack` | Steve (27) — browser headless QA + équipe virtuelle 23 spécialistes (garrytan/gstack, MIT, 103k★) |
 
 Install : `ulk skills update`
 

@@ -228,6 +228,7 @@ notesmd-cli               # Vault Obsidian sans app desktop
 | `creative-director` | stark (58), agathe (60), mathieu (61) | Direction créative brief → directions visuelles → critique 5D (nexu-io/open-design, 150 design systems) |
 | `design-md` | stark (58), agathe (60), mathieu (61) | Génère design.md structuré depuis brief/URL — pipeline `/hue` → `design-md` (nexu-io/open-design) |
 | `ux-writing` | minitel (67) | UX writing / microcopy standards |
+| `gstack` | steve (27) | Browser headless QA + équipe virtuelle 23 spécialistes (garrytan/gstack, MIT, 103k★) |
 
 ## Multi-LLM — Ce fichier est partagé entre Codex et Mistral Vibe
 
