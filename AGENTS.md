@@ -146,7 +146,7 @@ docs/
 
 | Agent | Modèle | Invocation | Rôle |
 |-------|--------|------------|------|
-| **steve** | opus | `ios kit` / `steve` | Starter kit Swift 6 / SwiftUI (iOS/macOS/watchOS/tvOS) |
+| **steve** | opus | `ios kit` / `steve` | Starter kit Swift 6 / SwiftUI (iOS/macOS/watchOS/tvOS) + Apple HIG skills ehmo (détection auto Phase 0) |
 | **fluke** | opus | `android kit` / `fluke` | Starter kit Kotlin/Compose ou Flutter Android |
 | **happy** | opus | `api design` / `happy` | Design API REST/GraphQL (OpenAPI 3.1) |
 
@@ -208,6 +208,7 @@ Agents dédiés à la gestion de serveurs VPS : `orchestrateur-vps`, `securite-v
 ulk install --audit-only  # Audit pré-install sans écrire
 ulk dashboard             # TUI dashboard (5 onglets)
 ulk export --target all   # Régénérer tous les fichiers multi-LLM
+ulk skills update         # Fetch/refresh skills registry (HIG, open-design, etc.)
 node framework/cheatheet/generate-registry.cjs  # Régénérer registry.json
 
 # CLIs externes requises (priority: CLI > MCP > fallback)
@@ -217,6 +218,15 @@ shot-scraper <url>        # Captures visuelles, PDF, a11y
 gh pr list                # GitHub CLI
 notesmd-cli               # Vault Obsidian sans app desktop
 ```
+
+### Skills registry notables (`ulk skills update`)
+
+| Skill | Agents | Rôle |
+|-------|--------|------|
+| `ios/ipados/macos/watchos/tvos-design-guidelines` | steve (27) | Apple HIG par plateforme (détection auto Phase 0) |
+| `android-design-guidelines` | fluke (48) | Material Design 3 / Jetpack Compose |
+| `open-design` | stark (58), agathe (60), mathieu (61) | Alternative open-source à Claude Design — 132 skills, 150 design systems brand-grade (Linear, Stripe, Vercel, Anthropic…), prototypes + slides + vidéo |
+| `ux-writing` | minitel (67) | UX writing / microcopy standards |
 
 ## Multi-LLM — Ce fichier est partagé entre Codex et Mistral Vibe
 

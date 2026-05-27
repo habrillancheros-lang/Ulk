@@ -71,6 +71,7 @@ Pour invoquer un sous-agent : `@bruce`, `@godspeed`, `@sargeras`, etc.
 ```bash
 ./install.sh                    # Installer les agents dans ~/.claude (Claude Code)
 ulk export --target gemini      # Régénérer GEMINI.md + .gemini/agents/
+ulk skills update               # Fetch/refresh skills registry (HIG, open-design…)
 node framework/cheatheet/generate-registry.cjs  # Régénérer registry.json
 curl.md <url>                   # URL → Markdown
 gh pr list                      # GitHub CLI
@@ -83,6 +84,16 @@ gh pr list                      # GitHub CLI
 | `opus` | claude-opus-4-7 | gemini-2.5-pro |
 | `sonnet` | claude-sonnet-4-6 | gemini-2.5-flash |
 | `haiku` | claude-haiku-4-5 | gemini-2.0-flash |
+
+## Skills registry notables
+
+| Skill | Usage |
+|-------|-------|
+| `ios/macos/watchos/tvos/ipados-design-guidelines` | Steve (27) — Apple HIG, détectées auto Phase 0 |
+| `open-design` | Stark, Agathe, Mathieu — 132 skills, 150 design systems (Linear, Stripe, Vercel, Anthropic…), prototypes + slides |
+| `android-design-guidelines` | Fluke (48) — Material Design 3 |
+
+Install : `ulk skills update`
 
 ## Mémoire inter-sessions
 

@@ -130,8 +130,14 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
-      "loads_skills": [],
+      "context_budget": 12000,
+      "loads_skills": [
+        "product-marketing",
+        "pricing",
+        "customer-research",
+        "competitor-profiling",
+        "open-design"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -502,7 +508,8 @@
         "figma-use",
         "logo-generator",
         "ux-movement-design",
-        "laws-of-ux-design"
+        "laws-of-ux-design",
+        "open-design"
       ],
       "loads_mcps": [],
       "loads_files": [
@@ -2352,7 +2359,8 @@
         "figma-use",
         "figma-create-design-system-rules",
         "ux-movement-design",
-        "laws-of-ux-design"
+        "laws-of-ux-design",
+        "open-design"
       ],
       "loads_mcps": [],
       "loads_files": [
