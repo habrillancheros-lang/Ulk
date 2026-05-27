@@ -71,7 +71,7 @@ Pour invoquer un sous-agent : `@bruce`, `@godspeed`, `@sargeras`, etc.
 ```bash
 ./install.sh                    # Installer les agents dans ~/.claude (Claude Code)
 ulk export --target gemini      # Régénérer GEMINI.md + .gemini/agents/
-ulk skills update               # Fetch/refresh skills registry (HIG, open-design…)
+ulk skills update               # Fetch/refresh skills registry (HIG, creative-director, design-md…)
 node framework/cheatheet/generate-registry.cjs  # Régénérer registry.json
 curl.md <url>                   # URL → Markdown
 gh pr list                      # GitHub CLI
@@ -90,7 +90,8 @@ gh pr list                      # GitHub CLI
 | Skill | Usage |
 |-------|-------|
 | `ios/macos/watchos/tvos/ipados-design-guidelines` | Steve (27) — Apple HIG, détectées auto Phase 0 |
-| `open-design` | Stark, Agathe, Mathieu — 132 skills, 150 design systems (Linear, Stripe, Vercel, Anthropic…), prototypes + slides |
+| `creative-director` | Stark, Agathe, Mathieu — direction créative brief → critique 5D (nexu-io/open-design, 150 design systems) |
+| `design-md` | Stark, Agathe, Mathieu — design.md structuré depuis brief/URL, pipeline `/hue` → `design-md` |
 | `android-design-guidelines` | Fluke (48) — Material Design 3 |
 
 Install : `ulk skills update`
