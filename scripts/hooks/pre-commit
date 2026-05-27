@@ -1,0 +1,8 @@
+#!/bin/sh
+# Biome lint — bloque le commit si le format est incorrect
+# Fix: node_modules/.bin/biome check --write framework/packages framework/cheatheet
+if [ ! -f node_modules/.bin/biome ]; then
+  echo "⚠️  Biome absent — lance npm install d'abord"
+  exit 1
+fi
+node_modules/.bin/biome check framework/packages framework/cheatheet
