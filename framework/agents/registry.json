@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-26",
+  "generated": "2026-05-27",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 94,
@@ -286,7 +286,7 @@
       "category": "docs",
       "model": "sonnet",
       "phase": "build",
-      "description": "Record or produce screencasts and demo videos of a macOS desktop or web app — launch videos, social clips, landing-page demos, internal walkthroughs. Use for 'record a screencast' / 'demo video' / 'launch video' / 'georges'. macOS only. Not for mobile demos (sibling skill) / not for visual regression (visual-auditor 03).",
+      "description": "Produce AI-native videos with the claude-code-video-toolkit — launch ads, product demos, sprint reviews, explainers, social clips. Programmatic render (Remotion), AI voiceover (Qwen3-TTS / ElevenLabs), AI music (ACE-Step), browser capture (Playwright), generative assets (FLUX.2 / LTX-2 / SadTalker). Use for 'produce a video' / 'demo video' / 'launch video' / 'screencast' / 'georges'. Multi-platform (Node 18+, Python 3.9+, optional cloud GPU). Not for mobile demos (sibling skill) / not for visual regression (visual-auditor 03).",
       "tools": [
         "Read",
         "Write",
@@ -296,16 +296,14 @@
         "Task",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:georges or \"georges\" or \"record a screencast\" or \"demo video\" or \"launch video\" or \"screencast\" or \"record this app\" or \"make a demo\"",
+      "invocation": "/ulk:georges or \"georges\" or \"produce a video\" or \"record a screencast\" or \"demo video\" or \"launch video\" or \"screencast\" or \"record this app\" or \"make a demo\" or \"voiceover\" or \"redub\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": 10000,
-      "loads_skills": [
-        "desktop-recorder"
-      ],
+      "context_budget": 14000,
+      "loads_skills": [],
       "loads_mcps": [],
       "loads_files": [
         "docs/design.md"

@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-05-26
+date: 2026-05-27
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -36,7 +36,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 |-------|--------|-------|---------|
 | `/ulk:agamotto` | **opus**·xhigh | 🔍review | Extract design system from Figma / Pencil / Penpot files — generates docs/des... |
 | `/ulk:friday` | sonnet | 🚀ship | Generate LLM context (docs/context.md, 15K max) and organize /docs — frontmat... |
-| `/ulk:georges` | sonnet | 🔨build | Record or produce screencasts and demo videos of a macOS desktop or web app —... |
+| `/ulk:georges` | sonnet | 🔨build | Produce AI-native videos with the claude-code-video-toolkit — launch ads, pro... |
 | `/ulk:marketing-maestro` | sonnet | 🚀ship | Orchestrateur marketing pour sites vitrines - audite, optimise et améliore la... |
 | `/ulk:obsidian-vault` | sonnet | 🚀ship | Transform /docs into a complete Obsidian vault — structure, frontmatter, wiki... |
 | `/ulk:shuri` | sonnet | 💡define, 📋plan | Generate or update project documentation — spec.md, todo.md Kanban, CLAUDE.md... |
