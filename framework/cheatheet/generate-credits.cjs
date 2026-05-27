@@ -42,8 +42,7 @@ const REPO_URL = "https://github.com/izo/Ulk";
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 const readJSON = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
-const stripQuotes = (s) =>
-	s.replace(/^['"]/, "").replace(/['"]$/, "").trim();
+const stripQuotes = (s) => s.replace(/^['"]/, "").replace(/['"]$/, "").trim();
 
 function byKey(key) {
 	return (a, b) => String(a[key] ?? "").localeCompare(String(b[key] ?? ""));
@@ -231,12 +230,10 @@ function buildCliTools() {
 		if (!byCat.has(t.category)) byCat.set(t.category, []);
 		byCat.get(t.category).push(t);
 	}
-	return [...byCat.entries()]
-		.sort()
-		.map(([category, items]) => ({
-			category,
-			tools: items.sort(byKey("name")),
-		}));
+	return [...byCat.entries()].sort().map(([category, items]) => ({
+		category,
+		tools: items.sort(byKey("name")),
+	}));
 }
 
 // ─── Collect: "by version" appendix (CHANGELOG.md) ────────────────────────────
