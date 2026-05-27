@@ -188,7 +188,7 @@ Skills clés :
 - `/ai-adoption` — part code IA via signaux git (0 API, local)
 - `caveman-shrink` proxy — −60% cache write MCP descriptions
 
-Design : Figma skills `figma-*/` · Obsidian/kepano `kepano-*/` · Platform HIG (iOS/macOS/Android via `ulk skills update`) · `/hue` (design language generator).
+Design : Figma skills `figma-*/` · Obsidian/kepano `kepano-*/` · Platform HIG (iOS/macOS/Android via `ulk skills update`) · `/hue` (design language generator) · `open-design` (nexu-io, Apache-2.0) — alternative open-source à Claude Design : 132 skills, 150 design systems (Linear/Stripe/Vercel/Anthropic/Notion…), 5 directions visuelles, génération image/vidéo, export HTML/PDF/PPTX/MP4 ; install : `ulk skills update` ; pipeline naturel : **`/hue` → `open-design`**. Hints : stark (58), agathe (60), mathieu (61).
 
 Token optimization bundle : `--with-caveman-output-skill` · `--with-session-defaults` · `--with-context-mode` · `--with-caveman-shrink` · `--with-code-graph`.
 
