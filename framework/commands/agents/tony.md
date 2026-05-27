@@ -5,6 +5,7 @@ description: Recommend tech stack and architecture for new / legacy projects —
 tools: Read, Write, Glob, Grep, Bash, Task, AskUserQuestionTool
 model: opus
 effort: xhigh
+caveman: true
 phase: define
 invocation: /ulk:tony or "tony" or "engineer" or "architect" or "recommend stack"
 extends:
@@ -14,6 +15,7 @@ extends:
   - _shared/memory-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/context-manifest-protocol.md
+  - _shared/caveman-protocol.md
 context_budget: 15000
 loads_files: docs/07-spec/spec.md, README.md
 mcp_cap_strategy: summarize

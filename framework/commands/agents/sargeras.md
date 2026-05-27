@@ -8,6 +8,7 @@ description: |
 tools: Read, Grep, Glob, Bash, Write, Task, AskUserQuestionTool
 model: opus
 effort: xhigh
+caveman: true
 phase: review
 isolation: worktree
 invocation: /ulk:sargeras or "sargeras" or "audit omniscient" or "etat des lieux"
@@ -18,6 +19,7 @@ extends:
   - _shared/worktree-protocol.md
   - _shared/context-manifest-protocol.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/caveman-protocol.md
 managed-agents:
   model: claude-sonnet-4-6
   environment: ulk-audit
@@ -157,6 +159,14 @@ Agents      : $HAS_AGENTS
 Rules       : $HAS_RULES
 ```
 
+**Detection LLM local (sonde unique — voir `_shared/local-llm-protocol.md`)** :
+
+```bash
+APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
+OLLAMA=$(ollama list 2>/dev/null | grep -q "gemma3:1b" && echo "yes" || echo "no")
+echo "LLM local : apfel=${APFEL} ollama=${OLLAMA}"
+```
+
 ---
 
 ## Phase 1 — Lecture du contexte projet
@@ -209,9 +219,28 @@ find . -name '*.ts' -o -name '*.tsx' -o -name '*.js' -o -name '*.jsx' \
 find . -name '*.test.*' -o -name '*.spec.*' -o -name 'test_*' -o -name '*_test.*' \
        | grep -v node_modules | grep -v vendor | wc -l
 
-# TODO / FIXME / HACK
-rg 'TODO|FIXME|HACK|WORKAROUND|XXX' . --type-add 'code:*.{ts,tsx,js,jsx,py,rb,go,rs,vue,svelte}' \
-   --type code -c 2>/dev/null | wc -l
+# TODO / FIXME / HACK — compte brut
+TODO_COUNT=$(rg 'TODO|FIXME|HACK|WORKAROUND|XXX' . \
+   --type-add 'code:*.{ts,tsx,js,jsx,py,rb,go,rs,vue,svelte}' \
+   --type code -l 2>/dev/null | wc -l)
+echo "TODO/FIXME/HACK : ${TODO_COUNT} fichiers"
+
+# Classification par type (apfel si dispo et < 200 occurrences)
+if [ "$APFEL" = "yes" ] && [ "$TODO_COUNT" -lt 200 ]; then
+  TODO_SAMPLE=$(rg 'TODO|FIXME|HACK|WORKAROUND|XXX' . \
+    --type-add 'code:*.{ts,tsx,js,jsx,py,rb,go,rs,vue,svelte}' \
+    --type code -o 2>/dev/null | head -80)
+  TODO_BREAKDOWN=$(echo "$TODO_SAMPLE" | apfel -q \
+    "Categorize these TODO/FIXME/HACK comments into 4 types: Bug (fix required), TechDebt (cleanup/refactor), Feature (unimplemented), Unknown. Count each. Reply exactly: Bug:N TechDebt:N Feature:N Unknown:N" 2>/dev/null)
+  echo "TODO breakdown : ${TODO_BREAKDOWN:-classification indisponible}"
+elif [ "$OLLAMA" = "yes" ] && [ "$TODO_COUNT" -lt 200 ]; then
+  TODO_SAMPLE=$(rg 'TODO|FIXME|HACK' . \
+    --type-add 'code:*.{ts,tsx,js,jsx,py,rb,go,rs,vue,svelte}' \
+    --type code -o 2>/dev/null | head -80)
+  TODO_BREAKDOWN=$(echo "$TODO_SAMPLE" | ollama run gemma3:1b \
+    "Categorize these TODO/FIXME/HACK into Bug:N TechDebt:N Feature:N Unknown:N. Reply with counts only." 2>/dev/null)
+  echo "TODO breakdown : ${TODO_BREAKDOWN:-classification indisponible}"
+fi
 ```
 
 ### Metriques TypeScript/JavaScript

@@ -4,6 +4,7 @@ type: custom-command
 description: Implement tasks from docs/todo.md one by one with progress tracking. Use for 'next task' / 'continue development' / 'implement this'. Updates todo.md + spec.md. Not for spec writing (shuri) or session checkpoint (2b3).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
+caveman: true
 phase: build
 invocation: /ulk:task-runner or "task-runner"
 extends:
@@ -15,6 +16,7 @@ extends:
   - _shared/obsidian-doc-protocol.md
   - _shared/faru-protocol.md
   - _shared/context-manifest-protocol.md
+  - _shared/caveman-protocol.md
 context_budget: 10000
 loads_files: docs/todo.md, docs/spec.md
 mcp_cap_strategy: truncate
