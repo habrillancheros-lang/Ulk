@@ -513,6 +513,15 @@
       ]
     },
     {
+      "repo": "Nutlope/hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "license": "MIT",
+      "type": "registry",
+      "skills": [
+        "hallmark"
+      ]
+    },
+    {
       "repo": "nexu-io/open-design",
       "url": "https://github.com/nexu-io/open-design",
       "license": "Apache-2.0",

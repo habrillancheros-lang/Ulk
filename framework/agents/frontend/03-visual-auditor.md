@@ -15,7 +15,7 @@ extends:
   - _shared/obscura-protocol.md
 context_budget: 10000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: laws-of-ux-design, ux-movement-design, modern-web-guidance
+loads_skills: hallmark, laws-of-ux-design, ux-movement-design, modern-web-guidance
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 ---

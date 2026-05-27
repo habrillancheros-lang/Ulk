@@ -30,7 +30,7 @@ permissions_scope:
   - "docs/reports/agathe-*.md"
 context_budget: 10000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: hue, figma-implement-design, figma-use, logo-generator, ux-movement-design, laws-of-ux-design, creative-director, design-md
+loads_skills: hallmark, hue, figma-implement-design, figma-use, logo-generator, ux-movement-design, laws-of-ux-design, creative-director, design-md
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 ---
@@ -523,7 +523,8 @@ Handoff après validation utilisateur :
 
 | Skill | Usage |
 |-------|-------|
-| `hue` | générer un design language complet (design-model.yaml + tokens + previews) — souvent invoqué via Stark (58) après conseil validé |
+| `hallmark` ⭐ | **PRIORITAIRE** — générer/auditer/refondre une UI web réelle (HTML+CSS) anti-slop (build/audit/redesign/study). Premier réflexe pour produire ou critiquer un rendu d'interface. Voir `_shared/design-source-protocol.md` §5bis. |
+| `hue` | générer un design language complet (design-model.yaml + tokens + previews) — souvent invoqué via Stark (58) après conseil validé ; **amont** de hallmark |
 | `logo-generator` | génération de logos SVG+PNG (Gemini API) — Agathe oriente le brief |
 | `architecture-diagram` | diagrammes d'architecture pour spec visuelle |
 | `nothing-design` | référence design system Nothing (rare, mais utile) |

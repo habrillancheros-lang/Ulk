@@ -87,7 +87,7 @@ Authored by ulk and shipped in the toolkit (listed for completeness).
 - **session-defaults** — session-defaults
 - **symbols** — symbols
 
-## External skills — registry (19)
+## External skills — registry (20)
 
 Fetched on demand via `ulk skills update`, declared in
 `framework/skills-sources.json`.
@@ -118,6 +118,8 @@ Fetched on demand via `ulk skills update`, declared in
   - neon-postgres
 - [neondatabase/postgres-skills](https://github.com/neondatabase/postgres-skills) — Apache-2.0 · registry
   - postgres-best-practices
+- [Nutlope/hallmark](https://github.com/Nutlope/hallmark) — MIT · registry
+  - hallmark
 - [nexu-io/open-design](https://github.com/nexu-io/open-design) — Apache-2.0 · registry
   - creative-director, design-md
 - [resend/resend-skills](https://github.com/resend/resend-skills) — MIT · registry

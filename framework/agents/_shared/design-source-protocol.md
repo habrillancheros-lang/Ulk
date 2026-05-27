@@ -301,6 +301,52 @@ permissions_scope:
 (Agathe peut écrire sur `docs/design.md` pour orchestrer + logger Changelog,
 mais l'édition profonde des tokens reste le rôle de Stark/Agamotto.)
 
+## 5bis. Skill prioritaire — `hallmark` (depuis 2026-05-27)
+
+> **Règle de routage design** : pour **produire, auditer ou refondre une interface
+> web réelle (HTML+CSS)**, la skill `hallmark` (Nutlope, Together AI, MIT) est le
+> **premier réflexe** de tout agent design ulk. Elle prime sur la génération
+> manuelle de markup et sur les autres skills design *pour cette étape précise*.
+
+`hallmark` existe pour une seule raison : produire du design web qui **n'a pas
+l'air AI-generated** (anti-slop). Elle embarque 22 thèmes, 65+ tests anti-pattern
+exécutés avant sortie, et un mécanisme de self-critique qui refuse les défauts
+typiques des LLM (Inter/violet/gradient text/cards centrées uniformes…).
+
+**4 verbes** (le déclencheur choisit le mode) :
+
+| Verbe | Quand | Sortie |
+|-------|-------|--------|
+| **build** | nouvelle UI à générer | page HTML+CSS self-contained |
+| **audit** | UI existante à critiquer | findings anti-pattern + corrections |
+| **redesign** | refonte avec structure différente | nouvelle direction structurelle |
+| **study** | extraire le « DNA » d'un design admiré | macrostructure + typo + palette (sans pixel-clone) |
+
+**Quand passer par hallmark vs les autres skills design** :
+
+| Besoin | Skill | Rôle |
+|--------|-------|------|
+| **Générer / auditer / refondre l'UI web réelle** | **`hallmark`** ⭐ | **priorité — markup anti-slop** |
+| Générer un design *language* / tokens (design-model.yaml) | `hue` | **amont** de hallmark (Stark l'orchestre) |
+| Pont design ↔ code avec Figma | `figma-*` | quand la source est un fichier Figma |
+| Conseil UX précis (forms, tables, hiérarchie) | `ux-movement-design` | corpus advisory, complète hallmark |
+| Audit contre les 30 Laws of UX | `laws-of-ux-design` | audit structuré, complète hallmark |
+
+**Ordre de chargement** : `hallmark` est déclaré **en tête** du `loads_skills`
+de chaque agent canonique (stark, agathe, brique, visual-auditor, agamotto).
+
+**Installation** (registry, pas de flag dédié) :
+
+```bash
+ulk skills update                                   # fetch toutes les skills externes
+npx skills add nutlope/hallmark                     # ou ciblé
+```
+
+Si `hallmark` n'est pas installée → dégradation gracieuse : l'agent applique les
+principes anti-slop documentés ici et dans `design-system-template.md`, puis
+recommande l'install. La priorité reste : **hallmark d'abord, fallback manuel
+ensuite** — jamais l'inverse.
+
 ## 6. Coexistence avec `docs/design-system/`
 
 `docs/design-system/<name>/` (Stark + Agamotto) reste pour les **artefacts
@@ -319,4 +365,5 @@ docs/
 
 ## 7. Changelog protocole
 
+- **2026-05-27** — §5bis : `hallmark` (Nutlope) déclarée skill design prioritaire (build/audit/redesign/study, anti-slop) — première en `loads_skills` des 5 agents canoniques.
 - **2026-05-05** — Création (Agathe orchestrator + design.md + design-wireframe/)

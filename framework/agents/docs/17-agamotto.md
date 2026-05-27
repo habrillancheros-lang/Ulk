@@ -18,7 +18,7 @@ extends:
   - _shared/obscura-protocol.md
 context_budget: 14000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: figma-use, figma-implement-design
+loads_skills: hallmark, figma-use, figma-implement-design
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 ---
