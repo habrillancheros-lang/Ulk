@@ -28,6 +28,9 @@ on:
       - 'CREDITS.md'
       - 'site/src/data/credits.json'
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   drift:
     runs-on: ubuntu-latest
