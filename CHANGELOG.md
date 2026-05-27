@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Mécanisme anti-données-hardcodées (3 couches + agent)** — détecte secrets/tokens, config env-spécifique (URLs/IPs), magic numbers et PII/fake data.
+  - `scripts/hooks/hardcode-check.sh` — hook pre-commit strict (POSIX, 0 dépendance), bypass ligne via `# nocheck` / `# hardcode-ok`. Câblé dans `scripts/hooks/pre-commit` (dispatcher Biome → hardcode).
+  - `framework/community-skills/hardcode-audit/` — skill `/hardcode-audit` (scan), `:fix` (migration `.env` + constantes nommées), `:install` (hook).
+  - `framework/agents/audit/72-hardcode.md` — agent d'audit dédié (#72), rapport `docs/audits/hardcode-<date>.md`, mode `--fix` AI-powered. 95 agents au total.
+  - `2b3` (08) Phase 4.6.4 — scan config env + PII sur le diff de session (réutilise le hook si présent).
+
 ## [6.0.1] — 2026-05-25
 
 ### Fixed
