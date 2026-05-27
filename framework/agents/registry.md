@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**94 agents** — machine-readable: `agents/registry.json`
+**95 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -57,6 +57,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:ed209` | **opus**·xhigh | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |
 | `/ulk:feedback-loop` | sonnet | 🔍review | Detect recurring failure patterns across sessions — reverted commits, robocop... |
 | `/ulk:frodo` | **opus**·xhigh | 🔍review | Audit UX/UI across 5 generations (Boomers → Gen Alpha) — friction, cognitive ... |
+| `/ulk:hardcode` | sonnet | 🔍review | Scan and fix hardcoded data — secrets/API keys, env-specific URLs/IPs, magic ... |
 | `/ulk:harper` | **opus**·xhigh | 🔍review | Adversarial review — spawns ≥ 2 competing sub-agents to find flaws in code / ... |
 | `/ulk:killbill` | **opus**·xhigh | 🚀ship | Audit and kill cloud waste — Vercel / GitHub / Neon cost analysis + kill swit... |
 | `/ulk:minitel` | sonnet | 🔨build, 🔍review | Write or audit UI microcopy — buttons, errors, empty states, onboarding, voic... |

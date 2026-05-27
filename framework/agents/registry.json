@@ -2,7 +2,7 @@
   "generated": "2026-05-27",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 94,
+  "count": 95,
   "agents": [
     {
       "name": "blackemperor",
@@ -136,7 +136,8 @@
         "pricing",
         "customer-research",
         "competitor-profiling",
-        "open-design"
+        "creative-director",
+        "design-md"
       ],
       "loads_mcps": [],
       "loads_files": [],
@@ -509,7 +510,8 @@
         "logo-generator",
         "ux-movement-design",
         "laws-of-ux-design",
-        "open-design"
+        "creative-director",
+        "design-md"
       ],
       "loads_mcps": [],
       "loads_files": [
@@ -790,6 +792,36 @@
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
       "effort": "xhigh"
+    },
+    {
+      "name": "hardcode",
+      "file": "agents/audit/72-hardcode.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Scan and fix hardcoded data — secrets/API keys, env-specific URLs/IPs, magic numbers, PII/fake data. Reports file:line with severity + AI-powered fix via .env migration and named constants. Use for 'hardcode audit' / 'données en dur' / 'valeurs hardcodées'. Not for OWASP deep audit (ed209) or dependency CVEs (robocop).",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:hardcode or \"hardcode\" or \"hardcode audit\" or \"données en dur\" or \"valeurs hardcodées\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": null
     },
     {
       "name": "harper",
@@ -2360,7 +2392,8 @@
         "figma-create-design-system-rules",
         "ux-movement-design",
         "laws-of-ux-design",
-        "open-design"
+        "creative-director",
+        "design-md"
       ],
       "loads_mcps": [],
       "loads_files": [

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ulk** is an AI-assisted development toolkit — a monorepo of 94 specialized AI agents for Claude Code.
+**ulk** is an AI-assisted development toolkit — a monorepo of 95 specialized AI agents for Claude Code.
 
 - **framework/agents/** — Agent definitions (custom commands)
 - **framework/packages/core** — Shared TypeScript library (parser, types, GitHub client)
@@ -81,7 +81,7 @@ Full registry: `framework/tools/cli-registry.json`
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Key agents (prochain #: **72**, registry complet: `framework/agents/registry.json`):
+Key agents (prochain #: **73**, registry complet: `framework/agents/registry.json`):
 
 | # | Agent | Rôle |
 |---|-------|------|
@@ -109,6 +109,7 @@ Key agents (prochain #: **72**, registry complet: `framework/agents/registry.jso
 | 61 | mathieu | Senior Product Strategist |
 | 65 | verify | Spec ↔ code conformance (3D × 3 sévérités) |
 | 71 | georges | Vidéos IA via claude-code-video-toolkit |
+| 72 | hardcode | Audit + fix données hardcodées (secrets, config, magic numbers, PII) |
 
 Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/`
 
