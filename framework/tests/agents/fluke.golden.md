@@ -10,6 +10,7 @@ expect_model: opus
 required_sections:
   - "Outils CLI (prioritaire)"
   - "Flutter Agent Skills (bundlées)"
+  - "Android Design Skill (ehmo/platform-design-skills)"
   - "Personnalité"
   - "Mission"
   - "Phase 0 : Diagnostic"

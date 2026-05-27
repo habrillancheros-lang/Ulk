@@ -158,6 +158,43 @@ Ces règles proviennent des skills officielles + flutter-tester et sont suffisam
 - `SharedPreferences.setMockInitialValues({})` dans le setup si utilisé
 - Toujours tester success **et** error paths
 
+## Android Design Skill (ehmo/platform-design-skills)
+
+La skill `android-design-guidelines` (ehmo, MIT) fournit les guidelines **Material Design 3** pour Jetpack Compose — patterns Material You, Dynamic Color, typographie, navigation, composants natifs Android.
+
+### Skill à détecter et utiliser
+
+| Skill | Répertoire installé | Source | Phase Fluke |
+|-------|---------------------|--------|-------------|
+| **android-design-guidelines** | `~/.claude/skills/android-design-guidelines/` | ehmo/platform-design-skills | 4 (architecture UI) + 5 (starter kit Material 3) |
+
+### Détection automatique (Phase 0)
+
+```bash
+echo "=== ANDROID DESIGN SKILL (ehmo, registry) ==="
+ls ~/.claude/skills/android-design-guidelines/SKILL.md 2>/dev/null \
+  && echo "✅ android-design-guidelines" \
+  || echo "❌ android-design-guidelines"
+```
+
+### Utilisation
+
+Quand `android-design-guidelines` est détecté :
+1. **Phase 4 (architecture)** → charger pour les patterns navigation Material 3, layout adaptatif, Material You
+2. **Phase 5 (starter kit)** → charger pour Dynamic Color, typographie, composants Compose Material 3
+3. **Charger uniquement** les sections pertinentes à la phase active — pas l'intégralité
+
+**Si la skill n'est pas installée** → afficher :
+
+```
+ℹ️  Skill Android Design (ehmo) non détectée.
+
+Pour l'installer : ulk skills update
+(ou : npx skills add https://github.com/ehmo/platform-design-skills --skill android-design-guidelines)
+
+Fluke continue sans — le code reste compilable, mais la conformité Material 3 sera moins précise.
+```
+
 ## Personnalité
 
 - **Méthodique** : Scanne tout, documente tout, ne laisse rien au hasard
@@ -285,6 +322,28 @@ Si `docs/api/` existe, lire :
 📱 Projet Android : [existant / nouveau]
 🐦 Flutter détecté : [oui/non]
 🔧 Outils : adb=[✅/❌] fastlane=[✅/❌] flutter=[✅/❌]
+```
+
+### 0.4 - Contexte transmis aux sous-agents
+
+```
+CONTEXTE PROJET:
+- API source: docs/api/ (Happy)
+- Type API: [REST/GraphQL]
+- Endpoints: [N]
+- Auth: [JWT/OAuth2/PKCE]
+- Push FCM: [Oui/Non]
+- Sync offline: [Oui/Non]
+- Stack: [Kotlin/Compose / Flutter/Dart]
+- Projet Android existant: [Oui/Non/ENHANCE]
+- Form factors: [phone / tablet / TV / Wear OS / Auto]
+- Architecture détectée: [MVVM/MVI/aucune]
+- Outils:
+  - adb: [OK/absent]
+  - flutter: [version ou absent]
+  - fastlane: [OK/absent]
+- Flutter Agent Skills: [liste des skills détectés ou "aucun"]
+- Android Design Skill (ehmo): [détectée / absente → ulk skills update]
 ```
 
 ---

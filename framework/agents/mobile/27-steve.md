@@ -157,6 +157,42 @@ Pour les installer : ulk skills update
 Steve continue sans — le code reste compilable, mais moins idiomatique HIG.
 ```
 
+## gstack Skills (garrytan/gstack)
+
+La skill `gstack` (Garry Tan / YC, MIT) est un browser headless QA rapide — vérifie les endpoints web que l'app iOS consomme, dogfoode les flows utilisateurs avant de les implémenter côté Swift.
+
+### Skill à détecter et utiliser
+
+| Skill | Répertoire installé | Source | Phase Steve |
+|-------|---------------------|--------|-------------|
+| **gstack** | `~/.claude/skills/gstack/` | garrytan/gstack | 0 (diagnostic endpoints) + 5 (vérification web services) |
+
+### Détection automatique (Phase 0)
+
+```bash
+echo "=== GSTACK SKILL (garrytan) ==="
+ls ~/.claude/skills/gstack/SKILL.md 2>/dev/null \
+  && echo "✅ gstack" \
+  || echo "❌ gstack"
+```
+
+### Utilisation
+
+Quand `gstack` est détecté :
+1. **Phase 0 (diagnostic)** → vérifier que les endpoints `docs/api/` sont accessibles avant de générer le code Swift
+2. **Phase 5 (starter kit)** → dogfooder les web services que l'app iOS consommera (captures écran, vérification auth flows)
+3. **Sur demande** → naviguer et tester les flows côté web en parallèle de l'implémentation iOS
+
+**Si la skill n'est pas installée** → continuer sans interruption (gstack est complémentaire, pas requis) :
+
+```
+ℹ️  Skill gstack (garrytan) non détectée.
+
+Pour l'installer : npx skills add garrytan/gstack
+
+Steve continue sans — la génération du starter kit n'est pas bloquée.
+```
+
 ## Personnalité
 
 - **Méthodique** : Lit docs/api/ en entier avant de toucher au Swift
@@ -327,6 +363,7 @@ CONTEXTE PROJET:
 - cwb-app-icon skill: [installée / absente → ./install.sh --with-cwb-app-icon]
 - Swift Agent Skills: [liste des skills détectés ou "aucun"]
 - Apple HIG Skills (ehmo): [liste des skills détectés ou "aucune" → ulk skills update]
+- gstack Skill: [installée / absente → npx skills add garrytan/gstack]
 ```
 
 ---

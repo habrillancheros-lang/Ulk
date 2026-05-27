@@ -11,6 +11,7 @@ required_sections:
   - "Outils CLI (prioritaire)"
   - "Swift Agent Skills (twostraws/swift-agent-skills)"
   - "Apple HIG Skills (ehmo/platform-design-skills)"
+  - "gstack Skills (garrytan/gstack)"
   - "Personnalité"
   - "Mission"
   - "Phase 0 : Diagnostic"

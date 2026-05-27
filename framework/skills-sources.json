@@ -197,11 +197,27 @@
     "license": "MIT"
   },
   {
-    "slug": "open-design",
+    "slug": "creative-director",
     "repo": "nexu-io/open-design",
-    "skill": "open-design",
+    "skill": "creative-director",
     "type": "registry",
-    "description": "Alternative open-source à Claude Design — 132 skills (prototypes web/mobile/deck/slides), 150 design systems brand-grade (Linear, Stripe, Vercel, Apple, Anthropic, Notion…), 5 directions visuelles (Editorial Monocle · Modern Minimal · Warm Soft · Tech Utility · Brutalist Experimental), génération image/vidéo (gpt-image-2, Seedance, HyperFrames), export HTML/PDF/PPTX/MP4. Daemon local + web layer Vercel. Hints d'invocation : stark (58), agathe (60), mathieu (61).",
+    "description": "Direction créative IA (open-design suite, nexu-io) — orchestration design brief → prototype → critique 5D → artefact. 150 design systems brand-grade (Linear, Stripe, Vercel, Anthropic…), 5 directions visuelles déterministes. Hints : stark (58), agathe (60).",
     "license": "Apache-2.0"
+  },
+  {
+    "slug": "design-md",
+    "repo": "nexu-io/open-design",
+    "skill": "design-md",
+    "type": "registry",
+    "description": "Génération design system en Markdown (open-design suite, nexu-io) — produit design.md + tokens + guidelines depuis un brief ou URL. Pipeline naturel avec /hue. Hints : stark (58), agathe (60), mathieu (61).",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "gstack",
+    "repo": "garrytan/gstack",
+    "skill": "gstack",
+    "type": "registry",
+    "description": "Browser headless QA rapide (Garry Tan / YC, MIT) — dogfooding, screenshots, vérification endpoints, tests flows utilisateurs. Hint d'invocation : steve (27) pour tester les web services consommés par l'app iOS.",
+    "license": "MIT"
   }
 ]
