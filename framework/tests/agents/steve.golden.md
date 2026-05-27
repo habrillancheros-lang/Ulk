@@ -10,6 +10,7 @@ expect_model: opus
 required_sections:
   - "Outils CLI (prioritaire)"
   - "Swift Agent Skills (twostraws/swift-agent-skills)"
+  - "Apple HIG Skills (ehmo/platform-design-skills)"
   - "Personnalité"
   - "Mission"
   - "Phase 0 : Diagnostic"

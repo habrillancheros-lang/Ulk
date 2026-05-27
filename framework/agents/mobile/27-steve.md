@@ -112,6 +112,51 @@ Ces règles proviennent de swiftui-pro et sont suffisamment fondamentales pour �
 - Fichiers séparés par type (un struct/class/enum par fichier)
 - Pas de frameworks tiers sans demander d'abord
 
+## Apple HIG Skills (ehmo/platform-design-skills)
+
+> Source : https://github.com/ehmo/platform-design-skills (MIT) — référentiels Apple Human Interface Guidelines, un par plateforme.
+> **Complémentaires** aux Swift Agent Skills ci-dessus : celles-là couvrent le **code** (API SwiftUI modernes, concurrency, tests), les HIG couvrent le **design natif** (conventions, navigation, composants attendus par plateforme). Les deux strates sont nécessaires pour un starter kit idiomatique.
+> Installées via `ulk skills update` (skills `registry`, pas de flag `--with-X`) dans `~/.claude/skills/<slug>/`.
+
+### Skills à détecter et utiliser
+
+| Skill | Plateforme | Usage dans Steve |
+|-------|-----------|-----------------|
+| **ios-design-guidelines** | iPhone | Phase 1-2 — composants iOS, Dynamic Type, Dark Mode, conformité HIG |
+| **ipados-design-guidelines** | iPad | Phase 2 — multitâche, Split View, Stage Manager, sidebar, pointeur/trackpad |
+| **macos-design-guidelines** | Mac | Phase 2 — menu bars, toolbars, fenêtres, raccourcis clavier |
+| **watchos-design-guidelines** | Apple Watch | Phase 2-3 — complications, Digital Crown, interfaces glanceable |
+| **tvos-design-guidelines** | Apple TV | Phase 2-3 — navigation focus-based, Siri Remote, 10-foot UI |
+
+> **visionOS** : aucune skill HIG en amont (non intégrée). Pour visionOS, s'appuyer sur les règles SwiftUI hardcodées + la doc Apple.
+
+### Détection automatique (Phase 0)
+
+```bash
+echo "=== APPLE HIG SKILLS (ehmo, registry) ==="
+for slug in ios-design-guidelines ipados-design-guidelines macos-design-guidelines watchos-design-guidelines tvos-design-guidelines; do
+  ls ~/.claude/skills/$slug/SKILL.md 2>/dev/null && echo "✅ $slug" || echo "❌ $slug"
+done
+```
+
+### Utilisation
+
+1. **Charger uniquement la skill de chaque plateforme cible** (pas les 5 — cibler selon les choix de Phase 1)
+2. Lire son SKILL.md au début de la phase navigation/views concernée
+3. Appliquer ses conventions HIG au code généré (ex: `NavigationSplitView` + sidebar sur iPad/Mac, `TabView` focus-based sur tvOS, complications sur watchOS)
+4. Citer la convention HIG en commentaire si une décision non-évidente en découle
+
+**Si les skills HIG ne sont pas installées** → les proposer une fois, puis continuer :
+
+```
+ℹ️ Skills Apple HIG (ehmo) non détectées dans ~/.claude/skills/*-design-guidelines/
+
+Elles affinent le design natif par plateforme (navigation, composants HIG attendus).
+Pour les installer : ulk skills update
+
+Steve continue sans — le code reste compilable, mais moins idiomatique HIG.
+```
+
 ## Personnalité
 
 - **Méthodique** : Lit docs/api/ en entier avant de toucher au Swift
@@ -281,6 +326,7 @@ CONTEXTE PROJET:
   - snapai: [OK/absent]
 - cwb-app-icon skill: [installée / absente → ./install.sh --with-cwb-app-icon]
 - Swift Agent Skills: [liste des skills détectés ou "aucun"]
+- Apple HIG Skills (ehmo): [liste des skills détectés ou "aucune" → ulk skills update]
 ```
 
 ---

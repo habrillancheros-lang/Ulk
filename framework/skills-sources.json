@@ -195,5 +195,13 @@
     "type": "registry",
     "description": "Screencasts macOS — enregistre/produit des vidéos de démo d'apps desktop ou web via le CLI natif deskagent (ScreenCaptureKit + AXPress + Vision OCR). Pipeline explore→screenplay→dry-run→record→export. macOS 14+ Apple Silicon. Utilisée par georges (71).",
     "license": "MIT"
+  },
+  {
+    "slug": "open-design",
+    "repo": "nexu-io/open-design",
+    "skill": "open-design",
+    "type": "registry",
+    "description": "Alternative open-source à Claude Design — 132 skills (prototypes web/mobile/deck/slides), 150 design systems brand-grade (Linear, Stripe, Vercel, Apple, Anthropic, Notion…), 5 directions visuelles (Editorial Monocle · Modern Minimal · Warm Soft · Tech Utility · Brutalist Experimental), génération image/vidéo (gpt-image-2, Seedance, HyperFrames), export HTML/PDF/PPTX/MP4. Daemon local + web layer Vercel. Hints d'invocation : stark (58), agathe (60), mathieu (61).",
+    "license": "Apache-2.0"
   }
 ]
