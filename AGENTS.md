@@ -2,7 +2,7 @@
 
 > **Compatible avec** : OpenAI Codex CLI · Mistral Vibe · Google Gemini CLI (voir aussi `GEMINI.md`)
 >
-> ulk est un monorepo de **93 agents IA spécialisés** pour Claude Code, portable vers d'autres CLI LLM.
+> ulk est un monorepo de **94 agents IA spécialisés** pour Claude Code, portable vers d'autres CLI LLM.
 > Ce fichier fournit le contexte projet pour que l'agent puisse travailler efficacement dans ce repo.
 
 ## Qu'est-ce qu'ulk ?
@@ -12,12 +12,12 @@ ulk est une boîte à outils de développement assisté par IA — une collectio
 **Structure principale :**
 ```
 framework/
-├── agents/          # 93 agents .md avec frontmatter YAML
+├── agents/          # 94 agents .md avec frontmatter YAML
 │   ├── _shared/     # Protocoles partagés (base-rules, context-hygiene, etc.)
 │   ├── orchestrators/  # Bruce, Blackemperor, Tony, Mathieu, Lovecraft
 │   ├── audit/       # Sargeras, ED-209, Harper, Vision, Perf, SEO, A11y
 │   ├── session/     # 2b3, Godspeed, Gandalf, Task-Runner, Verify, Robocop
-│   ├── docs/        # Shuri, Strange, Agamotto, Friday, Obsidian-Vault
+│   ├── docs/        # Shuri, Strange, Agamotto, Friday, Obsidian-Vault, Georges
 │   ├── frontend/    # Brique, Stark, Agathe, Frontend-QA, Visual-Auditor
 │   ├── deploy/      # Vercel, Cloudflare, AWS, Netlify, Fly, Docker
 │   ├── mobile/      # Steve (iOS), Fluke (Android), Happy (API)
@@ -125,6 +125,7 @@ docs/
 | **friday** | sonnet | `context doc` | Génère docs/context.md (15K max) |
 | **obsidian-vault** | sonnet | `obsidian` | Transforme /docs en vault Obsidian |
 | **marketing-maestro** | sonnet | `marketing audit` | Orchestrateur marketing (landing pages) |
+| **georges** | sonnet | `georges` / `video production` | Vidéos IA via claude-code-video-toolkit (Remotion + TTS + FLUX) |
 
 ### Frontend et design
 
