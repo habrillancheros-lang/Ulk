@@ -122,6 +122,7 @@ Présentation des écrans : **[docs/installateur-go-ecrans.md](docs/installateur
 | `/ulk:sargeras` | Audit omniscient 10 axes avec score et verdict |
 | `/ulk:2b3` | Checkpoint fin de session : lint → docs → commit |
 | `/ulk:strange` | Reverse doc (code → docs) · `mode=prompt` : reverse-engineering de prompt (output IA → prompt probable) |
+| `/ulk:georges` | Réalisateur de vidéos IA — tutoriels, démos, showcases via `claude-code-video-toolkit` (Remotion + TTS + FLUX) |
 
 > **Pas besoin de mémoriser les slash commands.** Bruce et les autres orchestrateurs s'invoquent aussi en langage naturel : `"bruce"`, `"ulk"`, `"status"`, `"next"`, `"go"`, `"checkpoint"`, `"wrap up"`. Claude Code détecte l'intent et route vers le bon agent. Les `/ulk:*` restent disponibles pour les usages scriptés.
 

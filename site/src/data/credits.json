@@ -430,6 +430,15 @@
       ]
     },
     {
+      "repo": "digitalsamba/claude-code-video-toolkit",
+      "url": "https://github.com/digitalsamba/claude-code-video-toolkit",
+      "license": "MIT",
+      "type": "agent-dependency",
+      "agents": [
+        "georges (71)"
+      ]
+    },
+    {
       "repo": "MobAI-App/desktop-recorder-skill",
       "url": "https://github.com/MobAI-App/desktop-recorder-skill",
       "license": "MIT",
