@@ -11,7 +11,7 @@ CLI registry, skills sources, vendored skill frontmatter, and a small
 curated file for inspirations and site design. To update it, change the
 underlying source and run `node framework/cheatheet/generate-credits.cjs`.
 
-## Vendored skills — third-party (29)
+## Vendored skills — third-party (30)
 
 Skills whose content is bundled in `framework/community-skills/`, credited
 to their upstream authors.
@@ -44,6 +44,8 @@ to their upstream authors.
   - flutter-add-integration-test, flutter-add-widget-preview, flutter-add-widget-test, flutter-apply-architecture-best-practices, flutter-build-responsive-layout, flutter-fix-layout-issues, flutter-implement-json-serialization, flutter-setup-declarative-routing, flutter-setup-localization, flutter-use-http-package
 - **flutter** — harish · BSD-3-Clause · [github.com/Harishwarrior/claude-code-skills](https://github.com/Harishwarrior/claude-code-skills) · flutter-3.x
   - flutter-tester, owasp-mobile-security
+- **hardcode-audit** — (attribution pending)
+  - hardcode-audit
 - **hue** — Dominik Martin · MIT · [github.com/dominikmartn/hue](https://github.com/dominikmartn/hue) · 1.1.0
   - hue
 - **jeffallan-skills** — Jeffallan · MIT · [github.com/Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) · 2026-05-15
@@ -84,7 +86,7 @@ Authored by ulk and shipped in the toolkit (listed for completeness).
 - **session-defaults** — session-defaults
 - **symbols** — symbols
 
-## External skills — registry (15)
+## External skills — registry (16)
 
 Fetched on demand via `ulk skills update`, declared in
 `framework/skills-sources.json`.
@@ -111,6 +113,8 @@ Fetched on demand via `ulk skills update`, declared in
   - postgres-best-practices
 - [nexu-io/open-design](https://github.com/nexu-io/open-design) — Apache-2.0 · registry
   - creative-director, design-md
+- [resend/resend-skills](https://github.com/resend/resend-skills) — MIT · registry
+  - agent-email-inbox, email-best-practices, react-email, resend, resend-cli
 - [shadcn/ui](https://github.com/shadcn/ui) — MIT · registry
   - shadcn
 - [sickn33/antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills) — MIT · registry
@@ -276,7 +280,7 @@ instructions where available.
 - [vale (prose linter) (`vale`)](https://github.com/errata-ai/vale)
 
 ### email
-- Resend CLI (`resend`)
+- [Resend CLI (`resend`)](https://github.com/resend/resend-cli)
 
 ### infra
 - [Docker CLI (`docker`)](https://get.docker.com)

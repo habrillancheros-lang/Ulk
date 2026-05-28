@@ -219,5 +219,45 @@
     "type": "registry",
     "description": "Browser headless QA rapide (Garry Tan / YC, MIT) — dogfooding, screenshots, vérification endpoints, tests flows utilisateurs. Hint d'invocation : steve (27) pour tester les web services consommés par l'app iOS.",
     "license": "MIT"
+  },
+  {
+    "slug": "resend",
+    "repo": "resend/resend-skills",
+    "skill": "resend",
+    "type": "registry",
+    "description": "Resend email API — envoi transactionnel, broadcasts, contacts, domains, webhooks via SDK Resend. Auth via env `RESEND_API_KEY`. Hints : brigitte (24), marketing-maestro (36), routine (53), killbill (56).",
+    "license": "MIT"
+  },
+  {
+    "slug": "resend-cli",
+    "repo": "resend/resend-skills",
+    "skill": "resend-cli",
+    "type": "registry",
+    "description": "Opère Resend depuis le terminal via la CLI `resend` (emails send, webhooks listen, doctor, domains/contacts/broadcasts/templates partiels). Pendant *CLI-first* du skill `resend`. Voir `_shared/resend-protocol.md`. Hints : brigitte (24), marketing-maestro (36).",
+    "license": "MIT"
+  },
+  {
+    "slug": "react-email",
+    "repo": "resend/resend-skills",
+    "skill": "react-email",
+    "type": "registry",
+    "description": "Construit des emails HTML responsifs et cross-clients via composants React Email. Hints : brigitte (24), marketing-maestro (36), stark (58) pour templates de marque, agathe (60) pour conformité design system.",
+    "license": "MIT"
+  },
+  {
+    "slug": "email-best-practices",
+    "repo": "resend/resend-skills",
+    "skill": "email-best-practices",
+    "type": "registry",
+    "description": "Guidance deliverability + conformité emails (SPF/DKIM/DMARC, unsubscribe, copy, accessibilité, anti-spam). Hints : marketing-maestro (36), brigitte (24), ed209 (52) pour audit conformité.",
+    "license": "MIT"
+  },
+  {
+    "slug": "agent-email-inbox",
+    "repo": "resend/resend-skills",
+    "skill": "agent-email-inbox",
+    "type": "registry",
+    "description": "Boîte de réception sécurisée pour agents IA — provisionne une adresse dédiée, lit les emails entrants, télécharge les pièces jointes via Resend Inbound. Hints : routine (53), bruce (25) pour ingestion d'alertes, lovecraft (47) pour capture d'emails dans le vault.",
+    "license": "MIT"
   }
 ]
