@@ -82,6 +82,7 @@ type installFlags struct {
 	withClaudoscope        bool
 	withClaudeReplay       bool
 	withDesktopRecorder    bool
+	withFigmaSkills        bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -106,6 +107,7 @@ func init() {
 	f := installCmd.Flags()
 	f.Bool("with-vps", false, "Include VPS agents")
 	f.Bool("with-teams", false, "Enable Agent Teams (experimental)")
+	f.Bool("with-figma-skills", false, "Install Figma skills (figma-use · implement-design · code-connect · generate-library · generate-design · create-design-system-rules · create-new-file)")
 	f.Bool("with-figma-mcp", false, "Configure Figma MCP server")
 	f.Bool("with-addy-skills", false, "Install addyosmani community skills")
 	f.Bool("with-a11y-skills", false, "Install accessibility skills (RAWeb/RAAM)")
@@ -383,6 +385,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	}
 	boolFlag("with-vps", &flags.withVPS)
 	boolFlag("with-teams", &flags.withTeams)
+	boolFlag("with-figma-skills", &flags.withFigmaSkills)
 	boolFlag("with-figma-mcp", &flags.withFigmaMCP)
 	boolFlag("with-addy-skills", &flags.withAddy)
 	boolFlag("with-a11y-skills", &flags.withA11y)
@@ -468,6 +471,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	}
 	set("vps", flags.withVPS)
 	set("agent-teams", flags.withTeams)
+	set("figma-skills", flags.withFigmaSkills)
 	set("figma-mcp", flags.withFigmaMCP)
 	set("addy-skills", flags.withAddy)
 	set("a11y-skills", flags.withA11y)

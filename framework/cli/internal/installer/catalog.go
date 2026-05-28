@@ -5,7 +5,7 @@ package installer
 var All = []Installable{
 	// --- Skills (enabled by default) ---
 	&SkillModule{
-		base: base{key: "figma-skills", flag: "--with-figma-skills", label: "figma-skills", description: "figma-use · implement-design · code-connect · generate-library…", enabledByDefault: true, removeGlobs: []string{"skills/figma-*"}, category: "skills",
+		base: base{key: "figma-skills", flag: "--with-figma-skills", label: "figma-skills", description: "figma-use · implement-design · code-connect · generate-library…", enabledByDefault: false, removeGlobs: []string{"skills/figma-*"}, category: "skills-opt",
 			pedagogy: Pedagogy{
 				Why:     "Sept skills officielles Figma pour traduire un design en code et synchroniser fichiers et composants.",
 				Unlocks: "Agents brique et agamotto : design Figma → composants React/Vue.",

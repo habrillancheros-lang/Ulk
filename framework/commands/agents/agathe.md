@@ -30,7 +30,7 @@ permissions_scope:
   - "docs/reports/agathe-*.md"
 context_budget: 10000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: hue, figma-implement-design, figma-use, logo-generator, ux-movement-design, laws-of-ux-design, open-design
+loads_skills: hue, figma-implement-design, figma-use, logo-generator, ux-movement-design, laws-of-ux-design, creative-director, design-md
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 ---
@@ -527,7 +527,8 @@ Handoff après validation utilisateur :
 | `logo-generator` | génération de logos SVG+PNG (Gemini API) — Agathe oriente le brief |
 | `architecture-diagram` | diagrammes d'architecture pour spec visuelle |
 | `nothing-design` | référence design system Nothing (rare, mais utile) |
-| `open-design` | alternative open-source à Claude Design — 132 skills, 150 design systems (Linear, Stripe, Anthropic…), 5 directions visuelles, prototypes + slides + vidéo (HyperFrames/Seedance). Invoquer pour brief prototype interactif ou deck magistral hors portée de `/hue`. Install : `ulk skills update` |
+| `creative-director` | orchestration design brief → directions visuelles → critique 5D → artefact (nexu-io/open-design) — 150 design systems brand-grade. Invoquer pour brief direction créative complète. Install : `ulk skills update` |
+| `design-md` | génération `design.md` structuré depuis brief/URL/screenshots (nexu-io/open-design) — pipeline `/hue` → `design-md`. Install : `ulk skills update` |
 
 ### MCP utiles
 
@@ -615,7 +616,8 @@ Handoff après validation utilisateur :
 | Lookup palette / typographie / guidelines UX par industrie | → plugin `ui-ux-pro-max-skill` (161 palettes, 57 font pairings, 99 UX guidelines — `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`) |
 | Question UI/UX précise (form, table, navigation, modal, hierarchy…) avec diagnostic + pattern de remplacement | → skill `ux-movement-design` (rogertinch, MIT) — corpus UX Movement 319 articles, Anthony Hobday (opt-in `--with-ux-movement-skill`) |
 | Audit UX structuré contre les 30 Laws of UX (Fitts, Hick, Jakob, Miller, Tesler, von Restorff…) avec severity + fix actionnable | → skill `laws-of-ux-design` (rogertinch, MIT) — opt-in `--with-laws-of-ux-skill` ; complémentaire à mon audit DA (intention/cohérence/goût) |
-| Prototype interactif complet / deck magistral au-delà de `/hue` | → skill `open-design` (nexu-io, 132 skills, 150 design systems) — `ulk skills update` |
+| Direction créative complète + critique 5D | → skill `creative-director` (nexu-io/open-design) — `ulk skills update` |
+| design.md structuré depuis brief/URL au-delà de `/hue` | → skill `design-md` (nexu-io/open-design) — `ulk skills update` |
 | Question d'adéquation cible / audience générationnelle | → **Frodo (62)** — audit 5 cohortes × 5 dimensions |
 | Charte à documenter (Notion/markdown) | → **Shuri (01)** mode=spec |
 | Pré-presse / portage impression | → hors périmètre ulk (prestataire externe) |

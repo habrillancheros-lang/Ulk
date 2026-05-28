@@ -21,8 +21,8 @@ func TestByKey(t *testing.T) {
 	if !ok {
 		t.Fatal("figma-skills not found")
 	}
-	if !m.EnabledByDefault() {
-		t.Error("figma-skills should be enabled by default")
+	if m.EnabledByDefault() {
+		t.Error("figma-skills should not be enabled by default")
 	}
 	if _, ok := ByKey("nonexistent"); ok {
 		t.Error("nonexistent key should return false")
@@ -47,14 +47,14 @@ func TestDefaultModules(t *testing.T) {
 	if len(defaults) != len(All) {
 		t.Errorf("DefaultModules len: got %d, want %d", len(defaults), len(All))
 	}
-	// modules enabled by default (faru added 2026-05-18 — default doc mode)
-	for _, key := range []string{"figma-skills", "swift-skills", "flutter-skills", "context-audit", "obsidian-skills", "symbols", "architecture-diagram", "rtk-hook", "curl-md", "shot-scraper", "faru", "update-check"} {
+	// modules enabled by default (faru added 2026-05-18 — default doc mode; figma moved to opt-in 2026-05-28)
+	for _, key := range []string{"swift-skills", "flutter-skills", "context-audit", "obsidian-skills", "symbols", "architecture-diagram", "rtk-hook", "curl-md", "shot-scraper", "faru", "update-check"} {
 		if !defaults[key] {
 			t.Errorf("%s should be enabled by default", key)
 		}
 	}
 	// modules disabled by default
-	for _, key := range []string{"vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "caveman-shrink", "tech-debt-audit", "ai-adoption", "logo-generator", "web-design-guidelines", "ehmo-web-platform", "visual-explainer", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "kami", "code-graph", "session-defaults", "cloud-clis", "database-clis", "security-clis", "notif-clis", "container-clis", "monitoring-clis", "ai-clis", "doc-clis", "data-clis", "design-clis", "devops-clis", "mobile-clis", "token-efficient", "best-practice", "claude-seo", "claude-health", "understand-anything", "jeffallan-skills", "claude-hud", "claude-subconscious", "codeburn", "claudoscope", "claude-replay"} {
+	for _, key := range []string{"figma-skills", "vps", "agent-teams", "memory-loop", "xavier-hook", "hue", "caveman", "caveman-output", "caveman-shrink", "tech-debt-audit", "ai-adoption", "logo-generator", "web-design-guidelines", "ehmo-web-platform", "visual-explainer", "accountability", "context-mode", "refusal-scope", "sentinel", "statusline", "figma-mcp", "kami", "code-graph", "session-defaults", "cloud-clis", "database-clis", "security-clis", "notif-clis", "container-clis", "monitoring-clis", "ai-clis", "doc-clis", "data-clis", "design-clis", "devops-clis", "mobile-clis", "token-efficient", "best-practice", "claude-seo", "claude-health", "understand-anything", "jeffallan-skills", "claude-hud", "claude-subconscious", "codeburn", "claudoscope", "claude-replay"} {
 		if defaults[key] {
 			t.Errorf("%s should be disabled by default", key)
 		}

@@ -12,7 +12,8 @@ paths:
 ## Options install.sh (= ulk install)
 
 ```bash
-./install.sh                              # Installation de base (Figma + Swift + Flutter skills + RTK CLI recommandée)
+./install.sh                              # Installation de base (Swift + Flutter skills + RTK CLI recommandée)
+./install.sh --with-figma-skills          # + 7 skills Figma (opt-in depuis 2026-05-28)
 ./install.sh --with-vps                   # + agents VPS
 ./install.sh --with-teams                 # + Agent Teams (expérimental)
 ./install.sh --with-figma-mcp             # + configurer le serveur MCP Figma automatiquement
@@ -123,13 +124,14 @@ Hook PostToolUse de réécriture transparente : suivi (limites actuelles du prot
 
 ## Community Skills (bundlés par défaut)
 
-Figma (7) : figma-use, figma-implement-design, figma-code-connect, figma-generate-library, figma-generate-design, figma-create-design-system-rules, figma-create-new-file — installés sous `~/.claude/skills/figma-*/`
 Swift (7) : SwiftUI Pro, SwiftData Pro, Concurrency Pro, Testing Pro, iOS A11y, Architecture, Security — installés sous `~/.claude/skills/swift-*/`
 Flutter (12) : 10 skills officielles `flutter/skills` (BSD-3, équipe Flutter) — `flutter-add-integration-test` · `flutter-add-widget-preview` · `flutter-add-widget-test` · `flutter-apply-architecture-best-practices` · `flutter-build-responsive-layout` · `flutter-fix-layout-issues` · `flutter-implement-json-serialization` · `flutter-setup-declarative-routing` · `flutter-setup-localization` · `flutter-use-http-package` ; + 2 communautaires Harishwarrior (MIT) : `flutter-tester`, `owasp-mobile-security` — toutes installées sous `~/.claude/skills/flutter-*/`. Source officielle : https://github.com/flutter/skills. Consommées par Fluke (48).
 context-audit (1) : `/context-audit` — health score 0-100, détecte token waste (MCP inutiles · CLAUDE.md bloaté · skills surdimensionnées · settings manquants) — installé sous `~/.claude/skills/context-audit/`
 symbols (1) : `/symbols list|view|refs` — navigation LSP TypeScript/JavaScript ; remplace la lecture fichier entier quand on cherche un symbole spécifique ; économies mesurées −40 à −74% sur fichiers > 150L — installé sous `~/.claude/skills/symbols/` · prérequis : `npm install -g typescript-language-server typescript`
 architecture-diagram (1) : `/architecture-diagram` — diagrammes d'architecture HTML+SVG self-contained, $0, aucune API, 100% local (Cocoon-AI, MIT) — installé sous `~/.claude/skills/architecture-diagram/` · hint d'invocation depuis shuri (01) et strange (16)
 Obsidian/kepano (5) : `obsidian-markdown` (frontmatter+wikilinks+callouts) · `obsidian-bases` (.base files, vues filtrées avec formules) · `obsidian-cli` (interaction vault en ligne de commande) · `json-canvas` (.canvas files, mind maps/flowcharts) · `defuddle` (extraction Markdown propre depuis le web) — installés sous `~/.claude/skills/kepano-*/` · **base canonique pour la doc ulk** (specs = `obsidian-markdown` + `obsidian-bases` ; todo = format plugin Kanban Obsidian, voir `framework/agents/_shared/obsidian-doc-protocol.md`) · opt-out via `--without-obsidian-skills`
+
+figma-skills (7, opt-in) : figma-use, figma-implement-design, figma-code-connect, figma-generate-library, figma-generate-design, figma-create-design-system-rules, figma-create-new-file — installés sous `~/.claude/skills/figma-*/` via `--with-figma-skills` · hints : brique, agamotto (17)
 
 cwb-app-icon (1, opt-in) : `/cwb-app-icon` — génère AppIcon.appiconset natif via SnapAI (IA, ~$0.04) + mobicon · iOS 26 Liquid Glass · macOS/watchOS · installé sous `~/.claude/skills/cwb-app-icon/` via `--with-cwb-app-icon`
 hue (1, opt-in) : `/hue` — génère un design language complet (design-model.yaml + SKILL.md + tokens + composants + previews HTML) à partir d'une marque, URL, screenshots ou codebase · installé sous `~/.claude/skills/hue/` via `--with-hue-skill`

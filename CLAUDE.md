@@ -189,7 +189,7 @@ Skills clés :
 - `/ai-adoption` — part code IA via signaux git (0 API, local)
 - `caveman-shrink` proxy — −60% cache write MCP descriptions
 
-Design : Figma skills `figma-*/` · Obsidian/kepano `kepano-*/` · Platform HIG (iOS/macOS/Android via `ulk skills update`) · `/hue` (design language generator) · `creative-director` + `design-md` (nexu-io/open-design, Apache-2.0) — suite open-source Claude Design : `creative-director` orchestre brief → directions visuelles → critique 5D (150 design systems) ; `design-md` génère design.md structuré ; pipeline **`/hue` → `design-md`** ; install : `ulk skills update`. Hints : stark (58), agathe (60), mathieu (61).
+Design : Figma skills `figma-*/` (opt-in `--with-figma-skills`) · Obsidian/kepano `kepano-*/` · Platform HIG (iOS/macOS/Android via `ulk skills update`) · `/hue` (design language generator) · `creative-director` + `design-md` (nexu-io/open-design, Apache-2.0) — suite open-source Claude Design : `creative-director` orchestre brief → directions visuelles → critique 5D (150 design systems) ; `design-md` génère design.md structuré ; pipeline **`/hue` → `design-md`** ; install : `ulk skills update`. Hints : stark (58), agathe (60), mathieu (61).
 `/gstack` (garrytan/gstack, MIT, 103k★) — browser headless QA + équipe virtuelle 23 spécialistes (QA, security, review, release…) ; install : `npx skills add garrytan/gstack` ou `ulk skills update`. Hint : steve (27).
 
 Token optimization bundle : `--with-caveman-output-skill` · `--with-session-defaults` · `--with-context-mode` · `--with-caveman-shrink` · `--with-code-graph`.
