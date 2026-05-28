@@ -1002,10 +1002,13 @@
       "command": "resend",
       "check": "resend --version",
       "install": {
+        "macos": "brew install resend/cli/resend",
         "global": "npm i -g resend-cli",
-        "note": "Puis `resend login`. Gestion emails, broadcasts, templates, contacts, domaines, webhooks."
+        "note": "Source : https://github.com/resend/resend-cli (MIT). Auth via `resend login` ou env `RESEND_API_KEY`. `resend doctor` pour vérifier l'environnement. Couvre emails send + webhooks (CRUD + listen) + doctor ; domains/contacts/broadcasts/templates partiels (fallback MCP `resend-mcp` ou plugin Anthropic officiel pour la couverture complète). Voir `framework/agents/_shared/resend-protocol.md`."
       },
-      "replaces_mcp": null,
+      "replaces_mcp": "resend-mcp",
+      "fallback": "mcp",
+      "fallback_reason": "CLI couvre emails send + webhooks ; MCP requis pour templates / segments / topics / contact properties / API keys complets.",
       "required_by": [
         "brigitte",
         "marketing-maestro"
@@ -1018,7 +1021,8 @@
         "resend broadcasts list",
         "resend templates list",
         "resend domains list",
-        "resend whoami"
+        "resend webhooks listen",
+        "resend doctor"
       ]
     },
     {

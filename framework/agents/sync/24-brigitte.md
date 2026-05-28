@@ -4,6 +4,7 @@ type: custom-command
 description: Translate commits / changelogs for non-tech teams + sync with Notion / Linear. Use for 'update notion' / 'sync to linear' / 'translate changelog' / 'brigitte'. Not for code changes or doc generation (friday).
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__linear
 cli: resend (emails send, templates list, contacts, broadcasts)
+loads_skills: resend-cli, react-email, email-best-practices
 model: sonnet
 phase: ship
 invocation: /ulk:brigitte or "brigitte" or "sync" or "sync notion" or "sync linear"
@@ -13,6 +14,7 @@ extends:
   - _shared/cli-tools-protocol.md
   - _shared/notion-protocol.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/resend-protocol.md
 ---
 
 # Agent Brigitte

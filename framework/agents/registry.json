@@ -1,8 +1,8 @@
 {
-  "generated": "2026-05-27",
+  "generated": "2026-05-28",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 95,
+  "count": 94,
   "agents": [
     {
       "name": "blackemperor",
@@ -104,43 +104,6 @@
         "MEMORY.md",
         "docs/_memory/00-MOC.md"
       ],
-      "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null,
-      "effort": "xhigh"
-    },
-    {
-      "name": "mathieu",
-      "file": "agents/orchestrators/61-mathieu.md",
-      "category": "orchestrators",
-      "model": "opus",
-      "phase": "orchestrator",
-      "description": "Senior product strategist — product audit, roadmap, LLM integration, business model analysis. Use for 'product strategy' / 'audit my product' / 'roadmap'. Complement to Tony (tech) + Agathe (design).",
-      "tools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Bash",
-        "Write",
-        "Task",
-        "AskUserQuestionTool"
-      ],
-      "invocation": "/ulk:mathieu or \"mathieu\" or \"product strategy\" or \"stratégie produit\" or \"audit produit\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null,
-      "context_budget": 12000,
-      "loads_skills": [
-        "product-marketing",
-        "pricing",
-        "customer-research",
-        "competitor-profiling",
-        "creative-director",
-        "design-md"
-      ],
-      "loads_mcps": [],
-      "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
       "effort": "xhigh"
@@ -342,7 +305,12 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "resend-cli",
+        "resend",
+        "react-email",
+        "email-best-practices"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -1634,7 +1602,11 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "resend-cli",
+        "react-email",
+        "email-best-practices"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,

@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-05-27
+date: 2026-05-28
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**95 agents** — machine-readable: `agents/registry.json`
+**94 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -26,7 +26,6 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:blackemperor` | **opus**·xhigh | 🎭orchestrator | Unified orchestrator with 5 modes - audit, legacy, release, review, ship |
 | `/ulk:bruce` | **opus**·xhigh | 🎭orchestrator | Primary ulk entry point — orchestrates all 94 agents for any project. Use for... |
 | `/ulk:lovecraft` | **opus**·xhigh | 🎭orchestrator | Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), dist... |
-| `/ulk:mathieu` | **opus**·xhigh | 🎭orchestrator | Senior product strategist — product audit, roadmap, LLM integration, business... |
 | `/ulk:project-decomposer` | sonnet | 📋plan | Analyse des documents (specs, PRD, briefs, notes) et génère UN fichier markdo... |
 | `/ulk:tony` | **opus**·xhigh | 💡define | Recommend tech stack and architecture for new / legacy projects — questionnai... |
 
