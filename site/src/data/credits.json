@@ -160,6 +160,16 @@
         ]
       },
       {
+        "family": "hardcode-audit",
+        "author": null,
+        "source": null,
+        "license": null,
+        "version": null,
+        "skills": [
+          "hardcode-audit"
+        ]
+      },
+      {
         "family": "hue",
         "author": "Dominik Martin",
         "source": "https://github.com/dominikmartn/hue",
