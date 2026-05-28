@@ -6,6 +6,8 @@
 > et adaptée à l'écosystème ulk (Faru cards + mode obsidian legacy).
 >
 > Référence : `framework/agents/session/65-verify.md` (slash command `/ulk:verify`).
+>
+> **Note Opus 4.8 (2026-05-28)** : Opus 4.8 est ~4× moins susceptible que 4.7 de laisser passer un défaut dans son propre code sans le signaler, et flague plus volontiers les incertitudes. Le filet `/ulk:verify` (et son câblage 2b3 / bruce / task-runner) reste néanmoins **obligatoire** : le modèle est plus honnête, pas infaillible — la matrice de conformité capture les écarts spec ↔ code qu'aucune auto-évaluation ne remplace.
 
 ---
 

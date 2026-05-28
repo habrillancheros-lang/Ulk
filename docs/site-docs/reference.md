@@ -42,8 +42,8 @@ Quick-access reference for ulk commands, paths, variables, and terminology.
 | `/compact Preserve: X. Discard: Y.` | Targeted compact |
 | `/effort low` | Minimal reasoning (mechanical tasks) |
 | `/effort medium` | Most prompts — efficient default |
-| `/effort high` | Complex reasoning |
-| `/effort xhigh` | Default for Opus 4.7 agentic coding |
+| `/effort high` | Default for Opus 4.8 agentic coding |
+| `/effort xhigh` | Hardest tasks + long async workflows (was Opus 4.7 default) |
 | `/effort max` | Rarely justified |
 
 ### Audits
@@ -139,7 +139,7 @@ Quick-access reference for ulk commands, paths, variables, and terminology.
 
 | Variable | Default | Effect |
 |----------|---------|--------|
-| `CLAUDE_CODE_DISABLE_1M_CONTEXT` | unset | Set to `1` to disable Opus 4.7's 1M context window, force 200K (auto-compact at ~155K) |
+| `CLAUDE_CODE_DISABLE_1M_CONTEXT` | unset | Set to `1` to disable Opus's 1M context window (4.7/4.8), force 200K (auto-compact at ~155K) |
 | `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | unset | Set to `80` to trigger compact at 80% rather than at overflow |
 | `ANTHROPIC_API_KEY` | required for Managed Agents | Anthropic API key (first-party only — not Bedrock/Vertex) |
 | `AUTO_DREAM_MIN_HOURS` | 24 | Minimum hours between auto-dream cycles |

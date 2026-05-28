@@ -159,7 +159,9 @@ Activation : `./install.sh --with-session-defaults`.
 
 **PDF** : `pdftotext "$1" -` (texte brut → stdout) > `Read` (évite le chargement image coûteux).
 
-**Effort par prompt** : `/effort low` (mécanique) · `/effort medium` (défaut) · `/effort high` · `/effort xhigh` (défaut Opus) · `/effort max` (rarement justifié).
+**Effort par prompt** : `/effort low` (mécanique) · `/effort medium` · `/effort high` (**défaut Opus 4.8**) · `/effort xhigh` (tâches difficiles + workflows asynchrones longs) · `/effort max` (rarement justifié). Note : Opus 4.8 a abaissé le défaut de `xhigh` (4.7) à `high` ; ulk conserve `effort: xhigh` en frontmatter sur les agents opus comme surcharge délibérée (voir `_shared/model-policy.md`).
+
+**Fast mode** (`/fast`, Opus 4.8) — 2,5× plus rapide, et **3× moins cher** que sur les modèles précédents ($10/M input · $50/M output). Utile pour les itérations interactives où la latence prime.
 
 **Modèles sous-agents** : Haiku (mécanique, masse) · Sonnet (recherche, synthèse) · Opus (planification, arbitrages).
 
@@ -212,7 +214,7 @@ Outils : `/caveman` · `rtk proxy <cmd>` · Référence : `_shared/base-rules.md
 
 | Alias | Claude Code | Codex | Gemini | Mistral |
 |-------|-------------|-------|--------|---------|
-| opus | claude-opus-4-7 | o3 | gemini-2.5-pro | mistral-medium-3-5 |
+| opus | claude-opus-4-8 | o3 | gemini-2.5-pro | mistral-medium-3-5 |
 | sonnet | claude-sonnet-4-6 | gpt-4o | gemini-2.5-flash | mistral-small-3-1 |
 | haiku | claude-haiku-4-5 | gpt-4o-mini | gemini-2.0-flash | mistral-nemo |
 

@@ -42,4 +42,18 @@ Memory stored in `~/.claude/projects/<project>/memory/` with MEMORY.md index + t
 | blackemperor review | Code vs spec | Completeness matrix |
 
 ## `/simplify` — Built-in Simplification
-Spawns 3 parallel agents (reuse, quality, efficiency). Integrated in vision and 2b3.
+Depuis Claude Code 2.1.154, `/simplify` exécute une **review cleanup-only** (reuse · simplification · efficiency · altitude) et **applique** les correctifs (équivalent `/code-review --fix` sans la passe bug-hunting). Pour la chasse aux bugs, utiliser `/code-review` (sévérité réglable). Intégré dans vision et 2b3.
+
+## Dynamic Workflows — Orchestration native à grande échelle (research preview)
+Depuis Claude Code 2.1.154 (Opus 4.8). Claude écrit dynamiquement des scripts d'orchestration qui lancent **des dizaines à des centaines de sous-agents en parallèle** dans une même session (en arrière-plan), **vérifie ses sorties** avant de rapporter, puis converge. Cas d'usage phare : migrations à l'échelle du codebase (centaines de milliers de lignes) du kickoff au merge, avec la suite de tests existante comme barre de validation. Voir ses runs : `/workflows`.
+
+**Disponibilité** : plans **Enterprise / Team / Max** uniquement (research preview). Pas d'activation côté ulk — c'est une capacité native du harness.
+
+**Positionnement vs orchestrateurs ulk** :
+| | Dynamic Workflows (natif) | bruce (25) / blackemperor (18) |
+|---|---|---|
+| Parallélisme | dizaines–centaines de sous-agents anonymes | routage vers agents ulk spécialisés (domaine, mémoire) |
+| Force | travail mécanique massif (migration, refactor large) | jugement, séquencement, connaissance projet |
+| Verrou | plan payant + preview | disponible partout |
+
+Règle ulk : *Dynamic Workflows pour la masse mécanique homogène ; bruce/blackemperor pour l'arbitrage et le routage spécialisé.* Les deux se composent — un orchestrateur ulk peut déléguer une phase de migration brute à un dynamic workflow. À surveiller (backlog, pas d'intégration tant que la feature reste en preview + gated par plan).

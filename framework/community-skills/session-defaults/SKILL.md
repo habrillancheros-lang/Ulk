@@ -2,7 +2,7 @@
 name: session-defaults
 description: |
   Writes recommended token-economy env vars to ~/.claude/settings.json:
-  CLAUDE_CODE_DISABLE_1M_CONTEXT=1 (forces 200K context on Opus 4.7, cheaper + earlier compact)
+  CLAUDE_CODE_DISABLE_1M_CONTEXT=1 (forces 200K context on Opus 4.7/4.8, cheaper + earlier compact)
   CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80 (proactive compact at 80% vs overflow).
   Run once at setup. Idempotent — safe to re-run.
   Invoke with /session-defaults or "session defaults".
@@ -15,7 +15,7 @@ metadata:
 
 # /session-defaults — Optimisation token economy
 
-Applique les variables d'environnement recommandées pour réduire le coût des sessions Claude Code longues (Opus 4.7 notamment).
+Applique les variables d'environnement recommandées pour réduire le coût des sessions Claude Code longues (Opus 4.7/4.8 notamment).
 
 ## Pourquoi
 
@@ -23,7 +23,7 @@ Deux leviers indépendants, effet immédiat :
 
 | Variable | Défaut | Avec session-defaults | Gain |
 |----------|--------|----------------------|------|
-| `CLAUDE_CODE_DISABLE_1M_CONTEXT` | `0` (1M actif sur Opus 4.7) | `1` (force 200K) | Compact auto à ~155K au lieu de ~820K — sessions plus courtes, cache prefix plus stable |
+| `CLAUDE_CODE_DISABLE_1M_CONTEXT` | `0` (1M actif sur Opus 4.7/4.8) | `1` (force 200K) | Compact auto à ~155K au lieu de ~820K — sessions plus courtes, cache prefix plus stable |
 | `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | `95`+ | `80` | Compact proactif avant la dérive, préserve la qualité des réponses |
 
 Source : [Paweł Huryn — Claude Code's Limits Are Generous](https://x.com/PawelHuryn/status/2048170309396926577) · Boris Cherny (Anthropic).
@@ -105,7 +105,7 @@ Afficher le résumé suivant à l'utilisateur :
 
 Variables actives :
   CLAUDE_CODE_DISABLE_1M_CONTEXT = 1
-    → Opus 4.7 : contexte 1M désactivé, force 200K
+    → Opus (4.7/4.8) : contexte 1M désactivé, force 200K
     → Compact auto se déclenche à ~155K (~80% de 200K)
     → Préfixe de cache plus stable, sessions moins coûteuses
 

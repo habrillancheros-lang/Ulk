@@ -61,7 +61,7 @@ ulk est architecturé autour du format Claude Code (frontmatter YAML + custom-co
 
 | Alias ulk | Claude Code | OpenAI Codex | Gemini CLI | Mistral Vibe |
 |-----------|-------------|--------------|------------|--------------|
-| `opus` | claude-opus-4-7 | o3 | gemini-2.5-pro | mistral-medium-3-5 |
+| `opus` | claude-opus-4-8 | o3 | gemini-2.5-pro | mistral-medium-3-5 |
 | `sonnet` | claude-sonnet-4-6 | gpt-4o | gemini-2.5-flash | mistral-small-3-1 |
 | `haiku` | claude-haiku-4-5 | gpt-4o-mini | gemini-2.0-flash | mistral-nemo |
 

@@ -39,7 +39,7 @@ Référence complète : `_shared/discovery-protocol.md` § *Critères ULK-FDESC*
 **Vérifier** : `python3 framework/tools/description-audit.py` → score dans `docs/audits/agent-descriptions-<ts>.md`
 
 **Champs optionnels :**
-- `effort: xhigh|low` — override le niveau d'effort de la session pour ce sous-agent. Règle ulk : `xhigh` sur tous les agents `model: opus`, `low` sur les agents `model: haiku`. Absent = défaut du modèle (`high` pour sonnet, `xhigh` pour opus 4.7). Ne pas utiliser `max` (session-only, prone to overthinking).
+- `effort: xhigh|low` — override le niveau d'effort de la session pour ce sous-agent. Règle ulk : `xhigh` sur tous les agents `model: opus`, `low` sur les agents `model: haiku`. Absent = défaut du modèle (`high` pour sonnet **et** opus 4.8 — `xhigh` sur opus est donc une surcharge délibérée, voir `_shared/model-policy.md`). Ne pas utiliser `max` (session-only, prone to overthinking).
 - `memory: local` — uniquement pour les subagents `.claude/agents/` (persistent memory)
 - `isolation: worktree` — si l'agent doit travailler en worktree isolé (CC 2.1.49+). Bénéfices : contexte propre, pas de pollution main thread, branche dédiée pour review. **Piège** : les rapports écrits en chemin relatif disparaissent à la cleanup du worktree → toujours résoudre `MAIN_REPO=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)` et écrire en absolu. Voir `_shared/worktree-protocol.md`. Agents concernés : vision (05), sargeras (45), ed209 (52), robocop (11)
 - `extends:` — liste des fichiers `_shared/` dont l'agent hérite (convention documentaire, voir ci-dessous)
