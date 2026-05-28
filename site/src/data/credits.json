@@ -160,6 +160,16 @@
         ]
       },
       {
+        "family": "hardcode-audit",
+        "author": null,
+        "source": null,
+        "license": null,
+        "version": null,
+        "skills": [
+          "hardcode-audit"
+        ]
+      },
+      {
         "family": "hue",
         "author": "Dominik Martin",
         "source": "https://github.com/dominikmartn/hue",
@@ -473,6 +483,19 @@
       "skills": [
         "creative-director",
         "design-md"
+      ]
+    },
+    {
+      "repo": "resend/resend-skills",
+      "url": "https://github.com/resend/resend-skills",
+      "license": "MIT",
+      "type": "registry",
+      "skills": [
+        "agent-email-inbox",
+        "email-best-practices",
+        "react-email",
+        "resend",
+        "resend-cli"
       ]
     },
     {
@@ -1226,7 +1249,7 @@
           "command": "resend",
           "category": "email",
           "priority": "recommended",
-          "url": null
+          "url": "https://github.com/resend/resend-cli"
         }
       ]
     },
