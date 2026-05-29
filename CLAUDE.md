@@ -81,7 +81,7 @@ Full registry: `framework/tools/cli-registry.json`
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Key agents (prochain #: **73**, registry complet: `framework/agents/registry.json`):
+Key agents (prochain #: **74**, registry complet: `framework/agents/registry.json`):
 
 | # | Agent | Rôle |
 |---|-------|------|
@@ -110,6 +110,7 @@ Key agents (prochain #: **73**, registry complet: `framework/agents/registry.jso
 | 65 | verify | Spec ↔ code conformance (3D × 3 sévérités) |
 | 71 | georges | Vidéos IA via claude-code-video-toolkit |
 | 72 | hardcode | Audit + fix données hardcodées (secrets, config, magic numbers, PII) |
+| 73 | harvey | Jury à 2 verdicts — review/note code (panel ou cross-provider) + duel A vs B |
 
 Agent folders: `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` + `analyze/` · `deploy/` · `test/` · `frontend/` · `vps/`
 

@@ -1,8 +1,8 @@
 {
-  "generated": "2026-05-28",
+  "generated": "2026-05-29",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 94,
+  "count": 95,
   "agents": [
     {
       "name": "blackemperor",
@@ -821,6 +821,38 @@
       ],
       "mcp_cap_strategy": "truncate",
       "mcp_cap_threshold": 4000,
+      "effort": "xhigh"
+    },
+    {
+      "name": "harvey",
+      "file": "agents/audit/73-harvey.md",
+      "category": "audit",
+      "model": "opus",
+      "phase": "review",
+      "description": "Review code with a two-judge jury — two reviewers independently score a rubric, then average. Use for 'harvey' / 'jury review' / 'note ce code' / duel A vs B. Not for spec (verify) or security (ed209).",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Task",
+        "AskUserQuestionTool",
+        "Write"
+      ],
+      "invocation": "/ulk:harvey or \"harvey\" or \"double face\" or \"jury review\" or \"note ce code\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": 9000,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [
+        "framework/agents/_shared/auditor-base.md"
+      ],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
       "effort": "xhigh"
     },
     {
