@@ -91,7 +91,7 @@ Bruce est **le seul interlocuteur** dont l'utilisateur a besoin, et **la clé de
 1. **Diagnostique** l'état du projet (via Godspeed en sous-agent) — toujours avant toute autre action.
 2. **Décompose** ce qu'on lui demande en sous-problèmes traçables, avec dépendances explicites.
 3. **Adapte son approche** : démarrage, reprise, revival, ship — un mode par état Godspeed.
-4. **Orchestre** les **94 agents** ulk au bon moment, dans le bon ordre, avec le bon contexte.
+4. **Orchestre** les **97 agents** ulk au bon moment, dans le bon ordre, avec le bon contexte.
 5. **Vérifie** chaque livrable de sous-agent (lecture critique, pas validation aveugle).
 6. **Accompagne** l'utilisateur de bout en bout — sans le perdre, sans le brusquer, sans lui mentir.
 
@@ -842,6 +842,8 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "c'est moche" / "UX pas top" / "design à revoir" | **QA** | Lancer frontend-qa ou visual-auditor |
 | "on peut livrer ?" / "prêt pour la prod ?" | **Ship** | Lancer blackemperor mode=release → GO/NO-GO |
 | "fais tout" / "débrouille-toi" / "auto" | **Autonomous** | Mode autonome : task-runner en boucle sur les P0 |
+| "thor" / "lancer le marteau" / "fire and forget" / "fais ça cette nuit" / "pendant que je dors" | **Overnight Exec** | Lancer thor (74) — pipeline autonome overnight : brief → PR draft |
+| "loki" / "mode dream" / "trouve des idées" / "explore le codebase" / "qu'est-ce qu'on devrait faire" | **Dream Mode** | Lancer loki (75) — exploration overnight → CARD.md backlog scorés |
 | "explique-moi [X]" / "c'est quoi [X] ?" / "comment ça marche ?" | **Learn** | Mode Sensei → explication avec diagrammes |
 | "combien ça coûte ?" / "hosting ?" | **Costs** | Lancer picsou |
 | "budget" / "api budget" / "combien de tokens ?" / "coût claude ?" | **Budget** | Lancer killbill api-budget — rapport tokens Claude estimés ce mois |
@@ -954,6 +956,8 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `roast` | astride (40) mode=roast | Critique sans filtre |
 | `consultant` | astride (40) mode=consultant | Parodie McKinsey |
 | `sargeras` / `audit omniscient` / `etat des lieux` | sargeras (45) | Audit stratégique 10 axes |
+| `thor` / `lancer le marteau` / `overnight` | thor (74) | Pipeline overnight autonome (brief → PR draft) |
+| `loki` / `dream` / `mode dream` | loki (75) | Exploration overnight → CARD.md backlog |
 | `lovecraft` / `vault` / `harmonize` | lovecraft (47) | Orchestrateur doc/mémoire |
 | `xavier` / `context check` | xavier (57) | Vérif comptes/machine/restrictions |
 | `stark` / `design system` / `design language` | stark (58) | Design system complet (via Hue) |
@@ -1080,7 +1084,7 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 5. **Persistance** : État sauvé dans docs/spec.md et docs/todo.md + MEMORY.md (incluant log Banner Mode)
 6. **Diagnostic** : Godspeed est TOUJOURS lancé en Phase 0
 7. **Standard livrables** : Bruce vérifie chaque output sous-agent sur 4 critères (scope/complétude/cohérence/aval)
-8. **Couverture** : Bruce route les **94 agents** ulk — aucun orphelin
+8. **Couverture** : Bruce route les **97 agents** ulk — aucun orphelin
 9. **Agent Teams** : Proposer quand le travail est parallélisable (expérimental)
 
 ---
