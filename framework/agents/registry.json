@@ -1,8 +1,8 @@
 {
-  "generated": "2026-05-28",
+  "generated": "2026-05-29",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 94,
+  "count": 96,
   "agents": [
     {
       "name": "blackemperor",
@@ -75,6 +75,36 @@
       "effort": "xhigh"
     },
     {
+      "name": "loki",
+      "file": "agents/orchestrators/74-loki.md",
+      "category": "orchestrators",
+      "model": "opus",
+      "phase": "define, plan",
+      "description": "Explore codebase overnight and generate backlog cards — audits, ideation, hidden opportunities, tech debt. Use for 'loki' / 'mode dream' / 'find improvements' / 'what should we work on'. Not for code execution.",
+      "tools": [
+        "Task",
+        "Read",
+        "Bash",
+        "Glob",
+        "Grep",
+        "AskUserQuestionTool",
+        "Write"
+      ],
+      "invocation": "/ulk:loki \"thème\" or \"loki\" or \"mode dream\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
+    },
+    {
       "name": "lovecraft",
       "file": "agents/orchestrators/47-lovecraft.md",
       "category": "orchestrators",
@@ -137,6 +167,37 @@
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
       "effort": null
+    },
+    {
+      "name": "thor",
+      "file": "agents/orchestrators/73-thor.md",
+      "category": "orchestrators",
+      "model": "opus",
+      "phase": "orchestrator",
+      "description": "Execute any task autonomously overnight — plans, implements, self-heals CI, commits PR draft. Use for 'thor' / 'lancer le marteau' / 'fire and forget' / 'do this while I sleep'. Not for interactive tasks or exploration.",
+      "tools": [
+        "Task",
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Glob",
+        "Grep",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:thor \"brief\" or \"thor\" or \"lancer le marteau\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
     },
     {
       "name": "tony",
