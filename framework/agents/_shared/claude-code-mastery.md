@@ -315,6 +315,44 @@ Le consensus gagne.
 
 ---
 
+## 7c. Dynamic Workflows
+
+> Voir `_shared/dynamic-workflows-protocol.md` pour la documentation complète.
+> Annonce officielle : https://claude.com/blog/introducing-dynamic-workflows-in-claude-code
+> Sorti avec **Opus 4.8** (2026-05-28) · prérequis **Claude Code ≥ 2.1.154**.
+
+Troisième palier de parallélisme, au-dessus des subagents et des Agent Teams.
+Pour les chantiers **trop gros pour une seule passe** : Claude écrit lui-même un
+script qui découpe le travail et lance des **dizaines→centaines** de sous-agents
+en parallèle, **hors de la conversation** (le plan ne dérive pas), avec
+**vérification adversariale jusqu'à convergence** et **reprise sur interruption**.
+
+Garde-fous : **16 agents en parallèle**, **1000 au total** par run.
+
+### Activation
+
+```
+"Crée un workflow pour faire X"   → explicite (confirmation au 1er run)
+/effort → ultracode                → automatique (raisonnement xhigh, Claude décide)
+```
+
+Plans : Pro (activer dans `/config`) · Max/Team/Enterprise (d'office).
+
+### Subagents vs Agent Teams vs Dynamic Workflows
+
+| | Subagents | Agent Teams | Dynamic Workflows |
+|---|---|---|---|
+| **Échelle** | quelques-uns | poignée | dizaines→centaines |
+| **Coordination** | parent | liste partagée | script hors conversation |
+| **Vérification** | rapport parent | discussion pairs | adversariale → convergence |
+| **Coût** | bas | élevé | **très élevé** |
+
+> ⚠️ Anthropic prévient : **nettement plus de tokens** qu'une session classique.
+> Démarrer sur une tâche bien cadrée avant un gros morceau. Surveiller via
+> killbill (56) / picsou (26).
+
+---
+
 ## 8. Configuration Environnement
 
 ### Terminal Recommandé : Ghostty

@@ -27,6 +27,8 @@ effort: xhigh   # opus — orchestration, audit, raisonnement complexe (surcharg
 
 > **Note Opus 4.8 (2026-05-28)** : depuis Opus 4.8, le **défaut effort est `high`** (et non `xhigh` comme sur 4.7). Anthropic recommande `extra` (= `xhigh`) / `max` pour les tâches difficiles et les workflows asynchrones longs. ulk **conserve `effort: xhigh` sur tous les agents opus** — non plus pour s'aligner sur le défaut, mais comme **surcharge délibérée au-dessus du défaut** : orchestration, audits et reverse-engineering justifient le niveau de raisonnement maximal indépendamment de l'effort de session.
 
+> **Mode `ultracode` (Dynamic Workflows, 2026-05-28)** : le réglage `ultracode` du menu `/effort` pousse le raisonnement à `xhigh` **et** autorise Claude à déclencher seul des **Dynamic Workflows** — un script qui orchestre des dizaines→centaines de sous-agents hors conversation, avec vérification adversariale (16 en parallèle, 1000 max/run). Comme `/effort`, il se règle **par prompt** → n'invalide pas le préfixe de cache (Règle 5). À réserver aux chantiers massifs (audit dépôt entier, migration multi-fichiers) — **coût tokens nettement supérieur** à une session classique. Voir `dynamic-workflows-protocol.md`.
+
 ### Attribution dans ulk
 
 | `effort` | Agents | Justification |
