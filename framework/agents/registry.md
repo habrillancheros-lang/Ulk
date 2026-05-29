@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-05-28
+date: 2026-05-29
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**94 agents** — machine-readable: `agents/registry.json`
+**95 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -58,6 +58,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:frodo` | **opus**·xhigh | 🔍review | Audit UX/UI across 5 generations (Boomers → Gen Alpha) — friction, cognitive ... |
 | `/ulk:hardcode` | sonnet | 🔍review | Scan and fix hardcoded data — secrets/API keys, env-specific URLs/IPs, magic ... |
 | `/ulk:harper` | **opus**·xhigh | 🔍review | Adversarial review — spawns ≥ 2 competing sub-agents to find flaws in code / ... |
+| `/ulk:harvey` | **opus**·xhigh | 🔍review | Review code with a two-judge jury — two reviewers independently score a rubri... |
 | `/ulk:killbill` | **opus**·xhigh | 🚀ship | Audit and kill cloud waste — Vercel / GitHub / Neon cost analysis + kill swit... |
 | `/ulk:minitel` | sonnet | 🔨build, 🔍review | Write or audit UI microcopy — buttons, errors, empty states, onboarding, voic... |
 | `/ulk:perf-auditor` | sonnet | 🔍review | Audit complet de performance frontend et backend. Analyse bundle size, Core W... |
