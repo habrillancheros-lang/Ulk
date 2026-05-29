@@ -5,7 +5,7 @@
 Les agents ulk utilisent des **alias relatifs** dans leur frontmatter :
 
 ```yaml
-model: opus    # → dernier Claude Opus disponible (actuellement claude-opus-4-7)
+model: opus    # → dernier Claude Opus disponible (actuellement claude-opus-4-8)
 model: sonnet  # → dernier Claude Sonnet disponible (actuellement claude-sonnet-4-6)
 model: haiku   # → dernier Claude Haiku disponible (actuellement claude-haiku-4-5)
 ```
@@ -21,16 +21,18 @@ Le champ `effort:` dans le frontmatter d'un sous-agent **override le niveau de l
 
 ```yaml
 effort: low     # haiku — scanners déterministes, pas de raisonnement
-effort: xhigh   # opus — orchestration, audit, raisonnement complexe (défaut Opus 4.7)
+effort: xhigh   # opus — orchestration, audit, raisonnement complexe (surcharge délibérée : Opus 4.8 défaut = `high`)
 # pas de champ  # sonnet — défaut `high`, satisfaisant pour les tâches focalisées
 ```
+
+> **Note Opus 4.8 (2026-05-28)** : depuis Opus 4.8, le **défaut effort est `high`** (et non `xhigh` comme sur 4.7). Anthropic recommande `extra` (= `xhigh`) / `max` pour les tâches difficiles et les workflows asynchrones longs. ulk **conserve `effort: xhigh` sur tous les agents opus** — non plus pour s'aligner sur le défaut, mais comme **surcharge délibérée au-dessus du défaut** : orchestration, audits et reverse-engineering justifient le niveau de raisonnement maximal indépendamment de l'effort de session.
 
 ### Attribution dans ulk
 
 | `effort` | Agents | Justification |
 |----------|--------|---------------|
 | `low` | godspeed (00), gandalf (34), tools-checker (43) | Haiku, scripts déterministes, output structuré — pas de raisonnement |
-| `xhigh` | Tous les agents `model: opus` (20 agents) | Garantit le niveau de raisonnement maximal indépendamment de la session |
+| `xhigh` | Tous les agents `model: opus` (20 agents) | Surcharge au-dessus du défaut Opus 4.8 (`high`) — garantit le raisonnement maximal indépendamment de la session |
 | *(absent)* | Tous les agents `model: sonnet` | Défaut `high` suffisant — pas de besoin de surcharger |
 
 ### Règles de gouvernance `effort:`

@@ -249,7 +249,7 @@ ulk tire parti des features récentes de Claude Code :
 | `/branch` (ex `/fork`) | 2.1.71 | Forks de conversation pour explorer plusieurs pistes |
 | `isolation: "worktree"` | 2.1.49 | Audits propres (Sargeras, ED-209) — voir `docs/todo.md` ULK-207 |
 | Subagent forké | 2.1.117 | `CLAUDE_CODE_FORK_SUBAGENT=1` réduit la pollution contexte des orchestrateurs |
-| Opus 4.7 / Sonnet 4.6 / Haiku 4.5 | 2.1.111+ | Alias `opus`/`sonnet`/`haiku` dans frontmatter — résolution auto vers la dernière version |
+| Opus 4.8 / Sonnet 4.6 / Haiku 4.5 | 2.1.111+ | Alias `opus`/`sonnet`/`haiku` dans frontmatter — résolution auto vers la dernière version |
 | `effort:` frontmatter | 2.1.111+ | Override le niveau d'effort par sous-agent (`xhigh` opus, `low` haiku) — protège la qualité même si la session est sur un effort plus bas |
 | `opusplan` model alias | 2.1.x | Opus en plan mode, Sonnet en exécution — **non recommandé pour ulk** (Bruce orchestre hors plan mode) |
 

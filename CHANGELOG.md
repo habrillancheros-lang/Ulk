@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Alignement Claude Opus 4.8** (sortie 2026-05-28, Claude Code 2.1.154) — les alias relatifs `opus`/`sonnet`/`haiku` résolvent automatiquement vers 4.8, aucune modification d'agent requise. Mises à jour documentaires :
+  - `_shared/model-policy.md`, `agents-authoring.md` — le défaut effort Opus passe de `xhigh` (4.7) à `high` (4.8) ; ulk **conserve `effort: xhigh`** sur les 20 agents opus, désormais comme **surcharge délibérée au-dessus du défaut** (et non plus alignement sur le défaut).
+  - `CLAUDE.md`, `GEMINI.md`, `_shared/multi-provider-protocol.md`, `README.md` — table de mapping modèles → `claude-opus-4-8` ; ajout note fast mode (2× rate / 2,5× vitesse, 3× moins cher que sur modèles précédents).
+  - `_shared/context-hygiene-protocol.md` (Règle 5) — nuance : la Messages API accepte des entrées `system` mid-task → injection de contexte par les orchestrateurs cache-safe (changer modèle/MCP reste un cache miss).
+  - `_shared/verify-protocol.md` — note honnêteté Opus 4.8 (~4× moins de défauts laissés passer) ; le filet `/ulk:verify` reste obligatoire.
+  - `docs/site-docs/{token-economy,reference}.md`, `session-defaults` skill + `install-reference.md` — défaut effort + mentions 1M context rendues version-agnostiques (4.7/4.8).
+- **Dynamic Workflows** (`native-features.md`) — documentation de la feature native research-preview (orchestration de dizaines–centaines de sous-agents, Enterprise/Team/Max) et de son positionnement vs bruce (25) / blackemperor (18). À surveiller, pas d'intégration tant que gated par plan + preview. `/simplify` mis à jour (cleanup-only + applique les fixes depuis 2.1.154).
+
 ### Added
 
 - **Mécanisme anti-données-hardcodées (3 couches + agent)** — détecte secrets/tokens, config env-spécifique (URLs/IPs), magic numbers et PII/fake data.

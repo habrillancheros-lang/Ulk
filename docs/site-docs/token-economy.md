@@ -101,7 +101,7 @@ Lock tools and model before the first request. Do not use `/model` mid-session.
 }
 ```
 
-- `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` — disables Opus 4.7's 1M context, forces 200K (auto-compact at ~155K, more predictable and cheaper)
+- `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` — disables Opus's 1M context (4.7/4.8), forces 200K (auto-compact at ~155K, more predictable and cheaper)
 - `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80` — triggers compact at 80% rather than at overflow
 
 Apply via: `./install.sh --with-session-defaults` (installs the `/session-defaults` skill)
@@ -235,13 +235,13 @@ Injects a system prompt that forces terse mode on all Claude reports in the sess
 
 ## Effort Levels
 
-Reasoning effort is adjusted per-prompt, not per-session. The default for Opus 4.7 (`xhigh`) burns ~2× the tokens of `medium` for most tasks.
+Reasoning effort is adjusted per-prompt, not per-session. Opus 4.8 defaults to `high` (Opus 4.7 defaulted to `xhigh`); `xhigh` burns ~2× the tokens of `medium` for most tasks.
 
 ```
 /effort low     # Mechanical fixes, reformatting, no judgment required
 /effort medium  # Most prompts — massive savings vs default
-/effort high    # Complex reasoning but not heavy planning
-/effort xhigh   # Default for Opus 4.7 agentic coding
+/effort high    # Default for Opus 4.8 agentic coding
+/effort xhigh   # Hardest tasks + long async workflows (was the Opus 4.7 default)
 /effort max     # Diminishing returns — rarely justified (~2× xhigh cost)
 ```
 

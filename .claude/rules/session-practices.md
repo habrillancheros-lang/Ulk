@@ -110,8 +110,8 @@ L'effort de raisonnement (`/effort`) s'ajuste **par prompt**, pas par session.
 ```
 /effort low     # fixes mécaniques, reformatage
 /effort medium  # plupart des prompts (économie massive vs défaut)
-/effort high    # raisonnement complexe
-/effort xhigh   # défaut Opus 4.7 — coding agentique
+/effort high    # défaut Opus 4.8 — coding agentique
+/effort xhigh   # tâches difficiles + workflows asynchrones longs (était le défaut sur 4.7)
 /effort max     # rendements décroissants, rarement justifié
 ```
 
@@ -120,4 +120,4 @@ Règle : `medium` par défaut. `xhigh`/`max` uniquement pour la planification lo
 ## Skill `/session-defaults` (opt-in)
 - Écrit `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` et `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80` dans `~/.claude/settings.json`
 - Activation : `./install.sh --with-session-defaults`
-- Économie estimée : significant reduction sur les sessions Opus 4.7 longues
+- Économie estimée : significant reduction sur les sessions Opus longues

@@ -81,7 +81,7 @@ gh pr list                      # GitHub CLI
 
 | Alias ulk | Claude Code | Gemini CLI |
 |-----------|-------------|------------|
-| `opus` | claude-opus-4-7 | gemini-2.5-pro |
+| `opus` | claude-opus-4-8 | gemini-2.5-pro |
 | `sonnet` | claude-sonnet-4-6 | gemini-2.5-flash |
 | `haiku` | claude-haiku-4-5 | gemini-2.0-flash |
 

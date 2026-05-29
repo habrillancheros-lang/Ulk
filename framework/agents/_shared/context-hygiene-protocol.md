@@ -204,6 +204,9 @@ Le prompt cache est le levier le plus puissant dans Claude Code. Chaque cache hi
 | Retirer un outil mid-session | ❌ Invalide le préfixe — cache miss total |
 | `/model` mid-session | ❌ Invalide le préfixe — cache miss total |
 | Outil steady, usage continu | ✅ Cache hit répété — reset TTL gratuit |
+| Entrée `system` injectée mid-task (Messages API, Opus 4.8) | ✅ Cache-safe — mise à jour des instructions sans casser le préfixe |
+
+> **Nuance Opus 4.8 (2026-05-28)** : la Messages API accepte désormais des entrées `system` dans le tableau `messages`. On peut **mettre à jour les instructions, permissions, budgets de tokens ou le contexte d'environnement en cours de tâche sans invalider le prompt cache** ni passer par un tour utilisateur. Cela ne lève **pas** l'interdiction de changer de modèle / d'ajouter-retirer un MCP mid-session (toujours un cache miss total) — mais l'injection de contexte par les orchestrateurs (`CONTEXTE PROJET:` aux sous-agents) devient cache-safe.
 
 ### À faire
 
