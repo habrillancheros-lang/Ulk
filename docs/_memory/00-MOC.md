@@ -23,14 +23,15 @@ tags: [moc, memory]
 
 ## Statistiques
 
-Stats : Total 5 · Dernière capture 2026-05-23 · Dernière distribution jamais
+Stats : Total 6 · Dernière capture 2026-05-29 · Dernière distribution jamais
 
 ## Entrées
 
-### Lessons (3)
+### Lessons (4)
 - [[03-lessons/npm-workspaces-peerdeps-typescript-conflict|npm workspaces + peerDeps — conflit TypeScript silencieux]] — `critical` · 2026-04-20
 - [[03-lessons/ci-rouge-chronique-signal-mort|CI rouge chronique = signal mort]] — `high` · 2026-04-20
 - [[03-lessons/installateur-go-interface-installable-6-types|Installateur Go — interface Installable + 6 types concrets]] — `high` · 2026-05-04
+- [[03-lessons/harness-superieur-au-modele|Le harness compte plus que le modèle (vibe-check Opus 4.8)]] — `high` · 2026-05-29
 
 ### Patterns (2)
 - [[04-patterns/ci-hardening-checklist-4-lignes-yaml|CI hardening checklist — 4 lignes YAML à fort impact]] · 2026-04-20
