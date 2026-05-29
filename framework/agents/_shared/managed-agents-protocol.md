@@ -18,7 +18,7 @@ Un agent est candidat au portage si **toutes** ces conditions sont remplies :
 | **Phase longue > 10 min** | Sessions autonomes longues (audit, checkpoint quotidien, mémoire) |
 | **Output persistable** | Le rapport est écrit dans `/mnt/session/outputs/` ou via custom tool host-side |
 
-**Agents portés** : `2b3` (checkpoint quotidien), `sargeras` (audit 10 axes), `ed209` (audit sécu), `ci-guard` (CI auto-fix), `lovecraft` (memory capture).
+**Agents portés** : `2b3` (checkpoint quotidien), `sargeras` (audit 10 axes), `ed209` (audit sécu), `ci-guard` (CI auto-fix), `lovecraft` (memory capture), `thor` (pipeline overnight), `loki` (dream mode exploration).
 
 Agents **non portables** sans refactoring : agents interactifs (`AskUserQuestionTool`), agents avec mémoire locale non externalisable, agents qui lisent `~/.claude/`.
 
@@ -88,6 +88,24 @@ managed-agents:
   memory_store: true
   output_path: /mnt/memory/{store}/
   sync_target: docs/_memory/
+
+# thor — pipeline overnight autonome
+managed-agents:
+  model: claude-sonnet-4-6
+  environment: ulk-dev
+  custom_tools: [git_commit, git_push, gh_pr_create, resend_email]
+  trigger: on-demand
+  task_budget: 200000
+  output_path: /mnt/session/outputs/thor-{ts}.md
+
+# loki — exploration overnight (dream mode)
+managed-agents:
+  model: claude-sonnet-4-6
+  environment: ulk-audit
+  tools: [bash, computer, web_fetch]
+  trigger: on-demand
+  task_budget: 100000
+  output_path: /mnt/session/outputs/loki-{ts}.md
 ```
 
 **Règle modèle** : `model: opus` dans le frontmatter local → `model: claude-sonnet-4-6` dans `managed-agents:`. Le bloc `managed-agents:` prend toujours le dessus sur le champ `model:` racine.

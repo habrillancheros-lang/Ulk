@@ -41,6 +41,40 @@
 "J'ai une idée"     → bruce (25)
 ```
 
+## Overnight (Autonomous / Fire-and-Forget)
+
+```
+"Thor" / "lancer le marteau" / "fais ça cette nuit"
+  → thor (74) — brief ou CARD.md
+      ↓
+   godspeed(00) → plan adversarial → task-runner(04) → robocop(11) loop
+      ↓
+   verify(65) → 2b3(08) PR draft → rapport async
+
+"Loki" / "mode dream" / "trouve quoi faire"
+  → loki (75)
+      ↓
+   godspeed(00) + sargeras(45) + ed209(52) [parallèle]
+      ↓
+   scoring impact×effort×risque → shuri(01) → N CARD.md dans docs/backlog/
+```
+
+**Workflow naturel Thor + Loki :**
+```
+Soir  → loki    → docs/backlog/YYYY-MM-DD-loki-<slug>/CARD.md × N
+Matin → choisir → /ulk:thor <CARD.md>
+Soir  → thor    → PR draft le lendemain matin
+```
+
+**Distinction Thor vs blackemperor :**
+
+| | Thor (74) | blackemperor (18) |
+|--|-----------|-------------------|
+| Input | brief / CARD.md | état projet |
+| Output | PR draft ciblée | livraison complète |
+| Scope | une feature précise | release multi-étapes |
+| Mode | fire-and-forget | interactif |
+
 ## Documentation
 
 ```
