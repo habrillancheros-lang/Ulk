@@ -162,7 +162,9 @@ Activation : `./install.sh --with-session-defaults`.
 
 **PDF** : `pdftotext "$1" -` (texte brut → stdout) > `Read` (évite le chargement image coûteux).
 
-**Effort par prompt** : `/effort low` (mécanique) · `/effort medium` · `/effort high` (**défaut Opus 4.8**) · `/effort xhigh` (tâches difficiles + workflows asynchrones longs) · `/effort max` (rarement justifié). Note : Opus 4.8 a abaissé le défaut de `xhigh` (4.7) à `high` ; ulk conserve `effort: xhigh` en frontmatter sur les agents opus comme surcharge délibérée (voir `_shared/model-policy.md`).
+**Effort par prompt** : `/effort low` (mécanique) · `/effort medium` · `/effort high` (**défaut Opus 4.8**) · `/effort xhigh` (tâches difficiles + workflows asynchrones longs) · `/effort max` (rarement justifié) · `/effort` → **`ultracode`** (xhigh + Dynamic Workflows auto). Note : Opus 4.8 a abaissé le défaut de `xhigh` (4.7) à `high` ; ulk conserve `effort: xhigh` en frontmatter sur les agents opus comme surcharge délibérée (voir `_shared/model-policy.md`).
+
+**Dynamic Workflows** (Opus 4.8, Claude Code ≥ 2.1.154) — pour les chantiers trop gros pour une passe (audit dépôt entier, migration multi-fichiers), Claude orchestre des dizaines→centaines de sous-agents hors conversation, avec vérification adversariale (16 //, 1000 max/run, reprise sur interruption). Déclenchement : *« crée un workflow… »* ou mode `ultracode`. ⚠️ **coût tokens nettement supérieur** — démarrer sur une tâche cadrée. Protocole : `_shared/dynamic-workflows-protocol.md`.
 
 **Fast mode** (`/fast`, Opus 4.8) — 2,5× plus rapide, et **3× moins cher** que sur les modèles précédents ($10/M input · $50/M output). Utile pour les itérations interactives où la latence prime.
 

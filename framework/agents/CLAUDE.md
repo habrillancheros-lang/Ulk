@@ -40,6 +40,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 | `update-protocol.md` | Incremental doc updates (never full rewrite) |
 | `context-protocol.md` | Inter-agent context passing (saves 3-10K tokens/agent) |
 | `agent-teams.md` | Agent Teams coordination (experimental) |
+| `dynamic-workflows-protocol.md` | **Dynamic Workflows** (Opus 4.8, CC ≥ 2.1.154) — script auto-orchestrant des dizaines→centaines de sous-agents hors conversation, vérification adversariale jusqu'à convergence (16 //, 1000 max/run, reprise). Activation : « crée un workflow… » ou mode `ultracode` (`/effort`). 3ᵉ palier de parallélisme au-dessus de subagents + Agent Teams. ⚠️ coût tokens élevé. |
 | `workflows.md` | Invocation patterns by use case |
 | `memory-protocol.md` | Vault loop: MEMORY.md → docs/_memory/ |
 | `auditor-base.md` | Report template + scoring system |
