@@ -52,7 +52,7 @@ ulk ma CLI / SDK TypeScript ──▶  Agent + Environment + Session
 
 ### Phase 0 — Spikes de validation
 
-> **Statut : bloqué — `ant` CLI non installée (TOOL-MA-001 requis)**
+> **Statut : bloqué — clé API Anthropic Managed Agents requise (beta)**
 
 | Spike | Livrable |
 |-------|----------|
@@ -65,7 +65,6 @@ ulk ma CLI / SDK TypeScript ──▶  Agent + Environment + Session
 
 | Tâche | Description |
 |-------|-------------|
-| TOOL-MA-001 | `ant` CLI dans `install.sh --with-managed-agents` |
 | TOOL-MA-002 | Générateur `generate-managed-agents.cjs` → `*.agent.yaml` |
 | TOOL-MA-003 | Environments templates (audit / dev / ci) |
 | TOOL-MA-004 | Orchestrateur TypeScript template (SSE + custom tools) |
