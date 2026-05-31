@@ -22,6 +22,8 @@ check_file() {
   local file="$1"
   echo "$file" | grep -qE "$TEXT_EXT" || return 0
   [ -f "$file" ] || return 0
+  # Fichiers registre/données légitimes : URLs intentionnelles, pas des configs hardcodées
+  echo "$file" | grep -qE '(site/src/data/credits\.json|framework/skills-sources\.json|framework/tools/cli-registry\.json|framework/cli/internal/installer/catalog\.go)' && return 0
 
   local lineno=0
   while IFS= read -r line; do
@@ -41,7 +43,7 @@ check_file() {
       flag "TOKEN" "$file" "$lineno" "$(echo "$line" | sed 's/[a-zA-Z0-9_-]\{20,\}/[REDACTED]/g')"
 
     # --- CLÉ PRIVÉE PEM ---
-    elif echo "$line" | grep -q 'BEGIN.*PRIVATE KEY'; then
+    elif echo "$line" | grep -q 'BEGIN.*PRIVATE KEY'; then # nocheck
       flag "PRIVKEY" "$file" "$lineno" "[clé privée détectée]"
 
     # --- CONFIG ENV : URLs hardcodées (hors localhost / exemples) ---

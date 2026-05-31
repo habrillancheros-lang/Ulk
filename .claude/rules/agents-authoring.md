@@ -85,7 +85,7 @@ extends:
 | `memory-protocol.md` | Agents avec mémoire persistante |
 | `simplify-principles.md` | Agents avec mode simplification |
 | `obsidian-doc-protocol.md` | Agents qui touchent `docs/spec*`, `docs/todo.md`, `docs/_memory/**` (Shuri 01, Task Runner 04, Bruce 25, 2b3 08, Lovecraft 47, Godspeed 00, …) — format Obsidian + CLIs `notesmd-cli` / `curl.md` / `defuddle` / `pandoc` |
-| `curl-md-protocol.md` | Agents qui consultent / extraient une URL (Strange 16, Shuri 01, Mathieu 61, Tony 50, Stark 58, Agathe 60, Jean-Claude 63, SEO-auditor 32, …) — `curl.md` est le premier réflexe ; remplace `WebFetch` et `defuddle parse <url>` |
+| `curl-md-protocol.md` | Agents qui consultent / extraient une URL (Strange 16, Shuri 01, Obi-Wan 61, Tony 50, Stark 58, Agathe 60, Jean-Claude 63, SEO-auditor 32, …) — `curl.md` est le premier réflexe ; remplace `WebFetch` et `defuddle parse <url>` |
 | `faru-protocol.md` | Agents qui gèrent specs/tasks en mode faru (Shuri 01, Task Runner 04, 2b3 08) — détection `DOC_MODE`, branches `docs/backlog/` vs `docs/todo.md` |
 
 ## Phase (champ obligatoire)

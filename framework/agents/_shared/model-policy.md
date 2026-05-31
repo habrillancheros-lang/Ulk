@@ -116,7 +116,7 @@ Réserver haiku aux agents qui exécutent des scripts déterministes et retourne
 | killbill | `audit/56-killbill.md` | Cost killer + killswitch destructif (Vercel/GitHub/Neon) |
 | stark | `frontend/58-stark.md` | Designer en chef, design system from-scratch via Hue |
 | agathe | `audit/60-agathe.md` | DA en chef, mode `orchestrate` route Stark/Agamotto/Brique/Visual-Auditor |
-| mathieu | `orchestrators/61-mathieu.md` | Senior Product Strategist (audit/advise/llm-integration/roadmap) |
+| obiwan | `orchestrators/61-obiwan.md` | Chief Product Officer (audit/advise/llm-integration/roadmap) |
 | frodo | `audit/62-frodo.md` | Audit générationnel 5 cohortes × 5 dimensions UX |
 | frontend-orchestrateur | `frontend/00-orchestrateur.md` | Orchestrateur frontend (route brique/qa/visual) |
 | benjamin | `analyze/64-benjamin.md` | Devil's advocate / DD lens, raisonnement contre-courant structuré |

@@ -86,11 +86,15 @@ Authored by ulk and shipped in the toolkit (listed for completeness).
 - **session-defaults** — session-defaults
 - **symbols** — symbols
 
-## External skills — registry (16)
+## External skills — registry (18)
 
 Fetched on demand via `ulk skills update`, declared in
 `framework/skills-sources.json`.
 
+- [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) — MIT · registry
+  - cpo-advisor
+- [borghei/Claude-Skills](https://github.com/borghei/Claude-Skills) — MIT + Commons Clause · registry
+  - outcome-roadmap
 - [content-designer/ux-writing-skill](https://github.com/content-designer/ux-writing-skill) — MIT · registry
   - ux-writing
 - [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) — MIT · registry

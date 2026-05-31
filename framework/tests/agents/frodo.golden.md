@@ -45,7 +45,7 @@ required_patterns:
   - "Pas d'invention de signaux"
   - "essentialisation"
   - "agathe (60)"
-  - "mathieu (61)"
+  - "obiwan (61)"
   - "Stark (58)"
   - "a11y-auditor"
   - "shuri (01)"

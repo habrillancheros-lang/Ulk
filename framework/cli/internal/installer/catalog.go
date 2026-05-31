@@ -337,7 +337,7 @@ var All = []Installable{
 		base: base{key: "ai-adoption", flag: "--with-ai-adoption-skill", label: "ai-adoption", description: "/ai-adoption (ulk, MIT; methodo loupe) - mesure l'authorship IA depuis les signaux de commit, deck via visual-explainer", removeGlobs: []string{"skills/ai-adoption"}, category: "skills-opt",
 			pedagogy: Pedagogy{
 				Why:     "Mesure la part de code ecrit avec IA depuis les signaux de commit (trailers, footers, bots), en local.",
-				Unlocks: "Skill /ai-adoption ; deck via visual-explainer, metriques mathieu (61)/killbill (56).",
+				Unlocks: "Skill /ai-adoption ; deck via visual-explainer, metriques obiwan (61)/killbill (56).",
 				Without: "Pas de mesure d'adoption IA : la part humain/IA et sa tendance restent invisibles.",
 			}},
 		communitySubdir: "ai-adoption",
@@ -457,7 +457,7 @@ var All = []Installable{
 		base: base{key: "visual-explainer", flag: "--with-visual-explainer-skill", label: "visual-explainer", description: "visual-explainer (nicobailon, MIT) — transforme la sortie terminale en pages HTML self-contained (diagrammes Mermaid + slides + diff/plan reviews + tables + recaps)", removeGlobs: []string{"skills/visual-explainer"}, category: "skills-opt",
 			pedagogy: Pedagogy{
 				Why:     "Rend en HTML stylé ce qui finirait en ASCII illisible : diagrammes, plans, diff reviews, slides, tables.",
-				Unlocks: "Commandes /visual-explainer:* pour shuri (01), strange (16), mathieu (61), 2b3 (08).",
+				Unlocks: "Commandes /visual-explainer:* pour shuri (01), strange (16), obiwan (61), 2b3 (08).",
 				Without: "Les diagrammes et tables > 3 colonnes restent en ASCII : illisibles dès qu'on dépasse la trame.",
 			}},
 		communitySubdir: "visual-explainer",
@@ -538,7 +538,7 @@ var All = []Installable{
 		base: base{key: "kami", flag: "--with-kami-skill", label: "kami", description: "documents pro (One-Pager, Long Doc, Slides…) via npx skills", category: "skills-opt",
 			pedagogy: Pedagogy{
 				Why:     "Met en page des documents pro : one-pager, white paper, lettre, portfolio, CV, slides, landing page.",
-				Unlocks: "Skill kami pour les livrables de shuri (01), mathieu (61) et tony (50).",
+				Unlocks: "Skill kami pour les livrables de shuri (01), obiwan (61) et tony (50).",
 				Without: "Pas de générateur de documents mis en page : livrables produits à la main.",
 			}},
 		dep:     "npx",

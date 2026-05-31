@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-29",
+  "generated": "2026-05-31",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 97,
@@ -134,6 +134,45 @@
         "MEMORY.md",
         "docs/_memory/00-MOC.md"
       ],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": "xhigh"
+    },
+    {
+      "name": "obiwan",
+      "file": "agents/orchestrators/61-obiwan.md",
+      "category": "orchestrators",
+      "model": "opus",
+      "phase": "orchestrator",
+      "description": "Chief Product Officer — product audit, roadmap, LLM integration, business model, portfolio arbitrage. Use for 'product strategy' / 'audit produit' / 'CPO' / 'roadmap'. Complement to Tony (tech) + Agathe (design).",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:obiwan or \"obiwan\" or \"obi-wan\" or \"CPO\" or \"product strategy\" or \"stratégie produit\" or \"audit produit\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": 12000,
+      "loads_skills": [
+        "product-marketing",
+        "pricing",
+        "customer-research",
+        "competitor-profiling",
+        "creative-director",
+        "design-md",
+        "cpo-advisor",
+        "outcome-roadmap"
+      ],
+      "loads_mcps": [],
+      "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
       "effort": "xhigh"
@@ -557,7 +596,7 @@
       "category": "audit",
       "model": "sonnet",
       "phase": "review",
-      "description": "Audit and advise on music-tech projects — Laravel / AI / music APIs (Spotify, MusicBrainz, Bandsintown). Use for 'musitech audit' / 'music platform advice' / 'alex'. Complement to Mathieu (product strategy).",
+      "description": "Audit and advise on music-tech projects — Laravel / AI / music APIs (Spotify, MusicBrainz, Bandsintown). Use for 'musitech audit' / 'music platform advice' / 'alex'. Complement to Obi-Wan (product strategy).",
       "tools": [
         "Read",
         "Write",

@@ -1,7 +1,7 @@
 ---
 name: alex
 type: custom-command
-description: Audit and advise on music-tech projects — Laravel / AI / music APIs (Spotify, MusicBrainz, Bandsintown). Use for 'musitech audit' / 'music platform advice' / 'alex'. Complement to Mathieu (product strategy).
+description: Audit and advise on music-tech projects — Laravel / AI / music APIs (Spotify, MusicBrainz, Bandsintown). Use for 'musitech audit' / 'music platform advice' / 'alex'. Complement to Obi-Wan (product strategy).
 tools: Read, Write, Glob, Grep, Bash, WebSearch, Task, AskUserQuestionTool
 model: sonnet
 phase: review

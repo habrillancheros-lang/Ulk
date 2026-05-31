@@ -129,7 +129,7 @@
     "repo": "coreyhaines31/marketingskills",
     "skill": "product-marketing",
     "type": "registry",
-    "description": "Fondation marketing — contexte produit/audience/positioning. Hint : tony (50), mathieu (61).",
+    "description": "Fondation marketing — contexte produit/audience/positioning. Hint : tony (50), obiwan (61).",
     "license": "MIT"
   },
   {
@@ -137,7 +137,7 @@
     "repo": "coreyhaines31/marketingskills",
     "skill": "customer-research",
     "type": "registry",
-    "description": "Analyse qualitative utilisateur — interviews, synthèse, jobs-to-be-done. Complémentaire à frodo (62), mathieu (61).",
+    "description": "Analyse qualitative utilisateur — interviews, synthèse, jobs-to-be-done. Complémentaire à frodo (62), obiwan (61).",
     "license": "MIT"
   },
   {
@@ -145,7 +145,7 @@
     "repo": "coreyhaines31/marketingskills",
     "skill": "pricing",
     "type": "registry",
-    "description": "Décision pricing/packaging — stratégie, tiers, freemium. Hint : mathieu (61).",
+    "description": "Décision pricing/packaging — stratégie, tiers, freemium. Hint : obiwan (61).",
     "license": "MIT"
   },
   {
@@ -177,7 +177,7 @@
     "repo": "coreyhaines31/marketingskills",
     "skill": "competitor-profiling",
     "type": "registry",
-    "description": "Profiling concurrents depuis URLs — positionnement, forces/faiblesses. Hint : mathieu (61), benjamin (64).",
+    "description": "Profiling concurrents depuis URLs — positionnement, forces/faiblesses. Hint : obiwan (61), benjamin (64).",
     "license": "MIT"
   },
   {
@@ -209,7 +209,7 @@
     "repo": "nexu-io/open-design",
     "skill": "design-md",
     "type": "registry",
-    "description": "Génération design system en Markdown (open-design suite, nexu-io) — produit design.md + tokens + guidelines depuis un brief ou URL. Pipeline naturel avec /hue. Hints : stark (58), agathe (60), mathieu (61).",
+    "description": "Génération design system en Markdown (open-design suite, nexu-io) — produit design.md + tokens + guidelines depuis un brief ou URL. Pipeline naturel avec /hue. Hints : stark (58), agathe (60), obiwan (61).",
     "license": "Apache-2.0"
   },
   {
@@ -259,5 +259,21 @@
     "type": "registry",
     "description": "Boîte de réception sécurisée pour agents IA — provisionne une adresse dédiée, lit les emails entrants, télécharge les pièces jointes via Resend Inbound. Hints : routine (53), bruce (25) pour ingestion d'alertes, lovecraft (47) pour capture d'emails dans le vault.",
     "license": "MIT"
+  },
+  {
+    "slug": "cpo-advisor",
+    "repo": "alirezarezvani/claude-skills",
+    "skill": "cpo-advisor",
+    "type": "registry",
+    "description": "Persona CPO C-level founder-mode (alirezarezvani/claude-skills, MIT) — arbitrage portefeuille produit, vision, roadmap, P&L produit. Nourrit le Chief Product Officer obiwan (61).",
+    "license": "MIT"
+  },
+  {
+    "slug": "outcome-roadmap",
+    "repo": "borghei/Claude-Skills",
+    "skill": "outcome-roadmap",
+    "type": "registry",
+    "description": "Roadmap par outcomes (borghei/Claude-Skills, MIT + Commons Clause) — résultats visés plutôt que liste de features, framework d'exécution produit. Nourrit le Chief Product Officer obiwan (61).",
+    "license": "MIT + Commons Clause"
   }
 ]

@@ -374,6 +374,24 @@
   },
   "externalSkills": [
     {
+      "repo": "alirezarezvani/claude-skills",
+      "url": "https://github.com/alirezarezvani/claude-skills",
+      "license": "MIT",
+      "type": "registry",
+      "skills": [
+        "cpo-advisor"
+      ]
+    },
+    {
+      "repo": "borghei/Claude-Skills",
+      "url": "https://github.com/borghei/Claude-Skills",
+      "license": "MIT + Commons Clause",
+      "type": "registry",
+      "skills": [
+        "outcome-roadmap"
+      ]
+    },
+    {
       "repo": "content-designer/ux-writing-skill",
       "url": "https://github.com/content-designer/ux-writing-skill",
       "license": "MIT",

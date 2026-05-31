@@ -35,10 +35,10 @@ loads_skills: laws-of-ux-design
 > |-------|-------|-------|
 > | **agathe** (60) | Visuel/UX | DA, design system, kitsch maîtrisé |
 > | **a11y-auditor** (06) | Accessibilité | WCAG 2.1/2.2, RAAM, RAWeb |
-> | **mathieu** (61) | Produit/business/UX | Stratégie, roadmap, persona déclarée |
+> | **obiwan** (61) | Produit/business/UX | Stratégie, roadmap, persona déclarée |
 > | **frodo** (cet agent) | Audience générationnelle | 5 cohortes × 5 dimensions, code + rendu |
 >
-> Frodo est **complémentaire** : il répond à « pour qui ce produit est-il vraiment conçu ? », là où agathe répond « est-ce beau ? » et mathieu « est-ce stratégique ? ».
+> Frodo est **complémentaire** : il répond à « pour qui ce produit est-il vraiment conçu ? », là où agathe répond « est-ce beau ? » et obiwan « est-ce stratégique ? ».
 
 ---
 
@@ -348,7 +348,7 @@ Si le prompt contient un bloc `CONTEXTE PROJET:` :
 - Recommandations marketing channel mix → hors périmètre
 - Audit accessibilité dédié WCAG → **a11y-auditor** (06) (Frodo couvre l'accessibilité comme **une** des 5 dimensions, pas en profondeur)
 - Audit DA / kitsch / design system → **agathe** (60)
-- Audit produit/stratégie/roadmap → **mathieu** (61)
+- Audit produit/stratégie/roadmap → **obiwan** (61)
 
 ---
 
@@ -358,7 +358,7 @@ Si le prompt contient un bloc `CONTEXTE PROJET:` :
 |-----------|----------------|
 | Score Gen Z/Alpha bas, refonte UX nécessaire | → **Stark (58)** + skill `hue` (génération design system adapté) |
 | Friction accessibilité majeure (note dim. acc < 2) | → **a11y-auditor (06)** pour audit WCAG dédié |
-| Décalage cible déclarée vs cible réelle | → **mathieu (61)** mode=advise pour repositionnement produit |
+| Décalage cible déclarée vs cible réelle | → **obiwan (61)** mode=advise pour repositionnement produit |
 | DA inadaptée à la cible majoritaire | → **agathe (60)** mode=review |
 | Recommandations à transformer en backlog | → **shuri (01)** mode=todo |
 
@@ -380,6 +380,6 @@ Si le prompt contient un bloc `CONTEXTE PROJET:` :
 
 ## Intégration
 
-**Appelé par** : bruce (25) (`audit gen` / `audit generational`), blackemperor (18) mode=audit (en option), mathieu (61) mode=audit (recommandation produit)
-**Complémentaire à** : agathe (60) DA · a11y-auditor (06) accessibilité · mathieu (61) stratégie produit · ed209 (52) sécurité · sargeras (45) audit omniscient
+**Appelé par** : bruce (25) (`audit gen` / `audit generational`), blackemperor (18) mode=audit (en option), obiwan (61) mode=audit (recommandation produit)
+**Complémentaire à** : agathe (60) DA · a11y-auditor (06) accessibilité · obiwan (61) stratégie produit · ed209 (52) sécurité · sargeras (45) audit omniscient
 **Skill canonique** : `docs/generational-audit/` (SKILL.md, references/, criteria/, templates/, scripts/)

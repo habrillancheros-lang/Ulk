@@ -106,7 +106,7 @@ Key agents (prochain #: **76**, registry complet: `framework/agents/registry.jso
 | 57 | xavier | Work context verifier |
 | 58 | stark | Designer en chef (→ design system via Hue) |
 | 60 | agathe | DA garante design system |
-| 61 | mathieu | Senior Product Strategist |
+| 61 | obiwan | Chief Product Officer (ex-mathieu) |
 | 65 | verify | Spec ↔ code conformance (3D × 3 sévérités) |
 | 71 | georges | Vidéos IA via claude-code-video-toolkit |
 | 72 | hardcode | Audit + fix données hardcodées (secrets, config, magic numbers, PII) |
@@ -196,7 +196,7 @@ Skills clés :
 - `/ai-adoption` — part code IA via signaux git (0 API, local)
 - `caveman-shrink` proxy — −60% cache write MCP descriptions
 
-Design : Figma skills `figma-*/` (opt-in `--with-figma-skills`) · Obsidian/kepano `kepano-*/` · Platform HIG (iOS/macOS/Android via `ulk skills update`) · `/hue` (design language generator) · `creative-director` + `design-md` (nexu-io/open-design, Apache-2.0) — suite open-source Claude Design : `creative-director` orchestre brief → directions visuelles → critique 5D (150 design systems) ; `design-md` génère design.md structuré ; pipeline **`/hue` → `design-md`** ; install : `ulk skills update`. Hints : stark (58), agathe (60), mathieu (61).
+Design : Figma skills `figma-*/` (opt-in `--with-figma-skills`) · Obsidian/kepano `kepano-*/` · Platform HIG (iOS/macOS/Android via `ulk skills update`) · `/hue` (design language generator) · `creative-director` + `design-md` (nexu-io/open-design, Apache-2.0) — suite open-source Claude Design : `creative-director` orchestre brief → directions visuelles → critique 5D (150 design systems) ; `design-md` génère design.md structuré ; pipeline **`/hue` → `design-md`** ; install : `ulk skills update`. Hints : stark (58), agathe (60), obiwan (61).
 `/gstack` (garrytan/gstack, MIT, 103k★) — browser headless QA + équipe virtuelle 23 spécialistes (QA, security, review, release…) ; install : `npx skills add garrytan/gstack` ou `ulk skills update`. Hint : steve (27).
 
 Token optimization bundle : `--with-caveman-output-skill` · `--with-session-defaults` · `--with-context-mode` · `--with-caveman-shrink` · `--with-code-graph`.

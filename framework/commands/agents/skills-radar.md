@@ -112,7 +112,7 @@ Seuil de mention : **≥ 6/10**.
 ## Hints d'invocation
 
 - **tony (50)** — Phase 3 (sélection candidats) : consulter le dernier rapport skills-radar pour enrichir l'écosystème de la stack recommandée
-- **mathieu (61)** — Mode `advise` / Axe Opportunités IA : signaler les candidats SPIKE comme signaux d'innovation à la roadmap produit
+- **obiwan (61)** — Mode `advise` / Axe Opportunités IA : signaler les candidats SPIKE comme signaux d'innovation à la roadmap produit
 
 ## Mise à jour de la liste `KNOWN_SKILLS`
 
