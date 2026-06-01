@@ -97,18 +97,32 @@ impactés), 7 pointeurs préservés. Coupes :
 - Effort + Dynamic Workflows : prose verbeuse → essentiel + pointeurs existants
 - Multi-LLM : table d'alias modèles → pointeur `multi-provider-protocol.md`
 
-### Passe 2 — coupes plus agressives (⏸️ arbitrage requis)
+### Passe 2 — Knowledge Vault externalisé (✅ 2026-06-01, arbitré)
 
-Demandent une décision humaine car elles touchent l'utilisabilité du fichier
-cœur, pas juste de la dedup :
+Décision utilisateur : externaliser le Knowledge Vault. Fait.
 
-- **Agent System** (2 273 c, plus grosse section) : réduire la table de 28
-  agents aux ~12 pivots, le reste via `registry.json`. Gain ~800 c mais perd le
-  quick-ref de routing.
-- **Knowledge Vault** (1 615 c, auto-généré) : l'externaliser hors du chemin
-  toujours-chargé suppose de modifier la logique `lovecraft memory distribute`
-  (écrire dans un fichier dédié + pointeur). Perd la remontée des lessons
-  critiques au démarrage de session.
+| | chars | ~tokens |
+|---|---|---|
+| Après passe 1 | 14 944 | 3 736 |
+| Après passe 2 | **13 595** | **3 398** |
+| **Total vs baseline** | **−2 425 (−15%)** | **−607** |
+
+Le bloc `<!-- vault:begin -->...<!-- vault:end -->` vit désormais dans
+`docs/_memory/VAULT-DIGEST.md` ; `CLAUDE.md` garde un pointeur
+`@docs/_memory/VAULT-DIGEST.md`. La logique `lovecraft memory distribute` a été
+retargetée (6 fichiers sources : `vault-memory.md`, `memory-protocol.md`,
+`auto-dream-protocol.md`, `34-gandalf.md` Phase 5, `47-lovecraft.md`, +
+régénération des compilés). Tests : 685/689, **0 régression nouvelle** (les 4
+échecs georges/managed-agents sont préexistants, confirmés sur arbre propre).
+
+**Tradeoff assumé** : les lessons critiques ne remontent plus automatiquement à
+chaque session brute — elles surfacent via godspeed (00) phase 1.5 / bruce, ou
+lecture du pointeur. Acceptable car la plupart des sessions n'ont pas besoin du
+vault, et le coût (~400 tok) était payé partout.
+
+**Reste (non bloquant)** : ~9 articles `docs/presentation/blog/` décrivent encore
+le vault « dans CLAUDE.md » (narratif, pas fonctionnel) — à rafraîchir en
+follow-up. **Agent System** (2 273 c) non touché : arbitré « ne pas réduire ».
 
 ### Passe 3 — CI auto-dogfooding (⏸️ dépend de #7)
 

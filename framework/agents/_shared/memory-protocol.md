@@ -1,7 +1,7 @@
 # Memory Protocol — Knowledge Vault Loop
 
 > Source de vérité pour la **mémoire automatique** ulk : capture des learnings de session,
-> stockage en vault Obsidian, distribution dans CLAUDE.md.
+> stockage en vault Obsidian, distribution dans docs/_memory/VAULT-DIGEST.md (pointé depuis CLAUDE.md).
 > Lu par : `47-lovecraft`, `08-2b3`, `00-godspeed`, `34-gandalf`, `39-obsidian-vault`, `01-shuri`.
 
 ---
@@ -25,8 +25,8 @@ Session active
        lovecraft memory distribute
               │ délègue à
               ▼
-       shuri (01) mode=sync ──► CLAUDE.md (bloc <!-- vault:begin --> ... <!-- vault:end -->)
-              │
+       shuri (01) mode=sync ──► docs/_memory/VAULT-DIGEST.md (bloc <!-- vault:begin --> ... <!-- vault:end -->)
+              │                   (pointé depuis CLAUDE.md, chargé à la demande)
               ▼
        Session suivante
               │
@@ -34,7 +34,7 @@ Session active
        godspeed scan ──► lovecraft memory surface ──► résumé pertinent dans le diagnostic
 ```
 
-**Principe** : MEMORY.md est un **staging file** transient. Le vault Obsidian est la **source de vérité persistante**. CLAUDE.md est la **surface de distribution** vers les nouvelles sessions.
+**Principe** : MEMORY.md est un **staging file** transient. Le vault Obsidian est la **source de vérité persistante**. `docs/_memory/VAULT-DIGEST.md` (pointé depuis CLAUDE.md) est la **surface de distribution** vers les nouvelles sessions.
 
 > **Cycle de consolidation REM-style** : voir `_shared/auto-dream-protocol.md`. **Capture écrit, dream nettoie.**
 > Auto Dream est l'étape 4 de la boucle : elle merge les doublons, normalise les horodatages relatifs, archive les obsolètes et reconstruit `00-MOC.md`. Déclenchement automatique (hook) quand 24h écoulées + 5 sessions, ou manuel via `lovecraft memory dream` ou « consolidate my memory files ».
@@ -211,30 +211,33 @@ casse silencieusement.
 
 ---
 
-## 3. Distribution dans `CLAUDE.md`
+## 3. Distribution dans `docs/_memory/VAULT-DIGEST.md`
 
-Lovecraft `memory distribute` injecte un bloc dans `CLAUDE.md` projet, **toujours au même endroit**, délimité par des marqueurs HTML.
+Lovecraft `memory distribute` injecte un bloc dans `docs/_memory/VAULT-DIGEST.md`,
+**toujours au même endroit**, délimité par des marqueurs HTML. Depuis 2026-06-01
+le digest est **externalisé** de `CLAUDE.md` (qui ne garde qu'un pointeur
+`@docs/_memory/VAULT-DIGEST.md`) pour ne pas charger le vault à chaque session.
 
 ### Marqueurs
 
 ```markdown
 <!-- vault:begin -->
-## Knowledge Vault (auto-généré par lovecraft)
+# Knowledge Vault — Digest (auto-généré par lovecraft)
 
 > Synthèse des entrées pertinentes du `docs/_memory/`. Dernière MAJ : 2026-04-08.
 > Ne pas éditer manuellement — régénéré à chaque `lovecraft memory distribute`.
 
 ### Lessons critiques (severity: critical)
-- **[Leptos Router <main> Breaks Height Chain](docs/_memory/03-lessons/architecture/leptos-router-main-height-chain.md)** — Le router Leptos enveloppe automatiquement les routes dans un `<main>` sans `height: 100%`. Fix : `main { height: 100% }` global.
+- **[Leptos Router <main> Breaks Height Chain](03-lessons/architecture/leptos-router-main-height-chain.md)** — Le router Leptos enveloppe automatiquement les routes dans un `<main>` sans `height: 100%`. Fix : `main { height: 100% }` global.
 
 ### Mistakes à éviter (corrected)
-- **[Rebase sur branche partagée](docs/_memory/07-mistakes/rebase-shared-branch.md)** — Ne jamais rebaser une branche déjà pushée.
+- **[Rebase sur branche partagée](07-mistakes/rebase-shared-branch.md)** — Ne jamais rebaser une branche déjà pushée.
 
 ### Patterns recommandés
-- **[Two-step URL param typing](docs/_memory/04-patterns/two-step-url-param-typing.md)** — Extract en string, valider en Zod.
+- **[Two-step URL param typing](04-patterns/two-step-url-param-typing.md)** — Extract en string, valider en Zod.
 
 ### Rules actives
-- **[Always test at three layers](docs/_memory/01-rules/test-three-layers.md)** — Unit + integration + e2e.
+- **[Always test at three layers](01-rules/test-three-layers.md)** — Unit + integration + e2e.
 
 <!-- vault:end -->
 ```
@@ -256,8 +259,8 @@ Lovecraft `memory distribute` injecte un bloc dans `CLAUDE.md` projet, **toujour
 
 ### Idempotence
 
-- Si le bloc `<!-- vault:begin -->...<!-- vault:end -->` existe déjà → remplacer son contenu
-- S'il n'existe pas → ajouter à la fin de `CLAUDE.md` (avant le dernier `---` éventuel)
+- Si le bloc `<!-- vault:begin -->...<!-- vault:end -->` existe déjà dans `docs/_memory/VAULT-DIGEST.md` → remplacer son contenu
+- Si le fichier n'existe pas → le créer avec le bloc complet (+ vérifier le pointeur dans `CLAUDE.md`)
 - Hash de contenu : si le nouveau bloc est identique à l'ancien → ne pas réécrire (évite git noise)
 
 ---
@@ -270,7 +273,7 @@ Mode `memory` avec sous-commandes :
 - `lovecraft memory capture` → lit MEMORY.md, délègue à `obsidian-vault (39)`, archive MEMORY.md
 - `lovecraft memory distribute` → lit `docs/_memory/`, filtre, délègue à `shuri (01) mode=sync`
 - `lovecraft memory surface` → lit `docs/_memory/`, retourne un résumé court (10-20 entrées) pour Godspeed/Bruce
-- `lovecraft memory dream [--force] [--dry-run]` → **(AUTO-DREAM)** consolidation REM-style : merge doublons (similarité ≥ 0.85), normalise horodatages relatifs en dates absolues, archive obsolètes (`> 90j` + non-référencées), promeut patterns récurrents en règles, reconstruit `00-MOC.md`. Conditions auto : 24h + 5 sessions (`.claude/state/auto-dream.json`). Sandbox d'écriture stricte : `docs/_memory/**` + bloc CLAUDE.md vault uniquement. Lock file pour concurrence multi-instances. Voir `_shared/auto-dream-protocol.md`.
+- `lovecraft memory dream [--force] [--dry-run]` → **(AUTO-DREAM)** consolidation REM-style : merge doublons (similarité ≥ 0.85), normalise horodatages relatifs en dates absolues, archive obsolètes (`> 90j` + non-référencées), promeut patterns récurrents en règles, reconstruit `00-MOC.md`. Conditions auto : 24h + 5 sessions (`.claude/state/auto-dream.json`). Sandbox d'écriture stricte : `docs/_memory/**` (inclut le bloc `VAULT-DIGEST.md`) uniquement. Lock file pour concurrence multi-instances. Voir `_shared/auto-dream-protocol.md`.
 - `lovecraft memory curate [--dry-run] [--threshold-days N]` → scan vault, scoring pertinence, déduplication (similarité ≥ 0.85), archivage entrées obsolètes (score ≤ 0 + date > N jours, défaut 90) vers `docs/_memory/archive/` ; `--dry-run` par défaut (simulation sans écriture)
 - `lovecraft memory audit [--since YYYY-MM-DD] [--verbose]` → liste les archives `.claude/memory-archive/MEMORY-*.md` avec méta-data (date, nb entrées `###`, catégories `##`) ; tableau Markdown + résumé statistique ; `--since` filtre par date ; `--verbose` ajoute les titres des entrées
 - `lovecraft memory redact <target> [--dry-run] [--reason "..."]` → purge le contenu d'une archive (`archive:YYYY-MM-DD`) ou d'une entrée vault (`vault:<slug>`) pour PII/secret leak ; backup dans `.claude/memory-archive/redacted/` avant modification ; log dans `.ulk-reports/redact-log.jsonl` ; `--dry-run` par défaut (sécurité)
@@ -295,7 +298,7 @@ Nouvelle Phase 1.5 (après scan) :
 Nouvelle Phase 5 (vault health) :
 - Si `MEMORY.md` existe et > 100 lignes → alerte "MEMORY.md déborde, lance `lovecraft memory capture`"
 - Si `docs/_memory/` existe et dernière modif > 30 jours → alerte "vault potentiellement obsolète"
-- Si bloc CLAUDE.md `<!-- vault:begin -->` absent alors que vault existe → alerte "distribute jamais lancé"
+- Si `docs/_memory/VAULT-DIGEST.md` absent (ou pointeur manquant dans CLAUDE.md) alors que vault existe → alerte "distribute jamais lancé"
 - Si `.claude/state/auto-dream.json#last_run_at` > 7 jours alors que conditions remplies → alerte "Auto Dream désactivé ou cassé, lance `~/.claude/hooks/auto-dream.sh status`"
 
 ---
@@ -389,7 +392,7 @@ obsidian-vault (39) ── crée ──> docs/_memory/<cat>/<slug>.md
                                   (frontmatter complet, wikilinks)
                               │
                               ▼
-shuri (01) mode=sync ── injecte ──> CLAUDE.md (bloc vault:begin/end)
+shuri (01) mode=sync ── injecte ──> docs/_memory/VAULT-DIGEST.md (bloc vault:begin/end)
                               │
                               ▼
 godspeed (00) ── lit ──> rapport diagnostic enrichi

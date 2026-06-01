@@ -36,7 +36,7 @@ Session active
        lovecraft memory capture        ← écriture (étape 1)
               │
               ▼
-       lovecraft memory distribute     ← projection vers CLAUDE.md (étape 2)
+       lovecraft memory distribute     ← projection vers docs/_memory/VAULT-DIGEST.md (étape 2)
               │
               ▼
        Session suivante
@@ -88,7 +88,7 @@ Pendant un cycle dream, l'agent ne peut écrire **que dans** :
 - `~/.claude/skills/_pending/*/SKILL.md` — mode review opt-in (Phase D3.5)
 - `.ulk-reports/auto-dream-skills-<ts>.json` — rapport promotions skills (Phase D3.5)
 
-**Interdit** : code source, configuration, tests, `CLAUDE.md` (sauf bloc `<!-- vault:begin -->`), specs, fichiers projet hors `docs/_memory/`.
+**Interdit** : code source, configuration, tests, `CLAUDE.md`, specs, fichiers projet hors `docs/_memory/`. Le bloc `<!-- vault:begin -->` vit désormais dans `docs/_memory/VAULT-DIGEST.md` (donc déjà dans la sandbox autorisée).
 
 L'enforcement est triple :
 1. **Frontmatter `permissions: scoped-write` + `permissions_scope:`** sur l'invocation lovecraft mode=dream
@@ -125,13 +125,13 @@ Pour chaque fichier : parser frontmatter (`title`, `category`, `date`, `tags`, `
 |------|-----------|--------|
 | **Doublon** | similarité titre normalisé ≥ 0.85 dans la même catégorie | merge (ajoute contenu en bas, garde le plus ancien comme canonique, archive l'autre) |
 | **Contradiction** | deux entrées même catégorie/sujet avec verdict opposé (`use X` vs `avoid X`) | flag dans rapport, pas de merge auto, status `contradicts: <slug>` ajouté aux deux |
-| **Obsolète** | `date > 90 j` ET `severity != critical` ET pas référencée par CLAUDE.md depuis 30 j | `status: archived` + déplace vers `docs/_memory/archive/` |
+| **Obsolète** | `date > 90 j` ET `severity != critical` ET pas référencée par VAULT-DIGEST.md depuis 30 j | `status: archived` + déplace vers `docs/_memory/archive/` |
 | **Horodatage relatif** | regex `\b(hier|il y a \d+ (jour|semaine|mois)|recently|last week)\b` | remplace par date absolue calculée depuis `frontmatter.date` |
 | **Wikilink mort** | `[[...]]` pointant vers fichier inexistant | flag dans rapport (pas de fix auto) |
 
 ### Phase D3 — Promotion
 
-Si un `pattern` a été référencé ≥ 3 fois dans `CLAUDE.md` distribute sur une fenêtre de 60 jours → promotion en `rule` avec `enforcement: advisory`.
+Si un `pattern` a été référencé ≥ 3 fois dans `VAULT-DIGEST.md` distribute sur une fenêtre de 60 jours → promotion en `rule` avec `enforcement: advisory`.
 
 ### Phase D3.5 — Auto-skill generation (opt-in)
 
