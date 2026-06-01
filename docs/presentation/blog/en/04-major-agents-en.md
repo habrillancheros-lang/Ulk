@@ -308,12 +308,12 @@ Coordinates: Shuri (01), Strange (16), Friday (09), obsidian-vault (39).
 | Command | Action |
 |---|---|
 | `lovecraft memory capture` | `MEMORY.md` root → `docs/_memory/<category>/` |
-| `lovecraft memory distribute` | `docs/_memory/` → `<!-- vault:begin -->` block in `CLAUDE.md` |
+| `lovecraft memory distribute` | `docs/_memory/` → `<!-- vault:begin -->` block in `docs/_memory/VAULT-DIGEST.md` (pointed to from `CLAUDE.md`) |
 | `lovecraft memory surface` | Read-only summary for Godspeed/Bruce/Gandalf |
 
 Auto-integration: 2b3 (Phase 5.7) captures, Godspeed (Phase 1.5) surfaces, Gandalf (Phase 5) audits health.
 
-Source: `CLAUDE.md` section "Knowledge Vault Loop".
+Source: `CLAUDE.md` "Knowledge Vault" section → `docs/_memory/VAULT-DIGEST.md` (digest externalized 2026-06-01 to keep the always-loaded context lean).
 
 **Invocation**:
 
