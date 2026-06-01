@@ -79,3 +79,39 @@ ulk *livre* les outils pour corriger ça mais ne les pointe pas vers l'intérieu
 Garde-fou : externaliser ≠ perdre. Tout ce qui sort de CLAUDE.md doit rester
 trouvable via un renvoi explicite. Le but est de déplacer le contenu rarement
 nécessaire hors du chemin toujours-chargé, pas de l'effacer.
+
+## Résultat — Passe 1 (2026-06-01) : déduplication sûre
+
+Retrait de **duplication pure** (contenu déjà présent dans les fichiers
+pointés), zéro perte d'information, bloc `vault:*` intact :
+
+| | chars | ~tokens | lignes |
+|---|---|---|---|
+| Avant | 16 020 | 4 005 | 256 |
+| Après | 14 944 | 3 736 | 249 |
+| **Delta** | **−1 076** | **−269** | **−7** |
+
+**−6%**, validé : `export.go` ne lit pas CLAUDE.md (AGENTS.md/GEMINI.md non
+impactés), 7 pointeurs préservés. Coupes :
+- Skills (opt-in) : 2 paragraphes design/gstack → 1 pointeur `install-reference.md`
+- Effort + Dynamic Workflows : prose verbeuse → essentiel + pointeurs existants
+- Multi-LLM : table d'alias modèles → pointeur `multi-provider-protocol.md`
+
+### Passe 2 — coupes plus agressives (⏸️ arbitrage requis)
+
+Demandent une décision humaine car elles touchent l'utilisabilité du fichier
+cœur, pas juste de la dedup :
+
+- **Agent System** (2 273 c, plus grosse section) : réduire la table de 28
+  agents aux ~12 pivots, le reste via `registry.json`. Gain ~800 c mais perd le
+  quick-ref de routing.
+- **Knowledge Vault** (1 615 c, auto-généré) : l'externaliser hors du chemin
+  toujours-chargé suppose de modifier la logique `lovecraft memory distribute`
+  (écrire dans un fichier dédié + pointeur). Perd la remontée des lessons
+  critiques au démarrage de session.
+
+### Passe 3 — CI auto-dogfooding (⏸️ dépend de #7)
+
+Ne pas câbler le job context-audit sur GitHub Actions tant que
+[[2026-06-01-TASK-coordinate-detachment-maturity]] n'a pas tranché l'infra CI
+qui subsiste (`OPS-REMOVE-GH-WORKFLOWS`).
