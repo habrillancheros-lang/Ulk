@@ -12,6 +12,10 @@ links:
   - "[[2026-06-01-FEAT-token-benchmark-harness]]"
   - "[[2026-06-01-FEAT-ulk-init-onboarding]]"
   - "[[2026-06-01-SPEC-declarative-workflows]]"
+  - "[[2026-06-01-FEAT-dogfooding-self-optimization]]"
+  - "[[2026-06-01-TASK-coordinate-detachment-maturity]]"
+  - "[[2026-06-01-FEAT-backlog-grooming-routine]]"
+  - "[[2026-06-01-SPEC-agent-behavioral-verify]]"
 priority: high
 effort: XL
 tags: [ulk, consolidation, governance, maturity, epic]
@@ -60,6 +64,15 @@ conséquences opérationnelles.
 | 3 | [[2026-06-01-FEAT-token-benchmark-harness]] | 🟠 warning | M |
 | 4 | [[2026-06-01-FEAT-ulk-init-onboarding]] | 🟠 warning | L |
 | 5 | [[2026-06-01-SPEC-declarative-workflows]] | 🟡 suggestion | L |
+| 6 | [[2026-06-01-FEAT-dogfooding-self-optimization]] | 🔴 critical | M |
+| 7 | [[2026-06-01-TASK-coordinate-detachment-maturity]] | 🟠 warning | S |
+| 8 | [[2026-06-01-FEAT-backlog-grooming-routine]] | 🟠 warning | S |
+| 9 | [[2026-06-01-SPEC-agent-behavioral-verify]] | 🟡 suggestion | M |
+
+**Second lot (2026-06-01, findings « tu vois autre chose ? »)** — #6 dogfooding
+est le plus rentable et le meilleur coup de com ; #7 coordonne l'epic avec le
+thread détachement (5 cards OPS du 31/05) ; #8 corrige la discipline de flow ;
+#9 étend verify aux agents eux-mêmes (après #1).
 
 ## Décision de gouvernance — la règle d'or
 
