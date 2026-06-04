@@ -576,6 +576,14 @@
           "url": "https://github.com/Aider-AI/aider"
         },
         {
+          "id": "infomaniak-ai",
+          "name": "Infomaniak AI Tools (OpenAI-compat)",
+          "command": "framework/tools/infomaniak.sh",
+          "category": "ai",
+          "priority": "optional",
+          "url": "https://api.infomaniak.com/1/ai/openai/v1/"
+        },
+        {
           "id": "llm",
           "name": "llm (Simon Willison LLM CLI)",
           "command": "llm",
@@ -711,6 +719,14 @@
           "category": "cloud",
           "priority": "recommended",
           "url": "https://sdk.cloud.google.com"
+        },
+        {
+          "id": "infomaniak-api",
+          "name": "Infomaniak API (wrapper REST)",
+          "command": "framework/tools/infomaniak.sh",
+          "category": "cloud",
+          "priority": "optional",
+          "url": "https://manager.infomaniak.com"
         },
         {
           "id": "netlify",

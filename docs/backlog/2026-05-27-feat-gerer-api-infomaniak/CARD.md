@@ -1,9 +1,11 @@
 ---
 title: "feat: gérer l'API Infomaniak"
 type: feat
-status: backlog
+status: done
 priority: P3
+assigned: Mathieu Drouet
 created: 2026-05-27
+edited: 2026-06-04
 source: note utilisateur (Bruce) — capture rapide, à raffiner
 ---
 

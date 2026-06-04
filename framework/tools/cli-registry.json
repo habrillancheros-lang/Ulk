@@ -1751,6 +1751,46 @@
       ]
     },
     {
+      "id": "infomaniak-api",
+      "name": "Infomaniak API (wrapper REST)",
+      "command": "framework/tools/infomaniak.sh",
+      "check": "test -n \"$INFOMANIAK_TOKEN\" && command -v jq",
+      "check_type": "config",
+      "install": {
+        "note": "Export INFOMANIAK_TOKEN dans .zshrc/.bashrc. Générer un token personnel sur https://manager.infomaniak.com → Compte → Développeurs → API. Wrapper : framework/tools/infomaniak.sh (curl + jq). Couvre hébergement web mutualisé, VPS, produits. Pas de CLI officielle Infomaniak — appels REST directs. Source API : https://developer.infomaniak.com/docs/api"
+      },
+      "required_by": [],
+      "priority": "optional",
+      "category": "cloud",
+      "fallback": null,
+      "examples": [
+        "./framework/tools/infomaniak.sh whoami",
+        "./framework/tools/infomaniak.sh list-products --json",
+        "./framework/tools/infomaniak.sh hosting",
+        "./framework/tools/infomaniak.sh vps",
+        "./framework/tools/infomaniak.sh api GET /1/profile"
+      ]
+    },
+    {
+      "id": "infomaniak-ai",
+      "name": "Infomaniak AI Tools (OpenAI-compat)",
+      "command": "framework/tools/infomaniak.sh",
+      "check": "test -n \"$INFOMANIAK_TOKEN\" && command -v jq",
+      "check_type": "config",
+      "install": {
+        "note": "Même token que infomaniak-api (INFOMANIAK_TOKEN). L'API AI est compatible OpenAI — endpoint : https://api.infomaniak.com/1/ai/openai/v1/. Modèles hébergés en Suisse (Mixtral, Llama…). Compatible avec le SDK OpenAI et llm CLI (llm -m infomaniak/mixtral). Source : https://www.infomaniak.com/fr/hebergement/ai-tools"
+      },
+      "required_by": [],
+      "priority": "optional",
+      "category": "ai",
+      "examples": [
+        "./framework/tools/infomaniak.sh ai models",
+        "./framework/tools/infomaniak.sh ai chat \"Résume ce texte : ...\"",
+        "./framework/tools/infomaniak.sh ai chat \"<prompt>\" --model mixtral",
+        "OPENAI_API_KEY=$INFOMANIAK_TOKEN OPENAI_BASE_URL=https://api.infomaniak.com/1/ai/openai/v1 openai chat.completions.create -m mixtral"
+      ]
+    },
+    {
       "id": "railway",
       "name": "Railway CLI",
       "command": "railway",

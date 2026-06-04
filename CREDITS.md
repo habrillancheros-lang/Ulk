@@ -168,7 +168,7 @@ Fetched on demand via `ulk skills update`, declared in
 - **[Sacred Computer (www-sacred)](https://github.com/internet-development/www-sacred)** — Internet Development Studio Company · MIT
   - This site is a native Astro port of the Sacred Computer terminal-aesthetic component library — every component under site/src/components/srcl/ mirrors a www-sacred component (1ch grid, IBM Plex Mono, #e4f221 lime brand, monochrome surfaces).
 
-## CLI tools invoked (130)
+## CLI tools invoked (132)
 
 Tooling dependencies ulk shells out to (not borrowed code). Sourced from
 `framework/tools/cli-registry.json`; links are extracted from install
@@ -176,6 +176,7 @@ instructions where available.
 
 ### ai
 - [aider (AI pair programmer) (`aider`)](https://github.com/Aider-AI/aider)
+- [Infomaniak AI Tools (OpenAI-compat) (`framework/tools/infomaniak.sh`)](https://api.infomaniak.com/1/ai/openai/v1/)
 - [llm (Simon Willison LLM CLI) (`llm`)](https://github.com/simonw/llm)
 - [Ollama (local LLM runner) (`ollama`)](https://ollama.com/install.sh)
 
@@ -200,6 +201,7 @@ instructions where available.
 - AWS CLI (`aws`)
 - [DigitalOcean CLI (doctl) (`doctl`)](https://github.com/digitalocean/doctl)
 - [Google Cloud SDK (gcloud) (`gcloud`)](https://sdk.cloud.google.com)
+- [Infomaniak API (wrapper REST) (`framework/tools/infomaniak.sh`)](https://manager.infomaniak.com)
 - [Netlify CLI (`netlify`)](https://github.com/netlify/cli)
 - [Railway CLI (`railway`)](https://github.com/railwayapp/cli)
 - [rclone (`rclone`)](https://rclone.org/install.sh)
