@@ -58,6 +58,25 @@ C'est tout. Pas de routing, pas de suggestions, pas de conversation.
 
 ---
 
+## Phase 0.5 : Handoff Continuity
+
+> Non bloquante — silencieuse si absent. Voir `_shared/handoff-protocol.md`.
+
+```bash
+HANDOFF="docs/_handoff/HANDOFF.md"
+if [ -f "$HANDOFF" ]; then
+  MTIME=$(stat -f %m "$HANDOFF" 2>/dev/null || stat -c %Y "$HANDOFF" 2>/dev/null || echo "0")
+  AGE_DAYS=$(( ( $(date +%s) - MTIME ) / 86400 ))
+  [ "$AGE_DAYS" -lt 7 ] && echo "handoff:yes age:${AGE_DAYS}d" || echo "handoff:stale age:${AGE_DAYS}d"
+else
+  echo "handoff:no"
+fi
+```
+
+Inclure le résultat dans le rapport sous la clé `handoff:`. Si `handoff:yes`, Bruce expose HANDOFF.md à l'utilisateur en démarrage de session.
+
+---
+
 ## Phase 1 : Scan Rapide
 
 > **Hint (Camille Roux 2026 v3)** : pour un diagnostic config Claude Code en complément du scan projet (permissions / hooks / MCP / skills / agents / settings) → suggérer `/health` (skill tw93/claude-health, `--with-claude-health-skill`). Distinct de Godspeed (qui scanne le **projet**) et de `/context-audit` (qui mesure le **token waste**).

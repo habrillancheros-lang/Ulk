@@ -351,6 +351,16 @@
         ]
       },
       {
+        "family": "handoff",
+        "author": "ulk",
+        "source": null,
+        "license": "MIT",
+        "version": "1.0.0",
+        "skills": [
+          "handoff"
+        ]
+      },
+      {
         "family": "session-defaults",
         "author": "ulk",
         "source": null,

@@ -77,12 +77,13 @@ to their upstream authors.
 - **web-design-guidelines** — vercel · MIT · [github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) · 2026-05-15
   - web-design-guidelines
 
-## Bundled first-party skills (4)
+## Bundled first-party skills (5)
 
 Authored by ulk and shipped in the toolkit (listed for completeness).
 
 - **caveman** — caveman-output
 - **context-mode** — context-mode
+- **handoff** — handoff
 - **session-defaults** — session-defaults
 - **symbols** — symbols
 

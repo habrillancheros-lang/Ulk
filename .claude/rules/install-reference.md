@@ -25,6 +25,7 @@ paths:
 ./install.sh --with-memory-loop           # + hooks memory loop
 ./install.sh --with-auto-dream            # + hook Auto Dream consolidation REM-style (24h + 5 sessions → merge doublons, normalise horodatages, archive obsolètes, reconstruit MOC) — sandbox stricte, lock multi-instances, background ; voir _shared/auto-dream-protocol.md
 ./install.sh --with-xavier-hook           # + hook SessionStart Xavier (carte contexte + mini-diff, 0 tokens Claude)
+./install.sh --with-handoff-hook          # + skill /ulk:handoff (default · --quick · --read) + hooks Stop (rappel si stale > 30min) / SessionStart (affiche HANDOFF.md si < 7j) — snapshot session→session gitignored, 0 token bash. Voir _shared/handoff-protocol.md
 ./install.sh --with-update-check          # (activé par défaut) script update-check.sh dans ~/.claude/hooks/ — vérification quotidienne propose-only des mises à jour (binaire ulk via self-update · agents/skills via update · skills externes · CLIs requises manquantes), pilotée par Bruce (25) Phase 0.6, gated 1×/jour, pur shell (0 token), n'applique jamais sans accord. Opt-out : `--without-update-check`. Voir _shared/update-check-protocol.md
 ./install.sh --with-cli-telemetry         # + hook CLI usage tracking → ./framework/tools/cli-report.sh
 ./install.sh --with-accountability        # + audit trail mutations (Edit/Write/Bash) → .ulk-reports/accountability.jsonl + read coverage ratio (doc loadable/lue, inspiré nav-stats ULK-280) → .ulk-reports/read-coverage.jsonl · rapport : `accountability-report.sh --read-coverage`

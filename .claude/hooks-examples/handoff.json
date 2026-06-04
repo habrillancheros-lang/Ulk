@@ -1,0 +1,31 @@
+{
+  "_comment": "Handoff session continuity hook for ulk. Stop hook: prints a reminder if HANDOFF.md is stale (>30 min). SessionStart hook: displays HANDOFF.md if present and < 7 days old. Pure bash, 0 Claude tokens. See framework/community-skills/handoff/SKILL.md for the /ulk:handoff skill that generates the file.",
+  "_install": "Run ./install.sh --with-handoff-hook to install. The hook script (framework/tools/hooks/handoff.sh) is copied to ~/.claude/hooks/ and the hooks block is merged into ~/.claude/settings.json.",
+
+  "hooks": {
+    "Stop": [
+      {
+        "_comment": "Remind to run /ulk:handoff if HANDOFF.md is missing or stale.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f ~/.claude/hooks/handoff.sh ] && bash ~/.claude/hooks/handoff.sh stop || true"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "_comment": "Display HANDOFF.md at session start if present and < 7 days old.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f ~/.claude/hooks/handoff.sh ] && bash ~/.claude/hooks/handoff.sh session_start || true"
+          }
+        ]
+      }
+    ]
+  }
+}

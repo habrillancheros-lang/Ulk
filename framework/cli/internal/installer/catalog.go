@@ -201,6 +201,16 @@ var All = []Installable{
 		configSrc: "xavier-session-check.json",
 	},
 	&HookModule{
+		base: base{key: "handoff-hook", flag: "--with-handoff-hook", label: "handoff-hook", description: "snapshot session→session (Stop: rappel /ulk:handoff · SessionStart: affiche HANDOFF.md si < 7j)", category: "hooks",
+			pedagogy: Pedagogy{
+				Why:     "Réduit le re-onboarding de 5-15K tokens : HANDOFF.md lu en démarrage remplace la relecture de la dernière conversation.",
+				Unlocks: "Skill /ulk:handoff (default/--quick/--read) + hooks Stop/SessionStart bash 0 token.",
+				Without: "Re-onboarding partiel coûteux sur chaque session reprise après une pause.",
+			}},
+		scriptSrc: "handoff.sh",
+		configSrc: "handoff.json",
+	},
+	&HookModule{
 		base: base{key: "cli-telemetry", flag: "--with-cli-telemetry", label: "cli-telemetry", description: "hook analytics usage CLI → ./tools/cli-report.sh", category: "hooks",
 			pedagogy: Pedagogy{
 				Why:     "Hook qui journalise l'usage des CLI pour mesurer quels outils sont réellement utilisés.",

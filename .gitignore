@@ -65,6 +65,9 @@ packages/core/coverage/
 .env.local
 .env.*.local
 
+# Handoff snapshot (session-to-session, non-partageable)
+docs/_handoff/
+
 # Claude Code hooks cache (simplify-ignore)
 .claude/.simplify-ignore-cache/
 # Claude Code local state (session-specific, non partageable)
