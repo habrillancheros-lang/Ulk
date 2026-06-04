@@ -140,6 +140,13 @@ rsync -avz --include="*.tar.gz" --include="*.zip" --include="checksums.txt" \
   "$CLI_DIR/dist/" \
   "vps:$RELEASE_DIR/"
 ssh vps "chmod 644 $RELEASE_DIR/* && chmod 755 $RELEASE_DIR"
+
+# Regenerate the landing page (index.html) pointing at the new version
+INDEX_SRC="$REPO_ROOT/scripts/releases-index.html"
+if [ -f "$INDEX_SRC" ]; then
+  sed "s/__VERSION__/$VERSION/g" "$INDEX_SRC" | ssh vps "cat > /data/ulk-releases/index.html && chmod 644 /data/ulk-releases/index.html"
+  echo "✓ Landing page updated → $VERSION"
+fi
 echo "✓ Uploaded: https://releases.regrets.app/$VERSION/" # nocheck
 
 echo ""
