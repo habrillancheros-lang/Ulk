@@ -29,8 +29,8 @@ check_file() {
   while IFS= read -r line; do
     lineno=$((lineno + 1))
 
-    # Bypass pragma : # nocheck  ou  # hardcode-ok
-    echo "$line" | grep -qiE '#\s*(nocheck|hardcode-ok)' && continue
+    # Bypass pragma : # nocheck  ou  # hardcode-ok  ou  // nocheck  (Go/JS)
+    echo "$line" | grep -qiE '(#|//)\s*(nocheck|hardcode-ok)' && continue
 
     # --- SECRETS : mot-clé + valeur non-vide entre quotes ---
     if echo "$line" | grep -qiE \

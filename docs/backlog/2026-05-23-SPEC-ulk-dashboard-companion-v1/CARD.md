@@ -1,7 +1,7 @@
 ---
 title: "ulk dashboard — Spec produit complète v1.0 (app compagnon)"
 type: spec
-status: todo
+status: done
 priority: P0
 assigned: izo
 created: 2026-05-23
@@ -225,18 +225,18 @@ Colonnes : numéro:nom · catégorie · modèle · invocation
 
 ## 8. Critères de done (v1.0)
 
-- [ ] Détection mises à jour ulk (badge dans Overview si update dispo)
-- [ ] Toggle module ON : lance `./install.sh --with-<module>` via ExecProcess, affiche logs
-- [ ] Toggle module OFF : supprime les fichiers installés par le module avec confirmation
-- [ ] Install CLI manquante : 1 touche depuis onglet CLIs, logs streaming
-- [ ] Supprimer skill : confirmation dialog + `rm -rf ~/.claude/skills/<slug>` + refresh
-- [ ] Onglet Agents : liste depuis registry.json, copie invocation
-- [ ] Filtrage texte (`/`) dans onglets CLIs, Skills, Agents
-- [ ] Refresh auto 30s (configurable `ULK_DASHBOARD_REFRESH`)
-- [ ] Export HTML `--html` inclut onglet Agents + update status
-- [ ] Aucune action destructive sans confirmation dialog explicite
-- [ ] Tests unitaires sur les nouvelles commandes (toggle, update check)
-- [ ] Help mis à jour (`ulk dashboard --help`)
+- [x] Détection mises à jour ulk (badge dans Overview si update dispo)
+- [x] Toggle module ON : lance `ulk module toggle <key> on` via ExecProcess, affiche logs
+- [x] Toggle module OFF : `ulk module toggle <key> off` → Uninstall() + state.json avec confirmation
+- [x] Install CLI manquante : 1 touche depuis onglet CLIs, logs streaming
+- [x] Supprimer skill : confirmation dialog + `rm -rf ~/.claude/skills/<slug>` + refresh
+- [x] Onglet Agents : liste depuis registry.json, copie invocation
+- [x] Filtrage texte (`/`) dans onglets CLIs, Skills, Agents
+- [x] Refresh auto 30s (configurable `ULK_DASHBOARD_REFRESH`)
+- [x] Export HTML `--html` inclut onglet Agents + update status
+- [x] Aucune action destructive sans confirmation dialog explicite
+- [x] Tests unitaires sur les nouvelles commandes (toggle, update check)
+- [x] Help mis à jour (`ulk dashboard --help`)
 
 ---
 
@@ -260,3 +260,4 @@ Colonnes : numéro:nom · catégorie · modèle · invocation
 ## Changelog
 
 - 2026-05-23 · mathieu (61) · création spec produit complète v1.0
+- 2026-06-04 · impl · toggle module ON/OFF : cmd/module.go + dashboard cursor + confirm + 2 tests

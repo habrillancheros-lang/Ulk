@@ -1,7 +1,7 @@
 ---
 title: "ulk dashboard — Filtrage et recherche dans les onglets"
 type: feature
-status: todo
+status: done
 priority: P1
 assigned: izo
 created: 2026-05-23
@@ -84,14 +84,15 @@ func filterEntries(query string, entries []string) []int {
 
 ## Critères de done
 
-- [ ] Touche `/` active la barre de filtrage dans CLIs, Skills, Agents
-- [ ] Filtre substring case-insensitive temps réel
-- [ ] `Esc` vide et désactive le filtre
-- [ ] Compteur de résultats affiché
-- [ ] Navigation ↑↓ dans les résultats filtrés
-- [ ] La barre de filtrage n'interfère pas avec les autres touches (absorb en mode filtre)
-- [ ] Filtre persistant lors du scroll mais réinitialisé au changement d'onglet
+- [x] Touche `/` active la barre de filtrage dans CLIs, Skills, Agents
+- [x] Filtre substring case-insensitive temps réel
+- [x] `Esc` vide et désactive le filtre
+- [x] Compteur de résultats affiché
+- [x] Navigation ↑↓ dans les résultats filtrés
+- [x] La barre de filtrage n'interfère pas avec les autres touches (absorb en mode filtre)
+- [x] Filtre persistant lors du scroll mais réinitialisé au changement d'onglet
 
 ## Changelog
 
 - 2026-05-23 · mathieu (61) · création
+- 2026-06-04 · bruce · done — drift de tracking : les 7 critères étaient déjà couverts par le code (filterState/updateFilter/filteredX) + tests TestFiltering & TestFilterStateKeyHandling

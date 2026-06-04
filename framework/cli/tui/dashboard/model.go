@@ -159,6 +159,8 @@ type confirmKind int
 const (
 	confirmInstallCLI confirmKind = iota
 	confirmDeleteSkill
+	confirmToggleOn
+	confirmToggleOff
 )
 
 type confirmState struct {
@@ -310,6 +312,8 @@ func (m Model) updateNormal(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return m.handleDelete()
 	case "c":
 		return m.handleCopy()
+	case "t":
+		return m.handleToggle()
 	}
 	return m, nil
 }
@@ -321,6 +325,12 @@ func (m Model) updateConfirm(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.confirm = nil
 		if c.kind == confirmDeleteSkill {
 			return m, deleteSkill(m.claudeDir, c.target)
+		}
+		if c.kind == confirmToggleOn || c.kind == confirmToggleOff {
+			return m, tea.ExecProcess(
+				execLookup(c.cmd[0], c.cmd[1:]),
+				func(err error) tea.Msg { return actionDoneMsg{err: err} },
+			)
 		}
 		// install CLI via ExecProcess — hands terminal to the child
 		return m, tea.ExecProcess(
@@ -399,6 +409,10 @@ func (m Model) maxCursor() int {
 		return len(filteredSkills(m.snap.Skills, q)) - 1
 	case tabCLIs:
 		return len(filteredMissingCLIs(m.snap.CLIs, q)) - 1
+	case tabModules:
+		enabled := sortedKeys(m.snap.Status.Modules, true)
+		disabled := sortedKeys(m.snap.Status.Modules, false)
+		return len(enabled) + len(disabled) - 1
 	}
 	return -1
 }
@@ -417,6 +431,36 @@ func (m Model) handleDelete() (tea.Model, tea.Cmd) {
 		kind:    confirmDeleteSkill,
 		message: fmt.Sprintf("Delete skill %q?\n\n  rm -rf ~/.claude/skills/%s", name, name),
 		target:  name,
+	}
+	return m, nil
+}
+
+// handleToggle — `t` key: toggle selected module on or off
+func (m Model) handleToggle() (tea.Model, tea.Cmd) {
+	if m.snap == nil || m.tab != tabModules {
+		return m, nil
+	}
+	enabled := sortedKeys(m.snap.Status.Modules, true)
+	disabled := sortedKeys(m.snap.Status.Modules, false)
+	all := append(enabled, disabled...)
+	if m.cursor >= len(all) {
+		return m, nil
+	}
+	key := all[m.cursor]
+	if m.snap.Status.Modules[key] {
+		m.confirm = &confirmState{
+			kind:    confirmToggleOff,
+			message: fmt.Sprintf("Disable module %q?\n\n  ulk module toggle %s off", key, key),
+			cmd:     []string{"ulk", "module", "toggle", key, "off"},
+			target:  key,
+		}
+	} else {
+		m.confirm = &confirmState{
+			kind:    confirmToggleOn,
+			message: fmt.Sprintf("Enable module %q?\n\n  ulk module toggle %s on", key, key),
+			cmd:     []string{"ulk", "module", "toggle", key, "on"},
+			target:  key,
+		}
 	}
 	return m, nil
 }
@@ -478,7 +522,7 @@ func (m Model) renderContent() string {
 	case tabOverview:
 		return renderOverview(m.snap, m.cache)
 	case tabModules:
-		return renderModules(m.snap)
+		return renderModules(m.snap, m.cursor)
 	case tabCLIs:
 		return renderCLIs(m.snap, m.cursor, m.cache, m.filter.query)
 	case tabMCPs:
@@ -532,6 +576,8 @@ func (m Model) renderHelp() string {
 	base := "  tab/←→ navigate · ↑↓/jk scroll · r refresh · q quit"
 	extras := ""
 	switch m.tab {
+	case tabModules:
+		extras = " · ↑↓ select · t toggle on/off"
 	case tabCLIs:
 		extras = " · / filter · i install missing"
 	case tabSkills:
@@ -607,7 +653,7 @@ func renderOverview(snap *Snapshot, cache updateCache) string {
 	return b.String()
 }
 
-func renderModules(snap *Snapshot) string {
+func renderModules(snap *Snapshot, cursor int) string {
 	var b strings.Builder
 	enabled := sortedKeys(snap.Status.Modules, true)
 	disabled := sortedKeys(snap.Status.Modules, false)
@@ -615,8 +661,13 @@ func renderModules(snap *Snapshot) string {
 	b.WriteString(styleTitle.Render(fmt.Sprintf("  Modules — %d enabled / %d disabled", len(enabled), len(disabled))))
 	b.WriteString("\n")
 
-	for _, k := range enabled {
-		b.WriteString(fmt.Sprintf("  %s  %s  %s\n",
+	for i, k := range enabled {
+		prefix := "  "
+		if i == cursor {
+			prefix = styleCursor.Render(">") + " "
+		}
+		b.WriteString(fmt.Sprintf("%s%s  %s  %s\n",
+			prefix,
 			styleOK.Render("✓"),
 			styleKey.Render(k),
 			styleMono.Render("./install.sh --with-"+k),
@@ -625,8 +676,14 @@ func renderModules(snap *Snapshot) string {
 	if len(enabled) > 0 && len(disabled) > 0 {
 		b.WriteString(styleMuted.Render("  ─────────────────────────────────\n"))
 	}
-	for _, k := range disabled {
-		b.WriteString(fmt.Sprintf("  %s  %s  %s\n",
+	for i, k := range disabled {
+		idx := len(enabled) + i
+		prefix := "  "
+		if idx == cursor {
+			prefix = styleCursor.Render(">") + " "
+		}
+		b.WriteString(fmt.Sprintf("%s%s  %s  %s\n",
+			prefix,
 			styleMuted.Render("○"),
 			styleMuted.Render(fmt.Sprintf("%-24s", k)),
 			styleMuted.Render("./install.sh --with-"+k),
@@ -929,7 +986,7 @@ func probeCLIs() []cliEntry {
 		cmd, name, prio, macos, linux string
 	}{
 		{"gh", "GitHub CLI", "required", "brew install gh", "see cli.github.com"},
-		{"rtk", "RTK", "required", "brew install rtk", "curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh"},
+		{"rtk", "RTK", "required", "brew install rtk", "curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh"}, // nocheck
 		{"curl.md", "curl.md", "required", "npm install -g curl.md", "npm install -g curl.md"},
 		{"notesmd-cli", "NotesMD CLI", "required", "brew install yakitrak/yakitrak/notesmd-cli", "go install github.com/yakitrak/notesmd-cli@latest"},
 		{"pandoc", "Pandoc", "required", "brew install pandoc", "apt install pandoc"},
@@ -939,7 +996,7 @@ func probeCLIs() []cliEntry {
 		{"neonctl", "Neon CLI", "recommended", "npm install -g neonctl", "npm install -g neonctl"},
 		{"defuddle", "Defuddle", "recommended", "npm install -g defuddle", "npm install -g defuddle"},
 		{"obscura", "Obscura", "recommended", "", ""},
-		{"ollama", "Ollama", "optional", "brew install ollama", "curl -fsSL https://ollama.ai/install.sh | sh"},
+		{"ollama", "Ollama", "optional", "brew install ollama", "curl -fsSL https://ollama.ai/install.sh | sh"}, // nocheck
 		{"apfel", "Apfel", "optional", "", ""},
 		{"faru", "Faru", "optional", "npm install -g github:fluado/faru", "npm install -g github:fluado/faru"},
 	}

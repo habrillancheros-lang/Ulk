@@ -292,6 +292,72 @@ func TestHTMLGeneration(t *testing.T) {
 	}
 }
 
+func TestToggleModule(t *testing.T) {
+	m := New()
+	m.loading = false
+	m.tab = tabModules
+	m.snap = &Snapshot{
+		Status: statusJSON{
+			Installed: true,
+			Modules:   map[string]bool{"swift-skills": true, "figma-skills": false},
+		},
+	}
+
+	// cursor 0 = first enabled module (swift-skills, sorted)
+	m.cursor = 0
+	m2, _ := m.handleToggle()
+	mm := m2.(Model)
+	if mm.confirm == nil {
+		t.Fatal("expected confirm dialog after t on enabled module")
+	}
+	if mm.confirm.kind != confirmToggleOff {
+		t.Errorf("expected confirmToggleOff, got %v", mm.confirm.kind)
+	}
+	if mm.confirm.target != "swift-skills" {
+		t.Errorf("expected target swift-skills, got %s", mm.confirm.target)
+	}
+	if len(mm.confirm.cmd) != 5 || mm.confirm.cmd[4] != "off" {
+		t.Errorf("unexpected cmd: %v", mm.confirm.cmd)
+	}
+
+	// cursor 1 = first disabled module (figma-skills, sorted)
+	m.cursor = 1
+	m3, _ := m.handleToggle()
+	mm3 := m3.(Model)
+	if mm3.confirm == nil {
+		t.Fatal("expected confirm dialog after t on disabled module")
+	}
+	if mm3.confirm.kind != confirmToggleOn {
+		t.Errorf("expected confirmToggleOn, got %v", mm3.confirm.kind)
+	}
+	if mm3.confirm.cmd[4] != "on" {
+		t.Errorf("expected cmd 'on', got %s", mm3.confirm.cmd[4])
+	}
+
+	// t on non-modules tab = no-op
+	m.tab = tabCLIs
+	m4, _ := m.handleToggle()
+	mm4 := m4.(Model)
+	if mm4.confirm != nil {
+		t.Error("handleToggle should be no-op outside tabModules")
+	}
+}
+
+func TestToggleModuleMaxCursor(t *testing.T) {
+	m := New()
+	m.loading = false
+	m.tab = tabModules
+	m.snap = &Snapshot{
+		Status: statusJSON{
+			Modules: map[string]bool{"swift-skills": true, "figma-skills": false, "addy-skills": false},
+		},
+	}
+	max := m.maxCursor()
+	if max != 2 { // 1 enabled + 2 disabled = 3 items, max index = 2
+		t.Errorf("expected maxCursor=2, got %d", max)
+	}
+}
+
 func containsStr(s, sub string) bool {
 	return len(s) >= len(sub) && (s == sub || len(s) > 0 && func() bool {
 		for i := 0; i <= len(s)-len(sub); i++ {
