@@ -111,6 +111,16 @@ go test ./framework/cli/...  # CLI Go tests
 ./install.sh --check         # CLI + Skills diagnostic
 ```
 
+## CI — checks locaux (pas de GitHub Actions)
+
+Le projet n'utilise **pas** de GitHub Actions. Tous les checks tournent en local :
+
+- **pre-commit** (`scripts/hooks/pre-commit`, installé par `npm install`) : Biome lint,
+  hardcode-check, credits drift (`generate-credits.cjs --check`).
+- **Tests** : `npm test` + `go test ./framework/cli/...` à lancer avant de pousser.
+- **Release** : `scripts/release.sh vX.Y.Z` (GoReleaser local — voir la commande).
+- **Mises à jour de deps** : `npm outdated` + `go list -u -m all` (pas de bot auto).
+
 ## Portabilité (Cursor, Aider, Codex)
 
 Voir `docs/guides/portability.md` pour adapter les agents à d'autres outils.

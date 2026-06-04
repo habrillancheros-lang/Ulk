@@ -15,3 +15,13 @@ node_modules/.bin/biome check framework/packages framework/cheatheet || exit 1
 if [ -f "$HOOKS_DIR/hardcode-check.sh" ]; then
   sh "$HOOKS_DIR/hardcode-check.sh" || exit 1
 fi
+
+# --- 3. Credits drift check (remplace .github/workflows/credits.yml) ---
+# Le générateur est déterministe : toute dérive = source modifiée sans régénération.
+# Fix : node framework/cheatheet/generate-credits.cjs
+if command -v node >/dev/null 2>&1; then
+  node framework/cheatheet/generate-credits.cjs --check || {
+    echo "✗ credits drift — lance: node framework/cheatheet/generate-credits.cjs" >&2
+    exit 1
+  }
+fi
