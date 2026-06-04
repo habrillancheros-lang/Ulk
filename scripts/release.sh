@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# ulk release — local equivalent of the release.yml GitHub Actions workflow
+#
+# Usage:
+#   scripts/release.sh <version>          # full release (tag + goreleaser)
+#   scripts/release.sh <version> --dry    # snapshot build, no publish, no tag
+#
+# Prerequisites:
+#   GITHUB_TOKEN       — GitHub personal access token (write:packages + contents:write)
+#   HOMEBREW_TAP_TOKEN — GitHub token for izo/homebrew-tap (contents:write)
+#
+# Examples:
+#   scripts/release.sh v6.1.0
+#   scripts/release.sh v6.1.0 --dry
+
+set -euo pipefail
+
+VERSION="${1:-}"
+DRY="${2:-}"
+
+# ── Validation ────────────────────────────────────────────────────────────────
+
+if [ -z "$VERSION" ]; then
+  echo "Usage: scripts/release.sh <version> [--dry]" >&2
+  echo "       version: v6.1.0 (must start with 'v')" >&2
+  exit 1
+fi
+
+if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-(rc|beta|alpha)\.[0-9]+)?$ ]]; then
+  echo "Error: version must be semver (e.g. v6.1.0 or v6.1.0-rc.1)" >&2
+  exit 1
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+CLI_DIR="$REPO_ROOT/framework/cli"
+
+# ── Require goreleaser ────────────────────────────────────────────────────────
+
+if ! command -v goreleaser >/dev/null 2>&1; then
+  echo "Error: goreleaser not found. Install: brew install goreleaser" >&2
+  exit 1
+fi
+
+# ── Dry run branch ────────────────────────────────────────────────────────────
+
+if [ "$DRY" = "--dry" ]; then
+  echo "→ Dry run: snapshot build (no tag, no publish)"
+  cd "$CLI_DIR"
+  goreleaser build --snapshot --clean
+  echo ""
+  echo "✓ Snapshot built in framework/cli/dist/"
+  exit 0
+fi
+
+# ── Full release guards ───────────────────────────────────────────────────────
+
+CURRENT_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+if [ "$CURRENT_BRANCH" != "main" ]; then
+  echo "Error: releases must be cut from 'main' (currently on '$CURRENT_BRANCH')" >&2
+  exit 1
+fi
+
+if ! git diff --quiet HEAD; then
+  echo "Error: working tree is dirty — commit or stash changes first" >&2
+  exit 1
+fi
+
+if [ -z "${GITHUB_TOKEN:-}" ]; then
+  echo "Error: GITHUB_TOKEN is not set" >&2
+  echo "  export GITHUB_TOKEN=<your-token>  # needs: contents:write" >&2
+  exit 1
+fi
+
+if [ -z "${HOMEBREW_TAP_TOKEN:-}" ]; then
+  echo "Error: HOMEBREW_TAP_TOKEN is not set" >&2
+  echo "  export HOMEBREW_TAP_TOKEN=<your-token>  # needs: contents:write on izo/homebrew-tap" >&2
+  exit 1
+fi
+
+if git tag | grep -qx "$VERSION"; then
+  echo "Error: tag $VERSION already exists" >&2
+  exit 1
+fi
+
+# ── Confirm ───────────────────────────────────────────────────────────────────
+
+echo "┌─────────────────────────────────────────────────┐"
+echo "│  ulk release                                    │"
+echo "│                                                 │"
+printf "│  Version  : %-34s│\n" "$VERSION"
+printf "│  Branch   : %-34s│\n" "$CURRENT_BRANCH"
+printf "│  Commit   : %-34s│\n" "$(git rev-parse --short HEAD)"
+echo "│                                                 │"
+echo "│  This will:                                     │"
+echo "│  · Run go test ./...                            │"
+echo "│  · Create + push git tag                        │"
+echo "│  · Build 6 binaries (GoReleaser)                │"
+echo "│  · Publish GitHub Release                       │"
+echo "│  · Update izo/homebrew-tap formula              │"
+echo "└─────────────────────────────────────────────────┘"
+echo ""
+read -r -p "Proceed? [y/N] " CONFIRM
+if [[ ! "$CONFIRM" =~ ^[Yy]$ ]]; then
+  echo "Aborted."
+  exit 0
+fi
+
+# ── Tests ─────────────────────────────────────────────────────────────────────
+
+echo ""
+echo "→ Running tests..."
+cd "$CLI_DIR"
+go test ./...
+echo "✓ Tests passed"
+
+# ── Tag ───────────────────────────────────────────────────────────────────────
+
+cd "$REPO_ROOT"
+echo ""
+echo "→ Tagging $VERSION..."
+git tag "$VERSION"
+git push origin "$VERSION"
+echo "✓ Tag pushed"
+
+# ── GoReleaser ────────────────────────────────────────────────────────────────
+
+echo ""
+echo "→ Running GoReleaser..."
+cd "$CLI_DIR"
+goreleaser release --clean
+
+echo ""
+echo "✓ Release $VERSION published"
+echo "  GitHub : https://github.com/izo/Ulk/releases/tag/$VERSION" # nocheck
+echo "  Homebrew: brew upgrade ulk"

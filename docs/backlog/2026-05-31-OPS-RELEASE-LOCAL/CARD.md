@@ -1,7 +1,7 @@
 ---
 title: Phase 2 — Release locale via GoReleaser
 type: ops
-status: todo
+status: done
 assigned: Mathieu Drouet
 description: Rendre la release Ulk exécutable en local sans GitHub Actions
 created: 2026-05-31
@@ -50,8 +50,13 @@ Ce que GoReleaser fait (d'après `.goreleaser.yml`) :
 
 ## Critères de succès
 
-- [ ] `goreleaser` installé en local (ou installable via Go)
-- [ ] `make release` fonctionne = `goreleaser release --clean`
-- [ ] La GitHub Release est créée avec les bons artefacts
-- [ ] `make release-dry` (snapshot) fonctionne sans side-effect
-- [ ] Script `scripts/release.sh` versionné
+- [x] `goreleaser` installé en local (ou installable via Go)
+- [x] `make release VERSION=vX.Y.Z` fonctionne = `goreleaser release --clean`
+- [x] La GitHub Release est créée avec les bons artefacts (via goreleaser)
+- [x] `make release-dry` (snapshot) fonctionne sans side-effect
+- [x] Script `scripts/release.sh` versionné (validation semver, guards propre/tokens/branche)
+
+## Changelog
+
+- 2026-05-31 · mathieu (61) · création
+- 2026-06-04 · impl · done — scripts/release.sh + make release + validation semver/tokens/branche/dry-run
