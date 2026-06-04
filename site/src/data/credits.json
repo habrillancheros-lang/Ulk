@@ -450,6 +450,15 @@
       ]
     },
     {
+      "repo": "GoogleChrome/modern-web-guidance",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "license": "Apache-2.0",
+      "type": "registry",
+      "skills": [
+        "modern-web-guidance"
+      ]
+    },
+    {
       "repo": null,
       "url": "https://cli.github.com/manual/",
       "license": "MIT",

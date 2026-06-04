@@ -275,5 +275,13 @@
     "type": "registry",
     "description": "Roadmap par outcomes (borghei/Claude-Skills, MIT + Commons Clause) — résultats visés plutôt que liste de features, framework d'exécution produit. Nourrit le Chief Product Officer obiwan (61).",
     "license": "MIT + Commons Clause"
+  },
+  {
+    "slug": "modern-web-guidance",
+    "repo": "GoogleChrome/modern-web-guidance",
+    "skill": "modern-web-guidance",
+    "type": "registry",
+    "description": "Référentiel d'APIs web modernes (GoogleChrome + Microsoft Edge teams) — outil de recherche/CLI poussant les APIs récentes (View Transitions, scroll-driven animations, container queries, :has(), anchor positioning, popover, content-visibility) plutôt que les workarounds legacy. Couvre UI/Layout, Scroll/Motion, Core Web Vitals (LCP/INP), a11y states, frameworks React/Vue/Angular. Empiriquement validée (+33pp uplift sur évals Claude Code). MANDATORY first sur toute tâche HTML/CSS/JS clientside (pas backend). Hints : brique (frontend/01), frontend-qa (frontend/02), visual-auditor (frontend/03), perf-auditor (07). Distincte de web-design-guidelines (vercel, review de code) et web-platform-guidelines (ehmo, référentiel WCAG).",
+    "license": "Apache-2.0"
   }
 ]

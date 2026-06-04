@@ -193,6 +193,7 @@ Skills clés :
 - `/context-audit` — health score 0-100, détecte token waste
 - `/tech-debt-audit` — audit 9 dimensions `file:line` → `TECH_DEBT_AUDIT.md`
 - `/web-design-guidelines` — review UI code contre Vercel Web Interface Guidelines
+- `modern-web-guidance` (GoogleChrome + Edge, Apache-2.0) — référentiel d'APIs web modernes (View Transitions, container queries, `:has()`, anchor positioning, CWV) ; pousse les APIs plateforme récentes vs workarounds legacy ; `ulk skills update`. Hints : brique (frontend/01), frontend-qa (02), visual-auditor (03), perf-auditor (07). ≠ web-design-guidelines (review code) ≠ web-platform-guidelines (référentiel WCAG)
 - `/visual-explainer` — HTML Mermaid + diff-review + slides → `~/.agent/diagrams/`
 - `/ai-adoption` — part code IA via signaux git (0 API, local)
 - `caveman-shrink` **(MCP proxy)** — −60% cache write descriptions `tools/list` MCP (≠ `/caveman` output skill)

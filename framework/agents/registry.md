@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-05-31
+date: 2026-06-04
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**97 agents** — machine-readable: `agents/registry.json`
+**98 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 

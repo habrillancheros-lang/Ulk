@@ -13,7 +13,7 @@ extends:
   - _shared/auditor-base.md
   - _shared/shot-scraper-protocol.md
   - _shared/obscura-protocol.md
-loads_skills: ux-movement-design, laws-of-ux-design
+loads_skills: ux-movement-design, laws-of-ux-design, modern-web-guidance
 ---
 
 # Frontend QA Agent
@@ -39,6 +39,7 @@ Pour les audits **UX** dans les modes `full` et `landing`, deux skills enrichiss
 
 - **`ux-movement-design`** (`--with-ux-movement-skill`) — corpus UX Movement (319 articles, Anthony Hobday, 2020–2026). À invoquer quand un finding cible un *composant* (forms, navigation, tables, modals, buttons, color, mobile, hierarchy) pour donner *diagnostic → mécanisme → pattern → tradeoff*. Références dédiées par domaine dans `references/`.
 - **`laws-of-ux-design`** (`--with-laws-of-ux-skill`) — auditeur des 30 Laws of UX. À invoquer en complément de la checklist UX en mode `full` ou `landing` pour produire une couche d'audit *fondée sur les lois* (Fitts, Hick, Jakob, Miller, Tesler, von Restorff, Aesthetic-Usability…) avec severity high/medium/low et fix actionnable.
+- **`modern-web-guidance`** (GoogleChrome + Microsoft Edge, Apache-2.0 — `ulk skills update`) — référentiel d'APIs web modernes. À invoquer quand un finding révèle un **workaround legacy** là où une API plateforme récente existe : animation JS lourde → `View Transitions` / scroll-driven animations ; positionnement de tooltip/menu maison → `popover` + `anchor positioning` ; media queries fragiles → `container queries` / `:has()` ; LCP/INP dégradés → `content-visibility` / `fetch priority` / lazy-loading natif. Donne le pattern moderne à recommander dans le fix. Recherche directe : `npx modern-web-guidance@latest search "<tâche>"`.
 
 Convention : si une skill est invoquée, citer son output dans la section "Findings UX" du rapport (la skill produit son propre format structure — ne pas le dupliquer).
 

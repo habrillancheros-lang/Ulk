@@ -1,8 +1,8 @@
 {
-  "generated": "2026-05-31",
+  "generated": "2026-06-04",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 97,
+  "count": 98,
   "agents": [
     {
       "name": "blackemperor",
@@ -1046,7 +1046,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "modern-web-guidance"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -2299,7 +2301,8 @@
         "figma-implement-design",
         "figma-use",
         "shadcn",
-        "ux-movement-design"
+        "ux-movement-design",
+        "modern-web-guidance"
       ],
       "loads_mcps": [],
       "loads_files": [
@@ -2361,7 +2364,8 @@
       "context_budget": null,
       "loads_skills": [
         "ux-movement-design",
-        "laws-of-ux-design"
+        "laws-of-ux-design",
+        "modern-web-guidance"
       ],
       "loads_mcps": [],
       "loads_files": [],
@@ -2563,7 +2567,8 @@
       "context_budget": 10000,
       "loads_skills": [
         "laws-of-ux-design",
-        "ux-movement-design"
+        "ux-movement-design",
+        "modern-web-guidance"
       ],
       "loads_mcps": [],
       "loads_files": [

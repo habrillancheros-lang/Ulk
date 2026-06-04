@@ -15,7 +15,7 @@ extends:
   - _shared/obscura-protocol.md
 context_budget: 10000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: laws-of-ux-design, ux-movement-design
+loads_skills: laws-of-ux-design, ux-movement-design, modern-web-guidance
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 ---
@@ -607,6 +607,7 @@ Apres la capture visuelle et l'analyse DOM/CSS, deux skills complementaires peuv
 
 - **`laws-of-ux-design`** (rogertinch, MIT, opt-in `--with-laws-of-ux-skill`) — audite l'UI contre les 30 Laws of UX (lawsofux.com). Pipeline : *orient → 8-12 lois pertinentes → violations/cautions/strengths → severity high/medium/low + fix*. A invoquer dans le rapport quand des screenshots montrent des problemes d'usabilite structurels (Fitts, Hick, Jakob, Miller, von Restorff…). Complementaire au present audit *visuel* (regressions, viewport, performance).
 - **`ux-movement-design`** (rogertinch, MIT, opt-in `--with-ux-movement-skill`) — diagnostic + pattern de remplacement par composant (forms, tables, navigation, modals, color, hierarchy, mobile…). A invoquer quand un finding visuel vient d'un pattern UX violé documenté dans le corpus UX Movement (319 articles Anthony Hobday).
+- **`modern-web-guidance`** (GoogleChrome + Microsoft Edge, Apache-2.0, `ulk skills update`) — référentiel d'APIs web modernes. A invoquer quand l'analyse DOM/CSS révèle un *workaround legacy* remplaçable par une API plateforme récente : transitions de page JS → `View Transitions` ; backdrop/glassmorphism approximé → `backdrop-filter` ; positionnement de menu/popover maison → `popover` + `anchor positioning` ; layout cassé en responsive → `container queries` / `:has()` ; métriques CWV (LCP/INP) dégradées vues à la capture → `content-visibility` / `fetch priority`. Recommander l'API moderne dans le fix.
 
 Convention : citer la skill et la loi/le pattern dans la section "Findings" du rapport, sans dupliquer son contenu (la skill produit son propre output structure).
 
