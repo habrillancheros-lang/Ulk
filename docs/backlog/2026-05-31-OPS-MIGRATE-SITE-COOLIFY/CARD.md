@@ -1,7 +1,7 @@
 ---
 title: Phase 1 — Migrer le site Ulk de GitHub Pages vers Coolify
 type: ops
-status: todo
+status: in-progress
 assigned: Mathieu Drouet
 description: Déployer le site Astro sur Coolify VPS et changer le DNS
 created: 2026-05-31
@@ -37,7 +37,16 @@ Le site Ulk (`site/`) est un site Astro statique actuellement déployé sur GitH
 
 ## Critères de succès
 
-- [ ] `ulk.regrets.app` sert le site depuis le VPS
+- [x] Dockerfile multi-stage (node:22-alpine → nginx:alpine) committé
+- [x] Coolify app créée (uuid: `tqzh9nmno5swsab1oubea4f0`, build pack: dockerfile)
+- [x] Premier déploiement réussi — container `running` sur VPS `72.60.186.64`
+- [x] Domain `ulk.regrets.app` configuré dans Coolify (HTTPS auto via Let's Encrypt)
+- [ ] DNS basculé chez Hostinger : A record → `72.60.186.64` (action manuelle requise)
+- [ ] `ulk.regrets.app` sert le site depuis le VPS (après DNS)
 - [ ] Toutes les pages, assets, et redirections fonctionnent
 - [ ] Le DNS propagé (vérifier avec `dig ulk.regrets.app`)
-- [ ] crédits.json à jour (généré par le prebuild)
+
+## Changelog
+
+- 2026-05-31 · mathieu (61) · création
+- 2026-06-04 · impl · in-progress — Dockerfile + Coolify app déployée, DNS à basculer
