@@ -84,6 +84,9 @@ Pendant un cycle dream, l'agent ne peut écrire **que dans** :
 - `docs/_memory/archive/**` — entrées obsolètes déplacées
 - `.claude/memory-archive/**` — archives MEMORY.md historiques (purge éventuelle)
 - `.ulk-reports/auto-dream-<ts>.json` — rapport de cycle
+- `~/.claude/skills/auto-*/SKILL.md` — skills auto-générées (Phase D3.5, opt-in uniquement)
+- `~/.claude/skills/_pending/*/SKILL.md` — mode review opt-in (Phase D3.5)
+- `.ulk-reports/auto-dream-skills-<ts>.json` — rapport promotions skills (Phase D3.5)
 
 **Interdit** : code source, configuration, tests, `CLAUDE.md` (sauf bloc `<!-- vault:begin -->`), specs, fichiers projet hors `docs/_memory/`.
 
@@ -129,6 +132,47 @@ Pour chaque fichier : parser frontmatter (`title`, `category`, `date`, `tags`, `
 ### Phase D3 — Promotion
 
 Si un `pattern` a été référencé ≥ 3 fois dans `CLAUDE.md` distribute sur une fenêtre de 60 jours → promotion en `rule` avec `enforcement: advisory`.
+
+### Phase D3.5 — Auto-skill generation (opt-in)
+
+> Activé uniquement si `auto_skill_enabled: true` dans `.claude/state/auto-dream.json` (réglé par `--with-auto-skill-review` ou manuellement).
+> **Désactivé automatiquement** si vault < 20 entrées (vault trop petit pour détecter des patterns fiables).
+
+```bash
+node framework/tools/auto-skill-detect.cjs --vault docs/_memory --json
+```
+
+Si des candidats sont retournés (`candidates.length > 0`) :
+
+Pour chaque candidat avec `confidence ≥ 0.75` :
+
+```bash
+framework/tools/auto-skill-generate.sh \
+  --slug  <candidat.slug>        \
+  --keywords <candidat.keywords> \
+  --entries  <candidat.entries>  \
+  --confidence <candidat.confidence> \
+  [--pending]   # si mode review opt-in
+```
+
+**Sandbox étendue** pour cette phase uniquement :
+- `~/.claude/skills/auto-*/SKILL.md`
+- `~/.claude/skills/_pending/*/SKILL.md` (mode review)
+- `.ulk-reports/auto-dream-skills-<ts>.json`
+
+Toute écriture hors sandbox → `🚨 SCOPE VIOLATION` + abandon promotion + log.
+
+**Plafond** : `auto_skill_max_promotions_per_cycle` (défaut 5). Au-delà → skip les candidats suivants, log.
+
+Rapport intermédiaire `.ulk-reports/auto-dream-skills-<ts>.json` :
+```json
+{
+  "cycle_id": "...",
+  "promotions": [{"slug":"auto-<x>","confidence":0.87,"skill_path":"...","tokens_consumed":412}],
+  "rejected": [{"slug":"auto-<y>","reason":"below_confidence_threshold","confidence":0.62}],
+  "scope_violations": []
+}
+```
 
 ### Phase D4 — Reconstruction de l'index
 

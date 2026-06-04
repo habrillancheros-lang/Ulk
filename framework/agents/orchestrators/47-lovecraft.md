@@ -349,6 +349,40 @@ Pour chaque fichier : parser frontmatter (`title`, `category`, `date`, `tags`, `
 
 Pattern référencé ≥ 3 fois dans `CLAUDE.md` distribute sur fenêtre 60 jours → promu en `rule` avec `enforcement: advisory` (déplacé de `04-patterns/` vers `01-rules/`).
 
+### Phase D4.5 — Auto-skill generation (opt-in)
+
+> Exécutée uniquement si `auto_skill_enabled: true` dans `.claude/state/auto-dream.json`.
+> Spec complète : `_shared/auto-dream-protocol.md § Phase D3.5`.
+
+```bash
+node framework/tools/auto-skill-detect.cjs --vault docs/_memory --json
+```
+
+Lire le JSON retourné. Si `status: "skipped"` → `ℹ️ Phase D4.5 sautée (vault trop petit)`.
+
+Pour chaque candidat avec `confidence ≥ 0.75`, dans la limite de `auto_skill_max_promotions_per_cycle` (défaut 5) :
+
+```bash
+framework/tools/auto-skill-generate.sh \
+  --slug        "<candidat.slug>"       \
+  --keywords    "<candidat.keywords jointed by comma>" \
+  --entries     "<candidat.entries jointed by comma>"  \
+  --confidence  "<candidat.confidence>"               \
+  [--pending]   # si mode review opt-in (auto_skill_review_mode: true)
+```
+
+Écrire le rapport intermédiaire :
+
+```bash
+# .ulk-reports/auto-dream-skills-<ts>.json
+{
+  "cycle_id": "...",
+  "promotions": [...],
+  "rejected": [...],
+  "scope_violations": []
+}
+```
+
 ### Phase D5 — Reconstruction de `00-MOC.md`
 
 Régénérer entièrement l'index :
@@ -399,6 +433,7 @@ Réinitialise `sessions_since_last_dream: 0`, met à jour `last_run_at`, incrém
 🔁 Doublons fusionnés : [N]
 🗂️  Obsolètes archivées : [N]
 🎯 Patterns promus    : [N] → règles
+🤖 Skills générées   : [N] auto-skills / [sauté si opt-in désactivé]
 ⚠️ Contradictions    : [N] (flag seulement, review requise)
 🔗 Wikilinks morts   : [N]
 🕒 Horodatages corrigés : [N]
@@ -416,6 +451,43 @@ Réinitialise `sessions_since_last_dream: 0`, met à jour `last_run_at`, incrém
 | Output | Rapport humain pour review | Vault corrigé + rapport machine |
 
 `curate` est l'outil de revue ciblé. `dream` est le cycle non-supervisé.
+
+---
+
+## Mode skill — Gouvernance des auto-skills
+
+> Invocation : `lovecraft skill <subcommand> [<slug>]`
+> Disponible uniquement si `--with-auto-skill-review` installé ou `auto_skill_enabled: true`.
+
+| Commande | Effet |
+|----------|-------|
+| `lovecraft skill list` | Lister toutes les skills auto-générées (`~/.claude/skills/auto-*/`) avec confidence + date |
+| `lovecraft skill list --pending` | Lister les skills en attente de review (`~/.claude/skills/_pending/`) |
+| `lovecraft skill show <slug>` | Afficher le SKILL.md + sources d'une skill auto |
+| `lovecraft skill demote <slug>` | Retirer une skill (déplace vers `~/.claude/skills/_demoted/<slug>/`) |
+| `lovecraft skill promote <slug>` | Stabiliser une skill (retire `auto: true`, déplace vers `~/.claude/skills/<slug>/` sans `auto-` prefix) |
+| `lovecraft skill accept <slug>` | Accepter une skill pending (déplace de `_pending/` → `auto-<slug>/`) |
+| `lovecraft skill freeze` | Bloquer temporairement la génération automatique (`auto_skill_frozen: true` dans state) |
+| `lovecraft skill unfreeze` | Débloquer la génération |
+| `lovecraft skill rollback <cycle_id>` | Supprimer toutes les skills générées par un cycle donné (voir `.ulk-reports/auto-dream-skills-<ts>.json`) |
+
+### Règles de gouvernance
+
+- Les auto-skills ont toujours le préfixe `auto-` — collision impossible avec les skills bundlées.
+- Auto-démotion si une skill n'est jamais invoquée pendant 90j (signal `accountability.jsonl`).
+- `lovecraft skill demote` est non-destructif : déplace, n'efface pas.
+- Une skill `_demoted/` peut être récupérée avec `lovecraft skill accept`.
+
+### Implémentation skill list
+
+```bash
+find ~/.claude/skills/auto-* -name "SKILL.md" 2>/dev/null | while read f; do
+  slug=$(dirname "$f" | xargs basename)
+  confidence=$(grep '^confidence:' "$f" | awk '{print $2}')
+  generated=$(grep '^generated_at:' "$f" | awk '{print $2}')
+  printf "  %-35s  conf=%-4s  %s\n" "$slug" "$confidence" "$generated"
+done
+```
 
 ---
 

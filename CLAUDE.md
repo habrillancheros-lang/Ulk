@@ -124,7 +124,7 @@ Agent models: **opus+xhigh** (orchestrateurs, audits lourds) · **haiku+low** (g
 - `docs/todo.md` — Kanban Obsidian (legacy obsidian doc-mode)
 - `docs/design.md` — **source de vérité design unique** (tokens, palette, typo, anti-patterns)
 - `~/.claude/agent-memory-local/<agent>/` — 9 agents with persistent memory
-- `docs/_memory/` — knowledge vault (lovecraft). Auto-dream consolide 1×/semaine. Protocole : `_shared/auto-dream-protocol.md`
+- `docs/_memory/` — knowledge vault (lovecraft). Auto-dream consolide 1×/semaine + Phase D4.5 génère `~/.claude/skills/auto-*/` (opt-in `--with-auto-skill-review`). Protocole : `_shared/auto-dream-protocol.md`
 - `docs/_handoff/HANDOFF.md` — snapshot session→session (gitignored, ≤7j). Généré par `/ulk:handoff`. Protocole : `_shared/handoff-protocol.md`
 
 Agents design **DOIVENT** : lire `docs/design.md` avant toute génération · logger `YYYY-MM-DD · <agent> · <one-line>` dans son `## Changelog`. Bootstrap : Figma → Agamotto (17) · brief/URL → Stark (58). Protocole : `_shared/design-source-protocol.md`.

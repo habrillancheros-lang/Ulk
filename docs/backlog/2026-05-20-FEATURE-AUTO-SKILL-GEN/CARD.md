@@ -1,11 +1,11 @@
 ---
 title: Auto-skill generation — promotion pattern → skill via Auto Dream
 type: feature
-status: backlog
+status: done
 priority: P2
-assigned: TBD
+assigned: Mathieu Drouet
 created: 2026-05-20
-edited: 2026-05-20
+edited: 2026-06-04
 source: docs/research/spectre-vs-ulk-2026-05-20.md (axe #2 de l'analyse Spectre)
 related:
   - framework/agents/_shared/auto-dream-protocol.md

@@ -54,6 +54,7 @@ type installFlags struct {
 	withUpdateCheck        bool
 	withoutUpdateCheck     bool
 	withHandoff            bool
+	withAutoSkillReview    bool
 	withKami               bool
 	withCodeGraph          bool
 	withCloudCLIs          bool
@@ -116,6 +117,7 @@ func init() {
 	f.Bool("with-nothing-design", false, "Install Nothing design system skill")
 	f.Bool("with-memory-loop", false, "Install memory loop hooks")
 	f.Bool("with-xavier-hook", false, "Install Xavier context check hook")
+	f.Bool("with-auto-skill-review", false, "Enable Auto Dream skill generation with pending review mode")
 	f.Bool("with-cli-telemetry", false, "Install CLI usage tracking hook")
 	f.Bool("with-cwb-app-icon", false, "Install cwb-app-icon skill (requires OpenAI key)")
 	f.Bool("with-managed-agents", false, "Install Managed Agents support (ant CLI + YAML generator, Anthropic beta)")
@@ -422,6 +424,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-update-check", &flags.withUpdateCheck)
 	boolFlag("without-update-check", &flags.withoutUpdateCheck)
 	boolFlag("with-handoff-hook", &flags.withHandoff)
+	boolFlag("with-auto-skill-review", &flags.withAutoSkillReview)
 	boolFlag("with-kami-skill", &flags.withKami)
 	boolFlag("with-code-graph", &flags.withCodeGraph)
 	boolFlag("with-cloud-clis", &flags.withCloudCLIs)
@@ -506,6 +509,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("statusline", flags.withStatusline)
 	set("faru", flags.withFaru)
 	set("handoff-hook", flags.withHandoff)
+	set("auto-skill-review", flags.withAutoSkillReview)
 	set("kami", flags.withKami)
 	set("code-graph", flags.withCodeGraph)
 	set("cloud-clis", flags.withCloudCLIs)

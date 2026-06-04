@@ -210,6 +210,14 @@ var All = []Installable{
 		scriptSrc: "handoff.sh",
 		configSrc: "handoff.json",
 	},
+	&NoopModule{
+		base: base{key: "auto-skill-review", flag: "--with-auto-skill-review", label: "auto-skill-review", description: "génération auto de skills depuis docs/_memory/ (mode review — patterns → ~/.claude/skills/_pending/)", category: "hooks",
+			pedagogy: Pedagogy{
+				Why:     "Capitalise les patterns récurrents de docs/_memory/ en skills réutilisables (TF-IDF + haiku, seuil 0.75).",
+				Unlocks: "Phase D4.5 Auto Dream : lovecraft skill list|show|demote|promote|accept|freeze.",
+				Without: "Vault _memory/ grossit sans capitaliser : chaque session relit les mêmes patterns au lieu de les invoquer.",
+			}},
+	},
 	&HookModule{
 		base: base{key: "cli-telemetry", flag: "--with-cli-telemetry", label: "cli-telemetry", description: "hook analytics usage CLI → ./tools/cli-report.sh", category: "hooks",
 			pedagogy: Pedagogy{
