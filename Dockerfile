@@ -3,13 +3,13 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 
 # Copy workspace manifests first for install layer caching
-COPY package.json package-lock.json ./
+COPY package.json ./
 COPY site/package.json ./site/
 COPY framework/packages/core/package.json ./framework/packages/core/
 COPY framework/packages/status-board/package.json ./framework/packages/status-board/
 COPY framework/packages/ulk-sdk/package.json ./framework/packages/ulk-sdk/
 
-RUN npm ci --ignore-scripts
+RUN npm install --ignore-scripts
 
 # Copy sources (node_modules is already in place)
 COPY . .
