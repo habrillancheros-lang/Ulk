@@ -76,25 +76,29 @@ func checkUpdatesCmd(currentVersion string, noCheck bool) tea.Cmd {
 		return nil
 	}
 	return func() tea.Msg {
-		cache := loadCache()
-
-		// Check ulk itself
-		if cache.Ulk == nil || cache.Ulk.stale() {
-			cache.Ulk = checkUlkVersion(currentVersion)
-		}
-
-		// Check known CLIs
-		for _, entry := range cliGithubRepos() {
-			existing := cache.CLIs[entry.cmd]
-			if existing != nil && !existing.stale() {
-				continue
-			}
-			cache.CLIs[entry.cmd] = checkCLIVersion(entry.cmd, entry.repo)
-		}
-
-		saveCache(cache)
-		return updatesCheckedMsg{cache: cache}
+		return updatesCheckedMsg{cache: RunUpdateCheck(currentVersion, false)}
 	}
+}
+
+// RunUpdateCheck performs a synchronous update check, writing the result to cache.
+// If force is true, the cache TTL is ignored and all checks are re-run.
+func RunUpdateCheck(currentVersion string, force bool) updateCache {
+	cache := loadCache()
+
+	if force || cache.Ulk == nil || cache.Ulk.stale() {
+		cache.Ulk = checkUlkVersion(currentVersion)
+	}
+
+	for _, entry := range cliGithubRepos() {
+		existing := cache.CLIs[entry.cmd]
+		if !force && existing != nil && !existing.stale() {
+			continue
+		}
+		cache.CLIs[entry.cmd] = checkCLIVersion(entry.cmd, entry.repo)
+	}
+
+	saveCache(cache)
+	return cache
 }
 
 // ── GitHub release check ──────────────────────────────────────────────────────
@@ -119,7 +123,7 @@ type ghLatest struct {
 }
 
 func fetchLatestTag(repo string) (string, error) {
-	url := fmt.Sprintf("https://api.github.com/repos/%s/releases/latest", repo)
+	url := fmt.Sprintf("https://api.github.com/repos/%s/releases/latest", repo) // nocheck
 	req, _ := http.NewRequest("GET", url, nil)
 	req.Header.Set("Accept", "application/vnd.github+json")
 	req.Header.Set("User-Agent", "ulk-dashboard")

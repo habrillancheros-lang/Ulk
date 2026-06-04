@@ -44,6 +44,15 @@ if [ -f "$cwd/docs/todo.md" ]; then
   fi
 fi
 
+# Update badge (reads cache written by ulk dashboard / ulk update-check — no network call)
+upd_seg=""
+if [ -f "$HOME/.ulk-reports/update-cache.json" ] && command -v jq >/dev/null 2>&1; then
+  has_ulk=$(jq -r '.ulk.has_update // false' "$HOME/.ulk-reports/update-cache.json" 2>/dev/null)
+  if [ "$has_ulk" = "true" ]; then
+    upd_seg="  ${Y}↑ulk${RST}"
+  fi
+fi
+
 # Git last commit hash (7 chars)
 git_seg=""
 if command -v git >/dev/null 2>&1; then
@@ -51,9 +60,10 @@ if command -v git >/dev/null 2>&1; then
   [ -n "$hash" ] && git_seg="  ${D}${hash}${RST}"
 fi
 
-printf "%s  %s  %s%s%s\n" \
+printf "%s  %s  %s%s%s%s\n" \
   "${B}${short_cwd}${RST}" \
   "${Y}${short_model}${RST}" \
   "${ctx_seg}" \
   "${ulk_seg}" \
+  "${upd_seg}" \
   "${git_seg}"

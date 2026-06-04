@@ -27,7 +27,19 @@ Tabs: Overview · Modules · CLIs · MCPs · Skills · Agents
 Keys: tab/←→/1-6 navigate tabs · ↑↓/jk scroll · r refresh · q quit
       i install missing CLI · d delete skill · c copy agent invocation
 
-With --html: generate a self-contained HTML report and open it in the browser.`,
+With --html: generate a self-contained HTML report and open it in the browser.
+
+Statusbar integration (--with-statusline):
+  The dashboard writes update results to ~/.ulk-reports/update-cache.json.
+  statusline-command.sh reads this cache and shows ↑ulk when an update is available.
+  No network call is made from the statusline itself.
+
+  To populate the cache without launching the TUI:
+    ulk update-check          # respects 1h TTL
+    ulk update-check --force  # re-check immediately
+
+  For automatic checks at session start, see:
+    .claude/hooks-examples/update-check.json`,
 	RunE: runDashboard,
 }
 

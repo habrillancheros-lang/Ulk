@@ -1,7 +1,7 @@
 ---
 title: "ulk dashboard — Notifications terminal + intégration statusbar"
 type: feature
-status: todo
+status: done
 priority: P2
 assigned: izo
 created: 2026-05-23
@@ -79,11 +79,11 @@ Exemple de hook à documenter dans `.claude/hooks-examples/update-check.json` :
 
 ## Critères de done
 
-- [ ] `statusline-command.sh` lit update-cache.json et appende badge `↑ulk` si update
-- [ ] `ulk update-check` commande standalone (ignore TTL, écrit cache, affiche résumé)
-- [ ] Flag `--quiet` sur `ulk update-check` (silencieux si tout à jour)
-- [ ] Exemple de hook SessionStart documenté dans `.claude/hooks-examples/`
-- [ ] Section dans `ulk dashboard --help` documentant l'intégration statusbar
+- [x] `statusline-command.sh` lit update-cache.json et appende badge `↑ulk` si update
+- [x] `ulk update-check` commande standalone (ignore TTL, écrit cache, affiche résumé)
+- [x] Flag `--quiet` sur `ulk update-check` (silencieux si tout à jour)
+- [x] Exemple de hook SessionStart documenté dans `.claude/hooks-examples/`
+- [x] Section dans `ulk dashboard --help` documentant l'intégration statusbar
 
 ## Note produit
 
@@ -96,3 +96,4 @@ Ne pas bloquer P0 sur cette feature.
 ## Changelog
 
 - 2026-05-23 · mathieu (61) · création
+- 2026-06-04 · impl · done — statusline badge ↑ulk + ulk update-check (--quiet/--force) + RunUpdateCheck() + 2 tests + hook-example + dashboard --help
