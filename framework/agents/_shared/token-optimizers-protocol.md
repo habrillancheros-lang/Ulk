@@ -44,14 +44,24 @@ Les **4 règles d'hygiène de contexte** (`_shared/context-hygiene-protocol.md`)
 | **`extends:` modulaire** | Cache write agents | ✅ Sargeras sprint | Frontmatter `extends:` | Variable (extraction god-files) |
 | **Apfel / Ollama local** | Délégation micro-tâches | ✅ Optionnel | godspeed (00), 2b3 (08), shuri (01), task-runner (04), ci-guard (54), sargeras (45), ed209 (52), robocop (11), blackemperor (18) | $0 sur les tâches déléguées |
 
+### Caveman ecosystem (3 outils distincts)
+
+> ⚠️ Le mot "caveman" désigne trois outils sans rapport entre eux — les distinguer impérativement.
+
+| Outil | Activation | Cible | Gain |
+|-------|------------|-------|------|
+| **`/caveman` (skill output)** | `caveman: true` (frontmatter) ou `/caveman` (session) | Output style télégraphique per-agent | -79% tokens output rapports agents |
+| **`caveman-compress` (skill CLAUDE.md)** | `--with-caveman-skill` | Compression CLAUDE.md global drop-in | -46% tokens cache write |
+| **`caveman-shrink` (MCP proxy)** | `--with-caveman-shrink` | Descriptions `tools/list` MCP | -60% cache write descriptions MCP |
+
+Règle : `caveman: true` dans le frontmatter d'un agent = **uniquement le skill output** (jamais les deux autres). Les deux autres sont des outils d'infrastructure, pas des modes d'agent.
+
 ### Leviers en attente
 
 | Outil | Cible | Statut | Débloque |
 |-------|-------|--------|----------|
 | **MCP cache wrapper** | Cache read MCP | 🔜 INTG-003 (P0) | Après SPIKE-002 |
-| **Skill `/caveman`** | Output style télégraphique | 🔜 INTG-006 (P1) | Après SPIKE-004 |
-| **caveman-shrink MCP proxy** | MCP `tools/list` descriptions (cache write) | 🆕 INTG-013 (P1) | SPIKE-006 — `--with-caveman-shrink` |
-| **Skill `/symbols`** (Token Savior) | Navigation symbolique | 🔜 INTG-010 (P1) | Après SPIKE-003 |
+| **Skill `/symbols`** (Token Savior) | Navigation symbolique | ✅ INTG-010 livré | `--with-symbols-skill` |
 | **Code Review Graph MCP** | Audit monorepos > 100K LOC | 🔜 INTG-012 (P2) | Après SPIKE-005 |
 
 ---

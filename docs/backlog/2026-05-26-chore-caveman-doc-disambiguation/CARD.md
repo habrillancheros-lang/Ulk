@@ -1,7 +1,7 @@
 ---
 title: "chore(doc): disambiguer les 3 outils 'caveman' dans la documentation"
 type: chore
-status: todo
+status: done
 priority: P2
 created: 2026-05-26
 source: audit token-optimizers 2026-05-26 — SUGGESTION #4

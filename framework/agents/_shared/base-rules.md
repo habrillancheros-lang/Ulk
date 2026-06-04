@@ -142,9 +142,14 @@ Tous les agents et skills doivent appliquer ces 4 règles :
 - Erreur bloquante → `fichier:ligne:pattern` complet
 - Sécurité / secrets → détails exhaustifs
 
-**Outils** : `/caveman` (session) · frontmatter `caveman: true` (per-agent) · `rtk proxy <cmd>` (compression outputs).
+**Outils** : `/caveman` output skill (session) · frontmatter `caveman: true` (per-agent, même outil) · `rtk proxy <cmd>` (compression outputs bash).
 
-> **Forme canonique** : un agent qui déclare `caveman: true` **doit** aussi lister `extends: _shared/caveman-protocol.md` (les deux vont ensemble — `caveman: true` active le mode, `extends:` documente l'héritage du protocole). Exception explicite possible : `caveman: false` avec commentaire justificatif (ex: `65-verify` requiert un rapport structuré complet).
+> ⚠️ **"caveman" désigne 3 outils distincts** — ne pas confondre :
+> - **`/caveman` (skill output)** ← *cet outil* : mode télégraphique per-agent/session (`caveman: true` ou `/caveman`), `extends: _shared/caveman-protocol.md` — gain output -79%
+> - **`caveman-compress` (skill)** : compression CLAUDE.md drop-in (`--with-caveman-skill`), sans rapport avec le mode output — gain cache write -46%
+> - **`caveman-shrink` (MCP proxy)** : compression descriptions `tools/list` MCP (`--with-caveman-shrink`) — gain cache write -60%
+>
+> **Forme canonique** : un agent qui déclare `caveman: true` **doit** aussi lister `extends: _shared/caveman-protocol.md`. Exception : `caveman: false` avec commentaire justificatif (ex: `65-verify` requiert un rapport structuré complet).
 
 ### Délégation micro-tâches — LLM local (apfel / ollama)
 

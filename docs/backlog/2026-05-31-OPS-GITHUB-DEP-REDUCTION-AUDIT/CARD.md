@@ -1,7 +1,7 @@
 ---
 title: GitHub Dependency Reduction — Audit & Roadmap
 type: ops
-status: todo
+status: done
 assigned: Mathieu Drouet
 description: Audit complet des dépendances GitHub du projet Ulk et plan de désengagement en 4 phases
 created: 2026-05-31

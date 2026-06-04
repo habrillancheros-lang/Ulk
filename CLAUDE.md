@@ -188,13 +188,13 @@ Tous les flags d'install + détails : @.claude/rules/install-reference.md
 
 Skills clés :
 - `/symbols` — LSP TypeScript (−40–74% tokens sur fichiers > 150L ; fallback `Read` si barrel)
-- `/caveman` — output télégraphique −79% tokens rapports agents
+- `/caveman` **(skill output)** — mode télégraphique per-agent/session, −79% tokens rapports (`caveman: true` ou `/caveman` — ≠ caveman-compress ≠ caveman-shrink)
 - `/context-audit` — health score 0-100, détecte token waste
 - `/tech-debt-audit` — audit 9 dimensions `file:line` → `TECH_DEBT_AUDIT.md`
 - `/web-design-guidelines` — review UI code contre Vercel Web Interface Guidelines
 - `/visual-explainer` — HTML Mermaid + diff-review + slides → `~/.agent/diagrams/`
 - `/ai-adoption` — part code IA via signaux git (0 API, local)
-- `caveman-shrink` proxy — −60% cache write MCP descriptions
+- `caveman-shrink` **(MCP proxy)** — −60% cache write descriptions `tools/list` MCP (≠ `/caveman` output skill)
 
 Design : Figma skills `figma-*/` (opt-in `--with-figma-skills`) · Obsidian/kepano `kepano-*/` · Platform HIG (iOS/macOS/Android via `ulk skills update`) · `/hue` (design language generator) · `creative-director` + `design-md` (nexu-io/open-design, Apache-2.0) — suite open-source Claude Design : `creative-director` orchestre brief → directions visuelles → critique 5D (150 design systems) ; `design-md` génère design.md structuré ; pipeline **`/hue` → `design-md`** ; install : `ulk skills update`. Hints : stark (58), agathe (60), obiwan (61).
 `/gstack` (garrytan/gstack, MIT, 103k★) — browser headless QA + équipe virtuelle 23 spécialistes (QA, security, review, release…) ; install : `npx skills add garrytan/gstack` ou `ulk skills update`. Hint : steve (27).
@@ -211,7 +211,7 @@ Token optimization bundle : `--with-caveman-output-skill` · `--with-session-def
 | Hedging "Il semblerait que..." | +10–30 tok | Assertion directe |
 
 Exceptions obligatoires (jamais de compression) : décision archi (WHY) · erreur bloquante (`fichier:ligne`) · sécurité.
-Outils : `/caveman` · `rtk proxy <cmd>` · Référence : `_shared/base-rules.md` § Concision.
+Outils : `/caveman` (skill output — mode télégraphique) · `rtk proxy <cmd>` (compression bash) · Référence : `_shared/base-rules.md` § Concision.
 
 ## Multi-LLM Support (V6)
 
