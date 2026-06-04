@@ -1,0 +1,19 @@
+{
+  "_comment": "Hook SessionStart : vérifie les mises à jour ulk au démarrage de chaque session.",
+  "_note": "ulk update-check --quiet n'affiche rien si tout est à jour. Le badge ↑ulk apparaît automatiquement dans statusline-command.sh dès que le cache est écrit.",
+  "_prereq": "./install.sh --with-statusline  # pour le badge dans la statusline Claude Code",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ulk update-check --quiet 2>/dev/null || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
