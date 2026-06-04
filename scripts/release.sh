@@ -129,7 +129,21 @@ echo "→ Running GoReleaser..."
 cd "$CLI_DIR"
 goreleaser release --clean
 
+# ── Upload to VPS (releases.regrets.app) ────────────────────────────────────
+
+echo ""
+echo "→ Uploading binaries to releases.regrets.app..."
+RELEASE_DIR="/data/ulk-releases/$VERSION"
+ssh vps "mkdir -p $RELEASE_DIR && chmod 755 $RELEASE_DIR"
+rsync -avz --include="*.tar.gz" --include="*.zip" --include="checksums.txt" \
+  --exclude="*" \
+  "$CLI_DIR/dist/" \
+  "vps:$RELEASE_DIR/"
+ssh vps "chmod 644 $RELEASE_DIR/* && chmod 755 $RELEASE_DIR"
+echo "✓ Uploaded: https://releases.regrets.app/$VERSION/" # nocheck
+
 echo ""
 echo "✓ Release $VERSION published"
-echo "  GitHub : https://github.com/izo/Ulk/releases/tag/$VERSION" # nocheck
-echo "  Homebrew: brew upgrade ulk"
+echo "  GitHub   : https://github.com/izo/Ulk/releases/tag/$VERSION" # nocheck
+echo "  VPS      : https://releases.regrets.app/$VERSION/" # nocheck
+echo "  Homebrew : brew upgrade ulk"

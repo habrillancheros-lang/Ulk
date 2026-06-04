@@ -53,15 +53,15 @@ Ce pipeline est le **véritable verrou** — sans GitHub Releases, plus de distr
 
 ## Prérequis
 
-- [ ] VPS Coolify opérationnel avec service HTTP statique
-- [ ] Domaine ou sous-domaine pour les binaires (ex: `bin.ulk.sh`)
-- [ ] GITHUB_TOKEN dispo pour GoReleaser (API push release)
-- [ ] HOMEBREW_TAP_TOKEN dispo pour update formula
+- [x] VPS Coolify opérationnel avec service HTTP statique (`releases.regrets.app`)
+- [x] Domaine `releases.regrets.app` → `72.60.186.64` (HTTPS Let's Encrypt)
+- [x] GITHUB_TOKEN dispo pour GoReleaser
+- [x] HOMEBREW_TAP_TOKEN dispo pour update formula
 
 ## Critères de succès
 
-- [ ] Site ulk.regrets.app servi depuis Coolify (pas GitHub Pages)
-- [ ] Release Ulk faisable sans GitHub Actions (commande locale unique)
-- [ ] Binaires téléchargeables sans GitHub Releases
-- [ ] Homebrew installable sans GitHub Releases
-- [ ] Aucun workflow GitHub critique restant
+- [x] Site ulk.regrets.app servi depuis Coolify (pas GitHub Pages) — Phase 1 ✓
+- [x] Release Ulk faisable sans GitHub Actions (`scripts/release.sh`) — Phase 2 ✓
+- [x] Binaires téléchargeables sans GitHub Releases (`https://releases.regrets.app/`) — Phase 3 ✓
+- [ ] Homebrew installable sans GitHub Releases (prochaine release v6.x avec url_template)
+- [x] Aucun workflow GitHub critique restant — Phase 4 ✓
