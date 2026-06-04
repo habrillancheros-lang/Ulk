@@ -3,6 +3,7 @@
  * BaseLayout — root layout for every page.
  * Wires in Nothing design tokens, fonts (Google Fonts CDN), navigation, footer.
  */
+import pkg from '../../../package.json';
 import '~/styles/tokens.css';
 import '~/styles/reset.css';
 import '~/styles/global.css';
@@ -101,7 +102,7 @@ const navRight = [
     <footer class="nd-footer">
       <Divider />
       <div class="u-container-wide nd-footer__inner">
-        <span class="nd-footer__copy">ulk v4.3.0 · MIT License · built with Astro</span>
+        <span class="nd-footer__copy">ulk v{pkg.version} · MIT License · built with Astro</span>
         <span class="nd-footer__spacer"></span>
         <a href="/credits">CREDITS</a>
         <a href="https://github.com/izo/ulk">GITHUB</a>

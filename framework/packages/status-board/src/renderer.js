@@ -104,7 +104,9 @@ const PRIORITY_DOTS = {
 export function renderDashboard(data) {
 	const { metrics } = data;
 	if (!metrics) {
-		console.log(c.red("No todo.md found — nothing to display."));
+		console.log(
+			c.red("No todo.md found — run `shuri mode=todo` to generate one."),
+		);
 		return;
 	}
 
@@ -129,9 +131,9 @@ export function renderDashboard(data) {
 
 	// Global progress
 	lines.push(
-		box("PROGRESSION GLOBALE", [
+		box("GLOBAL PROGRESS", [
 			`${progressBar(metrics.progress)}`,
-			`${c.bold(String(metrics.done))}/${metrics.total} taches terminees`,
+			`${c.bold(String(metrics.done))}/${metrics.total} tasks done`,
 			"",
 			`  ${c.green("\u2713")} Done         ${String(metrics.done).padStart(3)}`,
 			`  ${c.yellow("\u25B6")} In Progress  ${String(metrics.inProgress).padStart(3)}`,
@@ -152,7 +154,7 @@ export function renderDashboard(data) {
 			`  ${PRIORITY_DOTS[p]} ${PRIORITY_COLORS[p](p)} ${label} ${progressBar(pct, 18)} (${done}/${total})`,
 		);
 	}
-	lines.push(box("PAR PRIORITE", priLines));
+	lines.push(box("BY PRIORITY", priLines));
 	lines.push("");
 
 	// Kanban columns
@@ -167,10 +169,10 @@ export function renderDashboard(data) {
 						? c.red("\u2716")
 						: c.dim("\u25CB");
 		colLines.push(
-			`  ${indicator} ${name.padEnd(14)} ${String(count).padStart(3)} items`,
+			`  ${indicator} ${name.padEnd(14)} ${String(count).padStart(3)} tasks`,
 		);
 	}
-	lines.push(box("COLONNES KANBAN", colLines));
+	lines.push(box("KANBAN COLUMNS", colLines));
 	lines.push("");
 
 	// Tags breakdown (if any)
@@ -185,7 +187,7 @@ export function renderDashboard(data) {
 				`  ${c.cyan(`#${tag.padEnd(18)}`)} ${progressBar(pct, 14)} (${done}/${total})`,
 			);
 		}
-		lines.push(box("PAR TAG", tagLines));
+		lines.push(box("BY TAG", tagLines));
 		lines.push("");
 	}
 
@@ -203,7 +205,7 @@ export function renderDashboard(data) {
 				`  ${c.magenta(effort.padEnd(4))} ${progressBar(pct, 18)} (${done}/${total})`,
 			);
 		}
-		lines.push(box("PAR EFFORT", effortLines));
+		lines.push(box("BY EFFORT", effortLines));
 		lines.push("");
 	}
 

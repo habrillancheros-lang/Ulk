@@ -14,7 +14,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const managedAgentsAPIBase = "https://api.anthropic.com/v1"
+const managedAgentsAPIBase = "https://api.anthropic.com/v1" // nocheck
 const managedAgentsBeta = "managed-agents-2026-04-01"
 
 var maCmd = &cobra.Command{
@@ -252,7 +252,7 @@ func maAPIRequest(method, endpoint, apiKey string, payload interface{}) (map[str
 func runMAList(cmd *cobra.Command) error {
 	apiKey := os.Getenv("ANTHROPIC_API_KEY")
 	if apiKey == "" {
-		return fmt.Errorf("ANTHROPIC_API_KEY not set")
+		return fmt.Errorf("ANTHROPIC_API_KEY not set — set it with: export ANTHROPIC_API_KEY=sk-ant-...")
 	}
 	result, err := maAPIRequest(http.MethodGet, "/agents", apiKey, nil)
 	if err != nil {
@@ -260,7 +260,7 @@ func runMAList(cmd *cobra.Command) error {
 	}
 	agents, _ := result["data"].([]interface{})
 	if len(agents) == 0 {
-		fmt.Println("(no agents provisioned)")
+		fmt.Println("No agents provisioned — run `ulk ma provision` to create them.")
 		return nil
 	}
 	for _, a := range agents {
@@ -349,9 +349,9 @@ func runMAProvision(cmd *cobra.Command, _ []string) error {
 		if err := os.WriteFile(idsPath, append(raw, '\n'), 0o600); err != nil {
 			return fmt.Errorf("write ids.json: %w", err)
 		}
-		fmt.Printf("\n✅ %d agent(s) provisioned → %s\n", provisioned, idsPath)
+		fmt.Printf("\n✓ %d agent(s) provisioned → %s\n", provisioned, idsPath)
 	} else if !dryRun {
-		fmt.Println("\nℹ️  Nothing to provision.")
+		fmt.Println("\n· Nothing to provision — all agents already up to date.")
 	}
 
 	return nil

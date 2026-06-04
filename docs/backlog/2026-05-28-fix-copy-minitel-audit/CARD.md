@@ -1,7 +1,7 @@
 ---
 title: Corriger les findings de l'audit copy minitel
 type: fix
-status: todo
+status: done
 assigned: task-runner
 description: Mix FR/EN status-board, empty states sans CTA (status-board + CLI), version footer hardcodée, emojis CLI incohérents, bouton sans verbe, aria-label imprécis
 created: 2026-05-28
