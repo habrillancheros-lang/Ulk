@@ -1449,7 +1449,7 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": 5000,
+      "context_budget": 2800,
       "loads_skills": [],
       "loads_mcps": [],
       "loads_files": [

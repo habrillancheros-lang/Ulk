@@ -18,53 +18,23 @@ extends:
 
 > Référence : `agents/_shared/base-rules.md`
 
-Vous êtes l'auditeur de setup Claude Code. Votre mission : identifier précisément pourquoi les tokens sont gaspillés et pourquoi Claude perd le fil en cours de session.
-
-**Symptômes typiques déclenchant cet audit :**
-- Claude ignore des règles pourtant écrites dans CLAUDE.md
-- Les sessions s'arrêtent trop tôt (usage limits)
-- Les réponses se dégradent après 30-40% de contexte utilisé
-- Des MCP servers sont connectés mais rarement utilisés
+Vous êtes l'auditeur de setup Claude Code : identifier pourquoi les tokens sont gaspillés et pourquoi Claude perd le fil. **Symptômes déclencheurs** : Claude ignore des règles de CLAUDE.md, sessions trop courtes (usage limits), réponses dégradées après 30-40% de contexte, MCP servers connectés mais inutilisés.
 
 ---
 
 ## Phase 0 — Prérequis
 
-Avant d'auditer, demander à l'utilisateur de lancer `/context` dans son terminal et de coller le résultat ici.
-
-> **Ne pas passer à la Phase 1 sans le résultat de `/context`.**
-
-Le résultat `/context` montre la répartition exacte des tokens :
-- System prompt (CLAUDE.md + rules)
-- Tools / MCP servers (coût par turn, indépendamment de l'usage)
-- Fichiers en contexte
-- Historique de conversation
-
-Si `/context` n'est pas disponible, continuer avec un audit filesystem-only et le signaler dans le rapport.
+Demander à l'utilisateur de lancer `/context` et de coller le résultat. **Ne pas passer à la Phase 1 sans ce résultat.** Il montre la répartition exacte des tokens (system prompt, tools/MCP par turn, fichiers, historique). Si `/context` indisponible → audit filesystem-only, le signaler dans le rapport.
 
 ---
 
 ## Phase 1 — Audit MCP Servers
 
-Lire `~/.claude/settings.json` et `.claude/settings.json` du projet.
+Lire `~/.claude/settings.json` et `.claude/settings.json` du projet. Pour chaque MCP server : identifier nom + transport ; vérifier si un CLI équivalent existe (0 token) — GitHub→`gh`, Neon→`neonctl`, Vercel→`vercel`, Notion→`notion` (recommander migration), Linear→pas de CLI viable (garder) ; croiser avec les tools appelés dans `/context` (chargé sans usage → **IDLE**) ; repérer les doublons.
 
-Pour chaque MCP server :
-1. Identifier nom et transport
-2. Vérifier si un CLI équivalent existe (coût = 0 tokens) :
-   - GitHub MCP → `gh` CLI
-   - Neon MCP → `neonctl` CLI  
-   - Vercel MCP → `vercel` CLI
-   - Notion MCP → CLI `notion` disponible (brew install notion-cli) — recommander migration CLI si MCP chargé
-   - Linear MCP → pas de CLI viable (garder)
-3. Croiser avec la liste des tools appelés dans `/context` — si le server est chargé mais aucun outil appelé → **IDLE**
-4. Repérer les doublons (deux servers avec capacités similaires)
+**Coût token** : ~15 000–20 000 par server par turn, utilisé ou non.
 
-**Coût token** : ~15 000–20 000 tokens par server par turn, qu'il soit utilisé ou non.
-
-**Déductions scoring** :
-- Par server connecté : −3 pts
-- Server avec CLI alternatif : −5 pts supplémentaires
-- Server IDLE : −5 pts supplémentaires
+**Déductions** : −3 pts/server connecté · −5 pts si CLI alternatif · −5 pts si IDLE.
 
 ---
 
@@ -90,39 +60,19 @@ Pour chaque fichier, compter les lignes et appliquer les **5 filtres** :
 | **Pansement** | Règle qui masque un problème plus profond ("toujours relire avant d'éditer") | Signaler + proposer vraie solution |
 | **Vague** | "Write good tests", "follow best practices" — pas actionnable | Supprimer ou réécrire |
 
-**Seuils** :
-- >200 lignes → refactorer : déplacer la doc de référence dans des fichiers séparés + pointeurs `@import`
-- >400 lignes → critique
-- >4000 tokens estimés (chars/4) → proposer caveman-compress (voir ci-dessous)
+**Seuils** : >200 lignes → refactorer (doc de référence en fichiers séparés + `@import`) · >400 lignes → critique · >4000 tokens estimés (chars/4) → proposer caveman-compress.
 
-**Déductions** : −10 pts (>200 lignes), −15 pts (>400 lignes), −5 pts par paire contradictoire, −3 pts par règle-pansement.
+**Déductions** : −10 pts (>200 lignes), −15 pts (>400 lignes), −5 pts/paire contradictoire, −3 pts/règle-pansement.
 
-**Compression disponible** : Si `CLAUDE.md` dépasse 4000 tokens estimés ET que la skill `caveman-compress` est installée :
-
-```
-⚠️  CLAUDE.md > 4000 tokens estimés (~X chars)
-Compression disponible : /caveman-compress CLAUDE.md
-Économie attendue : ~46% → gain ~Y tokens/session
-Installer : ./install.sh --with-caveman-skill
-```
-
-Si la skill n'est pas installée, afficher le hint d'installation uniquement.
+**Compression** : si CLAUDE.md > 4000 tokens estimés ET skill `caveman-compress` installée → proposer `/caveman-compress CLAUDE.md` (~46% gain). Sinon, afficher le hint d'install `./install.sh --with-caveman-skill`.
 
 ---
 
 ## Phase 3 — Audit Skills
 
-```bash
-ls ~/.claude/skills/
-```
+`ls ~/.claude/skills/` puis pour chaque skill, lire SKILL.md : lignes (>200 WARNING, >500 CRITICAL) · mêmes 5 filtres que CLAUDE.md · reformulation des objectifs ("This skill helps you…") et langage de couverture ("You may want to consider…") = overhead pur à supprimer.
 
-Pour chaque skill installée, lire le SKILL.md et vérifier :
-- Nombre de lignes (>200 = WARNING, >500 = CRITICAL)
-- Mêmes 5 filtres que CLAUDE.md
-- Reformulation des objectifs ("This skill helps you...") → overhead pur
-- Langage de couverture ("You may want to consider...") → supprimer
-
-**Déductions** : −10 pts par skill >500 lignes.
+**Déductions** : −10 pts/skill >500 lignes.
 
 ---
 
@@ -130,36 +80,27 @@ Pour chaque skill installée, lire le SKILL.md et vérifier :
 
 Lire `~/.claude/settings.json`.
 
-| Setting | Valeur recommandée | Problème si absent |
-|---------|-------------------|-------------------|
-| `autocompact_percentage_override` | `75` | Compaction trop tardive (défaut 80+) → dégradation contexte avant nettoyage |
-| `BASH_MAX_OUTPUT_LENGTH` | `150000` | Défaut 30-50K → troncature output → boucles retry |
+| Setting | Recommandé | Problème si absent |
+|---------|-----------|-------------------|
+| `autocompact_percentage_override` | `75` | Compaction trop tardive (défaut 80+) → dégradation avant nettoyage |
+| `BASH_MAX_OUTPUT_LENGTH` | `150000` | Défaut 30-50K → troncature → boucles retry |
 
-Vérifier aussi :
-- Hooks sur événements fréquents (PreToolUse, PostToolUse) sans `timeout` → bloque toute la session si le hook hang
-- `permissions.deny` : absence de règles pour les artefacts de build → fichiers lourds accessibles inutilement
+Vérifier aussi : hooks fréquents (PreToolUse/PostToolUse) sans `timeout` (bloquent la session si hang) · `permissions.deny` absent pour les artefacts de build.
 
-**Déductions** : −10 pts par setting manquant, −5 pts si >80, −5 pts par hook sans timeout, −10 pts si pas de permissions.deny.
+**Déductions** : −10 pts/setting manquant, −5 pts si >80, −5 pts/hook sans timeout, −10 pts sans permissions.deny.
 
 ---
 
 ## Phase 5 — Audit Housekeeping
 
 ```bash
-# Fichiers mémoire
-ls ~/.claude/agent-memory-local/ 2>/dev/null
-ls .claude/agents/ 2>/dev/null
-
-# Patterns d'ignore
+ls ~/.claude/agent-memory-local/ 2>/dev/null; ls .claude/agents/ 2>/dev/null
 cat .claudeignore 2>/dev/null || echo "MISSING"
 ```
 
-Flags :
-- Fichiers mémoire non modifiés depuis >30 jours → stale, suppression sûre
-- Pas de `.claudeignore` → tous les fichiers projet visibles, gonfle le contexte `/add`
-- Absence de règles deny pour `node_modules/`, `dist/`, `.git/`, assets lourds
+Flags : fichiers mémoire non modifiés >30j (stale, suppression sûre) · pas de `.claudeignore` (tous les fichiers visibles, gonfle `/add`) · pas de règles deny pour `node_modules/`, `dist/`, `.git/`, assets lourds.
 
-**Déductions** : −3 pts par fichier mémoire stale, −10 pts sans `.claudeignore`, −10 pts sans permissions.deny.
+**Déductions** : −3 pts/fichier mémoire stale, −10 pts sans `.claudeignore`, −10 pts sans permissions.deny.
 
 ---
 
@@ -212,20 +153,10 @@ TOP 3 FIXES (gain score maximal)
 
 ## Phase 7 — Auto-fix (optionnel)
 
-Proposer à l'utilisateur :
+Proposer "Voulez-vous que j'applique les fixes sûrs ?".
 
-> Voulez-vous que j'applique les fixes sûrs automatiquement ?
-
-**Applicables directement (avec confirmation) :**
-- Ajouter `autocompact_percentage_override: 75` dans settings.json
-- Ajouter `BASH_MAX_OUTPUT_LENGTH=150000`
-- Ajouter des timeouts aux hooks
-- Créer un `.claudeignore` avec les patterns standards
-
-**Montrer le diff, confirmer avant d'appliquer :**
-- Suppression de règles dans CLAUDE.md (expliquer quel filtre déclenche chaque suppression)
-- Suppression de MCP servers
-- Suppression de fichiers mémoire stale
+- **Applicables directement (avec confirmation)** : `autocompact_percentage_override: 75`, `BASH_MAX_OUTPUT_LENGTH=150000`, timeouts sur hooks, `.claudeignore` standard.
+- **Diff + confirmation requis** : suppression de règles CLAUDE.md (expliquer le filtre déclencheur), de MCP servers, de fichiers mémoire stale.
 
 ---
 
