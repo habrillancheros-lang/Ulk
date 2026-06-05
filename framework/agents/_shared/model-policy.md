@@ -138,17 +138,29 @@ Tous les agents non listés ci-dessus : session/ (sauf godspeed/gandalf/rodin/ro
 ## Règles de gouvernance
 
 1. **Toute nouvelle attribution opus** doit être justifiée dans ce fichier et dans `agents/CLAUDE.md` (section Model Distribution).
-2. **Revue semestrielle** : vérifier que les agents opus justifient toujours leur coût (un agent peu utilisé peut descendre en sonnet).
+2. **Revue semestrielle** : vérifier que les agents opus justifient toujours leur coût (un agent peu utilisé peut descendre en sonnet) **et que les agents `durability: compensatory` n'ont pas atteint leur `sunset_when`** (voir § Durabilité).
 3. **Pas de dérogation** pour les agents de tâches répétables/structurées — sonnet suffit et coûte moins cher.
-4. **Mise à jour** : quand un nouveau modèle sort, mettre à jour le commentaire `# → dernier Claude Opus` ci-dessus uniquement (pas les fichiers agents).
+4. **Mise à jour modèle (étape obligatoire)** : quand un nouveau modèle sort, mettre à jour le commentaire `# → dernier Claude Opus` ci-dessus **et rejouer l'audit durabilité** (`docs/backlog/2026-06-05-kata-agent-durability-audit`) — une sortie de modèle est l'événement d'invalidation réel de la dette compensatoire (preuve : Opus 4.7→4.8 a rendu obsolète une partie de l'échafaudage d'effort). Ne pas toucher les fichiers agents pour le simple bump de version.
 
 ---
 
-## Axe amplificateur / compensateur
+## Durabilité — amplificateur vs compensateur
 
-> Référence : audit `docs/audits/agent-amplifier-2026-06-05.md` (O. Wulveryck, "See, Act, Correct", 2026-06-04)
+> Cadre issu de *See, Act, Correct* (O. Wulveryck, 2026-06-04). Référence audit : `docs/audits/agent-amplifier-2026-06-05.md`
 
-**Question canonique** : « Sera-t-il plus utile ou inutile quand le modèle sera 2× plus intelligent ? »
+- **Amplificateur** — exploite une capacité que le modèle fait *mieux* en progressant (planification, arbitrage, jugement, vérification structurée). Gagne de la valeur dans le temps. Ex. : verify (65), harvey (73), ed209 (52), sentinel.
+- **Compensateur** — contourne une limite *actuelle* du modèle (budget tokens, oubli, format). Perd de la valeur, devient dette transitoire. Candidats : compression télégraphique, échafaudage d'effort, orchestration verbeuse.
+
+**Question canonique** : *« sera-t-il plus ou moins utile quand le modèle sera 2× plus intelligent ? »*
+
+### Champs frontmatter (optionnels, agrégés dans `registry.json`)
+
+```yaml
+durability: amplifier | compensatory | mixed   # classe de durabilité
+sunset_when: "<condition d'invalidation>"        # requis si compensatory — ex: "Opus ≥ 5 compresse nativement"
+```
+
+Règle : **tout agent `compensatory` DOIT déclarer une `sunset_when`** (sinon la dette entre non-tracée).
 
 ### Distribution (106 entrées — 98 agents + 8 skills ulk)
 
@@ -162,7 +174,7 @@ Tous les agents non listés ci-dessus : session/ (sauf godspeed/gandalf/rodin/ro
 
 ### SUNSET-CANDIDATES (−2) — à déprécier progressivement
 
-| Agent/Skill | Condition d'invalidation |
+| Agent/Skill | `sunset_when` |
 |---|---|
 | **caveman-output** | Quand Claude produit nativement des rapports concis sans instruction |
 | **caveman-compress** | Quand la fenêtre contextuelle est illimitée sans surcoût proportionnel |
@@ -173,15 +185,13 @@ Tous les agents non listés ci-dessus : session/ (sauf godspeed/gandalf/rodin/ro
 
 `context-audit` · `context-mode` · `handoff` · `xavier` · `obsidian-vault` · `tools-checker`
 
-Ces agents compensent des limites actuelles (mémoire inter-sessions, verbosité, multi-projet) qui s'érodent mais dont la valeur résiduelle (coût, sécurité, guardrail) justifie le maintien à court terme.
+### Amplificateurs forts (+2)
 
-### Amplificateurs forts (+2) — indépendants de la limite du modèle
-
-Les agents dont la valeur croît avec le modèle : **bruce · blackemperor · lovecraft · sargeras · ed209 · rodin · obiwan · benjamin · harper · harvey · astride · frodo · agathe · agamotto · brique · stark · happy · steve · strange · amiral · loki · thor · 2b3**
-
-Ces agents soit orchestrent le travail du modèle (valeur structurelle), soit accèdent à des systèmes externes que le modèle ne peut pas améliorer seul (Figma MCP, Git, CI, systèmes de déploiement), soit produisent un jugement de haut niveau (stratégique, adversarial, social) qui bénéficie directement de l'amélioration du modèle.
+**bruce · blackemperor · lovecraft · sargeras · ed209 · rodin · obiwan · benjamin · harper · harvey · astride · frodo · agathe · agamotto · brique · stark · happy · steve · strange · amiral · loki · thor · 2b3**
 
 ### Politique de sunset
+
+Le kata `2026-06-05-kata-agent-durability-audit` vérifie les conditions à chaque sortie de modèle + trimestriellement.
 
 ```
 1. Revue à chaque génération majeure (Opus X → Opus X+1) — retester les SUNSET-CANDIDATES
