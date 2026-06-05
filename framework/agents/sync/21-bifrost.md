@@ -4,6 +4,7 @@ type: custom-command
 description: Sync Notion bidirectionally — import Notion pages / databases → docs/, export docs/ → Notion QA base with User Stories. Use for 'sync Notion' / 'import from Notion' / 'bifrost'. Not for Linear sync (brigitte).
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: ship
 invocation: /ulk:bifrost or "bifrost" or "notion import" or "notion export" or "recettage"
 extends:

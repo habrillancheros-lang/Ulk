@@ -4,6 +4,7 @@ type: custom-command
 description: Implement tasks from docs/todo.md one by one with progress tracking. Use for 'next task' / 'continue development' / 'implement this'. Updates todo.md + spec.md. Not for spec writing (shuri) or session checkpoint (2b3).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 caveman: true
 phase: build
 invocation: /ulk:task-runner or "task-runner"

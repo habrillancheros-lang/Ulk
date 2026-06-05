@@ -4,6 +4,7 @@ type: custom-command
 description: Audit visuel complet via shot-scraper (screenshots, PDF, a11y) + Obscura (JS eval, scraping multi-URL, CDP) - screenshots multi-viewport comparatifs, analyse DOM/CSS, arbre d'accessibilité, performance visuelle (LCP/CLS/FCP). Supporte URL unique, liste URLs, ou projet local.
 tools: Task, Read, Write, Bash, Glob, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: verify
 invocation: /ulk:frontend:visual-auditor or /ulk:visual-auditor or "visual-auditor"
 extends:

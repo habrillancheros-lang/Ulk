@@ -4,6 +4,7 @@ type: custom-command
 description: Verify spec-to-code conformance — completeness × correctness × coherence, 3 severities (CRITICAL / WARNING / SUGGESTION). Use before archiving a Faru card / PR. Not for functional tests (frontend-qa) or security audit (ed209).
 tools: Read, Grep, Glob, Bash, AskUserQuestionTool, Write
 model: sonnet
+durability: amplifier
 phase: verify
 invocation: /ulk:verify or "verify" or "vérifie cette carte"
 extends:

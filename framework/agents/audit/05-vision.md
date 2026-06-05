@@ -7,6 +7,7 @@ description: |
   Utiliser pour auditer le code, analyser la complexité, simplifier le codebase, ou préparer une release.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
+durability: amplifier
 phase: review, build
 isolation: worktree
 invocation: /ulk:vision or "vision" or "audit code" or "simplifier" or "code review global"

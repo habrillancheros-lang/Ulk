@@ -4,6 +4,7 @@ type: custom-command
 description: Extract design system from Figma / Pencil / Penpot files — generates docs/design.md (tokens, palette, typography). Use for 'reverse design' / 'undocumented design system' / 'align code and design'. Skip if design.md already exists.
 tools: View, Read, Grep, Glob, Write, Bash, AskUserQuestionTool, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_variable_defs, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__search_design_system, mcp__plugin_figma_figma__get_screenshot, mcp__pencil__batch_get, mcp__pencil__get_variables, mcp__pencil__get_style_guide, mcp__pencil__get_style_guide_tags, mcp__pencil__get_editor_state, mcp__pencil__get_screenshot, mcp__pencil__snapshot_layout
 model: opus
+durability: amplifier
 effort: xhigh
 phase: review
 invocation: /ulk:agamotto or "agamotto" or "reverse design system"

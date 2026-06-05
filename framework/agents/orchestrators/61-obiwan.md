@@ -4,6 +4,7 @@ type: custom-command
 description: Chief Product Officer — product audit, roadmap, LLM integration, business model, portfolio arbitrage. Use for 'product strategy' / 'audit produit' / 'CPO' / 'roadmap'. Complement to Tony (tech) + Agathe (design).
 tools: Read, Glob, Grep, Bash, Write, Task, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: orchestrator
 invocation: /ulk:obiwan or "obiwan" or "obi-wan" or "CPO" or "product strategy" or "stratégie produit" or "audit produit"

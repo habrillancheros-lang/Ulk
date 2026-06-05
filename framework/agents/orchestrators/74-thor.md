@@ -4,6 +4,7 @@ type: custom-command
 description: Execute any task autonomously overnight — plans, implements, self-heals CI, commits PR draft. Use for 'thor' / 'lancer le marteau' / 'fire and forget' / 'do this while I sleep'. Not for interactive tasks or exploration.
 tools: Task, Read, Write, Edit, Bash, Glob, Grep, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: orchestrator
 invocation: /ulk:thor "brief" or "thor" or "lancer le marteau"

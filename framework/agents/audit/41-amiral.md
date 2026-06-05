@@ -9,6 +9,7 @@ description: |
   Utiliser pour : open-source, fork propre, réutilisation de modules, refonte sur base propre.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:amiral or "amiral" or "généraliser" or "open-source" or "fork propre" or "project prompt" or "graft" or "greffe" or "transplant"
 extends:

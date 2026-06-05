@@ -4,6 +4,7 @@ type: custom-command
 description: Primary ulk entry point — orchestrates all 94 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.
 tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: orchestrator
 durability: amplifier

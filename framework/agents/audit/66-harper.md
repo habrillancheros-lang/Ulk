@@ -4,6 +4,7 @@ type: custom-command
 description: Adversarial review — spawns ≥ 2 competing sub-agents to find flaws in code / design / decisions. Use for 'stress test this' / 'red team' / 'adversarial review'. Not a standard audit (sargeras) or security scan (ed209).
 tools: Read, Glob, Grep, Bash, Write, Task, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: review
 invocation: /ulk:harper or "harper" or "adversarial review" or "review with fresh eyes"

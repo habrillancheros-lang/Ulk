@@ -4,6 +4,8 @@ type: custom-command
 description: Verify work context — confirms project identity, accounts (GitHub / Vercel / Notion), machine before starting. Use for 'check context' / 'xavier'. Prevents cross-project mistakes and wrong-account actions.
 tools: Read, Write, Edit, Bash, AskUserQuestionTool
 model: sonnet
+durability: mixed
+sunset_when: "The account/context-confusion guardrail is compensatory and fades as models reliably track project identity; the destructive-action safety gate (confirm before wrong-account ops) stays valuable regardless of model IQ."
 phase: review
 invocation: /ulk:xavier or "xavier" or "professeur xavier" or "context check" or "check contexte"
 extends:

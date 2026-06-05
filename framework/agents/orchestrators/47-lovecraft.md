@@ -4,6 +4,7 @@ type: custom-command
 description: Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), distribute (→ docs/_memory/VAULT-DIGEST.md), curate, dream (REM consolidation). Use for 'memory' / 'lovecraft' / 'capture my memory' / 'organize docs'.
 tools: Read, Glob, Grep, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: orchestrator
 durability: amplifier

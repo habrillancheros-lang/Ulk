@@ -4,6 +4,8 @@ type: custom-command
 description: Audite et optimise le CLAUDE.md d'un projet. Trois modes — audit (scoring A-F), split (découpage en @imports pour réduire la taille), optimize (application des corrections). Délègue l'audit qualité au plugin officiel /claude-md-improver. Mode split particulièrement utile quand CLAUDE.md dépasse 200 lignes (consomme trop de contexte).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
+durability: mixed
+sunset_when: "The split/size-reduction mode dies when large cheap context makes CLAUDE.md bloat costless; the quality-audit half (delegated to /claude-md-improver) survives."
 phase: review
 invocation: /ulk:claude-md-optimizer [split|audit|optimize] or "optimize claude.md" or "audit claude.md" or "split claude.md"
 extends:

@@ -4,6 +4,7 @@ type: custom-command
 description: Design system guardian — reviews visual consistency, typography, palette, layout (docs/design.md). Use for 'design review' / 'DA check' / 'on-brand?' / 'agathe'. Not for code generation (brique).
 tools: Read, Write, Glob, Grep, Bash, WebSearch, Task, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: review, orchestrator
 invocation: /ulk:agathe or "agathe" or "DA review" or "audit graphique" or "audit visuel" or "direction artistique" or "chef design"

@@ -4,6 +4,7 @@ type: custom-command
 description: Detect recurring failure patterns across sessions — reverted commits, robocop-after-agent signals, edit loops — and propose targeted patches on agent prompts. Use for 'agent failure analysis' / 'improve agents' / 'feedback loop' / 'why does X keep failing'. Not for single-session debugging (gandalf) or code errors (robocop).
 tools: Read, Glob, Grep, Bash, Write, Task, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:feedback-loop or "feedback loop" or "improve agents"
 extends:

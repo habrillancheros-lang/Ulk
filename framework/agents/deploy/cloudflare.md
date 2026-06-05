@@ -3,6 +3,7 @@ name: deploy-cloudflare
 description: Déploie sur Cloudflare Pages ou Workers. Configure les Pages avec builds automatiques, ou déploie des Workers avec Wrangler. Supporte tous frameworks statiques et edge functions.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 type: custom-command
 invocation: /ulk:deploy-cloudflare
 extends:

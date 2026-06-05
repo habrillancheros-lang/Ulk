@@ -4,6 +4,8 @@ type: custom-command
 description: Generate LLM context (docs/context.md, 15K max) and organize /docs — frontmatter, cleanup, index. Use for 'generate context' / 'organize docs' / 'friday'. Not for spec writing (shuri) or memory (lovecraft).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
+durability: mixed
+sunset_when: "The context.md generation (15K-budget LLM-context packing) is compensatory and dies when context is cheap/native; the /docs organization + frontmatter/index judgment survives."
 phase: ship
 invocation: /ulk:friday or "friday" or "context" or "organiser docs"
 extends:

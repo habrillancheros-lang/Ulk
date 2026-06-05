@@ -3,6 +3,7 @@ name: audit-vps
 description: Analyse complète de l'état du serveur VPS (OS, services, ressources, sécurité, performance)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 type: custom-command
 invocation: /ulk:audit-vps
 extends:

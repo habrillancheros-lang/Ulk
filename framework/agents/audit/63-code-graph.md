@@ -4,6 +4,8 @@ type: custom-command
 description: "Navigate AST monorepo via Code Review Graph MCP — reduces tokens 8× for targeted audits (file, function, dependencies). Use for 'ast navigation' / 'find dependencies' / 'code-graph'. Prerequisite: --with-code-graph (Python 3.10+ + Tree-sitter indexed). Called by sargeras and ed209."
 tools: Read, Bash, Glob, Grep
 model: sonnet
+durability: compensatory
+sunset_when: "Context windows ≥ 2M + native repo-wide retrieval let the model navigate monorepos directly, removing the 8× token-reduction rationale of the AST graph."
 phase: review
 invocation: /ulk:code-graph or "code-graph"
 extends:

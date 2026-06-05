@@ -4,6 +4,7 @@ type: custom-command
 description: Audit and kill cloud waste — Vercel / GitHub / Neon cost analysis + kill switch for unused resources. Use for 'cut spend' / 'audit costs' / 'optimize hosting'. Dry-run default, double confirm before destructive actions.
 tools: Read, Glob, Grep, Bash, Write, WebSearch, AskUserQuestionTool, Task
 model: opus
+durability: amplifier
 effort: xhigh
 phase: ship
 invocation: /ulk:killbill or "killbill" or "kill cost" or "killswitch cout" or "coupe tout" or "budget" or "api-budget" or "accountability" or "cost-correlate" or "killbill detach-github" or "detach github"

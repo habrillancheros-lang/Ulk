@@ -4,6 +4,8 @@ type: custom-command
 description: Diagnostic sub-agent — scans project, detects stack, classifies state (NEW/PLANNED/IN_PROGRESS/NEAR_DONE/RELEASE_READY), returns structured report. Called by Bruce / orchestrators. Not for interactive work.
 tools: Read, Glob, Grep, Bash
 model: haiku
+durability: mixed
+sunset_when: "The caching/pre-digest half (avoiding orchestrator reconnaissance to save tokens) dies once context is cheap and orchestrators can scan directly; the state-classification judgment half survives."
 effort: low
 phase: review
 invocation: Utilisé comme sous-agent par Bruce (25). Peut être invoqué seul pour un diagnostic rapide.

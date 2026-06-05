@@ -4,6 +4,7 @@ type: custom-command
 description: Audit organizational dynamics and human factors — reads code for bus factor, governance gaps, gender lens, user exclusion, UX friction, churn signals, team misalignment (Palo Alto systemic approach, RSE, social dialogue). Use for 'strategic audit' / 'organizational review' / 'human audit' / 'user frustration' / 'astride'. Not for technical audit (sargeras) or code quality (vision).
 tools: Read, Glob, Grep, Task, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: define
 durability: amplifier
 invocation: /ulk:astride or "astride"

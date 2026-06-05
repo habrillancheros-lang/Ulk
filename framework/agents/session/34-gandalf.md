@@ -4,6 +4,8 @@ type: custom-command
 description: Monitor context usage and enforce session hygiene — warns at 50% / blocks at 80%, enforces 5 rules (/rewind, /clear, sub-agents, /compact, session lock). Use for 'gandalf' / 'context check' / 'hygiene'.
 tools: Read, Bash, AskUserQuestionTool
 model: haiku
+durability: compensatory
+sunset_when: "Context windows ≥ 2M tokens + native context-budget management make proactive 50%/80% watchdogs unnecessary; model no longer drifts as context fills."
 effort: low
 phase: review
 durability: compensatory

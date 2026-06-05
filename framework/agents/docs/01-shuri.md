@@ -4,6 +4,7 @@ type: custom-command
 description: Generate or update project documentation — spec.md, todo.md Kanban, CLAUDE.md sync. Use for 'write the spec' / 'create backlog' / 'sync docs' / 'convert todo'. Not for code changes or error fixes.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: define, plan
 invocation: /ulk:shuri or "shuri" or "spec" or "todo" or "sync doc"
 extends:

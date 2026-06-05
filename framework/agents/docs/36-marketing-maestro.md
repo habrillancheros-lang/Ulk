@@ -6,6 +6,7 @@ tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool
 cli: resend (emails send, broadcasts, contacts, templates, domains)
 loads_skills: resend-cli, resend, react-email, email-best-practices
 model: sonnet
+durability: amplifier
 phase: ship
 invocation: /ulk:marketing-maestro or "marketing-maestro"
 extends:

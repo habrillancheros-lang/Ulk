@@ -4,6 +4,8 @@ type: custom-command
 description: "Audit Claude Code setup for token waste — MCP servers (~15-20K tokens each), CLAUDE.md size, oversized skills, settings gaps. Returns health score 0-100. Use for 'context audit' / 'token waste' / 'health check'. Délègue à /context-audit skill. Invoquer quand sessions trop courtes, Claude ignore des règles, ou usage limit."
 tools: Read, Glob, Grep, Bash, AskUserQuestionTool
 model: sonnet
+durability: compensatory
+sunset_when: "Per-token cost drops + native setup introspection (MCP/CLAUDE.md weight auto-reported by the runtime) make a dedicated token-waste auditor redundant."
 phase: review
 invocation: /ulk:context-audit or "context audit" or "audit contexte" or "audit setup claude"
 extends:

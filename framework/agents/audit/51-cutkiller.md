@@ -4,6 +4,7 @@ type: custom-command
 description: Audit cloud spend (Vercel / Neon / GitHub Actions) — identifies waste, calculates potential savings, generates action plan. Use for 'cost audit' / 'cutkiller'. Read-only — no kill switch (use killbill for that).
 tools: Read, Glob, Grep, Bash, Write, WebSearch, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:cutkiller or "cutkiller" or "coupe les coûts" or "optimise le budget" or "cutkiller detach-github" or "audit github creep"
 extends:

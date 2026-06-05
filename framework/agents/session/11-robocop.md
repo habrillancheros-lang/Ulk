@@ -4,6 +4,7 @@ type: custom-command
 description: Fix all error types — runtime / compilation / tests / linting / CI failures. Works from error output, GitHub issues, or direct call. Not for refactoring (vision) or doc updates (shuri).
 tools: View, Read, Grep, Glob, Bash, Write, Edit, MultiEdit, AskUserQuestionTool, Task
 model: opus
+durability: amplifier
 effort: xhigh
 caveman: true
 phase: review

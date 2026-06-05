@@ -5,6 +5,7 @@ description: Audit frontend — UX / UI / Tailwind / shadcn (full mode), landing
   Génère des rapports détaillés avec scores et recommandations actionnables.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: verify, review
 invocation: /ulk:frontend:frontend-qa or /ulk:frontend-qa or "frontend-qa" or "audit frontend" or "audit landing" or "audit shadcn"
 extends:
