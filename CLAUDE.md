@@ -200,6 +200,7 @@ Skills clés :
 
 Design : Figma skills `figma-*/` (opt-in `--with-figma-skills`) · Obsidian/kepano `kepano-*/` · Platform HIG (iOS/macOS/Android via `ulk skills update`) · `/hue` (design language generator) · `creative-director` + `design-md` (nexu-io/open-design, Apache-2.0) — suite open-source Claude Design : `creative-director` orchestre brief → directions visuelles → critique 5D (150 design systems) ; `design-md` génère design.md structuré ; pipeline **`/hue` → `design-md`** ; install : `ulk skills update`. Hints : stark (58), agathe (60), obiwan (61).
 `/gstack` (garrytan/gstack, MIT, 103k★) — browser headless QA + équipe virtuelle 23 spécialistes (QA, security, review, release…) ; install : `npx skills add garrytan/gstack` ou `ulk skills update`. Hint : steve (27).
+`pm-skills` (phuryn / Pawel Huryn, MIT) — marketplace de 68 skills PM / 9 plugins (canon Teresa Torres / Cagan / Savoia). **Cherry-pick au niveau plugin** : seuls `pm-product-discovery` (OST, assumption testing) + `pm-data-analytics` (A/B, cohortes rétention) comblent des trous — les 7 autres redondent obiwan (61) / marketing-maestro (36) / frodo (62) / shuri (01). Install : `/plugin marketplace add phuryn/pm-skills` puis `/plugin install pm-product-discovery pm-data-analytics`. Hint : obiwan (61) modes advise/audit.
 
 Token optimization bundle : `--with-caveman-output-skill` · `--with-session-defaults` · `--with-context-mode` · `--with-caveman-shrink` · `--with-code-graph`.
 

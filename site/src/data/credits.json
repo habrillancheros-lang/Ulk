@@ -1832,6 +1832,13 @@
       "context": "Inspired the /ulk:verify (65) spec↔code conformance workflow (/opsx:verify) and the generate-commands.cjs command-generation adapter pattern."
     },
     {
+      "name": "pm-skills",
+      "author": "Pawel Huryn",
+      "url": "https://github.com/phuryn/pm-skills",
+      "license": "MIT",
+      "context": "PM skills marketplace (68 skills / 9 plugins, Teresa Torres / Marty Cagan / Alberto Savoia canon). obiwan (61) references two plugins opt-in via Claude Code marketplace — pm-product-discovery (OST, assumption testing) and pm-data-analytics (A/B test, cohort) — not vendored; the other 7 plugins overlap obiwan / marketing-maestro (36) / frodo (62) / shuri (01). Bruce (25) routes product-discovery/analytics intents to obiwan."
+    },
+    {
       "name": "Sleep-time Compute",
       "author": "UC Berkeley",
       "url": null,
