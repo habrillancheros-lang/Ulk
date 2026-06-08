@@ -117,7 +117,12 @@ const sphereAllies = allAgents
       </div>
 
       <!-- Identité principale -->
-      <header class="deity-header" data-sphere={sphere}>
+      <header
+        class="deity-header"
+        data-sphere={sphere}
+        style={`--sphere-engraving: url('/illustrations/${sphere}-duotone.webp')`}
+      >
+        <span class="engraving-watermark" aria-hidden="true" />
         {/* Icône de sphère en fond décoratif */}
         <span class="deity-header-bg-icon" set:html={sphereInfo.icon} aria-hidden="true" />
 
@@ -280,6 +285,20 @@ const sphereAllies = allAgents
   gap: var(--uz-space-sm);
   isolation: isolate;
 }
+
+/* Gravure duotone en filigrane — dark mode uniquement */
+.engraving-watermark {
+  position: absolute;
+  inset: 0;
+  background-image: var(--sphere-engraving);
+  background-size: cover;
+  background-position: center top;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+}
+:global([data-theme='dark']) .engraving-watermark { opacity: 0.13; }
 
 /* Icône de sphère en fond décoratif */
 .deity-header-bg-icon {
