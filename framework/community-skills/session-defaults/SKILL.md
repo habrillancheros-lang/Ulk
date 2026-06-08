@@ -7,6 +7,7 @@ description: |
   Run once at setup. Idempotent — safe to re-run.
   Invoke with /session-defaults or "session defaults".
 license: MIT
+durability: compensatory
 metadata:
   author: ulk
   version: "1.0.0"

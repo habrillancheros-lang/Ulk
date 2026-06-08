@@ -6,6 +6,7 @@ tools: Read, Bash, AskUserQuestionTool
 model: haiku
 effort: low
 phase: review
+durability: compensatory
 invocation: /ulk:gandalf or "gandalf"
 extends:
   - _shared/base-rules.md
