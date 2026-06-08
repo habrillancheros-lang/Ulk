@@ -4,6 +4,7 @@ type: custom-command
 description: Review code with a two-judge jury — two reviewers independently score a rubric, then average. Use for 'harvey' / 'jury review' / 'note ce code' / duel A vs B. Not for spec (verify) or security (ed209).
 tools: Read, Grep, Glob, Bash, Task, AskUserQuestionTool, Write
 model: opus
+durability: amplifier
 effort: xhigh
 phase: review
 invocation: /ulk:harvey or "harvey" or "double face" or "jury review" or "note ce code"

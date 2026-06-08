@@ -3,6 +3,7 @@ name: deploy-fly
 description: Déploie automatiquement un projet sur Fly.io. Configure l'app, gère les secrets, le scaling, et les bases de données Postgres managées. Idéal pour les projets Docker-ready, les backends Node/Python/Go/Rust, et les apps qui ont outgrown Vercel.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 type: custom-command
 invocation: /ulk:deploy:fly or "deploy fly" or "déployer sur fly"
 extends:

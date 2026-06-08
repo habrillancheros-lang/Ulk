@@ -157,6 +157,9 @@ function buildRegistry() {
 			mcp_cap_strategy: fm.mcp_cap_strategy || null,
 			mcp_cap_threshold: intOrNull(fm.mcp_cap_threshold),
 			effort: fm.effort || null,
+			// Durability tracking (See/Act/Correct — amplifier vs compensatory)
+			durability: fm.durability || null,
+			sunset_when: fm.sunset_when || null,
 		});
 	}
 

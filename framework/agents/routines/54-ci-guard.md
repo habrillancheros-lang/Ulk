@@ -4,6 +4,7 @@ type: custom-command
 description: Auto-fix CI failures for GitHub Actions, CircleCI, Netlify, Vercel CI — correlates failures with recent commits, diagnoses root cause, proposes fix + draft PR, alerts Sentinel on failure. Use for 'fix CI' / 'ci-guard' / 'CI failure'. Not for local build errors (robocop).
 tools: Read, Grep, Glob, Bash, Write, Task
 model: sonnet
+durability: amplifier
 phase: verify
 invocation: /ulk:ci-guard or "ci-guard" or "ci failure" or "fix CI" or "auto-fix CI"
 extends:

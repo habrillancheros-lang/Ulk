@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-08",
+  "generated": "2026-06-05",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 98,
@@ -34,7 +34,9 @@
       ],
       "mcp_cap_strategy": "summarize",
       "mcp_cap_threshold": 4000,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "bruce",
@@ -72,7 +74,9 @@
       ],
       "mcp_cap_strategy": "summarize",
       "mcp_cap_threshold": 4000,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "loki",
@@ -102,7 +106,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "lovecraft",
@@ -136,7 +142,9 @@
       ],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "obiwan",
@@ -169,18 +177,15 @@
         "creative-director",
         "design-md",
         "cpo-advisor",
-        "outcome-roadmap",
-        "opportunity-solution-tree",
-        "identify-assumptions",
-        "prioritize-assumptions",
-        "ab-test-analysis",
-        "cohort-analysis"
+        "outcome-roadmap"
       ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "project-decomposer",
@@ -210,7 +215,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "thor",
@@ -241,7 +248,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "tony",
@@ -274,7 +283,9 @@
       ],
       "mcp_cap_strategy": "summarize",
       "mcp_cap_threshold": 4000,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "agamotto",
@@ -322,7 +333,9 @@
       ],
       "mcp_cap_strategy": "summarize",
       "mcp_cap_threshold": 4000,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "friday",
@@ -353,7 +366,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "mixed",
+      "sunset_when": "\"The context.md generation (15K-budget LLM-context packing) is compensatory and dies when context is cheap/native; the /docs organization + frontmatter/index judgment survives.\""
     },
     {
       "name": "georges",
@@ -385,7 +400,9 @@
       ],
       "mcp_cap_strategy": "none",
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "marketing-maestro",
@@ -420,7 +437,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "obsidian-vault",
@@ -450,7 +469,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "shuri",
@@ -484,7 +505,9 @@
       ],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "strange",
@@ -519,7 +542,9 @@
       ],
       "mcp_cap_strategy": "truncate",
       "mcp_cap_threshold": 8000,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "a11y-auditor",
@@ -550,7 +575,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "agathe",
@@ -593,7 +620,9 @@
       ],
       "mcp_cap_strategy": "summarize",
       "mcp_cap_threshold": 4000,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "alex",
@@ -624,7 +653,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "amiral",
@@ -656,7 +687,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "astride",
@@ -684,7 +717,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "claude-md-optimizer",
@@ -715,7 +750,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "mixed",
+      "sunset_when": "\"The split/size-reduction mode dies when large cheap context makes CLAUDE.md bloat costless; the quality-audit half (delegated to /claude-md-improver) survives.\""
     },
     {
       "name": "code-graph",
@@ -742,7 +779,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "compensatory",
+      "sunset_when": "\"Context windows ≥ 2M + native repo-wide retrieval let the model navigate monorepos directly, removing the 8× token-reduction rationale of the AST graph.\""
     },
     {
       "name": "cutkiller",
@@ -772,7 +811,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "ed209",
@@ -802,7 +843,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "feedback-loop",
@@ -832,7 +875,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "frodo",
@@ -864,7 +909,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "hardcode",
@@ -894,7 +941,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "harper",
@@ -926,7 +975,9 @@
       ],
       "mcp_cap_strategy": "truncate",
       "mcp_cap_threshold": 4000,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "harvey",
@@ -958,7 +1009,9 @@
       ],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "killbill",
@@ -989,7 +1042,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "minitel",
@@ -1025,7 +1080,9 @@
       ],
       "mcp_cap_strategy": "summarize",
       "mcp_cap_threshold": 4000,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "perf-auditor",
@@ -1058,7 +1115,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "picsou",
@@ -1088,7 +1147,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "sargeras",
@@ -1121,7 +1182,9 @@
       ],
       "mcp_cap_strategy": "truncate",
       "mcp_cap_threshold": 4000,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "seo-auditor",
@@ -1152,7 +1215,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "skills-radar",
@@ -1178,7 +1243,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "tools-checker",
@@ -1203,7 +1270,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "low"
+      "effort": "low",
+      "durability": "compensatory",
+      "sunset_when": "\"Runtime exposes installed-CLI/skill state natively (capability manifest), removing the need for a haiku agent to probe each tool.\""
     },
     {
       "name": "vision",
@@ -1234,7 +1303,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "2b3",
@@ -1267,7 +1338,9 @@
       ],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "context-audit",
@@ -1295,7 +1368,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "compensatory",
+      "sunset_when": "\"Per-token cost drops + native setup introspection (MCP/CLAUDE.md weight auto-reported by the runtime) make a dedicated token-waste auditor redundant.\""
     },
     {
       "name": "doc-reset",
@@ -1323,7 +1398,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "gandalf",
@@ -1349,7 +1426,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "low"
+      "effort": "low",
+      "durability": "compensatory",
+      "sunset_when": "\"Context windows ≥ 2M tokens + native context-budget management make proactive 50%/80% watchdogs unnecessary; model no longer drifts as context fills.\""
     },
     {
       "name": "godspeed",
@@ -1370,7 +1449,7 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": 5000,
+      "context_budget": 2800,
       "loads_skills": [],
       "loads_mcps": [],
       "loads_files": [
@@ -1380,7 +1459,9 @@
       ],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "low"
+      "effort": "low",
+      "durability": "mixed",
+      "sunset_when": "\"The caching/pre-digest half (avoiding orchestrator reconnaissance to save tokens) dies once context is cheap and orchestrators can scan directly; the state-classification judgment half survives.\""
     },
     {
       "name": "jean-claude",
@@ -1408,7 +1489,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "robocop",
@@ -1441,7 +1524,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "rodin",
@@ -1468,7 +1553,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "sensei",
@@ -1498,7 +1585,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "task-runner",
@@ -1533,7 +1622,9 @@
       ],
       "mcp_cap_strategy": "truncate",
       "mcp_cap_threshold": 4000,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "verify",
@@ -1564,7 +1655,9 @@
       ],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "xavier",
@@ -1592,7 +1685,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "mixed",
+      "sunset_when": "\"The account/context-confusion guardrail is compensatory and fades as models reliably track project identity; the destructive-action safety gate (confirm before wrong-account ops) stays valuable regardless of model IQ.\""
     },
     {
       "name": "fluke",
@@ -1623,7 +1718,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "happy",
@@ -1654,7 +1751,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "steve",
@@ -1685,7 +1784,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "bifrost",
@@ -1715,7 +1816,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "brigitte",
@@ -1750,7 +1853,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "analyze-astro",
@@ -1781,7 +1886,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "analyze-next",
@@ -1812,7 +1919,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "analyze-nuxt",
@@ -1843,7 +1952,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "analyze-spip",
@@ -1874,7 +1985,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "analyze-swiftui",
@@ -1905,7 +2018,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "benjamin",
@@ -1936,7 +2051,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "deploy-aws",
@@ -1966,7 +2083,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "deploy-cloudflare",
@@ -1996,7 +2115,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "deploy-docker",
@@ -2026,7 +2147,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "deploy-fly",
@@ -2056,7 +2179,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "deploy-netlify",
@@ -2086,7 +2211,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "deploy-vercel",
@@ -2116,7 +2243,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "ci-guard",
@@ -2145,7 +2274,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "routine",
@@ -2175,7 +2306,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "test-e2e",
@@ -2206,7 +2339,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "test-unit",
@@ -2237,7 +2372,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "backoffice-auditor",
@@ -2269,7 +2406,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "brique",
@@ -2316,7 +2455,9 @@
       ],
       "mcp_cap_strategy": "summarize",
       "mcp_cap_threshold": 4000,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "frontend-orchestrateur",
@@ -2342,7 +2483,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "frontend-qa",
@@ -2376,7 +2519,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "pencil-generator",
@@ -2407,7 +2552,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "ranma",
@@ -2439,7 +2586,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "shadcn-migrator",
@@ -2474,7 +2623,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "stark",
@@ -2515,7 +2666,9 @@
       ],
       "mcp_cap_strategy": "summarize",
       "mcp_cap_threshold": 4000,
-      "effort": "xhigh"
+      "effort": "xhigh",
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "svg-analyzer",
@@ -2546,7 +2699,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "visual-auditor",
@@ -2582,7 +2737,9 @@
       ],
       "mcp_cap_strategy": "summarize",
       "mcp_cap_threshold": 4000,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "audit-vps",
@@ -2612,7 +2769,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "backups-vps",
@@ -2642,7 +2801,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "cicd-vps",
@@ -2672,7 +2833,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "cleanup-vps",
@@ -2702,7 +2865,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "compliance-vps",
@@ -2732,7 +2897,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "couts-ressources-vps",
@@ -2762,7 +2929,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "deploiement-vps",
@@ -2792,7 +2961,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "docker-vps",
@@ -2822,7 +2993,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "documentation-vps",
@@ -2852,7 +3025,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "environnements-vps",
@@ -2882,7 +3057,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "incidents-vps",
@@ -2912,7 +3089,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "installateur-vps",
@@ -2942,7 +3121,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "migration-vps",
@@ -2972,7 +3153,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "monitoring-vps",
@@ -3002,7 +3185,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "orchestrateur-vps",
@@ -3033,7 +3218,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "reseau-vps",
@@ -3063,7 +3250,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     },
     {
       "name": "securite-vps",
@@ -3093,7 +3282,9 @@
       "loads_files": [],
       "mcp_cap_strategy": null,
       "mcp_cap_threshold": null,
-      "effort": null
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
     }
   ]
 }

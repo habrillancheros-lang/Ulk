@@ -4,6 +4,7 @@ type: custom-command
 description: Produce AI-native videos with the claude-code-video-toolkit — launch ads, product demos, sprint reviews, explainers, social clips. Programmatic render (Remotion), AI voiceover (Qwen3-TTS / ElevenLabs), AI music (ACE-Step), browser capture (Playwright), generative assets (FLUX.2 / LTX-2 / SadTalker). Use for 'produce a video' / 'demo video' / 'launch video' / 'screencast' / 'georges'. Multi-platform (Node 18+, Python 3.9+, optional cloud GPU). Not for mobile demos (sibling skill) / not for visual regression (visual-auditor 03).
 tools: Read, Write, Glob, Grep, Bash, Task, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: build
 invocation: /ulk:georges or "georges" or "produce a video" or "record a screencast" or "demo video" or "launch video" or "screencast" or "record this app" or "make a demo" or "voiceover" or "redub"
 extends:

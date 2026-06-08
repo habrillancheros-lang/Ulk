@@ -4,6 +4,7 @@ type: custom-command
 description: Estimate hosting costs and compare providers — Vercel / Netlify / Railway / Fly.io / AWS / OVH / Hetzner, monthly and annual projections with budget-based recommendations. Use for 'hosting estimate' / 'compare providers' / 'picsou'. Not for cost killing (killbill).
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: plan
 invocation: /ulk:picsou or "picsou" or "estime les coûts"
 extends:

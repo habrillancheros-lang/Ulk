@@ -5,6 +5,7 @@ number: 63
 description: Triage and respond to GitHub Issues / Linear tickets from Claude Code — 4-step workflow (list → context → respond → validate+send). Use for 'support issues' / 'respond to issues' / 'jean-claude'. Not for code changes or CI fixes (robocop).
 tools: Bash, Read, Grep, Glob, Write
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:jean-claude or "jean-claude" or "/jean-claude"
 extends:

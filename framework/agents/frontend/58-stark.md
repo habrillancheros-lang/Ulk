@@ -4,6 +4,7 @@ type: custom-command
 description: Generate a complete design system from a brand brief / URL / screenshots — palette, tokens, typography, previews via /hue. Use for 'create design system' / 'from-scratch design'. Produces docs/design.md + design-model.yaml.
 tools: Read, Write, Glob, Grep, Bash, Task, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: define
 invocation: /ulk:stark or "stark" or "designer" or "design system" or "design language" or "hue"

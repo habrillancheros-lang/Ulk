@@ -4,6 +4,7 @@ type: custom-command
 description: Recommend tech stack and architecture for new / legacy projects — questionnaire, comparison matrix, blueprint, timing estimate. Use for 'what stack' / 'choose tech' / 'from-scratch'. Hands off to Shuri.
 tools: Read, Write, Glob, Grep, Bash, Task, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 caveman: true
 phase: define

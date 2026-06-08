@@ -4,6 +4,7 @@ type: custom-command
 description: Convert any ulk agent into a Claude Code cloud routine — cron / webhook config, self-contained prompt, deploy instructions. Use for 'schedule this agent' / 'automate' / 'routine'. Needs claude.ai/code/routines access.
 tools: Read, Glob, Grep, Bash, Write, AskUserQuestionTool, Task
 model: sonnet
+durability: amplifier
 phase: plan
 invocation: /ulk:routine or "routine" or "automate" or "schedule agent" or "cloud routine"
 extends:

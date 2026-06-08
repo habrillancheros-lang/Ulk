@@ -7,6 +7,7 @@ description: |
   aller du design à la production avec validation qualité complète.
 tools: Read, Task, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: orchestrator
 invocation: /ulk:frontend:orchestrateur or /ulk:frontend:bundle or "frontend orchestrateur" or "audit frontend complet" or "bundle frontend"

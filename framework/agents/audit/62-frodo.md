@@ -4,6 +4,7 @@ type: custom-command
 description: Audit UX/UI across 5 generations (Boomers → Gen Alpha) — friction, cognitive load, accessibility gaps per cohort. Use for 'generational audit' / 'is this for everyone' / 'frodo'. Produces report + validated JSON.
 tools: Read, Glob, Grep, Bash, Write, Task, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: review
 invocation: /ulk:frodo or "frodo" or "audit générationnel" or "generational audit" or "audit cohorte" or "audit audience"

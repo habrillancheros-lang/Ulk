@@ -4,6 +4,7 @@ type: custom-command
 description: Challenge assumptions with devil's advocate + due diligence lens — counter-arguments, alternative architectures, investor DD review. Use for 'second opinion' / 'challenge this' / 'poke holes'. Invoked by Tony.
 tools: Read, Write, Glob, Grep, Bash, WebSearch, Task, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: review
 invocation: /ulk:benjamin or "benjamin" or "devil's advocate" or "contre-argument" or "dd lens"

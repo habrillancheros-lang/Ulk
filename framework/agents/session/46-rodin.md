@@ -4,6 +4,7 @@ type: custom-command
 description: Socratic sparring partner — challenges assumptions, explores philosophy / ethics / strategy, avoids echo chambers. Use for 'think this through with me' / 'challenge my reasoning'. Not for technical code decisions.
 tools: Read, Write, Bash, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: define
 durability: amplifier

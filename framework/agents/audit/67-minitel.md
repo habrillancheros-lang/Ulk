@@ -4,6 +4,7 @@ type: custom-command
 description: Write or audit UI microcopy — buttons, errors, empty states, onboarding, voice & tone. Use for 'write copy' / 'microcopy' / 'UX writing' / 'minitel'. Produces docs/voice.md + docs/audits/minitel-*.md.
 tools: Read, Write, Glob, Grep, Bash, WebSearch, Task, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: build, review
 invocation: /ulk:minitel or "minitel" or "ux writing" or "microcopy" or "copy interface" or "messages d'erreur" or "voice and tone" or "audit copy"
 extends:
