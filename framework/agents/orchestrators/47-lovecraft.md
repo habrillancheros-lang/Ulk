@@ -7,7 +7,6 @@ model: opus
 durability: amplifier
 effort: xhigh
 phase: orchestrator
-durability: amplifier
 invocation: /ulk:lovecraft or "lovecraft" or "doc hub" or "vault complet" or "documentation obsidian" or "lovecraft memory" or "lovecraft harmonize"
 extends:
   - _shared/base-rules.md

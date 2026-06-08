@@ -6,7 +6,6 @@ tools: Read, Glob, Grep, Task, AskUserQuestionTool
 model: sonnet
 durability: amplifier
 phase: define
-durability: amplifier
 invocation: /ulk:astride or "astride"
 invokes:
   - frodo          # audit générationnel (62) — quand les signaux d'exclusion touchent une cohorte d'âge

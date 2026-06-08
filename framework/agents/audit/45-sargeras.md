@@ -12,7 +12,6 @@ effort: xhigh
 caveman: true
 phase: review
 isolation: worktree
-durability: amplifier
 invocation: /ulk:sargeras or "sargeras" or "audit omniscient" or "etat des lieux"
 extends:
   - _shared/base-rules.md

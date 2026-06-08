@@ -1,7 +1,7 @@
 ---
 agent: georges
 path: agents/docs/71-georges.md
-description: Régression structurelle du réalisateur de démos ulk (screencasts macOS via desktop-recorder)
+description: Régression structurelle du réalisateur de démos ulk (vidéos AI-native via claude-code-video-toolkit)
 
 expect_name: georges
 expect_type: custom-command
@@ -9,27 +9,26 @@ expect_model: sonnet
 
 required_sections:
   - "Personnalité"
-  - "La règle d'or — `explore → screenplay → dry-run → record → edit → export`"
-  - "Dépendances — la skill `desktop-recorder` + le CLI `deskagent`"
-  - "Pré-tournage — DEMANDER, ne jamais choisir en silence"
-  - "Mode 1 — record (tourner une démo de bout en bout)"
-  - "Mode 2 — explore (repérage seul → screenplay)"
-  - "Mode 3 — edit (post-prod sur un raw existant)"
+  - "La règle d'or — le pipeline de production"
+  - "Dépendances — le claude-code-video-toolkit"
+  - "Pré-production — DEMANDER, ne jamais choisir en silence"
+  - "Mode 1 — produce (vidéo complète de bout en bout)"
+  - "Mode 2 — record-demo (capturer une démo navigateur)"
+  - "Mode 4 — render / edit (projet existant)"
   - "Livrables"
   - "Coexistence & Handoff Matrix"
   - "Sécurité & Autorisation"
   - "Règles Absolues"
 
 required_patterns:
-  - "desktop-recorder"
-  - "deskagent"
-  - "screenplay.json"
-  - "explore → screenplay → dry-run → record → edit → export"
-  - "dry-run"
-  - "Apple Silicon"
-  - "ulk skills update"
+  - "claude-code-video-toolkit"
+  - "VOICEOVER-SCRIPT.md"
+  - "Remotion"
+  - "sync_timing"
+  - "setup → plan → script → assets → review → design → audio → sync → render"
   - "docs/media/"
-  - "mobile-recorder-skill"
+  - "projects/"
+  - "mobile-recorder"
   - "On ne tourne jamais sans story-board"
   - "Un effet sans histoire"
 
@@ -46,38 +45,43 @@ min_table_rows: 30
 
 ## Pourquoi ces invariants
 
-- **`La règle d'or — explore → screenplay → dry-run → record → edit → export`** :
-  c'est le contrat de la skill `desktop-recorder` et le cœur du métier de Georges.
-  Sa disparition transformerait un réalisateur discipliné en preneur de vues
-  improvisé — exactement ce que la skill interdit (« jamais observer-puis-décider
-  pendant la prise »).
-- **3 modes (record / explore / edit)** : record déroule le pipeline complet,
-  explore s'arrête au story-board (et sert de repli sur plateforme non supportée),
-  edit retravaille un raw existant sans re-piloter l'app. En perdre un ampute une
-  porte d'entrée entière.
-- **`Dépendances — la skill desktop-recorder + le CLI deskagent`** : Georges porte
-  une double dépendance (skill Markdown fetchable + CLI natif macOS). La section
-  garantit que la dégradation gracieuse (scénariste si pas de macOS) et les
-  commandes d'install (`ulk skills update`, `brew install mobai-app/tap/deskagent`)
+- **`La règle d'or — le pipeline de production`** (`setup → plan → script →
+  assets → review → design → audio → sync → render`) : c'est le contrat du
+  claude-code-video-toolkit et le cœur du métier de Georges. Chaque étape débloque
+  la suivante — on n'enregistre pas la voix avant le script, on ne rend pas avant
+  d'avoir réaligné le timing. Sa disparition transformerait un réalisateur
+  discipliné en monteur improvisé.
+- **4 modes (produce / record-demo / voiceover-redub / render-edit)** : produce
+  déroule le pipeline complet, record-demo capture une démo navigateur, voiceover
+  retravaille l'audio d'une vidéo existante, render-edit reprend un projet. En
+  perdre un ampute une porte d'entrée entière. Les modes 1, 2 et 4 sont les
+  invariants structurels minimaux.
+- **`Dépendances — le claude-code-video-toolkit`** : Georges pilote le toolkit
+  `digitalsamba/claude-code-video-toolkit` (skills Remotion/ElevenLabs/FFmpeg,
+  outils Python, templates). La section garantit que la dégradation gracieuse
+  (mode Node-only, bascule scénariste sans Node) et la convention `$CCVT_HOME`
   restent documentées.
 - **`expect_model: sonnet` + `model: opus` interdit** : production focalisée d'un
   livrable, pas d'orchestration ouverte → sonnet. Un glissement vers opus
   alourdirait inutilement chaque invocation.
-- **`Pré-tournage — DEMANDER`** : la règle « ask, don't pick silently » de la skill.
-  Garantit que Georges ne choisit jamais fond/layout/résolution/durée en silence.
-- **`Apple Silicon` / `deskagent`** : le gate plateforme dur. Sa présence force la
-  vérification macOS 14+ Apple Silicon au démarrage et la bascule scénariste sinon.
-- **`docs/media/` / `screenplay.json`** : la source de vérité versionnée + le
-  dossier de sortie canonique. Garantit que le script rejouable ne dérive pas et
-  que les rendus binaires lourds ne sont pas versionnés par accident.
-- **`mobile-recorder-skill`** : la frontière de scope (desktop/web macOS only).
-  Sa mention garantit que les démos mobiles sont redirigées, jamais simulées.
+- **`Pré-production — DEMANDER`** : la règle « ask, don't pick silently ».
+  Garantit que Georges ne choisit jamais template/brand/voix/résolution/durée en
+  silence.
+- **`VOICEOVER-SCRIPT.md` / `sync_timing`** : la colonne vertébrale narrative + le
+  réalignement des durées sur l'audio réel. Le drift TTS est l'ennemi n°1 ; sa
+  correction systématique est un invariant métier.
+- **`docs/media/` / `projects/`** : les dossiers canoniques (projets versionnés,
+  rendus binaires lourds hors-versionnement). Garantit que la source rejouable ne
+  dérive pas.
+- **`mobile-recorder`** : la frontière de scope. Sa mention garantit que les démos
+  mobiles sont redirigées vers la skill sœur, jamais simulées ici.
 - **`On ne tourne jamais sans story-board` / `Un effet sans histoire`** : les deux
   devises du personnage (discipline déterministe + effets au service de l'histoire).
   Le cœur de l'identité réalisateur.
 
 ## Volume tableaux ≥ 30
 
-Georges a : table de la règle d'or (6 étapes), table de dégradation gracieuse
-(4 cas), checklist pré-tournage (10 décisions), table des livrables (6 fichiers),
-matrice de coexistence (7 agents). En-têtes + séparateurs inclus, 30 est conservateur.
+Georges a : table de la règle d'or (pipeline 8 étapes), table de dégradation
+gracieuse, checklist de pré-production (≈10 décisions), table des livrables,
+matrice de coexistence. En-têtes + séparateurs inclus, 30 est conservateur
+(le corps en compte ≈49).

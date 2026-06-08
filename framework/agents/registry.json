@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-05",
+  "generated": "2026-06-08",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 98,
@@ -116,7 +116,7 @@
       "category": "orchestrators",
       "model": "opus",
       "phase": "orchestrator",
-      "description": "Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), distribute (→ CLAUDE.md), curate, dream (REM consolidation). Use for 'memory' / 'lovecraft' / 'capture my memory' / 'organize docs'.",
+      "description": "Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), distribute (→ docs/_memory/VAULT-DIGEST.md), curate, dream (REM consolidation). Use for 'memory' / 'lovecraft' / 'capture my memory' / 'organize docs'.",
       "tools": [
         "Read",
         "Glob",
@@ -177,7 +177,12 @@
         "creative-director",
         "design-md",
         "cpo-advisor",
-        "outcome-roadmap"
+        "outcome-roadmap",
+        "opportunity-solution-tree",
+        "identify-assumptions",
+        "prioritize-assumptions",
+        "ab-test-analysis",
+        "cohort-analysis"
       ],
       "loads_mcps": [],
       "loads_files": [],
@@ -323,6 +328,7 @@
       "cost": null,
       "context_budget": 14000,
       "loads_skills": [
+        "hallmark",
         "figma-use",
         "figma-implement-design"
       ],
@@ -604,6 +610,7 @@
       "cost": null,
       "context_budget": 10000,
       "loads_skills": [
+        "hallmark",
         "hue",
         "figma-implement-design",
         "figma-use",
@@ -2442,6 +2449,7 @@
       "cost": null,
       "context_budget": 12000,
       "loads_skills": [
+        "hallmark",
         "figma-implement-design",
         "figma-use",
         "shadcn",
@@ -2651,6 +2659,7 @@
       "cost": null,
       "context_budget": 14000,
       "loads_skills": [
+        "hallmark",
         "hue",
         "figma-use",
         "figma-create-design-system-rules",
@@ -2726,6 +2735,7 @@
       "cost": null,
       "context_budget": 10000,
       "loads_skills": [
+        "hallmark",
         "laws-of-ux-design",
         "ux-movement-design",
         "modern-web-guidance"

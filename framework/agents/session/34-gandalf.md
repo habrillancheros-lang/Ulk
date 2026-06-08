@@ -8,7 +8,6 @@ durability: compensatory
 sunset_when: "Context windows ≥ 2M tokens + native context-budget management make proactive 50%/80% watchdogs unnecessary; model no longer drifts as context fills."
 effort: low
 phase: review
-durability: compensatory
 invocation: /ulk:gandalf or "gandalf"
 extends:
   - _shared/base-rules.md

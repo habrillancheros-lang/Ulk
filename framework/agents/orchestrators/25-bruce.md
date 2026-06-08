@@ -7,7 +7,6 @@ model: opus
 durability: amplifier
 effort: xhigh
 phase: orchestrator
-durability: amplifier
 invocation: /ulk:bruce or "bruce" or just "ulk"
 extends:
   - _shared/base-rules.md
