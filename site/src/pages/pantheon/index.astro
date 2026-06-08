@@ -97,14 +97,18 @@ const totalAgents = agents.length;
             aria-labelledby={`sphere-${slug}`}
           >
             <!-- En-tête sphère -->
-            <header class="sphere-header" data-sphere={slug}>
+            <header
+              class="sphere-header"
+              data-sphere={slug}
+              style={`--sphere-engraving: url('/illustrations/${slug}-duotone.webp')`}
+            >
+              <span class="engraving-watermark" aria-hidden="true" />
               <div class="sphere-header-icon" set:html={info.icon} />
               <div class="sphere-header-text">
                 <h2 id={`sphere-${slug}`} class="sphere-header-name">{info.name}</h2>
                 <p class="sphere-header-subtitle u-label">{info.subtitle}</p>
               </div>
               <span class="sphere-header-count u-label">{members.length}</span>
-              {/* Icône décorative en fond */}
               <span class="sphere-header-bg-icon" set:html={info.icon} aria-hidden="true" />
             </header>
 
@@ -284,6 +288,19 @@ const totalAgents = agents.length;
   padding: var(--uz-space-md) 0;
   border-bottom: 2px solid var(--sphere-color, var(--uz-border));
 }
+
+/* Gravure duotone en filigrane — dark mode uniquement (screen sur fond cosmique) */
+.engraving-watermark {
+  position: absolute;
+  inset: 0;
+  background-image: var(--sphere-engraving);
+  background-size: cover;
+  background-position: center top;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+:global([data-theme='dark']) .engraving-watermark { opacity: 0.11; }
 
 /* Icône décorative en fond du sphere-header */
 .sphere-header-bg-icon {
