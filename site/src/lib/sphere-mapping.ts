@@ -168,10 +168,22 @@ export const AGENT_SPHERE: Record<string, SphereSlug> = {
   'audit/26-picsou':    'economes',
   'audit/56-killbill':  'economes',
   'audit/51-cutkiller': 'economes',
+
+  /* ── Orchestrateurs frontend ── */
+  'frontend/00-orchestrateur': 'forgerons',
 };
+
+/** Ordre canonique des 9 sphères — source de vérité unique. */
+export const SPHERE_ORDER: SphereSlug[] = [
+  'souverains', 'oracles', 'forgerons', 'juges',
+  'scribes', 'gardiens', 'messagers', 'intendants', 'economes',
+];
 
 /** Résout la sphère d'un agent. Fallback : 'gardiens' si inconnu. */
 export function sphereForAgent(agentId: string): SphereSlug {
+  if (!(agentId in AGENT_SPHERE)) {
+    console.warn(`[sphere-mapping] agent non mappé : "${agentId}" — fallback gardiens`);
+  }
   return AGENT_SPHERE[agentId] ?? 'gardiens';
 }
 
@@ -195,5 +207,6 @@ export function rankDisplay(rank: 'major' | 'deity' | 'messenger'): string {
 
 /** Durabilité d'un agent — lue depuis le frontmatter ou le registry. */
 export function isMortal(durability: string | undefined): boolean {
-  return durability === 'compensatory';
+  const d = (durability ?? '').toLowerCase();
+  return d === 'compensatory' || d === 'compensateur';
 }

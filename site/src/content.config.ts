@@ -30,6 +30,9 @@ const agents = defineCollection({
       extends: z.array(z.string()).optional(),
       memory: z.string().optional(),
       invocation: z.string().optional(),
+      durability: z.string().optional(),
+      sunset_when: z.string().optional(),
+      handoffs: z.array(z.string()).optional(),
     })
     .passthrough(),
 });

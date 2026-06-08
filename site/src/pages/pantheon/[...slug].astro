@@ -33,8 +33,27 @@ const description = (entry.data.description ?? '').toString();
 const model       = (entry.data.model as string | undefined) ?? '—';
 const phase       = (entry.data.phase as string | undefined) ?? 'unclassified';
 const invocation  = (entry.data.invocation as string | undefined);
-const durability  = (entry.data.durability as string | undefined);
-const sunset_when = (entry.data.sunset_when as string | undefined);
+const durability  = entry.data.durability;
+const sunset_when = entry.data.sunset_when;
+
+// Description tronquée proprement sur limite de mot (W9)
+const metaDescription = (() => {
+  const max = 160;
+  if (description.length <= max) return description;
+  const cut = description.slice(0, max).replace(/\s+\S*$/, '');
+  return (cut || description.slice(0, max)) + '…';
+})();
+
+// Épithète courte : première phrase ou ≤ 120 chars (W9)
+const epithet = (() => {
+  const m = description.match(/^[^.!?]+[.!?]?/);
+  const first = m ? m[0].trim() : '';
+  if (first && first.length <= 160) return first;
+  const max = 120;
+  if (description.length <= max) return description;
+  const cut = description.slice(0, max).replace(/\s+\S*$/, '');
+  return (cut || description.slice(0, max)) + '…';
+})();
 
 const sphere      = sphereForAgent(entry.id);
 const rank        = rankForModel(model);
@@ -56,14 +75,14 @@ const sphereAllies = allAgents
   }))
   .sort((a, b) => {
     const order = { major: 0, deity: 1, messenger: 2 };
-    return order[a.rank] - order[b.rank];
+    return (order[a.rank] - order[b.rank]) || a.id.localeCompare(b.id);
   })
   .slice(0, 6);
 ---
 
 <BaseLayout
   title={`${name} — Le Panthéon ulk`}
-  description={description.slice(0, 160)}
+  description={metaDescription}
 >
   <div class="pn-deity-page">
     <article
@@ -102,7 +121,7 @@ const sphereAllies = allAgents
         <span class="deity-header-bg-icon" set:html={sphereInfo.icon} aria-hidden="true" />
 
         <h1 id="deity-name" class="deity-name">{name}</h1>
-        <p class="deity-epithet">{description}</p>
+        <p class="deity-epithet">{epithet}</p>
 
         {mortal && (
           <div class="mortality-badge" role="note" aria-label="Agent mortel — à remplacer">
@@ -119,7 +138,7 @@ const sphereAllies = allAgents
         <section class="deity-section" aria-labelledby="rituals-heading">
           <h2 id="rituals-heading" class="u-label deity-section-title">Rituels d'invocation</h2>
           <ul role="list" class="invocation-list">
-            {invocation.split(',').map((inv) => (
+            {invocation.split(/\s+or\s+/).map((inv) => (
               <li class="invocation-item">
                 <code class="invocation-cmd">{inv.trim()}</code>
               </li>
@@ -158,14 +177,6 @@ const sphereAllies = allAgents
               </li>
             ))}
           </ul>
-          {handoffs.length > 0 && (
-            <div class="handoffs-row">
-              <span class="u-label" style="color: var(--uz-text-4)">Handoffs ·</span>
-              {handoffs.map((h) => (
-                <a href={`/pantheon/${h}`} class="handoff-link">{h}</a>
-              ))}
-            </div>
-          )}
         </section>
       )}
 

@@ -10,7 +10,7 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import Card from '~/components/srcl/Card.astro';
 import Button from '~/components/srcl/Button.astro';
 import Divider from '~/components/srcl/Divider.astro';
-import { SPHERES, sphereForAgent, type SphereSlug } from '~/lib/sphere-mapping';
+import { SPHERES, SPHERE_ORDER, sphereForAgent, type SphereSlug } from '~/lib/sphere-mapping';
 
 const allAgents = await getCollection('agents');
 const agentCount = allAgents.length;
@@ -21,10 +21,7 @@ const sphereCounts: Record<SphereSlug, number> = Object.fromEntries(
 ) as Record<SphereSlug, number>;
 for (const a of allAgents) sphereCounts[sphereForAgent(a.id)]++;
 
-const sphereOrder: SphereSlug[] = [
-  'souverains', 'oracles', 'forgerons', 'juges',
-  'scribes', 'gardiens', 'messagers', 'intendants', 'economes',
-];
+const sphereOrder = SPHERE_ORDER;
 
 const tagline = `${agentCount} agents. One orchestrator. From first spark to production.`;
 

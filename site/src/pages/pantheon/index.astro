@@ -12,6 +12,7 @@ import {
   rankDisplay,
   isMortal,
   SPHERES,
+  SPHERE_ORDER,
   type SphereSlug,
 } from '~/lib/sphere-mapping';
 
@@ -48,10 +49,7 @@ for (const entry of agents) {
   });
 }
 
-const sphereOrder: SphereSlug[] = [
-  'souverains', 'oracles', 'forgerons', 'juges',
-  'scribes', 'gardiens', 'messagers', 'intendants', 'economes'
-];
+const sphereOrder = SPHERE_ORDER;
 const totalAgents = agents.length;
 ---
 
