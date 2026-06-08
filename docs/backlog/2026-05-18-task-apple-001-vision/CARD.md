@@ -1,7 +1,7 @@
 ---
 title: Intégrer Apple Vision framework dans Wails
 type: task
-status: todo
+status: cancelled
 assigned: task-runner
 description: Wrapper Swift pour Wails — OCR screenshots Figma, analyse a11y dashboard (~100 LOC Swift), imports conditionnels macOS 26+
 created: 2026-05-18

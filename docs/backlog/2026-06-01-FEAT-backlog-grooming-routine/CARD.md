@@ -1,11 +1,11 @@
 ---
 title: Routine de grooming backlog — discipline de WIP
 type: feature
-status: todo
-assigned: godspeed
+status: done
+assigned: task-runner
 description: 21 cards todo s'accumulent (la plus vieille du 30 avril, un mois). Aucune limite de WIP. Paradoxal pour un projet qui livre un Kanban (status-board) et un agent checkpoint (2b3). Routine hebdo godspeed qui force close/repriorise/tue toute card todo > 30 jours.
 created: 2026-06-01
-edited: 2026-06-01
+edited: 2026-06-08
 links:
   - "[[2026-06-01-milestone-consolidation-maturite]]"
 priority: medium
@@ -42,11 +42,11 @@ cimetière — et il noie les vraies priorités (dont les 8 cards de cet epic).
 
 ## Critères d'acceptation
 
-- [ ] Routine de grooming définie (`/schedule` godspeed weekly)
-- [ ] Toute card > 30 jours est forcée à une décision (close/repriorise/tue)
-- [ ] Limite de WIP soft définie et affichée dans status-board
-- [ ] Premier grooming exécuté : les 21 todo actuelles triées
-- [ ] Rapport de grooming hebdo (delta ouvertes/fermées/tuées)
+- [x] Routine de grooming définie — job CronCreate `513190dd`, lundi 09h03, `evaluate/backlog-grooming.sh` (recréer avec `/schedule` si session expire)
+- [x] Toute card > 30 jours forcée à décision — implémenté dans le script (flag `⚠️`, exit 1 en `--strict`)
+- [x] Limite de WIP soft définie — `wip_limit: 5` dans `.ulk/grooming.json`, affiché dans chaque rapport
+- [x] Premier grooming exécuté — 85 cards scannées : WIP 5/5 ✓, 0 stale ✓ ; 2 cards Apple/Wails cancelled (app inexistante dans le repo)
+- [x] Rapport de grooming hebdo — `evaluate/backlog-grooming.sh` (sortie texte, `--strict` pour CI/hook)
 
 ## Notes
 

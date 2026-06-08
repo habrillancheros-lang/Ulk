@@ -1,7 +1,7 @@
 ---
 title: Intégrer Apple FoundationModels dans l'app Wails
 type: task
-status: todo
+status: cancelled
 assigned: task-runner
 description: Appel Swift natif (sans subprocess apfel) pour micro-tâches in-app — modèle 3B on-device, latence ~200ms vs 800ms apfel subprocess
 created: 2026-05-18

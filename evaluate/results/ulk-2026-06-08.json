@@ -96,7 +96,7 @@
     {
       "id": "T4",
       "label": "Commande verbose — RTK",
-      "description": "Gain mesuré sur 46201 commandes réelles (source: rtk gain)",
+      "description": "Gain mesuré sur 46245 commandes réelles (source: rtk gain)",
       "savings_pct": 7,
       "ratio": 0.93,
       "claimed": "60-90% (cas optimal)",
@@ -104,12 +104,12 @@
       "top_commands": [
         {
           "cmd": "rtk grep",
-          "count": "5674",
+          "count": "5677",
           "avg_pct": 15.1
         },
         {
           "cmd": "rtk read",
-          "count": "4654",
+          "count": "4662",
           "avg_pct": 20.9
         },
         {
@@ -158,6 +158,42 @@
         "cache_write_multiplier": 1.25,
         "cache_hit_multiplier": 0.1
       }
+    },
+    {
+      "id": "T6",
+      "label": "CLAUDE.md self-optimization (dogfooding)",
+      "description": "ulk applique ses propres outils d'optimisation à son propre CLAUDE.md — le fichier le plus lu de l'écosystème",
+      "baseline": {
+        "label": "avant optimisation (2026-06-01)",
+        "tokens": 4005
+      },
+      "optimized": {
+        "label": "après optimisation (actuel)",
+        "tokens": 3015
+      },
+      "savings_pct": 25,
+      "ratio": 0.75,
+      "claimed": "−46% annoncé (caveman-compress)",
+      "measured_live": true,
+      "passes": [
+        {
+          "label": "Passe 1 — déduplication sûre",
+          "tokens": 3736,
+          "delta_pct": 7
+        },
+        {
+          "label": "Passe 2 — Knowledge Vault externalisé",
+          "tokens": 3398,
+          "delta_pct": 15
+        },
+        {
+          "label": "Actuel (mesuré live)",
+          "tokens": 3015,
+          "delta_pct": 25
+        }
+      ],
+      "note": "CLAUDE.md lu depuis CLAUDE.md. Baseline = 4 005 tok (2026-06-01).",
+      "honest_note": "Le gain compte la mise en pointeurs et l'externalisation de sections. Les infos restent accessibles via @-imports et .claude/rules/ ; elles ne sont plus chargées à chaque session."
     }
   ]
 }

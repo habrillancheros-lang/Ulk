@@ -180,7 +180,7 @@ func init() {
 	f.Bool("explain", false, "Show didactic micro-explanations during install (re-enables pedagogy in --fast mode)")
 	f.Bool("wizard", false, "Deprecated: wizard is now the default")
 	f.Bool("audit-only", false, "Report what would change, write JSON to .ulk-reports/, no install")
-	f.String("profile", "full", "Skill profile: web|ios|mobile|full")
+	f.String("profile", "full", "Skill profile: web|ios|mobile|minimal|full|token-saver")
 	f.String("source", "", "Override source directory (default: auto-detect)")
 	rootCmd.AddCommand(installCmd)
 }
@@ -566,6 +566,19 @@ func applyProfile(profile string, state *installer.State) {
 		state.Modules["figma-skills"] = true
 		state.Modules["swift-skills"] = true
 		state.Modules["flutter-skills"] = true
+	case "minimal":
+		// Core agents only — no platform-specific skills
+		state.Modules["swift-skills"] = false
+		state.Modules["flutter-skills"] = false
+		state.Modules["figma-skills"] = false
+	case "token-saver":
+		// Minimal base + token optimization bundle
+		state.Modules["swift-skills"] = false
+		state.Modules["flutter-skills"] = false
+		state.Modules["figma-skills"] = false
+		state.Modules["caveman-output"] = true
+		state.Modules["session-defaults"] = true
+		state.Modules["context-mode"] = true
 	}
 }
 

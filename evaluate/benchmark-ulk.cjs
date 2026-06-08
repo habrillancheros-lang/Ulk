@@ -355,6 +355,16 @@ function renderMarkdown(results, date) {
       }
       lines.push('');
     }
+    if (r.passes && r.passes.length > 0) {
+      lines.push('**Progression par passe** :');
+      lines.push('');
+      lines.push('| Passe | Tokens | Gain vs baseline |');
+      lines.push('|-------|--------|-----------------|');
+      for (const p of r.passes) {
+        lines.push(`| ${p.label} | ${p.tokens.toLocaleString()} tok | −${p.delta_pct}% |`);
+      }
+      lines.push('');
+    }
     if (r.assumptions) {
       lines.push('**Hypothèses** :');
       for (const [k, v] of Object.entries(r.assumptions)) {
@@ -390,6 +400,40 @@ function renderMarkdown(results, date) {
   return lines.join('\n');
 }
 
+// ── T6 : CLAUDE.md self-optimization (dogfooding) ─────────────────────────────
+
+function benchClaudemd() {
+  const BASELINE_TOKENS = 4005; // mesuré 2026-06-01 — 16 020 chars
+  const claudePath = path.join(ROOT, 'CLAUDE.md');
+
+  const content = readFile(claudePath);
+  if (!content) {
+    return { id: 'T6', label: 'CLAUDE.md self-optimization', error: 'CLAUDE.md introuvable' };
+  }
+
+  const currentTokens = tokens(content);
+  const savingsPct    = pct(BASELINE_TOKENS, currentTokens);
+
+  return {
+    id:            'T6',
+    label:         'CLAUDE.md self-optimization (dogfooding)',
+    description:   'ulk applique ses propres outils d\'optimisation à son propre CLAUDE.md — le fichier le plus lu de l\'écosystème',
+    baseline:      { label: 'avant optimisation (2026-06-01)',  tokens: BASELINE_TOKENS },
+    optimized:     { label: 'après optimisation (actuel)',      tokens: currentTokens },
+    savings_pct:   savingsPct,
+    ratio:         ratio(BASELINE_TOKENS, currentTokens),
+    claimed:       '−46% annoncé (caveman-compress)',
+    measured_live: true,
+    passes: [
+      { label: 'Passe 1 — déduplication sûre',              tokens: 3736, delta_pct: 7 },
+      { label: 'Passe 2 — Knowledge Vault externalisé',     tokens: 3398, delta_pct: 15 },
+      { label: 'Actuel (mesuré live)',                       tokens: currentTokens, delta_pct: savingsPct },
+    ],
+    note:        `CLAUDE.md lu depuis ${path.relative(ROOT, claudePath)}. Baseline = 4 005 tok (2026-06-01).`,
+    honest_note: 'Le gain compte la mise en pointeurs et l\'externalisation de sections. Les infos restent accessibles via @-imports et .claude/rules/ ; elles ne sont plus chargées à chaque session.',
+  };
+}
+
 function getVersion() {
   try {
     const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
@@ -413,6 +457,7 @@ function run() {
     benchCaveman(),
     benchRtk(),
     benchCacheTheory(),
+    benchClaudemd(),
   ];
 
   // Résultats JSON

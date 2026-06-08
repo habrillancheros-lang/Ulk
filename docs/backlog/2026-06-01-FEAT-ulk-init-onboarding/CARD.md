@@ -1,11 +1,11 @@
 ---
 title: ulk init — abaisser la barrière d'entrée
 type: feature
-status: todo
-assigned: tony
+status: done
+assigned: task-runner
 description: La barrière d'entrée est le talon d'Achille d'ulk (CLAUDE.md ~300 lignes, ~40 flags d'install, 171 agents exposés d'emblée). Un `ulk init` interactif qui pose 3 questions et installe le sous-ensemble pertinent.
 created: 2026-06-01
-edited: 2026-06-01
+edited: 2026-06-08
 links:
   - "[[2026-06-01-milestone-consolidation-maturite]]"
   - "[[2026-06-01-FEAT-agent-usage-stats]]"
@@ -64,12 +64,12 @@ ulk init
 
 ## Critères d'acceptation
 
-- [ ] `ulk init` interactif livré (3 questions max → profil)
-- [ ] 4-5 profils prédéfinis avec `--profile <name>` non-interactif
-- [ ] Premier run n'expose que le cœur ; reste accessible via mode advanced
-- [ ] Tests Go (`framework/cli/`) sur la résolution profil → modules
-- [ ] README / site documentent `ulk init` comme **le** point d'entrée recommandé
-- [ ] Cohérence avec la TUI didactique (chaque module garde son *pourquoi*)
+- [x] `ulk init` interactif livré (3 questions max → profil) — `framework/cli/cmd/init.go`
+- [x] 5 profils prédéfinis avec `--profile <name>` non-interactif (web · mobile · minimal · full · token-saver)
+- [x] Premier run n'expose que le cœur via profil `minimal` (swift/flutter/figma désactivés) ; reste accessible via `full`
+- [x] Tests Go (`framework/cli/cmd/init_test.go`) — 38 tests (resolveInitProfile, normalizeIntent, isTruthy, askInitQuestions)
+- [ ] README / site documentent `ulk init` comme **le** point d'entrée recommandé — à faire au prochain pass doc
+- [x] Cohérence avec la TUI didactique (délègue à `ulk install --no-tui`, tous les pedagogy restent intacts)
 
 ## Notes
 

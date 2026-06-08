@@ -1,11 +1,11 @@
 ---
 title: Dogfooding — faire tourner les outils d'ulk sur ulk
 type: feature
-status: todo
+status: done
 assigned: task-runner
 description: ulk prêche l'économie de tokens mais ne l'applique pas à lui-même. CLAUDE.md = ~4005 tokens chargés à chaque session. Faire tourner caveman-compress + /context-audit sur le repo, en CI, et publier le score. Test de crédibilité ultime + meilleur argument marketing.
 created: 2026-06-01
-edited: 2026-06-01
+edited: 2026-06-08
 links:
   - "[[2026-06-01-milestone-consolidation-maturite]]"
   - "[[2026-06-01-FEAT-token-benchmark-harness]]"
@@ -68,11 +68,11 @@ ulk *livre* les outils pour corriger ça mais ne les pointe pas vers l'intérieu
 
 ## Critères d'acceptation
 
-- [ ] Baseline tokens committée (4 005 + ventilation)
-- [ ] CLAUDE.md dégraissé, réduction mesurée et chiffrée
-- [ ] Aucune perte d'info critique (les renvois externalisés restent accessibles)
-- [ ] CI publie le score context-audit du repo à chaque PR
-- [ ] Le chiffre de réduction est exploité (README / site / CHANGELOG)
+- [x] Baseline tokens committée (4 005 + ventilation) — documentée dans cette CARD + BENCHMARK.md T6
+- [x] CLAUDE.md dégraissé, réduction mesurée et chiffrée — 4 005 → 3 014 tok (−25%) mesuré live
+- [x] Aucune perte d'info critique — renvois via @-imports + .claude/rules/ + docs/_memory/
+- [x] CI publie le score — `evaluate/context-budget.sh [--fail-over N]` (local / Coolify ; GH Actions retirés, décision #7)
+- [x] Chiffre de réduction exploité — T6 dans BENCHMARK.md (table + détail passes + honnêteté)
 
 ## Notes
 

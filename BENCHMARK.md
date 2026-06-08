@@ -12,6 +12,7 @@
 | T3 | Rapport agent — Caveman mode 📐 | 1,400 tok | 156 tok | −89% | 79% |
 | T4 | Commande verbose — RTK 🟢 | (voir top commandes) | (voir top commandes) | −7% | 60-90% (cas optimal) |
 | T5 | Session lock — cache hits (théorique) 📐 | $0.1819/tour | $0.0353/tour | −81% | ~92% coût input (cache hit = 0.10×) |
+| T6 | CLAUDE.md self-optimization (dogfooding) 🟢 | 4,005 tok | 3,015 tok | −25% | −46% annoncé (caveman-compress) |
 
 🟢 = mesuré en live · 📐 = statique/théorique
 
@@ -44,14 +45,14 @@
 
 ### T4 — Commande verbose — RTK
 
-**Description** : Gain mesuré sur 46201 commandes réelles (source: rtk gain)
+**Description** : Gain mesuré sur 46245 commandes réelles (source: rtk gain)
 
 **Top commandes (gain moyen)** :
 
 | Commande | Invocations | Gain moyen |
 |----------|-------------|------------|
-| `rtk grep` | 5674 | −15.1% |
-| `rtk read` | 4654 | −20.9% |
+| `rtk grep` | 5677 | −15.1% |
+| `rtk read` | 4662 | −20.9% |
 | `rtk:toml ps aux` | 42 | −97.8% |
 | `rtk git diff HEAD -U0` | 127 | −15.5% |
 | `rtk git commit` | 256 | −92% |
@@ -70,6 +71,20 @@
 - `cache_hit_multiplier` = 0.1
 
 > ⚠️ Honnêteté : Le gain réel dépend du ratio tours/session et du taux de hit effectif. Cache TTL = 5 min.
+
+### T6 — CLAUDE.md self-optimization (dogfooding)
+
+**Description** : ulk applique ses propres outils d'optimisation à son propre CLAUDE.md — le fichier le plus lu de l'écosystème
+
+**Progression par passe** :
+
+| Passe | Tokens | Gain vs baseline |
+|-------|--------|-----------------|
+| Passe 1 — déduplication sûre | 3,736 tok | −7% |
+| Passe 2 — Knowledge Vault externalisé | 3,398 tok | −15% |
+| Actuel (mesuré live) | 3,015 tok | −25% |
+
+> ⚠️ Honnêteté : Le gain compte la mise en pointeurs et l'externalisation de sections. Les infos restent accessibles via @-imports et .claude/rules/ ; elles ne sont plus chargées à chaque session.
 
 ## Cas où ulk n'apporte rien ou coûte plus
 
