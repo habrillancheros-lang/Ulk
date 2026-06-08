@@ -48,8 +48,8 @@ jamais — seul son contenu change selon le curseur.
 │   ╭────────────────────────────────────────────────────────╮ │
 │   │ RÉVÉLATION   swift-skills                               │ │
 │   │ À quoi ça sert  Sept skills d'expertise Swift…          │ │
-│   │ Débloque        Agent steve : architecture Apple native │ │
-│   │ Sans lui        Steve génère du code sans guidage…      │ │
+│   │ Débloque        Agent isaac : architecture Apple native │ │
+│   │ Sans lui        Isaac génère du code sans guidage…      │ │
 │   ╰────────────────────────────────────────────────────────╯ │
 ├──────────────────────────────────────────────────────────────┤
 │ Bande 4 — TOUCHES                                             │

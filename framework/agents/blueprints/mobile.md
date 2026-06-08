@@ -11,7 +11,7 @@ stack:
   - Android / Kotlin + Jetpack Compose
 agents-used:
   - ulk:bruce
-  - ulk:steve
+  - ulk:isaac
   - ulk:bill
   - ulk:agamotto
   - ulk:2b3
@@ -20,9 +20,9 @@ agents-used:
 # Blueprint Mobile (ULK-027)
 
 This recipe walks through bootstrapping a native mobile project from scratch or from an
-existing web project. Bruce runs the initial discovery and produces the spec; Steve (Apple
+existing web project. Bruce runs the initial discovery and produces the spec; Isaac (Apple
 orchestrator) designs the shared API and generates a compilable SwiftUI starter kit under
-`docs/apple-starter-kit/`; Bill (Android orchestrator) reuses Steve's API design and
+`docs/apple-starter-kit/`; Bill (Android orchestrator) reuses Isaac's API design and
 produces a Kotlin/Jetpack Compose starter kit; Agamotto reverse-engineers any existing
 Figma/Pencil design file into design tokens and component guidelines; and 2b3 ensures
 everything is committed and documented before the first TestFlight build goes out.
@@ -48,10 +48,10 @@ Bruce runs the Godspeed diagnostic, asks scope questions, then calls shuri to pr
 ### 2. iOS — API design + SwiftUI starter kit
 
 ```
-/ulk:steve
+/ulk:isaac
 ```
 
-Steve audits the web project (or works from spec.md if greenfield), designs the full
+Isaac audits the web project (or works from spec.md if greenfield), designs the full
 REST/GraphQL API (`docs/api/`), and generates a compilable SwiftUI starter kit
 (`docs/apple-starter-kit/`): models, networking layer, auth flow, environment config.
 
@@ -61,7 +61,7 @@ REST/GraphQL API (`docs/api/`), and generates a compilable SwiftUI starter kit
 /ulk:bill
 ```
 
-Bill reuses Steve's `docs/api/` directly, then generates the Android starter kit:
+Bill reuses Isaac's `docs/api/` directly, then generates the Android starter kit:
 Gradle setup, Retrofit/Ktor client, Compose screens, navigation graph, signing config.
 
 ### 4. Design system (optional — if Figma/Pencil file exists)
@@ -71,7 +71,7 @@ Gradle setup, Retrofit/Ktor client, Compose screens, navigation graph, signing c
 ```
 
 Agamotto extracts design tokens, component inventory and spacing guidelines from the
-Figma or Pencil source and writes them to `docs/design-system/`. Both Steve and Bill
+Figma or Pencil source and writes them to `docs/design-system/`. Both Isaac and Bill
 reference this folder for consistent UI implementation.
 
 ### 5. Checkpoint before first build

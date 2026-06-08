@@ -92,8 +92,8 @@ spec: ulk-agent-system
 | task-runner | Vélocité, adjustements catégories, blockers |
 | 2b3 | Issues récurrents, taux de succès simplification |
 | strange | État analyse, lacunes, documents générés |
-| steve | Décisions API, plateformes cibles, signing |
-| fluke | Stack web, source API, form factors Android |
+| isaac | Décisions API, plateformes cibles, signing |
+| andreide | Stack web, source API, form factors Android |
 | tony | Stacks préférées, historique projets |
 | xavier | Index global projets connus, mismatches |
 

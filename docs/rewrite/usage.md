@@ -53,7 +53,7 @@
   Skills                  % of usage
   /ulk:bruce                     34%
   /ulk:agents:2b3                 4%
-  /ulk:agents:steve               2%
+  /ulk:agents:isaac               2%
   /claude-md-management:claud…    2%
   /claude-api                     1%
 									

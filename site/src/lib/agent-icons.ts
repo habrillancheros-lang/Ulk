@@ -72,8 +72,8 @@ const byKey: Record<string, string> = {
   'svg-analyzer': 'image',
 
   // Mobile
-  fluke: 'mobile',
-  steve: 'apple',
+  andreide: 'mobile',
+  isaac: 'apple',
   happy: 'face-satisfied',
   'blueprint-mobile': 'mobile',
   'bundle-mobile': 'mobile',

@@ -245,7 +245,7 @@ Activated based on project context:
 - **Deploy** (6): Vercel, Netlify, Cloudflare, AWS, Docker, Fly
 - **Tests** (2): test-unit, test-e2e
 - **VPS** (17): full VPS lifecycle management suite
-- **Mobile** (3): Happy (routing), Steve (iOS/macOS), Fluke (Android)
+- **Mobile** (3): Happy (routing), Isaac (iOS/macOS), Andreide (Android)
 - **Sync** (2): Bifrost (Notion), Brigitte (Linear)
 
 ---

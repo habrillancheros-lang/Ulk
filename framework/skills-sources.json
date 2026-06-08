@@ -67,7 +67,7 @@
     "repo": "ehmo/platform-design-skills",
     "skill": "macos-design-guidelines",
     "type": "registry",
-    "description": "Apple HIG pour Mac — menu bars, toolbars, fenêtres, raccourcis clavier (SwiftUI/AppKit). Hint d'invocation : steve (27).",
+    "description": "Apple HIG pour Mac — menu bars, toolbars, fenêtres, raccourcis clavier (SwiftUI/AppKit). Hint d'invocation : isaac (27).",
     "license": "MIT"
   },
   {
@@ -75,7 +75,7 @@
     "repo": "ehmo/platform-design-skills",
     "skill": "ios-design-guidelines",
     "type": "registry",
-    "description": "Apple HIG pour iPhone — composants iOS, Dynamic Type, Dark Mode, conformité HIG (SwiftUI/UIKit). Hint d'invocation : steve (27).",
+    "description": "Apple HIG pour iPhone — composants iOS, Dynamic Type, Dark Mode, conformité HIG (SwiftUI/UIKit). Hint d'invocation : isaac (27).",
     "license": "MIT"
   },
   {
@@ -83,7 +83,7 @@
     "repo": "ehmo/platform-design-skills",
     "skill": "ipados-design-guidelines",
     "type": "registry",
-    "description": "Apple HIG pour iPad — multitâche, Split View, Stage Manager, pointeur/trackpad, sidebar. Hint d'invocation : steve (27).",
+    "description": "Apple HIG pour iPad — multitâche, Split View, Stage Manager, pointeur/trackpad, sidebar. Hint d'invocation : isaac (27).",
     "license": "MIT"
   },
   {
@@ -91,7 +91,7 @@
     "repo": "ehmo/platform-design-skills",
     "skill": "watchos-design-guidelines",
     "type": "registry",
-    "description": "Apple HIG pour Apple Watch — complications, Digital Crown, interfaces glanceable, workout. Hint d'invocation : steve (27).",
+    "description": "Apple HIG pour Apple Watch — complications, Digital Crown, interfaces glanceable, workout. Hint d'invocation : isaac (27).",
     "license": "MIT"
   },
   {
@@ -99,7 +99,7 @@
     "repo": "ehmo/platform-design-skills",
     "skill": "tvos-design-guidelines",
     "type": "registry",
-    "description": "Apple HIG pour Apple TV — navigation focus-based, Siri Remote, 10-foot UI, lecture média. Hint d'invocation : steve (27).",
+    "description": "Apple HIG pour Apple TV — navigation focus-based, Siri Remote, 10-foot UI, lecture média. Hint d'invocation : isaac (27).",
     "license": "MIT"
   },
   {
@@ -107,7 +107,7 @@
     "repo": "ehmo/platform-design-skills",
     "skill": "android-design-guidelines",
     "type": "registry",
-    "description": "Material Design 3 / Android — Jetpack Compose, Material You (dynamic color), navigation, a11y. Hint d'invocation : fluke (48).",
+    "description": "Material Design 3 / Android — Jetpack Compose, Material You (dynamic color), navigation, a11y. Hint d'invocation : andreide (48).",
     "license": "MIT"
   },
   {
@@ -217,7 +217,7 @@
     "repo": "garrytan/gstack",
     "skill": "gstack",
     "type": "registry",
-    "description": "Browser headless QA rapide (Garry Tan / YC, MIT) — dogfooding, screenshots, vérification endpoints, tests flows utilisateurs. Hint d'invocation : steve (27) pour tester les web services consommés par l'app iOS.",
+    "description": "Browser headless QA rapide (Garry Tan / YC, MIT) — dogfooding, screenshots, vérification endpoints, tests flows utilisateurs. Hint d'invocation : isaac (27) pour tester les web services consommés par l'app iOS.",
     "license": "MIT"
   },
   {

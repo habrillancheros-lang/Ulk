@@ -49,7 +49,7 @@ Dans Claude Code, invoquez les agents avec :
 | `bifrost` | Notion bridge : import (Notion → local) + export (Markdown → Notion QA) (fusionne notion-importer + beetlejuice) |
 | `brigitte` | Communications bienveillantes + sync Notion/Linear |
 | `picsou` | Estimation coûts d'hébergement multi-providers |
-| `steve` | API mobile + SwiftUI : audit web → API → starter kit |
+| `isaac` | API mobile + SwiftUI : audit web → API → starter kit |
 | `ranma` | Planificateur de migration (WP→SPIP, Next→Nuxt, etc.) |
 | `seo-auditor` | Audit SEO & GEO (technique, on-page, AI citations) |
 | `gandalf` | Context guardian (hygiène de session, discipline) |
@@ -132,7 +132,7 @@ commands/
 │   ├── bifrost.md         # Notion bridge (import + export)
 │   ├── blackemperor.md    # Unified orchestrator (5 modes)
 │   ├── bruce.md           # Point d'entrée principal ulk
-│   ├── steve.md           # API mobile + SwiftUI
+│   ├── isaac.md           # API mobile + SwiftUI
 │   ├── gandalf.md         # Context guardian
 │   └── ...
 ├── analyze/          # Stack analyzers (5)

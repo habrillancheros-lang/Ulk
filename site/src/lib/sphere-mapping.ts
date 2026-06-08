@@ -83,8 +83,8 @@ export const AGENT_SPHERE: Record<string, SphereSlug> = {
   'audit/40-astride':           'oracles',
 
   /* ── Les Forgerons ── */
-  'mobile/27-steve':              'forgerons',
-  'mobile/48-fluke':              'forgerons',
+  'mobile/27-isaac':              'forgerons',
+  'mobile/48-andreide':              'forgerons',
   'mobile/49-happy':              'forgerons',
   'docs/71-georges':              'forgerons',
   'frontend/31-ranma':            'forgerons',

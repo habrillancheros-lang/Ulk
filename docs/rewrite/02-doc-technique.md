@@ -32,7 +32,7 @@ ulk/
 │   ├── audit/                  # Sargeras, Vision, A11y, Perf, SEO
 │   ├── session/                # 2b3, Robocop, Gandalf, Task-runner
 │   ├── specials/               # Strange, Agamotto, Sensei, Rodin, Tony
-│   ├── mobile/                 # Steve, Fluke, Happy
+│   ├── mobile/                 # Isaac, Andreide, Happy
 │   ├── sync/                   # Brigitte, Bifrost
 │   ├── analyze/                # Analyseurs par stack (Astro, Next, Nuxt, SPIP, SwiftUI)
 │   ├── deploy/                 # Vercel, Netlify, Cloudflare, Docker, AWS
@@ -126,7 +126,7 @@ extends:
 |-------|-------|----------|
 | **define** | Definir | Brief, spec, cadrage (tony, rodin, shuri mode=spec) |
 | **plan** | Planifier | Decomposition, roadmap (shuri mode=todo, ranma) |
-| **build** | Construire | Implementation (task-runner, brique, happy, steve, fluke) |
+| **build** | Construire | Implementation (task-runner, brique, happy, isaac, andreide) |
 | **verify** | Verifier | Tests, validation (test-unit, test-e2e, visual-auditor) |
 | **review** | Auditer | Qualite, securite, perf (sargeras, vision, a11y, godspeed) |
 | **ship** | Livrer | Deploy, commit, sync (2b3, deploy-*, brigitte) |
@@ -141,7 +141,7 @@ Un agent peut couvrir jusqu'a 3 phases. Au-dela, il est declare `orchestrator`.
 | **opus** | 10 agents | Orchestrateurs complexes, analyse multi-fichiers profonde |
 | **sonnet** | 62+ agents | Taches focalisees, audits, automation, checklists |
 
-Agents opus : bruce, blackemperor, robocop, strange, sargeras, rodin, tony, steve, fluke, happy.
+Agents opus : bruce, blackemperor, robocop, strange, sargeras, rodin, tony, isaac, andreide, happy.
 
 ### 3.4 Registre des agents
 
@@ -357,7 +357,7 @@ Les scripts racine deleguent aux packages : `npm run build`, `npm run build:core
 | task-runner | `taskrunner_metrics` | Velocite, ajustements categories, blocages |
 | 2b3 | `checkpoint_patterns` | Issues recurrentes, taux de succes simplification |
 | strange | `analysis_state` | Etat analyse, lacunes, documents generes |
-| steve | `api_decisions` | Decisions API, plateformes cibles, phase |
+| isaac | `api_decisions` | Decisions API, plateformes cibles, phase |
 | tony | `tony_user_preferences` | Stacks preferees, tech evitees, historique |
 
 ### 7.2 Knowledge Vault Loop

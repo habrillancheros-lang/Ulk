@@ -18,8 +18,8 @@ var All = []Installable{
 		base: base{key: "swift-skills", flag: "--with-swift-skills", label: "swift-skills", description: "SwiftUI Pro · SwiftData · Concurrency · Testing · iOS A11y…", enabledByDefault: true, removeGlobs: []string{"skills/swift-*"}, category: "skills",
 			pedagogy: Pedagogy{
 				Why:     "Sept skills d'expertise Swift : SwiftUI, SwiftData, concurrence, tests, accessibilité, architecture, sécurité.",
-				Unlocks: "Agent steve : architecture et starter kit Apple natif (iOS, macOS, watchOS).",
-				Without: "Steve génère du code Swift sans guidage sur les API modernes ni les bonnes pratiques.",
+				Unlocks: "Agent isaac : architecture et starter kit Apple natif (iOS, macOS, watchOS).",
+				Without: "Isaac génère du code Swift sans guidage sur les API modernes ni les bonnes pratiques.",
 			}},
 		communitySubdir: "swift",
 		skillPrefix:     "swift-",
@@ -28,8 +28,8 @@ var All = []Installable{
 		base: base{key: "flutter-skills", flag: "--with-flutter-skills", label: "flutter-skills", description: "10 skills officielles flutter/skills (BSD-3) + Tester + OWASP Mobile Security", enabledByDefault: true, removeGlobs: []string{"skills/flutter-*"}, category: "skills",
 			pedagogy: Pedagogy{
 				Why:     "12 skills Flutter : 10 officielles (archi, tests, responsive, routing, i18n, JSON, HTTP) + audit OWASP Mobile.",
-				Unlocks: "Agent fluke : architecture et starter kit Android natif Flutter/Kotlin.",
-				Without: "Fluke génère du code Flutter sans guidage sur l'architecture, les tests ni l'audit sécurité mobile.",
+				Unlocks: "Agent andreide : architecture et starter kit Android natif Flutter/Kotlin.",
+				Without: "Andreide génère du code Flutter sans guidage sur l'architecture, les tests ni l'audit sécurité mobile.",
 			}},
 
 		communitySubdir: "flutter",
@@ -274,7 +274,7 @@ var All = []Installable{
 		base: base{key: "cwb-app-icon", flag: "--with-cwb-app-icon", label: "cwb-app-icon", description: "AppIcon natif iOS/macOS via SnapAI (~$0.04, requiert clé OpenAI)", removeGlobs: []string{"skills/cwb-app-icon"}, category: "skills-opt",
 			pedagogy: Pedagogy{
 				Why:     "Génère une icône d'app native (iOS, macOS, watchOS) par IA via SnapAI, dont le format Liquid Glass iOS 26.",
-				Unlocks: "Skill /cwb-app-icon pour les projets Swift natifs (steve, 27).",
+				Unlocks: "Skill /cwb-app-icon pour les projets Swift natifs (isaac, 27).",
 				Without: "Création manuelle de l'AppIcon.appiconset, taille par taille.",
 			}},
 		communitySubdir: "cwb-app-icon",
@@ -740,7 +740,7 @@ var All = []Installable{
 		base: base{key: "mobile-clis", flag: "--with-mobile-clis", label: "mobile-clis", description: "xcrun · bundler · fastlane · expo · eas-cli", category: "clis",
 			pedagogy: Pedagogy{
 				Why:     "Bundle de CLI mobile : xcrun, bundler, fastlane, expo, eas-cli.",
-				Unlocks: "Build, signature et publication d'apps mobiles pour steve (27) et fluke (48).",
+				Unlocks: "Build, signature et publication d'apps mobiles pour isaac (27) et andreide (48).",
 				Without: "Les builds et publications mobiles se font sans automatisation outillée.",
 			}},
 		categories: []string{"mobile"},

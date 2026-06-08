@@ -287,13 +287,13 @@ author: strange
 ### US-052 — Generer un starter kit mobile
 
 **En tant que** developpeur avec un projet web existant,
-**je veux** lancer `happy` puis `steve` ou `fluke`,
+**je veux** lancer `happy` puis `isaac` ou `andreide`,
 **afin d'** obtenir un starter kit mobile natif (iOS ou Android) connecte a mon API.
 
 **Criteres d'acceptation :**
 - Happy audite le projet web et genere `docs/api/` (OpenAPI 3.1)
-- Steve genere un starter kit SwiftUI compilable dans `docs/apple-starter-kit/`
-- Fluke genere un starter kit Kotlin/Compose ou Flutter dans `docs/android-starter-kit/`
+- Isaac genere un starter kit SwiftUI compilable dans `docs/apple-starter-kit/`
+- Andreide genere un starter kit Kotlin/Compose ou Flutter dans `docs/android-starter-kit/`
 
 ---
 

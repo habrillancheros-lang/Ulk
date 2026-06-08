@@ -122,9 +122,9 @@ bruce → diagnostic projet
   → Suggère agents frontend si détecte Next.js/Nuxt + shadcn
 ```
 
-### Avec steve (27)
+### Avec isaac (27)
 ```
-steve → audit web projet
+isaac → audit web projet
   → Utilise frontend-qa pour inventaire composants
   → Map vers composants SwiftUI
 ```

@@ -69,7 +69,7 @@ Décisions architecturales documentées : pourquoi chaque choix structurant a é
 
 **Décision :** 8 agents définis dans `.claude/agents/` avec `memory: local`. Mémoire stockée dans `~/.claude/agent-memory-local/<nom>/`. L'installeur les copie (pas symlink) dans `~/.claude/agents/`.
 
-**Agents concernés :** bruce, godspeed, gandalf, task-runner, 2b3, steve, fluke, tony.
+**Agents concernés :** bruce, godspeed, gandalf, task-runner, 2b3, isaac, andreide, tony.
 
 **Conséquences :** Ces agents conservent leur état entre sessions. Les autres agents (commandes) sont stateless par design.
 

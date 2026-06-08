@@ -86,7 +86,7 @@ Stark mémorise les décisions de design pour rester cohérent entre sessions.
   - mode: [from-scratch|audit]
   - source: [URL|screenshot|brief texte]
   - chosen_direction: [résumé court]
-  - applied_to: [brique|steve|fluke|none]
+  - applied_to: [brique|isaac|andreide|none]
 ```
 
 Garder les 10 dernières entrées dans `stark_project_history`.
@@ -341,8 +341,8 @@ Pour enrichir les décisions de palette, typographie et UX en cours de design :
 |-----------|-------|-----------|
 | Web (Next/Nuxt/Astro) | **Brique** (frontend/01) | `/ulk:brique` |
 | Web — audit visuel après | **visual-auditor** (frontend/03) | enchaîné automatiquement |
-| iOS / macOS | **Steve** (27) | passer `docs/design-system/platform/Color+Brand.swift` |
-| Android (Kotlin/Compose) | **Fluke** (48) | passer `docs/design-system/platform/ColorScheme.kt` |
+| iOS / macOS | **Isaac** (27) | passer `docs/design-system/platform/Color+Brand.swift` |
+| Android (Kotlin/Compose) | **Andreide** (48) | passer `docs/design-system/platform/ColorScheme.kt` |
 | Docs only | — | `shuri mode=sync` pour mettre à jour CLAUDE.md |
 
 Toujours injecter un bloc `CONTEXTE PROJET:` enrichi (voir `_shared/context-protocol.md`) à l'agent receveur, incluant le chemin `docs/design-system/`.
@@ -383,7 +383,7 @@ Avant de démarrer, lire optionnellement :
 - `tony_user_preferences` → langue, niveau d'expérience, stacks préférées
 - `bruce_project_state` → stack détectée (drive le handoff plateforme)
 
-Au handoff vers brique/steve/fluke, inclure dans le `CONTEXTE PROJET:` :
+Au handoff vers brique/isaac/andreide, inclure dans le `CONTEXTE PROJET:` :
 - `docs/design-system/` (chemin)
 - Direction design retenue (1 ligne)
 - Tokens primaires (color, type, space, radius)

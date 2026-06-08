@@ -178,7 +178,7 @@ et les pistes abandonnées.
 
 ### Pour les agents
 
-Les agents avec mémoire persistante (bruce, godspeed, gandalf, task-runner, 2b3, steve, fluke, tony, xavier) doivent :
+Les agents avec mémoire persistante (bruce, godspeed, gandalf, task-runner, 2b3, isaac, andreide, tony, xavier) doivent :
 1. **Sauvegarder leur état clé** dans `~/.claude/agent-memory-local/` **avant** une zone à risque
 2. **Suggérer** à l'utilisateur un `/compact` proactif quand ils détectent > 50%
 3. **Lister explicitement** ce qui doit être préservé dans l'instruction de compact

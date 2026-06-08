@@ -106,7 +106,7 @@ Agents themselves are dependency-free Markdown files. `install.sh` (Go CLI wrapp
 
 **Layer 3 — Working agents**: documentation (Shuri, Strange, Friday), execution (Task Runner, Robocop), quality (Sargeras, ED-209, Perf Auditor, A11y Auditor).
 
-**Layer 4 — Specialists**: frontend (8 agents), mobile (Steve, Fluke, Happy), deployment (5), tests (2), VPS (16+), integrations (Bifrost, Brigitte for Notion/Linear).
+**Layer 4 — Specialists**: frontend (8 agents), mobile (Isaac, Andreide, Happy), deployment (5), tests (2), VPS (16+), integrations (Bifrost, Brigitte for Notion/Linear).
 
 ### 1.5 Installation
 

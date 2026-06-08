@@ -1,6 +1,6 @@
-# asc-commands — Référence CLI App Store Connect (Steve)
+# asc-commands — Référence CLI App Store Connect (Isaac)
 
-> Commandes `asc` exhaustives pour steve (27).
+> Commandes `asc` exhaustives pour isaac (27).
 > Lire ce fichier quand l'utilisateur demande une opération ASC spécifique.
 
 ---

@@ -108,7 +108,7 @@ Si le prompt contient un bloc `CONTEXTE PROJET:` :
 - Audit sécurité dur : → ED-209 (52)
 - Audit coûts détaillé : → Picsou (26) ou Killbill (56)
 - Design system / UI : → Stark (58)
-- Mobile natif : → Steve (27) / Fluke (48) / Happy (49)
+- Mobile natif : → Isaac (27) / Andreide (48) / Happy (49)
 
 ---
 

@@ -79,7 +79,7 @@ Each agent covers one phase. Bruce auto-routes between them.
 Pipeline phases (keep as-is, update agent count references):
 - DEFINE → Tony, Stark, Mathieu
 - PLAN → Shuri, Decomposer, Routine
-- BUILD → Task Runner, Brique, Steve
+- BUILD → Task Runner, Brique, Isaac
 - VERIFY → Visual, CI Guard, Verify
 - REVIEW → Sargeras, Robocop, ED-209, Frodo
 - SHIP → 2b3, Killbill, Bifrost

@@ -44,7 +44,7 @@ ulk ships 90 specialized agents organized into 12 categories and 7 phases. Each 
 |-------|-------------|---------------|
 | `define` | Project setup, brief, stack decisions | Tony, Shuri, Stark |
 | `plan` | Task decomposition, roadmap | Task Runner, Routine |
-| `build` | Implementation, code generation | Brique, Fluke, Steve |
+| `build` | Implementation, code generation | Brique, Andreide, Isaac |
 | `verify` | Testing, spec conformance | CI Guard, Verify, frontend-qa |
 | `review` | Audits, quality checks | Sargeras, ED-209, Frodo |
 | `ship` | Deploy, commit, release | 2b3, Killbill, deploy-* |
@@ -389,8 +389,8 @@ Model: Opus, effort: xhigh.
 | Agent | Role |
 |-------|------|
 | happy | Mobile project diagnostic and routing |
-| steve (27) | iOS/macOS development (5 Apple platforms: macOS, iOS, iPadOS, watchOS, tvOS) |
-| fluke (48) | Android development (Material 3, Jetpack Compose) |
+| isaac (27) | iOS/macOS development (5 Apple platforms: macOS, iOS, iPadOS, watchOS, tvOS) |
+| andreide (48) | Android development (Material 3, Jetpack Compose) |
 
 ### Sync (2 agents)
 
@@ -448,7 +448,7 @@ ulk enforces a model and effort policy at the frontmatter level. The key rule: d
 
 | Tier | Model | Effort | Agents |
 |------|-------|--------|--------|
-| Heavy orchestrators and deep audits | Opus | xhigh | bruce, blackemperor, lovecraft, tony, mathieu, sargeras, ed209, agathe, frodo, killbill, strange, agamotto, happy, steve, fluke, stark, robocop, rodin, benjamin, frontend-orchestrateur |
+| Heavy orchestrators and deep audits | Opus | xhigh | bruce, blackemperor, lovecraft, tony, mathieu, sargeras, ed209, agathe, frodo, killbill, strange, agamotto, happy, isaac, andreide, stark, robocop, rodin, benjamin, frontend-orchestrateur |
 | Lightweight scanners | Haiku | low | godspeed, gandalf, tools-checker |
 | Everything else | Sonnet | high (default) | 64 agents |
 
@@ -467,7 +467,7 @@ These agents retain state between sessions via `~/.claude/agent-memory-local/<ag
 | Gandalf (34) | Context zone, alerts |
 | Task Runner (04) | Velocity per category |
 | 2b3 (08) | Recurring problems |
-| Steve (27) | Mobile API decisions |
-| Fluke (48) | Android stack, form factors |
+| Isaac (27) | Mobile API decisions |
+| Andreide (48) | Android stack, form factors |
 | Tony (50) | Preferred stacks, project history |
 | Lovecraft (47) | Full vault in docs/_memory/ |

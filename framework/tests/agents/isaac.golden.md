@@ -1,16 +1,17 @@
 ---
-agent: fluke
-path: agents/mobile/48-fluke.md
-description: Régression structurelle de fluke
+agent: isaac
+path: agents/mobile/27-isaac.md
+description: Régression structurelle de isaac
 
-expect_name: fluke
+expect_name: isaac
 expect_type: custom-command
 expect_model: opus
 
 required_sections:
   - "Outils CLI (prioritaire)"
-  - "Flutter Agent Skills (bundlées)"
-  - "Android Design Skill (ehmo/platform-design-skills)"
+  - "Swift Agent Skills (twostraws/swift-agent-skills)"
+  - "Apple HIG Skills (ehmo/platform-design-skills)"
+  - "gstack Skills (garrytan/gstack)"
   - "Personnalité"
   - "Mission"
   - "Phase 0 : Diagnostic"
@@ -24,10 +25,10 @@ forbidden_patterns:
   - "XXX:"
   - "DEBUG_HERE"
 
-min_table_rows: 16
+min_table_rows: 23
 ---
 
-# Justification — fluke
+# Justification — isaac
 
 Auto-généré par `framework/tests/generate-golden-files.cjs`.
 

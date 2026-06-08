@@ -48,7 +48,7 @@ todo-generator → réécrit docs/todo.md entier
 | code-auditor (05) | `## 📊 Audit de code` | 📊 |
 | a11y-auditor (06) | `## ♿ Accessibilité` | ♿ |
 | perf-auditor (07) | `## ⚡ Performance` | ⚡ |
-| steve (27) | `## 📱 API Mobile` | 📱 |
+| isaac (27) | `## 📱 API Mobile` | 📱 |
 | picsou (26) | `## 💰 Estimation des coûts` | 💰 |
 
 ### Détection de section existante

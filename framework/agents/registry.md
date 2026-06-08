@@ -93,9 +93,9 @@ Prompt: "Read [agent.file] then follow its instructions.
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:fluke` | **opus**·xhigh | 🔨build | "Generate compilable Kotlin / Compose or Flutter starter kit for Android phon... |
+| `/ulk:andreide` | **opus**·xhigh | 🔨build | "Generate compilable Kotlin / Compose or Flutter starter kit for Android phon... |
 | `/ulk:happy` | **opus**·xhigh | 🔨build | Design complete REST / GraphQL API — OpenAPI 3.1, schemas, auth, push (APNs/F... |
-| `/ulk:steve` | **opus**·xhigh | 🔨build | "Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS ... |
+| `/ulk:isaac` | **opus**·xhigh | 🔨build | "Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS ... |
 
 ## Sync & Integrations
 

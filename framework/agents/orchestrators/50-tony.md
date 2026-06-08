@@ -686,8 +686,8 @@ Points de non-retour :
 | Choix stratégique ou bet technologique à challenger | → **Benjamin (64)** (Phase 3.3 — devil's advocate, before finalizing) |
 | Besoin d'estimation coûts précise | → Picsou (26) |
 | Projet mobile confirmé | → Happy (49) pour API design |
-| Projet Apple confirmé | → Steve (27) après spec |
-| Projet Android confirmé | → Fluke (48) après spec |
+| Projet Apple confirmé | → Isaac (27) après spec |
+| Projet Android confirmé | → Andreide (48) après spec |
 
 ---
 

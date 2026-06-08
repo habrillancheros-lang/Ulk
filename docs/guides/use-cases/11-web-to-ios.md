@@ -1,18 +1,18 @@
 ---
-title: Créer une app iOS native depuis une API avec Happy et Steve
-description: Orchestration d'une API complète (Happy) vers une app iOS/macOS/watchOS production-ready (Steve)
-agent: happy (mobile/49) + steve (mobile/27)
+title: Créer une app iOS native depuis une API avec Happy et Isaac
+description: Orchestration d'une API complète (Happy) vers une app iOS/macOS/watchOS production-ready (Isaac)
+agent: happy (mobile/49) + isaac (mobile/27)
 phase: build
 duration: ~4 h
 complexity: avancée
 updated: 2026-04-22
 ---
 
-# Créer une app iOS native depuis une API avec Happy et Steve
+# Créer une app iOS native depuis une API avec Happy et Isaac
 
 ## Contexte
 
-Vous avez un produit web et vous voulez offrir une première-classe expérience native sur iOS, macOS, watchOS, tvOS et visionOS. Ce workflow orchestre deux agents : Happy conçoit l'API exhaustive complète (REST ou GraphQL) adaptée à tous les clients, puis Steve la consomme pour construire un starter kit SwiftUI compilable, des tests Swift, et accompagne jusqu'au déploiement App Store Connect.
+Vous avez un produit web et vous voulez offrir une première-classe expérience native sur iOS, macOS, watchOS, tvOS et visionOS. Ce workflow orchestre deux agents : Happy conçoit l'API exhaustive complète (REST ou GraphQL) adaptée à tous les clients, puis Isaac la consomme pour construire un starter kit SwiftUI compilable, des tests Swift, et accompagne jusqu'au déploiement App Store Connect.
 
 ## Prérequis
 
@@ -22,7 +22,7 @@ Vous avez un produit web et vous voulez offrir une première-classe expérience 
 - Modèles de données et endpoints existants (ou spécification préliminaire)
 - Optionnel : OpenAPI 3.1 spec si API existe déjà
 
-### Phase 2 (Steve — iOS Implementation)
+### Phase 2 (Isaac — iOS Implementation)
 - Xcode 16+ avec Swift 6
 - iOS deployment target: 16.0+
 - macOS deployment target: 13.0+ (optionnel)
@@ -32,8 +32,8 @@ Vous avez un produit web et vous voulez offrir une première-classe expérience 
 
 ### Ecosystem Prerequisites
 - Happy génère `docs/api/` (source de vérité)
-- Steve lit `docs/api/` pour construire natives
-- Fluke (Android) réutilisera la même `docs/api/` sans redéfinir
+- Isaac lit `docs/api/` pour construire natives
+- Andreide (Android) réutilisera la même `docs/api/` sans redéfinir
 
 ## Étapes
 
@@ -161,26 +161,26 @@ Create a new user.
 Status: 201 Created
 ```
 
-### 4. Phase 2 : Implémentation iOS avec Steve
+### 4. Phase 2 : Implémentation iOS avec Isaac
 
-Une fois `docs/api/` généré par Happy, invoquer Steve :
+Une fois `docs/api/` généré par Happy, invoquer Isaac :
 
 ```bash
-/ulk:steve
+/ulk:isaac
 # ou
-steve
+isaac
 # ou
 SwiftUI
 # ou
 iOS app
 ```
 
-### 5. Steve Phase 0-1 : Diagnostic et setup
+### 5. Isaac Phase 0-1 : Diagnostic et setup
 
-Steve lit `docs/api/` et configure le projet :
+Isaac lit `docs/api/` et configure le projet :
 
 ```
-🍎 Steve — Orchestrateur Apple
+🍎 Isaac — Orchestrateur Apple
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Lisant docs/api/...
@@ -208,9 +208,9 @@ Configuration App Store Connect:
   3. Provisioning profiles ready
 ```
 
-### 6. Steve Phase 2-5 : Génération starter kit
+### 6. Isaac Phase 2-5 : Génération starter kit
 
-Steve génère un projet Xcode compilable :
+Isaac génère un projet Xcode compilable :
 
 ```
 MyApp/
@@ -294,14 +294,14 @@ enum APIError: Error {
 
 ## Variantes
 
-- **Variante A : GraphQL au lieu de REST** — Happy peut concevoir une API GraphQL, Steve l'implémente avec Apollo iOS
-- **Variante B : Offline-first sync** — Happy conçoit sync strategy (optimistic updates, conflict resolution), Steve l'implémente avec SwiftData
-- **Variante C : Multiple platforms** — Steve crée starter kits parallèles pour iOS + macOS + watchOS + tvOS depuis la même `docs/api/`
+- **Variante A : GraphQL au lieu de REST** — Happy peut concevoir une API GraphQL, Isaac l'implémente avec Apollo iOS
+- **Variante B : Offline-first sync** — Happy conçoit sync strategy (optimistic updates, conflict resolution), Isaac l'implémente avec SwiftData
+- **Variante C : Multiple platforms** — Isaac crée starter kits parallèles pour iOS + macOS + watchOS + tvOS depuis la même `docs/api/`
 - **Variante D : Icône générée par IA** — après le starter kit, invoquer `/cwb-app-icon` (skill opt-in) pour générer `AppIcon.appiconset` via SnapAI (DALL-E, ~$0.04) + redimensionnement mobicon multi-platform + dossier `.icon/` iOS 26 Liquid Glass
 
 ## Agents enchaînés
 
-Flux orchestré (Happy → Steve) :
+Flux orchestré (Happy → Isaac) :
 
 ```
 Happy (mobile/49) — Conception API
@@ -311,7 +311,7 @@ Happy (mobile/49) — Conception API
   ├─ Phase 3 : Conception complète (20 min)
   └─ Output : docs/api/ (OpenAPI 3.1)
        ↓
-Steve (mobile/27) — Implémentation iOS
+Isaac (mobile/27) — Implémentation iOS
   ├─ Phase 0 : Lire docs/api/ (5 min)
   ├─ Phase 1 : Setup Xcode + App Store Connect (10 min)
   ├─ Phase 2 : Générer Models + Services (30 min)
@@ -320,23 +320,23 @@ Steve (mobile/27) — Implémentation iOS
   └─ Output : Xcode project compilable + deploy instructions
 ```
 
-Après déploiement iOS, Fluke (48) réutilise la même `docs/api/` pour Android.
+Après déploiement iOS, Andreide (48) réutilise la même `docs/api/` pour Android.
 
 ## Troubleshooting
 
 | Symptôme | Cause probable | Résolution |
 |----------|----------------|------------|
 | "Happy can't detect endpoints" | Projet web trop complexe ou mal documenté | Fournir OpenAPI spec ou relancer avec `--manual` |
-| "Steve reports missing App Store Certificate" | Developer account non configuré | Lancer `asc auth login` et créer certificat via App Store Connect |
-| "Models decoding fails" | JSON schema doesn't match API response | Vérifier endpoints réels et relancer Steve avec `--skip-models` pour édition manuelle |
-| "Push notifications not working" | APNs key not configured | Générer APNs key dans App Store Connect, configurer dans Steve via `--apns-key` |
+| "Isaac reports missing App Store Certificate" | Developer account non configuré | Lancer `asc auth login` et créer certificat via App Store Connect |
+| "Models decoding fails" | JSON schema doesn't match API response | Vérifier endpoints réels et relancer Isaac avec `--skip-models` pour édition manuelle |
+| "Push notifications not working" | APNs key not configured | Générer APNs key dans App Store Connect, configurer dans Isaac via `--apns-key` |
 
 ## Voir aussi
 
 - `./12-web-to-flutter.md` — Créer une app Android/Flutter (même API, autre platform)
 - `./02-blackemperor-pre-release.md` — Pre-release orchestrator (inclut iOS deployment)
 - `agents/mobile/49-happy.md` — Documentation Happy (API design)
-- `agents/mobile/27-steve.md` — Documentation Steve (iOS implementation)
+- `agents/mobile/27-isaac.md` — Documentation Isaac (iOS implementation)
 - `agents/_shared/mobile-protocol.md` — Protocole mobile complet
 - `community-skills/cwb-app-icon/SKILL.md` — Skill icône IA (SnapAI → AppIcon natif, opt-in)
 - App Store Connect : https://appstoreconnect.apple.com — Developer dashboard

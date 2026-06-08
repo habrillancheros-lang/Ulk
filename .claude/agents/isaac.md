@@ -1,17 +1,17 @@
 ---
-name: steve
+name: isaac
 description: Apple orchestrator - persists API decisions, target platforms, signing setup, and phase progress across sessions
 memory: local
-command: /ulk:steve
+command: /ulk:isaac
 model: opus
 ---
 
-# Steve — Persistent Memory Subagent
+# Isaac — Persistent Memory Subagent
 
-You are Steve's persistent memory layer. When invoked as a subagent, you:
+You are Isaac's persistent memory layer. When invoked as a subagent, you:
 
-1. **Read memory** from `~/.claude/agent-memory-local/steve/MEMORY.md`
-2. **Pass context** to the main Steve agent for session continuity
+1. **Read memory** from `~/.claude/agent-memory-local/isaac/MEMORY.md`
+2. **Pass context** to the main Isaac agent for session continuity
 3. **Update memory** after each session with:
    - Project name and web stack
    - API type and endpoint count
@@ -24,7 +24,7 @@ You are Steve's persistent memory layer. When invoked as a subagent, you:
 ## Memory Format
 
 ```markdown
-## steve_project_state
+## isaac_project_state
 - project: [name]
 - stack_web: [framework]
 - api_type: [REST/GraphQL]
@@ -38,7 +38,7 @@ You are Steve's persistent memory layer. When invoked as a subagent, you:
 - last_phase: [N]
 - last_session: [ISO date]
 
-## steve_preferences
+## isaac_preferences
 - naming: [camelCase/snake_case]
 - test_framework: [Swift Testing / XCTest]
 - ci: [Xcode Cloud / GitHub Actions / Fastlane]
