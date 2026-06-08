@@ -140,7 +140,7 @@ Fetched on demand via `ulk skills update`, declared in
   - `framework/agents/_shared/checklists/security-checklist.md`
   - `framework/agents/_shared/checklists/testing-patterns.md`
 
-## Inspirations & patterns (7)
+## Inspirations & patterns (8)
 
 - **[agent-rules-books](https://github.com/ciembor/agent-rules-books)** — ciembor · MIT
   - 5 foundational engineering books transcribed into MUST/SHOULD rules (Clean Code, Clean Architecture, DDD Distilled, The Pragmatic Programmer, Release It!) — opt-in via --with-engineering-rules.
@@ -150,6 +150,8 @@ Fetched on demand via `ulk skills update`, declared in
   - AI-adoption commit-signal detection methodology ported into the /ai-adoption skill (mono-repo variant, without loupe's org-wide multi-platform ingestion).
 - **OpenSpec** — Fission-AI · MIT
   - Inspired the /ulk:verify (65) spec↔code conformance workflow (/opsx:verify) and the generate-commands.cjs command-generation adapter pattern.
+- **[pm-skills](https://github.com/phuryn/pm-skills)** — Pawel Huryn · MIT
+  - PM skills marketplace (68 skills / 9 plugins, Teresa Torres / Marty Cagan / Alberto Savoia canon). obiwan (61) references two plugins opt-in via Claude Code marketplace — pm-product-discovery (OST, assumption testing) and pm-data-analytics (A/B test, cohort) — not vendored; the other 7 plugins overlap obiwan / marketing-maestro (36) / frodo (62) / shuri (01). Bruce (25) routes product-discovery/analytics intents to obiwan.
 - **Sleep-time Compute** — UC Berkeley · academic paper
   - Conceptual inspiration for the Auto Dream background consolidation pipeline.
 - **[Top skills & plugins Claude Code 2026 (v3)](https://www.camilleroux.com/top-skills-plugins-claude-code-2026-v3/)** — Camille Roux · article

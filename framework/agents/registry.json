@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04",
+  "generated": "2026-06-08",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 98,
@@ -169,7 +169,12 @@
         "creative-director",
         "design-md",
         "cpo-advisor",
-        "outcome-roadmap"
+        "outcome-roadmap",
+        "opportunity-solution-tree",
+        "identify-assumptions",
+        "prioritize-assumptions",
+        "ab-test-analysis",
+        "cohort-analysis"
       ],
       "loads_mcps": [],
       "loads_files": [],

@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-06-04
+date: 2026-06-08
 spec: agents/_shared/discovery-protocol.md
 ---
 

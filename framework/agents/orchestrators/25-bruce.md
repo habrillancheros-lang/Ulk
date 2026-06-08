@@ -856,7 +856,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "audit ui" / "migration shadcn" / "convertir en shadcn" | **Audit UI** | Lancer shadcn-migrator (frontend) — audit + plan migration |
 | "reverse design system" / "agamotto" / "design depuis figma" | **Reverse Design** | Lancer agamotto — extraction design system depuis Figma/Pencil |
 | "design system" / "design language" / "stark" / "marque" | **Design System** | Lancer stark (58) — design system complet via Hue |
-| "stratégie produit" / "audit produit" / "product strategy" / "CPO" / "obiwan" | **Product Strategy** | Lancer obiwan (61) — Chief Product Officer, audit/advise/roadmap produit |
+| "stratégie produit" / "audit produit" / "product strategy" / "CPO" / "obiwan" / "discovery" / "test d'hypothèse" / "A/B test" / "cohorte rétention" | **Product Strategy** | Lancer obiwan (61) — Chief Product Officer, audit/advise/roadmap produit. Enrichi (opt-in) par les plugins `pm-product-discovery` (OST, assumption testing) + `pm-data-analytics` (A/B, cohortes) du marketplace `phuryn/pm-skills` — voir `.claude/rules/install-reference.md` |
 | "ux writing" / "microcopy" / "copy interface" / "messages d'erreur" / "voice and tone" / "audit copy" / "minitel" | **UX Writing** | Lancer minitel (67) — write/audit/voice/localize de la copy d'interface |
 | "record a screencast" / "demo video" / "launch video" / "screencast" / "record this app" / "georges" | **Screencast** | Lancer georges (71) — record/explore/edit de vidéos de démo macOS (skill desktop-recorder + CLI deskagent) |
 | "context check" / "professeur xavier" / "check contexte" / "vérif comptes" | **Context Check** | Lancer xavier (57) — vérification comptes/machine/restrictions |

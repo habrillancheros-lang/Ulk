@@ -113,6 +113,13 @@
       "url": "https://www.camilleroux.com/top-skills-plugins-claude-code-2026-v3/",
       "license": "article",
       "context": "Curated selection of community skills & plugins surfaced by Bruce (25) and added to the ulk install catalog (token-efficient, claude-seo, claude-health, understand-anything, etc.)."
+    },
+    {
+      "name": "pm-skills",
+      "author": "Pawel Huryn",
+      "url": "https://github.com/phuryn/pm-skills",
+      "license": "MIT",
+      "context": "PM skills marketplace (68 skills / 9 plugins, Teresa Torres / Marty Cagan / Alberto Savoia canon). obiwan (61) references two plugins opt-in via Claude Code marketplace — pm-product-discovery (OST, assumption testing) and pm-data-analytics (A/B test, cohort) — not vendored; the other 7 plugins overlap obiwan / marketing-maestro (36) / frodo (62) / shuri (01). Bruce (25) routes product-discovery/analytics intents to obiwan."
     }
   ],
   "site": [
