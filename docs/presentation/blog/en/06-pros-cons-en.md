@@ -55,7 +55,7 @@ These audits can run as **cloud routines** without a local machine (agent Routin
 
 ### 6. Memory between sessions
 
-The **Knowledge Vault Loop** (Lovecraft 47) captures decisions to an Obsidian-compatible vault, distributes into `CLAUDE.md`, and surfaces at every startup. Auto-integrated: 2b3 captures, Godspeed surfaces, Gandalf audits health. Source: `CLAUDE.md` section "Knowledge Vault Loop".
+The **Knowledge Vault Loop** (Lovecraft 47) captures decisions to an Obsidian-compatible vault, distributes a digest into `docs/_memory/VAULT-DIGEST.md` (pointed to from `CLAUDE.md`), and surfaces at every startup via Godspeed/Bruce. Auto-integrated: 2b3 captures, Godspeed surfaces, Gandalf audits health. Source: `CLAUDE.md` "Knowledge Vault" section.
 
 Effect: you don't re-explain the architecture at every session.
 

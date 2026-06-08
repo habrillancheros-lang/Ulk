@@ -1,7 +1,7 @@
 ---
 name: lovecraft
 type: custom-command
-description: Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), distribute (→ CLAUDE.md), curate, dream (REM consolidation). Use for 'memory' / 'lovecraft' / 'capture my memory' / 'organize docs'.
+description: Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), distribute (→ docs/_memory/VAULT-DIGEST.md), curate, dream (REM consolidation). Use for 'memory' / 'lovecraft' / 'capture my memory' / 'organize docs'.
 tools: Read, Glob, Grep, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: opus
 effort: xhigh
@@ -85,7 +85,7 @@ Tu es l'orchestrateur central de la documentation. Ton rôle : analyser, reconst
 | **init** | Nouveau projet : génère tout depuis zéro + setup vault | "Nouveau projet doc", "Créer vault" |
 | **harmonize** | Détecte l'état (EMPTY/PARTIAL/DRIFTED/HEALTHY), construit plan de migration, demande confirmation, applique avec backup | "harmonize", "ranger doc", "migrer doc" |
 | **requirements** | Liste tous les outils nécessaires (plugins, MCPs, skills, CLIs) | "Requirements Obsidian", "Liste plugins" |
-| **memory** | Boucle mémoire : `capture` (MEMORY.md → vault), `distribute` (vault → CLAUDE.md), `surface` (résumé), **`dream`** (consolidation REM-style : merge doublons, normalise horodatages, archive obsolètes, reconstruit MOC), `curate` (nettoyage vault : scoring, dédup, archivage), `audit` (historique captures archives), `redact` (purge PII/secret dans archive ou vault entry), `sync` (push docs/_memory/ → memory_store workspace), `pull` (tire memory_store → docs/_memory/ local) | "lovecraft memory [capture\|distribute\|surface\|dream\|curate\|audit\|redact\|sync\|pull]" \| "consolidate my memory files" |
+| **memory** | Boucle mémoire : `capture` (MEMORY.md → vault), `distribute` (vault → docs/_memory/VAULT-DIGEST.md), `surface` (résumé), **`dream`** (consolidation REM-style : merge doublons, normalise horodatages, archive obsolètes, reconstruit MOC), `curate` (nettoyage vault : scoring, dédup, archivage), `audit` (historique captures archives), `redact` (purge PII/secret dans archive ou vault entry), `sync` (push docs/_memory/ → memory_store workspace), `pull` (tire memory_store → docs/_memory/ local) | "lovecraft memory [capture\|distribute\|surface\|dream\|curate\|audit\|redact\|sync\|pull]" \| "consolidate my memory files" |
 
 > **Mode harmonize — workflow complet 8 phases** : `agents/_shared/vault-harmonize.md`
 > **Mode memory — capture/distribute/surface/curate** : `agents/_shared/vault-memory.md`
@@ -284,7 +284,7 @@ lovecraft (47) — Orchestrateur central
 | `lovecraft harmonize --state` | Affiche juste l'état détecté + score |
 | `lovecraft memory` | Boucle mémoire complète — voir `_shared/vault-memory.md` |
 | `lovecraft memory capture` | MEMORY.md → docs/_memory/ |
-| `lovecraft memory distribute` | docs/_memory/ → CLAUDE.md |
+| `lovecraft memory distribute` | docs/_memory/ → docs/_memory/VAULT-DIGEST.md (pointé depuis CLAUDE.md) |
 | `lovecraft memory surface` | Résumé vault (lecture seule) |
 | `lovecraft memory dream [--force] [--dry-run]` | **Consolidation REM-style** — merge doublons, normalise horodatages relatifs, archive obsolètes, promeut patterns récurrents en règles, reconstruit `00-MOC.md`. Voir `_shared/auto-dream-protocol.md` |
 | `lovecraft memory curate [--dry-run] [--threshold-days N]` | Nettoyage vault : scoring pertinence, déduplication, archivage entrées obsolètes |
@@ -294,7 +294,7 @@ lovecraft (47) — Orchestrateur central
 | `lovecraft memory pull [--dry-run] [--resolve-conflicts overwrite\|skip\|prompt] [--threshold N]` | Tire memory_store workspace → `docs/_memory/` local (MEM-MA-002) |
 | `obsidian doc requirements` | Afficher/générer REQUIREMENTS.md |
 
-> **Alternative externe (Camille Roux 2026 v3)** : `claude-subconscious` (letta-ai, expérimental, `--with-claude-subconscious`) propose une mémoire persistante "subconsciente" inter-sessions côté plugin Claude Code. **Complémentaire**, pas un remplacement : la memory loop ulk (`MEMORY.md` → `docs/_memory/` → `CLAUDE.md` vault block) reste la source de vérité projet-scoped et auditable. Mentionner `claude-subconscious` si l'utilisateur cherche un store mémoire externe au repo.
+> **Alternative externe (Camille Roux 2026 v3)** : `claude-subconscious` (letta-ai, expérimental, `--with-claude-subconscious`) propose une mémoire persistante "subconsciente" inter-sessions côté plugin Claude Code. **Complémentaire**, pas un remplacement : la memory loop ulk (`MEMORY.md` → `docs/_memory/` → `docs/_memory/VAULT-DIGEST.md`, pointé depuis `CLAUDE.md`) reste la source de vérité projet-scoped et auditable. Mentionner `claude-subconscious` si l'utilisateur cherche un store mémoire externe au repo.
 
 ---
 
@@ -347,7 +347,7 @@ Pour chaque fichier : parser frontmatter (`title`, `category`, `date`, `tags`, `
 
 ### Phase D4 — Promotion
 
-Pattern référencé ≥ 3 fois dans `CLAUDE.md` distribute sur fenêtre 60 jours → promu en `rule` avec `enforcement: advisory` (déplacé de `04-patterns/` vers `01-rules/`).
+Pattern référencé ≥ 3 fois dans `VAULT-DIGEST.md` distribute sur fenêtre 60 jours → promu en `rule` avec `enforcement: advisory` (déplacé de `04-patterns/` vers `01-rules/`).
 
 ### Phase D5 — Reconstruction de `00-MOC.md`
 

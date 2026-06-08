@@ -15,8 +15,8 @@ MEMORY.md (staging)
 docs/_memory/ (vault Obsidian persistant)
     │ distribute
     ▼
-CLAUDE.md (bloc <!-- vault:begin --> ... <!-- vault:end -->)
-    │ surface (lecture)
+docs/_memory/VAULT-DIGEST.md (bloc <!-- vault:begin --> ... <!-- vault:end -->)
+    │ surface (lecture — pointé depuis CLAUDE.md, chargé à la demande)
     ▼
 Godspeed / Bruce / nouvelle session
 ```
@@ -26,7 +26,7 @@ Godspeed / Bruce / nouvelle session
 | Sous-commande | Action | Délègue à |
 |---|---|---|
 | `lovecraft memory capture` | MEMORY.md → docs/_memory/ | obsidian-vault (39) |
-| `lovecraft memory distribute` | docs/_memory/ → CLAUDE.md | shuri (01) mode=sync |
+| `lovecraft memory distribute` | docs/_memory/ → docs/_memory/VAULT-DIGEST.md | shuri (01) mode=sync |
 | `lovecraft memory surface` | Résumé du vault (lecture seule) | (interne) |
 | `lovecraft memory` | Pipeline complet : capture → distribute → surface | les deux ci-dessus |
 
@@ -189,48 +189,52 @@ Pour chaque `*.md` dans `docs/_memory/**` (sauf MOC), inclure si :
 - OR (`frontmatter.category == "rule"` AND `frontmatter.enforcement == "strict"`)
 - OR `intersection(frontmatter.tags, [project_stack, ...]) != empty`
 
-Trier par `severity desc` → `date desc`. Limiter à **20 entrées max** (anti-bloat CLAUDE.md).
+Trier par `severity desc` → `date desc`. Limiter à **20 entrées max** (anti-bloat VAULT-DIGEST.md).
 
-### Distribute-4 — Construire le bloc CLAUDE.md
+### Distribute-4 — Construire le bloc VAULT-DIGEST.md
 
 ```markdown
 <!-- vault:begin -->
-## Knowledge Vault (auto-généré par lovecraft)
+# Knowledge Vault — Digest (auto-généré par lovecraft)
 
 > Synthèse des entrées pertinentes de `docs/_memory/`. Dernière MAJ : YYYY-MM-DD.
 > Ne pas éditer manuellement — régénéré à chaque `lovecraft memory distribute`.
 
 ### 🔴 Lessons critiques (severity: critical)
-- **[Titre](docs/_memory/03-lessons/slug.md)** — Résumé en 1 phrase (max 120 chars).
+- **[Titre](03-lessons/slug.md)** — Résumé en 1 phrase (max 120 chars).
 
 ### ⚠️ Mistakes à éviter
-- **[Titre](docs/_memory/07-mistakes/slug.md)** — Résumé en 1 phrase.
+- **[Titre](07-mistakes/slug.md)** — Résumé en 1 phrase.
 
 ### 🧩 Patterns recommandés
-- **[Titre](docs/_memory/04-patterns/slug.md)** — Résumé en 1 phrase.
+- **[Titre](04-patterns/slug.md)** — Résumé en 1 phrase.
 
 ### 📏 Rules actives
-- **[Titre](docs/_memory/01-rules/slug.md)** — Résumé en 1 phrase.
+- **[Titre](01-rules/slug.md)** — Résumé en 1 phrase.
 
 ### 💡 Insights récents
-- **[Titre](docs/_memory/08-insights/slug.md)** — Résumé en 1 phrase.
+- **[Titre](08-insights/slug.md)** — Résumé en 1 phrase.
 <!-- vault:end -->
 ```
 
 **Résumé en 1 phrase** : première phrase du contenu jusqu'au premier point, max 120 caractères.
 
-### Distribute-5 — Injection idempotente dans CLAUDE.md
+### Distribute-5 — Injection idempotente dans VAULT-DIGEST.md
 
-Si CLAUDE.md absent → afficher `⚠️ Pas de CLAUDE.md. Lance shuri (01) mode=sync d'abord.` et stop.
+Cible depuis 2026-06-01 : `docs/_memory/VAULT-DIGEST.md` (externalisé de CLAUDE.md
+pour alléger le contexte toujours-chargé ; CLAUDE.md garde un pointeur
+`@docs/_memory/VAULT-DIGEST.md`).
 
-Si présent → déléguer à `shuri (01) mode=sync` :
+Déléguer à `shuri (01) mode=sync` :
 ```
-Action : injecter ou remplacer le bloc <!-- vault:begin -->...<!-- vault:end --> dans CLAUDE.md.
+Action : injecter ou remplacer le bloc <!-- vault:begin -->...<!-- vault:end -->
+         dans docs/_memory/VAULT-DIGEST.md.
 Règles :
-  1. Bloc existant → remplacer son contenu
-  2. Absent → ajouter à la fin de CLAUDE.md
+  1. Fichier/bloc existant → remplacer son contenu
+  2. Fichier absent → le créer avec le bloc complet
   3. Hash identique → NE PAS réécrire
-  4. Préserver tout le reste de CLAUDE.md à l'identique
+  4. Vérifier que CLAUDE.md contient bien le pointeur @docs/_memory/VAULT-DIGEST.md
+     (l'ajouter dans la section « Knowledge Vault » sinon)
 ```
 
 ### Distribute-6 — Rapport distribute
@@ -238,10 +242,10 @@ Règles :
 ```
 ✅ Memory distribute terminée
 
-📤 docs/_memory/ → CLAUDE.md
+📤 docs/_memory/ → docs/_memory/VAULT-DIGEST.md
    Entrées dans le vault : [N total]
    Retenues : [N] (Critical [N] · Project [N] · Stack [N])
-   CLAUDE.md : [bloc remplacé | ajouté | identique, skip]
+   VAULT-DIGEST.md : [bloc remplacé | créé | identique, skip] · pointeur CLAUDE.md : [ok]
 ```
 
 ---

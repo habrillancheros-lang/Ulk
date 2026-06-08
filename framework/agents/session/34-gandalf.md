@@ -555,7 +555,7 @@ Avant de /clear ou fermer :
 
 ## Phase 5 : Vault Health Check (Knowledge Vault Loop)
 
-> Vérifie la santé de la boucle de mémoire automatique : `MEMORY.md`, `docs/_memory/`, bloc CLAUDE.md.
+> Vérifie la santé de la boucle de mémoire automatique : `MEMORY.md`, `docs/_memory/`, bloc `docs/_memory/VAULT-DIGEST.md` (externalisé de CLAUDE.md depuis 2026-06-01).
 > Phase **non bloquante** — silencieuse si pas de vault et pas de MEMORY.md.
 > Référence : `_shared/memory-protocol.md`
 
@@ -571,8 +571,9 @@ test -d docs/_memory && find docs/_memory -name "*.md" -not -name "00-MOC.md" 2>
 # Dernière modif du vault
 test -d docs/_memory && find docs/_memory -name "*.md" -printf '%T@\n' 2>/dev/null | sort -n | tail -1
 
-# Bloc vault dans CLAUDE.md
-test -f CLAUDE.md && grep -c "<!-- vault:begin -->" CLAUDE.md || echo "0"
+# Bloc vault dans docs/_memory/VAULT-DIGEST.md (externalisé) + pointeur dans CLAUDE.md
+test -f docs/_memory/VAULT-DIGEST.md && grep -c "<!-- vault:begin -->" docs/_memory/VAULT-DIGEST.md || echo "0"
+test -f CLAUDE.md && grep -c "VAULT-DIGEST.md" CLAUDE.md || echo "0"  # pointeur présent ?
 ```
 
 ### 5.2 — Évaluer les alertes
@@ -582,8 +583,8 @@ test -f CLAUDE.md && grep -c "<!-- vault:begin -->" CLAUDE.md || echo "0"
 | `MEMORY.md > 100 lignes` | ⚠️ Warning | "MEMORY.md déborde — capture pendante. Lance `lovecraft memory capture`." |
 | `MEMORY.md > 200 lignes` | 🔴 Alert | "MEMORY.md critique — risque de perte. Capture immédiate requise." |
 | `vault existe ET dernier mtime > 30 jours` | ⚠️ Warning | "Vault potentiellement obsolète — aucune capture depuis 30+ jours." |
-| `vault existe ET pas de bloc CLAUDE.md` | ⚠️ Warning | "Vault présent mais distribute jamais lancé — CLAUDE.md ne profite pas du vault." |
-| `vault existe ET dernier bloc > 14 jours` | 📝 Info | "Bloc CLAUDE.md vault un peu vieux. Lance `lovecraft memory distribute`." |
+| `vault existe ET pas de VAULT-DIGEST.md (ou pointeur CLAUDE.md manquant)` | ⚠️ Warning | "Vault présent mais distribute jamais lancé — le digest n'existe pas." |
+| `vault existe ET dernier bloc > 14 jours` | 📝 Info | "Digest `VAULT-DIGEST.md` un peu vieux. Lance `lovecraft memory distribute`." |
 | `vault absent ET MEMORY.md > 50 lignes` | ⚠️ Warning | "Learnings accumulés sans vault. Lance `lovecraft memory` pour initialiser." |
 | Tout OK | ✅ | "Vault sain." |
 
@@ -596,7 +597,7 @@ Inclure dans le rapport gandalf :
 
   MEMORY.md     : [N lignes / absent]
   Vault         : [N entrées / absent]
-  CLAUDE.md     : [bloc présent (date) / bloc absent / N/A (pas de CLAUDE.md)]
+  VAULT-DIGEST  : [bloc présent (date) / absent] · pointeur CLAUDE.md : [ok / manquant]
   Dernière capture : [date relative / jamais]
 
   Status : [✅ sain | ⚠️ attention | 🔴 action requise]
