@@ -1,33 +1,61 @@
 #!/usr/bin/env bash
-# Pre-commit hook: shellcheck on staged .sh files
+# Pre-commit hook ulk — checks locaux (stratégie "Full local", pas de CI GitHub).
 # Install: cp .hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 # (./install.sh installs this automatically)
+#
+# Couvre :
+#   1. shellcheck sur les .sh stagés
+#   2. golden tests des agents pivots (node --test) si une définition d'agent
+#      ou une fixture golden est stagée — attrape les dérives de fixture
+#      (ex: agent réécrit sans MAJ de son .golden.md) avant qu'elles n'atteignent
+#      une release.
 
 set -euo pipefail
 
-STAGED_SH=$(git diff --cached --name-only --diff-filter=ACMR | grep '\.sh$' || true)
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR || true)
 
-[ -z "$STAGED_SH" ] && exit 0
+# ── 1. shellcheck sur les scripts shell stagés ────────────────────────────────
+STAGED_SH=$(echo "$STAGED" | grep '\.sh$' || true)
 
-if ! command -v shellcheck >/dev/null 2>&1; then
-  echo "⚠️  shellcheck non installé — vérification ignorée."
-  echo "   Installe-le : brew install shellcheck"
-  exit 0
-fi
-
-echo "🔍 shellcheck — vérification des scripts stagés..."
-FAILED=0
-while IFS= read -r file; do
-  if ! shellcheck --severity=warning "$file"; then
-    FAILED=1
+if [ -n "$STAGED_SH" ]; then
+  if command -v shellcheck >/dev/null 2>&1; then
+    echo "🔍 shellcheck — vérification des scripts stagés..."
+    FAILED=0
+    while IFS= read -r file; do
+      [ -z "$file" ] && continue
+      if ! shellcheck --severity=warning "$file"; then
+        FAILED=1
+      fi
+    done <<< "$STAGED_SH"
+    if [ "$FAILED" -ne 0 ]; then
+      echo ""
+      echo "❌ shellcheck a détecté des erreurs. Corrige-les avant de commiter."
+      echo "   Pour ignorer une règle ponctuellement : # shellcheck disable=SC2034"
+      exit 1
+    fi
+    echo "✅ shellcheck OK"
+  else
+    echo "⚠️  shellcheck non installé — vérification ignorée (brew install shellcheck)"
   fi
-done <<< "$STAGED_SH"
-
-if [ "$FAILED" -ne 0 ]; then
-  echo ""
-  echo "❌ shellcheck a détecté des erreurs. Corrige-les avant de commiter."
-  echo "   Pour ignorer une règle ponctuellement : # shellcheck disable=SC2034"
-  exit 1
 fi
 
-echo "✅ shellcheck OK"
+# ── 2. golden tests si agents / fixtures stagés ───────────────────────────────
+STAGED_AGENTS=$(echo "$STAGED" | grep -E '^framework/agents/.*\.md$|^framework/tests/agents/.*\.golden\.md$' || true)
+
+if [ -n "$STAGED_AGENTS" ]; then
+  if command -v node >/dev/null 2>&1; then
+    echo "🔍 golden agents — régression structurelle des agents pivots..."
+    if ! node --test framework/tests/agents-golden.test.mjs >/tmp/ulk-golden-precommit.log 2>&1; then
+      echo ""
+      echo "❌ golden tests en échec — une définition d'agent diverge de sa fixture."
+      grep -E '✖|section manquante|AssertionError' /tmp/ulk-golden-precommit.log | head -20 || tail -20 /tmp/ulk-golden-precommit.log
+      echo ""
+      echo "   Mets à jour la fixture framework/tests/agents/<agent>.golden.md"
+      echo "   ou corrige l'agent. Détail complet : /tmp/ulk-golden-precommit.log"
+      exit 1
+    fi
+    echo "✅ golden agents OK"
+  else
+    echo "⚠️  node non installé — golden tests ignorés (commit autorisé)"
+  fi
+fi
