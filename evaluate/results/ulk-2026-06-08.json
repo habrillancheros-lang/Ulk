@@ -1,0 +1,163 @@
+{
+  "date": "2026-06-08",
+  "measurements": [
+    {
+      "id": "T1",
+      "label": "Découverte catalogue — registry",
+      "description": "Lire les 107 fichiers .md agents vs charger registry.json pour découvrir le catalogue",
+      "baseline": {
+        "label": "107 fichiers .md agents",
+        "tokens": 374575,
+        "chars": 1498300
+      },
+      "optimized": {
+        "label": "registry.json (index structuré)",
+        "tokens": 26462,
+        "chars": 105845
+      },
+      "savings_pct": 93,
+      "ratio": 0.07,
+      "claimed": null,
+      "note": "registry.json est généré par generate-registry.cjs — index de 98 agents sans le contenu prose",
+      "honest_note": "registry.json inclut tous les champs frontmatter — il est dense mais navigable par un agent ; le gain est réel seulement si la tâche est de découvrir (pas de lire le corps)"
+    },
+    {
+      "id": "T2",
+      "label": "Navigation fichier TS — symbols",
+      "description": "Lire un fichier entier vs utiliser l'index de symboles pour trouver une fonction",
+      "baseline": {
+        "label": "lecture fichier complet",
+        "tokens": 5475
+      },
+      "optimized": {
+        "label": "index symboles (regex)",
+        "tokens": 487
+      },
+      "savings_pct": 91,
+      "ratio": 0.09,
+      "claimed": "40-74%",
+      "files": [
+        {
+          "file": "framework/packages/core/src/parsers/todo-parser.ts",
+          "lines": 266,
+          "full_tokens": 1661,
+          "symbol_tokens": 143,
+          "symbol_count": 12,
+          "savings_pct": 91
+        },
+        {
+          "file": "framework/packages/core/src/parsers/spec-parser.ts",
+          "lines": 232,
+          "full_tokens": 1380,
+          "symbol_tokens": 168,
+          "symbol_count": 16,
+          "savings_pct": 88
+        },
+        {
+          "file": "framework/packages/core/src/types/index.ts",
+          "lines": 225,
+          "full_tokens": 1310,
+          "symbol_tokens": 142,
+          "symbol_count": 19,
+          "savings_pct": 89
+        },
+        {
+          "file": "framework/packages/core/src/github/client.ts",
+          "lines": 209,
+          "full_tokens": 1124,
+          "symbol_tokens": 34,
+          "symbol_count": 3,
+          "savings_pct": 97
+        }
+      ],
+      "note": "L'index réel (typescript-language-server) est encore plus compact — cette mesure est un minorant",
+      "honest_note": "L'index regex ne contient pas les types inline ni les overloads ; savings réels dépendent de la tâche"
+    },
+    {
+      "id": "T3",
+      "label": "Rapport agent — Caveman mode",
+      "description": "Rapport 2b3 checkpoint verbose vs mode caveman (format télégraphique)",
+      "baseline": {
+        "label": "rapport verbose",
+        "tokens": 1400,
+        "lines": 137
+      },
+      "optimized": {
+        "label": "rapport caveman",
+        "tokens": 156,
+        "lines": 21
+      },
+      "savings_pct": 89,
+      "ratio": 0.11,
+      "claimed": "79%",
+      "note": "Fixture construite à partir d'un vrai checkpoint de session ulk",
+      "honest_note": "Le gain varie selon le type de rapport : 2b3 > sargeras > godspeed ; −79% est le cas optimal"
+    },
+    {
+      "id": "T4",
+      "label": "Commande verbose — RTK",
+      "description": "Gain mesuré sur 46201 commandes réelles (source: rtk gain)",
+      "savings_pct": 7,
+      "ratio": 0.93,
+      "claimed": "60-90% (cas optimal)",
+      "measured_live": true,
+      "top_commands": [
+        {
+          "cmd": "rtk grep",
+          "count": "5674",
+          "avg_pct": 15.1
+        },
+        {
+          "cmd": "rtk read",
+          "count": "4654",
+          "avg_pct": 20.9
+        },
+        {
+          "cmd": "rtk:toml ps aux",
+          "count": "42",
+          "avg_pct": 97.8
+        },
+        {
+          "cmd": "rtk git diff HEAD -U0",
+          "count": "127",
+          "avg_pct": 15.5
+        },
+        {
+          "cmd": "rtk git commit",
+          "count": "256",
+          "avg_pct": 92
+        }
+      ],
+      "note": "Gain global 6.8% — quasi nul sur git log/status, >90% sur go test -v, grep -r, curl",
+      "honest_note": "Le gain global (~7%) est bas car RTK couvre aussi les commandes déjà courtes. Sur les commandes réellement verbeuses : 60-99%."
+    },
+    {
+      "id": "T5",
+      "label": "Session lock — cache hits (théorique)",
+      "description": "Coût tokens estimé avec vs sans session lock, sur ~50K tokens input/tour",
+      "baseline": {
+        "label": "sans session lock (cache write)",
+        "tokens": 50000,
+        "cost_usd": 0.1819
+      },
+      "optimized": {
+        "label": "avec session lock (cache hit)",
+        "tokens": 50000,
+        "cost_usd": 0.0353
+      },
+      "savings_pct": 81,
+      "ratio": 0.19,
+      "claimed": "~92% coût input (cache hit = 0.10×)",
+      "measured_live": false,
+      "note": "Non mesurable sans appel API — valeurs de référence Anthropic pricing 2026-06",
+      "honest_note": "Le gain réel dépend du ratio tours/session et du taux de hit effectif. Cache TTL = 5 min.",
+      "assumptions": {
+        "session_tokens": 50000,
+        "cache_fraction": 0.85,
+        "input_price_per_mtok": 3,
+        "cache_write_multiplier": 1.25,
+        "cache_hit_multiplier": 0.1
+      }
+    }
+  ]
+}

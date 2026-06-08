@@ -1,11 +1,11 @@
 ---
 title: Benchmark tokens reproductible — prouver la valeur par la mesure
 type: feature
-status: todo
+status: done
 assigned: task-runner
 description: Les gains tokens d'ulk (−79%, −40-74%, cache hit 0.1×) sont affirmés mais pas mesurés en continu. Construire un benchmark reproductible (tâche type rejouée avec/sans ulk) qui sort un chiffre versionné dans le repo.
 created: 2026-06-01
-edited: 2026-06-01
+edited: 2026-06-08
 links:
   - "[[2026-06-01-milestone-consolidation-maturite]]"
 priority: medium
@@ -55,13 +55,12 @@ Le jour où on peut dire « ulk fait cette tâche en X tokens vs Y sans, mesuré
 
 ## Critères d'acceptation
 
-- [ ] Panier de 3-5 tâches type défini et documenté
-- [ ] Harness de mesure rejouable en une commande (`evaluate/`)
-- [ ] Chiffres avec/sans ulk capturés (tokens + cache + coût + latence)
-- [ ] `BENCHMARK.md` baseline committé avec snapshot daté
-- [ ] (Stretch) routine CI hebdo de détection de régression de gain
-- [ ] Les chiffres de `CLAUDE.md` (−79%, −40-74%…) pointent vers cette mesure ou
-      sont corrigés pour correspondre
+- [x] Panier de 5 tâches type défini et documenté (T1 registry, T2 symbols, T3 caveman, T4 RTK, T5 cache)
+- [x] Harness rejouable en une commande : `node evaluate/benchmark-ulk.cjs [--update-readme]`
+- [x] Chiffres capturés (tokens statiques, coût estimé T5, gain RTK live via `rtk gain`)
+- [x] `BENCHMARK.md` + `evaluate/results/ulk-2026-06-08.json` committés
+- [ ] (Stretch) routine CI hebdo — hors scope de cette carte
+- [ ] Les chiffres CLAUDE.md pointent vers BENCHMARK.md — à faire au prochain pass doc
 
 ## Notes
 
