@@ -21,8 +21,8 @@ Rule: Always group commits — never create one PR per task/file.
 - **godspeed** — Diagnostic cache (expires on new commit)
 - **task-runner** — Velocity metrics, category adjustments, recurring blockers
 - **2b3** — Recurring issues (lint, console.logs), simplification success rate
-- **steve** — API decisions, target Apple platforms, signing setup, phases
-- **fluke** — Web stack, API source, flutter vs kotlin, Android form factors, phases
+- **isaac** — API decisions, target Apple platforms, signing setup, phases
+- **andreide** — Web stack, API source, flutter vs kotlin, Android form factors, phases
 - **tony** — User stack preferences, avoided tech, experience level, project history
 
 Memory stored in `~/.claude/projects/<project>/memory/` with MEMORY.md index + topic files.

@@ -127,7 +127,7 @@ Agents : `task-runner` (quand il travaille sur ulk lui-même)
 ```yaml
 permissions: full
 ```
-Agents : `bruce`, `blackemperor`, `killbill`, `steve`, `fluke`, `2b3`
+Agents : `bruce`, `blackemperor`, `killbill`, `isaac`, `andreide`, `2b3`
 
 ---
 

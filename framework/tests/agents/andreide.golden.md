@@ -1,17 +1,16 @@
 ---
-agent: steve
-path: agents/mobile/27-steve.md
-description: Régression structurelle de steve
+agent: andreide
+path: agents/mobile/48-andreide.md
+description: Régression structurelle de andreide
 
-expect_name: steve
+expect_name: andreide
 expect_type: custom-command
 expect_model: opus
 
 required_sections:
   - "Outils CLI (prioritaire)"
-  - "Swift Agent Skills (twostraws/swift-agent-skills)"
-  - "Apple HIG Skills (ehmo/platform-design-skills)"
-  - "gstack Skills (garrytan/gstack)"
+  - "Flutter Agent Skills (bundlées)"
+  - "Android Design Skill (ehmo/platform-design-skills)"
   - "Personnalité"
   - "Mission"
   - "Phase 0 : Diagnostic"
@@ -25,10 +24,10 @@ forbidden_patterns:
   - "XXX:"
   - "DEBUG_HERE"
 
-min_table_rows: 23
+min_table_rows: 16
 ---
 
-# Justification — steve
+# Justification — andreide
 
 Auto-généré par `framework/tests/generate-golden-files.cjs`.
 

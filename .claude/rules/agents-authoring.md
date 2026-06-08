@@ -98,7 +98,7 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
 |-------|-------|
 | `define` | Ideation, spec, cadrage (tony, rodin, shuri mode=spec) |
 | `plan` | Décomposition, roadmap (shuri mode=todo, ranma, decomposer) |
-| `build` | Implémentation, génération (task-runner, brique, happy, steve, fluke) |
+| `build` | Implémentation, génération (task-runner, brique, happy, isaac, andreide) |
 | `verify` | Tests, validation visuelle (test-unit, test-e2e, visual-auditor) |
 | `review` | Audits, qualité, diagnostic (sargeras, vision, godspeed, a11y/perf/seo) |
 | `ship` | Déploiement, communication, checkpoint (2b3, deploy-*, brigitte) |
@@ -164,7 +164,7 @@ Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opu
 | **gandalf** | `gandalf_last_check` | Contexte %, alertes, zone, recommandations |
 | **task-runner** | `taskrunner_metrics` | Vélocité, ajustements catégorie, blocages récurrents |
 | **2b3** | `checkpoint_patterns` | Issues récurrentes, taux succès simplification |
-| **steve** | `steve_project_state` | Décisions API, plateformes cibles, signing, phases |
+| **isaac** | `isaac_project_state` | Décisions API, plateformes cibles, signing, phases |
 | **alex** | `alex_user_preferences` + `alex_project_history` | Préférences musitech, sources fiables, historique projets conseillés |
 | **tony** | `tony_user_preferences` + `tony_project_history` | Stacks préférées, tech évitées, niveau d'expérience, historique projets conseillés |
 | **agathe** | `agathe_user_aesthetic` + `agathe_project_history` | Goût DA, état design system, historique projets |

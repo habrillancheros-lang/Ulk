@@ -27,7 +27,7 @@ framework/agents/
   session/      # Session (godspeed, 2b3, robocop…)
   sync/         # Synchronisation (brigitte, bifrost…)
   frontend/     # Frontend (brique, stark…)
-  mobile/       # Mobile (steve, fluke…)
+  mobile/       # Mobile (isaac, andreide…)
   deploy/       # Déploiement
   test/         # Tests
   analyze/      # Analyse de stack

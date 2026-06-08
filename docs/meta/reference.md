@@ -79,10 +79,10 @@ Agents qui génèrent et maintiennent la documentation.
 | Agent | Modèle | Invocation | Mission |
 |-------|--------|-----------|---------|
 | happy | opus | `/ulk:happy` | Architecte API : audit web → OpenAPI 3.1 → docs/api/ |
-| steve | opus | `/ulk:steve` | Orchestrateur Apple : docs/api/ → SwiftUI starter kit |
-| fluke | opus | `/ulk:fluke` | Orchestrateur Android : docs/api/ → Kotlin/Flutter starter kit |
+| isaac | opus | `/ulk:isaac` | Orchestrateur Apple : docs/api/ → SwiftUI starter kit |
+| andreide | opus | `/ulk:andreide` | Orchestrateur Android : docs/api/ → Kotlin/Flutter starter kit |
 
-Workflow mobile : `happy` → `steve` et/ou `fluke` → `task-runner`
+Workflow mobile : `happy` → `isaac` et/ou `andreide` → `task-runner`
 
 ## Sync & Intégrations
 

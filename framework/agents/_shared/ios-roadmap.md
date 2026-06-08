@@ -1,6 +1,6 @@
 # iOS Roadmap — Template P0-P3
 
-> Ce fichier contient le template de roadmap d'implémentation iOS pour les projets générés par Steve (27).
+> Ce fichier contient le template de roadmap d'implémentation iOS pour les projets générés par Isaac (27).
 > Utilisé pour générer `docs/apple-roadmap-YYYYMMDD.md`.
 
 ---
@@ -30,7 +30,7 @@
 ### #SWIFT-011 - [Feature] Détail [S]
 ### #SWIFT-012 - [Feature] Création / Édition [M]
 
-> Les tâches P1 sont générées dynamiquement depuis `docs/api/` par Steve.
+> Les tâches P1 sont générées dynamiquement depuis `docs/api/` par Isaac.
 > Chaque endpoint CRUD dans docs/api/ → une tâche #SWIFT-01X.
 
 ---
@@ -49,7 +49,7 @@
 
 ---
 
-## P3 - Déploiement (optionnel, Phase 5 Steve)
+## P3 - Déploiement (optionnel, Phase 5 Isaac)
 
 ### #SWIFT-030 - TestFlight beta [S]
 ### #SWIFT-031 - App Store submission [M]

@@ -104,7 +104,7 @@ Soir  → thor    → PR draft le lendemain matin
 ```
 "API mobile"        → happy (49) → docs/api/
                          ↓              ↓
-                     steve (27)     fluke (48)
+                     isaac (27)     andreide (48)
                   (iOS/SwiftUI)  (Android/Flutter)
 ```
 

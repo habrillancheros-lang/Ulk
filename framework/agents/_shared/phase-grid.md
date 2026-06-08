@@ -54,8 +54,8 @@ phase: build, review           # Multi-phase (max 2-3, séparées par virgule)
 | **task-runner (04)** | Exécute tâches todo.md une par une |
 | **brique (15/01)** | Figma → composants shadcn/ui |
 | **happy (49)** | Conçoit API REST/GraphQL complète |
-| **steve (27)** | Starter kit SwiftUI (iOS/macOS/visionOS) |
-| **fluke (48)** | Starter kit Kotlin/Flutter (Android) |
+| **isaac (27)** | Starter kit SwiftUI (iOS/macOS/visionOS) |
+| **andreide (48)** | Starter kit Kotlin/Flutter (Android) |
 | **pencil-generator (15/06)** | Génère fichiers .pen depuis Next.js |
 | **svg-analyzer (15/05)** | Analyse + génère SVGs via Shad2SVG |
 

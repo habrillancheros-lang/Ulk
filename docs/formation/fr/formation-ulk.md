@@ -106,7 +106,7 @@ Les agents eux-mêmes sont des fichiers Markdown sans dépendance. `install.sh` 
 
 **Couche 3 — Les agents de travail** : documentation (Shuri, Strange, Friday), exécution (Task Runner, Robocop), qualité (Sargeras, ED-209, Perf Auditor, A11y Auditor).
 
-**Couche 4 — Les spécialistes** : frontend (8 agents), mobile (Steve, Fluke, Happy), déploiement (5), tests (2), VPS (16+), intégrations (Bifrost, Brigitte pour Notion/Linear).
+**Couche 4 — Les spécialistes** : frontend (8 agents), mobile (Isaac, Andreide, Happy), déploiement (5), tests (2), VPS (16+), intégrations (Bifrost, Brigitte pour Notion/Linear).
 
 ### 1.5 Installation
 

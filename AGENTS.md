@@ -20,7 +20,7 @@ framework/
 │   ├── docs/        # Shuri, Strange, Agamotto, Friday, Obsidian-Vault, Georges
 │   ├── frontend/    # Brique, Stark, Agathe, Frontend-QA, Visual-Auditor
 │   ├── deploy/      # Vercel, Cloudflare, AWS, Netlify, Fly, Docker
-│   ├── mobile/      # Steve (iOS), Fluke (Android), Happy (API)
+│   ├── mobile/      # Isaac (iOS), Andreide (Android), Happy (API)
 │   ├── analyze/     # Next.js, Astro, Nuxt, SPIP, SwiftUI
 │   ├── routines/    # CI-Guard, Routine
 │   ├── sync/        # Brigitte, Bifrost
@@ -146,8 +146,8 @@ docs/
 
 | Agent | Modèle | Invocation | Rôle |
 |-------|--------|------------|------|
-| **steve** | opus | `ios kit` / `steve` | Starter kit Swift 6 / SwiftUI (iOS/macOS/watchOS/tvOS) + Apple HIG skills ehmo (détection auto Phase 0) |
-| **fluke** | opus | `android kit` / `fluke` | Starter kit Kotlin/Compose ou Flutter Android |
+| **isaac** | opus | `ios kit` / `isaac` | Starter kit Swift 6 / SwiftUI (iOS/macOS/watchOS/tvOS) + Apple HIG skills ehmo (détection auto Phase 0) |
+| **andreide** | opus | `android kit` / `andreide` | Starter kit Kotlin/Compose ou Flutter Android |
 | **happy** | opus | `api design` / `happy` | Design API REST/GraphQL (OpenAPI 3.1) |
 
 ### Analyse de stack
@@ -223,12 +223,12 @@ notesmd-cli               # Vault Obsidian sans app desktop
 
 | Skill | Agents | Rôle |
 |-------|--------|------|
-| `ios/ipados/macos/watchos/tvos-design-guidelines` | steve (27) | Apple HIG par plateforme (détection auto Phase 0) |
-| `android-design-guidelines` | fluke (48) | Material Design 3 / Jetpack Compose |
+| `ios/ipados/macos/watchos/tvos-design-guidelines` | isaac (27) | Apple HIG par plateforme (détection auto Phase 0) |
+| `android-design-guidelines` | andreide (48) | Material Design 3 / Jetpack Compose |
 | `creative-director` | stark (58), agathe (60), mathieu (61) | Direction créative brief → directions visuelles → critique 5D (nexu-io/open-design, 150 design systems) |
 | `design-md` | stark (58), agathe (60), mathieu (61) | Génère design.md structuré depuis brief/URL — pipeline `/hue` → `design-md` (nexu-io/open-design) |
 | `ux-writing` | minitel (67) | UX writing / microcopy standards |
-| `gstack` | steve (27) | Browser headless QA + équipe virtuelle 23 spécialistes (garrytan/gstack, MIT, 103k★) |
+| `gstack` | isaac (27) | Browser headless QA + équipe virtuelle 23 spécialistes (garrytan/gstack, MIT, 103k★) |
 
 ## Multi-LLM — Ce fichier est partagé entre Codex et Mistral Vibe
 

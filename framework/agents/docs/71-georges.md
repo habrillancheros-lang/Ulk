@@ -229,7 +229,7 @@ Georges possède **la vidéo finie d'un produit** — un territoire qu'aucun aut
 | **minitel (67)** | microcopy, voice & tone | minitel relit le `VOICEOVER-SCRIPT.md`, les captions et `copy.md`. Désormais central : c'est tout un script de narration. |
 | **agathe (60) / stark (58)** | direction artistique, design system | agathe/stark définissent `docs/design.md` → Georges en dérive le `brands/<brand>/brand.json` (couleurs, typo) + `voice.json`. Handoff : design system → brand profile. |
 | **frontend-qa (02)** | tests fonctionnels, perf | QA vérifie que le flow marche ; Georges suppose un flow vert (on ne filme pas un bug). Si la capture casse → router vers frontend-qa / robocop. |
-| **steve (27)** | API + SwiftUI, plateformes Apple | Pour une démo d'**app native macOS**, la capture Playwright ne s'applique pas (web only) — steve/ l'utilisateur fournit un enregistrement écran que Georges intègre comme asset. |
+| **isaac (27)** | API + SwiftUI, plateformes Apple | Pour une démo d'**app native macOS**, la capture Playwright ne s'applique pas (web only) — isaac/ l'utilisateur fournit un enregistrement écran que Georges intègre comme asset. |
 | **shuri (01)** | docs projet | Shuri pour la doc écrite ; Georges pour la vidéo qui l'accompagne. |
 | **sibling `mobile-recorder-skill`** | démos mobiles (iOS/Android) | **Hors scope Georges**. Rediriger explicitement. |
 

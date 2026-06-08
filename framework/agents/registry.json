@@ -1748,12 +1748,12 @@
     },
     {
       "id": 48,
-      "name": "fluke",
-      "file": "agents/mobile/48-fluke.md",
+      "name": "andreide",
+      "file": "agents/mobile/48-andreide.md",
       "category": "mobile",
       "model": "opus",
       "phase": "build",
-      "description": "\"Generate compilable Kotlin / Compose or Flutter starter kit for Android phone / tablet / TV / Wear OS → Google Play. Reads docs/api/. Use for 'Android app' / 'Flutter starter' / 'fluke'. Prerequisite: happy (49).\"",
+      "description": "\"Generate compilable Kotlin / Compose or Flutter starter kit for Android phone / tablet / TV / Wear OS → Google Play. Reads docs/api/. Use for 'Android app' / 'Flutter starter' / 'andreide'. Prerequisite: happy (49).\"",
       "tools": [
         "Task",
         "Read",
@@ -1764,7 +1764,7 @@
         "MultiEdit",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:fluke or \"fluke\" or \"Android\" or \"Flutter\" or \"Kotlin\" or \"Google Play\"",
+      "invocation": "/ulk:andreide or \"andreide\" or \"Android\" or \"Flutter\" or \"Kotlin\" or \"Google Play\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1787,7 +1787,7 @@
       "category": "mobile",
       "model": "opus",
       "phase": "build",
-      "description": "Design complete REST / GraphQL API — OpenAPI 3.1, schemas, auth, push (APNs/FCM), offline sync → docs/api/. Use for 'API design' / 'mobile API' / 'happy'. Required prerequisite for Steve (27) + Fluke (48).",
+      "description": "Design complete REST / GraphQL API — OpenAPI 3.1, schemas, auth, push (APNs/FCM), offline sync → docs/api/. Use for 'API design' / 'mobile API' / 'happy'. Required prerequisite for Isaac (27) + Andreide (48).",
       "tools": [
         "Task",
         "Read",
@@ -1816,8 +1816,8 @@
     },
     {
       "id": 27,
-      "name": "steve",
-      "file": "agents/mobile/27-steve.md",
+      "name": "isaac",
+      "file": "agents/mobile/27-isaac.md",
       "category": "mobile",
       "model": "opus",
       "phase": "build",
@@ -1832,7 +1832,7 @@
         "MultiEdit",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:steve or \"steve\" or \"Apple\" or \"SwiftUI\" or \"iOS\" or \"App Store\"",
+      "invocation": "/ulk:isaac or \"isaac\" or \"Apple\" or \"SwiftUI\" or \"iOS\" or \"App Store\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

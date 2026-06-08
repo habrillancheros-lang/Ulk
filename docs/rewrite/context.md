@@ -33,7 +33,7 @@ ulk/
 │   ├── audit/        # Sargeras (45), Vision (05), A11y (06), Perf (07), SEO (32)
 │   ├── session/      # 2b3 (08), Robocop (11), Gandalf (34), Task-runner (04)
 │   ├── specials/     # Strange (16), Tony (50), Rodin (46), Sensei (38)
-│   ├── mobile/       # Happy (49), Steve (27), Fluke (48)
+│   ├── mobile/       # Happy (49), Isaac (27), Andreide (48)
 │   ├── sync/         # Brigitte (24), Bifrost (21)
 │   ├── analyze/      # Analyseurs stack (Astro, Next, Nuxt, SPIP, SwiftUI)
 │   ├── deploy/       # Vercel, Netlify, Cloudflare, Docker, AWS
@@ -136,7 +136,7 @@ node packages/status-board/src/cli.js  # Dashboard
 
 ## Memoire
 
-8 subagents avec `memory: local` dans `.claude/agents/` : bruce, godspeed, gandalf, task-runner, 2b3, strange, steve, tony. Stockage : `~/.claude/agent-memory-local/<agent>/`.
+8 subagents avec `memory: local` dans `.claude/agents/` : bruce, godspeed, gandalf, task-runner, 2b3, strange, isaac, tony. Stockage : `~/.claude/agent-memory-local/<agent>/`.
 
 Knowledge Vault Loop : MEMORY.md (staging) -> lovecraft capture -> docs/_memory/ (vault Obsidian) -> lovecraft distribute -> CLAUDE.md (bloc vault:begin/end).
 

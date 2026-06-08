@@ -29,7 +29,7 @@ status: active
 | **bifrost** | 21 | sonnet | Pont Notion : import (Notion → local) + export (Markdown → Notion QA). |
 | **brigitte** | 24 | sonnet | Communications + sync Notion/Linear. |
 | **picsou** | 26 | sonnet | Estimation coûts hébergement multi-providers. |
-| **steve** | 27 | opus | Orchestrateur Apple : docs/api/ → SwiftUI starter kit. Mémoire persistante. |
+| **isaac** | 27 | opus | Orchestrateur Apple : docs/api/ → SwiftUI starter kit. Mémoire persistante. |
 | **ranma** | 31 | sonnet | Migration planner (WP→SPIP, Next→Nuxt, etc.). |
 | **seo-auditor** | 32 | sonnet | SEO technique + GEO (citations IA). |
 | **gandalf** | 34 | sonnet | Context guardian. Hygiène session, alertes, règle des 50%. Mémoire persistante. |
@@ -42,8 +42,8 @@ status: active
 | **sargeras** | 45 | opus | Audit omniscient 10 axes, métriques quantitatives, verdict production-ready. |
 | **rodin** | 46 | opus | Interlocuteur socratique anti-chambre d'écho. |
 | **lovecraft** | 47 | opus | Super agent doc Obsidian : orchestre shuri, strange, friday, obsidian-vault. |
-| **fluke** | 48 | opus | Orchestrateur Android : docs/api/ → Kotlin/Compose ou Flutter starter. Mémoire persistante. |
-| **happy** | 49 | opus | Architecte API : audit web → OpenAPI 3.1 → docs/api/. Prérequis steve + fluke. |
+| **andreide** | 48 | opus | Orchestrateur Android : docs/api/ → Kotlin/Compose ou Flutter starter. Mémoire persistante. |
+| **happy** | 49 | opus | Architecte API : audit web → OpenAPI 3.1 → docs/api/. Prérequis isaac + andreide. |
 | **tony** | 50 | opus | Engineer-in-chief : brief → stack + archi + timing. Mémoire préférences techniques. |
 
 ---

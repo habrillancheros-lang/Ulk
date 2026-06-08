@@ -116,7 +116,7 @@ Bruce a une **mémoire persistante** inter-sessions : il se souvient du projet, 
 
 ### Couche 4 — Les spécialistes
 
-Activés selon le contexte : Frontend (8 agents), Stack Analyzers (5), Deploy (5), Tests (2), VPS (16+), Mobile (Happy → Steve + Fluke), Notion/Linear (Bifrost, Brigitte).
+Activés selon le contexte : Frontend (8 agents), Stack Analyzers (5), Deploy (5), Tests (2), VPS (16+), Mobile (Happy → Isaac + Andreide), Notion/Linear (Bifrost, Brigitte).
 
 ---
 
@@ -133,8 +133,8 @@ Activés selon le contexte : Frontend (8 agents), Stack Analyzers (5), Deploy (5
 | Gandalf | Zone de contexte, alertes |
 | Task Runner | Vélocité par catégorie |
 | 2b3 | Problèmes récurrents |
-| Steve | Décisions API mobile |
-| Fluke | Stack Android, form factors |
+| Isaac | Décisions API mobile |
+| Andreide | Stack Android, form factors |
 | Tony | Stacks préférées, historique projets |
 
 **CLI > MCP** — les outils CLI (gh, vercel, neonctl) consomment 0 token. Les MCP sont réservés aux outils sans CLI viable (Figma, Notion, Linear).

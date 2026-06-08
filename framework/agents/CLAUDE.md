@@ -122,8 +122,8 @@ Never hardcode model versions — use aliases `opus` / `sonnet` / `haiku` only.
 | `docs/audits/audit-{a11y,perf,seo,visual,shadcn,marketing,frontend,landing,backoffice}-*.md` | agents d'audit automatisés | any |
 | `docs/reports/{astride,amiral,pre-release,claude-md-audit,audit-summary}-*.md` | reviews ponctuelles + blackemperor | any |
 | `docs/api/` | happy (49) | any |
-| `docs/apple-starter-kit/` | steve (27) | any |
-| `docs/android-starter-kit/` | fluke (48) | any |
+| `docs/apple-starter-kit/` | isaac (27) | any |
+| `docs/android-starter-kit/` | andreide (48) | any |
 | `docs/rewrite/` | strange (16) | any |
 | `docs/design.md` | agathe (60) coordonne · stark (58) génère · agamotto (17) reverse — source de vérité design |
 | `docs/design-wireframe/<slug>/CARD.md` | agathe oriente · stark + agamotto remplissent · brique enrichit (`status: implemented`) — cartes faru-style |

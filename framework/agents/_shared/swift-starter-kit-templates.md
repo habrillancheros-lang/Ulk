@@ -1,6 +1,6 @@
-# swift-starter-kit-templates — Templates Phase 3 (Steve)
+# swift-starter-kit-templates — Templates Phase 3 (Isaac)
 
-> Boilerplate Swift 6 pour le starter kit généré par steve (27).
+> Boilerplate Swift 6 pour le starter kit généré par isaac (27).
 > Lire ce fichier au début de Phase 3 avant de générer les fichiers.
 > Adapter chaque template aux endpoints de docs/api/ et aux choix de Phase 1-2.
 

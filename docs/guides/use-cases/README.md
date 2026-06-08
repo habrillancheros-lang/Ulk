@@ -39,8 +39,8 @@ Format d'une fiche : contexte → prérequis → étapes → exemple → variant
 
 | Ref | Titre | Agents |
 |-----|-------|--------|
-| [11](/docs/guides/use-cases/11-web-to-ios) | Web → iOS/SwiftUI | `happy` (49) + `steve` (27) |
-| [12](/docs/guides/use-cases/12-web-to-flutter) | Web → Flutter | `happy` (49) + `fluke` (48) |
+| [11](/docs/guides/use-cases/11-web-to-ios) | Web → iOS/SwiftUI | `happy` (49) + `isaac` (27) |
+| [12](/docs/guides/use-cases/12-web-to-flutter) | Web → Flutter | `happy` (49) + `andreide` (48) |
 | [13](/docs/guides/use-cases/13-flutter-testing-owasp) | Tests + audit OWASP Mobile | skills Flutter |
 
 ### Documentation
@@ -104,7 +104,7 @@ Format d'une fiche : contexte → prérequis → étapes → exemple → variant
 - **Nouveau projet :** `bruce` → `tony` → `shuri` → `task-runner`
 - **Pré-release :** `sargeras` → `ed-209` → `a11y-auditor` → `perf-auditor` → `2b3`
 - **Legacy revival :** `godspeed` → `blackemperor mode=legacy` → `robocop` → `amiral`
-- **Web→Mobile :** `happy` → `steve` (iOS) et `fluke` (Flutter) en parallèle
+- **Web→Mobile :** `happy` → `isaac` (iOS) et `andreide` (Flutter) en parallèle
 - **Documentation :** `shuri` → `friday` → `obsidian-vault` → `lovecraft memory capture`
 - **Cloud Routines :** `routine` (53) → déployer sur `claude.ai/code/routines` → `ci-guard` + `docs-drift` en parallèle
 

@@ -24,7 +24,7 @@ Présenter les agents comme un **panthéon œcuménique** organisé en **9 Sphè
 |---|---|
 | Les Souverains | bruce, blackemperor, thor, loki, lovecraft |
 | Les Oracles | obiwan, tony, rodin, benjamin, astride |
-| Les Forgerons | brique, stark, steve, fluke, happy, georges |
+| Les Forgerons | brique, stark, isaac, andreide, happy, georges |
 | Les Juges | sargeras, ed209, vision, harper, harvey, frodo |
 | Les Scribes | shuri, strange, friday, agamotto |
 | Les Gardiens | gandalf, xavier, godspeed, 2b3 |

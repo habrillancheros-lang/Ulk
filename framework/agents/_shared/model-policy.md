@@ -59,7 +59,7 @@ Réserver opus aux agents qui nécessitent réellement un raisonnement long ou c
 | Raisonnement socratique / argumentation | rodin |
 | Débogage multi-fichiers profond | robocop |
 | Reverse-engineering complet (design system, code) | agamotto |
-| Orchestration native mobile (App Store / Play Store) | steve, fluke |
+| Orchestration native mobile (App Store / Play Store) | isaac, andreide |
 
 ### `model: sonnet` — quand ?
 
@@ -105,11 +105,11 @@ Réserver haiku aux agents qui exécutent des scripts déterministes et retourne
 | agamotto | `docs/17-agamotto.md` | Reverse design system complet (Figma + tokens) |
 | blackemperor | `orchestrators/18-blackemperor.md` | Orchestrateur unifié, 4 modes, parallélisme |
 | bruce | `orchestrators/25-bruce.md` | Point d'entrée principal, routage multi-agents |
-| steve | `mobile/27-steve.md` | Orchestrateur Apple, multi-plateforme, App Store |
+| isaac | `mobile/27-isaac.md` | Orchestrateur Apple, multi-plateforme, App Store |
 | sargeras | `audit/45-sargeras.md` | Audit omniscient, 10 axes, métriques quantitatives |
 | rodin | `session/46-rodin.md` | Interlocuteur socratique, raisonnement profond |
 | lovecraft | `orchestrators/47-lovecraft.md` | Super-agent docs, orchestration vault + mémoire |
-| fluke | `mobile/48-fluke.md` | Orchestrateur Android, Flutter/Kotlin, Google Play |
+| andreide | `mobile/48-andreide.md` | Orchestrateur Android, Flutter/Kotlin, Google Play |
 | happy | `mobile/49-happy.md` | Architecte API exhaustif, OpenAPI 3.1 |
 | tony | `orchestrators/50-tony.md` | Ingénieur en chef, brief → stack + archi |
 | ed209 | `audit/52-ed209.md` | Audit sécurité, 10 axes, taint analysis, CWE/OWASP |
@@ -187,7 +187,7 @@ Règle : **tout agent `compensatory` DOIT déclarer une `sunset_when`** (sinon l
 
 ### Amplificateurs forts (+2)
 
-**bruce · blackemperor · lovecraft · sargeras · ed209 · rodin · obiwan · benjamin · harper · harvey · astride · frodo · agathe · agamotto · brique · stark · happy · steve · strange · amiral · loki · thor · 2b3**
+**bruce · blackemperor · lovecraft · sargeras · ed209 · rodin · obiwan · benjamin · harper · harvey · astride · frodo · agathe · agamotto · brique · stark · happy · isaac · strange · amiral · loki · thor · 2b3**
 
 ### Politique de sunset
 

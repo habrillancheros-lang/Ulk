@@ -63,9 +63,9 @@ spec: ulk-roadmap
 |-----------------|----------|--------|
 | Bundle Frontend (brique + frontend-qa + visual-auditor) | P1 | M |
 | Bundle Backend (robocop + vision + perf-auditor) | P1 | M |
-| Bundle Mobile (steve + bill + agamotto) | P1 | M |
+| Bundle Mobile (isaac + bill + agamotto) | P1 | M |
 | Blueprint SaaS (Next.js + Vercel + Neon) | P2 | L |
-| Blueprint Mobile (Steve + Bill workflow complet) | P2 | L |
+| Blueprint Mobile (Isaac + Bill workflow complet) | P2 | L |
 | Blueprint Legacy Revival (ranma + blackemperor) | P2 | L |
 
 ### Phase 3 — SDK et écosystème (v4.5+)

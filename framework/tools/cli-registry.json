@@ -709,7 +709,7 @@
       },
       "replaces_mcp": null,
       "required_by": [
-        "steve",
+        "isaac",
         "deploy:apple"
       ],
       "priority": "recommended",
@@ -871,7 +871,7 @@
       },
       "replaces_mcp": null,
       "required_by": [
-        "steve"
+        "isaac"
       ],
       "priority": "optional",
       "category": "mobile",
@@ -1462,11 +1462,11 @@
       "check": "fastlane --version",
       "install": {
         "macos": "brew install fastlane",
-        "note": "Automatisation TestFlight / App Store Connect (build, sign, upload, release). Consommateurs : Steve (27), agents mobile/."
+        "note": "Automatisation TestFlight / App Store Connect (build, sign, upload, release). Consommateurs : Isaac (27), agents mobile/."
       },
       "replaces_mcp": null,
       "required_by": [
-        "steve",
+        "isaac",
         "2b3"
       ],
       "priority": "recommended",
@@ -1489,7 +1489,7 @@
       },
       "replaces_mcp": null,
       "required_by": [
-        "steve",
+        "isaac",
         "ci-guard"
       ],
       "priority": "recommended",
@@ -1507,11 +1507,11 @@
       "check": "swiftformat --version",
       "install": {
         "macos": "brew install swiftformat",
-        "note": "Formateur de code Swift. Intégrable en pre-commit hook ou CI. Consommateurs : Steve (27), agents mobile/."
+        "note": "Formateur de code Swift. Intégrable en pre-commit hook ou CI. Consommateurs : Isaac (27), agents mobile/."
       },
       "replaces_mcp": null,
       "required_by": [
-        "steve",
+        "isaac",
         "2b3"
       ],
       "priority": "recommended",
@@ -1529,11 +1529,11 @@
       "check": "swiftlint version",
       "install": {
         "macos": "brew install swiftlint",
-        "note": "Linter Swift (règles style + correctness). Intégrable Xcode build phase ou CI. Consommateurs : Steve (27), 2b3 Phase 1."
+        "note": "Linter Swift (règles style + correctness). Intégrable Xcode build phase ou CI. Consommateurs : Isaac (27), 2b3 Phase 1."
       },
       "replaces_mcp": null,
       "required_by": [
-        "steve",
+        "isaac",
         "2b3"
       ],
       "priority": "recommended",

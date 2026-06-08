@@ -2,7 +2,7 @@
 
 **Date** : 2026-04-26  
 **Tâches** : APPLE-001 (Vision) · APPLE-002 (FoundationModels)  
-**Contexte** : Évaluation pré-Wails (ULK-177→180) + Steve (27) mobile agent
+**Contexte** : Évaluation pré-Wails (ULK-177→180) + Isaac (27) mobile agent
 
 ---
 
@@ -22,7 +22,7 @@ Framework on-device de computer vision (iOS 11+, macOS 10.13+, meilleures perf O
 
 ### Cas d'usage ulk identifiés
 
-1. **OCR screenshots Figma** — Steve (27) analyse des exports Figma (annotations, labels de composants) pour la génération de code sans passer par l'API Figma
+1. **OCR screenshots Figma** — Isaac (27) analyse des exports Figma (annotations, labels de composants) pour la génération de code sans passer par l'API Figma
 2. **Scan a11y dans le dashboard Wails** — analyse screenshots de l'app pour détecter des problèmes de contraste ou layout
 3. **Détection QR dans les assets** — scan documentaires (peu prioritaire)
 

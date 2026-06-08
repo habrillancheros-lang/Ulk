@@ -868,13 +868,13 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "coupe les coûts" / "killswitch" / "cutkiller" | **Cost Killer** | Lancer cutkiller (51) — cost optimization |
 | "audit code monorepo" / "code-graph" / "audit AST" | **Code Graph** | Lancer code-graph (63) — navigateur AST monorepo |
 | "API mobile" / "concevoir API" / "happy" / "API design" | **API Design** | Lancer happy (49) — design d'API mobile |
-| "Android" / "Flutter" / "Kotlin" / "Google Play" / "fluke" | **Android** | Lancer fluke (48) — orchestrateur Android/Flutter |
+| "Android" / "Flutter" / "Kotlin" / "Google Play" / "andreide" | **Android** | Lancer andreide (48) — orchestrateur Android/Flutter |
 | "frontend" / "frontend-orchestrateur" | **Frontend Suite** | Lancer frontend-orchestrateur — orchestre brique/QA/visual/shadcn |
 | "musitech" / "audit laravel music" / "alex" | **Musitech** | Lancer alex (59) — Laravel + IA + APIs musicales |
 | "decompose" / "project-decomposer" / "découper en prompts" | **Decompose** | Lancer project-decomposer — génère prompts CC pour implémentation |
 | "check tools" / "tools-checker" / "quels CLI" / "diagnostic env" | **Env Diagnostic** | Lancer tools-checker — diagnostic CLIs + Skills |
 | "audit contexte" / "audit setup claude" / "context-audit" | **Context Audit** | Lancer skill `/context-audit` — health score 0-100 |
-| "support" / "feedback" / "réponse issue" / "issue client" / "triage tickets" / "réponds aux issues" | **Support** | Lancer jean-claude (63) — triage issues + réponse (GitHub / Linear) |
+| "support" / "feedback" / "réponse issue" / "issue client" / "triage tickets" / "réponds aux issues" | **Support** | Lancer jean-claude (76) — triage issues + réponse (GitHub / Linear) |
 | "doc" / "documentation" / "mets à jour les docs" / "update readme" | **Docs** | Lancer shuri (01) mode=sync |
 | "synchro" / "pousse sur Notion" / "update Linear" | **Sync** | Lancer brigitte |
 | "checkpoint" / "on commit" / "wrap up" / "c'est bon" / "fin de session" / "je ferme" | **Checkpoint** | Lancer 2b3 — routine de fin de session (vérif + docs + todo + simplification + commit) |
@@ -939,9 +939,9 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `audit code` | vision (05) mode=audit | Audit qualité du code |
 | `audit security` | ed209 (52) mode=audit | Audit sécurité |
 | `audit gen` / `audit generational` | frodo (62) | Audit générationnel (5 cohortes × 5 dimensions) |
-| `support` / `jean-claude` | jean-claude (63) | Triage issues + réponse (GitHub Issues / Linear) |
+| `support` / `jean-claude` | jean-claude (76) | Triage issues + réponse (GitHub Issues / Linear) |
 | `doc` / `docs` | shuri (01) mode=sync | Mettre à jour CLAUDE.md + README.md |
-| `apple` | steve (27) | API + SwiftUI |
+| `apple` | isaac (27) | API + SwiftUI |
 | `migrate` | ranma (31) | Planifier migration |
 | `marketing` | marketing-maestro (36) | Marketing showcase |
 | `georges` / `screencast` / `demo video` | georges (71) | Screencasts/vidéos de démo macOS (record/explore/edit) |
@@ -968,7 +968,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `rodin` / `débat` / `sparring` | rodin (46) | Socratic challenger |
 | `strange` / `reverse doc` / `reverse prompt` | strange (16) | Reverse doc + reverse prompt engineering |
 | `happy` / `API design` / `API mobile` | happy (49) | Design d'API mobile |
-| `fluke` / `android` / `flutter` | fluke (48) | Android/Flutter starter kit + Google Play |
+| `andreide` / `android` / `flutter` | andreide (48) | Android/Flutter starter kit + Google Play |
 | `ci-guard` / `fix ci` | ci-guard (54) | CI/CD auto-fix |
 | `cutkiller` / `coupe coûts` | cutkiller (51) | Cost optimization |
 | `code-graph` / `audit ast` | code-graph (63) | Navigateur AST monorepo |

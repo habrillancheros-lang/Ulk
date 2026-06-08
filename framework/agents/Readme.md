@@ -42,12 +42,12 @@ agents/
 agents/
 ├── 18-blackemperor.md         # Orchestrateur unifie 5 modes (audit, legacy, release, review, ship)
 ├── 25-bruce.md                # Point d'entree principal ulk : idee → spec → todo → tasks → audits
-├── 27-steve.md                # Apple orchestrator : lit docs/api/ (Happy) → SwiftUI starter kit → App Store
+├── 27-isaac.md                # Apple orchestrator : lit docs/api/ (Happy) → SwiftUI starter kit → App Store
 ├── 45-sargeras.md             # Audit omniscient : 10 axes, metriques, scores, verdict
 ├── 47-lovecraft.md            # lovecraft : super agent doc Obsidian (audit → reconstruction → vault)
 │                              # Orchestre shuri (01) + strange (16) + friday (09) + obsidian-vault (39)
-├── 48-fluke.md                # fluke : orchestrateur Android natif, lit docs/api/ (Happy) → Kotlin/Compose ou Flutter → Google Play
-└── 49-happy.md                # happy : architecte API exhaustif → docs/api/ (OpenAPI 3.1, auth, push) · Prérequis pour Steve + Fluke
+├── 48-andreide.md                # andreide : orchestrateur Android natif, lit docs/api/ (Happy) → Kotlin/Compose ou Flutter → Google Play
+└── 49-happy.md                # happy : architecte API exhaustif → docs/api/ (OpenAPI 3.1, auth, push) · Prérequis pour Isaac + Andreide
 ```
 
 **Usage :**
@@ -62,7 +62,7 @@ agents/
 "J'ai une idee de projet"      # bruce : accompagne de l'idee a l'implementation
 
 # Mobile API
-"API mobile pour ce projet"    # steve : audit web → conception API → documentation
+"API mobile pour ce projet"    # isaac : audit web → conception API → documentation
 ```
 
 ### Agents Specialises (11-42)
@@ -261,7 +261,7 @@ CLI : `claude --teammate-mode in-process`
 
 "J'ai une idee de projet"     # bruce : discovery → spec → todo → implementation → audits
 
-"API mobile"                   # steve → docs/api/
+"API mobile"                   # isaac → docs/api/
 ```
 
 ### Reverse Documentation
@@ -446,7 +446,7 @@ shuri mode=todo (01)
 - mode=import : Import unidirectionnel Notion → Local (docs/imports/)
 - mode=export : Markdown → Notion QA avec User Stories
 
-### 27-steve (API Mobile)
+### 27-isaac (API Mobile)
 - Audit web → conception API → docs/api/
 - Documentation parite iOS/Android
 

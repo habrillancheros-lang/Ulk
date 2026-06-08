@@ -131,13 +131,13 @@ Présentation des écrans : **[docs/installateur-go-ecrans.md](docs/installateur
 Pipeline complet web-vers-mobile en 3 agents :
 
 ```
-happy (49)  →  docs/api/  →  steve (27) + fluke (48)
+happy (49)  →  docs/api/  →  isaac (27) + andreide (48)
    API architect      OpenAPI 3.1      iOS/macOS    Android/Flutter
 ```
 
 - **Happy** audite le projet web, conçoit l'API REST/GraphQL complète (auth, push, offline sync)
-- **Steve** lit `docs/api/` et génère un starter kit SwiftUI compilable (+ 7 Swift skills bundlés)
-- **Fluke** lit `docs/api/` et génère un starter kit Kotlin/Compose ou Flutter (+ 2 Flutter skills bundlés)
+- **Isaac** lit `docs/api/` et génère un starter kit SwiftUI compilable (+ 7 Swift skills bundlés)
+- **Andreide** lit `docs/api/` et génère un starter kit Kotlin/Compose ou Flutter (+ 2 Flutter skills bundlés)
 
 ## Apple Intelligence (optionnel)
 

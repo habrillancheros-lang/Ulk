@@ -30,7 +30,7 @@ ulk/
 │  ├─ audit/            Sargeras, Vision, A11y, Perf, SEO
 │  ├─ session/          2b3, Robocop, Gandalf, Task-runner
 │  ├─ specials/         Strange, Agamotto, Sensei, Rodin, Tony
-│  ├─ mobile/           Steve, Fluke, Happy
+│  ├─ mobile/           Isaac, Andreide, Happy
 │  ├─ sync/             Brigitte, Bifrost
 │  ├─ analyze/          Analyseurs stack (5)
 │  ├─ deploy/           Agents deploy (5)
@@ -291,18 +291,18 @@ flowchart TD
     WEB["Projet web existant"]
     HAPPY["Happy (49)<br/>API Architect"]
     API["docs/api/<br/>OpenAPI 3.1"]
-    STEVE["Steve (27)<br/>Apple"]
-    FLUKE["Fluke (48)<br/>Android"]
+    ISAAC["Isaac (27)<br/>Apple"]
+    ANDREIDE["Andreide (48)<br/>Android"]
     IOS["docs/apple-starter-kit/<br/>SwiftUI"]
     ANDROID["docs/android-starter-kit/<br/>Kotlin/Flutter"]
 
     WEB --> HAPPY
     HAPPY --> API
-    API --> STEVE --> IOS
-    API --> FLUKE --> ANDROID
+    API --> ISAAC --> IOS
+    API --> ANDREIDE --> ANDROID
 ```
 
-Happy est le **prerequis obligatoire** : il audite le projet web, concoit l'API complete et genere la documentation OpenAPI. Steve et Fluke consomment cette spec pour generer les starter kits natifs.
+Happy est le **prerequis obligatoire** : il audite le projet web, concoit l'API complete et genere la documentation OpenAPI. Isaac et Andreide consomment cette spec pour generer les starter kits natifs.
 
 ---
 

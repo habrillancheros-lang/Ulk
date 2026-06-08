@@ -42,7 +42,7 @@
       "id": "ulk-asc",
       "path": "skills/cli-asc",
       "replaces_mcp": null,
-      "required_by": ["steve", "deploy:apple"]
+      "required_by": ["isaac", "deploy:apple"]
     },
     {
       "id": "ulk-figma",
@@ -107,7 +107,7 @@
       "id": "asc-skills",
       "source": "asc install-skills",
       "installs": "N/A",
-      "useful_for": ["steve", "deploy:apple"],
+      "useful_for": ["isaac", "deploy:apple"],
       "note": "13+ skills intégrés pour App Store Connect (TestFlight, signing, submission, Xcode Cloud)"
     },
     {
