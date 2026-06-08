@@ -291,5 +291,141 @@
     "type": "registry",
     "description": "Skill design PRIORITAIRE des agents de design ulk (stark 58, agathe 60, brique 01, visual-auditor 03, agamotto 17). Génère/audite/redesign des interfaces web (HTML+CSS) qui n'ont pas l'air AI-generated — 22 thèmes, 4 verbes (build/audit/redesign/study), 65+ tests anti-pattern, self-critique anti-slop. Together AI. Voir _shared/design-source-protocol.md §8.",
     "license": "MIT"
+  },
+  {
+    "slug": "anthropic-docx",
+    "repo": "anthropics/skills",
+    "skill": "docx",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — création/édition de documents Word (.docx) : génération, styles, tracked changes. Complémentaire à pandoc (conversion). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Source-available (Anthropic)"
+  },
+  {
+    "slug": "anthropic-pdf",
+    "repo": "anthropics/skills",
+    "skill": "pdf",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — manipulation de PDF (extraction, formulaires, fusion, génération). Complémentaire à pdftotext/pandoc. Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Source-available (Anthropic)"
+  },
+  {
+    "slug": "anthropic-pptx",
+    "repo": "anthropics/skills",
+    "skill": "pptx",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — création/édition de présentations PowerPoint (.pptx). Complémentaire à kami (slides). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Source-available (Anthropic)"
+  },
+  {
+    "slug": "anthropic-xlsx",
+    "repo": "anthropics/skills",
+    "skill": "xlsx",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — manipulation de classeurs Excel (.xlsx) : formules, mise en forme, data. Hints : killbill (56), obiwan (61). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Source-available (Anthropic)"
+  },
+  {
+    "slug": "anthropic-algorithmic-art",
+    "repo": "anthropics/skills",
+    "skill": "algorithmic-art",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — art génératif / algorithmique (p5.js, canvas). Hints : stark (58), logo-generator. Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-brand-guidelines",
+    "repo": "anthropics/skills",
+    "skill": "brand-guidelines",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — application d'une charte de marque aux livrables. Hints : agathe (60), stark (58), marketing-maestro (36). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-canvas-design",
+    "repo": "anthropics/skills",
+    "skill": "canvas-design",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — design visuel sur canvas (posters, social, compositions). Hints : stark (58), brigitte (24). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-claude-api",
+    "repo": "anthropics/skills",
+    "skill": "claude-api",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — référence API Claude / SDK Anthropic. Doublon partiel de la skill native /claude-api (préférer la native si présente). Hints : happy (49), tony (50). Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-doc-coauthoring",
+    "repo": "anthropics/skills",
+    "skill": "doc-coauthoring",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — co-rédaction de documents longs (structure, itération). Hints : shuri (01), strange (16). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-frontend-design",
+    "repo": "anthropics/skills",
+    "skill": "frontend-design",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — design frontend / web (HTML+CSS, esthétique). Coexiste avec hallmark (anti-slop, prioritaire). Hints : brique, stark (58), agathe (60). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-internal-comms",
+    "repo": "anthropics/skills",
+    "skill": "internal-comms",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — communications internes (annonces, updates). Hints : brigitte (24), marketing-maestro (36). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-mcp-builder",
+    "repo": "anthropics/skills",
+    "skill": "mcp-builder",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — génération de serveurs MCP. Hints : tony (50), happy (49). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-skill-creator",
+    "repo": "anthropics/skills",
+    "skill": "skill-creator",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — création de nouvelles skills (scaffold SKILL.md). Hints : lovecraft (47), tout auteur de skill ulk. Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-slack-gif-creator",
+    "repo": "anthropics/skills",
+    "skill": "slack-gif-creator",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — génération de GIFs pour Slack (niche). Hint : brigitte (24). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-theme-factory",
+    "repo": "anthropics/skills",
+    "skill": "theme-factory",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — génération de thèmes (couleurs, tokens). Coexiste avec /hue. Hints : agathe (60), stark (58). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-web-artifacts-builder",
+    "repo": "anthropics/skills",
+    "skill": "web-artifacts-builder",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — construction d'artefacts web self-contained. Hints : brique, visual-explainer. Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "anthropic-webapp-testing",
+    "repo": "anthropics/skills",
+    "skill": "webapp-testing",
+    "type": "registry",
+    "description": "Skill officielle Anthropic — test d'applications web (navigateur). Coexiste avec mb/shot-scraper/obscura. Hints : frontend-qa (02), gstack. Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "license": "Apache-2.0"
   }
 ]

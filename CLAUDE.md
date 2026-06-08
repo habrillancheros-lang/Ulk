@@ -185,6 +185,8 @@ Activation : `./install.sh --with-session-defaults`.
 
 Tous les flags d'install + détails : @.claude/rules/install-reference.md · `ulk skills list`
 
+**Skills officielles Anthropic** (`anthropics/skills`, 17, registry préfixe `anthropic-`) installées en **global** via `ulk skills update` → disponibles à **tous les agents** (docx/pdf/pptx/xlsx · frontend-design · mcp-builder · skill-creator…). Protocole : `_shared/anthropic-skills-protocol.md`.
+
 Skills essentielles :
 - `/symbols` — LSP TypeScript (−40–74% tokens sur fichiers > 150L)
 - `/caveman` — mode télégraphique −79% tokens rapports
