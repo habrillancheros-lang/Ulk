@@ -1,7 +1,7 @@
 ---
 /**
  * BaseLayout — root layout for every page.
- * Wires in Nothing design tokens, fonts (Google Fonts CDN), navigation, footer.
+ * Wires in ulk-zed / Panthéon design tokens, fonts (Google Fonts CDN), navigation, footer.
  */
 import pkg from '../../../package.json';
 import '~/styles/tokens.css';
@@ -14,7 +14,6 @@ import Divider from '~/components/srcl/Divider.astro';
 interface Props {
   title?: string;
   description?: string;
-  scanlines?: boolean;
 }
 
 const {

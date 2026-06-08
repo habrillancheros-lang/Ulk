@@ -8,7 +8,6 @@ import type { CollectionEntry } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { iconForAgent } from '~/lib/agent-icons';
 import {
   sphereForAgent,
   rankForModel,
@@ -59,8 +58,6 @@ const sphere      = sphereForAgent(entry.id);
 const rank        = rankForModel(model);
 const mortal      = isMortal(durability);
 const sphereInfo  = SPHERES[sphere];
-const icon        = iconForAgent(entry.id, phase);
-
 // Handoffs depuis le frontmatter
 const handoffs = (entry.data.handoffs as string[] | undefined) ?? [];
 
@@ -111,8 +108,12 @@ const sphereAllies = allAgents
           {rank === 'major' ? '★★★' : rank === 'deity' ? '★★' : '★'}
         </span>
         <span>{rankDisplay(rank)}</span>
-        <span class="rank-sep" aria-hidden="true">·</span>
-        <span>{rankLabel(rank)}</span>
+        {model !== '—' && (
+          <>
+            <span class="rank-sep" aria-hidden="true">·</span>
+            <span>{rankLabel(rank)}</span>
+          </>
+        )}
       </div>
 
       <!-- Identité principale -->
@@ -246,7 +247,7 @@ const sphereAllies = allAgents
   display: inline-flex;
   align-items: center;
   gap: var(--uz-space-xs);
-  color: var(--sphere-color) !important;
+  color: var(--sphere-color, var(--uz-accent)) !important;
 }
 .sphere-crumb-icon {
   width: 13px;
