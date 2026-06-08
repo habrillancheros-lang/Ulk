@@ -174,6 +174,8 @@ gstack (garrytan/gstack, MIT, 103 587★) — équipe d'ingénierie virtuelle pa
 
 resend-skills × 5 (resend/resend-skills, MIT) — suite officielle Resend. Slugs : `resend` (SDK email) · `resend-cli` · `react-email` · `email-best-practices` · `agent-email-inbox` (boîte IA). Auth : `RESEND_API_KEY`. Install : `ulk skills update` ou `npx skills add resend/resend-skills --skill <slug>`. Cascade : CLI → skill → SDK → plugin MCP opt-in. Voir `_shared/resend-protocol.md`. Hints : brigitte (24), marketing-maestro (36), routine (53).
 
+anthropic-skills × 17 (anthropics/skills — **skills officielles Anthropic**, Apache-2.0 ; `docx`/`pdf`/`pptx`/`xlsx` en *source-available*) — déclarées en registry avec le préfixe slug `anthropic-`, **installées en global** par `ulk skills update` → **disponibles à tous les agents** (Claude Code auto-découvre les skills globales ; `loads_skills:` n'est qu'un hint de priorité). Catalogue : `docx` · `pdf` · `pptx` · `xlsx` (bureautique native, au-delà de la conversion `pandoc`) · `algorithmic-art` · `brand-guidelines` · `canvas-design` · `frontend-design` · `theme-factory` (design ; `hallmark` reste prioritaire anti-slop) · `claude-api` (doublon partiel de la skill native `/claude-api`) · `doc-coauthoring` · `internal-comms` · `mcp-builder` · `skill-creator` · `slack-gif-creator` · `web-artifacts-builder` · `webapp-testing` (coexiste avec mb/shot-scraper/obscura). Install ponctuel : `npx skills add anthropics/skills --skill <slug> -a claude-code -g -y`. Protocole + règles de coexistence : `_shared/anthropic-skills-protocol.md`.
+
 ## Skills disponibles via marketplace Claude Code
 
 Ces skills s'installent via le marketplace Claude Code intégré, **pas** via `./install.sh` :

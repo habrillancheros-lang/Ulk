@@ -60,6 +60,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 | `worktree-protocol.md` | Isolation worktree (CC 2.1.49+) — écrire les rapports en chemin absolu via `MAIN_REPO=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)`. Agents : vision (05), sargeras (45), ed209 (52), robocop (11). |
 | `context-manifest-protocol.md` | ULK-CM1 : frontmatter étendu `context_budget` + `loads_skills` + `mcp_cap_strategy`. Bruce calcule la somme avant routing pour prévenir le context rot. |
 | `multi-provider-protocol.md` | Portabilité Multi-LLM V6 : Codex CLI (AGENTS.md) · Gemini CLI (GEMINI.md + .gemini/agents/) · Mistral Vibe (.vibe/agents/). Mapping modèles opus/sonnet/haiku par provider. |
+| `anthropic-skills-protocol.md` | **Skills officielles Anthropic** (`anthropics/skills`, 17 skills, préfixe `anthropic-` en registry) installées en **global** via `ulk skills update` → disponibles à tous les agents. Catalogue + règles de coexistence (docx/pdf/pptx/xlsx vs pandoc, frontend-design vs hallmark, webapp-testing vs mb/shot-scraper). Référencé depuis `base-rules.md`. |
 
 ## Workflow Templates (blueprints/ · bundles/)
 

@@ -193,6 +193,16 @@ curl https://curl.md/https://example.com/article   # 1-shot sans install (CI/hoo
 
 ---
 
+## Skills officielles Anthropic (disponibles à tous les agents)
+
+> Détails + catalogue : `_shared/anthropic-skills-protocol.md`.
+
+Les 17 skills officielles `anthropics/skills` (registry, préfixe `anthropic-` dans `skills-sources.json`) sont installées en **global** via `ulk skills update` → **Claude Code les auto-découvre pour n'importe quel agent**. La frontmatter `loads_skills:` n'est qu'un *hint* de priorité, pas une restriction d'accès.
+
+Réflexes principaux : créer/éditer `.docx`/`.pptx`/`.xlsx` (skills `docx`/`pptx`/`xlsx`, au-delà de la simple conversion `pandoc`) · manipuler un PDF (`pdf`) · scaffolder une skill (`skill-creator`) ou un serveur MCP (`mcp-builder`). Coexistence : `hallmark` reste prioritaire pour le design web, le routage navigateur (`mb`/`shot-scraper`/`obscura`) reste inchangé.
+
+---
+
 ## Conventions de nommage des fichiers
 
 | Type | Pattern | Emplacement |

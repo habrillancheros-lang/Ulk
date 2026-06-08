@@ -393,6 +393,31 @@
       ]
     },
     {
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "license": "Source-available (Anthropic)",
+      "type": "registry",
+      "skills": [
+        "algorithmic-art",
+        "brand-guidelines",
+        "canvas-design",
+        "claude-api",
+        "doc-coauthoring",
+        "docx",
+        "frontend-design",
+        "internal-comms",
+        "mcp-builder",
+        "pdf",
+        "pptx",
+        "skill-creator",
+        "slack-gif-creator",
+        "theme-factory",
+        "web-artifacts-builder",
+        "webapp-testing",
+        "xlsx"
+      ]
+    },
+    {
       "repo": "borghei/Claude-Skills",
       "url": "https://github.com/borghei/Claude-Skills",
       "license": "MIT + Commons Clause",

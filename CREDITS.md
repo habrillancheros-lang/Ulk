@@ -87,13 +87,15 @@ Authored by ulk and shipped in the toolkit (listed for completeness).
 - **session-defaults** — session-defaults
 - **symbols** — symbols
 
-## External skills — registry (20)
+## External skills — registry (21)
 
 Fetched on demand via `ulk skills update`, declared in
 `framework/skills-sources.json`.
 
 - [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) — MIT · registry
   - cpo-advisor
+- [anthropics/skills](https://github.com/anthropics/skills) — Source-available (Anthropic) · registry
+  - algorithmic-art, brand-guidelines, canvas-design, claude-api, doc-coauthoring, docx, frontend-design, internal-comms, mcp-builder, pdf, pptx, skill-creator, slack-gif-creator, theme-factory, web-artifacts-builder, webapp-testing, xlsx
 - [borghei/Claude-Skills](https://github.com/borghei/Claude-Skills) — MIT + Commons Clause · registry
   - outcome-roadmap
 - [content-designer/ux-writing-skill](https://github.com/content-designer/ux-writing-skill) — MIT · registry
