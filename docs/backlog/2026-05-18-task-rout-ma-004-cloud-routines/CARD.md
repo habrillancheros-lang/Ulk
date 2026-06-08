@@ -1,11 +1,11 @@
 ---
 title: Bascule vers cloud routines Anthropic natives
 type: task
-status: todo
+status: cancelled
 assigned: task-runner
-description: Déprécier les triggers GitHub Actions quand Anthropic propose des routines first-class — tâche d'observation/tracker
+description: Annulé — dépend de la beta Managed Agents abandonnée (2026-06-08).
 created: 2026-05-18
-edited: 2026-05-18
+edited: 2026-06-08
 links: []
 priority: low
 effort: S

@@ -1,11 +1,11 @@
 ---
 title: POC lovecraft memory capture en Managed Agents
 type: task
-status: blocked
+status: cancelled
 assigned: task-runner
-description: Pré-work 100% complété (3 gaps frontmatter comblés, orchestrateur étendu, golden test mis à jour, YAML mis à jour) — blocage externe : ANTHROPIC_API_KEY + provisioning beta MA
+description: Annulé — beta Managed Agents Anthropic abandonnée (2026-06-08). Pré-work conservé (lovecraft-memory-capture.ts, YAML, golden test).
 created: 2026-05-18
-edited: 2026-05-18
+edited: 2026-06-08
 links: []
 priority: critical
 effort: M

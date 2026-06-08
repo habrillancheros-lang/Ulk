@@ -1,7 +1,7 @@
 ---
 title: Automatiser les IDs d'agents — fin de la numérotation manuelle
 type: feature
-status: todo
+status: done
 assigned: task-runner
 description: La numérotation manuelle des agents a dépassé sa capacité (collision harvey #73 / thor #73). Générer l'ID automatiquement et faire échouer la CI sur toute collision via un golden test.
 created: 2026-06-01

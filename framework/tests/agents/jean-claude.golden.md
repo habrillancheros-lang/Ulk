@@ -1,6 +1,6 @@
 ---
 agent: jean-claude
-path: agents/session/63-jean-claude.md
+path: agents/session/76-jean-claude.md
 description: Régression structurelle de l'agent support virtuel ulk
 
 expect_name: jean-claude

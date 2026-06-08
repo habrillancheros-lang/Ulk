@@ -119,9 +119,10 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
 
 - **Garde-fou CLAUDE.md** : un nouvel agent s'enregistre dans `registry.json` via `generate-registry.cjs`. **Ne JAMAIS ajouter de description d'agent en prose dans CLAUDE.md** — l'index racine est borné aux agents pivots (≤ 20 lignes) et se régénère depuis `registry.md`. Tout ajout dans CLAUDE.md fait grossir le contexte de toutes les sessions.
 
-- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **76** (75 = loki, 74 = thor, 73 = harvey, 72 = hardcode, 71 = georges, 70 = skills-radar).
+- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **77** (76 = jean-claude, 75 = loki, 74 = thor, 73 = harvey, 72 = hardcode, 71 = georges, 70 = skills-radar).
   Trous individuels (historiques, ne pas réutiliser) : 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37.
   > Note : 12 n'est PAS un trou — `agents/test/` existe (agents de test).
+  > ⚠️ **Ne jamais attribuer un numéro manuellement** — `generate-registry.cjs` détecte les collisions et échoue en exit(1). Le golden test `agents-golden.test.mjs` valide l'unicité des IDs globaux en CI (CONSOLIDATION-2).
 - **Sous-dossiers collections** (préfixes de groupe, namespace distinct des fichiers racine) :
   `agents/analyze/` (analyseurs stack), `agents/deploy/` (déploiement),
   `agents/test/` (tests), `agents/frontend/` (frontend)
@@ -216,3 +217,44 @@ Efforts : XS (<30min), S (1-2h), M (2-4h), L (4-8h), XL (1-2j), XXL (3-5j).
 - Recherche web → spec/note → `curl.md <url> | notesmd-cli create name=… content=-` (fallback : `defuddle parse <url> --markdown` si curl.md HS)
 - Conversion `.docx`/`.pdf`/`.rst` → Markdown → `pandoc` (jamais de parser ad-hoc)
 - Spec agrégée → `docs/spec.base` (Obsidian Base, skill `kepano-obsidian-bases`)
+
+## Détection des agents inactifs et archivage (CONSOLIDATION-1)
+
+`ulk agents stats --dead [--since Nd|Nw]` — identifie les agents sans signal d'activité
+sur la fenêtre demandée (défaut : 30 jours).
+
+**Trois signaux combinés :**
+1. `accountability.jsonl` — mutations avec agent attribué (seuil : attribution > 5%)
+2. `git log --since=…` — mention du nom d'agent dans les messages de commit
+3. `~/.claude/agent-memory-local/<name>/` — répertoire de mémoire persistante
+
+**Procédure d'archivage :**
+
+```bash
+# 1. Générer le rapport
+ulk agents stats --dead --since 90d --source . > /tmp/dead-agents-$(date +%Y%m%d).txt
+
+# 2. Vérifier les transcripts pour les agents signalés (les signaux sont incomplets)
+#    grep -r "<agent-name>" ~/.claude/projects/*/
+
+# 3. Archiver l'agent confirmé inactif
+#    a. Déplacer le fichier dans agents/archive/
+git mv framework/agents/<category>/<NN>-<name>.md framework/agents/archive/
+#    b. Mettre à jour registry.json
+node framework/cheatheet/generate-registry.cjs
+#    c. Retirer les références dans CLAUDE.md, README, _shared/
+grep -r "<agent-name>" framework/agents/ CLAUDE.md framework/cheatheet/
+
+# 4. Vérifier les golden tests
+node --test framework/tests/agents-golden.test.mjs
+```
+
+> ⚠️ **Règle absolue** : aucun signal ≠ agent inutilisé. Les signaux sont incomplets par design
+> (accountability.jsonl à 0% d'attribution tant que le protocole v1.2 n'est pas déployé).
+> Toujours croiser avec les transcripts avant d'archiver.
+
+**Options utiles :**
+- `--since 7d` — fenêtre courte (agents de sprint)
+- `--since 90d` — fenêtre large (agents de niche potentiellement obsolètes)
+- `--json` — sortie JSON pour scripts ou reporting
+- `--usage` — overlay accountability.jsonl (attribution ratio affiché)

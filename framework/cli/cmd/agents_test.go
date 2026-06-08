@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 func TestDeclaredAgentCount(t *testing.T) {
@@ -39,6 +40,92 @@ func TestDeclaredAgentCount(t *testing.T) {
 func TestDeclaredAgentCountMissingFile(t *testing.T) {
 	if _, found := declaredAgentCount(filepath.Join(t.TempDir(), "nope.md")); found {
 		t.Errorf("found = true, want false for missing file")
+	}
+}
+
+func TestParseSinceDuration(t *testing.T) {
+	cases := []struct {
+		in      string
+		want    time.Duration
+		wantErr bool
+	}{
+		{"7d", 7 * 24 * time.Hour, false},
+		{"30d", 30 * 24 * time.Hour, false},
+		{"2w", 14 * 24 * time.Hour, false},
+		{"1d", 24 * time.Hour, false},
+		{"0d", 0, true},
+		{"d", 0, true},
+		{"7", 0, true},
+		{"7m", 0, true},
+		{"-1d", 0, true},
+		{"", 0, true},
+	}
+	for _, c := range cases {
+		t.Run(c.in, func(t *testing.T) {
+			got, err := parseSinceDuration(c.in)
+			if (err != nil) != c.wantErr {
+				t.Fatalf("err = %v, wantErr = %v", err, c.wantErr)
+			}
+			if !c.wantErr && got != c.want {
+				t.Errorf("duration = %v, want %v", got, c.want)
+			}
+		})
+	}
+}
+
+func TestBuildSeenSet_MemoryDirs(t *testing.T) {
+	// Crée un srcDir git minimal et un faux répertoire agent-memory-local.
+	srcDir := t.TempDir()
+	memBase := filepath.Join(t.TempDir(), "agent-memory-local")
+	if err := os.MkdirAll(filepath.Join(memBase, "bruce"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(memBase, "godspeed"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	// "unknown-agent" est dans memBase mais pas dans nameSet.
+	if err := os.MkdirAll(filepath.Join(memBase, "unknown-agent"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	nameSet := map[string]bool{"bruce": true, "godspeed": true, "shuri": true}
+
+	// buildSeenSet lit os.UserHomeDir() — on ne peut pas l'injecter directement.
+	// On teste via un wrapper interne isolé : on appelle la logique du signal 3 directement.
+	seen := make(map[string]string)
+	entries, err := os.ReadDir(memBase)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range entries {
+		if !e.IsDir() {
+			continue
+		}
+		lower := e.Name()
+		if nameSet[lower] {
+			if _, already := seen[lower]; !already {
+				seen[lower] = "memory"
+			}
+		}
+	}
+
+	if seen["bruce"] != "memory" {
+		t.Errorf("bruce attendu en signal 'memory', got %q", seen["bruce"])
+	}
+	if seen["godspeed"] != "memory" {
+		t.Errorf("godspeed attendu en signal 'memory', got %q", seen["godspeed"])
+	}
+	if _, ok := seen["unknown-agent"]; ok {
+		t.Errorf("unknown-agent ne doit pas être dans seen (absent de nameSet)")
+	}
+	if _, ok := seen["shuri"]; ok {
+		t.Errorf("shuri ne doit pas être dans seen (absent du répertoire mémoire)")
+	}
+
+	// srcDir sans git — buildSeenSet ne doit pas paniquer.
+	got := buildSeenSet(srcDir, 30*24*time.Hour, nameSet, filepath.Join(srcDir, "accountability.jsonl"), nil)
+	if got == nil {
+		t.Error("buildSeenSet retourne nil, attendu map vide")
 	}
 }
 

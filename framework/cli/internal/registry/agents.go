@@ -77,6 +77,15 @@ func orUnset(s string) string {
 	return s
 }
 
+// NamesSet returns a lowercase-keyed lookup set of all agent names.
+func (r *AgentRegistry) NamesSet() map[string]bool {
+	m := make(map[string]bool, len(r.Agents))
+	for _, a := range r.Agents {
+		m[strings.ToLower(a.Name)] = true
+	}
+	return m
+}
+
 // AgentUsage is best-effort runtime usage derived from
 // .ulk-reports/accountability.jsonl. Attribution is incomplete by design:
 // until agent attribution is auto-propagated (accountability protocol v1.2),

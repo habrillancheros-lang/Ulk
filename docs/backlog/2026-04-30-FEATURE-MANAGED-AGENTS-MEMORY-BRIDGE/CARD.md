@@ -1,10 +1,10 @@
 ---
 title: Managed Agents — Memory Bridge
 type: feature
-status: todo
+status: cancelled
 assigned: Mathieu Drouet
 created: 2026-04-30
-edited: 2026-04-30
+edited: 2026-06-08
 description: Implémenter le Memory Bridge entre agents Claude managés et la mémoire locale ulk
 ---
 

@@ -1,11 +1,11 @@
 ---
 title: Skills officielles Anthropic pour agents doc
 type: task
-status: todo
+status: cancelled
 assigned: task-runner
-description: Proposer skills xlsx/docx/pptx/pdf aux agents doc (shuri, agathe, mdr) quand disponibles côté Anthropic
+description: Annulé — dépend de la beta Managed Agents abandonnée (2026-06-08).
 created: 2026-05-18
-edited: 2026-05-18
+edited: 2026-06-08
 links: []
 priority: low
 effort: S

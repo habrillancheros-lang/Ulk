@@ -1,11 +1,11 @@
 ---
 title: Coordonner consolidation interne + détachement externe sous « maturité v7 »
 type: task
-status: todo
+status: done
 assigned: bruce
-description: Un chantier de désengagement GitHub/cloud est déjà en vol (5 cards OPS du 2026-05-31, job de cutkiller 51). Il poursuit le même objectif que l'epic consolidation — réduire surface et dépendances. Les chapeauter pour éviter deux initiatives de cleanup parallèles qui dérivent.
+description: Les 5 cards OPS du 2026-05-31 sont toutes done (2026-06-08). Infra CI retirée — #2/#3/#6 ne câbleront PAS GitHub Actions, mais des alternatives locales/Coolify.
 created: 2026-06-01
-edited: 2026-06-01
+edited: 2026-06-08
 links:
   - "[[2026-06-01-milestone-consolidation-maturite]]"
 priority: medium

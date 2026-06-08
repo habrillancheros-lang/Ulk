@@ -4,9 +4,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strings"
+	"time"
 
 	"github.com/izo/ulk/internal/registry"
 	"github.com/spf13/cobra"
@@ -17,6 +20,8 @@ func init() {
 	agentsCmd.AddCommand(agentsStatsCmd)
 	agentsStatsCmd.Flags().Bool("json", false, "Output as JSON")
 	agentsStatsCmd.Flags().Bool("usage", false, "Overlay best-effort runtime usage from .ulk-reports/accountability.jsonl")
+	agentsStatsCmd.Flags().Bool("dead", false, "List agents not seen in the activity window (archiving candidates)")
+	agentsStatsCmd.Flags().String("since", "30d", "Activity window for --dead (e.g. 7d, 30d, 90d)")
 	agentsStatsCmd.Flags().String("source", "", "Path to the ulk source dir (default: auto-detect)")
 }
 
@@ -61,6 +66,8 @@ var declaredCountRe = regexp.MustCompile(`(?i)(\d{2,3})\s+(?:specialized\s+(?:ai
 func runAgentsStats(cmd *cobra.Command, _ []string) error {
 	jsonOut, _ := cmd.Flags().GetBool("json")
 	withUsage, _ := cmd.Flags().GetBool("usage")
+	withDead, _ := cmd.Flags().GetBool("dead")
+	since, _ := cmd.Flags().GetString("since")
 	explicitSrc, _ := cmd.Flags().GetString("source")
 
 	src, err := resolveSourceDir(explicitSrc)
@@ -136,6 +143,19 @@ func runAgentsStats(cmd *cobra.Command, _ []string) error {
 	fmt.Println()
 
 	printUsage(withUsage, usage)
+
+	if withDead {
+		dur, err := parseSinceDuration(since)
+		if err != nil {
+			return fmt.Errorf("--since: %w", err)
+		}
+		seen := buildSeenSet(src, dur, reg.NamesSet(), filepath.Join(src, ".ulk-reports", "accountability.jsonl"), usage)
+		if jsonOut {
+			return printDeadJSON(reg.Agents, seen, since)
+		}
+		printDeadAgents(reg.Agents, seen, since)
+	}
+
 	return nil
 }
 
@@ -187,6 +207,153 @@ func sortedByValueDesc(m map[string]int) []kvPair {
 	})
 	return pairs
 }
+
+// ── Dead-agent detection ──────────────────────────────────────────────────────
+
+// parseSinceDuration parses "30d", "7d", "2w" into a time.Duration.
+func parseSinceDuration(s string) (time.Duration, error) {
+	if len(s) < 2 {
+		return 0, fmt.Errorf("invalid %q — use e.g. 30d, 7d, 2w", s)
+	}
+	var mult time.Duration
+	switch s[len(s)-1] {
+	case 'd':
+		mult = 24 * time.Hour
+	case 'w':
+		mult = 7 * 24 * time.Hour
+	default:
+		return 0, fmt.Errorf("unsupported unit in %q — use d or w", s)
+	}
+	n := 0
+	for _, c := range s[:len(s)-1] {
+		if c < '0' || c > '9' {
+			return 0, fmt.Errorf("invalid number in %q", s)
+		}
+		n = n*10 + int(c-'0')
+	}
+	if n <= 0 {
+		return 0, fmt.Errorf("duration must be positive: %q", s)
+	}
+	return time.Duration(n) * mult, nil
+}
+
+// buildSeenSet collects agent names seen via three signals:
+//  1. accountability.jsonl (when attribution > 5%)
+//  2. git log commit messages in srcDir over dur
+//  3. ~/.claude/agent-memory-local/ directories
+//
+// Returns a map[name]→source label for names seen in at least one signal.
+func buildSeenSet(srcDir string, dur time.Duration, nameSet map[string]bool, accountabilityPath string, usage *registry.AgentUsage) map[string]string {
+	seen := make(map[string]string)
+
+	// Signal 1 — accountability.jsonl (only useful when attribution > 5%)
+	if usage != nil && usage.Available && usage.AttributionRatio > 0.05 {
+		for name := range usage.ByAgent {
+			if nameSet[strings.ToLower(name)] {
+				seen[strings.ToLower(name)] = "accountability"
+			}
+		}
+	}
+
+	// Signal 2 — git log
+	days := int(dur.Hours() / 24)
+	gitCmd := exec.Command("git", "log", fmt.Sprintf("--since=%d days ago", days), "--oneline")
+	gitCmd.Dir = srcDir
+	if out, err := gitCmd.Output(); err == nil {
+		text := strings.ToLower(string(out))
+		for name := range nameSet {
+			if _, already := seen[name]; !already && strings.Contains(text, name) {
+				seen[name] = "git"
+			}
+		}
+	}
+
+	// Signal 3 — ~/.claude/agent-memory-local/
+	if homeDir, err := os.UserHomeDir(); err == nil {
+		memBase := filepath.Join(homeDir, ".claude", "agent-memory-local")
+		if entries, err := os.ReadDir(memBase); err == nil {
+			for _, e := range entries {
+				if !e.IsDir() {
+					continue
+				}
+				lower := strings.ToLower(e.Name())
+				if nameSet[lower] {
+					if _, already := seen[lower]; !already {
+						seen[lower] = "memory"
+					}
+				}
+			}
+		}
+	}
+
+	return seen
+}
+
+func printDeadAgents(agents []registry.Agent, seen map[string]string, since string) {
+	type deadAgent struct {
+		name     string
+		category string
+	}
+	var dead []deadAgent
+	for _, a := range agents {
+		if _, ok := seen[strings.ToLower(a.Name)]; !ok {
+			dead = append(dead, deadAgent{a.Name, a.Category})
+		}
+	}
+
+	fmt.Printf("\n  Dead agents — no signal in last %s (%d/%d)\n", since, len(dead), len(agents))
+	if len(dead) == 0 {
+		fmt.Printf("  All agents have activity signals.\n")
+		return
+	}
+
+	byCategory := make(map[string][]string)
+	for _, d := range dead {
+		byCategory[d.category] = append(byCategory[d.category], d.name)
+	}
+	for _, kv := range sortedByValueDesc(func() map[string]int {
+		m := map[string]int{}
+		for cat, names := range byCategory {
+			m[cat] = len(names)
+		}
+		return m
+	}()) {
+		fmt.Printf("    [%s] %d\n", kv.key, kv.val)
+		for _, n := range byCategory[kv.key] {
+			fmt.Printf("      %s\n", n)
+		}
+	}
+
+	fmt.Printf("\n  Signals: git log + memory dirs")
+	if _, hasAccountability := seen["_accountability_used"]; hasAccountability {
+		fmt.Printf(" + accountability.jsonl")
+	}
+	fmt.Printf("\n  ⚠️  No signal ≠ unused — cross-check transcripts before archiving.\n")
+}
+
+func printDeadJSON(agents []registry.Agent, seen map[string]string, since string) error {
+	type entry struct {
+		Name     string `json:"name"`
+		Category string `json:"category"`
+	}
+	var dead []entry
+	for _, a := range agents {
+		if _, ok := seen[strings.ToLower(a.Name)]; !ok {
+			dead = append(dead, entry{a.Name, a.Category})
+		}
+	}
+	out := map[string]any{
+		"since":       since,
+		"dead_count":  len(dead),
+		"total_count": len(agents),
+		"dead":        dead,
+	}
+	enc := json.NewEncoder(os.Stdout)
+	enc.SetIndent("", "  ")
+	return enc.Encode(out)
+}
+
+// ── Count reconciliation ──────────────────────────────────────────────────────
 
 // declaredAgentCount extracts the first declared agent count from a file.
 // Returns (0, false) if the file is unreadable or declares no count.

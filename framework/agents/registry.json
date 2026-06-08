@@ -5,6 +5,7 @@
   "count": 98,
   "agents": [
     {
+      "id": 18,
       "name": "blackemperor",
       "file": "agents/orchestrators/18-blackemperor.md",
       "category": "orchestrators",
@@ -39,6 +40,7 @@
       "sunset_when": null
     },
     {
+      "id": 25,
       "name": "bruce",
       "file": "agents/orchestrators/25-bruce.md",
       "category": "orchestrators",
@@ -79,6 +81,7 @@
       "sunset_when": null
     },
     {
+      "id": 75,
       "name": "loki",
       "file": "agents/orchestrators/75-loki.md",
       "category": "orchestrators",
@@ -111,6 +114,7 @@
       "sunset_when": null
     },
     {
+      "id": 47,
       "name": "lovecraft",
       "file": "agents/orchestrators/47-lovecraft.md",
       "category": "orchestrators",
@@ -147,6 +151,7 @@
       "sunset_when": null
     },
     {
+      "id": 61,
       "name": "obiwan",
       "file": "agents/orchestrators/61-obiwan.md",
       "category": "orchestrators",
@@ -193,6 +198,7 @@
       "sunset_when": null
     },
     {
+      "id": 35,
       "name": "project-decomposer",
       "file": "agents/orchestrators/35-project-decomposer.md",
       "category": "orchestrators",
@@ -225,6 +231,7 @@
       "sunset_when": null
     },
     {
+      "id": 74,
       "name": "thor",
       "file": "agents/orchestrators/74-thor.md",
       "category": "orchestrators",
@@ -258,6 +265,7 @@
       "sunset_when": null
     },
     {
+      "id": 50,
       "name": "tony",
       "file": "agents/orchestrators/50-tony.md",
       "category": "orchestrators",
@@ -293,6 +301,7 @@
       "sunset_when": null
     },
     {
+      "id": 17,
       "name": "agamotto",
       "file": "agents/docs/17-agamotto.md",
       "category": "docs",
@@ -344,6 +353,7 @@
       "sunset_when": null
     },
     {
+      "id": 9,
       "name": "friday",
       "file": "agents/docs/09-friday.md",
       "category": "docs",
@@ -377,6 +387,7 @@
       "sunset_when": "\"The context.md generation (15K-budget LLM-context packing) is compensatory and dies when context is cheap/native; the /docs organization + frontmatter/index judgment survives.\""
     },
     {
+      "id": 71,
       "name": "georges",
       "file": "agents/docs/71-georges.md",
       "category": "docs",
@@ -411,6 +422,7 @@
       "sunset_when": null
     },
     {
+      "id": 36,
       "name": "marketing-maestro",
       "file": "agents/docs/36-marketing-maestro.md",
       "category": "docs",
@@ -448,6 +460,7 @@
       "sunset_when": null
     },
     {
+      "id": 39,
       "name": "obsidian-vault",
       "file": "agents/docs/39-obsidian-vault.md",
       "category": "docs",
@@ -480,6 +493,7 @@
       "sunset_when": null
     },
     {
+      "id": 1,
       "name": "shuri",
       "file": "agents/docs/01-shuri.md",
       "category": "docs",
@@ -516,6 +530,7 @@
       "sunset_when": null
     },
     {
+      "id": 16,
       "name": "strange",
       "file": "agents/docs/16-strange.md",
       "category": "docs",
@@ -553,6 +568,7 @@
       "sunset_when": null
     },
     {
+      "id": 6,
       "name": "a11y-auditor",
       "file": "agents/audit/06-a11y-auditor.md",
       "category": "audit",
@@ -586,6 +602,7 @@
       "sunset_when": null
     },
     {
+      "id": 60,
       "name": "agathe",
       "file": "agents/audit/60-agathe.md",
       "category": "audit",
@@ -632,6 +649,7 @@
       "sunset_when": null
     },
     {
+      "id": 59,
       "name": "alex",
       "file": "agents/audit/59-alex.md",
       "category": "audit",
@@ -665,6 +683,7 @@
       "sunset_when": null
     },
     {
+      "id": 41,
       "name": "amiral",
       "file": "agents/audit/41-amiral.md",
       "category": "audit",
@@ -699,6 +718,7 @@
       "sunset_when": null
     },
     {
+      "id": 40,
       "name": "astride",
       "file": "agents/audit/40-astride.md",
       "category": "audit",
@@ -729,6 +749,7 @@
       "sunset_when": null
     },
     {
+      "id": 42,
       "name": "claude-md-optimizer",
       "file": "agents/audit/42-claude-md-optimizer.md",
       "category": "audit",
@@ -762,6 +783,7 @@
       "sunset_when": "\"The split/size-reduction mode dies when large cheap context makes CLAUDE.md bloat costless; the quality-audit half (delegated to /claude-md-improver) survives.\""
     },
     {
+      "id": 63,
       "name": "code-graph",
       "file": "agents/audit/63-code-graph.md",
       "category": "audit",
@@ -791,6 +813,7 @@
       "sunset_when": "\"Context windows ≥ 2M + native repo-wide retrieval let the model navigate monorepos directly, removing the 8× token-reduction rationale of the AST graph.\""
     },
     {
+      "id": 51,
       "name": "cutkiller",
       "file": "agents/audit/51-cutkiller.md",
       "category": "audit",
@@ -823,6 +846,7 @@
       "sunset_when": null
     },
     {
+      "id": 52,
       "name": "ed209",
       "file": "agents/audit/52-ed209.md",
       "category": "audit",
@@ -855,6 +879,7 @@
       "sunset_when": null
     },
     {
+      "id": 69,
       "name": "feedback-loop",
       "file": "agents/audit/69-feedback-loop.md",
       "category": "audit",
@@ -887,6 +912,7 @@
       "sunset_when": null
     },
     {
+      "id": 62,
       "name": "frodo",
       "file": "agents/audit/62-frodo.md",
       "category": "audit",
@@ -921,6 +947,7 @@
       "sunset_when": null
     },
     {
+      "id": 72,
       "name": "hardcode",
       "file": "agents/audit/72-hardcode.md",
       "category": "audit",
@@ -953,6 +980,7 @@
       "sunset_when": null
     },
     {
+      "id": 66,
       "name": "harper",
       "file": "agents/audit/66-harper.md",
       "category": "audit",
@@ -987,6 +1015,7 @@
       "sunset_when": null
     },
     {
+      "id": 73,
       "name": "harvey",
       "file": "agents/audit/73-harvey.md",
       "category": "audit",
@@ -1021,6 +1050,7 @@
       "sunset_when": null
     },
     {
+      "id": 56,
       "name": "killbill",
       "file": "agents/audit/56-killbill.md",
       "category": "audit",
@@ -1054,6 +1084,7 @@
       "sunset_when": null
     },
     {
+      "id": 67,
       "name": "minitel",
       "file": "agents/audit/67-minitel.md",
       "category": "audit",
@@ -1092,6 +1123,7 @@
       "sunset_when": null
     },
     {
+      "id": 7,
       "name": "perf-auditor",
       "file": "agents/audit/07-perf-auditor.md",
       "category": "audit",
@@ -1127,6 +1159,7 @@
       "sunset_when": null
     },
     {
+      "id": 26,
       "name": "picsou",
       "file": "agents/audit/26-picsou.md",
       "category": "audit",
@@ -1159,6 +1192,7 @@
       "sunset_when": null
     },
     {
+      "id": 45,
       "name": "sargeras",
       "file": "agents/audit/45-sargeras.md",
       "category": "audit",
@@ -1194,6 +1228,7 @@
       "sunset_when": null
     },
     {
+      "id": 32,
       "name": "seo-auditor",
       "file": "agents/audit/32-seo-auditor.md",
       "category": "audit",
@@ -1227,6 +1262,7 @@
       "sunset_when": null
     },
     {
+      "id": 70,
       "name": "skills-radar",
       "file": "agents/audit/70-skills-radar.md",
       "category": "audit",
@@ -1255,6 +1291,7 @@
       "sunset_when": null
     },
     {
+      "id": 43,
       "name": "tools-checker",
       "file": "agents/audit/43-tools-checker.md",
       "category": "audit",
@@ -1282,6 +1319,7 @@
       "sunset_when": "\"Runtime exposes installed-CLI/skill state natively (capability manifest), removing the need for a haiku agent to probe each tool.\""
     },
     {
+      "id": 5,
       "name": "vision",
       "file": "agents/audit/05-vision.md",
       "category": "audit",
@@ -1315,6 +1353,7 @@
       "sunset_when": null
     },
     {
+      "id": 8,
       "name": "2b3",
       "file": "agents/session/08-2b3.md",
       "category": "session",
@@ -1350,6 +1389,7 @@
       "sunset_when": null
     },
     {
+      "id": 55,
       "name": "context-audit",
       "file": "agents/session/55-context-audit.md",
       "category": "session",
@@ -1380,6 +1420,7 @@
       "sunset_when": "\"Per-token cost drops + native setup introspection (MCP/CLAUDE.md weight auto-reported by the runtime) make a dedicated token-waste auditor redundant.\""
     },
     {
+      "id": 68,
       "name": "doc-reset",
       "file": "agents/session/68-doc-reset.md",
       "category": "session",
@@ -1410,6 +1451,7 @@
       "sunset_when": null
     },
     {
+      "id": 34,
       "name": "gandalf",
       "file": "agents/session/34-gandalf.md",
       "category": "session",
@@ -1438,6 +1480,7 @@
       "sunset_when": "\"Context windows ≥ 2M tokens + native context-budget management make proactive 50%/80% watchdogs unnecessary; model no longer drifts as context fills.\""
     },
     {
+      "id": 0,
       "name": "godspeed",
       "file": "agents/session/00-godspeed.md",
       "category": "session",
@@ -1471,8 +1514,9 @@
       "sunset_when": "\"The caching/pre-digest half (avoiding orchestrator reconnaissance to save tokens) dies once context is cheap and orchestrators can scan directly; the state-classification judgment half survives.\""
     },
     {
+      "id": 76,
       "name": "jean-claude",
-      "file": "agents/session/63-jean-claude.md",
+      "file": "agents/session/76-jean-claude.md",
       "category": "session",
       "model": "sonnet",
       "phase": "review",
@@ -1501,6 +1545,7 @@
       "sunset_when": null
     },
     {
+      "id": 11,
       "name": "robocop",
       "file": "agents/session/11-robocop.md",
       "category": "session",
@@ -1536,6 +1581,7 @@
       "sunset_when": null
     },
     {
+      "id": 46,
       "name": "rodin",
       "file": "agents/session/46-rodin.md",
       "category": "session",
@@ -1565,6 +1611,7 @@
       "sunset_when": null
     },
     {
+      "id": 38,
       "name": "sensei",
       "file": "agents/session/38-sensei.md",
       "category": "session",
@@ -1597,6 +1644,7 @@
       "sunset_when": null
     },
     {
+      "id": 4,
       "name": "task-runner",
       "file": "agents/session/04-task-runner.md",
       "category": "session",
@@ -1634,6 +1682,7 @@
       "sunset_when": null
     },
     {
+      "id": 65,
       "name": "verify",
       "file": "agents/session/65-verify.md",
       "category": "session",
@@ -1667,6 +1716,7 @@
       "sunset_when": null
     },
     {
+      "id": 57,
       "name": "xavier",
       "file": "agents/session/57-xavier.md",
       "category": "session",
@@ -1697,6 +1747,7 @@
       "sunset_when": "\"The account/context-confusion guardrail is compensatory and fades as models reliably track project identity; the destructive-action safety gate (confirm before wrong-account ops) stays valuable regardless of model IQ.\""
     },
     {
+      "id": 48,
       "name": "fluke",
       "file": "agents/mobile/48-fluke.md",
       "category": "mobile",
@@ -1730,6 +1781,7 @@
       "sunset_when": null
     },
     {
+      "id": 49,
       "name": "happy",
       "file": "agents/mobile/49-happy.md",
       "category": "mobile",
@@ -1763,6 +1815,7 @@
       "sunset_when": null
     },
     {
+      "id": 27,
       "name": "steve",
       "file": "agents/mobile/27-steve.md",
       "category": "mobile",
@@ -1796,6 +1849,7 @@
       "sunset_when": null
     },
     {
+      "id": 21,
       "name": "bifrost",
       "file": "agents/sync/21-bifrost.md",
       "category": "sync",
@@ -1828,6 +1882,7 @@
       "sunset_when": null
     },
     {
+      "id": 24,
       "name": "brigitte",
       "file": "agents/sync/24-brigitte.md",
       "category": "sync",
@@ -1865,6 +1920,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "analyze-astro",
       "file": "agents/analyze/astro.md",
       "category": "analyze",
@@ -1898,6 +1954,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "analyze-next",
       "file": "agents/analyze/next.md",
       "category": "analyze",
@@ -1931,6 +1988,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "analyze-nuxt",
       "file": "agents/analyze/nuxt.md",
       "category": "analyze",
@@ -1964,6 +2022,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "analyze-spip",
       "file": "agents/analyze/spip.md",
       "category": "analyze",
@@ -1997,6 +2056,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "analyze-swiftui",
       "file": "agents/analyze/swiftui.md",
       "category": "analyze",
@@ -2030,6 +2090,7 @@
       "sunset_when": null
     },
     {
+      "id": 64,
       "name": "benjamin",
       "file": "agents/analyze/64-benjamin.md",
       "category": "analyze",
@@ -2063,6 +2124,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "deploy-aws",
       "file": "agents/deploy/aws.md",
       "category": "deploy",
@@ -2095,6 +2157,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "deploy-cloudflare",
       "file": "agents/deploy/cloudflare.md",
       "category": "deploy",
@@ -2127,6 +2190,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "deploy-docker",
       "file": "agents/deploy/docker.md",
       "category": "deploy",
@@ -2159,6 +2223,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "deploy-fly",
       "file": "agents/deploy/fly.md",
       "category": "deploy",
@@ -2191,6 +2256,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "deploy-netlify",
       "file": "agents/deploy/netlify.md",
       "category": "deploy",
@@ -2223,6 +2289,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "deploy-vercel",
       "file": "agents/deploy/vercel.md",
       "category": "deploy",
@@ -2255,6 +2322,7 @@
       "sunset_when": null
     },
     {
+      "id": 54,
       "name": "ci-guard",
       "file": "agents/routines/54-ci-guard.md",
       "category": "routines",
@@ -2286,6 +2354,7 @@
       "sunset_when": null
     },
     {
+      "id": 53,
       "name": "routine",
       "file": "agents/routines/53-routine.md",
       "category": "routines",
@@ -2318,6 +2387,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "test-e2e",
       "file": "agents/test/e2e.md",
       "category": "test",
@@ -2351,6 +2421,7 @@
       "sunset_when": null
     },
     {
+      "id": null,
       "name": "test-unit",
       "file": "agents/test/unit.md",
       "category": "test",
@@ -2384,6 +2455,7 @@
       "sunset_when": null
     },
     {
+      "id": 4,
       "name": "backoffice-auditor",
       "file": "agents/frontend/04-backoffice-auditor.md",
       "category": "frontend",
@@ -2418,6 +2490,7 @@
       "sunset_when": null
     },
     {
+      "id": 1,
       "name": "brique",
       "file": "agents/frontend/01-brique.md",
       "category": "frontend",
@@ -2468,6 +2541,7 @@
       "sunset_when": null
     },
     {
+      "id": 0,
       "name": "frontend-orchestrateur",
       "file": "agents/frontend/00-orchestrateur.md",
       "category": "frontend",
@@ -2496,6 +2570,7 @@
       "sunset_when": null
     },
     {
+      "id": 2,
       "name": "frontend-qa",
       "file": "agents/frontend/02-frontend-qa.md",
       "category": "frontend",
@@ -2532,6 +2607,7 @@
       "sunset_when": null
     },
     {
+      "id": 6,
       "name": "pencil-generator",
       "file": "agents/frontend/06-pencil-generator.md",
       "category": "frontend",
@@ -2565,6 +2641,7 @@
       "sunset_when": null
     },
     {
+      "id": 31,
       "name": "ranma",
       "file": "agents/frontend/31-ranma.md",
       "category": "frontend",
@@ -2599,6 +2676,7 @@
       "sunset_when": null
     },
     {
+      "id": 7,
       "name": "shadcn-migrator",
       "file": "agents/frontend/07-shadcn-migrator.md",
       "category": "frontend",
@@ -2636,6 +2714,7 @@
       "sunset_when": null
     },
     {
+      "id": 58,
       "name": "stark",
       "file": "agents/frontend/58-stark.md",
       "category": "frontend",
@@ -2680,6 +2759,7 @@
       "sunset_when": null
     },
     {
+      "id": 5,
       "name": "svg-analyzer",
       "file": "agents/frontend/05-svg-analyzer.md",
       "category": "frontend",
@@ -2713,6 +2793,7 @@
       "sunset_when": null
     },
     {
+      "id": 3,
       "name": "visual-auditor",
       "file": "agents/frontend/03-visual-auditor.md",
       "category": "frontend",
@@ -2752,6 +2833,7 @@
       "sunset_when": null
     },
     {
+      "id": 1,
       "name": "audit-vps",
       "file": "agents/vps/01-audit.md",
       "category": "vps",
@@ -2784,6 +2866,7 @@
       "sunset_when": null
     },
     {
+      "id": 8,
       "name": "backups-vps",
       "file": "agents/vps/08-backups.md",
       "category": "vps",
@@ -2816,6 +2899,7 @@
       "sunset_when": null
     },
     {
+      "id": 6,
       "name": "cicd-vps",
       "file": "agents/vps/06-cicd.md",
       "category": "vps",
@@ -2848,6 +2932,7 @@
       "sunset_when": null
     },
     {
+      "id": 14,
       "name": "cleanup-vps",
       "file": "agents/vps/14-cleanup.md",
       "category": "vps",
@@ -2880,6 +2965,7 @@
       "sunset_when": null
     },
     {
+      "id": 13,
       "name": "compliance-vps",
       "file": "agents/vps/13-compliance.md",
       "category": "vps",
@@ -2912,6 +2998,7 @@
       "sunset_when": null
     },
     {
+      "id": 9,
       "name": "couts-ressources-vps",
       "file": "agents/vps/09-couts-ressources.md",
       "category": "vps",
@@ -2944,6 +3031,7 @@
       "sunset_when": null
     },
     {
+      "id": 5,
       "name": "deploiement-vps",
       "file": "agents/vps/05-deploiement.md",
       "category": "vps",
@@ -2976,6 +3064,7 @@
       "sunset_when": null
     },
     {
+      "id": 4,
       "name": "docker-vps",
       "file": "agents/vps/04-docker.md",
       "category": "vps",
@@ -3008,6 +3097,7 @@
       "sunset_when": null
     },
     {
+      "id": 12,
       "name": "documentation-vps",
       "file": "agents/vps/12-documentation.md",
       "category": "vps",
@@ -3040,6 +3130,7 @@
       "sunset_when": null
     },
     {
+      "id": 15,
       "name": "environnements-vps",
       "file": "agents/vps/15-environnements.md",
       "category": "vps",
@@ -3072,6 +3163,7 @@
       "sunset_when": null
     },
     {
+      "id": 10,
       "name": "incidents-vps",
       "file": "agents/vps/10-incidents.md",
       "category": "vps",
@@ -3104,6 +3196,7 @@
       "sunset_when": null
     },
     {
+      "id": 16,
       "name": "installateur-vps",
       "file": "agents/vps/16-installateur.md",
       "category": "vps",
@@ -3136,6 +3229,7 @@
       "sunset_when": null
     },
     {
+      "id": 11,
       "name": "migration-vps",
       "file": "agents/vps/11-migration.md",
       "category": "vps",
@@ -3168,6 +3262,7 @@
       "sunset_when": null
     },
     {
+      "id": 7,
       "name": "monitoring-vps",
       "file": "agents/vps/07-monitoring.md",
       "category": "vps",
@@ -3200,6 +3295,7 @@
       "sunset_when": null
     },
     {
+      "id": 0,
       "name": "orchestrateur-vps",
       "file": "agents/vps/00-orchestrateur.md",
       "category": "vps",
@@ -3233,6 +3329,7 @@
       "sunset_when": null
     },
     {
+      "id": 3,
       "name": "reseau-vps",
       "file": "agents/vps/03-reseau.md",
       "category": "vps",
@@ -3265,6 +3362,7 @@
       "sunset_when": null
     },
     {
+      "id": 2,
       "name": "securite-vps",
       "file": "agents/vps/02-securite.md",
       "category": "vps",

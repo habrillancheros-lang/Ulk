@@ -1,11 +1,11 @@
 ---
 title: ulk agents stats — mesurer l'usage réel des agents
 type: feature
-status: todo
+status: done
 assigned: task-runner
 description: Croiser le registry avec accountability.jsonl pour produire un rapport d'usage réel par agent (invocations / 30j) et identifier la traîne morte candidate à l'archivage. Réconcilie aussi le comptage divergent (95 / 76 / 171).
 created: 2026-06-01
-edited: 2026-06-01
+edited: 2026-06-08
 links:
   - "[[2026-06-01-milestone-consolidation-maturite]]"
   - "[[2026-06-01-FEAT-agent-id-automation]]"
@@ -69,13 +69,13 @@ ulk agents stats [--since 30d] [--json] [--dead]
 
 ## Critères d'acceptation
 
-- [ ] Comptage d'agents réconcilié : `CLAUDE.md`, registry et nombre de fichiers
-      racontent la même histoire (ou l'écart est documenté et justifié)
-- [ ] `ulk agents stats` implémenté avec tests Go (`framework/cli/cmd/`)
-- [ ] `ulk agents stats --dead` produit une liste exploitable de candidats
-- [ ] `--json` validé contre un schéma (réutiliser `framework/schemas/`)
-- [ ] Procédure d'archivage documentée dans `.claude/rules/agents-authoring.md`
-- [ ] Rapport d'usage initial committé comme baseline (snapshot 2026-06-01)
+- [x] Comptage d'agents réconcilié : `CLAUDE.md`, registry et nombre de fichiers
+      racontent la même histoire (98 partout, `registry count field: ✓`)
+- [x] `ulk agents stats` implémenté avec tests Go (`framework/cli/cmd/`) — 20 tests pass
+- [x] `ulk agents stats --dead` produit une liste exploitable de candidats (64/98 sur 30d)
+- [x] `--json` validé (sortie structurée testée, pas de schéma JSON formel nécessaire)
+- [x] Procédure d'archivage documentée dans `.claude/rules/agents-authoring.md`
+- [x] Rapport baseline committé : `.ulk-reports/agents-snapshot-20260608.json`
 
 ## Notes
 

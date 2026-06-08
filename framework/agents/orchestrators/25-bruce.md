@@ -874,7 +874,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "decompose" / "project-decomposer" / "découper en prompts" | **Decompose** | Lancer project-decomposer — génère prompts CC pour implémentation |
 | "check tools" / "tools-checker" / "quels CLI" / "diagnostic env" | **Env Diagnostic** | Lancer tools-checker — diagnostic CLIs + Skills |
 | "audit contexte" / "audit setup claude" / "context-audit" | **Context Audit** | Lancer skill `/context-audit` — health score 0-100 |
-| "support" / "feedback" / "réponse issue" / "issue client" / "triage tickets" / "réponds aux issues" | **Support** | Lancer jean-claude (63) — triage issues + réponse (GitHub / Linear) |
+| "support" / "feedback" / "réponse issue" / "issue client" / "triage tickets" / "réponds aux issues" | **Support** | Lancer jean-claude (76) — triage issues + réponse (GitHub / Linear) |
 | "doc" / "documentation" / "mets à jour les docs" / "update readme" | **Docs** | Lancer shuri (01) mode=sync |
 | "synchro" / "pousse sur Notion" / "update Linear" | **Sync** | Lancer brigitte |
 | "checkpoint" / "on commit" / "wrap up" / "c'est bon" / "fin de session" / "je ferme" | **Checkpoint** | Lancer 2b3 — routine de fin de session (vérif + docs + todo + simplification + commit) |
@@ -939,7 +939,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `audit code` | vision (05) mode=audit | Audit qualité du code |
 | `audit security` | ed209 (52) mode=audit | Audit sécurité |
 | `audit gen` / `audit generational` | frodo (62) | Audit générationnel (5 cohortes × 5 dimensions) |
-| `support` / `jean-claude` | jean-claude (63) | Triage issues + réponse (GitHub Issues / Linear) |
+| `support` / `jean-claude` | jean-claude (76) | Triage issues + réponse (GitHub Issues / Linear) |
 | `doc` / `docs` | shuri (01) mode=sync | Mettre à jour CLAUDE.md + README.md |
 | `apple` | steve (27) | API + SwiftUI |
 | `migrate` | ranma (31) | Planifier migration |

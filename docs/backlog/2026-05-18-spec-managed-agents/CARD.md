@@ -1,7 +1,7 @@
 ---
 title: Spec — Managed Agents Anthropic (intégration cloud)
 type: spec
-status: wip
+status: cancelled
 assigned: shuri
 description: Faire tourner les agents ulk en cloud autonome via l'API Managed Agents Anthropic (beta)
 created: 2026-05-18

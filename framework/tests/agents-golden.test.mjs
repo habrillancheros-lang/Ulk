@@ -188,3 +188,49 @@ describe('agents-golden : régression structurelle des agents pivots', () => {
     });
   }
 });
+
+// ── Registry invariants ───────────────────────────────────────────────────────
+// CONSOLIDATION-2 — agent-id-automation : garantit l'unicité des IDs globaux.
+// Les catégories frontend et vps ont une numérotation locale intentionnelle.
+
+const REGISTRY_PATH = path.join(FRAMEWORK_ROOT, 'agents', 'registry.json');
+const LOCAL_ID_CATEGORIES = new Set(['frontend', 'vps']);
+
+describe('registry : invariants structurels', () => {
+  test('registry.json existe et est lisible', () => {
+    assert.ok(fs.existsSync(REGISTRY_PATH), `registry.json introuvable : ${REGISTRY_PATH}`);
+  });
+
+  const registry = fs.existsSync(REGISTRY_PATH)
+    ? JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'))
+    : { agents: [] };
+
+  test('registry.json contient au moins 50 agents', () => {
+    assert.ok(registry.agents.length >= 50, `seulement ${registry.agents.length} agents indexés`);
+  });
+
+  test('aucune collision d\'ID dans l\'espace global (hors frontend/ et vps/)', () => {
+    const globalAgents = registry.agents.filter(
+      a => a.id !== null && a.id !== undefined && !LOCAL_ID_CATEGORIES.has(a.category)
+    );
+    const seen = new Map();
+    const collisions = [];
+    for (const agent of globalAgents) {
+      if (seen.has(agent.id)) {
+        collisions.push(`#${agent.id}: ${seen.get(agent.id)} vs ${agent.name} (${agent.file})`);
+      } else {
+        seen.set(agent.id, agent.name);
+      }
+    }
+    assert.deepEqual(
+      collisions,
+      [],
+      `Collisions d'ID détectées :\n${collisions.join('\n')}\nRenommer l'agent ajouté en dernier.`
+    );
+  });
+
+  test('tous les agents ont un champ name non vide', () => {
+    const unnamed = registry.agents.filter(a => !a.name);
+    assert.deepEqual(unnamed.map(a => a.file), [], 'agents sans name détectés');
+  });
+});

@@ -132,7 +132,12 @@ function buildRegistry() {
 			return Number.isFinite(n) ? n : null;
 		};
 
+		// Extract numeric ID from filename prefix (e.g. "25-bruce.md" → 25)
+		const idMatch = path.basename(relPath).match(/^(\d+)-/);
+		const numericId = idMatch ? Number.parseInt(idMatch[1], 10) : null;
+
 		agents.push({
+			id: numericId,
 			name: fm.name,
 			file: `agents/${relPath}`,
 			category: detectCategory(relPath),
@@ -305,9 +310,53 @@ function writeMarkdown(agents) {
 	console.log("✓ agents/registry.md");
 }
 
+// ─── ID collision check ───────────────────────────────────────────────────────
+
+// Categories with intentional local numbering (frontend/, vps/ subdirs)
+const LOCAL_ID_CATEGORIES = new Set(["frontend", "vps"]);
+
+function checkIdCollisions(agents) {
+	const globalAgents = agents.filter(
+		(a) => a.id !== null && !LOCAL_ID_CATEGORIES.has(a.category),
+	);
+	const seen = new Map(); // id → agent name
+	const collisions = [];
+
+	for (const agent of globalAgents) {
+		if (seen.has(agent.id)) {
+			collisions.push({
+				id: agent.id,
+				agents: [seen.get(agent.id), agent.name],
+				files: [
+					agents.find((a) => a.name === seen.get(agent.id))?.file,
+					agent.file,
+				],
+			});
+		} else {
+			seen.set(agent.id, agent.name);
+		}
+	}
+
+	return collisions;
+}
+
 // ─── Run ──────────────────────────────────────────────────────────────────────
 
 const agents = buildRegistry();
+
+const collisions = checkIdCollisions(agents);
+if (collisions.length > 0) {
+	console.error("\n❌ ID COLLISIONS DETECTED — cannot generate registry:\n");
+	for (const c of collisions) {
+		console.error(`  #${c.id}: ${c.agents.join(" vs ")}`);
+		for (const f of c.files) console.error(`    → ${f}`);
+	}
+	console.error(
+		"\nRenumber one of the conflicting agents. Next available: run `ulk agents stats` or check agents-authoring.md.",
+	);
+	process.exit(1);
+}
+
 writeJSON(agents);
 writeMarkdown(agents);
 console.log(`\nDone. ${agents.length} agents indexed.`);

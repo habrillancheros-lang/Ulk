@@ -1,11 +1,11 @@
 ---
 title: POC ed209 en Managed Agents
 type: task
-status: blocked
+status: cancelled
 assigned: task-runner
-description: Infrastructure 100% prête, aucun pré-work code restant — blocage unique et externe : ANTHROPIC_API_KEY + provisioning beta MA
+description: Annulé — beta Managed Agents Anthropic abandonnée (2026-06-08). Infra conservée dans framework/managed-agents/ si la GA arrive.
 created: 2026-05-18
-edited: 2026-05-18
+edited: 2026-06-08
 links: []
 priority: critical
 effort: M
