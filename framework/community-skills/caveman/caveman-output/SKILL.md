@@ -5,6 +5,7 @@ description: |
   removes preambles, forces emoji status. -79% output tokens (measured on 2b3).
   /caveman off to deactivate.
 license: MIT
+durability: compensatory
 metadata:
   author: ulk
   version: "2.0.0"

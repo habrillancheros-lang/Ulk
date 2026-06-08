@@ -6,6 +6,7 @@ tools: Read, Write, Bash, AskUserQuestionTool
 model: opus
 effort: xhigh
 phase: define
+durability: amplifier
 invocation: /ulk:rodin or "rodin" or "débat" or "sparring"
 extends:
   - _shared/base-rules.md

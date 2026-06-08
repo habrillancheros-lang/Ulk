@@ -115,6 +115,8 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
 
 - **Accélérateur d'authoring de skills** : [getskillify.dev](https://getskillify.dev) — outil browser statique (Jina AI, aucun backend) qui génère un `SKILL.md` complet (frontmatter + patterns + pitfalls) depuis une URL. Utile pour bootstrapper une nouvelle skill communautaire. Verdict ulk : **ADOPT-CONDITIONAL** — outil manuel complémentaire, pas de CLI, pas d'intégration install.sh. À utiliser comme point de départ, puis adapter au format ulk (`framework/community-skills/`).
 
+- **Garde-fou CLAUDE.md** : un nouvel agent s'enregistre dans `registry.json` via `generate-registry.cjs`. **Ne JAMAIS ajouter de description d'agent en prose dans CLAUDE.md** — l'index racine est borné aux agents pivots (≤ 20 lignes) et se régénère depuis `registry.md`. Tout ajout dans CLAUDE.md fait grossir le contexte de toutes les sessions.
+
 - **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **76** (75 = loki, 74 = thor, 73 = harvey, 72 = hardcode, 71 = georges, 70 = skills-radar).
   Trous individuels (historiques, ne pas réutiliser) : 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37.
   > Note : 12 n'est PAS un trou — `agents/test/` existe (agents de test).

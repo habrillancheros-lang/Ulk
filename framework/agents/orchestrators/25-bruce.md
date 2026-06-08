@@ -6,6 +6,7 @@ tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool
 model: opus
 effort: xhigh
 phase: orchestrator
+durability: amplifier
 invocation: /ulk:bruce or "bruce" or just "ulk"
 extends:
   - _shared/base-rules.md

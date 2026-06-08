@@ -141,3 +141,51 @@ Tous les agents non listés ci-dessus : session/ (sauf godspeed/gandalf/rodin/ro
 2. **Revue semestrielle** : vérifier que les agents opus justifient toujours leur coût (un agent peu utilisé peut descendre en sonnet).
 3. **Pas de dérogation** pour les agents de tâches répétables/structurées — sonnet suffit et coûte moins cher.
 4. **Mise à jour** : quand un nouveau modèle sort, mettre à jour le commentaire `# → dernier Claude Opus` ci-dessus uniquement (pas les fichiers agents).
+
+---
+
+## Axe amplificateur / compensateur
+
+> Référence : audit `docs/audits/agent-amplifier-2026-06-05.md` (O. Wulveryck, "See, Act, Correct", 2026-06-04)
+
+**Question canonique** : « Sera-t-il plus utile ou inutile quand le modèle sera 2× plus intelligent ? »
+
+### Distribution (106 entrées — 98 agents + 8 skills ulk)
+
+| Score | Catégorie | Nb | Verdict |
+|---|---|---|---|
+| +2 | Amplificateur fort | 23 | KEEP — valeur croissante avec le modèle |
+| +1 | Amplificateur modéré | 38 | KEEP — valeur stable ou croissante |
+| 0 | Neutre/mixte | 18 | WATCH — surveiller à chaque génération |
+| −1 | Compensateur modéré | 11 | WATCH — réévaluer ; valeur résiduelle |
+| −2 | Compensateur fort | 4 | SUNSET-CANDIDATE |
+
+### SUNSET-CANDIDATES (−2) — à déprécier progressivement
+
+| Agent/Skill | Condition d'invalidation |
+|---|---|
+| **caveman-output** | Quand Claude produit nativement des rapports concis sans instruction |
+| **caveman-compress** | Quand la fenêtre contextuelle est illimitée sans surcoût proportionnel |
+| **session-defaults** | Quand la gestion du contexte long est native (pas de dérive cognitive au-delà de 200K) |
+| **gandalf** | Quand les modèles maintiennent la cohérence sur contexte long sans dérive (garder comme reminder de coût) |
+
+### WATCH (−1) — compensateurs avec valeur résiduelle
+
+`context-audit` · `context-mode` · `handoff` · `xavier` · `obsidian-vault` · `tools-checker`
+
+Ces agents compensent des limites actuelles (mémoire inter-sessions, verbosité, multi-projet) qui s'érodent mais dont la valeur résiduelle (coût, sécurité, guardrail) justifie le maintien à court terme.
+
+### Amplificateurs forts (+2) — indépendants de la limite du modèle
+
+Les agents dont la valeur croît avec le modèle : **bruce · blackemperor · lovecraft · sargeras · ed209 · rodin · obiwan · benjamin · harper · harvey · astride · frodo · agathe · agamotto · brique · stark · happy · steve · strange · amiral · loki · thor · 2b3**
+
+Ces agents soit orchestrent le travail du modèle (valeur structurelle), soit accèdent à des systèmes externes que le modèle ne peut pas améliorer seul (Figma MCP, Git, CI, systèmes de déploiement), soit produisent un jugement de haut niveau (stratégique, adversarial, social) qui bénéficie directement de l'amélioration du modèle.
+
+### Politique de sunset
+
+```
+1. Revue à chaque génération majeure (Opus X → Opus X+1) — retester les SUNSET-CANDIDATES
+2. Seuil : score −2 + utilisation < 5%/semaine → proposer retrait
+3. Conserver les compensateurs sur Haiku/Sonnet même si inutiles sur Opus
+4. Sunset graduel : deprecated → opt-out par défaut → retrait
+```

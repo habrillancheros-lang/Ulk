@@ -1,7 +1,7 @@
 ---
 title: Régime du CLAUDE.md — sortir de l'anti-pattern #1 (contexte saturé à chaque tâche)
 type: task
-status: todo
+status: done
 priority: high
 assigned: Mathieu Drouet
 created: 2026-06-05

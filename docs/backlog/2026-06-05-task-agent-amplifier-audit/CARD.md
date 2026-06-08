@@ -1,7 +1,7 @@
 ---
 title: Audit amplificateur/compensateur du roster (95 agents + skills)
 type: task
-status: todo
+status: done
 priority: high
 assigned: Mathieu Drouet
 created: 2026-06-05
