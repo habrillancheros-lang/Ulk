@@ -7,6 +7,7 @@ description: |
   violations et recommandations. Utiliser sur n'importe quel codebase.
 tools: Read, Grep, Glob, Bash, Write, Task, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 caveman: true
 phase: review

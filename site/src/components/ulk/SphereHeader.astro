@@ -1,0 +1,100 @@
+---
+/**
+ * SphereHeader — en-tête de section sphère du Panthéon.
+ * Utilisé dans /pantheon/ et partout où une sphère est titrée.
+ */
+import type { SphereSlug } from '~/lib/sphere-mapping';
+import { SPHERES } from '~/lib/sphere-mapping';
+
+interface Props {
+  slug: SphereSlug;
+  count?: number;
+  /** ID pour aria-labelledby */
+  headingId?: string;
+}
+
+const { slug, count, headingId } = Astro.props;
+const info = SPHERES[slug];
+---
+
+<header class="sphere-header" data-sphere={slug}>
+  <div class="sphere-header-icon" set:html={info.icon} />
+  <div class="sphere-header-text">
+    <h2 id={headingId} class="sphere-header-name">{info.name}</h2>
+    <p class="sphere-header-subtitle">{info.subtitle}</p>
+  </div>
+  {count !== undefined && (
+    <span class="sphere-header-count">{count}</span>
+  )}
+  <span class="sphere-header-bg-icon" set:html={info.icon} aria-hidden="true" />
+</header>
+
+<style>
+.sphere-header {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--uz-space-md);
+  padding: var(--uz-space-md) 0;
+  border-bottom: 2px solid var(--sphere-color, var(--uz-border));
+}
+
+.sphere-header-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--sphere-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sphere-header-icon svg { width: 24px; height: 24px; }
+
+.sphere-header-text { flex: 1; }
+
+.sphere-header-name {
+  font-family: var(--uz-font-sans);
+  font-size: var(--uz-subheading);
+  font-weight: 600;
+  color: var(--uz-text-1);
+  margin: 0;
+}
+
+.sphere-header-subtitle {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--uz-text-4);
+  margin: 2px 0 0;
+}
+
+.sphere-header-count {
+  font-family: var(--uz-font-mono);
+  font-size: var(--uz-label);
+  color: var(--sphere-color);
+  background: var(--sphere-soft);
+  border: 1px solid var(--sphere-border);
+  padding: 2px var(--uz-space-sm);
+  flex-shrink: 0;
+}
+
+.sphere-header-bg-icon {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  color: var(--sphere-color);
+  opacity: 0.1;
+  pointer-events: none;
+}
+.sphere-header-bg-icon svg { width: 40px; height: 40px; }
+
+:global([data-theme='dark']) .sphere-header {
+  background: linear-gradient(90deg, rgba(26,0,51,0.3) 0%, transparent 70%);
+}
+:global([data-theme='dark']) .sphere-header-bg-icon { opacity: 0.2; }
+</style>

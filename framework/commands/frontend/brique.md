@@ -4,6 +4,7 @@ type: custom-command
 description: Transforms Figma designs OR Tailwind/HTML into shadcn/ui components (React/Vue)
 tools: View, Read, Grep, Glob, Write, AskUserQuestionTool, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__add_code_connect_map, mcp__shadcn__search_items_in_registries, mcp__shadcn__view_items_in_registries, mcp__shadcn__get_item_examples_from_registries, mcp__shadcn__get_project_registries, mcp__shadcn__get_add_command_for_items
 model: sonnet
+durability: amplifier
 phase: build
 invocation: /ulk:frontend:brique or /ulk:brique or "figma-shadcn" or "tw2shad" or "brique"
 extends:
@@ -12,7 +13,7 @@ extends:
   - _shared/design-source-protocol.md
 context_budget: 12000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: figma-implement-design, figma-use, shadcn, ux-movement-design
+loads_skills: hallmark, figma-implement-design, figma-use, shadcn, ux-movement-design, modern-web-guidance
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 ---
@@ -107,6 +108,14 @@ Pendant la conversion Figma/HTML → shadcn/ui, Brique implémente fidèlement l
 Install : `./install.sh --with-ux-movement-skill`. Active automatiquement sur questions composant. Références par domaine : `forms.md` · `navigation.md` · `tables.md` · `layout.md` · `components.md`.
 
 **Règle d'usage** : la skill ne remplace **pas** la maquette `docs/design.md` (source de vérité). Elle comble les angles morts. Si la maquette est explicite, suivre la maquette même si elle viole le pattern UX Movement (l'écart est une décision DA volontaire — voir Agathe 60).
+
+## Skill `modern-web-guidance` (GoogleChrome + Microsoft Edge, Apache-2.0 — opt-in)
+
+Au moment de **traduire la maquette en code HTML/CSS/JS clientside**, Brique consulte `modern-web-guidance` *en premier réflexe* (la skill se déclare MANDATORY first sur toute tâche frontend). Objectif : implémenter avec les **APIs web modernes** plutôt que des workarounds legacy hérités des poids d'entraînement — `View Transitions` au lieu de libs d'animation, `popover` / `anchor positioning` au lieu de JS de positionnement maison, `container queries` / `:has()` au lieu de media queries fragiles, `content-visibility` / `fetch priority` pour les Core Web Vitals.
+
+Recherche ad-hoc sans installer : `npx modern-web-guidance@latest search "animate a dialog modal backdrop"`. Install : `ulk skills update` (ou `npx skills add GoogleChrome/modern-web-guidance`). Empiriquement validée (+33pp d'uplift sur les évals coding agents Claude Code).
+
+**Périmètre** : UI/Layout, Scroll/Motion, perf CWV, états a11y, adaptation React/Vue/Angular. **Pas** pour le backend (SQL, ORM, routes API). **Distincte** de `ux-movement-design` (pattern UX d'un composant) et `web-platform-guidelines` (référentiel WCAG) : ici c'est *quelle API web moderne utiliser pour écrire le code*.
 
 ## Plugin `/frontend-design` — Direction esthétique
 

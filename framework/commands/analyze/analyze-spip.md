@@ -4,6 +4,7 @@ type: custom-command
 description: Analyse un projet SPIP pour inventorier les squelettes, boucles, inclusions, modèles, formulaires CVT, plugins, et détecter les problèmes de performance et bonnes pratiques. Supporte SPIP 3.x/4.x.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:analyze:spip or "analyze spip"
 extends:

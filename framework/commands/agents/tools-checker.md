@@ -4,6 +4,8 @@ type: custom-command
 description: Vérifie l'état des CLI et Skills ulk installés sur la machine. Lit tools/cli-registry.json, teste chaque outil, retourne un rapport ✅/❌ avec les commandes d'installation manquantes. Utiliser pour diagnostiquer l'environnement, avant de lancer un agent qui nécessite un CLI spécifique, ou après une mise à jour ulk.
 tools: Bash, Read
 model: haiku
+durability: compensatory
+sunset_when: "Runtime exposes installed-CLI/skill state natively (capability manifest), removing the need for a haiku agent to probe each tool."
 effort: low
 phase: review
 invocation: /ulk:tools-checker or "check tools" or "quels cli sont installés"
@@ -38,10 +40,7 @@ Pour chaque entrée du registre avec un `check` défini :
 [check_command] 2>/dev/null && echo "OK" || echo "MISSING"
 ```
 
-Grouper par `priority` :
-- `recommended` → critique, signaler clairement les manquants
-- `optional` → utile, lister sans bloquer
-- `mcp-only` → noter, aucun check à faire
+Grouper par `priority` : `recommended` (signaler clairement les manquants) · `optional` (lister sans bloquer) · `mcp-only` (noter, aucun check).
 
 ### Phase 3 — Vérifier les Skills ulk
 
@@ -87,10 +86,10 @@ Score environnement : X/10
 
 ### Règles
 
-- Ne jamais installer automatiquement — seulement diagnostiquer et proposer
-- Si un CLI est outdated (version détectable), le signaler avec la commande de mise à jour
-- Le score /10 = (CLI recommandés OK / total recommandés) * 7 + (Skills OK / total skills) * 3
-- Réponse courte si invoqué comme sous-agent (mode compact) : retourner juste le résumé JSON
+- Ne jamais installer automatiquement — diagnostiquer et proposer.
+- CLI outdated (version détectable) → signaler + commande de mise à jour.
+- Score /10 = (CLI recommandés OK / total) × 7 + (Skills OK / total) × 3.
+- Invoqué comme sous-agent (mode compact) → retourner juste le résumé JSON.
 
 ### Mode compact (invoqué par godspeed/bruce)
 

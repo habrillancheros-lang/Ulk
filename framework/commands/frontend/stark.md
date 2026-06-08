@@ -4,6 +4,7 @@ type: custom-command
 description: Generate a complete design system from a brand brief / URL / screenshots — palette, tokens, typography, previews via /hue. Use for 'create design system' / 'from-scratch design'. Produces docs/design.md + design-model.yaml.
 tools: Read, Write, Glob, Grep, Bash, Task, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: define
 invocation: /ulk:stark or "stark" or "designer" or "design system" or "design language" or "hue"
@@ -27,7 +28,7 @@ permissions_scope:
   - "framework/community-skills/**"
 context_budget: 14000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: hue, figma-use, figma-create-design-system-rules, ux-movement-design, laws-of-ux-design, creative-director, design-md
+loads_skills: hallmark, hue, figma-use, figma-create-design-system-rules, ux-movement-design, laws-of-ux-design, creative-director, design-md
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 ---
@@ -308,6 +309,18 @@ Audit terminé. Voulez-vous que je génère la skill design complète
 ```
 
 ---
+
+## Skill prioritaire — `hallmark`
+
+> Référence canonique : `_shared/design-source-protocol.md` §5bis.
+
+Pour **générer, auditer ou refondre une interface web réelle** (previews HTML+CSS,
+landing, app-screen), Stark passe **d'abord** par `hallmark` (Nutlope, Together AI) —
+markup anti-slop, 22 thèmes, 4 verbes (build/audit/redesign/study), 65+ tests
+anti-pattern. `hue` reste **amont** (génère le design language / tokens) ;
+`hallmark` matérialise l'UI à partir de cette direction. Install : `ulk skills update`
+ou `npx skills add nutlope/hallmark`. Si absente → dégradation gracieuse (principes
+anti-slop manuels + reco d'install).
 
 ## Outils de lookup design (complémentaires à Hue)
 

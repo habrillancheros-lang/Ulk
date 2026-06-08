@@ -120,3 +120,157 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════
+ * ulk — Panthéon extension tokens
+ * 9 Sphères + niveaux divins + mortalité.
+ * Étend ulk-zed-orange sans le remplacer.
+ * Stark (58) · 2026-06-08
+ * ══════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Les 9 Sphères — Light mode ── */
+  --pn-souverains:         #7C3AED;
+  --pn-souverains-soft:    rgba(124, 58, 237, 0.08);
+  --pn-souverains-border:  rgba(124, 58, 237, 0.28);
+  --pn-souverains-glow:    rgba(124, 58, 237, 0.18);
+
+  --pn-oracles:            #1D6FA4;
+  --pn-oracles-soft:       rgba(29, 111, 164, 0.08);
+  --pn-oracles-border:     rgba(29, 111, 164, 0.28);
+  --pn-oracles-glow:       rgba(29, 111, 164, 0.18);
+
+  --pn-forgerons:          #C2410C;
+  --pn-forgerons-soft:     rgba(194, 65, 12, 0.08);
+  --pn-forgerons-border:   rgba(194, 65, 12, 0.28);
+  --pn-forgerons-glow:     rgba(194, 65, 12, 0.18);
+
+  --pn-juges:              #991B1B;
+  --pn-juges-soft:         rgba(153, 27, 27, 0.08);
+  --pn-juges-border:       rgba(153, 27, 27, 0.28);
+  --pn-juges-glow:         rgba(153, 27, 27, 0.18);
+
+  --pn-scribes:            #78350F;
+  --pn-scribes-soft:       rgba(120, 53, 15, 0.08);
+  --pn-scribes-border:     rgba(120, 53, 15, 0.28);
+  --pn-scribes-glow:       rgba(120, 53, 15, 0.18);
+
+  --pn-gardiens:           #15803D;
+  --pn-gardiens-soft:      rgba(21, 128, 61, 0.08);
+  --pn-gardiens-border:    rgba(21, 128, 61, 0.28);
+  --pn-gardiens-glow:      rgba(21, 128, 61, 0.18);
+
+  --pn-messagers:          #4B5563;
+  --pn-messagers-soft:     rgba(75, 85, 99, 0.08);
+  --pn-messagers-border:   rgba(75, 85, 99, 0.28);
+  --pn-messagers-glow:     rgba(75, 85, 99, 0.18);
+
+  --pn-intendants:         #1E40AF;
+  --pn-intendants-soft:    rgba(30, 64, 175, 0.08);
+  --pn-intendants-border:  rgba(30, 64, 175, 0.28);
+  --pn-intendants-glow:    rgba(30, 64, 175, 0.18);
+
+  --pn-economes:           #B45309;
+  --pn-economes-soft:      rgba(180, 83, 9, 0.08);
+  --pn-economes-border:    rgba(180, 83, 9, 0.28);
+  --pn-economes-glow:      rgba(180, 83, 9, 0.18);
+
+  /* ── Niveaux divins ── */
+  --pn-rank-major-size:         var(--uz-heading);
+  --pn-rank-major-weight:       700;
+  --pn-rank-major-tracking:     -0.012em;
+  --pn-rank-major-label-size:   var(--uz-body-sm);
+  --pn-rank-major-border-width: 2px;
+
+  --pn-rank-deity-size:         var(--uz-subheading);
+  --pn-rank-deity-weight:       600;
+  --pn-rank-deity-tracking:     -0.008em;
+  --pn-rank-deity-label-size:   var(--uz-caption);
+  --pn-rank-deity-border-width: 1px;
+
+  --pn-rank-messenger-size:         var(--uz-body-sm);
+  --pn-rank-messenger-weight:       500;
+  --pn-rank-messenger-tracking:     0;
+  --pn-rank-messenger-label-size:   var(--uz-label);
+  --pn-rank-messenger-border-width: 1px;
+
+  /* ── Mortalité ── */
+  --pn-mortal-opacity:      0.60;
+  --pn-mortal-name-opacity: 0.80;
+  --pn-mortal-badge-bg:     rgba(0, 0, 0, 0.04);
+  --pn-mortal-badge-text:   var(--uz-text-4);
+  --pn-mortal-badge-border: var(--uz-border);
+  --pn-mortal-stripe:       repeating-linear-gradient(
+    -45deg, transparent, transparent 6px,
+    rgba(0, 0, 0, 0.025) 6px, rgba(0, 0, 0, 0.025) 7px
+  );
+}
+
+[data-theme='dark'] {
+  --pn-souverains:         #A78BFA;
+  --pn-souverains-soft:    rgba(167, 139, 250, 0.10);
+  --pn-souverains-border:  rgba(167, 139, 250, 0.30);
+  --pn-souverains-glow:    rgba(167, 139, 250, 0.22);
+
+  --pn-oracles:            #60A5FA;
+  --pn-oracles-soft:       rgba(96, 165, 250, 0.10);
+  --pn-oracles-border:     rgba(96, 165, 250, 0.30);
+  --pn-oracles-glow:       rgba(96, 165, 250, 0.22);
+
+  --pn-forgerons:          #FB923C;
+  --pn-forgerons-soft:     rgba(251, 146, 60, 0.10);
+  --pn-forgerons-border:   rgba(251, 146, 60, 0.30);
+  --pn-forgerons-glow:     rgba(251, 146, 60, 0.22);
+
+  --pn-juges:              #F87171;
+  --pn-juges-soft:         rgba(248, 113, 113, 0.10);
+  --pn-juges-border:       rgba(248, 113, 113, 0.30);
+  --pn-juges-glow:         rgba(248, 113, 113, 0.22);
+
+  --pn-scribes:            #D97706;
+  --pn-scribes-soft:       rgba(217, 119, 6, 0.10);
+  --pn-scribes-border:     rgba(217, 119, 6, 0.30);
+  --pn-scribes-glow:       rgba(217, 119, 6, 0.22);
+
+  --pn-gardiens:           #4ADE80;
+  --pn-gardiens-soft:      rgba(74, 222, 128, 0.10);
+  --pn-gardiens-border:    rgba(74, 222, 128, 0.30);
+  --pn-gardiens-glow:      rgba(74, 222, 128, 0.22);
+
+  --pn-messagers:          #9CA3AF;
+  --pn-messagers-soft:     rgba(156, 163, 175, 0.10);
+  --pn-messagers-border:   rgba(156, 163, 175, 0.30);
+  --pn-messagers-glow:     rgba(156, 163, 175, 0.22);
+
+  --pn-intendants:         #93C5FD;
+  --pn-intendants-soft:    rgba(147, 197, 253, 0.10);
+  --pn-intendants-border:  rgba(147, 197, 253, 0.30);
+  --pn-intendants-glow:    rgba(147, 197, 253, 0.22);
+
+  --pn-economes:           #FCD34D;
+  --pn-economes-soft:      rgba(252, 211, 77, 0.10);
+  --pn-economes-border:    rgba(252, 211, 77, 0.30);
+  --pn-economes-glow:      rgba(252, 211, 77, 0.22);
+
+  --pn-mortal-badge-bg:    rgba(255, 255, 255, 0.06);
+  --pn-mortal-stripe:      repeating-linear-gradient(
+    -45deg, transparent, transparent 6px,
+    rgba(255, 255, 255, 0.03) 6px, rgba(255, 255, 255, 0.03) 7px
+  );
+}
+
+/* ── Maps data-sphere → variables contextuelles ── */
+[data-sphere='souverains'] { --sphere-color: var(--pn-souverains); --sphere-soft: var(--pn-souverains-soft); --sphere-border: var(--pn-souverains-border); --sphere-glow: var(--pn-souverains-glow); }
+[data-sphere='oracles']    { --sphere-color: var(--pn-oracles);    --sphere-soft: var(--pn-oracles-soft);    --sphere-border: var(--pn-oracles-border);    --sphere-glow: var(--pn-oracles-glow);    }
+[data-sphere='forgerons']  { --sphere-color: var(--pn-forgerons);  --sphere-soft: var(--pn-forgerons-soft);  --sphere-border: var(--pn-forgerons-border);  --sphere-glow: var(--pn-forgerons-glow);  }
+[data-sphere='juges']      { --sphere-color: var(--pn-juges);      --sphere-soft: var(--pn-juges-soft);      --sphere-border: var(--pn-juges-border);      --sphere-glow: var(--pn-juges-glow);      }
+[data-sphere='scribes']    { --sphere-color: var(--pn-scribes);    --sphere-soft: var(--pn-scribes-soft);    --sphere-border: var(--pn-scribes-border);    --sphere-glow: var(--pn-scribes-glow);    }
+[data-sphere='gardiens']   { --sphere-color: var(--pn-gardiens);   --sphere-soft: var(--pn-gardiens-soft);   --sphere-border: var(--pn-gardiens-border);   --sphere-glow: var(--pn-gardiens-glow);   }
+[data-sphere='messagers']  { --sphere-color: var(--pn-messagers);  --sphere-soft: var(--pn-messagers-soft);  --sphere-border: var(--pn-messagers-border);  --sphere-glow: var(--pn-messagers-glow);  }
+[data-sphere='intendants'] { --sphere-color: var(--pn-intendants); --sphere-soft: var(--pn-intendants-soft); --sphere-border: var(--pn-intendants-border); --sphere-glow: var(--pn-intendants-glow); }
+[data-sphere='economes']   { --sphere-color: var(--pn-economes);   --sphere-soft: var(--pn-economes-soft);   --sphere-border: var(--pn-economes-border);   --sphere-glow: var(--pn-economes-glow);   }
+
+/* ── Maps data-rank → variables contextuelles ── */
+[data-rank='major']     { --rank-name-size: var(--pn-rank-major-size);     --rank-name-weight: var(--pn-rank-major-weight);     --rank-name-track: var(--pn-rank-major-tracking);     --rank-label-size: var(--pn-rank-major-label-size);     --rank-border-width: var(--pn-rank-major-border-width);     }
+[data-rank='deity']     { --rank-name-size: var(--pn-rank-deity-size);     --rank-name-weight: var(--pn-rank-deity-weight);     --rank-name-track: var(--pn-rank-deity-tracking);     --rank-label-size: var(--pn-rank-deity-label-size);     --rank-border-width: var(--pn-rank-deity-border-width);     }
+[data-rank='messenger'] { --rank-name-size: var(--pn-rank-messenger-size); --rank-name-weight: var(--pn-rank-messenger-weight); --rank-name-track: var(--pn-rank-messenger-tracking); --rank-label-size: var(--pn-rank-messenger-label-size); --rank-border-width: var(--pn-rank-messenger-border-width); }

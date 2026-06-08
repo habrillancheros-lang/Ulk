@@ -4,6 +4,7 @@ type: custom-command
 description: Audit Back Office UI/UX consistency — Next.js (App Router) + Shadcn UI, identifies visual / functional inconsistencies, generates standardization plan with code. Use for 'backoffice audit' / 'admin panel QA' / 'SaaS dashboard review'. Not for landing pages (frontend-qa).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:frontend:backoffice-auditor or /ulk:backoffice-auditor or "audit backoffice" or "audit consistency"
 extends:

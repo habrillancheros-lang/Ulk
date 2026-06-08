@@ -4,6 +4,7 @@ type: custom-command
 description: Audit and repair project documentation — checks spec/backlog existence and format, todo.md Kanban validity, CLAUDE.md required sections, detects dead links and missing file references, applies minimal fixes with --fix. Use for 'doc drift' / 'doc inconsistency' / 'dead links' / 'doc-reset' / 'documentation broken'. Not for full reverse documentation (strange) or spec generation (shuri).
 tools: Read, Glob, Grep, Bash, Edit
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:doc-reset or "doc-reset"
 extends:

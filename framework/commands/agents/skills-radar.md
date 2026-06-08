@@ -3,6 +3,7 @@ name: skills-radar
 description: Scan GitHub topics and community marketplaces for new Claude Code skills/plugins. Use for 'skills radar' / 'community skills veille' / 'weekly skills scan' / 'ulk skills refresh'. Produces scored weekly report in docs/skills-radar/. Not for installing skills (ulk skills update) or auditing installed skills (tools-checker).
 tools: Bash, Read, Glob
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:skills-radar or "skills radar" or "veille skills"
 extends:

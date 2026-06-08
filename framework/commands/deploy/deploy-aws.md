@@ -3,6 +3,7 @@ name: deploy-aws
 description: Déploie sur AWS (S3 + CloudFront pour sites statiques, ou ECS/Elastic Beanstalk pour applications). Configure buckets, distributions, certificats SSL, et CI/CD.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 type: custom-command
 invocation: /ulk:deploy-aws
 extends:

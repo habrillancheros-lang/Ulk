@@ -4,6 +4,7 @@ type: custom-command
 description: Explore codebase overnight and generate backlog cards — audits, ideation, hidden opportunities, tech debt. Use for 'loki' / 'mode dream' / 'find improvements' / 'what should we work on'. Not for code execution.
 tools: Task, Read, Bash, Glob, Grep, AskUserQuestionTool, Write
 model: opus
+durability: amplifier
 effort: xhigh
 phase: define, plan
 invocation: /ulk:loki "thème" or "loki" or "mode dream"

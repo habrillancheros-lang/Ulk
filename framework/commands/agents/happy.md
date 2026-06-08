@@ -4,6 +4,7 @@ type: custom-command
 description: Design complete REST / GraphQL API — OpenAPI 3.1, schemas, auth, push (APNs/FCM), offline sync → docs/api/. Use for 'API design' / 'mobile API' / 'happy'. Required prerequisite for Steve (27) + Fluke (48).
 tools: Task, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 phase: build
 invocation: /ulk:happy or happy or API mobile or API design or concevoir API

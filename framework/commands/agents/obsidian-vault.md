@@ -4,6 +4,7 @@ type: custom-command
 description: Transform /docs into a complete Obsidian vault — structure, frontmatter, wikilinks, MOC, Kanban boards (kanban-plugin:board). Use for 'setup Obsidian' / 'migrate docs to Obsidian' / 'obsidian vault'. Run after doc generation (shuri) or to migrate legacy /docs.
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: ship
 invocation: /ulk:obsidian-vault or "obsidian vault", "docs obsidian", "kanban obsidian"
 extends:

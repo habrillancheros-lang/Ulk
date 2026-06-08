@@ -4,6 +4,7 @@ type: custom-command
 description: Reverse-document a codebase or reverse-engineer AI prompts — generates docs/rewrite/ (spec, tech doc, architecture). Use for 'undocumented legacy' / 'what does this code do' / 'reverse this prompt'.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool, Task
 model: opus
+durability: amplifier
 effort: xhigh
 phase: review
 invocation: /ulk:strange or "strange" or "strange mode=prompt" or "reverse prompt" or "retroingénierie prompt"

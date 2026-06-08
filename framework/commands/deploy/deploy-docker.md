@@ -3,6 +3,7 @@ name: deploy-docker
 description: Generate and deploy Docker containers — creates optimized Dockerfile / docker-compose.yml per stack, builds images, deploys on Docker / Docker Swarm / Kubernetes. Use for 'dockerize' / 'deploy docker' / 'container setup'. Not for cloud hosting (vercel, railway).
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 type: custom-command
 invocation: /ulk:deploy-docker
 extends:

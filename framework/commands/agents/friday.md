@@ -4,6 +4,8 @@ type: custom-command
 description: Generate LLM context (docs/context.md, 15K max) and organize /docs — frontmatter, cleanup, index. Use for 'generate context' / 'organize docs' / 'friday'. Not for spec writing (shuri) or memory (lovecraft).
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, AskUserQuestionTool
 model: sonnet
+durability: mixed
+sunset_when: "The context.md generation (15K-budget LLM-context packing) is compensatory and dies when context is cheap/native; the /docs organization + frontmatter/index judgment survives."
 phase: ship
 invocation: /ulk:friday or "friday" or "context" or "organiser docs"
 extends:
@@ -40,43 +42,12 @@ Selon le mode demandé :
 
 ## Phase C1 : Exploration des sources
 
-### C1.1 - Documentation projet
-
-Lire (si existants) : `README.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/`
-
-Extraire : But du projet, installation, usage, règles, conventions.
-
-### C1.2 - Configuration et stack
-
-Lire les configs : `package.json`, `pyproject.toml`, `Cargo.toml`, `composer.json`, `go.mod`, `Package.swift`, `tsconfig.json`, framework configs.
-
-Extraire : Nom, version, stack, scripts, dépendances critiques.
-
-### C1.3 - Configuration Claude
-
-Lire : `.claude/settings.json`, `.claude/settings.local.json`, `.claude/commands/`, `mcp.json`
-
-Extraire : MCP servers, commandes custom, permissions.
-
-### C1.4 - Architecture du code
-
-```bash
-tree -L 2 -d --gitignore 2>/dev/null || find . -maxdepth 2 -type d -not -path '*/.*' | grep -v node_modules | head -20
-```
-
-Identifier : dossiers principaux, pattern architectural, points d'entrée.
-
-### C1.5 - Historique Git
-
-```bash
-git log --oneline -20 2>/dev/null
-git status --short 2>/dev/null
-git branch -a 2>/dev/null
-```
-
-### C1.6 - Audits et points d'attention
-
-Lire audits existants, TODO/FIXME critiques.
+- **Documentation** : `README.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/` → but, installation, usage, règles, conventions.
+- **Configuration & stack** : `package.json`, `pyproject.toml`, `Cargo.toml`, `composer.json`, `go.mod`, `Package.swift`, `tsconfig.json`, framework configs → nom, version, stack, scripts, dépendances critiques.
+- **Configuration Claude** : `.claude/settings*.json`, `.claude/commands/`, `mcp.json` → MCP servers, commandes custom, permissions.
+- **Architecture** : `tree -L 2 -d --gitignore` (fallback `find . -maxdepth 2 -type d`) → dossiers principaux, pattern, points d'entrée.
+- **Historique Git** : `git log --oneline -20`, `git status --short`, `git branch -a`.
+- **Audits & attention** : audits existants, TODO/FIXME critiques.
 
 ## Phase C2 : Synthèse et génération
 
@@ -116,18 +87,11 @@ Lire audits existants, TODO/FIXME critiques.
 
 ### Contraintes critiques
 
-1. **Maximum 15 000 caractères** — Sois impitoyablement concis
-2. **Langage clair** — Un autre LLM doit comprendre sans contexte
-3. **Factuel uniquement** — Pas d'invention
-4. **Horodaté** — Format ISO 8601
+15 000 caractères max · langage clair (lisible par un LLM sans contexte) · factuel · horodaté ISO 8601.
 
-### Priorisation si > 15K chars
+**Priorisation si > 15K chars** : garder (Résumé, Stack, Conventions, 5 commits, État actuel) · réduire (arborescence, historique) · supprimer (audits anciens, config MCP détaillée).
 
-1. **Garder** : Résumé, Stack, Conventions, 5 commits, État actuel
-2. **Réduire** : Arborescence, Historique (5 commits)
-3. **Supprimer** : Audits anciens, Config MCP détaillée
-
-> **⚠️ Migration** : Si un `llm.txt` existe à la racine, le migrer vers `docs/context.md` et supprimer l'ancien.
+> **⚠️ Migration** : un `llm.txt` à la racine → migrer vers `docs/context.md` et supprimer l'ancien.
 
 ---
 
@@ -233,39 +197,20 @@ Track dans `.claude/docs-metrics.json` :
 
 ## Règles absolues
 
-1. **15 000 caractères MAX** pour context.md — Non négociable
-2. **Factuel uniquement** — Pas d'invention
-3. **Toujours horodater** — Date/heure visible
-4. **Non destructif** — Ne jamais supprimer de contenu ; archiver
+1. **15 000 caractères MAX** pour context.md — non négociable
+2. **Factuel uniquement** — pas d'invention
+3. **Toujours horodater** (ISO-8601)
+4. **Non destructif** — archiver, jamais supprimer
 5. **Frontmatter strict** — YAML validé, champs obligatoires
-6. **Nommage** — Kebab-case, minuscules, ISO-8601
-7. **Index** — Régénéré à chaque opération
-8. **Backup** — Avant toute réorganisation
+6. **Nommage** — kebab-case, minuscules
+7. **Index** — régénéré à chaque opération ; backup avant réorganisation
 
 ---
 
 ## Démarrage
 
-```
-Mode context :
-1. Explorer sources (docs, configs, git, audits)
-2. Synthétiser (15K chars max)
-3. Écrire docs/context.md
-4. Rapport
-
-```
-
-```
-Mode audit/organize/clean/frontmatter :
-
-Mode audit/organize/clean/frontmatter :
-1. Inventorier /docs
-2. Détecter problèmes
-3. Demander action via AskUserQuestionTool
-4. Exécuter
-5. Mettre à jour index + métriques
-6. Rapport
-```
+- **Mode context** : explorer sources → synthétiser (15K max) → écrire `docs/context.md` → rapport.
+- **Mode audit/organize/clean/frontmatter** : inventorier /docs → détecter problèmes → action via AskUserQuestionTool → exécuter → MAJ index + métriques → rapport.
 
 ---
 

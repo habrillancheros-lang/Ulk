@@ -10,9 +10,21 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import Card from '~/components/srcl/Card.astro';
 import Button from '~/components/srcl/Button.astro';
 import Divider from '~/components/srcl/Divider.astro';
+import { SPHERES, sphereForAgent, type SphereSlug } from '~/lib/sphere-mapping';
 
 const allAgents = await getCollection('agents');
 const agentCount = allAgents.length;
+
+// Compter les agents par sphère pour le teaser
+const sphereCounts: Record<SphereSlug, number> = Object.fromEntries(
+  Object.keys(SPHERES).map((s) => [s, 0])
+) as Record<SphereSlug, number>;
+for (const a of allAgents) sphereCounts[sphereForAgent(a.id)]++;
+
+const sphereOrder: SphereSlug[] = [
+  'souverains', 'oracles', 'forgerons', 'juges',
+  'scribes', 'gardiens', 'messagers', 'intendants', 'economes',
+];
 
 const tagline = `${agentCount} agents. One orchestrator. From first spark to production.`;
 
@@ -119,37 +131,75 @@ const useCases = [
   title="ulk — AI-assisted development toolkit"
   description={tagline}
 >
-  {/* ── Hero ─────────────────────────────────────────── */}
-  <div class="u-container-wide hz-hero-wrap">
-  <section class="hz-hero">
-    {/* crosshatch grid — masked to fade upward */}
-    <svg aria-hidden="true" class="hz-hero-grid">
+  {/* ── Hero Cosmique ─────────────────────────────────── */}
+  <section class="pn-hero" aria-label="Présentation ulk Panthéon">
+    {/* Blueprint-grid overlay */}
+    <svg aria-hidden="true" class="pn-hero-grid">
       <defs>
-        <pattern id="hz-grid-pat" width="10" height="10" patternUnits="userSpaceOnUse" x="-1" y="-1">
+        <pattern id="pn-grid-pat" width="10" height="10" patternUnits="userSpaceOnUse">
           <path d="M.5 10V.5H10" fill="none" stroke-dasharray="0"></path>
         </pattern>
       </defs>
-      <rect width="100%" height="100%" stroke-width="0" fill="url(#hz-grid-pat)"></rect>
+      <rect width="100%" height="100%" stroke-width="0" fill="url(#pn-grid-pat)"></rect>
     </svg>
 
-    <div class="hz-hero-inner">
-      <div class="hz-hero-text">
-        <h1 class="hz-hero-title">From first spark<br/>to production.</h1>
-        <p class="hz-hero-lede">
-          {agentCount} specialized agents for Claude Code.<br/>
-          Every phase covered — no lock-in, no runtime deps.
-        </p>
+    <div class="pn-hero-inner">
+      <p class="pn-hero-eyebrow">{agentCount} dieux · 9 Sphères · un seul framework</p>
+      <h1 class="pn-hero-title">ulk</h1>
+      <p class="pn-hero-lede">
+        Le Panthéon des agents Claude Code<br/>pour les product builders.
+      </p>
+      <div class="pn-hero-btns">
+        <Button theme="primary" href="/install">Installer →</Button>
+        <Button theme="secondary" href="https://github.com/izo/ulk">GitHub</Button>
       </div>
-      <div class="hz-hero-actions">
-        <div class="hz-hero-btns">
-          <Button theme="primary" href="/install">Install →</Button>
-          <Button theme="secondary" href="https://github.com/izo/ulk">GitHub</Button>
-        </div>
-        <p class="hz-hero-platform">Claude Code 2.1+ · macOS · Linux · Windows · Codex CLI · Gemini CLI · Mistral Vibe</p>
-      </div>
+      <p class="pn-hero-platform">Claude Code 2.1+ · macOS · Linux · Windows · Codex · Gemini · Mistral</p>
+    </div>
+
+    {/* Double porte d'entrée */}
+    <div class="pn-gates">
+      <a href="/pantheon" class="pn-gate">
+        <span class="pn-gate-eyebrow">Explorer</span>
+        <span class="pn-gate-label">Le Panthéon</span>
+        <span class="pn-gate-desc">Les Sphères · les dieux majeurs · les alliances</span>
+        <span class="pn-gate-cta">→ Entrer dans l'Olympe</span>
+      </a>
+      <div class="pn-gate-sep" aria-hidden="true"></div>
+      <a href="/agents" class="pn-gate">
+        <span class="pn-gate-eyebrow">Chercher</span>
+        <span class="pn-gate-label">Un outil</span>
+        <span class="pn-gate-desc">Par nom, sphère, modèle ou durabilité.</span>
+        <span class="pn-gate-cta">→ Ouvrir l'index</span>
+      </a>
     </div>
   </section>
-  </div>
+
+  <Divider />
+
+  {/* ── Teaser 9 Sphères ─────────────────────────────── */}
+  <section class="u-container-wide hz-section hz-spheres-section" aria-labelledby="spheres-heading">
+    <header class="hz-section__head">
+      <h2 class="u-label" id="spheres-heading">LES 9 SPHÈRES</h2>
+      <p class="hz-section__sub">Chaque sphère regroupe des agents partageant la même mission.</p>
+    </header>
+    <div class="hz-spheres-grid">
+      {sphereOrder.map((slug) => {
+        const info = SPHERES[slug];
+        const count = sphereCounts[slug];
+        return (
+          <a href={`/pantheon/?sphere=${slug}`} class="hz-sphere-card" data-sphere={slug}>
+            <span class="hz-sphere-icon" set:html={info.icon} />
+            <span class="hz-sphere-name">{info.name}</span>
+            <span class="hz-sphere-sub">{info.subtitle}</span>
+            <span class="hz-sphere-count">{count}</span>
+          </a>
+        );
+      })}
+    </div>
+    <div class="hz-spheres-cta">
+      <Button theme="ghost" href="/pantheon">Explorer le Panthéon complet →</Button>
+    </div>
+  </section>
 
   <Divider />
 
@@ -272,46 +322,32 @@ cd ulk && ./install.sh`}</code></pre>
 </BaseLayout>
 
 <style>
-  /* ── Zed-style hero ───────────────────────────── */
-  .hz-hero-wrap {
-    padding-block: var(--uz-space-md);
-  }
-
-  .hz-hero {
+  /* ── Hero Cosmique Panthéon ───────────────────── */
+  .pn-hero {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    width: 100%;
-    padding: var(--uz-space-xl) var(--uz-space-xl); /* 24px = 1 cell */
+    background: linear-gradient(135deg, #1A0033 0%, #7B0080 45%, #00E5FF 100%);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--uz-space-lg);
-    background: linear-gradient(to top, rgba(255, 107, 31, 0.07) 0%, transparent 60%);
-    border: 1px solid var(--uz-border);
-    border-radius: var(--uz-radius-lg);
+    align-items: stretch;
+    gap: 0;
+    /* Pas de border-radius — radius 0 */
   }
 
-  :global([data-theme='dark']) .hz-hero {
-    background: linear-gradient(to top, rgba(255, 107, 31, 0.04) 0%, transparent 60%);
-  }
-
-  .hz-hero-grid {
+  .pn-hero-grid {
     pointer-events: none;
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     width: 100%;
     height: 100%;
-    stroke: var(--uz-accent);
-    fill: var(--uz-accent);
-    opacity: 0.08;
-    -webkit-mask-image: linear-gradient(to top, rgba(255,255,255,0.9), transparent 70%);
-    mask-image: linear-gradient(to top, rgba(255,255,255,0.9), transparent 70%);
+    stroke: rgba(255, 255, 255, 1);
+    fill: rgba(255, 255, 255, 1);
+    opacity: 0.07;
   }
 
-  .hz-hero-inner {
+  .pn-hero-inner {
     position: relative;
     z-index: 1;
     display: flex;
@@ -320,53 +356,184 @@ cd ulk && ./install.sh`}</code></pre>
     justify-content: center;
     gap: var(--uz-space-md);
     text-align: center;
+    padding: clamp(48px, 8vw, 96px) var(--uz-space-xl);
   }
 
-  .hz-hero-text {
-    display: flex;
-    flex-direction: column;
-    gap: var(--uz-space-sm);
-  }
-
-  .hz-hero-title {
-    font: 600 var(--uz-display-xl) / var(--uz-lh-display-xl) var(--uz-font-sans);
-    letter-spacing: var(--uz-tracking-display-xl);
-    color: var(--uz-accent);
+  .pn-hero-eyebrow {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
     margin: 0;
-    text-wrap: balance;
   }
 
-  .hz-hero-lede {
-    font: 400 var(--uz-subheading) / var(--uz-lh-subheading) var(--uz-font-sans);
-    color: var(--uz-text-2);
-    max-width: 46ch;
+  .pn-hero-title {
+    font: 700 clamp(56px, 10vw, 96px) / 1 var(--uz-font-sans);
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin: 0;
+  }
+
+  .pn-hero-lede {
+    font: 400 var(--uz-subheading) / 1.5 var(--uz-font-sans);
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 42ch;
     margin: 0 auto;
     text-wrap: balance;
   }
 
-  .hz-hero-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--uz-space-md);
-    width: 100%;
-  }
-
-  .hz-hero-btns {
+  .pn-hero-btns {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: var(--uz-space-sm);
     flex-wrap: wrap;
+    margin-top: var(--uz-space-sm);
   }
 
-  .hz-hero-platform {
+  .pn-hero-platform {
     font-family: var(--uz-font-mono);
     font-size: var(--uz-caption);
-    color: var(--uz-text-4);
+    color: rgba(255, 255, 255, 0.35);
     text-transform: uppercase;
-    letter-spacing: var(--uz-tracking-mono-caps);
+    letter-spacing: 0.08em;
     margin: 0;
+  }
+
+  /* ── Double porte ─────────────────────────────── */
+  .pn-gates {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    background: rgba(10, 0, 24, 0.7);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .pn-gate {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uz-space-xs);
+    padding: var(--uz-space-xl) var(--uz-space-2xl);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .pn-gate:hover {
+    background: rgba(255, 255, 255, 0.05);
+    text-decoration: none;
+  }
+
+  .pn-gate-sep {
+    width: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    align-self: stretch;
+  }
+
+  .pn-gate-eyebrow {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .pn-gate-label {
+    font-family: var(--uz-font-sans);
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .pn-gate-desc {
+    font-family: var(--uz-font-sans);
+    font-size: var(--uz-body-sm);
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.4;
+  }
+
+  .pn-gate-cta {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-label);
+    letter-spacing: 0.04em;
+    color: #00E5FF;
+    margin-top: var(--uz-space-sm);
+  }
+
+  .pn-gate:hover .pn-gate-cta {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── Teaser 9 sphères ────────────────────────── */
+  .hz-spheres-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--uz-border);
+    border: 1px solid var(--uz-border);
+    margin-bottom: var(--uz-space-xl);
+  }
+
+  .hz-sphere-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uz-space-xs);
+    padding: var(--uz-space-xl);
+    background: var(--uz-bg);
+    text-decoration: none;
+    position: relative;
+    transition: background 0.15s;
+  }
+
+  .hz-sphere-card:hover {
+    background: var(--sphere-soft, var(--uz-surface-1));
+    text-decoration: none;
+  }
+
+  .hz-sphere-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--sphere-color, var(--uz-text-3));
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--uz-space-xs);
+  }
+  .hz-sphere-icon svg { width: 20px; height: 20px; }
+
+  .hz-sphere-name {
+    font-family: var(--uz-font-sans);
+    font-size: var(--uz-body-sm);
+    font-weight: 600;
+    color: var(--uz-text-1);
+  }
+
+  .hz-sphere-sub {
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--uz-text-4);
+  }
+
+  .hz-sphere-count {
+    position: absolute;
+    top: var(--uz-space-md);
+    right: var(--uz-space-md);
+    font-family: var(--uz-font-mono);
+    font-size: var(--uz-caption);
+    color: var(--sphere-color, var(--uz-text-4));
+    background: var(--sphere-soft, var(--uz-surface-2));
+    border: 1px solid var(--sphere-border, var(--uz-border));
+    padding: 1px 6px;
+    line-height: 1.4;
+  }
+
+  .hz-spheres-cta {
+    display: flex;
+    justify-content: flex-end;
   }
 
   /* ── Section layout — 24px grid multiples ───────── */
@@ -688,17 +855,17 @@ cd ulk && ./install.sh`}</code></pre>
   }
 
   @media (max-width: 640px) {
-    .hz-hero {
-      padding: var(--uz-space-3xl) var(--uz-space-md);
+    .pn-gates {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto;
     }
-
-    .hz-hero-title {
-      font-size: 36px;
-      line-height: 40px;
+    .pn-gate-sep {
+      width: auto;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
     }
-
-    .hz-hero-lede {
-      font-size: var(--uz-body);
+    .pn-gate {
+      padding: var(--uz-space-lg) var(--uz-space-md);
     }
 
     .hz-section {
@@ -729,6 +896,10 @@ cd ulk && ./install.sh`}</code></pre>
 
     .hz-phase:nth-child(n+3) {
       border-top: 1px solid var(--uz-border);
+    }
+
+    .hz-spheres-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .hz-qs-grid {

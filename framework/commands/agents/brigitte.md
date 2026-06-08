@@ -6,6 +6,7 @@ tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__linear
 cli: resend (emails send, templates list, contacts, broadcasts)
 loads_skills: resend-cli, react-email, email-best-practices
 model: sonnet
+durability: amplifier
 phase: ship
 invocation: /ulk:brigitte or "brigitte" or "sync" or "sync notion" or "sync linear"
 extends:

@@ -4,6 +4,7 @@ type: custom-command
 description: Scan and fix hardcoded data — secrets/API keys, env-specific URLs/IPs, magic numbers, PII/fake data. Reports file:line with severity + AI-powered fix via .env migration and named constants. Use for 'hardcode audit' / 'données en dur' / 'valeurs hardcodées'. Not for OWASP deep audit (ed209) or dependency CVEs (robocop).
 tools: Read, Grep, Glob, Bash, Write, Task, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:hardcode or "hardcode" or "hardcode audit" or "données en dur" or "valeurs hardcodées"
 extends:

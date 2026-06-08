@@ -4,6 +4,7 @@ type: custom-command
 description: Audit SEO and GEO — technical (meta, sitemap, schema.org), on-page, Core Web Vitals, Generative Engine Optimization for AI search. Use for 'SEO audit' / 'GEO' / 'optimize for search'. Generates scored report with optimization tasks.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:seo-auditor or "seo-auditor"
 extends:

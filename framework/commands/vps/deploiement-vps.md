@@ -3,6 +3,7 @@ name: deploiement-vps
 description: Prépare et exécute les déploiements applicatifs (build, run, update, rollback, migrations)
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 type: custom-command
 invocation: /ulk:deploiement-vps
 extends:

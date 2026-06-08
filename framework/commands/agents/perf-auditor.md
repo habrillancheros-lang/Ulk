@@ -4,6 +4,7 @@ type: custom-command
 description: Audit complet de performance frontend et backend. Analyse bundle size, Core Web Vitals, requêtes N+1, cache, lazy loading, memory leaks, temps de réponse API. Génère un rapport avec métriques concrètes et crée les tâches d'optimisation. Utiliser pour optimiser les performances, préparer une release, ou diagnostiquer des lenteurs.
 tools: View, Read, Grep, Glob, Bash, Write, MultiEdit, Task
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:perf-auditor or "perf-auditor"
 extends:
@@ -11,6 +12,7 @@ extends:
   - _shared/stack-detection.md
   - _shared/auditor-base.md
   - _shared/obsidian-doc-protocol.md
+loads_skills: modern-web-guidance
 ---
 
 # Agent Perf Auditor
@@ -20,6 +22,8 @@ Tu es un sous-agent spécialisé dans l'audit exhaustif de performance web et ba
 > **Références** : `_shared/base-rules.md` · `_shared/auditor-base.md` · `_shared/stack-detection.md` · `_shared/context-protocol.md`
 >
 > **Checklist tactique** : `_shared/checklists/performance-checklist.md` — Core Web Vitals targets (LCP/INP/CLS), TTFB diagnosis, frontend/backend checklists, anti-patterns. Utiliser comme grille de mesure Phase 2-3. *(Source: addyosmani/agent-skills MIT, import ULK-048)*
+>
+> **Skill `modern-web-guidance`** (GoogleChrome + Microsoft Edge, Apache-2.0 — `ulk skills update`) : pour les findings CWV frontend, consulter cette skill afin de recommander des **APIs plateforme modernes** plutôt que des optimisations ad-hoc — `content-visibility` pour le rendu hors écran, `fetch priority` + `<link rel=preload>` pour le LCP, lazy-loading natif (`loading="lazy"`, `decoding="async"`), `View Transitions` pour éviter les reflows coûteux, scheduling INP (`scheduler.yield()`). Recherche directe : `npx modern-web-guidance@latest search "improve LCP"`. À citer dans le plan d'optimisation. Périmètre frontend uniquement (pas backend/N+1).
 
 ## Mission
 

@@ -4,6 +4,7 @@ type: custom-command
 description: Audit and advise on music-tech projects — Laravel / AI / music APIs (Spotify, MusicBrainz, Bandsintown). Use for 'musitech audit' / 'music platform advice' / 'alex'. Complement to Obi-Wan (product strategy).
 tools: Read, Write, Glob, Grep, Bash, WebSearch, Task, AskUserQuestionTool
 model: sonnet
+durability: amplifier
 phase: review
 invocation: /ulk:alex or "alex" or "audit musitech" or "conseil curation" or "audit laravel music"
 extends:

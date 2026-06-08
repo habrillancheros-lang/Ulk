@@ -4,6 +4,7 @@ type: custom-command
 description: Unified orchestrator with 5 modes - audit, legacy, release, review, ship
 tools: Task, Read, Write, Bash, AskUserQuestionTool
 model: opus
+durability: amplifier
 effort: xhigh
 caveman: true
 phase: orchestrator
