@@ -2,7 +2,7 @@
 
 > **Compatible avec** : OpenAI Codex CLI · Mistral Vibe · Google Gemini CLI (voir aussi `GEMINI.md`)
 >
-> ulk est un monorepo de **94 agents IA spécialisés** pour Claude Code, portable vers d'autres CLI LLM.
+> ulk est un monorepo de **98 agents IA spécialisés** pour Claude Code, portable vers d'autres CLI LLM.
 > Ce fichier fournit le contexte projet pour que l'agent puisse travailler efficacement dans ce repo.
 
 ## Qu'est-ce qu'ulk ?
@@ -12,7 +12,7 @@ ulk est une boîte à outils de développement assisté par IA — une collectio
 **Structure principale :**
 ```
 framework/
-├── agents/          # 94 agents .md avec frontmatter YAML
+├── agents/          # 98 agents .md avec frontmatter YAML
 │   ├── _shared/     # Protocoles partagés (base-rules, context-hygiene, etc.)
 │   ├── orchestrators/  # Bruce, Blackemperor, Tony, Mathieu, Lovecraft
 │   ├── audit/       # Sargeras, ED-209, Harper, Vision, Perf, SEO, A11y
