@@ -6,6 +6,7 @@
 
 ## Changelog
 
+- 2026-06-08 · agathe (60) · Pivot palette : VT devient palette principale (pas dark-only, pas orange) + icônes Streamline Pixel (Iconify) + 9 gravures CC0 sourçées (Met Museum + BnF Gallica). Dossier DA : docs/design-site/.
 - 2026-06-08 · stark · Refonte Panthéon — ajout sphères, niveaux divins, mortalité ; réconciliation avec tokens.css actuel (ulk-zed-orange)
 - 2026-05-18 · task-runner · ajout section TUI/CLI — grille 4 bandes installateur
 
@@ -13,14 +14,16 @@
 
 ## 1. Thème & principes directeurs
 
-**ulk-zed-orange** — éditorial technique, densité contrôlée, un seul accent chromatique.
-
-Le Panthéon n'est pas un thème qui remplace ce système. C'est une **couche sémantique** qui s'y ajoute : couleurs de sphère, niveaux de puissance divine, marquage de mortalité. Les tokens structurels (fond, texte, orange accent) restent immuables.
+**Violet Tempest** — hermétique érudit, gravures antiques duotone, icônes pixel art.  
+Réf. : `hermes-agent.nousresearch.com`. Décision Agathe (60) 2026-06-08.
 
 **Principes inviolables** :
 - Radii : **0** partout, sans exception ni négociation
-- Accent orange (#FF6B1F) : couleur d'action unique, jamais écrasée
+- **Pas d'orange** — palette Violet Tempest (`#1A0033` / `#FF00FF` / `#00E5FF`)
+- Accent light : violet `#7C3AED` · Accent cosmique : cyan `#00E5FF`
+- Magenta/cyan = glow halo (max 20 % opacité), jamais surface
 - Typographie Geist : corps et mono, pas de serif
+- Icônes : Streamline Pixel (Iconify `streamline-pixel`)
 - Blueprint grid 24px : tout snap sur la grille
 
 ---
@@ -177,6 +180,61 @@ Spec complète dans `docs/reports/stark-site-pantheon-2026-06-08.md`.
 - `gandalf` · compensatory · "Context windows ≥ 2M tokens + native context-budget management…"
 
 **Agents mixed** (partiellement mortels) : `friday`, `claude-md-optimizer`, `godspeed`, `xavier`. Traitement identique aux compensatoires — le `sunset_when` documente quelle moitié disparaît.
+
+---
+
+## 5bis. Couche cosmique — Violet Tempest
+
+> **Registre assumé : hermétique érudit.** Réf. : `hermes-agent.nousresearch.com`.
+> Violet Tempest n'est **pas un thème** — c'est une **couche** qui ne s'active que sur fond sombre. Le divin ne vient pas de la couleur, il vient de la gravure antique. Le néon n'est qu'un *glow*, jamais une surface.
+
+### Palette cosmique
+
+| Token | Hex | Rôle |
+|-------|-----|------|
+| `--pn-cosmic-deep` | `#1A0033` | Fond cosmique, ombres des gravures duotone |
+| `--pn-cosmic-magenta` | `#FF00FF` | Glow d'accent — halos uniquement, jamais surface |
+| `--pn-cosmic-aqua` | `#00E5FF` | Hautes lumières des gravures duotone, glow froid |
+
+### Règle d'or — périmètre strict
+
+Violet Tempest n'existe **que sur fond sombre**. Sur `--uz-bg` clair (papier), c'est orange et noir, sans exception.
+
+| Zone | Cosmique autorisé | Règle |
+|------|-------------------|-------|
+| Hero homepage | ✅ | Dégradé fond + glow + gravure filigrane |
+| Fiche deity **dark mode** | ✅ | Header cosmique + glow sphère |
+| Illustrations antiques | ✅ | **Duotone** obligatoire — jamais couleurs d'origine |
+| Glows / halos | ✅ | Dark mode uniquement |
+| Catalogue clair · doc · nav · body | ❌ **Interdit** | Reste `ulk-zed-orange` éditorial |
+
+### Illustrations antiques — traitement
+
+Les gravures domaine public **ne gardent jamais leur sépia d'origine**. Duotone systématique :
+
+- **Ombres** : `--pn-cosmic-deep` (#1A0033) · **Hautes lumières** : `--pn-cosmic-aqua` (#00E5FF), ou `--pn-cosmic-magenta` selon la sphère.
+- **Opacité** : 8–12 % en filigrane de fond (hero, deity header) · 100 % en vignette cadrée (illustration de sphère).
+- **Blend** : `mix-blend-mode: screen` ou `luminosity` sur fond cosmique.
+- **Glow** : halo `0 0 60px` à 20 % max, dark mode only. Discret — le glow accompagne, ne domine pas.
+
+### Sources domaine public (CC0, sourçables)
+
+| Source | Contenu | Licence |
+|--------|---------|---------|
+| Met Museum Open Access | Gravures mythologiques, statuaire gréco-romaine | CC0 |
+| Rijksmuseum | Gravures cuivre XVIᵉ–XVIIᵉ, dieux antiques | CC0 / PD |
+| BnF Gallica | Planches alchimiques, hermétisme, blasons | Domaine public |
+| NYPL Digital Collections | Engravings classiques HD | Domaine public |
+| Wikimedia Commons | Domaine public vérifiable | PD |
+
+Une gravure par sphère, choisie pour le mythe : Héphaïstos (Forgerons), balance (Juges), messager ailé (Messagers), oracle/pythie (Oracles), couronne (Souverains)…
+
+### Anti-pattern à proscrire
+
+- ❌ Magenta ou cyan en **surface** (fond de bloc, texte). Glow uniquement.
+- ❌ Gravure en couleurs sépia d'origine sur fond cosmique → collage, pas système.
+- ❌ Violet Tempest sur fond clair → vire vaporwave subi.
+- ❌ Néon dominant → trahit le registre hermétique érudit choisi.
 
 ---
 

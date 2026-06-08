@@ -56,10 +56,10 @@ const totalAgents = agents.length;
 ---
 
 <BaseLayout
-  title="Le Panthéon ulk — 98 agents, 9 Sphères"
-  description="Catalogue divin des 98 agents ulk organisés en 9 Sphères. Orchestrateurs, Oracles, Forgerons, Juges, Scribes, Gardiens, Messagers, Intendants, Économes."
+  title={`Le Panthéon ulk — ${totalAgents} agents, 9 Sphères`}
+  description={`Catalogue divin des ${totalAgents} agents ulk organisés en 9 Sphères. Orchestrateurs, Oracles, Forgerons, Juges, Scribes, Gardiens, Messagers, Intendants, Économes.`}
 >
-  <main id="main-content" class="pantheon-page">
+  <div class="pantheon-page">
 
     <!-- Hero -->
     <header class="pantheon-hero">
@@ -143,7 +143,7 @@ const totalAgents = agents.length;
       })}
     </div>
 
-  </main>
+  </div>
 </BaseLayout>
 
 <!-- Filtre JS progressif -->
@@ -151,23 +151,28 @@ const totalAgents = agents.length;
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('.sphere-filter-btn');
   const sections   = document.querySelectorAll<HTMLElement>('[data-sphere-section]');
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter ?? 'all';
+  function applyFilter(filter: string) {
+    filterBtns.forEach((b) => b.classList.remove('active'));
+    const target = document.querySelector<HTMLButtonElement>(
+      filter === 'all'
+        ? '[data-filter="all"]'
+        : `[data-filter="${filter}"]`
+    );
+    (target ?? document.querySelector('[data-filter="all"]'))?.classList.add('active');
 
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      sections.forEach((sec) => {
-        const sphere = sec.dataset.sphereSection ?? '';
-        if (filter === 'all' || sphere === filter) {
-          sec.hidden = false;
-        } else {
-          sec.hidden = true;
-        }
-      });
+    sections.forEach((sec) => {
+      const sphere = sec.dataset.sphereSection ?? '';
+      sec.hidden = !(filter === 'all' || sphere === filter);
     });
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => applyFilter(btn.dataset.filter ?? 'all'));
   });
+
+  // Deep-link : /pantheon/?sphere=<slug>
+  const initial = new URLSearchParams(location.search).get('sphere');
+  if (initial) applyFilter(initial);
 </script>
 
 <style>
