@@ -118,10 +118,10 @@ Fetched on demand via `ulk skills update`, declared in
   - neon-postgres
 - [neondatabase/postgres-skills](https://github.com/neondatabase/postgres-skills) — Apache-2.0 · registry
   - postgres-best-practices
-- [Nutlope/hallmark](https://github.com/Nutlope/hallmark) — MIT · registry
-  - hallmark
 - [nexu-io/open-design](https://github.com/nexu-io/open-design) — Apache-2.0 · registry
   - creative-director, design-md
+- [Nutlope/hallmark](https://github.com/Nutlope/hallmark) — MIT · registry
+  - hallmark
 - [resend/resend-skills](https://github.com/resend/resend-skills) — MIT · registry
   - agent-email-inbox, email-best-practices, react-email, resend, resend-cli
 - [shadcn/ui](https://github.com/shadcn/ui) — MIT · registry
@@ -142,7 +142,7 @@ Fetched on demand via `ulk skills update`, declared in
   - `framework/agents/_shared/checklists/security-checklist.md`
   - `framework/agents/_shared/checklists/testing-patterns.md`
 
-## Inspirations & patterns (8)
+## Inspirations & patterns (9)
 
 - **[agent-rules-books](https://github.com/ciembor/agent-rules-books)** — ciembor · MIT
   - 5 foundational engineering books transcribed into MUST/SHOULD rules (Clean Code, Clean Architecture, DDD Distilled, The Pragmatic Programmer, Release It!) — opt-in via --with-engineering-rules.
@@ -154,6 +154,8 @@ Fetched on demand via `ulk skills update`, declared in
   - Inspired the /ulk:verify (65) spec↔code conformance workflow (/opsx:verify) and the generate-commands.cjs command-generation adapter pattern.
 - **[pm-skills](https://github.com/phuryn/pm-skills)** — Pawel Huryn · MIT
   - PM skills marketplace (68 skills / 9 plugins, Teresa Torres / Marty Cagan / Alberto Savoia canon). obiwan (61) references two plugins opt-in via Claude Code marketplace — pm-product-discovery (OST, assumption testing) and pm-data-analytics (A/B test, cohort) — not vendored; the other 7 plugins overlap obiwan / marketing-maestro (36) / frodo (62) / shuri (01). Bruce (25) routes product-discovery/analytics intents to obiwan.
+- **See, Act, Correct** — Olivier Wulveryck · article
+  - Amplifier-vs-compensatory durability framework for AI agents. Wired into _shared/model-policy.md § Durabilité (durability/sunset_when frontmatter on all 98 agents) and the recurring durability audit kata — classifies each agent on whether it gains or loses value as the underlying model improves.
 - **Sleep-time Compute** — UC Berkeley · academic paper
   - Conceptual inspiration for the Auto Dream background consolidation pipeline.
 - **[Top skills & plugins Claude Code 2026 (v3)](https://www.camilleroux.com/top-skills-plugins-claude-code-2026-v3/)** — Camille Roux · article

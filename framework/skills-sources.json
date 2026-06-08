@@ -197,18 +197,99 @@
     "license": "MIT"
   },
   {
-    "slug": "hallmark",
-    "repo": "Nutlope/hallmark",
-    "skill": "hallmark",
-    "type": "registry",
-    "description": "Skill design PRIORITAIRE des agents de design ulk (stark 58, agathe 60, brique 01, visual-auditor 03, agamotto 17). Génère/audite/redesign des interfaces web (HTML+CSS) qui n'ont pas l'air AI-generated — 22 thèmes, 4 verbes (build/audit/redesign/study), 65+ tests anti-pattern, self-critique anti-slop. Together AI. Voir _shared/design-source-protocol.md §8.",
-    "license": "MIT"
-  },
-  {
     "slug": "creative-director",
     "repo": "nexu-io/open-design",
     "skill": "creative-director",
     "type": "registry",
     "description": "Direction créative IA (open-design suite, nexu-io) — orchestration design brief → prototype → critique 5D → artefact. 150 design systems brand-grade (Linear, Stripe, Vercel, Anthropic…), 5 directions visuelles déterministes. Hints : stark (58), agathe (60).",
     "license": "Apache-2.0"
+  },
+  {
+    "slug": "design-md",
+    "repo": "nexu-io/open-design",
+    "skill": "design-md",
+    "type": "registry",
+    "description": "Génération design system en Markdown (open-design suite, nexu-io) — produit design.md + tokens + guidelines depuis un brief ou URL. Pipeline naturel avec /hue. Hints : stark (58), agathe (60), obiwan (61).",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "gstack",
+    "repo": "garrytan/gstack",
+    "skill": "gstack",
+    "type": "registry",
+    "description": "Browser headless QA rapide (Garry Tan / YC, MIT) — dogfooding, screenshots, vérification endpoints, tests flows utilisateurs. Hint d'invocation : steve (27) pour tester les web services consommés par l'app iOS.",
+    "license": "MIT"
+  },
+  {
+    "slug": "resend",
+    "repo": "resend/resend-skills",
+    "skill": "resend",
+    "type": "registry",
+    "description": "Resend email API — envoi transactionnel, broadcasts, contacts, domains, webhooks via SDK Resend. Auth via env `RESEND_API_KEY`. Hints : brigitte (24), marketing-maestro (36), routine (53), killbill (56).",
+    "license": "MIT"
+  },
+  {
+    "slug": "resend-cli",
+    "repo": "resend/resend-skills",
+    "skill": "resend-cli",
+    "type": "registry",
+    "description": "Opère Resend depuis le terminal via la CLI `resend` (emails send, webhooks listen, doctor, domains/contacts/broadcasts/templates partiels). Pendant *CLI-first* du skill `resend`. Voir `_shared/resend-protocol.md`. Hints : brigitte (24), marketing-maestro (36).",
+    "license": "MIT"
+  },
+  {
+    "slug": "react-email",
+    "repo": "resend/resend-skills",
+    "skill": "react-email",
+    "type": "registry",
+    "description": "Construit des emails HTML responsifs et cross-clients via composants React Email. Hints : brigitte (24), marketing-maestro (36), stark (58) pour templates de marque, agathe (60) pour conformité design system.",
+    "license": "MIT"
+  },
+  {
+    "slug": "email-best-practices",
+    "repo": "resend/resend-skills",
+    "skill": "email-best-practices",
+    "type": "registry",
+    "description": "Guidance deliverability + conformité emails (SPF/DKIM/DMARC, unsubscribe, copy, accessibilité, anti-spam). Hints : marketing-maestro (36), brigitte (24), ed209 (52) pour audit conformité.",
+    "license": "MIT"
+  },
+  {
+    "slug": "agent-email-inbox",
+    "repo": "resend/resend-skills",
+    "skill": "agent-email-inbox",
+    "type": "registry",
+    "description": "Boîte de réception sécurisée pour agents IA — provisionne une adresse dédiée, lit les emails entrants, télécharge les pièces jointes via Resend Inbound. Hints : routine (53), bruce (25) pour ingestion d'alertes, lovecraft (47) pour capture d'emails dans le vault.",
+    "license": "MIT"
+  },
+  {
+    "slug": "cpo-advisor",
+    "repo": "alirezarezvani/claude-skills",
+    "skill": "cpo-advisor",
+    "type": "registry",
+    "description": "Persona CPO C-level founder-mode (alirezarezvani/claude-skills, MIT) — arbitrage portefeuille produit, vision, roadmap, P&L produit. Nourrit le Chief Product Officer obiwan (61).",
+    "license": "MIT"
+  },
+  {
+    "slug": "outcome-roadmap",
+    "repo": "borghei/Claude-Skills",
+    "skill": "outcome-roadmap",
+    "type": "registry",
+    "description": "Roadmap par outcomes (borghei/Claude-Skills, MIT + Commons Clause) — résultats visés plutôt que liste de features, framework d'exécution produit. Nourrit le Chief Product Officer obiwan (61).",
+    "license": "MIT + Commons Clause"
+  },
+  {
+    "slug": "modern-web-guidance",
+    "repo": "GoogleChrome/modern-web-guidance",
+    "skill": "modern-web-guidance",
+    "type": "registry",
+    "description": "Référentiel d'APIs web modernes (GoogleChrome + Microsoft Edge teams) — outil de recherche/CLI poussant les APIs récentes (View Transitions, scroll-driven animations, container queries, :has(), anchor positioning, popover, content-visibility) plutôt que les workarounds legacy. Couvre UI/Layout, Scroll/Motion, Core Web Vitals (LCP/INP), a11y states, frameworks React/Vue/Angular. Empiriquement validée (+33pp uplift sur évals Claude Code). MANDATORY first sur toute tâche HTML/CSS/JS clientside (pas backend). Hints : brique (frontend/01), frontend-qa (frontend/02), visual-auditor (frontend/03), perf-auditor (07). Distincte de web-design-guidelines (vercel, review de code) et web-platform-guidelines (ehmo, référentiel WCAG).",
+    "license": "Apache-2.0"
+  },
+  {
+    "slug": "hallmark",
+    "repo": "Nutlope/hallmark",
+    "skill": "hallmark",
+    "type": "registry",
+    "description": "Skill design PRIORITAIRE des agents de design ulk (stark 58, agathe 60, brique 01, visual-auditor 03, agamotto 17). Génère/audite/redesign des interfaces web (HTML+CSS) qui n'ont pas l'air AI-generated — 22 thèmes, 4 verbes (build/audit/redesign/study), 65+ tests anti-pattern, self-critique anti-slop. Together AI. Voir _shared/design-source-protocol.md §8.",
+    "license": "MIT"
+  }
 ]

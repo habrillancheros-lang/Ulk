@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Durabilité des agents — amplificateur vs compensateur** (cadre *See, Act, Correct*, O. Wulveryck, 2026-06-04) — nouvel axe de classification du roster qui répond à *« cet agent sera-t-il plus ou moins utile quand le modèle sera 2× plus intelligent ? »*.
+  - `_shared/model-policy.md` § Durabilité — rubrique : **amplificateur** (exploite une capacité que le modèle fait mieux en progressant → `KEEP`), **compensateur** (contourne une limite actuelle — budget tokens, oubli, introspection runtime → dette transitoire, `sunset_when` obligatoire), **mixed** (cœur durable + coque compensatoire).
+  - Frontmatter agents — champs `durability:` / `sunset_when:` appliqués aux **98 agents** ; tout `compensatory` DOIT déclarer une condition d'invalidation.
+  - `docs/audits/durability-2026-06-05.md` — premier audit (baseline) : **90 amplificateurs / 4 mixed / 4 compensateurs** (92 % durables). 2 candidats au sunset (gandalf 34, code-graph 63), invalidés par le même basculement : contexte large + bon marché avec introspection runtime native.
+  - Câblage : revue semestrielle + **rejouer l'audit à chaque sortie de modèle** (kata `2026-06-05-kata-agent-durability-audit`) — une sortie de modèle est l'événement d'invalidation réel de la dette compensatoire.
+  - Hygiène pré-release : dédup des clés `durability`, dégraissage de la coque compensatoire des 8 agents de dette, regen registry + golden.
 - **Mécanisme anti-données-hardcodées (3 couches + agent)** — détecte secrets/tokens, config env-spécifique (URLs/IPs), magic numbers et PII/fake data.
   - `scripts/hooks/hardcode-check.sh` — hook pre-commit strict (POSIX, 0 dépendance), bypass ligne via `# nocheck` / `# hardcode-ok`. Câblé dans `scripts/hooks/pre-commit` (dispatcher Biome → hardcode).
   - `framework/community-skills/hardcode-audit/` — skill `/hardcode-audit` (scan), `:fix` (migration `.env` + constantes nommées), `:install` (hook).

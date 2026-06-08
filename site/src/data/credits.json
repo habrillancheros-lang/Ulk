@@ -513,15 +513,6 @@
       ]
     },
     {
-      "repo": "Nutlope/hallmark",
-      "url": "https://github.com/Nutlope/hallmark",
-      "license": "MIT",
-      "type": "registry",
-      "skills": [
-        "hallmark"
-      ]
-    },
-    {
       "repo": "nexu-io/open-design",
       "url": "https://github.com/nexu-io/open-design",
       "license": "Apache-2.0",
@@ -529,6 +520,15 @@
       "skills": [
         "creative-director",
         "design-md"
+      ]
+    },
+    {
+      "repo": "Nutlope/hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "license": "MIT",
+      "type": "registry",
+      "skills": [
+        "hallmark"
       ]
     },
     {
@@ -1846,6 +1846,13 @@
       "url": "https://github.com/phuryn/pm-skills",
       "license": "MIT",
       "context": "PM skills marketplace (68 skills / 9 plugins, Teresa Torres / Marty Cagan / Alberto Savoia canon). obiwan (61) references two plugins opt-in via Claude Code marketplace — pm-product-discovery (OST, assumption testing) and pm-data-analytics (A/B test, cohort) — not vendored; the other 7 plugins overlap obiwan / marketing-maestro (36) / frodo (62) / shuri (01). Bruce (25) routes product-discovery/analytics intents to obiwan."
+    },
+    {
+      "name": "See, Act, Correct",
+      "author": "Olivier Wulveryck",
+      "url": null,
+      "license": "article",
+      "context": "Amplifier-vs-compensatory durability framework for AI agents. Wired into _shared/model-policy.md § Durabilité (durability/sunset_when frontmatter on all 98 agents) and the recurring durability audit kata — classifies each agent on whether it gains or loses value as the underlying model improves."
     },
     {
       "name": "Sleep-time Compute",

@@ -163,6 +163,8 @@ Pivot agents (prochain #: **76**) — catalogue complet : `framework/agents/regi
 
 Agent models: **opus+xhigh** (orchestrateurs, audits lourds) · **haiku+low** (godspeed 00, gandalf 34, tools-checker 43) · **sonnet** (tous les autres). Session recommandée : `/model opus`. **Ne pas** utiliser `CLAUDE_CODE_SUBAGENT_MODEL`. Référence : `_shared/model-policy.md` · authoring : `.claude/rules/agents-authoring.md`.
 
+**Durabilité agents** (frontmatter `durability:` — *See, Act, Correct*, Wulveryck) — chaque agent est classé **amplificateur** (gagne en valeur quand le modèle progresse → `KEEP`), **compensateur** (contourne une limite actuelle → dette transitoire, `sunset_when` requis) ou **mixed**. Roster actuel : 90 amplificateurs / 4 mixed / 4 compensateurs (98 agents). Rejouer l'audit à chaque sortie de modèle (kata `2026-06-05-kata-agent-durability-audit`). Réf : `_shared/model-policy.md` § Durabilité · `docs/audits/durability-2026-06-05.md`.
+
 ## Performance & Token Economy
 
 **Session lock** — cache hit = 0.1× ; cache write = 1.25× (TTL 5 min). Settings :
