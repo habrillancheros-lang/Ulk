@@ -1,11 +1,12 @@
 ---
 title: Epic — Consolidation & maturité ulk (v7)
 type: milestone
-status: todo
+status: done
 assigned: bruce
 description: ulk grossit plus vite qu'il ne se consolide (171 fichiers d'agents, 3 chiffres de comptage divergents, collisions de numéros). Cet epic inverse la tendance — soustraction, automatisation des invariants, preuve par la mesure, abaissement de la barrière d'entrée.
 created: 2026-06-01
-edited: 2026-06-01
+edited: 2026-06-09
+completed: 2026-06-09
 links:
   - "[[2026-06-01-FEAT-agent-usage-stats]]"
   - "[[2026-06-01-FEAT-agent-id-automation]]"
@@ -94,7 +95,7 @@ manque *vraiment*.
 ## Critères de sortie de l'epic
 
 - [x] Comptage d'agents réconcilié : source unique `registry.json` (98) = CLAUDE.md (98) — via #2
-- [ ] **Traîne morte archivée** (objectif : ≤ ~40 agents actifs, justifié par la donnée d'usage) — **SEUL CRITÈRE OUVERT** : l'outil de mesure (#1 `ulk agents stats --dead`) est livré, mais l'archivage effectif n'a pas eu lieu (98 agents). Décision de gouvernance distincte — croiser les transcripts avant d'archiver (cf. règle absolue `agents-authoring.md`)
+- [x] **Traîne morte archivée** — 21 agents → `_archived/` (98 → 77 : 47 actifs + 30 bundles opt-in). Décisions mainteneur appliquées agent par agent (2026-06-09). Voir `docs/audits/archivage-justifications-2026-06-09.md`.
 - [x] Numérotation impossible à casser à la main (CI bloque les collisions) — via #2
 - [x] Un benchmark tokens reproductible et versionné dans le repo — via #3
 - [x] `ulk init` interactif livré et documenté — via #4
@@ -103,10 +104,11 @@ manque *vraiment*.
 
 ## État de clôture (2026-06-09)
 
-**9/9 chantiers traités** (8 done + #5 defer). **6/7 critères de sortie remplis.**
+**9/9 chantiers traités** (8 done + #5 defer). **7/7 critères de sortie remplis.**
 
-Le seul critère ouvert — *archivage de la traîne morte (≤40 agents)* — n'est PAS
-un chantier-card mais le résultat de gouvernance attendu de #1. Il requiert une
-décision humaine (lancer `ulk agents stats --dead --usage`, croiser les
-transcripts, trancher quels agents archiver). L'epic **reste ouvert** jusqu'à
-cette décision — ne pas clôturer à l'aveugle.
+Archivage exécuté le 2026-06-09 : 21 agents → `_archived/`, roster 98 → 77
+(47 actifs + 30 bundles opt-in). Fusions : picsou (56) = ex-killbill + ex-picsou ;
+benjamin (64) absorbe rodin. Personas préservés (alex, astride, brigitte).
+Garde-fou SKIP_DIRS ajouté dans `generate-commands.cjs` (commit `3dbccc1`).
+
+**Epic CLOSED.**
