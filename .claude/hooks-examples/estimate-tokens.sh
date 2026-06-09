@@ -5,17 +5,17 @@
 #
 # Triggered before every Task tool call by Claude Code.
 # Estimates tokens consumed: prompt_len/4 + MEDIAN_OUTPUT_TOKENS
-# Logs one JSON line to ~/.claude/agent-memory-local/killbill/api-usage.jsonl
+# Logs one JSON line to ~/.claude/agent-memory-local/picsou/api-usage.jsonl
 #
-# Install: ./install.sh --with-killbill-hook  (or merge token-estimator.json manually)
-# Report:  /killbill api-budget  (or "killbill budget" in Bruce)
+# Install: ./install.sh --with-picsou-hook  (or merge token-estimator.json manually)
+# Report:  /picsou api-budget  (or "picsou budget" in Bruce)
 # ─────────────────────────────────────────────────────────────────────────────
 
 set -euo pipefail
 
 # Median output tokens per agent call (conservative estimate)
 readonly MEDIAN_OUTPUT=2000
-readonly LOG_DIR="$HOME/.claude/agent-memory-local/killbill"
+readonly LOG_DIR="$HOME/.claude/agent-memory-local/picsou"
 readonly LOG_FILE="$LOG_DIR/api-usage.jsonl"
 
 # Read hook input from stdin (Claude Code sends JSON)

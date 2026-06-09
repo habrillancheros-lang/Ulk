@@ -1,14 +1,20 @@
 ---
 title: Rapport d'archivage — Traîne morte du roster (2026-06-09)
 type: governance
-status: proposal
+status: superseded
+superseded_by: archivage-justifications-2026-06-09.md
 author: bruce (25) — analyse manuelle
 date: 2026-06-09
-requires_human_decision: true
 epic: 2026-06-01-milestone-consolidation-maturite
 ---
 
 # Rapport d'archivage — Roster ulk
+
+> ⚠️ **Document de proposition initiale (24 archivages).** Le plan EXÉCUTÉ diffère
+> après revue du mainteneur : **21 archivés net** (minitel, hardcode, brigitte
+> réintégrés ; picsou+killbill fusionnés ; rodin greffé sur benjamin). Voir le
+> plan final acté dans [[archivage-justifications-2026-06-09]]. Ce document reste
+> comme trace de l'analyse Tier A/B/C d'origine.
 
 > **Seul critère ouvert** de l'epic consolidation-maturité v7.
 > Ce rapport est une proposition — la décision d'archiver appartient au mainteneur.

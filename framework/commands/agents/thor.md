@@ -170,7 +170,7 @@ Sinon → écrire dans `.ulk-reports/thor-<slug>-<timestamp>.md`.
 | Self-heal cap | Max 3 rounds — évite les boucles infinies |
 | Scope check | Brief XXL → demander à splitter |
 | Read-only main | Lire `main` pour contexte, jamais écrire |
-| Killbill gate | Si token budget critique → flaguer et s'arrêter |
+| Picsou gate | Si token budget critique → flaguer et s'arrêter |
 
 ## Mode Dream (--dream)
 

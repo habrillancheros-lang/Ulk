@@ -225,7 +225,7 @@
     "repo": "resend/resend-skills",
     "skill": "resend",
     "type": "registry",
-    "description": "Resend email API — envoi transactionnel, broadcasts, contacts, domains, webhooks via SDK Resend. Auth via env `RESEND_API_KEY`. Hints : brigitte (24), marketing-maestro (36), routine (53), killbill (56).",
+    "description": "Resend email API — envoi transactionnel, broadcasts, contacts, domains, webhooks via SDK Resend. Auth via env `RESEND_API_KEY`. Hints : brigitte (24), marketing-maestro (36), routine (53), picsou (56).",
     "license": "MIT"
   },
   {
@@ -321,7 +321,7 @@
     "repo": "anthropics/skills",
     "skill": "xlsx",
     "type": "registry",
-    "description": "Skill officielle Anthropic — manipulation de classeurs Excel (.xlsx) : formules, mise en forme, data. Hints : killbill (56), obiwan (61). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
+    "description": "Skill officielle Anthropic — manipulation de classeurs Excel (.xlsx) : formules, mise en forme, data. Hints : picsou (56), obiwan (61). Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
     "license": "Source-available (Anthropic)"
   },
   {

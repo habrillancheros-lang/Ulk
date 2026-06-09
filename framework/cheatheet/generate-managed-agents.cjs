@@ -21,7 +21,7 @@ const path = require("node:path");
 
 const AGENTS_DIR = path.join(__dirname, "..", "agents");
 const OUT_DIR = path.join(__dirname, "..", "managed-agents");
-const SKIP_DIRS = new Set(["_shared", "blueprints", "bundles"]);
+const SKIP_DIRS = new Set(["_shared", "blueprints", "bundles", "_archived"]);
 const SKILLS_JSON = path.join(
 	__dirname,
 	"..",

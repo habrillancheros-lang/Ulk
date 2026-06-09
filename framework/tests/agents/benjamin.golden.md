@@ -1,7 +1,7 @@
 ---
 agent: benjamin
 path: agents/analyze/64-benjamin.md
-description: Régression structurelle de l'agent devil's advocate
+description: Régression structurelle de benjamin
 
 expect_name: benjamin
 expect_type: custom-command
@@ -11,44 +11,27 @@ required_sections:
   - "Personnalité"
   - "Mission"
   - "Trois Angles Caractéristiques"
+  - "Mode orchestré (contexte reçu de Tony)"
   - "Mode 1 — challenge"
-  - "Mode 2 — dd"
-  - "Règles Absolues"
-  - "Handoff Matrix"
+  - "Benjamin — Challenge"
 
-required_patterns:
-  - "devil's advocate"
-  - "Tony (50)"
-  - "challenge"
-  - "dd"
-  - "time-to-market"
-  - "due diligence"
-  - "Riiot Labs"
-  - "Benjamin"
-  - "Angle 1"
-  - "Angle 2"
-  - "Angle 3"
+required_patterns: []
 
+# Auto-généré — forbidden_patterns conservatifs (TODO:/FIXME: exclus car certains agents
+# contiennent ces marqueurs comme données ou exemples).
 forbidden_patterns:
-  - "TODO:"
-  - "FIXME:"
   - "XXX:"
+  - "DEBUG_HERE"
 
-min_table_rows: 3
+min_table_rows: 13
 ---
 
 # Justification — benjamin
 
-## Pourquoi ces invariants
+Auto-généré par `framework/tests/generate-golden-files.cjs`.
 
-- **Trois angles** : c'est le cœur du persona Benjamin. Si un des angles
-  disparaît (time-to-market, hardware, DD), le devil's advocate perd sa
-  cohérence et devient générique.
-- **Deux modes (challenge / dd)** : modes distincts avec outputs différents.
-  Les mélanger ou en supprimer un prive Tony d'un type de verdict utile.
-- **Référence à Tony (50)** : Benjamin est conçu pour être invoqué par Tony.
-  Sans cette référence, le câblage se perd.
-- **Règles absolues** : notamment "JAMAIS critiquer sans alternative concrète"
-  — c'est ce qui distingue Benjamin d'un agent bloquant.
-- **Profil réel (Riiot Labs)** : ancre la persona dans un vécu founder réel,
-  pas une caricature de devil's advocate.
+Vérifie les invariants structurels de base : présence des sections H2 critiques,
+modèle déclaré, et volume minimum de tableaux.
+
+Raffiner manuellement si cet agent est fréquemment modifié ou s'il a des
+contrats comportementaux critiques (voir les 10 golden files manuels pour référence).

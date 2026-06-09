@@ -11,12 +11,12 @@ Basculer en Banner Mode dès que **l'un** des signaux suivants apparaît :
 
 | Signal | Source | Seuil |
 |--------|--------|-------|
-| 🚨 Audit avec finding **critique** | sargeras / ed209 / vision / cutkiller / killbill | severity = critical |
+| 🚨 Audit avec finding **critique** | sargeras / ed209 / vision / cutkiller / picsou | severity = critical |
 | Phase **bloquée** depuis > 2 relances | Orchestrateur lui-même | 2 retours d'agent insuffisants |
 | **Scope creep** détecté | Orchestrateur vs spec.md | nouvelle feature non listée P0/P1 |
 | **Contexte > 80%** | Gandalf zone red | warning persistant |
 | **Régression** post-implémentation | Orchestrateur vs commits récents | golden test cassé / build cassé |
-| **Coût** anormal détecté | killbill / context-audit | dépassement budget mensuel |
+| **Coût** anormal détecté | picsou / context-audit | dépassement budget mensuel |
 | **Sécurité** : secret commité, force-push, .env modifié | xavier / ed209 / Sentinel | tout signal sécu |
 
 ## Posture Banner Mode

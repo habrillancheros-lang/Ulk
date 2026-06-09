@@ -27,7 +27,7 @@ npx skills add anthropics/skills --skill <slug> -a claude-code -g -y
 | `docx` | Création/édition de documents Word (.docx) | Source-available | shuri (01), kami, tony (50) — *complémentaire à `pandoc` (conversion) : docx fait la génération/édition native* |
 | `pdf` | Manipulation de PDF (extraction, formulaires, fusion, génération) | Source-available | shuri (01), happy (49) — *complémentaire à `pdftotext`/`pandoc`* |
 | `pptx` | Création/édition de présentations PowerPoint | Source-available | obiwan (61), shuri (01) — *complémentaire à `kami` (slides parcheminées)* |
-| `xlsx` | Manipulation de classeurs Excel (formules, mise en forme, data) | Source-available | killbill (56), obiwan (61) |
+| `xlsx` | Manipulation de classeurs Excel (formules, mise en forme, data) | Source-available | picsou (56), obiwan (61) |
 | `algorithmic-art` | Art génératif / algorithmique (p5.js, canvas) | Apache-2.0 | stark (58), logo-generator |
 | `brand-guidelines` | Application d'une charte de marque aux livrables | Apache-2.0 | agathe (60), stark (58), marketing-maestro (36) |
 | `canvas-design` | Design visuel sur canvas (posters, social, compositions) | Apache-2.0 | stark (58), brigitte (24) |

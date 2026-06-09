@@ -26,7 +26,7 @@ const FORCE = process.argv.includes('--force');
 // Golden files écrits à la main — ne jamais écraser
 const MANUAL_AGENTS = new Set([
   'bruce', 'shuri', 'godspeed', '2b3', 'task-runner',
-  'vision', 'sargeras', 'robocop', 'ed209', 'killbill',
+  'vision', 'sargeras', 'robocop', 'ed209', 'picsou',
 ]);
 
 // Sections de type "output template" à exclure des required_sections
@@ -89,7 +89,7 @@ function countTableRows(body) {
 
 // ── Traversal agents/ ─────────────────────────────────────────────────────────
 
-const SKIP_DIRS = new Set(['_shared', 'blueprints', 'bundles']);
+const SKIP_DIRS = new Set(['_shared', 'blueprints', 'bundles', '_archived']);
 const SKIP_FILES = new Set(['CLAUDE.md', 'registry.md']);
 
 function findAgentFiles(dir) {

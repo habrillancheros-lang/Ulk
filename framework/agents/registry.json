@@ -2,7 +2,7 @@
   "generated": "2026-06-09",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 74,
+  "count": 77,
   "agents": [
     {
       "id": 18,
@@ -46,7 +46,7 @@
       "category": "orchestrators",
       "model": "opus",
       "phase": "orchestrator",
-      "description": "Primary ulk entry point — orchestrates all 94 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.",
+      "description": "Primary ulk entry point — orchestrates all 77 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.",
       "tools": [
         "Task",
         "Read",
@@ -712,6 +712,39 @@
       "sunset_when": null
     },
     {
+      "id": 72,
+      "name": "hardcode",
+      "file": "agents/audit/72-hardcode.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Scan and fix hardcoded data — secrets/API keys, env-specific URLs/IPs, magic numbers, PII/fake data. Reports file:line with severity + AI-powered fix via .env migration and named constants. Use for 'hardcode audit' / 'données en dur' / 'valeurs hardcodées'. Not for OWASP deep audit (ed209) or dependency CVEs (robocop).",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:hardcode or \"hardcode\" or \"hardcode audit\" or \"données en dur\" or \"valeurs hardcodées\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
+    },
+    {
       "id": 66,
       "name": "harper",
       "file": "agents/audit/66-harper.md",
@@ -782,13 +815,52 @@
       "sunset_when": null
     },
     {
+      "id": 67,
+      "name": "minitel",
+      "file": "agents/audit/67-minitel.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "build, review",
+      "description": "Write microcopy and audit UX flows — copy, errors, empty states, onboarding, user journeys, friction points. Use for 'microcopy' / 'UX writing' / 'audit UX' / 'parcours' / 'friction' / 'minitel'. Not for visual DA (agathe) or generational cohorts (frodo).",
+      "tools": [
+        "Read",
+        "Write",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "Task",
+        "AskUserQuestionTool"
+      ],
+      "invocation": "/ulk:minitel or \"minitel\" or \"ux writing\" or \"microcopy\" or \"copy interface\" or \"messages d'erreur\" or \"voice and tone\" or \"audit copy\" or \"audit ux\" or \"parcours utilisateur\" or \"user flow\" or \"friction\" or \"charge cognitive\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": 9000,
+      "loads_skills": [
+        "ux-writing"
+      ],
+      "loads_mcps": [],
+      "loads_files": [
+        "docs/design.md",
+        "docs/voice.md"
+      ],
+      "mcp_cap_strategy": "summarize",
+      "mcp_cap_threshold": 4000,
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
+    },
+    {
       "id": 56,
-      "name": "killbill",
-      "file": "agents/audit/56-killbill.md",
+      "name": "picsou",
+      "file": "agents/audit/56-picsou.md",
       "category": "audit",
       "model": "opus",
       "phase": "ship",
-      "description": "Audit and kill cloud waste — Vercel / GitHub / Neon cost analysis + kill switch for unused resources. Use for 'cut spend' / 'audit costs' / 'optimize hosting'. Dry-run default, double confirm before destructive actions.",
+      "description": "Estimate hosting costs, compare providers, audit cloud spend and kill waste — Vercel / Netlify / Fly / Neon / Supabase / AWS / GitHub Actions, monthly + annual projections, killswitch on unused resources, Claude token budget. Use for 'hosting estimate' / 'compare providers' / 'combien ça coûte' / 'audit costs' / 'cut spend' / 'api budget'. Dry-run default, double confirm before destructive actions.",
       "tools": [
         "Read",
         "Glob",
@@ -799,7 +871,7 @@
         "AskUserQuestionTool",
         "Task"
       ],
-      "invocation": "/ulk:killbill or \"killbill\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\" or \"budget\" or \"api-budget\" or \"accountability\" or \"cost-correlate\" or \"killbill detach-github\" or \"detach github\"",
+      "invocation": "/ulk:picsou or \"picsou\" or \"costs\" or \"coûts hébergement\" or \"estime les coûts\" or \"combien ça coûte\" or \"compare providers\" or \"budget\" or \"api budget\" or \"api-budget\" or \"coupe les coûts\" or \"kill cost\" or \"killswitch cout\" or \"coupe tout\" or \"kill waste\" or \"audit cloud spend\" or \"accountability\" or \"cost-correlate\" or \"detach github\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
@@ -1321,6 +1393,44 @@
       "sunset_when": null
     },
     {
+      "id": 24,
+      "name": "brigitte",
+      "file": "agents/sync/24-brigitte.md",
+      "category": "sync",
+      "model": "sonnet",
+      "phase": "ship",
+      "description": "Communicate product changes inside and outside the team — translate commits / changelogs for non-tech teams, write public release notes / announcements / posts, sync Notion / Linear / Resend. Use for 'release notes' / 'announce' / 'translate changelog' / 'update notion' / 'sync to linear' / 'brigitte'. Not for code changes (robocop) or LLM context docs (friday).",
+      "tools": [
+        "View",
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write",
+        "AskUserQuestionTool",
+        "mcp__linear"
+      ],
+      "invocation": "/ulk:brigitte or \"brigitte\" or \"sync\" or \"sync notion\" or \"sync linear\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [
+        "resend-cli",
+        "react-email",
+        "email-best-practices"
+      ],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null
+    },
+    {
       "id": null,
       "name": "analyze-astro",
       "file": "agents/analyze/astro.md",
@@ -1497,7 +1607,7 @@
       "category": "analyze",
       "model": "opus",
       "phase": "review",
-      "description": "Challenge assumptions with devil's advocate + due diligence lens — counter-arguments, alternative architectures, investor DD review. Use for 'second opinion' / 'challenge this' / 'poke holes'. Invoked by Tony.",
+      "description": "Challenge assumptions with devil's advocate + due diligence + Socratic sparring — counter-arguments, alternative architectures, maieutic questioning, investor DD review. Use for 'second opinion' / 'challenge this' / 'poke holes' / 'sparring' / 'explore alternatives'. Invoked by Tony.",
       "tools": [
         "Read",
         "Write",
@@ -1508,7 +1618,7 @@
         "Task",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:benjamin or \"benjamin\" or \"devil's advocate\" or \"contre-argument\" or \"dd lens\"",
+      "invocation": "/ulk:benjamin or \"benjamin\" or \"devil's advocate\" or \"contre-argument\" or \"dd lens\" or \"débat\" or \"sparring\" or \"remets en cause\" or \"explore les alternatives\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,

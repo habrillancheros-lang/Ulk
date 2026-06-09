@@ -1370,7 +1370,7 @@
       },
       "replaces_mcp": "sentry-mcp",
       "required_by": [
-        "killbill",
+        "picsou",
         "ci-guard",
         "robocop"
       ],

@@ -1,14 +1,14 @@
 # Sentinel Protocol — ULK-243
 
 > Orchestrateur de la triade de protection ulk.
-> Déclenche Xavier + ED-209 avant push, Killbill + ED-209 avant deploy prod,
+> Déclenche Xavier + ED-209 avant push, Picsou + ED-209 avant deploy prod,
 > et rappelle Gandalf au seuil de contexte.
 
 ---
 
 ## Principe
 
-Les 4 agents de protection (Xavier, ED-209, Killbill, Gandalf) vivaient en silos.
+Les 4 agents de protection (Xavier, ED-209, Picsou, Gandalf) vivaient en silos.
 Sentinel est la colle : il définit **quand** déclencher **qui**, et dans **quel ordre**.
 
 ```
@@ -21,7 +21,7 @@ Action sensible détectée
    │         │
 pre-push  pre-deploy
    │         │
-Xavier    Killbill
+Xavier    Picsou
    │         │
 ED-209    ED-209
    │         │
@@ -49,7 +49,7 @@ Déclenché sur toute commande Bash contenant :
 1. **Xavier** `check` — valider projet + comptes (bon git remote, bon email, bon scope)
 2. **ED-209** `mode=quick` — scan de sécurité rapide (< 5 min, axes 1-3 : secrets, injection, auth)
 
-### pre-deploy (Killbill → ED-209)
+### pre-deploy (Picsou → ED-209)
 
 Déclenché sur :
 - `vercel` (toute invocation) · `vercel deploy` · `npx vercel`
@@ -57,7 +57,7 @@ Déclenché sur :
 - `gh workflow run` (CI/CD manuel)
 
 **Cascade** :
-1. **Killbill** `audit` — vérifier coûts, drift de ressources, killswitch éventuels
+1. **Picsou** `audit` — vérifier coûts, drift de ressources, killswitch éventuels
 2. **ED-209** `mode=quick` — contrôle sécurité pré-mise en production
 
 ### context-50% (Gandalf)
@@ -136,7 +136,7 @@ Bruce et Blackemperor déclenchent la cascade manuellement via Task :
 Task → xavier check → ED-209 mode=quick → puis continuer
 
 # Cascade pre-deploy
-Task → killbill audit → ED-209 mode=quick → puis continuer
+Task → picsou audit → ED-209 mode=quick → puis continuer
 ```
 
 Extrait Bruce (Phase 6) :
@@ -184,7 +184,7 @@ Sème `.ulk/config.json` avec la clé `sentinel` si absente.
 |-------|--------------------|
 | Xavier (57) | Check contexte/comptes avant push |
 | ED-209 (52) | Audit sécurité rapide avant push/deploy |
-| Killbill (56) | Audit coûts avant deploy prod |
+| Picsou (56) | Audit coûts avant deploy prod |
 | Gandalf (34) | Health check contexte à 50% (déclenché par orchestrateurs) |
 
 ---

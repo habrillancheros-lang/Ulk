@@ -13,7 +13,7 @@ Ce protocole formalise une déclaration de **manifest** par agent, parsée par `
 1. **Refuser un routing** dont la somme des budgets dépasse le budget de session
 2. **Prévenir l'utilisateur** avant un appel coûteux
 3. **Capper les sorties MCP** au-delà du seuil déclaré
-4. **Auditer** les agents les plus coûteux (alimentation Sargeras axe `coût` et Killbill 56)
+4. **Auditer** les agents les plus coûteux (alimentation Sargeras axe `coût` et Picsou 56)
 
 ---
 
@@ -114,7 +114,7 @@ r.agents
 '
 ```
 
-À intégrer dans Sargeras (45) sous l'axe `coût` et dans Killbill (56) au prochain refresh.
+À intégrer dans Sargeras (45) sous l'axe `coût` et dans Picsou (56) au prochain refresh.
 
 ---
 
@@ -140,7 +140,7 @@ r.agents
 
 - Bruce refuse de router vers un agent sans `context_budget` (warning seul d'abord, hard refus après 1 cycle)
 - Sargeras axe `coût` calcule un score sur les budgets déclarés
-- Killbill (56) intègre le budget cumulé dans son rapport de cost-killing
+- Picsou (56) intègre le budget cumulé dans son rapport de cost-killing
 
 ---
 

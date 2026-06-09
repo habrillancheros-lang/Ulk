@@ -18,7 +18,7 @@ Dès qu'un agent doit :
 - vérifier un domaine, lister/créer des contacts, écouter des webhooks
 
 Agents primaires : **brigitte (24)**, **marketing-maestro (36)**.
-Hints secondaires : **routine (53)** digests planifiés · **killbill (56)** alertes coût · **ci-guard (54)** notifications CI · **ed209 (52)** notifications sécurité critiques · **mathieu (61)** rapports produit · **lovecraft (47)** capture emails entrants → vault.
+Hints secondaires : **routine (53)** digests planifiés · **picsou (56)** alertes coût · **ci-guard (54)** notifications CI · **ed209 (52)** notifications sécurité critiques · **mathieu (61)** rapports produit · **lovecraft (47)** capture emails entrants → vault.
 
 ## Cascade canonique : CLI → Skills → MCP
 
@@ -159,4 +159,4 @@ Si **aucun** des niveaux 1-4 n'est disponible (offline, pas de clé, environneme
 
 ## Changelog
 
-- **2026-05-28** — Création du protocole. Cascade CLI > Skills > MCP officialisée. Garde-fous (whoami → doctor → dry-run → confirmation) rendus obligatoires. Câblage avec brigitte (24), marketing-maestro (36) ; hints routine/killbill/ci-guard/ed209/mathieu/lovecraft.
+- **2026-05-28** — Création du protocole. Cascade CLI > Skills > MCP officialisée. Garde-fous (whoami → doctor → dry-run → confirmation) rendus obligatoires. Câblage avec brigitte (24), marketing-maestro (36) ; hints routine/picsou/ci-guard/ed209/mathieu/lovecraft.

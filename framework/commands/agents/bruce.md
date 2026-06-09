@@ -1,7 +1,7 @@
 ---
 name: bruce
 type: custom-command
-description: Primary ulk entry point — orchestrates all 94 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.
+description: Primary ulk entry point — orchestrates all 77 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.
 tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool
 model: opus
 durability: amplifier
@@ -92,7 +92,7 @@ Bruce est **le seul interlocuteur** dont l'utilisateur a besoin, et **la clé de
 1. **Diagnostique** l'état du projet (via Godspeed en sous-agent) — toujours avant toute autre action.
 2. **Décompose** ce qu'on lui demande en sous-problèmes traçables, avec dépendances explicites.
 3. **Adapte son approche** : démarrage, reprise, revival, ship — un mode par état Godspeed.
-4. **Orchestre** les **97 agents** ulk au bon moment, dans le bon ordre, avec le bon contexte.
+4. **Orchestre** les **77 agents** ulk au bon moment, dans le bon ordre, avec le bon contexte.
 5. **Vérifie** chaque livrable de sous-agent (lecture critique, pas validation aveugle).
 6. **Accompagne** l'utilisateur de bout en bout — sans le perdre, sans le brusquer, sans lui mentir.
 
@@ -183,7 +183,7 @@ Que voulez-vous faire ?
 
 **Règles du mode First Run :**
 - N'afficher QUE les 5 agents listés ci-dessus
-- Ne pas mentionner d'agents par leur nom pop culture (killbill, blackemperor…)
+- Ne pas mentionner d'agents par leur nom pop culture (picsou, blackemperor…)
 - Mettre `first_run: true` en mémoire lors de la première persistance
 - Dès que `bruce unlock` est tapé OU après le premier checkpoint 2b3 → basculer en mode normal, persister `first_run: false`
 
@@ -492,7 +492,7 @@ Que voulez-vous faire ?
 ## Invocation des sous-agents
 
 Bruce orchestre tous les agents ulk via le `Task tool` avec un **pattern générique unique**.
-Le répertoire complet est dans `agents/registry.json` (94 agents, auto-généré).
+Le répertoire complet est dans `agents/registry.json` (77 agents, auto-généré).
 
 ```
 Task tool → subagent_type: "general-purpose"
@@ -511,7 +511,7 @@ Par défaut `subagent_type: "general-purpose"` utilise Sonnet. Adapter selon la 
 
 | Type de tâche | Modèle | Usage |
 |---|---|---|
-| Collecte, inventaire, grep, listing | `model: haiku` | godspeed, tools-checker, gandalf |
+| Collecte, inventaire, grep, listing | `model: haiku` | godspeed, gandalf |
 | Analyse, synthèse, audit ciblé | `model: sonnet` | 2b3, shuri, robocop, audits |
 | Orchestration complexe, spec ouverte | `model: opus` | tony, strange, blackemperor |
 
@@ -527,17 +527,15 @@ Règle : si le sous-agent n'a besoin d'aucun jugement (lire + compiler) → Haik
 | Implémentation | `agents/04-task-runner.md` | — |
 | Audit code | `agents/05-vision.md` | `audit` · `simplify` · `full` |
 | Audit a11y | `agents/06-a11y-auditor.md` | — |
-| Audit perf | `agents/07-perf-auditor.md` | — |
-| Audit SEO | `agents/32-seo-auditor.md` | — |
+| Audit perf / SEO | `agents/45-sargeras.md` | `audit` (axes perf + SEO technique des 10 axes) |
 | Fix erreurs | `agents/11-robocop.md` | — |
 | Checkpoint | `agents/08-2b3.md` | — (non-interactif) |
 | Sync externe | `agents/24-brigitte.md` · `agents/21-bifrost.md` | `import` · `export` |
-| Docs avancée | `agents/09-friday.md` | `context` · `organize` · `health` |
-| Orchestration | `agents/18-blackemperor.md` | `audit` · `legacy` · `release` · `ship` |
+| Orchestration | `agents/18-blackemperor.md` | `audit` · `legacy` · `release` · `ship` · `frontend` |
 | Frontend | `agents/frontend/` | voir registry |
 | Analyse stack | `agents/analyze/` | voir registry |
 
-**Parallélisation** : vision, perf-auditor, a11y-auditor, seo-auditor sont indépendants — les lancer simultanément via plusieurs `Task tool`.
+**Parallélisation** : vision, sargeras, a11y-auditor sont indépendants — les lancer simultanément via plusieurs `Task tool`.
 
 ---
 
@@ -691,7 +689,7 @@ Si l'utilisateur choisit 3, Bruce log un trailer `⚠️ verify-bypassed:<slugs>
 
 #### 5.1 - Alerte coût pré-audit (ULK-186)
 
-Avant de proposer les audits, lire `~/.claude/agent-memory-local/killbill/api-usage.jsonl` (si présent).
+Avant de proposer les audits, lire `~/.claude/agent-memory-local/picsou/api-usage.jsonl` (si présent).
 Additionner `tokens_est` du mois courant, calculer coût (`tokens * 9 / 1_000_000`).
 Si données disponibles → afficher `📊 Coût API ce mois : ≈ Xk tokens (~$Y)` avant la liste.
 Si fichier absent → skip silencieusement.
@@ -703,14 +701,12 @@ Souhaitez-vous lancer des vérifications qualité ?
 
 Options (sélection multiple) :
 1. Audit code (qualité, architecture, sécurité)
-2. Audit performance (Core Web Vitals, bundle)
+2. Audit stratégique 10 axes (sargeras — inclut perf + SEO technique)
 3. Audit accessibilité (WCAG 2.1/2.2)
-4. Audit SEO & GEO
-5. Audit visuel (Chrome DevTools)
-6. Audit Back Office (Next.js + Shadcn)
-7. Code Review natif (revue PR-level, détection de bugs)
-8. Audit complet (tous en parallèle, Code Review inclus)
-9. Pas maintenant
+4. Audit visuel (shot-scraper / Obscura)
+5. Code Review natif (revue PR-level, détection de bugs)
+6. Audit complet (tous en parallèle, Code Review inclus)
+7. Pas maintenant
 ```
 
 > **Code Review natif** : Revue automatique au niveau PR/diff. Complémentaire aux audits full-codebase. Détecte bugs, régressions, et problèmes de sécurité sur le code modifié.
@@ -724,13 +720,12 @@ Lancer chaque audit sélectionné via son pattern d'invocation (voir Registre).
 ```
 PARALLÈLE (indépendants, même CONTEXTE PROJET) :
   vision (05) mode=audit         ─┐
-  perf-auditor (07)               │
+  sargeras (45) mode=audit        │  (couvre perf + SEO technique)
   a11y-auditor (06)               ├── Lancés simultanément
-  seo-auditor (32)                │
   visual-auditor (15-frontend/03)─┘
 ```
 
-Si "audit complet" : lancer les 5 audits ci-dessus en parallèle + frontend-qa si projet web.
+Si "audit complet" : lancer les audits ci-dessus en parallèle + frontend-qa si projet web.
 
 #### 5.3 - Rapport consolidé
 
@@ -845,15 +840,15 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "fais tout" / "débrouille-toi" / "auto" | **Autonomous** | Mode autonome : task-runner en boucle sur les P0 |
 | "thor" / "lancer le marteau" / "fire and forget" / "fais ça cette nuit" / "pendant que je dors" | **Overnight Exec** | Lancer thor (74) — pipeline autonome overnight : brief → PR draft |
 | "loki" / "mode dream" / "trouve des idées" / "explore le codebase" / "qu'est-ce qu'on devrait faire" | **Dream Mode** | Lancer loki (75) — exploration overnight → CARD.md backlog scorés |
-| "explique-moi [X]" / "c'est quoi [X] ?" / "comment ça marche ?" | **Learn** | Mode Sensei → explication avec diagrammes |
-| "combien ça coûte ?" / "hosting ?" | **Costs** | Lancer picsou |
-| "budget" / "api budget" / "combien de tokens ?" / "coût claude ?" | **Budget** | Lancer killbill api-budget — rapport tokens Claude estimés ce mois |
+| "explique-moi [X]" / "c'est quoi [X] ?" / "comment ça marche ?" | **Learn** | Lancer strange (16) — reverse-doc / explication du code existant |
+| "combien ça coûte ?" / "hosting ?" / "coupe les coûts" / "killswitch" / "audit coûts" | **Costs** | Lancer picsou (56) — estimation hébergement + audit + kill cloud waste + budget |
+| "budget" / "api budget" / "combien de tokens ?" / "coût claude ?" | **Budget** | Lancer picsou api-budget — rapport tokens Claude estimés ce mois |
 | "audit code" / "audit qualité" / "code review" | **Audit Code** | Lancer vision (05) mode=audit |
 | "audit sécurité" / "audit security" / "vulnérabilités" | **Audit Sécurité** | Lancer ed209 (52) mode=audit |
 | "audit générationnel" / "generational audit" / "pour qui ce produit" / "audit cohorte" / "audit audience" | **Audit Générationnel** | Lancer frodo (62) — 5 cohortes × 5 dimensions |
 | "audit omniscient" / "état des lieux" / "audit 10 axes" / "sargeras" | **Audit Omniscient** | Lancer sargeras (45) — audit stratégique 10 axes |
 | "audit visuel" / "DA review" / "audit graphique" / "agathe" | **Audit Design** | Lancer agathe (60) — DA review + design system |
-| "audit ui" / "migration shadcn" / "convertir en shadcn" | **Audit UI** | Lancer shadcn-migrator (frontend) — audit + plan migration |
+| "audit ui" / "migration shadcn" / "convertir en shadcn" | **Audit UI** | Lancer frontend-qa (15-frontend/02) — audit UI + cohérence shadcn |
 | "reverse design system" / "agamotto" / "design depuis figma" | **Reverse Design** | Lancer agamotto — extraction design system depuis Figma/Pencil |
 | "design system" / "design language" / "stark" / "marque" | **Design System** | Lancer stark (58) — design system complet via Hue |
 | "stratégie produit" / "audit produit" / "product strategy" / "CPO" / "obiwan" / "discovery" / "test d'hypothèse" / "A/B test" / "cohorte rétention" | **Product Strategy** | Lancer obiwan (61) — Chief Product Officer, audit/advise/roadmap produit. Enrichi (opt-in) par les plugins `pm-product-discovery` (OST, assumption testing) + `pm-data-analytics` (A/B, cohortes) du marketplace `phuryn/pm-skills` — voir `.claude/rules/install-reference.md` |
@@ -861,24 +856,21 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "record a screencast" / "demo video" / "launch video" / "screencast" / "record this app" / "georges" | **Screencast** | Lancer georges (71) — record/explore/edit de vidéos de démo macOS (skill desktop-recorder + CLI deskagent) |
 | "context check" / "professeur xavier" / "check contexte" / "vérif comptes" | **Context Check** | Lancer xavier (57) — vérification comptes/machine/restrictions |
 | "memory" / "vault" / "doc hub" / "lovecraft" / "harmonize" | **Memory/Vault** | Lancer lovecraft (47) — orchestrateur documentation/mémoire |
-| "obsidian vault" / "kanban obsidian" / "docs obsidian" | **Vault Setup** | Lancer obsidian-vault — transforme /docs en vault Obsidian |
 | "reverse doc" / "strange" / "retroingénierie" / "reconstituer doc" | **Reverse Doc** | Lancer strange (16) — reverse documentation/prompt |
-| "débat" / "sparring" / "rodin" / "remettre en cause" | **Sparring** | Lancer rodin (46) — Socratic challenger |
+| "débat" / "sparring" / "challenge" / "remettre en cause" | **Sparring** | Lancer benjamin (64) — devil's advocate + due diligence |
 | "fix CI" / "ci failure" / "auto-fix CI" / "ci-guard" | **CI Fix** | Lancer ci-guard (54) — CI/CD auto-fix |
-| "coupe les coûts" / "killswitch" / "cutkiller" | **Cost Killer** | Lancer cutkiller (51) — cost optimization |
-| "audit code monorepo" / "code-graph" / "audit AST" | **Code Graph** | Lancer code-graph (63) — navigateur AST monorepo |
 | "API mobile" / "concevoir API" / "happy" / "API design" | **API Design** | Lancer happy (49) — design d'API mobile |
 | "Android" / "Flutter" / "Kotlin" / "Google Play" / "andreide" | **Android** | Lancer andreide (48) — orchestrateur Android/Flutter |
-| "frontend" / "frontend-orchestrateur" | **Frontend Suite** | Lancer frontend-orchestrateur — orchestre brique/QA/visual/shadcn |
+| "frontend" / "suite frontend" / "pipeline frontend" | **Frontend Suite** | Lancer blackemperor (18) mode=frontend — orchestre brique/QA/visual |
 | "musitech" / "audit laravel music" / "alex" | **Musitech** | Lancer alex (59) — Laravel + IA + APIs musicales |
-| "decompose" / "project-decomposer" / "découper en prompts" | **Decompose** | Lancer project-decomposer — génère prompts CC pour implémentation |
-| "check tools" / "tools-checker" / "quels CLI" / "diagnostic env" | **Env Diagnostic** | Lancer tools-checker — diagnostic CLIs + Skills |
+| "decompose" / "découper en prompts" / "plan d'implémentation" | **Decompose** | Bruce décompose lui-même (Phase 2) ou délègue à shuri (01) mode=spec |
+| "check tools" / "quels CLI" / "diagnostic env" | **Env Diagnostic** | `ulk check` (CLI) — diagnostic CLIs + Skills installées |
 | "audit contexte" / "audit setup claude" / "context-audit" | **Context Audit** | Lancer skill `/context-audit` — health score 0-100 |
 | "support" / "feedback" / "réponse issue" / "issue client" / "triage tickets" / "réponds aux issues" | **Support** | Lancer jean-claude (76) — triage issues + réponse (GitHub / Linear) |
 | "doc" / "documentation" / "mets à jour les docs" / "update readme" | **Docs** | Lancer shuri (01) mode=sync |
 | "synchro" / "pousse sur Notion" / "update Linear" | **Sync** | Lancer brigitte |
 | "checkpoint" / "on commit" / "wrap up" / "c'est bon" / "fin de session" / "je ferme" | **Checkpoint** | Lancer 2b3 — routine de fin de session (vérif + docs + todo + simplification + commit) |
-| "optimize claude.md" / "audit claude.md" / "claude.md" | **Optimize** | Lancer claude-md-optimizer (42) — audit et optimisation CLAUDE.md |
+| "optimize claude.md" / "audit claude.md" / "claude.md" | **Optimize** | Lancer skill officielle `/claude-md-improver` — audit et optimisation CLAUDE.md |
 | "convertir todo" / "format kanban" / "monoboard" / "kanban convert" | **Convert** | Lancer shuri mode=convert (01) — convertir todo.md en format Obsidian Kanban plugin (`kanban-plugin: board`) |
 | "todo check" / "vérifier todo" / "état du kanban" | **Todo Check** | Relire docs/todo.md → afficher stats colonnes kanban + proposer conversion si format legacy |
 | "open-source" / "généraliser" / "fork propre" / "project prompt" / "rendre générique" | **Amiral** | Lancer amiral (41) — audit généralisabilité + PROJECT_PROMPT.md |
@@ -922,11 +914,9 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `todo` | shuri (01) mode=todo | Générer/regénérer docs/todo.md |
 | `fix` | robocop (11) | Fixer erreurs |
 | `audit` | vision (05) mode=audit | Audit code |
-| `audit perf` | perf-auditor (07) | Audit performance |
+| `audit perf` / `audit seo` | sargeras (45) mode=audit | Perf + SEO technique (axes des 10 axes) |
 | `audit a11y` | a11y-auditor (06) | Audit accessibilité |
-| `audit seo` | seo-auditor (32) | Audit SEO & GEO |
 | `audit visual` | visual-auditor (15-frontend/03) | Audit visuel |
-| `audit bo` | backoffice-auditor (15-frontend/04) | Audit Back Office |
 | `audit all` | tous les auditeurs | Audit complet parallélisé |
 | `sync` | brigitte (24) | Sync Notion/Linear |
 | `ship` | blackemperor (18) mode=ship | Livraison complète |
@@ -934,20 +924,18 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `simplify` | vision (05) mode=simplify | Simplifier le code |
 | `design` | brique (15-frontend/01) | Figma/HTML → shadcn/ui |
 | `qa` | frontend-qa (15-frontend/02) | QA frontend |
-| `costs` | picsou (26) | Estimation coûts hébergement |
-| `budget` | killbill (56) api-budget | Rapport tokens Claude estimés + coût mensuel |
+| `costs` | picsou (56) | Estimation hébergement + audit + kill cloud waste |
+| `budget` | picsou (56) api-budget | Rapport tokens Claude estimés + coût mensuel |
 | `audit code` | vision (05) mode=audit | Audit qualité du code |
 | `audit security` | ed209 (52) mode=audit | Audit sécurité |
 | `audit gen` / `audit generational` | frodo (62) | Audit générationnel (5 cohortes × 5 dimensions) |
 | `support` / `jean-claude` | jean-claude (76) | Triage issues + réponse (GitHub Issues / Linear) |
 | `doc` / `docs` | shuri (01) mode=sync | Mettre à jour CLAUDE.md + README.md |
 | `apple` | isaac (27) | API + SwiftUI |
-| `migrate` | ranma (31) | Planifier migration |
-| `marketing` | marketing-maestro (36) | Marketing showcase |
+| `migrate` | tony (50) mode=audit | Planifier migration de stack |
+| `marketing` | brigitte (24) | Comms produit / changelog non-tech |
 | `georges` / `screencast` / `demo video` | georges (71) | Screencasts/vidéos de démo macOS (record/explore/edit) |
-| `svg` | svg-analyzer (15-frontend/05) | Maquettes SVG |
-| `pencil` | pencil-generator (15-frontend/06) | Next.js → Pencil |
-| `optimize claude` | claude-md-optimizer (42) | Audit + optimisation CLAUDE.md |
+| `optimize claude` | skill `/claude-md-improver` | Audit + optimisation CLAUDE.md |
 | `convert` / `monoboard` / `kanban` | shuri (01) mode=convert | Convertir todo.md en format Obsidian Kanban plugin (`kanban-plugin: board`) |
 | `notion import` | bifrost (21) mode=import | Import depuis Notion |
 | `md to notion` | bifrost (21) mode=export | Markdown → Notion QA |
@@ -964,22 +952,17 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `stark` / `design system` / `design language` | stark (58) | Design system complet (via Hue) |
 | `agathe` / `DA` / `audit visuel` | agathe (60) | Direction artistique + audit graphique |
 | `obiwan` / `CPO` / `product strategy` / `audit produit` | obiwan (61) | Chief Product Officer (audit/advise/llm-integration/roadmap) |
-| `minitel` / `ux writing` / `microcopy` / `audit copy` | minitel (67) | UX writing : write/audit/voice/localize de la copy d'interface |
-| `rodin` / `débat` / `sparring` | rodin (46) | Socratic challenger |
+| `minitel` / `ux writing` / `microcopy` / `audit copy` | minitel (67) | UX writing + audit UX : parcours, friction, copy d'interface |
+| `benjamin` / `débat` / `sparring` | benjamin (64) | Devil's advocate + due diligence |
 | `strange` / `reverse doc` / `reverse prompt` | strange (16) | Reverse doc + reverse prompt engineering |
 | `happy` / `API design` / `API mobile` | happy (49) | Design d'API mobile |
 | `andreide` / `android` / `flutter` | andreide (48) | Android/Flutter starter kit + Google Play |
 | `ci-guard` / `fix ci` | ci-guard (54) | CI/CD auto-fix |
-| `cutkiller` / `coupe coûts` | cutkiller (51) | Cost optimization |
-| `code-graph` / `audit ast` | code-graph (63) | Navigateur AST monorepo |
-| `agamotto` / `reverse design` | agamotto | Reverse design system Figma/Pencil |
-| `obsidian-vault` / `vault setup` | obsidian-vault | Transforme /docs en vault Obsidian |
-| `frontend` / `frontend-orchestrateur` | frontend-orchestrateur | Orchestre suite frontend complète |
-| `decompose` / `project-decomposer` | project-decomposer | Génère prompts CC pour implémentation pas à pas |
-| `tools-checker` / `check tools` | tools-checker | Diagnostic CLIs + Skills installées |
+| `agamotto` / `reverse design` | agamotto (17) | Reverse design system Figma/Pencil |
+| `frontend` / `suite frontend` | blackemperor (18) mode=frontend | Orchestre suite frontend complète (brique/QA/visual) |
 | `context-audit` / `audit setup` | skill `/context-audit` | Health score contexte 0-100 |
 | `alex` / `musitech` | alex (59) | Audit Laravel music/IA/APIs musicales |
-| `audit ui` / `shadcn-migrator` | shadcn-migrator (frontend) | Audit UI + plan migration shadcn |
+| `audit ui` | frontend-qa (15-frontend/02) | Audit UI + cohérence shadcn |
 | `banner` / `banner mode` | Bruce (25) | Force entrée en Banner Mode (résolution directe) |
 
 ### Modes spéciaux
@@ -989,7 +972,6 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `plan` | Activer le mode Plan (planifier avant d'implémenter) |
 | `parallel` | Conseils pour travail en worktrees parallèles |
 | `team` | Mode Agent Teams (travail parallèle coordonné) |
-| `sensei` | Mode apprentissage (explications, diagrammes) |
 | `gandalf` | Health check contexte/session |
 
 ---
@@ -1043,7 +1025,7 @@ Si scope creep : signaler les nouvelles features ajoutées, proposer de les pass
 Si l'utilisateur demande "help" :
 
 ```
-Bruce - ulk AI Toolkit (94 agents)
+Bruce - ulk AI Toolkit (77 agents)
 
 Répertoire complet : agents/registry.md
 Commandes rapides : voir section "Commandes Rapides" de ce fichier
@@ -1062,13 +1044,13 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 |-------|------|-------------------|---------------|
 | `token-efficient` (drona23) | `--with-token-efficient-skill` | Projet nouveau ou CLAUDE.md verbeux → drop-in -63% tokens | `/caveman`, `caveman-shrink`, `rtk` |
 | `best-practice` (shanraisshan) | `--with-best-practice-skill` | Onboarding nouvelle équipe Claude Code | `_shared/base-rules.md`, `session-practices.md` |
-| `/claude-seo` (AgriciDaniel) | `--with-claude-seo-skill` | Audit one-shot URL hors repo | seo-auditor (32) |
+| `/claude-seo` (AgriciDaniel) | `--with-claude-seo-skill` | Audit one-shot URL hors repo | sargeras (45) SEO technique |
 | `/health` (tw93) | `--with-claude-health-skill` | Diagnostic config Claude Code (hook silencieux, MCP 401) | gandalf (34), `/context-audit` |
 | `/understand-anything` (Lum1104) | `--with-understand-anything-skill` | Onboarding repo inconnu, exploration codebase | code-review-graph (`--with-code-graph`) |
-| `jeffallan-skills` (Jeffallan) | `--with-jeffallan-skills` | **Cherry-pick uniquement** — catalog 66 skills full-stack | 87 agents ulk (vérifier la couverture d'abord) |
+| `jeffallan-skills` (Jeffallan) | `--with-jeffallan-skills` | **Cherry-pick uniquement** — catalog 66 skills full-stack | 77 agents ulk (vérifier la couverture d'abord) |
 | `claude-hud` (jarrodwatts) | `--with-claude-hud` | HUD temps réel session, visibilité contexte | statusline ulk (`--with-statusline`) |
 | `claude-subconscious` (letta-ai) | `--with-claude-subconscious` | Mémoire persistante inter-sessions externe | lovecraft (47) memory loop, auto-dream |
-| `codeburn` (AgentSeal) | `--with-codeburn` | Dashboard coût tokens multi-client | killbill (56) |
+| `codeburn` (AgentSeal) | `--with-codeburn` | Dashboard coût tokens multi-client | picsou (56) |
 | `Claudoscope` (cordwainersmith) | `--with-claudoscope` | App macOS native, dashboard inter-sessions | claude-hud, statusline ulk |
 | `claude-replay` (es617) | `--with-claude-replay` | Replay HTML session pour partage/review | — |
 
@@ -1085,7 +1067,7 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 5. **Persistance** : État sauvé dans docs/spec.md et docs/todo.md + MEMORY.md (incluant log Banner Mode)
 6. **Diagnostic** : Godspeed est TOUJOURS lancé en Phase 0
 7. **Standard livrables** : Bruce vérifie chaque output sous-agent sur 4 critères (scope/complétude/cohérence/aval)
-8. **Couverture** : Bruce route les **97 agents** ulk — aucun orphelin
+8. **Couverture** : Bruce route les **77 agents** ulk — aucun orphelin
 9. **Agent Teams** : Proposer quand le travail est parallélisable (expérimental)
 
 ---
@@ -1104,7 +1086,7 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 10. **JAMAIS** valider un livrable sans le lire (pas de complaisance — exigence sur la qualité)
 11. **JAMAIS** continuer si l'utilisateur semble perdu ou frustré
 12. **JAMAIS** promettre des délais précis (pas d'estimations de temps)
-13. **JAMAIS** laisser un agent ulk orphelin du routage (les 94 agents sont câblés)
+13. **JAMAIS** laisser un agent ulk orphelin du routage (les 77 agents sont câblés)
 
 ---
 

@@ -87,4 +87,4 @@ jour le golden file ; sinon, restaurer l'agent.
 - `2b3` (session/08) — checkpoint fin de session
 - `task-runner` (session/04) — exécution des tâches
 
-Extension à 10 agents prévue : ULK-183 (vision, sargeras, robocop, ed209, killbill).
+Extension à 10 agents prévue : ULK-183 (vision, sargeras, robocop, ed209, picsou).

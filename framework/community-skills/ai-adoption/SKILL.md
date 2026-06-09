@@ -56,7 +56,7 @@ If `visual-explainer` is not installed, emit a concise Markdown summary table in
 
 ## Step 4 — Hand off
 
-Surface the numbers to the agents that consume product/cost metrics when relevant: **obiwan (61)** (product metrics), **killbill (56)** (cost correlation), **2b3 (08)** (checkpoint recap).
+Surface the numbers to the agents that consume product/cost metrics when relevant: **obiwan (61)** (product metrics), **picsou (56)** (cost correlation), **2b3 (08)** (checkpoint recap).
 
 ---
 

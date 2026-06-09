@@ -148,7 +148,7 @@ refuses:
 ```
 Agents concernés : `bruce`, `blackemperor`, `tony`, `shuri`
 
-### Agents sécurité (ED-209, Killbill)
+### Agents sécurité (ED-209, Picsou)
 ```yaml
 refuses:
   - "bash:git push --force*"   # Jamais de force-push depuis un audit sécu
@@ -187,7 +187,7 @@ Un agent peut avoir les deux. `refuses:` est évalué **avant** `permissions:`.
 | shuri (01) | `agents/01-shuri.md` | `bash:git push*`, `edit:.env*` |
 | vision (05) | `agents/05-vision.md` | `bash:rm -rf*`, `bash:git push*` |
 | ed209 (52) | `agents/audit/52-ed209.md` | `bash:git push*`, `write:framework/**` |
-| killbill (56) | `agents/session/56-killbill.md` | `bash:rm -rf*`, `bash:git push --force*` |
+| picsou (56) | `agents/session/56-picsou.md` | `bash:rm -rf*`, `bash:git push --force*` |
 | tony (50) | `agents/50-tony.md` | `bash:git push*`, `edit:.env*` |
 | sargeras (45) | `agents/audit/45-sargeras.md` | `edit:*`, `write:*` |
 | frodo (62) | `agents/audit/62-frodo.md` | `edit:*`, `write:*` |

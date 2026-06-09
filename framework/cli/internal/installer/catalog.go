@@ -232,7 +232,7 @@ var All = []Installable{
 		base: base{key: "accountability", flag: "--with-accountability", label: "accountability", description: "audit trail mutations (Edit/Write/Bash) + read coverage ratio (Read) → .ulk-reports/{accountability,read-coverage}.jsonl", category: "hooks",
 			pedagogy: Pedagogy{
 				Why:     "Audit trail des mutations agents (Edit, Write, Bash) et du ratio de doc lue, dans .ulk-reports.",
-				Unlocks: "Base factuelle pour killbill (56), gandalf (34), sargeras (45) et ed209 (52).",
+				Unlocks: "Base factuelle pour picsou (56), gandalf (34), sargeras (45) et ed209 (52).",
 				Without: "Pas de trace des écritures agents : audit et corrélation de coûts impossibles.",
 			}},
 		scriptSrc: "log-accountability.sh",
@@ -259,9 +259,9 @@ var All = []Installable{
 		configSrc: "refusal-scope.json",
 	},
 	&HookModule{
-		base: base{key: "sentinel", flag: "--with-sentinel", label: "sentinel", description: "cascade xavier+ed209 pre-push, killbill+ed209 pre-deploy", category: "hooks",
+		base: base{key: "sentinel", flag: "--with-sentinel", label: "sentinel", description: "cascade xavier+ed209 pre-push, picsou+ed209 pre-deploy", category: "hooks",
 			pedagogy: Pedagogy{
-				Why:     "Hook qui enchaîne des audits avant les actions risquées : xavier+ed209 au push, killbill+ed209 au déploiement.",
+				Why:     "Hook qui enchaîne des audits avant les actions risquées : xavier+ed209 au push, picsou+ed209 au déploiement.",
 				Unlocks: "Garde-fou automatique avant push et déploiement, journalisé dans .ulk-reports.",
 				Without: "Push et déploiement partent sans contrôle de sécurité ni de coût en amont.",
 			}},
@@ -355,7 +355,7 @@ var All = []Installable{
 		base: base{key: "ai-adoption", flag: "--with-ai-adoption-skill", label: "ai-adoption", description: "/ai-adoption (ulk, MIT; methodo loupe) - mesure l'authorship IA depuis les signaux de commit, deck via visual-explainer", removeGlobs: []string{"skills/ai-adoption"}, category: "skills-opt",
 			pedagogy: Pedagogy{
 				Why:     "Mesure la part de code ecrit avec IA depuis les signaux de commit (trailers, footers, bots), en local.",
-				Unlocks: "Skill /ai-adoption ; deck via visual-explainer, metriques obiwan (61)/killbill (56).",
+				Unlocks: "Skill /ai-adoption ; deck via visual-explainer, metriques obiwan (61)/picsou (56).",
 				Without: "Pas de mesure d'adoption IA : la part humain/IA et sa tendance restent invisibles.",
 			}},
 		communitySubdir: "ai-adoption",
@@ -597,11 +597,11 @@ var All = []Installable{
 		base: base{key: "codeburn", flag: "--with-codeburn", label: "codeburn", description: "TUI dashboard for AI coding token cost (AgentSeal, MIT) — Claude Code, Codex, Cursor cost observability", category: "tools",
 			pedagogy: Pedagogy{
 				Why:     "Dashboard TUI multi-client (Claude Code, Codex, Cursor) pour suivre où partent les tokens : tâche, projet, modèle.",
-				Unlocks: "Visibilité 'fin de mois' du coût IA, complément à killbill (56) côté killswitch.",
+				Unlocks: "Visibilité 'fin de mois' du coût IA, complément à picsou (56) côté killswitch.",
 				Without: "Les tokens consommés restent un trou noir : aucun rapport global multi-client.",
 			}},
 		msgOnly: true,
-		message: "Voir https://github.com/AgentSeal/codeburn — installation typiquement via release binary ou go install. killbill (56) couvre déjà le killswitch et la corrélation coût/agent côté ulk.",
+		message: "Voir https://github.com/AgentSeal/codeburn — installation typiquement via release binary ou go install. picsou (56) couvre déjà le killswitch et la corrélation coût/agent côté ulk.",
 	},
 	&ExternalModule{
 		base: base{key: "claudoscope", flag: "--with-claudoscope", label: "claudoscope", description: "Native macOS dashboard for Claude Code sessions (cordwainersmith) — analytics, conversation history, project insights", category: "tools",

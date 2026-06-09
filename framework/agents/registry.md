@@ -17,14 +17,14 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**74 agents** — machine-readable: `agents/registry.json`
+**77 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:blackemperor` | **opus**·xhigh | 🎭orchestrator | Unified orchestrator with 5 modes - audit, legacy, release, review, ship |
-| `/ulk:bruce` | **opus**·xhigh | 🎭orchestrator | Primary ulk entry point — orchestrates all 94 agents for any project. Use for... |
+| `/ulk:bruce` | **opus**·xhigh | 🎭orchestrator | Primary ulk entry point — orchestrates all 77 agents for any project. Use for... |
 | `/ulk:loki "thème"` | **opus**·xhigh | 💡define, 📋plan | Explore codebase overnight and generate backlog cards — audits, ideation, hid... |
 | `/ulk:lovecraft` | **opus**·xhigh | 🎭orchestrator | Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), dist... |
 | `/ulk:obiwan` | **opus**·xhigh | 🎭orchestrator | Chief Product Officer — product audit, roadmap, LLM integration, business mod... |
@@ -52,9 +52,11 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:ed209` | **opus**·xhigh | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |
 | `/ulk:feedback-loop` | sonnet | 🔍review | Detect recurring failure patterns across sessions — reverted commits, robocop... |
 | `/ulk:frodo` | **opus**·xhigh | 🔍review | Audit UX/UI across 5 generations (Boomers → Gen Alpha) — friction, cognitive ... |
+| `/ulk:hardcode` | sonnet | 🔍review | Scan and fix hardcoded data — secrets/API keys, env-specific URLs/IPs, magic ... |
 | `/ulk:harper` | **opus**·xhigh | 🔍review | Adversarial review — spawns ≥ 2 competing sub-agents to find flaws in code / ... |
 | `/ulk:harvey` | **opus**·xhigh | 🔍review | Review code with a two-judge jury — two reviewers independently score a rubri... |
-| `/ulk:killbill` | **opus**·xhigh | 🚀ship | Audit and kill cloud waste — Vercel / GitHub / Neon cost analysis + kill swit... |
+| `/ulk:minitel` | sonnet | 🔨build, 🔍review | Write microcopy and audit UX flows — copy, errors, empty states, onboarding, ... |
+| `/ulk:picsou` | **opus**·xhigh | 🚀ship | Estimate hosting costs, compare providers, audit cloud spend and kill waste —... |
 | `/ulk:sargeras` | **opus**·xhigh | 🔍review | Audit omniscient complet d'un projet. Auto-detecte le stack, la structure, le... |
 | `/ulk:vision` | sonnet | 🔍review, 🔨build | Audit de code étendu : audit complet (architecture, qualité, sécurité, perfor... |
 
@@ -85,6 +87,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:bifrost` | sonnet | 🚀ship | Sync Notion bidirectionally — import Notion pages / databases → docs/, export... |
+| `/ulk:brigitte` | sonnet | 🚀ship | Communicate product changes inside and outside the team — translate commits /... |
 
 ## Stack Analyzers (analyze/)
 
@@ -95,7 +98,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:analyze:nuxt` | sonnet | 🔍review | Analyse un projet Nuxt (3.x/4.x) pour inventorier tous les composants, compte... |
 | `/ulk:analyze:spip` | sonnet | 🔍review | Analyse un projet SPIP pour inventorier les squelettes, boucles, inclusions, ... |
 | `/ulk:analyze:swiftui` | sonnet | 🔍review | Analyse un projet SwiftUI pour inventorier les Views, Modifiers, composants c... |
-| `/ulk:benjamin` | **opus**·xhigh | 🔍review | Challenge assumptions with devil's advocate + due diligence lens — counter-ar... |
+| `/ulk:benjamin` | **opus**·xhigh | 🔍review | Challenge assumptions with devil's advocate + due diligence + Socratic sparri... |
 
 ## Deploy (deploy/)
 

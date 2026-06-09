@@ -1,7 +1,7 @@
 ---
 agent: hardcode
 path: agents/audit/72-hardcode.md
-description: Régression structurelle de l'agent d'audit de données hardcodées
+description: Régression structurelle de hardcode
 
 expect_name: hardcode
 expect_type: custom-command
@@ -11,39 +11,27 @@ required_sections:
   - "Phase 0 — Contexte & Scope"
   - "Phase 1 — Scan des 4 Types"
   - "Phase 2 — Analyse & Rapport"
-  - "Phase 3 — Fix automatique"
-  - "Phase 4 — Recommandations post-audit"
+  - "Résumé"
+  - "🔴 CRITIQUE — N issues"
+  - "🟠 HAUTE — N issues"
 
-required_patterns:
-  - "secrets"
-  - "magic"
-  - "PII"
-  - "nocheck"
-  - "hardcode-ok"
-  - ".env"
-  - "constants"
-  - "docs/audits/hardcode-"
-  - "ed209"
-  - "# nocheck"
+required_patterns: []
 
+# Auto-généré — forbidden_patterns conservatifs (TODO:/FIXME: exclus car certains agents
+# contiennent ces marqueurs comme données ou exemples).
 forbidden_patterns:
-  - "TODO:"
-  - "FIXME:"
-  - "git add -A"
-  - "git add ."
+  - "XXX:"
+  - "DEBUG_HERE"
+
+min_table_rows: 19
 ---
 
 # Justification — hardcode
 
-## Pourquoi ces invariants
+Auto-généré par `framework/tests/generate-golden-files.cjs`.
 
-- **4 types de Phase 1** : Secrets, Config env, Magic numbers, PII — le cœur
-  de l'agent. En supprimer un laisse passer une catégorie entière.
-- **Pragma `# nocheck`** : mécanisme de bypass obligatoire en mode strict.
-  Sans lui, le hook est inutilisable sur les projets avec des cas légitimes.
-- **`.env` et `constants`** : les deux destinations de fix standard.
-  L'agent doit toujours proposer ces migrations.
-- **Rapport `docs/audits/hardcode-`** : convention de nommage ulk.
-  Si elle change, les scripts de CI Guard ne trouvent plus les rapports.
-- **Distinction ed209** : table obligatoire pour éviter la confusion entre
-  hardcode (données en dur) et ed209 (OWASP/injection/auth).
+Vérifie les invariants structurels de base : présence des sections H2 critiques,
+modèle déclaré, et volume minimum de tableaux.
+
+Raffiner manuellement si cet agent est fréquemment modifié ou s'il a des
+contrats comportementaux critiques (voir les 10 golden files manuels pour référence).

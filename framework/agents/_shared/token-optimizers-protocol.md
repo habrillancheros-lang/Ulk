@@ -2,7 +2,7 @@
 
 > Référence canonique des leviers de réduction de consommation de tokens Claude dans ulk.
 > Spec produit : `docs/spec-token-optimizers.md` · Baseline : `docs/reports/token-baseline-2026-04.md`
-> Hérité par : `gandalf` (34, Phase 6) · `killbill` (56) · `context-audit` (skill)
+> Hérité par : `gandalf` (34, Phase 6) · `picsou` (56) · `context-audit` (skill)
 
 ---
 
@@ -133,7 +133,7 @@ Voir `_shared/obsidian-doc-protocol.md` (CLI `notesmd-cli` prioritaire, économi
 Activer une fois pour toutes :
 ```bash
 ./install.sh --with-context-mode    # output Bash/MCP > 8KB → SQLite + pointeur
-./install.sh --with-accountability  # audit trail (consommé par killbill 56)
+./install.sh --with-accountability  # audit trail (consommé par picsou 56)
 ```
 
 ---

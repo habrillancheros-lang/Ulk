@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# sentinel.sh — PreToolUse hook: cascade xavier+ed209 avant push, killbill+ed209 avant deploy (ULK-243)
+# sentinel.sh — PreToolUse hook: cascade xavier+ed209 avant push, picsou+ed209 avant deploy (ULK-243)
 # Installed to ~/.claude/hooks/sentinel.sh by install.sh --with-sentinel
 #
 # Triggers:
 #   pre-push   : git push* | gh pr create | gh pr merge  → Xavier + ED-209 quick
-#   pre-deploy : vercel* | fly deploy | railway up | render deploy | gh workflow run → Killbill + ED-209
+#   pre-deploy : vercel* | fly deploy | railway up | render deploy | gh workflow run → Picsou + ED-209
 #
 # Cleared flag: .ulk/sentinel-cleared  (valid for cleared_ttl_seconds, default 1800)
 # Override: SENTINEL_BYPASS=1 | [BYPASS: reason] prefix | sentinel_mode: off in .ulk/config.json
@@ -133,7 +133,7 @@ try:
         for pat in DEPLOY_PATTERNS:
             if re.search(pat, cmd_clean_lower):
                 trigger = "pre-deploy"
-                cascade = ["killbill", "ed209"]
+                cascade = ["picsou", "ed209"]
                 break
 
     if not trigger:
@@ -179,8 +179,8 @@ try:
             "  1. xavier\n  2. ed209 mode=quick",
         ),
         "pre-deploy": (
-            "Killbill (coûts) → ED-209 (sécurité)",
-            "  1. killbill audit\n  2. ed209 mode=quick",
+            "Picsou (coûts) → ED-209 (sécurité)",
+            "  1. picsou audit\n  2. ed209 mode=quick",
         ),
     }
     label, steps = cascade_steps[trigger]

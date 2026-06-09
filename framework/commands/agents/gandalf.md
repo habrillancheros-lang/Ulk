@@ -354,7 +354,7 @@ Bloc `🎯 TOKEN OPTIMIZERS` : Context Mode hook (✅ actif N entrées / ⚠️ 
 
 ### 6.4 — Intégration mémoire persistante
 
-Outil absent 3+ sessions ET coût mensuel > $300 (lu depuis killbill) → escalader dans `gandalf_last_check` (`token_optimizers_alerts`, `recurring_cost_alert`).
+Outil absent 3+ sessions ET coût mensuel > $300 (lu depuis picsou) → escalader dans `gandalf_last_check` (`token_optimizers_alerts`, `recurring_cost_alert`).
 
 ---
 

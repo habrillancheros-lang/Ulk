@@ -234,7 +234,7 @@ def render_report(items: list[dict], timestamp: str) -> str:
 
     lines.append('')
     lines.append('### Lot B — Audits + spécialistes (score < 7)')
-    audit_pattern = re.compile(r'(sargeras|ed209|vision|agathe|obiwan|frodo|killbill|harper|verify|benjamin|rodin|tony|strange|agamotto|stark)', re.IGNORECASE)
+    audit_pattern = re.compile(r'(sargeras|ed209|vision|agathe|obiwan|frodo|picsou|harper|verify|benjamin|rodin|tony|strange|agamotto|stark)', re.IGNORECASE)
     for item in sorted_items:
         n = os.path.basename(item['file']).replace('.md', '')
         if item['score'] < 7 and audit_pattern.search(n):

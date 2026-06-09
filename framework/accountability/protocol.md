@@ -5,7 +5,7 @@
 
 ## Pourquoi
 
-Avant cette couche, chaque agent loggait à sa façon (ou pas du tout). Killbill, Gandalf, Sargeras et ED-209 produisaient des rapports en silos sans pouvoir corréler les actions des agents au cours du temps.
+Avant cette couche, chaque agent loggait à sa façon (ou pas du tout). Picsou, Gandalf, Sargeras et ED-209 produisaient des rapports en silos sans pouvoir corréler les actions des agents au cours du temps.
 
 L'**accountability journal** centralise toutes les mutations (Edit, Write, Bash, MultiEdit, NotebookEdit) dans un fichier JSONL versionné par projet, lisible par tous les agents d'audit.
 
@@ -131,7 +131,7 @@ Le **coverage_ratio** par fichier = `sum(bytes_loaded_est) / size_bytes` (peut d
 
 - **Gandalf (34)** — drift / token waste signaux complémentaires aux 4 règles d'hygiène
 - **`/context-audit`** — score 0-100 enrichi par le global coverage ratio
-- **Killbill (56)** — détecter les fichiers gros + relus souvent comme candidats à compression / `/symbols`
+- **Picsou (56)** — détecter les fichiers gros + relus souvent comme candidats à compression / `/symbols`
 
 ### Limites
 
@@ -143,7 +143,7 @@ Le **coverage_ratio** par fichier = `sum(bytes_loaded_est) / size_bytes` (peut d
 
 Les agents suivants peuvent lire `accountability.jsonl` pour leurs audits :
 
-- **Killbill (56)** — corréler les commandes coûteuses (Bash → vercel/neonctl) avec une fenêtre temporelle
+- **Picsou (56)** — corréler les commandes coûteuses (Bash → vercel/neonctl) avec une fenêtre temporelle
 - **Gandalf (34)** — détecter les patterns de drift contexte (trop de Edit sur le même fichier)
 - **Sargeras (45)** — base factuelle pour l'audit 10 axes
 - **ED-209 (52)** — détecter les écritures suspectes (modifs de hooks, `.env`, secrets)

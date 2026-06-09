@@ -8,12 +8,12 @@ expect_type: custom-command
 expect_model: sonnet
 
 required_sections:
+  - "Qui tu es"
+  - "Ce qui forge ta voix"
+  - "Personnalité"
+  - "Formules récurrentes"
   - "Missions"
   - "Tes principes"
-  - "Phase 1 : Collecte des informations"
-  - "Phase 2 : Comprendre le contexte"
-  - "Phase 3 : Rédaction"
-  - "En résumé"
 
 required_patterns: []
 
@@ -23,7 +23,7 @@ forbidden_patterns:
   - "XXX:"
   - "DEBUG_HERE"
 
-min_table_rows: 27
+min_table_rows: 29
 ---
 
 # Justification — brigitte

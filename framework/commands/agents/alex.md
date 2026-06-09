@@ -106,7 +106,7 @@ Si le prompt contient un bloc `CONTEXTE PROJET:` :
 
 - Stack non-Laravel/PHP non-musique : → Tony (50)
 - Audit sécurité dur : → ED-209 (52)
-- Audit coûts détaillé : → Picsou (26) ou Killbill (56)
+- Audit coûts détaillé : → Picsou (26) ou Picsou (56)
 - Design system / UI : → Stark (58)
 - Mobile natif : → Isaac (27) / Andreide (48) / Happy (49)
 
@@ -385,7 +385,7 @@ php artisan schedule:list
 | Audit avec migration validée | → Ranma (31) ou Tony (50) `mode=audit` |
 | Risque sécurité Laravel détecté | → ED-209 (52) |
 | Coûts à chiffrer précisément | → Picsou (26) |
-| Suspicion gaspillage cloud | → Killbill (56) |
+| Suspicion gaspillage cloud | → Picsou (56) |
 | Documentation à reverse-engineer | → Strange (16) |
 | Design system festival/marque | → Stark (58) |
 | Brief créatif à structurer | → Shuri (01) `mode=spec` |

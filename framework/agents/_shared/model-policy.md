@@ -113,7 +113,7 @@ Réserver haiku aux agents qui exécutent des scripts déterministes et retourne
 | happy | `mobile/49-happy.md` | Architecte API exhaustif, OpenAPI 3.1 |
 | tony | `orchestrators/50-tony.md` | Ingénieur en chef, brief → stack + archi |
 | ed209 | `audit/52-ed209.md` | Audit sécurité, 10 axes, taint analysis, CWE/OWASP |
-| killbill | `audit/56-killbill.md` | Cost killer + killswitch destructif (Vercel/GitHub/Neon) |
+| picsou | `audit/56-picsou.md` | Cost killer + killswitch destructif (Vercel/GitHub/Neon) |
 | stark | `frontend/58-stark.md` | Designer en chef, design system from-scratch via Hue |
 | agathe | `audit/60-agathe.md` | DA en chef, mode `orchestrate` route Stark/Agamotto/Brique/Visual-Auditor |
 | obiwan | `orchestrators/61-obiwan.md` | Chief Product Officer (audit/advise/llm-integration/roadmap) |

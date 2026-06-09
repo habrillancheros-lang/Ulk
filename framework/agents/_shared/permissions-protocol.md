@@ -127,7 +127,7 @@ Agents : `task-runner` (quand il travaille sur ulk lui-même)
 ```yaml
 permissions: full
 ```
-Agents : `bruce`, `blackemperor`, `killbill`, `isaac`, `andreide`, `2b3`
+Agents : `bruce`, `blackemperor`, `picsou`, `isaac`, `andreide`, `2b3`
 
 ---
 
@@ -144,7 +144,7 @@ Agents : `bruce`, `blackemperor`, `killbill`, `isaac`, `andreide`, `2b3`
 | frodo (62) | `read-only` | — |
 | agathe (60) | `read-only` | — |
 | stark (58) | `scoped-write` | `docs/**`, `site/**`, `framework/community-skills/**` |
-| killbill (56) | `full` | — |
+| picsou (56) | `full` | — |
 
 ---
 
