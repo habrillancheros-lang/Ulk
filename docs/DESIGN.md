@@ -6,6 +6,9 @@
 
 ## Changelog
 
+- 2026-06-08 · agathe (60) · **Arcana dark mode dérivé.** Nuit améthyste `#0D0019` fond, givre `#F0E8FF` encre. Glows `#FF00FF`/`#00E5FF` vivides autorisés sur fond sombre. `--ar-magenta-ink` `#E040CA` 5.1:1 AA · `--ar-aqua-ink` `#22D3EE` 11.2:1 AAA. CTA inversé (fond givre, texte nuit). Tokens §1 dark. Maquette `pantheon-da.html#arcana-dark`.
+- 2026-06-08 · agathe (60) · **Arcana retenue + mode clair d'abord.** Direction IV (Arcana — tarot nordique, interface moderne, titres Jacquard 24) validée par l'utilisateur. Pivot palette : on **garde** Violet Tempest (`#1A0033`/`#FF00FF`/`#00E5FF`) mais **adaptée en clair** — améthyste = encre, magenta/aqua = joyaux d'accent approfondis (jamais surface ni texte néon). Tokens `--ar-*` spécifiés §1. **Orange `--uz-accent` retiré.** Maquette à jour : `site/public/mockups/pantheon-da.html#arcana`. Handoff Brique pour `tokens.css` + composants.
+- 2026-06-08 · agathe (60) · **RESET DA — finding bloquant.** La direction « néon magenta/cyan + pixel art » (Violet Tempest cosmique) contredit le brief (« panthéon divin » ; réfs utilisateur : Empire romain / Courbet-Pokédex / tarot nordique / Hermes). Diagnostic : vocabulaire arcade, pas panthéon — les 9 gravures CC0 doivent porter le grandiose, pas un glow CSS. 4 directions de remplacement produites → `site/public/mockups/pantheon-da.html` : **I Codex Imperii** (manuscrit impérial, parchemin/latin/rubrication pourpre) · **II Le Salon** (Courbet, mur sombre + cadres dorés) · **III Pvrpvra** (blueprint éditorial, pourpre tyrienne, réf. Hermes) · **IV Arcana** (tarot nordique, interface moderne, titres **Jacquard 24** en casse mixte — jamais full caps). En attente d'arbitrage utilisateur avant MAJ des tokens.
 - 2026-06-08 · agathe (60) · Pivot palette : VT devient palette principale (pas dark-only, pas orange) + icônes Streamline Pixel (Iconify) + 9 gravures CC0 sourçées (Met Museum + BnF Gallica). Dossier DA : docs/design-site/.
 - 2026-06-08 · stark · Refonte Panthéon — ajout sphères, niveaux divins, mortalité ; réconciliation avec tokens.css actuel (ulk-zed-orange)
 - 2026-05-18 · task-runner · ajout section TUI/CLI — grille 4 bandes installateur
@@ -14,17 +17,58 @@
 
 ## 1. Thème & principes directeurs
 
-**Violet Tempest** — hermétique érudit, gravures antiques duotone, icônes pixel art.  
-Réf. : `hermes-agent.nousresearch.com`. Décision Agathe (60) 2026-06-08.
+**ARCANA** — un jeu de tarot nordique posé sur une interface moderne. Décision utilisateur 2026-06-08 (Agathe 60), parmi 4 directions maquettées dans `site/public/mockups/pantheon-da.html`.
+Réfs : tarot nordique · Empire romain · Courbet-Pokédex · `hermes-agent.nousresearch.com`.
+
+Le panthéon de 98 agents est lu comme un **jeu de tarot** : chaque agent est un **arcane** numéroté, illustré par une gravure CC0, porteur d'un office. Le grandiose vient des **gravures** (Met Museum, 9 sphères) et de la **retenue**, jamais d'un glow.
+
+**Mode clair en premier** (décision utilisateur 2026-06-08). Le dark mode est dérivé, secondaire.
+
+**Palette — Violet Tempest adaptée en clair.** On garde les 3 couleurs de marque (`#1A0033` / `#FF00FF` / `#00E5FF`) mais domptées : l'améthyste devient l'**encre**, magenta et aqua deviennent des **joyaux d'accent** (approfondis quand ils servent de texte, purs uniquement en glow/bordure).
+
+| Token (proposé) | Hex | Rôle |
+|-----------------|-----|------|
+| `--ar-paper` | `#F4F0FB` | Fond de page (papier teinté améthyste) |
+| `--ar-surface` | `#FFFFFF` | Cartes, panels |
+| `--ar-surface-2` | `#EBE3F7` | Surfaces surélevées |
+| `--ar-line` | `#E0D5F0` | Bordure standard |
+| `--ar-line-strong` | `#CBB8E6` | Bordure forte |
+| `--ar-ink` | `#1A0033` | **Encre** — texte/titres primaires (= Dark Amethyst) |
+| `--ar-ink-2` | `#3D2159` | Texte secondaire |
+| `--ar-ink-3` | `#7A6A92` | Texte tertiaire / muted |
+| `--ar-magenta-ink` | `#A4128F` | Accent **texte/lien/numéro** (magenta approfondi, lisible sur clair) |
+| `--ar-magenta` | `#FF00FF` | Glow / bordure décor uniquement — jamais surface ni texte |
+| `--ar-aqua-ink` | `#0E7490` | Accent secondaire texte (runes, hover, highlights) |
+| `--ar-aqua` | `#00E5FF` | Glow froid / highlight uniquement — jamais surface ni texte |
 
 **Principes inviolables** :
-- Radii : **0** partout, sans exception ni négociation
-- **Pas d'orange** — palette Violet Tempest (`#1A0033` / `#FF00FF` / `#00E5FF`)
-- Accent light : violet `#7C3AED` · Accent cosmique : cyan `#00E5FF`
-- Magenta/cyan = glow halo (max 20 % opacité), jamais surface
-- Typographie Geist : corps et mono, pas de serif
-- Icônes : Streamline Pixel (Iconify `streamline-pixel`)
-- Blueprint grid 24px : tout snap sur la grille
+- Radii : **0** sur les éléments lapidaires (titres, séparateurs, badges) ; radius doux (6–10px) toléré sur les **cartes-arcanes** uniquement
+- **Pas de néon en aplat, pas de pixel art.** Magenta `#FF00FF` et aqua `#00E5FF` ne remplissent **aucune surface** et ne sont **jamais du texte** (illisibles) — glow/bordure ≤ ~12 % seulement. Streamline Pixel **banni**
+- **Pas d'orange.** `#FF6B1F` banni de tout le système ; l'ancien `--uz-accent` orange est **retiré** au profit de `--ar-magenta-ink`
+- **Titres en Jacquard 24** (Google Fonts) — **toujours casse mixte / bas-de-casse, JAMAIS full majuscule** (illisible en caps). Réservée titres, noms d'arcanes, wordmark
+- Corps : EB Garamond (texte long) · UI/labels/données : Inter
+- Les gravures portent le visuel ; duotone clair (grayscale + contraste, fondu vers le papier pour la lisibilité du texte)
+- Runes elder futhark (ᛟ ᚨ ᛗ ᚠ…) en marques discrètes `--ar-aqua-ink`, jamais en texte courant
+- **Dark mode dérivé** (2026-06-08). Nuit `#0D0019` fond, givre `#F0E8FF` encre, glows vivides. Tokens ci-dessous.
+
+### Mode sombre — tokens `--ar-*` (nuit)
+
+| Token | Hex | Rôle |
+|-------|-----|------|
+| `--ar-paper` | `#0D0019` | Fond de page (nuit améthyste profonde) |
+| `--ar-surface` | `#160028` | Cartes, panels |
+| `--ar-surface-2` | `#200035` | Surfaces surélevées |
+| `--ar-line` | `#2E1456` | Bordure standard |
+| `--ar-line-strong` | `#4A2080` | Bordure forte |
+| `--ar-ink` | `#F0E8FF` | **Givre** — texte/titres primaires (AAA sur `#0D0019`) |
+| `--ar-ink-2` | `#C9B8E8` | Texte secondaire (lavande claire) |
+| `--ar-ink-3` | `#8B76A8` | Texte tertiaire / muted |
+| `--ar-magenta-ink` | `#E040CA` | Accent texte/lien sur sombre — 5.1:1 AA |
+| `--ar-magenta` | `#FF00FF` | Glow vivide — autorisé en décoration sur fond nuit |
+| `--ar-aqua-ink` | `#22D3EE` | Accent secondaire sur sombre — 11.2:1 AAA |
+| `--ar-aqua` | `#00E5FF` | Glow froid — autorisé en décoration sur fond nuit |
+
+CTA primaire inversé en sombre : fond `--ar-ink` (#F0E8FF givre), texte `--ar-paper` (#0D0019 nuit). Gravures : `brightness(1.22)` pour tenir sur fond nuit.
 
 ---
 

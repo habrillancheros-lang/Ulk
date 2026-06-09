@@ -468,7 +468,7 @@ If you are an upstream author and believe this file under-credits your work, or 
 - Skills auto-install during regular ./install.sh
 - CLI diagnostic after installation (requires jq)
 - Site — New "CLI & Skills" section on landing page
-- Agents now reference _shared/cli-tools-protocol.md: bruce, blackemperor, robocop, brigitte, 2b3, steve, deploy:vercel, analyze:spip
+- Agents now reference _shared/cli-tools-protocol.md: bruce, blackemperor, robocop, brigitte, 2b3, isaac, deploy:vercel, analyze:spip
 - Each modified agent includes CLI tool sections with command -v verification
 - Brigitte: MCP detection expanded to CLI-first with fallback
 - uninstall.sh: Now cleans skills from ~/.claude/skills/ulk-*/

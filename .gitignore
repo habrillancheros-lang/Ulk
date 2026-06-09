@@ -141,3 +141,4 @@ bin/
 framework/commands-cursor/
 framework/commands-codex/
 framework/commands-windsurf/
+site/public/.claude/

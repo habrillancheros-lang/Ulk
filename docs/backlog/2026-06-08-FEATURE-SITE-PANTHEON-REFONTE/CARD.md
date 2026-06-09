@@ -1,7 +1,7 @@
 ---
 title: Refonte site ulk — Le Panthéon
 type: feature
-status: backlog
+status: wip
 assigned: Mathieu Drouet
 created: 2026-06-08
 edited: 2026-06-08
