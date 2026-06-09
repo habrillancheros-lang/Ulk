@@ -1,7 +1,7 @@
 ---
 title: Audit durabilité du roster (kata récurrent — trigger sortie de modèle)
 type: kata
-status: todo
+status: done
 priority: medium
 schedule: "0 9 1 */3 *"
 trigger: "model-release + quarterly fallback"

@@ -193,6 +193,8 @@ Règle : **tout agent `compensatory` DOIT déclarer une `sunset_when`** (sinon l
 
 Le kata `2026-06-05-kata-agent-durability-audit` vérifie les conditions à chaque sortie de modèle + trimestriellement.
 
+**Derniers runs :** run #1 `2026-06-05` (baseline, Sonnet 3.x) · run #2 `2026-06-09` (Claude 4.x — Sonnet 4.6 + Opus 4.8 · aucun SUNSET-NOW · 2 SUNSET-CANDIDATE inchangés).
+
 ```
 1. Revue à chaque génération majeure (Opus X → Opus X+1) — retester les SUNSET-CANDIDATES
 2. Seuil : score −2 + utilisation < 5%/semaine → proposer retrait
