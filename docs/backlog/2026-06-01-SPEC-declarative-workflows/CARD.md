@@ -1,8 +1,11 @@
 ---
 title: Spec — Workflows déclaratifs pour orchestration déterministe
 type: spec
-status: todo
+status: defer
 assigned: tony
+decision: defer
+deferred: 2026-06-09
+reopen_when: "≥3 demandes mesurées (via #1 agent-usage-stats) de rejouer un workflow nommé identique que blackemperor (18) ne couvre pas — OU le tool Workflow natif régresse/se ferme"
 description: Combler le seul vrai trou technique d'ulk vs LangGraph — bruce orchestre par convention Markdown, sans graphe d'exécution ni retry policy. Spécifier un mini-format de workflow déclaratif (étapes, dépendances, stop, fallback) que bruce exécute de façon prévisible.
 created: 2026-06-01
 edited: 2026-06-01
@@ -86,3 +89,21 @@ bruce ? La spec doit recommander une option avec ses tradeoffs.
 Sévérité 🟡 délibérée : c'est le chantier au plus fort risque de
 sur-ingénierie. La souplesse Markdown d'ulk est un *choix*, pas un défaut. Ne
 fermer l'écart que si la spec prouve un besoin réel mesuré — sinon, defer.
+
+## Décision (2026-06-09 · Tony, mode audit)
+
+**DEFER** — spec complète dans [`SPEC.md`](./SPEC.md).
+
+Le tool `Workflow` natif (Opus 4.8, CC ≥ 2.1.154) couvre **10/13 capacités** du
+format YAML proposé (étapes, depends_on, parallel+barrière, retry, stop, fallback,
+schémas, isolation worktree, budget, reprise) et en dépasse une (vérification
+adversariale). Le delta réel = **~2,5 capacités cosmétiques** (registre versionné
+de workflows nommés rejouables + revue PR du graphe) — déjà comblé en Markdown par
+**blackemperor (18)** (catalogue 5 modes) et **thor (74)** (pipeline 8 phases).
+
+- **Build exécuteur Go (Option A, XL)** → rejeté : compensateur déjà obsolète.
+- **Reuse natif (Option B)** → défaut actuel, suffisant, 0 ligne.
+- **Format documentaire mince interprété par bruce (Option C, ~L)** → seule option
+  build défendable, **sort de l'epic**, en defer conditionnel.
+
+Sort du périmètre de l'epic consolidation-maturité. Réveil selon `reopen_when`.

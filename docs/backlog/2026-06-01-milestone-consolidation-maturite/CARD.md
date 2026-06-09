@@ -63,7 +63,7 @@ conséquences opérationnelles.
 | 2 | [[2026-06-01-FEAT-agent-id-automation]] | 🔴 critical | S |
 | 3 | [[2026-06-01-FEAT-token-benchmark-harness]] | 🟠 warning | M |
 | 4 | [[2026-06-01-FEAT-ulk-init-onboarding]] | 🟠 warning | L |
-| 5 | [[2026-06-01-SPEC-declarative-workflows]] | 🟡 suggestion | L |
+| 5 | [[2026-06-01-SPEC-declarative-workflows]] | 🟡 suggestion | L → **DEFER** (2026-06-09) |
 | 6 | [[2026-06-01-FEAT-dogfooding-self-optimization]] | 🔴 critical | M |
 | 7 | [[2026-06-01-TASK-coordinate-detachment-maturity]] | 🟠 warning | S |
 | 8 | [[2026-06-01-FEAT-backlog-grooming-routine]] | 🟠 warning | S |
@@ -93,10 +93,20 @@ manque *vraiment*.
 
 ## Critères de sortie de l'epic
 
-- [ ] Comptage d'agents réconcilié : une source de vérité unique, 3 chiffres alignés
-- [ ] Traîne morte archivée (objectif : ≤ ~40 agents actifs, justifié par la donnée d'usage)
-- [ ] Numérotation impossible à casser à la main (CI bloque les collisions)
-- [ ] Un benchmark tokens reproductible et versionné dans le repo
-- [ ] `ulk init` interactif livré et documenté
-- [ ] Spec workflow déclaratif validée (implémentation hors scope de cet epic si trop lourde)
-- [ ] Règle d'or « un entre = un sort » inscrite dans `.claude/rules/agents-authoring.md`
+- [x] Comptage d'agents réconcilié : source unique `registry.json` (98) = CLAUDE.md (98) — via #2
+- [ ] **Traîne morte archivée** (objectif : ≤ ~40 agents actifs, justifié par la donnée d'usage) — **SEUL CRITÈRE OUVERT** : l'outil de mesure (#1 `ulk agents stats --dead`) est livré, mais l'archivage effectif n'a pas eu lieu (98 agents). Décision de gouvernance distincte — croiser les transcripts avant d'archiver (cf. règle absolue `agents-authoring.md`)
+- [x] Numérotation impossible à casser à la main (CI bloque les collisions) — via #2
+- [x] Un benchmark tokens reproductible et versionné dans le repo — via #3
+- [x] `ulk init` interactif livré et documenté — via #4
+- [x] Spec workflow déclaratif validée (implémentation hors scope) — via #5 (**DEFER** documenté)
+- [x] Règle d'or « un entre = un sort » inscrite dans `.claude/rules/agents-authoring.md` (2026-06-09)
+
+## État de clôture (2026-06-09)
+
+**9/9 chantiers traités** (8 done + #5 defer). **6/7 critères de sortie remplis.**
+
+Le seul critère ouvert — *archivage de la traîne morte (≤40 agents)* — n'est PAS
+un chantier-card mais le résultat de gouvernance attendu de #1. Il requiert une
+décision humaine (lancer `ulk agents stats --dead --usage`, croiser les
+transcripts, trancher quels agents archiver). L'epic **reste ouvert** jusqu'à
+cette décision — ne pas clôturer à l'aveugle.

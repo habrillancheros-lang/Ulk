@@ -258,3 +258,27 @@ node --test framework/tests/agents-golden.test.mjs
 - `--since 90d` — fenêtre large (agents de niche potentiellement obsolètes)
 - `--json` — sortie JSON pour scripts ou reporting
 - `--usage` — overlay accountability.jsonl (attribution ratio affiché)
+
+## Règle d'or — gouvernance du roster (epic consolidation-maturité v7)
+
+> **Un nouvel agent ne peut entrer que si un agent existant sort, ou si l'usage
+> réel (mesuré par `ulk agents stats`) prouve un manque.**
+
+C'est la discipline d'une brigade de cuisine étoilée : on n'ajoute pas un commis
+à chaque service ; on optimise la brigade existante jusqu'à ce qu'un poste manque
+*vraiment*. Depuis l'epic consolidation-maturité, l'expansion n'est plus le mode
+par défaut — la **soustraction** l'est.
+
+Avant de créer un agent, répondre à ces trois questions (sinon : ne pas créer) :
+
+1. **Recouvrement** — un agent existant couvre-t-il déjà 70%+ du besoin ? Si oui,
+   étendre l'agent existant (mode supplémentaire) plutôt que d'en créer un.
+2. **Preuve du manque** — l'usage réel (`ulk agents stats --usage`) ou une demande
+   utilisateur répétée prouve-t-il le besoin ? Une intuition ne suffit pas.
+3. **Contrepartie** — quel agent sort (archivage) en échange ? Si aucun ne sort,
+   l'usage doit prouver une croissance nette justifiée.
+
+Applicable aussi aux **systèmes** (formats, protocoles, orchestrateurs), pas
+seulement aux agents : cf. la décision DEFER de `SPEC-declarative-workflows`
+(refus d'un 3ᵉ système de workflows nommés alors que blackemperor + thor + le tool
+`Workflow` natif couvrent déjà le besoin).
