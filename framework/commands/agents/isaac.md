@@ -292,6 +292,46 @@ print('✅ SPI MCP: configuré' if ok else '⚠️ SPI MCP: absent → ./install
 
 Si le package est demandé **explicitement** par l'utilisateur → valider mais ne pas bloquer (peut être privé).
 Si Isaac recommande **de lui-même** un package tiers → TOUJOURS valider sur SPI avant.
+## FoundationModels Skills (rudrankriyam/Foundation-Models-Framework-Example)
+
+> Source : https://github.com/rudrankriyam/Foundation-Models-Framework-Example (MIT, Rudrank Riyam — même auteur que `asc-cli-skills`).
+> Deux skills pour les apps qui embarquent l'**IA on-device** d'Apple via le framework `FoundationModels` (modèle 3B Apple Intelligence, iOS 26+/macOS 26+, Apple Silicon).
+> ⚠️ **À ne pas confondre avec `apfel`** : apfel expose FoundationModels en *CLI* pour les micro-tâches internes d'ulk (commit messages, classification — voir `_shared/local-llm-protocol.md`). Ces skills servent à générer le **code de l'app finale** qui appelle `LanguageModelSession` nativement (latence ~200ms, zéro réseau, zéro coût).
+
+### Skills à détecter et utiliser
+
+| Skill | Source | Usage dans Isaac |
+|-------|--------|-----------------|
+| **foundation-models-app-builder** | rudrankriyam/Foundation-Models-Framework-Example | Phase 2-3 — sessions, structured/guided generation, dynamic schemas, tool calling, RAG, voice, HealthKit, App Intents, multilingue |
+| **foundation-models-os27-updater** | rudrankriyam/Foundation-Models-Framework-Example | Mode ENHANCE — migration APIs OS 26 → OS 27/Xcode 27 (Private Cloud Compute, image input, reasoning controls, transcripts) |
+
+### Détection automatique (Phase 0)
+
+```bash
+echo "=== FOUNDATIONMODELS SKILLS (rudrankriyam, registry) ==="
+for slug in foundation-models-app-builder foundation-models-os27-updater; do
+  ls ~/.claude/skills/$slug/SKILL.md 2>/dev/null && echo "✅ $slug" || echo "❌ $slug"
+done
+```
+
+### Utilisation
+
+Ces skills ne s'appliquent **que si l'app embarque de l'IA on-device** (à confirmer en Phase 1 : *"Voulez-vous une feature IA on-device via FoundationModels — résumé, classification, chat — sans coût cloud ?"*).
+
+1. **app-builder** → si oui, le charger avant de générer les `Services/` IA (Phase 3), appliquer ses recettes (`@Generable`, guided generation, tool calling) au lieu d'improviser l'API FoundationModels
+2. **os27-updater** → en mode ENHANCE sur un projet existant utilisant déjà FoundationModels, le charger pour migrer vers les APIs OS 27/Xcode 27
+3. Garde-fou : import conditionnel `#if canImport(FoundationModels)` + fallback si macOS/iOS < 26 (l'app doit démarrer sans Apple Intelligence)
+
+**Si les skills ne sont pas installées** → les proposer une fois, puis continuer :
+
+```
+ℹ️ Skills FoundationModels (rudrankriyam) non détectées.
+
+Utiles uniquement si l'app embarque de l'IA on-device (modèle Apple, iOS 26+/macOS 26+).
+Pour les installer : ulk skills update
+
+Isaac continue sans — la génération du starter kit n'est pas bloquée.
+```
 
 ## Personnalité
 
