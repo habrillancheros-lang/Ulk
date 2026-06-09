@@ -1,8 +1,9 @@
 ---
 title: Tests comportementaux d'agents — câbler verify (65) en CI
 type: spec
-status: todo
+status: done
 assigned: shuri
+completed: 2026-06-09
 description: Les agents (cœur du produit) n'ont que des golden tests structurels (frontmatter). Rien ne vérifie qu'un agent fait ce que sa doc dit. verify (65) existe pour ça mais n'est pas câblé en CI sur les agents. À 171 agents, le structurel laisse passer la pourriture sémantique.
 created: 2026-06-01
 edited: 2026-06-01
