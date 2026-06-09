@@ -128,11 +128,14 @@ function rmDir(dir) {
 	cleared++;
 }
 
+const SKIP_DIRS = new Set(["_shared", "blueprints", "bundles", "_archived"]);
+
 function listMd(dir, { recursive = false } = {}) {
 	if (!fs.existsSync(dir)) return [];
 	const entries = fs.readdirSync(dir, { withFileTypes: true });
 	const files = [];
 	for (const e of entries) {
+		if (SKIP_DIRS.has(e.name)) continue;
 		const full = path.join(dir, e.name);
 		if (e.isDirectory() && recursive) {
 			files.push(...listMd(full, { recursive: true }));
