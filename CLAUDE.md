@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ulk** is an AI-assisted development toolkit — a monorepo of 98 specialized AI agents for Claude Code.
+**ulk** is an AI-assisted development toolkit — a monorepo of 74 agents for Claude Code (44 core actifs + 30 bundles opt-in).
 
 - **framework/agents/** — Agent definitions (custom commands)
 - **framework/packages/core** — Shared TypeScript library (parser, types, GitHub client)
@@ -161,9 +161,11 @@ Pivot agents (prochain #: **76**) — catalogue complet : `framework/agents/regi
 | 74 | thor | Pipeline overnight |
 | 75 | loki | Explorateur overnight |
 
-Agent models: **opus+xhigh** (orchestrateurs, audits lourds) · **haiku+low** (godspeed 00, gandalf 34, tools-checker 43) · **sonnet** (tous les autres). Session recommandée : `/model opus`. **Ne pas** utiliser `CLAUDE_CODE_SUBAGENT_MODEL`. Référence : `_shared/model-policy.md` · authoring : `.claude/rules/agents-authoring.md`.
+Agent models: **opus+xhigh** (orchestrateurs, audits lourds) · **haiku+low** (godspeed 00, gandalf 34) · **sonnet** (tous les autres). Session recommandée : `/model opus`. **Ne pas** utiliser `CLAUDE_CODE_SUBAGENT_MODEL`. Référence : `_shared/model-policy.md` · authoring : `.claude/rules/agents-authoring.md`.
 
-**Durabilité agents** (frontmatter `durability:` — *See, Act, Correct*, Wulveryck) — chaque agent est classé **amplificateur** (gagne en valeur quand le modèle progresse → `KEEP`), **compensateur** (contourne une limite actuelle → dette transitoire, `sunset_when` requis) ou **mixed**. Roster actuel : 90 amplificateurs / 4 mixed / 4 compensateurs (98 agents). Rejouer l'audit à chaque sortie de modèle (kata `2026-06-05-kata-agent-durability-audit`). Réf : `_shared/model-policy.md` § Durabilité · `docs/audits/durability-2026-06-05.md`.
+**Durabilité agents** (frontmatter `durability:` — *See, Act, Correct*, Wulveryck) — chaque agent est classé **amplificateur** (gagne en valeur quand le modèle progresse → `KEEP`), **compensateur** (contourne une limite actuelle → dette transitoire, `sunset_when` requis) ou **mixed**. Roster actuel : 71 amplificateurs / 2 mixed / 1 compensateur (74 agents). Rejouer l'audit à chaque sortie de modèle (kata `2026-06-05-kata-agent-durability-audit`). Réf : `_shared/model-policy.md` § Durabilité · `docs/audits/durability-2026-06-05.md`.
+
+**Archivage (2026-06-09)** : 24 agents archivés dans `framework/agents/_archived/` (traîne morte epic consolidation-maturité v7). Rapport : `docs/audits/archivage-roster-2026-06-09.md`.
 
 ## Performance & Token Economy
 

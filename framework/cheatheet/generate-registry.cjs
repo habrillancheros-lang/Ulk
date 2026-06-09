@@ -17,7 +17,7 @@ const REGISTRY_JSON = path.join(AGENTS_DIR, "registry.json");
 const REGISTRY_MD = path.join(AGENTS_DIR, "registry.md");
 
 // Directories to skip
-const SKIP_DIRS = new Set(["_shared", "blueprints", "bundles"]);
+const SKIP_DIRS = new Set(["_shared", "blueprints", "bundles", "_archived"]);
 
 // ─── Frontmatter parser (no external deps) ───────────────────────────────────
 
