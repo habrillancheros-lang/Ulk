@@ -31,7 +31,7 @@ SPHERES = [
     ('forgerons',  'jpg'),
     ('juges',      'jpg'),
     ('scribes',    'jpg'),
-    ('gardiens',   'png'),
+    ('gardiens',   'jpg'),
     ('messagers',  'jpg'),
     ('intendants', 'jpg'),
     ('economes',   'jpg'),

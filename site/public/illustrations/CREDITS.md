@@ -1,19 +1,19 @@
 # Illustrations — Crédits
 
 Sources domaine public (CC0 / PD).  
-Téléchargées le 2026-06-08.
+Téléchargées le 2026-06-09.
 
-| Sphère | Fichier | Titre | Artiste | Date | Source | ID / URL |
-|--------|---------|-------|---------|------|--------|----------|
-| Souverains | raw/souverains.jpg | The Reign of Jupiter | Anonyme | ca. 1550–70 | Met Museum CC0 | [208568](https://www.metmuseum.org/art/collection/search/208568) |
-| Oracles | raw/oracles.jpg | Apollo, from 'The Planets' | Jacob Matham | ca. 1597 | Met Museum CC0 | [398837](https://www.metmuseum.org/art/collection/search/398837) |
-| Forgerons | raw/forgerons.jpg | Vignette with Hephaestus and Putti | Jean-Baptiste Huet I | 1779 | Met Museum CC0 | [399124](https://www.metmuseum.org/art/collection/search/399124) |
-| Juges | raw/juges.jpg | Justice | Albrecht Dürer | ca. 1499 | Met Museum CC0 | [391087](https://www.metmuseum.org/art/collection/search/391087) |
-| Scribes | raw/scribes.jpg | Clio, from "The Muses and the Three Goddesses" | Anonyme, français-italien | XVIIe s. | Met Museum CC0 | [337122](https://www.metmuseum.org/art/collection/search/337122) |
-| Gardiens | raw/gardiens.png | Janus Bifrons | Adolphe Giraldon (d'après) | XIXe s. | Wikimedia Commons CC0 | [commons](https://commons.wikimedia.org/wiki/File:Janus_Bifrons_by_Adolphe_Giraldon.png) |
-| Messagers | raw/messagers.jpg | Mercury, from 'The Gods Who Preside Over the Planets' | Master I.B. | 1528 | Met Museum CC0 | [399744](https://www.metmuseum.org/art/collection/search/399744) |
-| Intendants | raw/intendants.jpg | Architect in His Study Holding a Compass | Agostino Tassi | XVIIe s. | Met Museum CC0 | [340538](https://www.metmuseum.org/art/collection/search/340538) |
-| Économes | raw/economes.jpg | When Fortune Is Abundant, the Fall Will Be Deeper | Dirck Coornhert | ca. 1560 | Met Museum CC0 | [427103](https://www.metmuseum.org/art/collection/search/427103) |
+| Sphère | Fichier | Titre | Artiste / Source | Date | Licence | URL Wikimedia |
+|--------|---------|-------|-----------------|------|---------|---------------|
+| Oracles | raw/oracles.jpg | Fresco Apollo kitharoidos (Palatino) | Anonyme, romain | Ier s. | PD | [commons](https://commons.wikimedia.org/wiki/File:Fresco_Apollo_kitharoidos_Palatino_Inv379982_n2.jpg) |
+| Souverains | raw/souverains.jpg | Hommage au Moyen Âge — miniature | Anonyme | Médiéval | PD | [commons](https://commons.wikimedia.org/wiki/File:Hommage_au_Moyen_Age_-_miniature.jpg) |
+| Forgerons | raw/forgerons.jpg | Le forgeron | Anonyme (DPLA) | XIXe s. | PD | [commons](https://commons.wikimedia.org/wiki/File:Le_forgeron_-_DPLA_-_205abac5f5d886433e025f9c2e82840a.jpg) |
+| Juges | raw/juges.jpg | Athena Parthenos (réplique LeQuire) | Alan LeQuire | 1990 | CC BY-SA | [commons](https://commons.wikimedia.org/wiki/File:Athena_Parthenos_LeQuire.jpg) |
+| Scribes | raw/scribes.jpg | The Scribe at Work | Anonyme | XIXe s. | PD | [commons](https://commons.wikimedia.org/wiki/File:The_Scribe_at_Work.jpg) |
+| Gardiens | raw/gardiens.jpg | Hercules and Cerberus (Labors of Hercules) | Anonyme | XVIe–XVIIe s. | CC0 | [commons](https://commons.wikimedia.org/wiki/File:Hercules_and_Cerberus-_Hercules_grasps_the_collar_of_Cerberus,_two_demons_appear_at_left,_from_the_series_%27The_Labors_of_Hercules%27_MET_DP832522.jpg) |
+| Messagers | raw/messagers.jpg | Hermes on the point of slaying Argus | Gerbrand Jansz. van den Eeckhout | XVIIe s. | PD | [commons](https://commons.wikimedia.org/wiki/File:Album_amicorum_Jacob_Heyblocq_KB131H26_-_p279_-_Gerbrand_Jansz._van_den_Eeckhout_-_Drawing_-_Hermes_on_the_point_of_slaying_Argus_with_his_sword.jpg) |
+| Intendants | raw/intendants.jpg | Inferno — Les Titans (Canto XXXI) | Gustave Doré | 1861 | PD | [commons](https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_Dante_Alighieri_-_Inferno_-_Plate_65_(Canto_XXXI_-_The_Titans).jpg) |
+| Économes | raw/economes.jpg | Avarice | Jacob Matham | XVIIe s. | PD | [commons](https://commons.wikimedia.org/wiki/File:Avarice_-_Jacob_Matham.jpg) |
 
 ## Traitement duotone à appliquer
 
