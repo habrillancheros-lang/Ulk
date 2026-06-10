@@ -54,7 +54,7 @@ La régression n'est pas une dégradation du code (fondamentaux intacts : 0 `any
 ### P1 — release & deploy
 
 - [ ] `CHANGELOG.md` : entrée `[6.0.2]` (tag du 2026-05-27 sans entrée) + entrée archivage 2026-06-09 + purge des comptes 95/98 dans `[Unreleased]`
-- [ ] Déploiement site tranché et versionné : UNE cible (Pages OU Vercel), aligner `vercel.json` (vestigial) / `CLAUDE.md:218` / `site/astro.config.mjs:7` / `docs/guides/use-cases/32-github-pages-auto.md`
+- [x] Déploiement site tranché et versionné : **GitHub Pages** (lot E, 2026-06-10) — workflow `.github/workflows/deploy-site.yml` (artifact flow), `site/public/CNAME`, custom domain configuré côté repo, `vercel.json` supprimé, `CLAUDE.md` + guide 32 alignés. ⚠️ 2 actions externes restantes (voir Avancement)
 - [ ] Découpage god files Go : `framework/cli/tui/dashboard/model.go` (1208L) + `cmd/install.go` (864L)
 
 ### P2
@@ -107,7 +107,9 @@ La régression n'est pas une dégradation du code (fondamentaux intacts : 0 `any
 - **Branches stale distantes** (P2) : `git push origin --delete` est outward → confirmation requise (sentinel bloque de toute façon).
 - **npx skills SHA-pinning** (P2, catalog.go:562,634 + skills.go) : décision de maintenance per-skill (checksums dans skills-sources.json) à arbitrer.
 - **package-lock.json dé-ignoré** (P3) : change le comportement de build, valeur moindre.
-- **Lot E — déploiement site** (P1) : décision Pages vs Vercel reportée (choix utilisateur « décider plus tard »).
+- **Lot E — déploiement site** : ✅ tranché **GitHub Pages** (2026-06-10). Découverte en chemin : `ulk.regrets.app` était en réalité servi par le **VPS Coolify** (nginx, DNS A → 72.60.186.64), avec un déploiement **stale du 4 juin** (l'auto-deploy ne suivait plus les pushes) — aucune des 3 sources documentées n'était la vraie. Fait côté repo : workflow `deploy-site.yml` (artifact flow, paths `site/**`), `site/public/CNAME`, custom domain posé via API, `vercel.json` supprimé, CLAUDE.md + guide 32 alignés. **2 actions externes restantes (utilisateur)** :
+  1. **DNS registrar** (`regrets.app`) : faire pointer `ulk.regrets.app` vers GitHub Pages (CNAME `izo.github.io.` recommandé) au lieu de l'A record `72.60.186.64` — la vérification HTTPS Pages se fera alors automatiquement.
+  2. **Coolify (VPS)** : arrêter/supprimer l'app qui sert le site (le Dockerfile racine devient self-host de secours — conservé, non destructif). `releases.regrets.app` n'est pas concerné.
 - `ulk-schema.svg` mémoire « 7 → 9 agents » corrigé au passage ; reste un fichier visuel mono-ligne (faible enjeu factuel).
 
 ### État tests

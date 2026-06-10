@@ -5,8 +5,14 @@ agent: GitHub Actions / CLI
 phase: ship
 duration: ~15 min
 complexity: débutant
-updated: 2026-04-14
+updated: 2026-06-10
 ---
+
+> **Implémentation ulk** : le workflow réel du repo est `.github/workflows/deploy-site.yml`
+> (flow artifact `actions/deploy-pages`, **pas** branch-based) avec custom domain
+> `ulk.regrets.app` via `site/public/CNAME`. C'est la **cible unique** de déploiement
+> du site depuis la remédiation sargeras 2026-06-09 (lot E). Le reste de ce guide
+> est la version générique pédagogique.
 
 # Auto-déployer GitHub Pages sur push main
 
@@ -25,10 +31,12 @@ GitHub Pages héberge automatiquement un site statique généré depuis un repos
 ### 1. Activer GitHub Pages dans les Settings du repo
 ```
 Settings → Pages
-Source: Deploy from a branch
-Branch: gh-pages (créée auto par le workflow)
-Folder: / (root)
+Source: GitHub Actions   (flow artifact moderne — recommandé)
 ```
+
+> L'ancien mode « Deploy from a branch » (gh-pages) reste possible mais
+> nécessite l'action tierce `peaceiris/actions-gh-pages`. Le flow artifact
+> (`actions/upload-pages-artifact` + `actions/deploy-pages`) est natif GitHub.
 
 ### 2. Créer le workflow GitHub Actions
 Créer `.github/workflows/deploy.yml` :
@@ -100,12 +108,14 @@ Custom domain: docs.mycompany.com
 → Crée CNAME auto
 ```
 
-Puis dans le repo, ajouter `CNAME` à la racine :
+Puis dans le repo, ajouter le fichier `CNAME` dans le dossier publié tel quel
+(pour Astro : `site/public/CNAME`, copié dans `dist/` au build) :
 ```
-user.github.io
+docs.mycompany.com
 ```
 
-Ou via le workflow automatiquement.
+⚠️ Le DNS du domaine doit pointer vers GitHub Pages (CNAME `user.github.io`
+ou A records Pages) — à configurer chez le registrar.
 
 ## Workflow variables
 

@@ -215,7 +215,7 @@ Protocole : `_shared/multi-provider-protocol.md`.
 
 - `package.json` at root is for workspaces (packages/*, site) — agents are dependency-free Markdown
 - Agent Teams: experimental, `.claude/settings.local.json`
-- Site: https://ulk.regrets.app — auto-deploy on `main` push
+- Site: https://ulk.regrets.app — GitHub Pages via `.github/workflows/deploy-site.yml` (push `main` sur `site/**`) · CNAME : `site/public/CNAME`
 - Mastery tips: `_shared/claude-code-mastery.md`
 - Upgrade: `git pull && ./install.sh`
 - Knowledge vault : `docs/_memory/` (auto-généré par lovecraft, ne pas éditer ici)
