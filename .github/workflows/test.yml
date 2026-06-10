@@ -1,0 +1,31 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: framework/cli/go.mod
+          cache-dependency-path: framework/cli/go.sum
+      - run: go test ./...
+        working-directory: framework/cli
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --test \
+            framework/tests/archived-refs.test.mjs \
+            framework/tests/cheatheet.test.mjs \
+            framework/tests/agents-golden.test.mjs

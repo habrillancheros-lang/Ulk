@@ -152,3 +152,56 @@ func TestFetchExpectedHashAssetNotListed(t *testing.T) {
 		t.Errorf("expected empty when asset not listed in checksums.txt, got %q", hash)
 	}
 }
+
+// ── miroir self-hosted (releases.regrets.app) ───────────────────────────────
+
+func TestReleasesBaseDefaultAndOverride(t *testing.T) {
+	t.Setenv("ULK_RELEASES_URL", "")
+	if got := releasesBase(); got != defaultReleasesBase {
+		t.Fatalf("default base = %q, want %q", got, defaultReleasesBase)
+	}
+	t.Setenv("ULK_RELEASES_URL", "https://mirror.example.com/releases/")
+	if got := releasesBase(); got != "https://mirror.example.com/releases" {
+		t.Fatalf("override base = %q, want trailing slash trimmed", got)
+	}
+}
+
+func TestFetchMirrorRelease(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/latest.json":
+			_, _ = w.Write([]byte(`{"tag_name":"v9.9.9","assets":[{"name":"ulk_linux_amd64.tar.gz","browser_download_url":"https://mirror/v9.9.9/ulk_linux_amd64.tar.gz"}]}`))
+		case "/v1.2.3/release.json":
+			_, _ = w.Write([]byte(`{"tag_name":"v1.2.3","assets":[{"name":"checksums.txt","browser_download_url":"https://mirror/v1.2.3/checksums.txt"}]}`))
+		case "/empty/release.json":
+			_, _ = w.Write([]byte(`{"tag_name":"","assets":[]}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+	t.Setenv("ULK_RELEASES_URL", srv.URL)
+
+	rel, err := fetchMirrorRelease("")
+	if err != nil {
+		t.Fatalf("latest.json: %v", err)
+	}
+	if rel.TagName != "v9.9.9" || len(rel.Assets) != 1 {
+		t.Fatalf("latest.json parsed wrong: %+v", rel)
+	}
+
+	rel, err = fetchMirrorRelease("v1.2.3")
+	if err != nil {
+		t.Fatalf("release.json: %v", err)
+	}
+	if rel.TagName != "v1.2.3" {
+		t.Fatalf("specific version parsed wrong: %+v", rel)
+	}
+
+	if _, err = fetchMirrorRelease("empty"); err == nil {
+		t.Fatal("empty manifest should be rejected (triggers GitHub fallback)")
+	}
+	if _, err = fetchMirrorRelease("missing"); err == nil {
+		t.Fatal("404 should error (triggers GitHub fallback)")
+	}
+}

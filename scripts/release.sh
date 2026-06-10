@@ -147,6 +147,22 @@ if [ -f "$INDEX_SRC" ]; then
   sed "s/__VERSION__/$VERSION/g" "$INDEX_SRC" | ssh vps "cat > /data/ulk-releases/index.html && chmod 644 /data/ulk-releases/index.html"
   echo "✓ Landing page updated → $VERSION"
 fi
+# Publish machine-readable manifests (consumed by `ulk self-update` — mirror-first)
+(
+  cd "$CLI_DIR/dist"
+  {
+    printf '{"tag_name":"%s","assets":[' "$VERSION"
+    first=1
+    for f in *.tar.gz *.zip checksums.txt; do
+      [ -f "$f" ] || continue
+      [ "$first" -eq 0 ] && printf ','
+      first=0
+      printf '{"name":"%s","browser_download_url":"https://releases.regrets.app/%s/%s"}' "$f" "$VERSION" "$f"
+    done
+    printf ']}'
+  } | ssh vps "cat > $RELEASE_DIR/release.json && cp $RELEASE_DIR/release.json /data/ulk-releases/latest.json && chmod 644 $RELEASE_DIR/release.json /data/ulk-releases/latest.json"
+)
+echo "✓ Manifests release.json + latest.json published"
 echo "✓ Uploaded: https://releases.regrets.app/$VERSION/" # nocheck
 
 echo ""

@@ -21,9 +21,11 @@ import (
 
 var selfUpdateCmd = &cobra.Command{
 	Use:   "self-update",
-	Short: "Update the ulk binary to the latest GitHub release",
-	Long: `self-update downloads the latest release binary from GitHub,
-verifies the SHA256 checksum, and replaces the running binary atomically.
+	Short: "Update the ulk binary to the latest release",
+	Long: `self-update downloads the latest release binary from the self-hosted
+mirror (releases.regrets.app, override with ULK_RELEASES_URL) and falls back
+to GitHub Releases, verifies the SHA256 checksum, and replaces the running
+binary atomically.
 
 The current state.json is preserved.`,
 	RunE: runSelfUpdate,
@@ -37,6 +39,17 @@ func init() {
 }
 
 const ulkReleasesAPI = "https://api.github.com/repos/izo/ulk/releases/latest"
+
+// defaultReleasesBase is the self-hosted distribution mirror (OPS-SELF-HOST-BINARIES).
+// release.sh publishes latest.json / <tag>/release.json there in the ghRelease shape.
+const defaultReleasesBase = "https://releases.regrets.app"
+
+func releasesBase() string {
+	if v := os.Getenv("ULK_RELEASES_URL"); v != "" {
+		return strings.TrimRight(v, "/")
+	}
+	return defaultReleasesBase
+}
 
 type ghRelease struct {
 	TagName string `json:"tag_name"`
@@ -181,7 +194,13 @@ func fetchExpectedHash(release *ghRelease, assetName string) (string, error) {
 	return "", nil // asset not listed — skip verification
 }
 
+// fetchLatestRelease resolves release metadata from the self-hosted mirror
+// first, then falls back to the GitHub Releases API. The mirror keeps
+// self-update functional without any GitHub dependency.
 func fetchLatestRelease(specificVersion string) (*ghRelease, error) {
+	if rel, err := fetchMirrorRelease(specificVersion); err == nil {
+		return rel, nil
+	}
 	url := ulkReleasesAPI
 	if specificVersion != "" {
 		url = fmt.Sprintf("https://api.github.com/repos/izo/ulk/releases/tags/%s", specificVersion)
@@ -193,6 +212,26 @@ func fetchLatestRelease(specificVersion string) (*ghRelease, error) {
 	var rel ghRelease
 	if err := json.Unmarshal(data, &rel); err != nil {
 		return nil, err
+	}
+	return &rel, nil
+}
+
+func fetchMirrorRelease(specificVersion string) (*ghRelease, error) {
+	base := releasesBase()
+	url := base + "/latest.json"
+	if specificVersion != "" {
+		url = fmt.Sprintf("%s/%s/release.json", base, specificVersion)
+	}
+	data, err := httpGet(url)
+	if err != nil {
+		return nil, err
+	}
+	var rel ghRelease
+	if err := json.Unmarshal(data, &rel); err != nil {
+		return nil, err
+	}
+	if rel.TagName == "" || len(rel.Assets) == 0 {
+		return nil, fmt.Errorf("invalid release manifest at %s", url)
 	}
 	return &rel, nil
 }
