@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Audit backlog** (2026-06-10) — 88 cartes relues : santé très bonne (zéro `todo` zombie, 3 ouvertes) mais 2 cartes ouvertes désynchronisées (usage-integration cible killbill/context-audit archivés ; pantheon wip parle de 98 agents et cite 4 archivés) + dérive de conformité faru (39 types hors-spec, 3 statuts non officiels, 13 `edited:` manquants, 3 taxonomies de priorité, pas de convention d'archive). Findings + plan en 5 actions : `docs/backlog/2026-06-10-task-backlog-grooming-remediation/CARD.md`.
+
 - **Audit Fable 5 du roster — clos** (2026-06-10) — étapes 3 et 5 tranchées par analyse : `effort: xhigh` frontmatter **conservé** (la règle Fable 5 « high défaut » vise l'effort de session ; les agents opus restent sur Opus 4.8) · thor/loki **restent `opus`** (bascule fable = condition de réouverture : bench mesuré ou prix ÷ 2). Carte `2026-06-10-task-fable-5-agent-audit` → done.
 
 - **Audit Fable 5 du roster — passe exécutée** (2026-06-10) — durabilité run #3 (`docs/audits/durability-2026-06-10.md` : 0 SUNSET-NOW, file WATCH réduite à godspeed+xavier par l'archivage, gandalf seul SUNSET-CANDIDATE) · allègement : verdict « défaut OK » (marqueurs = labels de sévérité, pas d'instructions) · scan reasoning_extraction : 0 occurrence non-vendorée · règles runs longs câblées dans thor (74), loki (75) et `managed-agents-protocol.md` § 3bis · invariant « une leçon = un fichier vault » dans `memory-protocol.md`. Restent ouverts : benchs effort xhigh et thor/loki fable (carte en `wip`).
