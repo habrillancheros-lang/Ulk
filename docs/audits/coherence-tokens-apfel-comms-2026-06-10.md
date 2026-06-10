@@ -102,7 +102,7 @@ Impact : une machine provisionnée avec qwen (suivant CLAUDE.md) fait fallback C
 
 Graphe : ~40 arêtes explicites, hubs = bruce, lovecraft, blackemperor, tony. **9 arêtes mortes (23 %)** — détail en Axe 1 (même cause racine).
 
-### 🟠 bruce n'invoque pas verify automatiquement
+### 🟠 bruce n'invoque pas verify automatiquement — **invalidé à l'exécution (2026-06-10) : faux positif.** La boucle `for card_path in $COMPLETED_CARDS; do /ulk:verify…` (`25-bruce.md:655-661`) est inconditionnelle ; le menu cité est le choix de remédiation post-findings.
 
 Le câblage verify déclaré (CLAUDE.md, verify-protocol) : 2b3 Phase 4.7 ✅ (`08-2b3.md:493,522-526`, auto) · task-runner Phase 3.1.5 ✅ (`04-task-runner.md:319,328`, auto + bloquant) · **bruce Phase 5.0 🟠** (`25-bruce.md:639,656-662`) : la phase existe et bloque sur CRITICAL, mais **propose un menu au lieu de lancer `/ulk:verify`** comme les deux autres. Écart de design à trancher : intentionnel (bruce = interactif) ou à aligner.
 

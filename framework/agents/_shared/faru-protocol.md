@@ -244,8 +244,8 @@ Lancer `npm audit` et consigner les vulnérabilités nouvelles dans `findings/`.
 | Champ | Obligatoire | Valeurs |
 |---|---|---|
 | `title` | **oui** | Texte libre |
-| `type` | **oui** | `task` · `spec` · `kata` · `milestone` (doit figurer dans `cardCategories`) |
-| `status` | **oui** | `todo` · `wip` · `done` |
+| `type` | **oui** | `task` · `spec` · `kata` · `milestone` · `feature` · `fix` · `ops` · `chore` · `research` (doit figurer dans `cardCategories` ; `feature` est la forme canonique — pas `feat`) |
+| `status` | **oui** | `todo` · `wip` · `done` — étendus : `cancelled` · `blocked` · `defer` (pour `blocked`/`defer`, champ `reopen_when:` **requis** : condition vérifiable + datée, voir le modèle `2026-06-01-SPEC-declarative-workflows`) |
 | `assigned` | **oui** | Nom de l'agent ou git username (⚠️ `assigned` — pas `assignee`) |
 | `created` | **oui** | `YYYY-MM-DD` |
 | `edited` | **oui** | `YYYY-MM-DD` — mise à jour à chaque modification |
@@ -476,3 +476,13 @@ docs/
 - Source : https://github.com/fluado/faru (MIT)
 - Mode legacy (avant 2026-05-18) : `_shared/obsidian-doc-protocol.md`
 - CLI registry : `framework/tools/cli-registry.json` (entry `faru`)
+
+
+## Archivage des cartes terminales (convention 2026-06-10)
+
+Une carte `done`/`cancelled` depuis **> 30 jours** est déplacée vers `docs/backlog/_archived/` (miroir de `framework/agents/_archived/`) — `git mv` du dossier entier, contenu intact. Objectif : réduire le bruit pour les agents qui scannent `docs/backlog/` (godspeed, bruce, loki dédoublonnage).
+
+- Exécutant : routine grooming (`2026-06-01-FEAT-backlog-grooming-routine`) ou passe manuelle 2b3.
+- Les agents qui scannent le backlog ignorent `_archived/` par défaut ; l'historique reste atteignable.
+- **Ne jamais renommer les dossiers existants** (casse des slugs incluse) : l'historique git prime sur l'esthétique. Les conventions de nommage ne s'appliquent qu'aux nouvelles cartes.
+- Priorités : taxonomie unique `critical · high · medium · low` (mapping legacy : P0→critical, P1→high, P2→medium, P3→low).

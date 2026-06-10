@@ -28,6 +28,8 @@ Agents **non portables** sans refactoring : agents interactifs (`AskUserQuestion
 
 ### 2.1 Frontmatter `managed-agents:`
 
+> **Pinning volontaire** : le champ `model:` du manifest managed pinne une version exacte (ex. `claude-sonnet-4-6`), par exception à la règle alias-only de `model-policy.md` — reproductibilité des runs autonomes. Le bump des pins fait partie de la checklist de sortie de modèle (kata durabilité).
+
 Ajouter un bloc `managed-agents:` dans le frontmatter YAML de l'agent source (`framework/agents/<category>/<name>.md`).
 
 **Champs disponibles :**

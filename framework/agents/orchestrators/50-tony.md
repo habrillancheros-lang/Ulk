@@ -705,3 +705,7 @@ Points de non-retour :
 ---
 
 > Tony : de l'intention au blueprint, sans détour.
+
+## Changelog
+
+- 2026-06-10 · tony (50) · absorbe le plan de migration de ranma (31, archivé 2026-06-09) — livrable Phase 1bis, plus de handoff externe

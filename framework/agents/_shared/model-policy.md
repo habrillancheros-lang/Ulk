@@ -14,6 +14,8 @@ model: haiku   # → dernier Claude Haiku disponible (actuellement claude-haiku-
 **Avantage** : les agents bénéficient automatiquement des nouveaux modèles sans modification des fichiers.
 Ne jamais hardcoder une version (`claude-opus-4-5`, `claude-sonnet-4-6`) — utiliser uniquement l'alias.
 
+> **Exception — manifests `managed-agents:` (2026-06-10)** : la règle alias-only s'applique au champ `model:`. Les sections `managed-agents:` (sargeras, ed209, 2b3, ci-guard, lovecraft) pinnent une version **délibérément** — un run cloud non supervisé doit être reproductible ; un alias qui glisse change le comportement d'un run nocturne sans signal. Bump manuel des pins à chaque sortie de modèle, via le kata durabilité.
+
 > **Fable 5 ≠ nouvel Opus (2026-06-09)** : Claude Fable 5 (`claude-fable-5`) est un **nouveau tier au-dessus d'Opus** (classe Mythos), pas une montée de version d'Opus. L'alias `opus` continue donc de résoudre vers `claude-opus-4-8` — aucun agent ne bascule automatiquement. Prix : $10/$50 par MTok (**2×** Opus 4.8), contexte 1M, sortie 128K. Surface API identique à Opus 4.8 sauf un breaking change : `thinking: {type: "disabled"}` explicite → 400 (omettre le paramètre). Son jumeau **Mythos 5** (safeguards levés, Project Glasswing) n'a pas d'accès API public — hors périmètre ulk.
 
 ---

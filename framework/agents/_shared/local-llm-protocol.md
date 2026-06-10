@@ -83,6 +83,10 @@ fi
 | Coût | Gratuit | Gratuit |
 | Mode quiet | `apfel -q` | `ollama run --nowordwrap` |
 
+## Choix du modèle ollama — pourquoi `gemma3:1b` (décision 2026-06-10)
+
+`gemma3:1b` est le modèle canonique : les tâches déléguées sont des micro-classifications sur < 200 lignes où la latence prime sur la profondeur — un 1B répond en centaines de ms là où un 35B sature la RAM et n'apporte rien (les contextes longs sont explicitement hors périmètre, voir § Ne pas déléguer). Toute référence à `qwen3.6:35b` dans d'anciennes docs est caduque : **le code fait foi** (`framework/tools/llm-local.sh`).
+
 ## Ne pas déléguer
 
 Orchestration, audit complexe, génération de specs, refactoring, décisions GO/NO-GO — toujours Claude.

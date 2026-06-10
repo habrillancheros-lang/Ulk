@@ -53,11 +53,9 @@ Au passage : retirer les hints morts du catalogue (≈18 × seo-auditor (32) →
 
 **Critères** : grep `qwen` dans CLAUDE.md + protocoles = 0 · une machine provisionnée en suivant CLAUDE.md exécute les appels locaux sans fallback.
 
-## Lot D 🟠 — bruce Phase 5.0 : auto-invoquer verify
+## Lot D 🟠 — bruce Phase 5.0 : ~~auto-invoquer verify~~ **DÉJÀ CONFORME (faux positif)**
 
-**Décision** : aligner bruce sur 2b3 (4.7) et task-runner (3.1.5) — **invocation automatique** de `/ulk:verify` sur les cartes touchées (même guard `TOUCHED_CARDS` que 2b3), le blocage CRITICAL existant est conservé. Le menu interactif de `25-bruce.md:656-662` ne subsiste que pour le **choix de remédiation** après findings, pas pour décider de lancer verify. Rationale : la valeur du gate pre-audit (bloquer les audits coûteux si la spec n'est pas implémentée) est nulle si le gate est optionnel.
-
-**Critères** : `25-bruce.md` Phase 5.0 contient l'invocation inconditionnelle (cartes touchées présentes) · verify-protocol.md mis à jour (3/3 câblages auto).
+**Constat à l'exécution (2026-06-10)** : `25-bruce.md:655-661` contient déjà la boucle inconditionnelle `for card_path in $COMPLETED_CARDS; do /ulk:verify "$slug" --report; done`. Le « menu » signalé par l'audit (`:670-686`) est le **choix de remédiation post-findings** (fix / détails / bypass loggé `verify-bypassed`), pas l'activation de verify. Le câblage 3/3 est sain : 2b3 auto non-bloquant · task-runner auto bloquant · bruce auto bloquant. Aucune action.
 
 ## Lot E 🟠 — CONTEXTE PROJET : accepter par héritage, pas par 39 éditions
 

@@ -35,6 +35,8 @@ L'article *See, Act, Correct* insiste : un cadre robuste a des **conditions d'in
 3. **Re-scorer** les items `mixed` / non tagués apparus depuis le dernier run (delta only — pas de re-audit complet, cf. anti-pattern « complexity trap » : on masque l'historique, on ne le re-synthétise pas).
 4. **Produire** `docs/audits/durability-<timestamp>.md` avec verdicts `KEEP` / `WATCH` / `SUNSET-NOW`, en mode comparatif RESOLVED/NEW (comme sargeras).
 5. **Proposer** (jamais exécuter sans accord) les retraits/fusions pour les `SUNSET-NOW`.
+6. **Si un archivage est exécuté** : propager dans les corps actifs — lancer `node --test framework/tests/archived-refs.test.mjs` (doit passer au vert avant de clore) + appliquer la table d'absorption dans agents/blueprints/bundles/rules. *(Étape ajoutée 2026-06-10 — son absence a produit 140 références mortes lors de l'archivage du 2026-06-09.)*
+7. **Bump des pins managed-agents** : à chaque sortie de modèle, mettre à jour les versions pinnées des manifests `managed-agents:` (sargeras, ed209, 2b3, ci-guard, lovecraft) — exception alias-only documentée dans `model-policy.md`.
 
 ## Critères d'acceptation (par run)
 
