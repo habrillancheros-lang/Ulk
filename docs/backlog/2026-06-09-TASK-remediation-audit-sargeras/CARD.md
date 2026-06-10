@@ -64,7 +64,7 @@ La régression n'est pas une dégradation du code (fondamentaux intacts : 0 `any
 - [ ] `site/public/illustrations/raw/*.jpg` (~30M, intendants.jpg 22.7M) sortis de git (git-lfs ou externe) — `.git` à 201M
 - [ ] `package.json:3` bump 6.0.2 ; `CLAUDE.md:15` "15 lignes" → 21 (récidive 2026-05-26) ; CLAUDE.md dégraissé sous 2 500 tokens (3 269 actuels)
 - [ ] `.env.example` créé (HOMEBREW_TAP_TOKEN, ULK_VERSION)
-- [ ] 4 branches stale supprimées après vérification : `origin/V6`, `origin/claude/skills-specification-review-gibKT`, `origin/claude/trusting-edison-e43Az`, `origin/claude/audit-content-documentation-nzSYK`
+- [x] 4 branches stale supprimées (2026-06-10) après vérification des commits uniques : `V6` + `trusting-edison` (0 commit unique), `skills-specification-review` (1) + `audit-content-documentation` (7, traduction FR du site du 2026-05-14) supprimées sur décision utilisateur — perte assumée, le site a été refondu depuis (Panthéon)
 
 ### P3 (opportuniste)
 
