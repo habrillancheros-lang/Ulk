@@ -1,10 +1,10 @@
 ---
 title: Remédiation audit Sargeras 2026-06-09 (6.1/10)
 type: task
-status: wip
+status: done
 assigned: Mathieu Drouet
 created: 2026-06-09
-edited: 2026-06-09
+edited: 2026-06-10
 description: Résorber les findings P0/P1/P2 de l'audit sargeras du 2026-06-09 — dette de propagation post-archivage 93→77 + gate de test absent
 ---
 
@@ -35,8 +35,8 @@ La régression n'est pas une dégradation du code (fondamentaux intacts : 0 `any
 
 ### P0 — bloquants
 
-- [ ] Gate de test automatisé rétabli : `go test ./...` + `node --test` en pre-push (ou `test.yml` minimal restauré) — `scripts/hooks/pre-commit` ne lance aucun test aujourd'hui
-- [ ] `framework/agents/CLAUDE.md:7,29` : "98 agents" → 77 (contredit son propre registry)
+- [x] Gate de test automatisé rétabli : `go test ./...` + `node --test` en pre-push — `scripts/hooks/pre-push` (lot C). ⚠️ Reste local (contournable par `--no-verify`) — recommandation re-audit : re-câbler `test.yml` minimal cloud
+- [x] `framework/agents/CLAUDE.md:7,29` : "98 agents" → 77 (lot A, dérivé de registry)
 
 ### P1 — tests rouges
 
@@ -115,9 +115,41 @@ La régression n'est pas une dégradation du code (fondamentaux intacts : 0 `any
 ### État tests
 go test 7/7 · cheatheet 30/30 · agents-golden 544/544 · @ulk/core 105/105 · status-board 17/17 · biome 42 fichiers clean · réconciliation 6/6.
 
+## Avancement — session 2026-06-10 (re-audit, DoD validé)
+
+**Re-run sargeras (2026-06-10)** : rapport `docs/audits/sargeras-2026-06-10.md`.
+
+| Critère DoD | Cible | Réel | Verdict |
+|---|---|---|---|
+| Score global | ≥ 7/10 | **7.6/10** (+1.5 vs 6.1) | ✅ |
+| Tests rouges | 0 | 0 (go 342 · cheatheet 30/30 · golden 544/544 · core 105/105 · status-board 17/17 · reconcile go) | ✅ |
+| Hardcoded drift (surfaces vivantes) | 0 | 0 | ✅ |
+
+**Carte fermée — DoD atteint au sens fort.**
+
+### Précisions du re-audit
+- Les « 3 refs hardcodées résiduelles » du snapshot godspeed ne sont **pas** des drifts de surface vivante : `pantheon-arcana.html:702` + `pantheon-da.html:535` = mockups orphelins (non référencés dans `site/src`, absents de `site/dist` → jamais déployés) ; `credits.json:1962` = item changelog v6.0.0 figé (l'éditer falsifierait l'historique). Toutes les cibles gardées par `TestReconcileTargetsMatchRegistry` + le site src live sont à 77.
+- **Faux positifs rtk détectés** : `rg "98 agents"` vide et « biome 2 errors » étaient des artefacts du proxy rtk-rewrite, contredits par les commandes directes (biome → clean, 42 fichiers). Leçon d'audit : ne pas se fier au rtk-rewrite pour les assertions de conformité.
+
+### Sous-scores re-audit
+Archi 7 · Qualité 9 · Sécu 8.5 · Perf 6.5 · Cohérence 8 · Infra 7 · Doc 7.5 · Dette 7.5 (Design/UX = N/A).
+Remontés vs 6.1 : Cohérence 5→8, Infra 4→7, Doc 5→7.5, Qualité 7.5→9, Dette 6→7.5. Seul axe actif < 7 : Performance 6.5 (lockfile gitignored, `.git` lourd).
+
+### Dette résiduelle reportée (hors DoD — non bloquante)
+Reste ouverte comme dette traçable, à reprendre en session dédiée :
+- **P1** — refacto god files Go (`model.go` 1208L, `install.go` 864L) — différé assumé (manque couverture test UI).
+- **P1** — re-câbler un `test.yml` cloud (gate actuel purement local, contournable par `--no-verify` non loggué) — recommandation #1 du re-audit.
+- **P2** — assets raw `site/public/illustrations/raw/*.jpg` (~30M) hors git (git-lfs/externe) ; SHA-pinning `npx skills add` (CWE-494).
+- **P2** — CLAUDE.md ~3205 tok vs budget < 2500.
+- **P3** — `context-protocol.md:77` cite `subagent_type: "code-auditor"` (agent fusionné dans vision) — seule vraie ref morte résiduelle.
+
+### Actions externes (utilisateur) — lot E, toujours en attente
+1. DNS registrar (`regrets.app`) : `ulk.regrets.app` → CNAME `izo.github.io.` (actuellement A `72.60.186.64`).
+2. Coolify VPS : arrêter/supprimer l'app qui sert le site stale.
+
 ## Definition of done
 
-Re-run sargeras → score ≥ 7/10, 0 test rouge, 0 compte d'agents hardcodé divergent de registry.json.
+Re-run sargeras → score ≥ 7/10, 0 test rouge, 0 compte d'agents hardcodé divergent de registry.json. ✅ **ATTEINT 2026-06-10 (7.6/10)**.
 
 ## Références
 
