@@ -129,4 +129,6 @@ Les 5 orchestrateurs documentent l'injection (bruce:783, blackemperor:410, tony:
 | 6 | Arbitrer Context Manifest (obligatoire sur orchestrateurs ou déprécié) + section « accepte CONTEXTE PROJET » dans les agents fréquemment orchestrés | 🟠 comms/tokens | M |
 | 7 | managed-agents : documenter l'exception de pinning ou passer aux alias | 🟡 | S |
 
+> **Solutions décidées (2026-06-10)** : chaque action ci-dessus a une solution conçue et documentée dans `docs/backlog/2026-06-10-task-remediation-audit-4-axes/CARD.md` (lots A-H, remplacements ancrés sur la table d'absorption officielle de l'archivage, ordre d'exécution G→A→B1→C/D/F→E→B2→H).
+
 **Garde-fou systémique** : ajouter au protocole d'archivage (kata durabilité / 2b3) une étape « grep du nom archivé dans framework/agents + .claude/rules + blueprints » — c'est l'absence de cette étape qui a produit les 9 arêtes mortes.
