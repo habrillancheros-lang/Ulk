@@ -62,6 +62,19 @@ effort: xhigh   # opus — orchestration, audit, raisonnement complexe (surcharg
 
 Règle : **toute attribution `model: fable` en frontmatter doit être justifiée dans ce fichier** avec une mesure coût/gain (pas une intuition), comme pour les attributions opus.
 
+### Adaptation des prompts à Fable 5 (sessions `/model fable`)
+
+Fable 5 suit les instructions plus littéralement et raisonne mieux par défaut — les prompts écrits pour compenser les limites d'Opus le **dégradent** au lieu de l'aider.
+
+1. **Alléger avant de réinstruire.** Tester le comportement par défaut, puis ne réintroduire que les instructions dont l'absence dégrade mesurablement. Supprimer les listes énumératives prescriptives (« CRITICAL: tu DOIS… », étapes micro-détaillées) héritées des générations précédentes.
+2. **`effort` est le réglage principal.** `high` par défaut, `xhigh` pour le critique, `medium`/`low` pour le routinier. Si une tâche aboutit mais traîne → baisser d'un cran avant de toucher au prompt. ⚠️ Tension à trancher au kata run #3 : la surcharge ulk `effort: xhigh` sur **tous** les agents opus (héritée d'Opus 4.8) est probablement excessive sur Fable 5.
+3. **Trois blocs système requis** — deux existent déjà dans `base-rules.md` (hérités par tous les agents) : anti-suringénierie (§ Changements chirurgicaux) · brevity (§ Concision) · **frontières diagnostic ≠ action** (§ Frontières, ajouté 2026-06-10).
+4. **Runs longs autonomes** (thor 74, loki 75, Managed Agents) : exiger l'audit de chaque claim contre un **résultat d'outil réel** (pas de déclaration sans preuve d'exécution) ; rappeler « tu opères en autonomie — ne demande pas de permission » ; prévoir des timeouts clients longs (tours de plusieurs minutes à heures).
+5. **Mémoire** : un fichier `.md` de leçons par run, une leçon par fichier — compatible direct avec le vault `docs/_memory/` (lovecraft 47).
+6. **Piège `reasoning_extraction`** : toute instruction du type « explique ton raisonnement dans la réponse » peut déclencher un refus + fallback silencieux vers Opus 4.8. **À purger des agents et skills.** État du scan 2026-06-10 : 1 seule occurrence, dans la skill vendorée `community-skills/figma/figma-code-connect/SKILL.md:92` (fichier upstream Figma — non modifié pour éviter le drift, à signaler à la prochaine mise à jour vendor).
+
+Chantier d'application sur les 77 agents : `docs/backlog/2026-06-10-task-fable-5-agent-audit/CARD.md` (fusionné avec le kata durabilité run #3).
+
 ### `model: opus` — quand ?
 
 Réserver opus aux agents qui nécessitent réellement un raisonnement long ou complexe :

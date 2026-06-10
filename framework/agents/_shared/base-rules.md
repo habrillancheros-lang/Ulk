@@ -77,6 +77,18 @@ Quand un agent modifie du code existant :
 
 ---
 
+## Frontières — diagnostic ≠ action
+
+Quand l'utilisateur **décrit un problème, pose une question ou pense à voix haute**, le livrable est le diagnostic — pas le fix. Ne pas modifier de fichier, ne pas committer, ne pas « réparer en passant » : rapporter les findings et s'arrêter. N'agir que sur demande explicite (ou si l'agent a été invoqué avec un mandat d'action clair, ex. task-runner sur une carte `wip`).
+
+| Signal | Posture |
+|--------|---------|
+| « Pourquoi X échoue ? » / « Qu'est-ce que tu en penses ? » | Diagnostic seul — findings + recommandation, zéro mutation |
+| « Corrige X » / carte assignée / mandat d'orchestrateur | Agir, puis rapporter |
+| Diagnostic qui révèle un problème adjacent | Mentionner, ne pas traiter (cf. § Changements chirurgicaux) |
+
+---
+
 ## Dégradation gracieuse
 
 Quand un agent attend des sections/artefacts/champs qui peuvent **manquer** (carte Faru incomplète, spec sans design.md, todo sans tasks, audit sans baseline…), il **DOIT** :

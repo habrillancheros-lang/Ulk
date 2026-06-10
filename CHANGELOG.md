@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Adaptation prompts Fable 5** (2026-06-10) — règles canoniques dans `model-policy.md` § *Adaptation des prompts à Fable 5* : alléger avant de réinstruire · `effort` comme réglage principal · piège `reasoning_extraction` (« explique ton raisonnement » → refus + fallback Opus 4.8 ; scan : 1 occurrence vendorée Figma, flaguée) · règles runs longs (claim-audit contre résultats d'outils, rappel autonomie, timeouts longs) · leçons mémoire 1 fichier/run. Nouveau bloc `base-rules.md` § *Frontières — diagnostic ≠ action* (hérité par tous les agents ; anti-suringénierie et brevity y existaient déjà). Chantier roster : `docs/backlog/2026-06-10-task-fable-5-agent-audit/CARD.md` (fusionné avec kata durabilité run #3).
+
 - **Intégration Claude Fable 5** (sortie 2026-06-09) — Fable 5 (`claude-fable-5`, classe Mythos) est un **nouveau tier au-dessus d'Opus** ($10/$50 par MTok, 2× Opus 4.8 ; contexte 1M ; surface API identique à Opus 4.8 sauf `thinking: {type: "disabled"}` explicite → 400). L'alias `opus` continue de résoudre vers `claude-opus-4-8` — **aucun agent ne bascule**. Politique : `fable` est **session-only** (`/model fable`), pas d'attribution frontmatter sans mesure coût/gain ; candidats à évaluer au kata durabilité run #3 (thor 74, loki 75). Mythos 5 (safeguards levés, Project Glasswing) : pas d'accès API public, hors périmètre. Mises à jour :
   - `_shared/model-policy.md` — alias `fable`, critères « `model: fable` — quand ? », trigger kata run #3.
   - `CLAUDE.md`, `GEMINI.md`, `_shared/multi-provider-protocol.md` — ligne `fable` dans les tables de mapping (fallback top tier chez Codex/Gemini/Mistral).
