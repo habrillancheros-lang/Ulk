@@ -1,6 +1,7 @@
 ---
 title: Remédiation audit Sargeras 2026-06-09 (6.1/10)
 type: task
+priority: medium
 status: done
 assigned: Mathieu Drouet
 created: 2026-06-09

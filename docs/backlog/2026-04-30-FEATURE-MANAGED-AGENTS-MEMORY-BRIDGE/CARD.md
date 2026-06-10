@@ -1,6 +1,7 @@
 ---
 title: Managed Agents — Memory Bridge
 type: feature
+priority: medium
 status: cancelled
 assigned: Mathieu Drouet
 created: 2026-04-30

@@ -2,7 +2,7 @@
 title: Skills-radar — agent veille marketplaces & innovations community
 type: feature
 status: done
-priority: P3
+priority: low
 completed: 2026-05-23
 assigned: Mathieu Drouet
 created: 2026-05-06
@@ -88,7 +88,7 @@ Seuil de mention : ≥ 6/10. En dessous : silence (sinon bruit).
 
 ```markdown
 ---
-type: skills-radar-report
+type: research
 period: 2026-05-04 → 2026-05-11
 candidates: 12
 recommended_spikes: 2

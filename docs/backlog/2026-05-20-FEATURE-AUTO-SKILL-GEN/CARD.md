@@ -2,7 +2,7 @@
 title: Auto-skill generation — promotion pattern → skill via Auto Dream
 type: feature
 status: done
-priority: P2
+priority: medium
 assigned: Mathieu Drouet
 created: 2026-05-20
 edited: 2026-06-04

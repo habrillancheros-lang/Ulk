@@ -2,9 +2,10 @@
 title: "ulk dashboard — Notifications terminal + intégration statusbar"
 type: feature
 status: done
-priority: P2
+priority: medium
 assigned: izo
 created: 2026-05-23
+edited: 2026-06-04
 parent: "[[2026-05-23-SPEC-ulk-dashboard-companion-v1]]"
 description: Alertes visuelles hors-dashboard (statusbar ulk `--with-statusline`) quand des mises à jour sont disponibles — pont entre le TUI et la session Claude Code permanente.
 ---

@@ -1,6 +1,7 @@
 ---
 title: CI Guard — Enhancements v2
 type: feature
+priority: medium
 status: done
 completed: 2026-05-23
 assigned: Mathieu Drouet

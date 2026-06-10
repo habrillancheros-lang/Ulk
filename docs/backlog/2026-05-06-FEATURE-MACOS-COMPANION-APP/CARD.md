@@ -3,7 +3,7 @@ title: Ulk.app — companion macOS (Installer + Dashboard) du framework
 type: feature
 status: done
 completed: 2026-05-23
-priority: P2
+priority: medium
 assigned: izo
 created: 2026-05-06
 edited: 2026-05-06

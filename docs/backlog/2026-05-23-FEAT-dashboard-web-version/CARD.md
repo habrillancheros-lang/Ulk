@@ -3,9 +3,10 @@ title: "ulk dashboard — Version web (serve local vs export statique vs cloud)"
 type: feature
 status: done
 completed: 2026-05-23
-priority: P1
+priority: high
 assigned: izo
 created: 2026-05-23
+edited: 2026-06-04
 parent: "[[2026-05-23-SPEC-ulk-dashboard-companion-v1]]"
 description: Évaluation des 3 modes de déploiement web du dashboard et recommandation tranchée — `ulk dashboard --serve` (serveur HTTP local Go) vs export statique amélioré (`--html` avec JS polling) vs page cloud sur ulk.regrets.app.
 ---

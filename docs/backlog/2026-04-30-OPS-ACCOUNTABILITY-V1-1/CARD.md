@@ -1,6 +1,7 @@
 ---
 title: Accountability v1.1 — Corrélation coût + agents
 type: ops
+priority: medium
 status: done
 assigned: Mathieu Drouet
 created: 2026-04-30

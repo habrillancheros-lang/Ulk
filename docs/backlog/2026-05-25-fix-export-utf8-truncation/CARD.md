@@ -3,8 +3,9 @@ title: "fix(export): troncature UTF-8 rune-safe dans buildAgentsMD"
 type: fix
 status: done
 completed: 2026-05-25
-priority: P0
+priority: critical
 created: 2026-05-25
+edited: 2026-06-04
 source: docs/reports/audit-summary-20260525.md (C1)
 ---
 

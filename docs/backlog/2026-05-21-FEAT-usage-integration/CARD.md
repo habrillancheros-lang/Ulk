@@ -1,12 +1,14 @@
 ---
 title: Intégration du /usage natif de Claude Code dans ulk
 type: feature
-status: blocked
+priority: medium
+status: defer
 assigned: Mathieu Drouet
 created: 2026-05-21
-edited: 2026-05-21
-blocked_by: Claude Code release (Boris Cherny annonce 2026-05-21 — CLI d'abord, Desktop ensuite)
-description: Consommer le breakdown /usage (Skills · Subagents · MCPs · Plugins) depuis Gandalf (34), Killbill (56), Context Audit (55) et snapshot dans 2b3 (08).
+edited: 2026-06-10
+reopen_when: "slash command /usage avec breakdown Skills·Subagents·MCPs·Plugins disponible dans Claude Code stable (vérifier : /usage dans le changelog CC) — re-scoper alors vers picsou (56) et gandalf (34)"
+deferred: 2026-06-10
+description: Consommer le breakdown /usage (Skills · Subagents · MCPs · Plugins) depuis Gandalf (34) et Picsou (56), snapshot dans 2b3 (08). Re-scopée 2026-06-10 - killbill et context-audit archivés le 2026-06-09 (killbill → picsou 56, context-audit → skill /context-audit).
 ---
 
 # Intégration du `/usage` natif de Claude Code

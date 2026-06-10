@@ -3,7 +3,7 @@ title: ulk dashboard — TUI Go (Bubble Tea + Lipgloss)
 type: feature
 status: done
 completed: 2026-05-23
-priority: P1
+priority: high
 assigned: izo
 created: 2026-05-23
 edited: 2026-05-23

@@ -2,7 +2,7 @@
 title: Audit & optimisation des descriptions agents/skills (auto-routing)
 type: feature
 status: done
-priority: P1
+priority: high
 assigned: Mathieu Drouet
 created: 2026-05-06
 edited: 2026-05-23

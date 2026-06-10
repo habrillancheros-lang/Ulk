@@ -2,9 +2,10 @@
 title: "ulk dashboard — Filtrage et recherche dans les onglets"
 type: feature
 status: done
-priority: P1
+priority: high
 assigned: izo
 created: 2026-05-23
+edited: 2026-06-04
 parent: "[[2026-05-23-SPEC-ulk-dashboard-companion-v1]]"
 description: Filtrage texte temps réel (touche /) dans les onglets CLIs, Skills et Agents — indispensable quand les listes dépassent 20 items (93 agents, 15 CLIs, 20+ skills).
 ---

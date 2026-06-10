@@ -3,9 +3,10 @@ title: "ulk dashboard — Actions interactives (toggle modules, install CLI, sup
 type: feature
 status: done
 completed: 2026-05-23
-priority: P0
+priority: critical
 assigned: izo
 created: 2026-05-23
+edited: 2026-06-04
 parent: "[[2026-05-23-SPEC-ulk-dashboard-companion-v1]]"
 description: Rendre le dashboard actionnable — toggle modules on/off, installer les CLIs manquantes, supprimer des skills — avec confirmation dialogs et logs streaming via tea.ExecProcess.
 ---

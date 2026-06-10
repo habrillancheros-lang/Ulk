@@ -3,7 +3,7 @@ title: ulk dashboard --html — Export rapport statique HTML
 type: feature
 status: done
 completed: 2026-05-23
-priority: P2
+priority: medium
 assigned: izo
 created: 2026-05-23
 edited: 2026-05-23

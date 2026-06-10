@@ -1,9 +1,10 @@
 ---
 title: "feat(agents): étendre caveman:true aux agents verbose + pattern extends"
-type: feat
+type: feature
 status: done
-priority: P1
+priority: high
 created: 2026-05-26
+edited: 2026-06-04
 source: audit token-optimizers 2026-05-26 — SUGGESTION #3 + stratégie extension
 ---
 

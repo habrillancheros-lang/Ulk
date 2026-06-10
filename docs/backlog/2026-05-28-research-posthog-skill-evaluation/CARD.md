@@ -2,8 +2,9 @@
 title: "research(skills): évaluer npx skills add PostHog/posthog pour les agents ulk"
 type: research
 status: done
-priority: P2
+priority: medium
 created: 2026-05-28
+edited: 2026-06-04
 completed: 2026-05-28
 source: demande utilisateur 2026-05-28 — "ajoute PostHog/posthog dans les agents où c'est pertinent"
 ---

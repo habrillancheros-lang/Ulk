@@ -1,6 +1,7 @@
 ---
 title: Vault Curation — Lovecraft memory loop
 type: feature
+priority: medium
 status: done
 completed: 2026-05-23
 assigned: Mathieu Drouet

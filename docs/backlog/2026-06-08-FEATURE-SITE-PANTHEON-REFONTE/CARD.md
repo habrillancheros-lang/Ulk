@@ -1,10 +1,11 @@
 ---
 title: Refonte site ulk — Le Panthéon
 type: feature
+priority: medium
 status: wip
 assigned: Mathieu Drouet
 created: 2026-06-08
-edited: 2026-06-08
+edited: 2026-06-10
 description: Refonte complète du site ulk.regrets.app — présentation des agents comme un panthéon de dieux, double porte d'entrée product builders / outil, fiches deep-linkables, carte des alliances.
 ---
 
@@ -12,7 +13,7 @@ description: Refonte complète du site ulk.regrets.app — présentation des age
 
 ## Contexte
 
-Le site actuel est un catalogue honnête mais muet. 98 agents s'abattent d'un coup, pas de récit, pas de « pourquoi ulk ». Rapport produit complet : `docs/reports/obiwan-site-pantheon-2026-06-08.md`.
+Le site actuel est un catalogue honnête mais muet. 77 agents (roster post-archivage 2026-06-09) s'abattent d'un coup, pas de récit, pas de « pourquoi ulk ». Rapport produit complet : `docs/reports/obiwan-site-pantheon-2026-06-08.md`.
 
 **Positionnement validé** : ulk est un framework de **product builders**, pas de développeurs. Le site doit parler aux deux — mais c'est le product builder qui ouvre la porte.
 
@@ -23,14 +24,14 @@ Présenter les agents comme un **panthéon œcuménique** organisé en **9 Sphè
 | Sphère | Agents principaux |
 |---|---|
 | Les Souverains | bruce, blackemperor, thor, loki, lovecraft |
-| Les Oracles | obiwan, tony, rodin, benjamin, astride |
+| Les Oracles | obiwan, tony, benjamin, astride |
 | Les Forgerons | brique, stark, isaac, andreide, happy, georges |
 | Les Juges | sargeras, ed209, vision, harper, harvey, frodo |
-| Les Scribes | shuri, strange, friday, agamotto |
+| Les Scribes | shuri, strange, agamotto |
 | Les Gardiens | gandalf, xavier, godspeed, 2b3 |
 | Les Messagers | bifrost, brigitte, deploy-*, routine |
 | Les Intendants | 17 agents VPS |
-| Les Économes | picsou, killbill, cutkiller |
+| Les Économes | picsou (56, ex-killbill + audit ex-cutkiller) |
 
 ## Paris UX/UI (4, par priorité)
 
@@ -57,15 +58,15 @@ Présenter les agents comme un **panthéon œcuménique** organisé en **9 Sphè
 
 ## Données requises
 
-- [ ] Champ `sphere` ajouté dans `registry.json` pour les 98 agents
+- [ ] Champ `sphere` ajouté dans `registry.json` pour les 77 agents
 - [ ] Champ `epithet` (épithète courte) dans `registry.json` — copywrting Shuri/Minitel
-- [ ] Champ `durability` déjà présent ✅
-- [ ] Champ `sunset_when` déjà présent ✅
+- [x] Champ `durability` déjà présent ✅
+- [x] Champ `sunset_when` déjà présent ✅
 
 ## Critères d'acceptation
 
 - [ ] Route `/pantheon/` remplace `/agents/` comme catalogue principal
-- [ ] Chaque agent a une page `/pantheon/[slug]` deep-linkable
+- [~] Chaque agent a une page `/pantheon/[slug]` deep-linkable — routes `pantheon/index.astro` + `[...slug].astro` créées (2026-06-08→10 : gravures Wikimedia, DA Arcana) ; contenu à finaliser
 - [ ] Index filtrable fonctionnel (sphère + modèle + durabilité + recherche)
 - [ ] Homepage révisée avec double porte d'entrée
 - [ ] Mobile-first, accessible (WCAG AA)
@@ -88,3 +89,7 @@ Présenter les agents comme un **panthéon œcuménique** organisé en **9 Sphè
 ## Stack
 
 Astro 6 SSG · TypeScript · CSS tokens · SVG inline · Zéro framework réactif sur chemin critique
+
+## Journal de sync (2026-06-10 — grooming)
+
+Travail landé depuis la création : routes `/pantheon/` (index + [...slug]), illustrations Wikimedia, DA Arcana dark mode, fix roster 93→77 (lot E sargeras). Restent : champs `sphere`/`epithet` dans le registry (0/77), index filtrable, double porte homepage, mockups `site/public/mockups/pantheon-*.html` corrigés 98→77 dans cette passe.

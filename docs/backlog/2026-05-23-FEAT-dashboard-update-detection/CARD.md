@@ -3,9 +3,10 @@ title: "ulk dashboard — Détection mises à jour (ulk + CLIs + skills)"
 type: feature
 status: done
 completed: 2026-05-23
-priority: P0
+priority: critical
 assigned: izo
 created: 2026-05-23
+edited: 2026-06-04
 parent: "[[2026-05-23-SPEC-ulk-dashboard-companion-v1]]"
 description: Détection et affichage des mises à jour disponibles pour ulk lui-même, les CLIs installées et les skills — avec cache TTL 1h et mode async non-bloquant.
 ---

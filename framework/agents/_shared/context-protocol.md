@@ -74,7 +74,7 @@ Après que spec-writer (ou le premier agent) termine :
 ### 2. Prompt enrichi pour les sous-agents
 
 ```
-Task tool → subagent_type: "code-auditor"
+Task tool → subagent_type: "vision"
 Prompt: "Audit code complet. CONTEXTE PROJET:
 - Stack: Nuxt 3 + Nitro
 - Langages: TypeScript, Vue 3

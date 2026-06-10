@@ -3,8 +3,9 @@ title: "fix(cli-registry): doublon apfel + required_by stale"
 type: fix
 status: done
 completed: 2026-05-26
-priority: P0
+priority: critical
 created: 2026-05-26
+edited: 2026-06-04
 source: audit token-optimizers 2026-05-26 — WARNING #1 + WARNING #2
 ---
 

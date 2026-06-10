@@ -1,10 +1,11 @@
 ---
 title: "feat(mistral): porter l'agent verify vers .vibe/agents/verify.toml"
-type: feat
+type: feature
 status: done
 completed: 2026-05-25
-priority: P1
+priority: high
 created: 2026-05-25
+edited: 2026-06-04
 source: docs/reports/audit-summary-20260525.md (W1)
 ---
 

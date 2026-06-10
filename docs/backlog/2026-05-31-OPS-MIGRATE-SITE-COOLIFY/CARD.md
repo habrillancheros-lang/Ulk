@@ -12,6 +12,7 @@ links:
 priority: medium
 effort: XS
 tags: [ulk, ops, site, coolify, dns]
+superseded: "2026-06-10 — remédiation sargeras lot E (commit 0fbe665) : GitHub Pages rétabli comme cible unique du site ; le VPS ne sert plus que les binaires (releases.regrets.app). Cette migration est annulée dans les faits."
 ---
 
 # Phase 1 — Migrer le site Ulk de GitHub Pages vers Coolify

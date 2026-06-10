@@ -2,9 +2,10 @@
 title: "ulk dashboard — Spec produit complète v1.0 (app compagnon)"
 type: spec
 status: done
-priority: P0
+priority: critical
 assigned: izo
 created: 2026-05-23
+edited: 2026-06-04
 description: Spec produit v1.0 de l'app compagnon ulk dashboard — TUI interactif Go cross-platform (macOS/Linux/Windows) avec détection de mises à jour, actions interactives (toggle modules, install CLIs, supprimer skills) et statut enrichi.
 ---
 
