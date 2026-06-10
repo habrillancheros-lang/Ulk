@@ -1,0 +1,37 @@
+#!/bin/sh
+# pre-push — gate de test (remplace le test.yml supprimé en 2026-06-04, commit ef8de6f).
+# Exécuté avant chaque push : Go + Node + TS. Le pre-commit fait lint/hardcode/credits ;
+# les tests (plus lents) sont ici pour ne pas bloquer chaque commit.
+# Bypass ponctuel : git push --no-verify (loggué nulle part — usage exceptionnel).
+
+set -e
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+echo "▶ pre-push gate — go test + node --test"
+
+# --- 1. Go CLI ---
+if command -v go >/dev/null 2>&1; then
+  ( cd framework/cli && go test ./... ) || {
+    echo "✗ go test échoué — push bloqué" >&2; exit 1; }
+else
+  echo "⚠️  go absent — gate Go sauté" >&2
+fi
+
+# --- 2. Node generators + golden agents ---
+if command -v node >/dev/null 2>&1; then
+  node --test framework/tests/cheatheet.test.mjs || { echo "✗ cheatheet tests" >&2; exit 1; }
+  node --test framework/tests/agents-golden.test.mjs || { echo "✗ agents-golden tests" >&2; exit 1; }
+
+  # --- 3. TS workspaces (si node_modules présent) ---
+  if [ -d node_modules ]; then
+    npm run test -w @ulk/core --silent || { echo "✗ @ulk/core tests" >&2; exit 1; }
+    npm run test -w @ulk/status-board --silent || { echo "✗ @ulk/status-board tests" >&2; exit 1; }
+  else
+    echo "⚠️  node_modules absent — tests TS sautés (lance npm install)" >&2
+  fi
+else
+  echo "⚠️  node absent — gate Node sauté" >&2
+fi
+
+echo "✓ pre-push gate vert"

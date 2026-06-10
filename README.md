@@ -4,7 +4,7 @@ AI Development Toolkit pour Claude Code.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-blue)](https://izo.github.io/ulk/)
 [![GitHub](https://img.shields.io/github/stars/izo/ulk?style=social)](https://github.com/izo/ulk)
-[![Version](https://img.shields.io/badge/version-6.0.1-purple)](https://github.com/izo/ulk/releases)
+[![Version](https://img.shields.io/badge/version-6.0.2-purple)](https://github.com/izo/ulk/releases)
 
 ## Pourquoi "ulk" ?
 
@@ -189,7 +189,7 @@ ulk est désormais portable vers trois CLI IA alternatives via `ulk export`. Les
 
 | Fichier | Plateforme | Contenu |
 |---------|-----------|---------|
-| `AGENTS.md` | OpenAI Codex CLI + Mistral Vibe | 98 agents groupés, 14 KB (limite 32 KiB Codex) |
+| `AGENTS.md` | OpenAI Codex CLI + Mistral Vibe | 77 agents groupés, 14 KB (limite 32 KiB Codex) |
 | `GEMINI.md` | Google Gemini CLI | Contexte + 6 sous-agents dans `.gemini/agents/` |
 | `.vibe/agents/` | Mistral Vibe | 6 configs TOML (mistral-medium-3-5 / small-3-1 / nemo) |
 | `.gemini/agents/` | Gemini CLI | 6 agents Markdown (bruce · godspeed · sargeras · 2b3 · task-runner · verify) |
@@ -255,21 +255,21 @@ ulk tire parti des features récentes de Claude Code :
 | `effort:` frontmatter | 2.1.111+ | Override le niveau d'effort par sous-agent (`xhigh` opus, `low` haiku) — protège la qualité même si la session est sur un effort plus bas |
 | `opusplan` model alias | 2.1.x | Opus en plan mode, Sonnet en exécution — **non recommandé pour ulk** (Bruce orchestre hors plan mode) |
 
-## Agents (93)
+## Agents (77)
 
 Liste complète par catégorie : **[framework/agents/registry.md](framework/agents/registry.md)**
 
 Catégories : `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/` · `sync/` · `routines/` · `frontend/` · `analyze/` · `deploy/` · `test/` · `vps/`
 
-Derniers ajouts (56-70) : Killbill (cost killer + killswitch) · Xavier (vérif contexte) · Stark (designer en chef) · Alex (musitech) · Agathe (DA garante du goût) · Mathieu (Senior Product Strategist) · Frodo (audit générationnel) · Jean-Claude (support virtuel issues) · Benjamin (devil's advocate & DD lens) · **Verify (65)** (spec ↔ code conformance, câblé dans 2b3/bruce/task-runner) · **Harper (66)** (adversarial review — N reviewers en compétition, carrot + stick) · **Minitel (67)** (UX Writer — microcopy, voice & tone, modes write/audit/voice/localize) · **doc-reset (68)** (audit + réparation documentaire, mode `--fix`) · **feedback-loop (69)** (méta-analyse patterns d'échec inter-sessions via accountability.jsonl) · **skills-radar (70)** (veille community skills hebdomadaire).
+Derniers ajouts (56-70) : Xavier (vérif contexte) · Stark (designer en chef) · Alex (musitech) · Agathe (DA garante du goût) · Frodo (audit générationnel) · Jean-Claude (support virtuel issues) · Benjamin (devil's advocate & DD lens) · **Verify (65)** (spec ↔ code conformance, câblé dans 2b3/bruce/task-runner) · **Harper (66)** (adversarial review — N reviewers en compétition, carrot + stick) · **Minitel (67)** (UX Writer — microcopy, voice & tone, modes write/audit/voice/localize) · **doc-reset (68)** (audit + réparation documentaire, mode `--fix`) · **feedback-loop (69)** (méta-analyse patterns d'échec inter-sessions via accountability.jsonl) · **skills-radar (70)** (veille community skills hebdomadaire).
 
 ### Distribution modèle & effort
 
 | Tier | Effort | # agents | Usage |
 |------|--------|----------|-------|
-| `opus` | `xhigh` | 20 | Orchestration multi-agents, audits exhaustifs, génération specs/archi (bruce, blackemperor, sargeras, ed209, tony…) |
-| `sonnet` | défaut (high) | 70 | Tâches focalisées, audits ciblés, automation (2b3, shuri, vision, verify, harper, minitel…) |
-| `haiku` | `low` | 3 | Diagnostic read-only, output structuré (godspeed, gandalf, tools-checker) |
+| `opus` | `xhigh` | 22 | Orchestration multi-agents, audits exhaustifs, génération specs/archi (bruce, blackemperor, sargeras, ed209, tony…) |
+| `sonnet` | défaut (high) | 53 | Tâches focalisées, audits ciblés, automation (2b3, shuri, vision, verify, harper, minitel…) |
+| `haiku` | `low` | 2 | Diagnostic read-only, output structuré (godspeed, gandalf) |
 
 Détails complets : [`framework/agents/_shared/model-policy.md`](framework/agents/_shared/model-policy.md). Pour la session Claude Code, **rester sur `/model opus`** (Bruce orchestre — la qualité dépend d'opus en continu, pas seulement en plan mode). **Ne jamais setter** `CLAUDE_CODE_SUBAGENT_MODEL` (écraserait tous les `model:` frontmatter).
 

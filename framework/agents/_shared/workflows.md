@@ -19,7 +19,7 @@
 "Generate a spec"           → shuri mode=spec (01)
 "Generate todo from spec"   → shuri mode=todo (01)
 "Sync local documentation"  → shuri mode=sync (01)
-"Generate context snapshot" → friday mode=context (09)
+"Generate context snapshot" → shuri mode=sync (01)
 ```
 
 ## Development Session
@@ -84,7 +84,7 @@ Soir  → thor    → PR draft le lendemain matin
 "Capture session learnings"   → lovecraft memory capture (47)
 "Distribute vault to CLAUDE"  → lovecraft memory distribute (47)
 "Update local docs"           → shuri mode=sync (01)
-"Organiser /docs"             → friday mode=organize (09)
+"Organiser /docs"             → lovecraft harmonize (47)
 ```
 
 ## Quality Audits
@@ -92,11 +92,9 @@ Soir  → thor    → PR draft le lendemain matin
 ```
 "Audit code"         → vision mode=audit (05)
 "Audit accessibility"→ a11y-auditor (06)
-"Audit performance"  → perf-auditor (07)
-"Audit SEO"          → seo-auditor (32)
 "Audit omniscient"   → sargeras (45)
 "Audit sécurité"     → ed209 (52)
-"Coûts hébergement"  → picsou (26)
+"Coûts hébergement"  → picsou (56)
 ```
 
 ## Mobile

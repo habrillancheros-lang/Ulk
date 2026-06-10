@@ -9,7 +9,7 @@
  *   - cheatheet/generate-commands.cjs  (listMd, alias generation, mirror/flatten logic)
  */
 
-import { test, describe } from 'node:test';
+import { test, describe, before } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -194,6 +194,14 @@ describe('generate-managed-agents.cjs', () => {
       timeout: 30_000,
     });
   }
+
+  // Les .agent.yaml sont gitignorés (output généré, non versionné) : sur un checkout
+  // propre ils n'existent pas. On les matérialise pour de vrai avant les assertions
+  // d'existence — sinon le test dépend d'un artefact non committé (faux négatif en CI).
+  before(() => {
+    const gen = runMA([]);
+    assert.equal(gen.status, 0, `génération préalable des .agent.yaml échouée: ${gen.stderr}`);
+  });
 
   test('le script existe et est lisible', () => {
     assert.ok(fs.existsSync(SCRIPT), 'generate-managed-agents.cjs doit exister');

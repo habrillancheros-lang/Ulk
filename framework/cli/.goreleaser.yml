@@ -37,7 +37,7 @@ brews:
       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     directory: Formula
     homepage: "https://ulk.regrets.app" # nocheck
-    description: "ulk — AI-assisted development toolkit (85 agents for Claude Code)"
+    description: "ulk — AI-assisted development toolkit (77 agents for Claude Code)"
     license: "MIT"
     skip_upload: auto  # skip pre-releases (rc, beta) automatically
     url_template: "https://releases.regrets.app/{{ .Tag }}/{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}.tar.gz" # nocheck

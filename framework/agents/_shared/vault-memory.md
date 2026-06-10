@@ -25,7 +25,7 @@ Godspeed / Bruce / nouvelle session
 
 | Sous-commande | Action | Délègue à |
 |---|---|---|
-| `lovecraft memory capture` | MEMORY.md → docs/_memory/ | obsidian-vault (39) |
+| `lovecraft memory capture` | MEMORY.md → docs/_memory/ | (interne — lovecraft écrit le vault) |
 | `lovecraft memory distribute` | docs/_memory/ → docs/_memory/VAULT-DIGEST.md | shuri (01) mode=sync |
 | `lovecraft memory surface` | Résumé du vault (lecture seule) | (interne) |
 | `lovecraft memory` | Pipeline complet : capture → distribute → surface | les deux ci-dessus |
@@ -124,7 +124,7 @@ Stats : Total [N] · Dernière capture [date]
 
 ### Capture-4 — Créer/merger les entrées
 
-Déléguer chaque entrée à `obsidian-vault (39)` via Task tool :
+Écrire chaque entrée directement (lovecraft) :
 - Créer `<slug>.md` avec frontmatter + contenu
 - Si titre similaire existe (>0.85) → merger : garder frontmatter récent + section "## MAJ YYYY-MM-DD"
 
@@ -308,7 +308,7 @@ alerts:
 
 ## Règles absolues du mode memory
 
-1. **Délégation maximale** — obsidian-vault (39) crée les fichiers ; shuri (01) injecte dans CLAUDE.md. Lovecraft orchestre et filtre uniquement.
+1. **Écriture directe** — lovecraft (47) crée les fichiers du vault ; shuri (01) injecte le digest. Lovecraft orchestre, filtre et écrit le vault.
 2. **Non destructif** — MEMORY.md est archivé, jamais supprimé.
 3. **Idempotent** — relancer `memory distribute` ne crée pas de noise git si le bloc est identique.
 4. **Filtrage strict** — max 20 entrées dans CLAUDE.md.

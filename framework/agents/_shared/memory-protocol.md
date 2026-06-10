@@ -2,7 +2,7 @@
 
 > Source de vérité pour la **mémoire automatique** ulk : capture des learnings de session,
 > stockage en vault Obsidian, distribution dans docs/_memory/VAULT-DIGEST.md (pointé depuis CLAUDE.md).
-> Lu par : `47-lovecraft`, `08-2b3`, `00-godspeed`, `34-gandalf`, `39-obsidian-vault`, `01-shuri`.
+> Lu par : `47-lovecraft`, `08-2b3`, `00-godspeed`, `34-gandalf`, `01-shuri`.
 
 ---
 
@@ -17,10 +17,10 @@ Session active
               │
               ▼
        lovecraft memory capture
-              │ délègue à
+              │ écrit directement
               ▼
-       obsidian-vault (39) ──► docs/_memory/<categorie>/<entry>.md
-              │                   (frontmatter + wikilinks)
+       lovecraft (47) ──► docs/_memory/<categorie>/<entry>.md
+              │             (frontmatter + wikilinks)
               ▼
        lovecraft memory distribute
               │ délègue à
@@ -270,7 +270,7 @@ le digest est **externalisé** de `CLAUDE.md` (qui ne garde qu'un pointeur
 ### `47-lovecraft` (orchestrateur)
 
 Mode `memory` avec sous-commandes :
-- `lovecraft memory capture` → lit MEMORY.md, délègue à `obsidian-vault (39)`, archive MEMORY.md
+- `lovecraft memory capture` → lit MEMORY.md, écrit les entrées dans `docs/_memory/<cat>/`, archive MEMORY.md
 - `lovecraft memory distribute` → lit `docs/_memory/`, filtre, délègue à `shuri (01) mode=sync`
 - `lovecraft memory surface` → lit `docs/_memory/`, retourne un résumé court (10-20 entrées) pour Godspeed/Bruce
 - `lovecraft memory dream [--force] [--dry-run]` → **(AUTO-DREAM)** consolidation REM-style : merge doublons (similarité ≥ 0.85), normalise horodatages relatifs en dates absolues, archive obsolètes (`> 90j` + non-référencées), promeut patterns récurrents en règles, reconstruit `00-MOC.md`. Conditions auto : 24h + 5 sessions (`.claude/state/auto-dream.json`). Sandbox d'écriture stricte : `docs/_memory/**` (inclut le bloc `VAULT-DIGEST.md`) uniquement. Lock file pour concurrence multi-instances. Voir `_shared/auto-dream-protocol.md`.
@@ -376,7 +376,7 @@ Les hooks ne sont **jamais activés par défaut**. L'utilisateur les copie dans 
 3. **Pas de duplication** — une entrée vit au vault, pas dans MEMORY.md ET dans le vault
 4. **Distribute est idempotent** — relancer ne crée pas de noise git
 5. **Surface n'écrit jamais** — lecture seule, retourne du texte
-6. **Délégation max** — lovecraft ne fait QUE de l'orchestration, toute la logique markdown vit dans `obsidian-vault (39)` et `shuri (01)`
+6. **Écriture directe** — lovecraft (47) écrit lui-même les entrées du vault (`docs/_memory/`) ; la distribution du digest passe par `shuri (01) mode=sync`
 7. **Non bloquant** — la mémoire est un bonus, jamais un blocker pour 2b3 ou godspeed
 8. **Le format frontmatter ulk reste compatible** — voir `_shared/base-rules.md`
 
@@ -388,8 +388,8 @@ Les hooks ne sont **jamais activés par défaut**. L'utilisateur les copie dans 
 MEMORY.md ── parser ──> entrées catégorisées
                               │
                               ▼
-obsidian-vault (39) ── crée ──> docs/_memory/<cat>/<slug>.md
-                                  (frontmatter complet, wikilinks)
+lovecraft (47) ── crée ──> docs/_memory/<cat>/<slug>.md
+                            (frontmatter complet, wikilinks)
                               │
                               ▼
 shuri (01) mode=sync ── injecte ──> docs/_memory/VAULT-DIGEST.md (bloc vault:begin/end)

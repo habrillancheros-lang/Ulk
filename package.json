@@ -1,6 +1,6 @@
 {
   "name": "ulk",
-  "version": "6.0.1",
+  "version": "6.0.2",
   "private": true,
   "description": "AI-assisted development toolkit",
   "type": "module",
@@ -19,7 +19,7 @@
     "gen:credits": "node framework/cheatheet/generate-credits.cjs",
     "gen:credits:check": "node framework/cheatheet/generate-credits.cjs --check",
     "lint": "biome check framework/packages framework/cheatheet",
-    "prepare": "cp scripts/hooks/* .git/hooks/ && chmod +x .git/hooks/pre-commit"
+    "prepare": "cp scripts/hooks/* .git/hooks/ && chmod +x .git/hooks/pre-commit .git/hooks/pre-push"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4"

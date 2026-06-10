@@ -7,10 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **Archivage du roster 93 → 77 agents** (2026-06-09, epic consolidation-maturité v7) — 21 agents déplacés dans `framework/agents/_archived/` (traîne morte). Fusions : `picsou` (56) = ex-killbill + ex-picsou (26) ; `benjamin` (64) absorbe ex-rodin (46). Rapports : `docs/audits/archivage-roster-2026-06-09.md` + `archivage-justifications-2026-06-09.md`.
+
+### Fixed
+
+- **Propagation de l'archivage (remédiation audit sargeras 2026-06-09)** — le compte d'agents et le routage avaient dérivé du registre (seul `registry.json`/`registry.md` était à jour) :
+  - Comptes d'agents alignés sur `registry.json` (77) : `CLAUDE.md`, `framework/agents/CLAUDE.md`, `README.md`, `AGENTS.md`, `GEMINI.md`, site (`BaseLayout`, `docs`, `pantheon`, `ia`), `model-policy.md`, `credits-manual.json`, portail releases.
+  - Garde-fou : `ulk agents stats` réconcilie désormais 6 cibles (ajout `GEMINI.md` + `README.md`) ; nouveau test Go `TestReconcileTargetsMatchRegistry` échoue en cas de drift.
+  - Routage `_shared/*.md` purgé des 16 agents archivés (remap killbill/cutkiller→picsou, rodin→benjamin, obsidian-vault→lovecraft, friday→shuri) ; chaîne de délégation vault réparée.
+  - Config site purgée : `sphere-mapping.ts` (21 mappings morts + 2 remaps) et `agent-icons.ts` (18 icônes mortes).
+- **Gate de test rétabli** (`scripts/hooks/pre-push`) — remplace le `test.yml` supprimé le 2026-06-04 : `go test` + `node --test` (generators, golden, core, status-board) avant chaque push.
+- **4 tests rouges réparés** : `cheatheet.test.mjs` (génère les `.agent.yaml` gitignorés avant assert), `status-board/exporter.test.js` (fixtures déterministes au lieu du repo live), script `test` de `@ulk/status-board` (glob cwd-robuste).
+
 ### Changed
 
 - **Alignement Claude Opus 4.8** (sortie 2026-05-28, Claude Code 2.1.154) — les alias relatifs `opus`/`sonnet`/`haiku` résolvent automatiquement vers 4.8, aucune modification d'agent requise. Mises à jour documentaires :
-  - `_shared/model-policy.md`, `agents-authoring.md` — le défaut effort Opus passe de `xhigh` (4.7) à `high` (4.8) ; ulk **conserve `effort: xhigh`** sur les 20 agents opus, désormais comme **surcharge délibérée au-dessus du défaut** (et non plus alignement sur le défaut).
+  - `_shared/model-policy.md`, `agents-authoring.md` — le défaut effort Opus passe de `xhigh` (4.7) à `high` (4.8) ; ulk **conserve `effort: xhigh`** sur tous les agents opus, désormais comme **surcharge délibérée au-dessus du défaut** (et non plus alignement sur le défaut).
   - `CLAUDE.md`, `GEMINI.md`, `_shared/multi-provider-protocol.md`, `README.md` — table de mapping modèles → `claude-opus-4-8` ; ajout note fast mode (2× rate / 2,5× vitesse, 3× moins cher que sur modèles précédents).
   - `_shared/context-hygiene-protocol.md` (Règle 5) — nuance : la Messages API accepte des entrées `system` mid-task → injection de contexte par les orchestrateurs cache-safe (changer modèle/MCP reste un cache miss).
   - `_shared/verify-protocol.md` — note honnêteté Opus 4.8 (~4× moins de défauts laissés passer) ; le filet `/ulk:verify` reste obligatoire.
@@ -21,15 +35,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Durabilité des agents — amplificateur vs compensateur** (cadre *See, Act, Correct*, O. Wulveryck, 2026-06-04) — nouvel axe de classification du roster qui répond à *« cet agent sera-t-il plus ou moins utile quand le modèle sera 2× plus intelligent ? »*.
   - `_shared/model-policy.md` § Durabilité — rubrique : **amplificateur** (exploite une capacité que le modèle fait mieux en progressant → `KEEP`), **compensateur** (contourne une limite actuelle — budget tokens, oubli, introspection runtime → dette transitoire, `sunset_when` obligatoire), **mixed** (cœur durable + coque compensatoire).
-  - Frontmatter agents — champs `durability:` / `sunset_when:` appliqués aux **98 agents** ; tout `compensatory` DOIT déclarer une condition d'invalidation.
+  - Frontmatter agents — champs `durability:` / `sunset_when:` appliqués à l'ensemble du roster ; tout `compensatory` DOIT déclarer une condition d'invalidation.
   - `docs/audits/durability-2026-06-05.md` — premier audit (baseline) : **90 amplificateurs / 4 mixed / 4 compensateurs** (92 % durables). 2 candidats au sunset (gandalf 34, code-graph 63), invalidés par le même basculement : contexte large + bon marché avec introspection runtime native.
   - Câblage : revue semestrielle + **rejouer l'audit à chaque sortie de modèle** (kata `2026-06-05-kata-agent-durability-audit`) — une sortie de modèle est l'événement d'invalidation réel de la dette compensatoire.
   - Hygiène pré-release : dédup des clés `durability`, dégraissage de la coque compensatoire des 8 agents de dette, regen registry + golden.
 - **Mécanisme anti-données-hardcodées (3 couches + agent)** — détecte secrets/tokens, config env-spécifique (URLs/IPs), magic numbers et PII/fake data.
   - `scripts/hooks/hardcode-check.sh` — hook pre-commit strict (POSIX, 0 dépendance), bypass ligne via `# nocheck` / `# hardcode-ok`. Câblé dans `scripts/hooks/pre-commit` (dispatcher Biome → hardcode).
   - `framework/community-skills/hardcode-audit/` — skill `/hardcode-audit` (scan), `:fix` (migration `.env` + constantes nommées), `:install` (hook).
-  - `framework/agents/audit/72-hardcode.md` — agent d'audit dédié (#72), rapport `docs/audits/hardcode-<date>.md`, mode `--fix` AI-powered. 95 agents au total.
+  - `framework/agents/audit/72-hardcode.md` — agent d'audit dédié (#72), rapport `docs/audits/hardcode-<date>.md`, mode `--fix` AI-powered.
   - `2b3` (08) Phase 4.6.4 — scan config env + PII sur le diff de session (réutilise le hook si présent).
+
+## [6.0.2] — 2026-05-27
+
+### Added
+
+- **LLM local (apfel + ollama)** — pattern sonde+guard intégré à 6 orchestrateurs (sargeras, ed209, robocop, blackemperor…) pour les micro-tâches gratuites (classification TODO, breakdown) ; flag `caveman:true` sur les agents concernés. Protocole : `_shared/local-llm-protocol.md`.
+- **CREDITS.md auto-généré** (`generate-credits.cjs`) + page `/credits` du site data-driven (`site/src/data/credits.json`).
+
+### Fixed
+
+- **`ulk self-update --check`** — normalisation du préfixe `v` dans la comparaison de versions.
+
+### Removed
+
+- **vllm-mlx** — serveur d'inférence locale expérimental opt-in retiré.
 
 ## [6.0.1] — 2026-05-25
 

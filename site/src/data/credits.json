@@ -1877,7 +1877,7 @@
       "author": "Olivier Wulveryck",
       "url": null,
       "license": "article",
-      "context": "Amplifier-vs-compensatory durability framework for AI agents. Wired into _shared/model-policy.md § Durabilité (durability/sunset_when frontmatter on all 98 agents) and the recurring durability audit kata — classifies each agent on whether it gains or loses value as the underlying model improves."
+      "context": "Amplifier-vs-compensatory durability framework for AI agents. Wired into _shared/model-policy.md § Durabilité (durability/sunset_when frontmatter on all 77 agents) and the recurring durability audit kata — classifies each agent on whether it gains or loses value as the underlying model improves."
     },
     {
       "name": "Sleep-time Compute",
@@ -1939,6 +1939,13 @@
     }
   ],
   "timeline": [
+    {
+      "version": "6.0.2",
+      "date": "2026-05-27",
+      "items": [
+        "CREDITS.md auto-généré (generate-credits.cjs) + page /credits du site data-driven (site/src/data/credits.json)."
+      ]
+    },
     {
       "version": "6.0.1",
       "date": "2026-05-25",

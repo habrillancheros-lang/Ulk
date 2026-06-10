@@ -102,7 +102,7 @@ permissions_scope:
   - "CLAUDE.md"
   - "README.md"
 ```
-Agents : `shuri`, `tony`, `friday`, `strange`
+Agents : `shuri`, `tony`, `strange`
 
 ### Agents audit avec rapport
 ```yaml

@@ -19,7 +19,6 @@ const byKey: Record<string, string> = {
   bruce: 'bot',                                // AI orchestrator (Vallhund mascot)
   blackemperor: 'badge',                       // emperor / authority
   lovecraft: 'face-mask',                      // eldritch horror, hidden face
-  orchestrateur: 'rotate-360',
 
   // Diagnostic & health
   godspeed: 'compass',
@@ -28,37 +27,25 @@ const byKey: Record<string, string> = {
 
   // Documentation pipeline
   shuri: 'notebook',
-  friday: 'information-filled',
   strange: 'book',
-  'claude-md-optimizer': 'document-blank',
   registry: 'folder-open',
   documentation: 'book',
   obsidian: 'notebook-reference',
-  'obsidian-vault': 'notebook-reference',
 
   // Build & execute
   'task-runner': 'task',
   robocop: 'bot',
   tony: 'tool-kit',
-  rodin: 'help-filled',                        // Socratic — questions
-  sensei: 'education',
-  'project-decomposer': 'tree-view',
   'legacy-revival': 'renew',
 
   // Audits & review
   vision: 'view-filled',
   sargeras: 'warning-alt-filled',              // legendary 10-axis audit
-  'perf-auditor': 'meter-alt',
   'a11y-auditor': 'accessibility',
-  'seo-auditor': 'search',
   'visual-auditor': 'image-search',
-  'backoffice-auditor': 'data-base',
   'frontend-qa': 'screen',
-  'shadcn-migrator': 'arrows-horizontal',
   astride: 'star',
   amiral: 'direction-curve',
-  cutkiller: 'cut',
-  'tools-checker': 'tools',
   'analyze-astro': 'code',
   'analyze-next': 'code',
   'analyze-nuxt': 'code',
@@ -68,8 +55,6 @@ const byKey: Record<string, string> = {
   // Design / frontend
   stark: 'color-palette',
   brique: 'paint-brush',
-  'pencil-generator': 'pen',
-  'svg-analyzer': 'image',
 
   // Mobile
   andreide: 'mobile',
@@ -85,7 +70,6 @@ const byKey: Record<string, string> = {
   '2b3': 'flag',
   bifrost: 'data-share',
   brigitte: 'email',
-  ranma: 'renew',
 
   // Ship / deploy
   'deploy-aws': 'cloud-services',
@@ -93,7 +77,6 @@ const byKey: Record<string, string> = {
   'deploy-netlify': 'cloud-upload',
   'deploy-vercel': 'lightning',
   'deploy-docker': 'container-image',
-  'marketing-maestro': 'bullhorn',
   picsou: 'piggy-bank',
 
   // Tests
@@ -123,7 +106,6 @@ const byKey: Record<string, string> = {
   // Specials / new agents
   routine: 'calendar',
   'ci-guard': 'gateway-security',
-  'context-audit': 'meter',
   killbill: 'currency-dollar',
   xavier: 'user-identification',
   ed209: 'security',

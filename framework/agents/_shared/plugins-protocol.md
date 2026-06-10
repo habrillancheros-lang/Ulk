@@ -18,7 +18,7 @@
 | `commit-commands` | `/clean_gone` | Nettoie les branches supprimées du remote | 2b3 (08) post-commit |
 | `pr-review-toolkit` | `/pr-review-toolkit:review-pr` | 6 agents spécialisés : comments, tests, silent failures, types, conventions, simplification | 2b3 (08) Phase 4.5, blackemperor (18) mode=release |
 | `frontend-design` | `/frontend-design` | Génère UI production-grade avec esthétique distinctive — évite les "AI slop aesthetics" | brique (01-frontend), frontend-orchestrateur (00-frontend) |
-| `claude-md-management` | `/claude-md-improver` | Audit CLAUDE.md — scoring A-F sur 100 pts (Commands, Architecture, Non-obvious, Conciseness, Currency, Actionability) | claude-md-optimizer (42) |
+| `claude-md-management` | `/claude-md-improver` | Audit CLAUDE.md — scoring A-F sur 100 pts (Commands, Architecture, Non-obvious, Conciseness, Currency, Actionability) | gandalf (34), shuri (01) mode=sync |
 | `claude-md-management` | `/claude-md-management:revise-claude-md` | Met à jour CLAUDE.md avec les learnings post-session | shuri (01) mode=sync, 2b3 (08) Phase 2 |
 | `claude-code-setup` | `/claude-automation-recommender` | Analyse le codebase et recommande MCP, Skills, Hooks, Subagents, Plugins | tony (50) mode=from-scratch |
 
@@ -153,7 +153,7 @@ Si absent → expliquer à l'utilisateur comment l'installer via le marketplace 
 |--------|-------------|---------------------------|
 | `security-guidance` | Guidance sécurité (hook-based, pas de skill invocable) | sargeras (45), vision (05) |
 | `skill-creator` | Créer/améliorer des skills via workflow draft→test→eval | pour créer de nouveaux agents ulk |
-| `ralph-loop` | Boucle autonome itérative jusqu'à completion | cutkiller, task-runner mode=autonomous |
+| `ralph-loop` | Boucle autonome itérative jusqu'à completion | picsou (56), task-runner mode=autonomous |
 | `pr-review-toolkit` agents | `code-reviewer`, `code-simplifier`, `silent-failure-hunter`, etc. | invocables directement comme sous-agents |
 
 ---

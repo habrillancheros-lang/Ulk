@@ -10,7 +10,7 @@
 	"scripts": {
 		"start": "node src/cli.js",
 		"lint": "biome check .",
-		"test": "node --test tests/",
+		"test": "node --test tests/*.test.js",
 		"dashboard": "node src/cli.js dashboard",
 		"json": "node src/cli.js json",
 		"summary": "node src/cli.js summary"

@@ -111,7 +111,7 @@ consommation avant de lâcher l'outil sur un gros morceau.
 Cadrage côté ulk :
 - Réserver aux chantiers que les subagents/Agent Teams ne couvrent pas (volume,
   besoin de vérification adversariale, > fenêtre de contexte).
-- Surveiller le coût via **picsou (56)** / **picsou (26)** après un run lourd.
+- Surveiller le coût via **picsou (56)** après un run lourd.
 - Pour un audit ponctuel scoré sans l'artillerie, **sargeras (45)** ou
   **ed209 (52)** restent moins coûteux.
 

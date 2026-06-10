@@ -16,7 +16,9 @@ const { exportDashboardJSON } = await import(
 	resolve(__dirname, "../src/exporter.js")
 );
 
-const PROJECT_ROOT = resolve(__dirname, "../../../..");
+// Deterministic fixture root (docs/todo.md + docs/spec.md) — découplé du repo live,
+// dont le doc-mode faru n'a pas de docs/todo.md → collectProjectData renverrait 0 projet.
+const PROJECT_ROOT = resolve(__dirname, "fixtures");
 
 describe("exportDashboardJSON", () => {
 	const data = collectProjectData(PROJECT_ROOT);

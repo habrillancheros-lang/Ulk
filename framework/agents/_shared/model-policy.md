@@ -33,8 +33,8 @@ effort: xhigh   # opus — orchestration, audit, raisonnement complexe (surcharg
 
 | `effort` | Agents | Justification |
 |----------|--------|---------------|
-| `low` | godspeed (00), gandalf (34), tools-checker (43) | Haiku, scripts déterministes, output structuré — pas de raisonnement |
-| `xhigh` | Tous les agents `model: opus` (20 agents) | Surcharge au-dessus du défaut Opus 4.8 (`high`) — garantit le raisonnement maximal indépendamment de la session |
+| `low` | godspeed (00), gandalf (34) | Haiku, scripts déterministes, output structuré — pas de raisonnement |
+| `xhigh` | Tous les agents `model: opus` (22 agents) | Surcharge au-dessus du défaut Opus 4.8 (`high`) — garantit le raisonnement maximal indépendamment de la session |
 | *(absent)* | Tous les agents `model: sonnet` | Défaut `high` suffisant — pas de besoin de surcharger |
 
 ### Règles de gouvernance `effort:`
@@ -56,7 +56,7 @@ Réserver opus aux agents qui nécessitent réellement un raisonnement long ou c
 | Orchestration multi-agents (>3 sous-agents) | bruce, blackemperor, lovecraft |
 | Analyse exhaustive multi-fichiers | strange, sargeras, ed209 |
 | Génération de specs/architectures complètes | tony, happy |
-| Raisonnement socratique / argumentation | rodin |
+| Raisonnement socratique / argumentation | benjamin |
 | Débogage multi-fichiers profond | robocop |
 | Reverse-engineering complet (design system, code) | agamotto |
 | Orchestration native mobile (App Store / Play Store) | isaac, andreide |
@@ -67,9 +67,9 @@ Tâches structurées, focalisées, répétables — défaut pour la plupart des 
 
 | Type de tâche | Agents |
 |---------------|--------|
-| Checkpoint, commit, sync | 2b3, shuri, friday |
-| Audits spécialisés (a11y, perf, SEO) | 06, 07, 32, vision |
-| Frontend (UI, QA, migration) | brique, ranma, frontend/* (sauf orchestrateur) |
+| Checkpoint, commit, sync | 2b3, shuri |
+| Audits spécialisés (a11y, code) | a11y-auditor (06), vision (05) |
+| Frontend (UI, QA, migration) | brique, frontend/* (sauf orchestrateur) |
 | Déploiement automatisé | deploy/*, test/* |
 | Analyse de stack | analyze/* (sauf benjamin) |
 | Communication / sync externe | brigitte, bifrost, jean-claude |
@@ -84,7 +84,6 @@ Réserver haiku aux agents qui exécutent des scripts déterministes et retourne
 |---------------|--------|
 | Diagnostic projet read-only (output JSON) | godspeed |
 | Health check contexte (4 règles) | gandalf |
-| Vérification environnement (CLI registry) | tools-checker |
 
 **Critères haiku** :
 - Pas de raisonnement multi-étapes ; pas de décision architecturale.
@@ -96,7 +95,7 @@ Réserver haiku aux agents qui exécutent des scripts déterministes et retourne
 
 ## Attribution actuelle
 
-### Agents `model: opus` (20)
+### Agents `model: opus` (22)
 
 | Agent | Fichier | Justification |
 |-------|---------|---------------|
@@ -107,31 +106,32 @@ Réserver haiku aux agents qui exécutent des scripts déterministes et retourne
 | bruce | `orchestrators/25-bruce.md` | Point d'entrée principal, routage multi-agents |
 | isaac | `mobile/27-isaac.md` | Orchestrateur Apple, multi-plateforme, App Store |
 | sargeras | `audit/45-sargeras.md` | Audit omniscient, 10 axes, métriques quantitatives |
-| rodin | `session/46-rodin.md` | Interlocuteur socratique, raisonnement profond |
-| lovecraft | `orchestrators/47-lovecraft.md` | Super-agent docs, orchestration vault + mémoire |
+| lovecraft | `orchestrators/47-lovecraft.md` | Super-agent docs, orchestration vault + mémoire (écrit directement) |
 | andreide | `mobile/48-andreide.md` | Orchestrateur Android, Flutter/Kotlin, Google Play |
 | happy | `mobile/49-happy.md` | Architecte API exhaustif, OpenAPI 3.1 |
 | tony | `orchestrators/50-tony.md` | Ingénieur en chef, brief → stack + archi |
+| benjamin | `analyze/64-benjamin.md` | Devil's advocate / DD lens, raisonnement contre-courant structuré (absorbe ex-rodin) |
 | ed209 | `audit/52-ed209.md` | Audit sécurité, 10 axes, taint analysis, CWE/OWASP |
-| picsou | `audit/56-picsou.md` | Cost killer + killswitch destructif (Vercel/GitHub/Neon) |
+| picsou | `audit/56-picsou.md` | Cost killer + killswitch destructif (Vercel/GitHub/Neon) — fusion ex-killbill |
 | stark | `frontend/58-stark.md` | Designer en chef, design system from-scratch via Hue |
 | agathe | `audit/60-agathe.md` | DA en chef, mode `orchestrate` route Stark/Agamotto/Brique/Visual-Auditor |
 | obiwan | `orchestrators/61-obiwan.md` | Chief Product Officer (audit/advise/llm-integration/roadmap) |
 | frodo | `audit/62-frodo.md` | Audit générationnel 5 cohortes × 5 dimensions UX |
-| frontend-orchestrateur | `frontend/00-orchestrateur.md` | Orchestrateur frontend (route brique/qa/visual) |
-| benjamin | `analyze/64-benjamin.md` | Devil's advocate / DD lens, raisonnement contre-courant structuré |
+| harper | `audit/66-harper.md` | Adversarial review, N reviewers en compétition |
+| harvey | `audit/73-harvey.md` | Audit juridique / conformité, raisonnement multi-clauses |
+| thor | `orchestrators/74-thor.md` | Pipeline overnight autonome (brief → PR draft) |
+| loki | `orchestrators/75-loki.md` | Exploration overnight, génération de backlog scoré |
 
-### Agents `model: haiku` (3)
+### Agents `model: haiku` (2)
 
 | Agent | Fichier | Justification |
 |-------|---------|---------------|
 | godspeed | `session/00-godspeed.md` | Diagnostic projet read-only, output JSON structuré, **agent le plus invoqué du framework** |
 | gandalf | `session/34-gandalf.md` | Health check contexte 4 règles, sortie tableau |
-| tools-checker | `audit/43-tools-checker.md` | Vérif CLI registry, sortie ✅/❌ |
 
 ### Agents `model: sonnet` (tous les autres)
 
-Tous les agents non listés ci-dessus : session/ (sauf godspeed/gandalf/rodin/robocop), docs/ (sauf strange/agamotto), audit/ (sauf sargeras/ed209/agathe/tools-checker), frontend/* (sauf orchestrateur), analyze/* (sauf benjamin), deploy/*, test/*, vps/*, sync/, routines/.
+Tous les agents non listés ci-dessus : session/ (sauf godspeed/gandalf/robocop), docs/ (sauf strange/agamotto), audit/ (sauf sargeras/ed209/agathe), frontend/* (sauf orchestrateur), analyze/* (sauf benjamin), deploy/*, test/*, vps/*, sync/, routines/.
 
 ---
 
@@ -162,7 +162,9 @@ sunset_when: "<condition d'invalidation>"        # requis si compensatory — ex
 
 Règle : **tout agent `compensatory` DOIT déclarer une `sunset_when`** (sinon la dette entre non-tracée).
 
-### Distribution (106 entrées — 98 agents + 8 skills ulk)
+### Distribution (85 entrées — 77 agents + 8 skills ulk)
+
+> ⚠️ La ventilation 5-scores ci-dessous date de l'audit de durabilité 2026-06-05 (98 agents, **pré-archivage**). Le roster actuel est de **77 agents** (74 amplificateurs / 2 mixed / 1 compensateur, cf. `CLAUDE.md` § Durabilité). Rejouer le kata `2026-06-05-kata-agent-durability-audit` pour recalculer la ventilation fine.
 
 | Score | Catégorie | Nb | Verdict |
 |---|---|---|---|
@@ -183,11 +185,11 @@ Règle : **tout agent `compensatory` DOIT déclarer une `sunset_when`** (sinon l
 
 ### WATCH (−1) — compensateurs avec valeur résiduelle
 
-`context-audit` · `context-mode` · `handoff` · `xavier` · `obsidian-vault` · `tools-checker`
+`context-audit` · `context-mode` · `handoff` · `xavier`
 
 ### Amplificateurs forts (+2)
 
-**bruce · blackemperor · lovecraft · sargeras · ed209 · rodin · obiwan · benjamin · harper · harvey · astride · frodo · agathe · agamotto · brique · stark · happy · isaac · strange · amiral · loki · thor · 2b3**
+**bruce · blackemperor · lovecraft · sargeras · ed209 · obiwan · benjamin · harper · harvey · astride · frodo · agathe · agamotto · brique · stark · happy · isaac · strange · amiral · loki · thor · 2b3**
 
 ### Politique de sunset
 

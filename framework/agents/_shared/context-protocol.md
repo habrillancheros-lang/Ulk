@@ -11,9 +11,9 @@ Quand un orchestrateur (18, 19, 20, 25, 27) lance plusieurs agents en séquence,
 chaque agent re-scanne le projet depuis zéro :
 
 ```
-spec-writer  → scan projet (10K tokens)
-code-auditor → RE-scan projet (10K tokens)  ← GASPILLAGE
-perf-auditor → RE-scan projet (10K tokens)  ← GASPILLAGE
+shuri        → scan projet (10K tokens)
+vision       → RE-scan projet (10K tokens)  ← GASPILLAGE
+ed209        → RE-scan projet (10K tokens)  ← GASPILLAGE
 a11y-auditor → RE-scan projet (10K tokens)  ← GASPILLAGE
 ```
 
@@ -94,8 +94,8 @@ SÉQUENTIEL (dépendances) :
   spec-writer (01) → nécessaire pour le contexte initial
 
 PARALLÈLE (indépendants, même input) :
-  code-auditor (05)  ─┐
-  perf-auditor (07)   ├── Tous lisent spec.md + code source
+  vision (05)        ─┐
+  ed209 (52)          ├── Tous lisent spec.md + code source
   a11y-auditor (06)  ─┘
 
 SÉQUENTIEL (dépend des résultats) :

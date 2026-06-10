@@ -349,7 +349,7 @@ Plans : Pro (activer dans `/config`) · Max/Team/Enterprise (d'office).
 
 > ⚠️ Anthropic prévient : **nettement plus de tokens** qu'une session classique.
 > Démarrer sur une tâche bien cadrée avant un gros morceau. Surveiller via
-> picsou (56) / picsou (26).
+> picsou (56).
 
 ---
 

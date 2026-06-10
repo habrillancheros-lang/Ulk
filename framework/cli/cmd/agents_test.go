@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 	"time"
+
+	"github.com/izo/ulk/internal/registry"
 )
 
 func TestDeclaredAgentCount(t *testing.T) {
@@ -40,6 +42,32 @@ func TestDeclaredAgentCount(t *testing.T) {
 func TestDeclaredAgentCountMissingFile(t *testing.T) {
 	if _, found := declaredAgentCount(filepath.Join(t.TempDir(), "nope.md")); found {
 		t.Errorf("found = true, want false for missing file")
+	}
+}
+
+// TestReconcileTargetsMatchRegistry ancre le check anti-drift dans le gate de test :
+// chaque doc déclarant un nombre d'agents (CLAUDE.md, README, AGENTS/GEMINI…) doit
+// correspondre au registre. registry.json est la source unique ; toute dérive échoue ici.
+// Régénérer / corriger via : ulk agents stats (réconciliation).
+func TestReconcileTargetsMatchRegistry(t *testing.T) {
+	root, err := filepath.Abs(filepath.Join("..", "..", ".."))
+	if err != nil {
+		t.Fatalf("resolve repo root: %v", err)
+	}
+	reg, err := registry.LoadAgentRegistry(filepath.Join(root, "framework", "agents", "registry.json"))
+	if err != nil {
+		t.Fatalf("load registry: %v", err)
+	}
+	total := reg.Stats().Total
+	for _, rel := range reconcileTargets {
+		n, found := declaredAgentCount(filepath.Join(root, rel))
+		if !found {
+			t.Errorf("%s: aucun nombre d'agents déclaré (attendu %d)", rel, total)
+			continue
+		}
+		if n != total {
+			t.Errorf("%s: déclare %d agents, le registre en a %d — corriger via `ulk agents stats`", rel, n, total)
+		}
 	}
 }
 

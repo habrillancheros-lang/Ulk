@@ -29,12 +29,12 @@ npx skills add anthropics/skills --skill <slug> -a claude-code -g -y
 | `pptx` | Création/édition de présentations PowerPoint | Source-available | obiwan (61), shuri (01) — *complémentaire à `kami` (slides parcheminées)* |
 | `xlsx` | Manipulation de classeurs Excel (formules, mise en forme, data) | Source-available | picsou (56), obiwan (61) |
 | `algorithmic-art` | Art génératif / algorithmique (p5.js, canvas) | Apache-2.0 | stark (58), logo-generator |
-| `brand-guidelines` | Application d'une charte de marque aux livrables | Apache-2.0 | agathe (60), stark (58), marketing-maestro (36) |
+| `brand-guidelines` | Application d'une charte de marque aux livrables | Apache-2.0 | agathe (60), stark (58) |
 | `canvas-design` | Design visuel sur canvas (posters, social, compositions) | Apache-2.0 | stark (58), brigitte (24) |
 | `claude-api` | Référence API Claude / SDK Anthropic | Apache-2.0 | happy (49), tony (50) — *doublon partiel avec la skill native `/claude-api` : préférer la native si présente* |
 | `doc-coauthoring` | Co-rédaction de documents longs (structure, itération) | Apache-2.0 | shuri (01), strange (16) |
 | `frontend-design` | Design frontend / web (HTML+CSS, esthétique) | Apache-2.0 | brique (01-frontend), stark (58), agathe (60) — *coexiste avec `hallmark` (anti-slop) en tête* |
-| `internal-comms` | Communications internes (annonces, updates) | Apache-2.0 | brigitte (24), marketing-maestro (36) |
+| `internal-comms` | Communications internes (annonces, updates) | Apache-2.0 | brigitte (24) |
 | `mcp-builder` | Génération de serveurs MCP | Apache-2.0 | tony (50), happy (49) |
 | `skill-creator` | Création de nouvelles skills (scaffold SKILL.md) | Apache-2.0 | lovecraft (47), tout auteur de skill ulk |
 | `slack-gif-creator` | Génération de GIFs pour Slack | Apache-2.0 | brigitte (24) — niche |

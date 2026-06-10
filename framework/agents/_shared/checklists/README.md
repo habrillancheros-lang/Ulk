@@ -17,7 +17,7 @@ Checklists tactiques importées depuis [addyosmani/agent-skills](https://github.
 | Fichier | Source upstream | Cible(s) ulk |
 |---|---|---|
 | `accessibility-checklist.md` | `references/accessibility-checklist.md` | `06-a11y-auditor.md`, `15-frontend/02-frontend-qa.md` |
-| `performance-checklist.md` | `references/performance-checklist.md` | `07-perf-auditor.md`, `45-sargeras.md` |
+| `performance-checklist.md` | `references/performance-checklist.md` | `45-sargeras.md`, `05-vision.md` |
 | `security-checklist.md` | `references/security-checklist.md` | `45-sargeras.md`, `_shared/auditor-base.md` |
 | `testing-patterns.md` | `references/testing-patterns.md` | `12-test/unit.md`, `12-test/e2e.md`, `04-task-runner.md` |
 

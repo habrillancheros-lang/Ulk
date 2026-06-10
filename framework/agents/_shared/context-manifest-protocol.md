@@ -132,8 +132,8 @@ r.agents
 
 ### Phase 2 — Propagation (PR ultérieures)
 
-- Tous les orchestrateurs (bruce, blackemperor, lovecraft, project-decomposer, obiwan, tony)
-- Tous les agents avec MCPs déclarés (brigitte, bifrost, friday)
+- Tous les orchestrateurs (bruce, blackemperor, lovecraft, obiwan, tony)
+- Tous les agents avec MCPs déclarés (brigitte, bifrost)
 - Tous les agents `audit/` (10 agents)
 
 ### Phase 3 — Enforcement

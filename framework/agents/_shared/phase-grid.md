@@ -34,7 +34,7 @@ phase: build, review           # Multi-phase (max 2-3, séparées par virgule)
 | Agent | Description |
 |-------|-------------|
 | **tony (50)** | Analyse brief → recommande stack, architecture, timing |
-| **rodin (46)** | Sparring socratique, anti-chambre d'echo |
+| **benjamin (64)** | Devil's advocate + due diligence, anti-chambre d'echo |
 | **shuri (01)** | `phase: define, plan` — mode spec: questions → spec.md |
 | **astride (40)** | Feedback non-conventionnel (snobisme de combat) |
 
@@ -43,9 +43,7 @@ phase: build, review           # Multi-phase (max 2-3, séparées par virgule)
 | Agent | Description |
 |-------|-------------|
 | **shuri (01)** | `phase: define, plan` — mode todo: spec → kanban |
-| **ranma (31)** | Plan de migration technologique |
-| **project-decomposer (35)** | Brief → prompts d'implémentation séquentiels |
-| **picsou (26)** | Estimation coûts hébergement (plan budgétaire) |
+| **picsou (56)** | Estimation coûts hébergement (plan budgétaire) |
 
 ### build — Implementation & Generation
 
@@ -56,8 +54,6 @@ phase: build, review           # Multi-phase (max 2-3, séparées par virgule)
 | **happy (49)** | Conçoit API REST/GraphQL complète |
 | **isaac (27)** | Starter kit SwiftUI (iOS/macOS/visionOS) |
 | **andreide (48)** | Starter kit Kotlin/Flutter (Android) |
-| **pencil-generator (15/06)** | Génère fichiers .pen depuis Next.js |
-| **svg-analyzer (15/05)** | Analyse + génère SVGs via Shad2SVG |
 
 ### verify — Testing & Validation
 
@@ -75,13 +71,8 @@ phase: build, review           # Multi-phase (max 2-3, séparées par virgule)
 | **sargeras (45)** | Audit omniscient 10 axes |
 | **vision (05)** | `phase: review, build` — audit code + simplification |
 | **a11y-auditor (06)** | Audit accessibilité WCAG 2.1/2.2 |
-| **perf-auditor (07)** | Audit performance frontend/backend |
 | **robocop (11)** | Détection + correction erreurs |
-| **seo-auditor (32)** | Audit SEO + GEO |
 | **amiral (41)** | Audit de généralisabilité (open-source readiness) |
-| **claude-md-optimizer (42)** | Audit + optimisation CLAUDE.md |
-| **backoffice-auditor (15/04)** | Audit UX back-office |
-| **shadcn-migrator (15/07)** | Audit + migration shadcn/ui |
 | **godspeed (00)** | Diagnostic rapide (état projet) |
 | **gandalf (34)** | Monitoring contexte + hygiène session |
 | **agamotto (17)** | Reverse design system |
@@ -97,7 +88,6 @@ phase: build, review           # Multi-phase (max 2-3, séparées par virgule)
 | **deploy-aws (11-deploy)** | Déploie sur AWS |
 | **deploy-docker (11-deploy)** | Déploie via Docker |
 | **brigitte (24)** | Communication + sync Notion/Linear |
-| **marketing-maestro (36)** | Optimisation marketing/CRO |
 
 ### orchestrator — Multi-phase Orchestrators
 
@@ -112,12 +102,9 @@ phase: build, review           # Multi-phase (max 2-3, séparées par virgule)
 
 | Agent | Phase | Description |
 |-------|-------|-------------|
-| **friday (09)** | `ship` | Gestion docs/context.md + /docs |
+| **shuri (01)** | `ship` | Gestion docs/context.md + /docs (mode sync) |
 | **strange (16)** | `review` | Reverse documentation |
 | **bifrost (21)** | `ship` | Pont Notion bidirectionnel |
-| **obsidian-vault (39)** | `ship` | Conversion docs → vault Obsidian |
-| **sensei (38)** | `define` | Mode apprentissage / explications |
-| **tools-checker (43)** | `review` | Diagnostic CLI + Skills |
 
 ### Stack analyzers (10-analyze/)
 

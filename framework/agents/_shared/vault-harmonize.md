@@ -20,7 +20,7 @@ Phase 4 : Confirmation utilisateur (ou --auto)
    ▼
 Phase 5 : Backup → docs/_archive-YYYY-MM-DD-HHMM/
    ▼
-Phase 6 : Exécution (délégation à friday/shuri/strange/obsidian-vault)
+Phase 6 : Exécution (délégation à shuri/strange ; lovecraft écrit le vault directement)
    ▼
 Phase 7 : Validation + diff before/after
    ▼
@@ -104,10 +104,10 @@ Documents essentiels :
 | État | Délégation principale |
 |------|-----------------------|
 | **EMPTY** | shuri (01) mode=full + strange (16) si code présent |
-| **PARTIAL** | shuri (01) modes individuels + friday (09) |
-| **DRIFTED** | friday (09) + actions internes |
-| **HEALTHY** | obsidian-vault (39) |
-| **OBSIDIAN_READY** | obsidian-vault (39) mode=update |
+| **PARTIAL** | shuri (01) modes individuels |
+| **DRIFTED** | shuri (01) mode=sync + actions internes |
+| **HEALTHY** | lovecraft (47) |
+| **OBSIDIAN_READY** | lovecraft (47) |
 
 ### Verbes d'action atomiques
 
@@ -115,12 +115,12 @@ Documents essentiels :
 |-------|-------------|------------|
 | `move` | Déplacer vers le bon dossier | (interne) |
 | `rename` | Renommer (kebab-case + date) | (interne) |
-| `add-frontmatter` | Ajouter le frontmatter manquant | friday (09) |
-| `fix-frontmatter` | Compléter les champs manquants | friday (09) |
+| `add-frontmatter` | Ajouter le frontmatter manquant | shuri (01) |
+| `fix-frontmatter` | Compléter les champs manquants | shuri (01) |
 | `merge` | Fusionner deux fichiers similaires | (interne, avec confirmation) |
 | `fix-links` | Réparer les liens cassés | (interne) |
-| `generate` | Créer un essentiel manquant | shuri / strange / friday |
-| `obsidianize` | Ajouter .obsidian/ + MOC + wikilinks | obsidian-vault (39) |
+| `generate` | Créer un essentiel manquant | shuri / strange |
+| `obsidianize` | Ajouter .obsidian/ + MOC + wikilinks | lovecraft (47) |
 | `archive` | Déplacer un fichier obsolète | (interne) |
 
 ### Affichage du plan
@@ -131,11 +131,11 @@ Total : 23 actions sur 18 fichiers
 
 │ #  │ Action          │ Source                    │ Destination                │ Délégation    │
 │  1 │ rename          │ docs/Audit Code.md        │ docs/03-audits/audit-...   │ (interne)     │
-│  2 │ add-frontmatter │ docs/guide-setup.md       │ (in-place)                 │ friday (09)   │
+│  2 │ add-frontmatter │ docs/guide-setup.md       │ (in-place)                 │ shuri (01)    │
 │  3 │ generate        │ (absent)                  │ docs/todo.md               │ shuri (01)    │
 │  4 │ fix-links       │ docs/01-specs/spec.md     │ 4 liens cassés             │ (interne)     │
 │  5 │ merge           │ docs/old-readme.md        │ README.md (avec confirm)   │ (interne)     │
-│  6 │ obsidianize     │ (toute la doc)            │ docs/.obsidian/ + _HOME.md │ obsidian-vault│
+│  6 │ obsidianize     │ (toute la doc)            │ docs/.obsidian/ + _HOME.md │ lovecraft (47)│
 
 Score projeté après migration : 89/100 (était 42/100, +47)
 ```
@@ -205,7 +205,7 @@ Toujours dans `docs/` pour rester versionnable par git si l'utilisateur commit.
 
 ### Actions déléguées
 
-**`add-frontmatter` / `fix-frontmatter`** → déléguer friday (09) avec liste précise des fichiers.
+**`add-frontmatter` / `fix-frontmatter`** → déléguer shuri (01) mode=sync avec liste précise des fichiers.
 
 **`generate`** — selon le type cible :
 
@@ -213,13 +213,13 @@ Toujours dans `docs/` pour rester versionnable par git si l'utilisateur commit.
 |---|---|---|
 | `docs/spec.md` | shuri (01) | mode=spec |
 | `docs/todo.md` | shuri (01) | mode=todo |
-| `docs/context.md` | friday (09) | mode=context |
+| `docs/context.md` | shuri (01) | mode=sync |
 | `docs/README.md` | shuri (01) | mode=sync |
-| `docs/meta/index.md` | friday (09) | mode=index |
-| `docs/_HOME.md` | obsidian-vault (39) | mode=moc |
+| `docs/meta/index.md` | shuri (01) | mode=sync |
+| `docs/_HOME.md` | lovecraft (47) | mode=moc |
 | `docs/01-cahier-des-charges-*.md` | strange (16) | mode=full |
 
-**`obsidianize`** → obsidian-vault (39) mode=full ou update.
+**`obsidianize`** → lovecraft (47) mode=full ou update.
 
 ### Mise à jour des références après rename/move
 
@@ -276,7 +276,7 @@ Prochaines étapes :
 
 1. **Backup avant tout** — toujours créer `docs/_archive-YYYY-MM-DD-HHMM/` avant d'appliquer
 2. **Pas de rollback auto** — continuer en cas d'échec ; le backup est la safety net
-3. **Délégation max** — friday/shuri/strange/obsidian-vault font le travail spécialisé
+3. **Délégation max** — shuri/strange font le travail spécialisé ; lovecraft (47) gère l'obsidianisation et le vault
 4. **`merge` jamais en auto** — confirmer ou archiver à la place
 5. **Préserve l'historique git** — `git mv` plutôt que `mv`
 6. **Mise à jour des références** — grep les autres fichiers après rename/move

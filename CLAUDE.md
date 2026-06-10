@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **framework/schemas/** — JSON Schemas shared between JS/TS packages (todo, spec, project, dashboard, recettage)
 - **site/** — Documentation (GitHub Pages, Astro)
 - **framework/cheatheet/** — Doc generator (Node.js, no dependencies)
-- **install.sh** — Wrapper 15 lignes → `ulk install` (Go CLI, `framework/cli/`)
+- **install.sh** — Wrapper 21 lignes → `ulk install` (Go CLI, `framework/cli/`)
 - **framework/cli/** — CLI Go : installateur, modules typés, bundles CLI, `ulk install-deps`, `ulk check --impact`, `ulk dashboard` (TUI Bubble Tea + export HTML)
 
 ## Essential Commands
@@ -138,7 +138,7 @@ Référence : `_shared/plugins-protocol.md`. Clés : `/feature-dev` · `/simplif
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Pivot agents (prochain #: **76**) — catalogue complet : `framework/agents/registry.json` + `registry.md` :
+Pivot agents (prochain #: **77**) — catalogue complet : `framework/agents/registry.json` + `registry.md` :
 
 | # | Agent | Rôle |
 |---|-------|------|

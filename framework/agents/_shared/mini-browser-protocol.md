@@ -205,7 +205,7 @@ State global dans `~/.mb-recorder.json` (PID, chemin, fps, scale, startedAt). Un
 - **SEO** : title, meta description, canonical, h1, viewport, og:title/description/image
 - **browser issues** : mixed content, CSP, cookies, deprecations (groupés par code)
 
-Mode texte (humain) ou `--json` (structuré). Recouvre partiellement seo-auditor (32), visual-auditor (03), agathe (60) — utile pour un premier passage rapide avant les audits agent spécialisés.
+Mode texte (humain) ou `--json` (structuré). Recouvre partiellement visual-auditor (03), agathe (60) — utile pour un premier passage rapide avant les audits agent spécialisés.
 
 ## Overlays (cookie banners / modals)
 
@@ -245,7 +245,7 @@ Tout agent qui :
 4. **capture un screenshot dans une session déjà ouverte** **doit** utiliser `mb shot` (pas `shot-scraper`).
 5. **doit déclarer dans son frontmatter** : `extends: _shared/mini-browser-protocol.md` + ajouter `Bash` aux tools.
 
-Agents concernés (hint d'invocation) : visual-auditor (03), frontend-qa (02), seo-auditor (32), agamotto (17), frodo (62), brique, vision (05), agents qui auditent ou démonstent une UI.
+Agents concernés (hint d'invocation) : visual-auditor (03), frontend-qa (02), agamotto (17), frodo (62), brique, vision (05), agents qui auditent ou démonstent une UI.
 
 ## Liens
 

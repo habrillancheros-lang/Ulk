@@ -124,12 +124,12 @@ context: fork                 # (CC 2.1.0+, opt-in) — exécute la skill dans u
 
 | Phase | Emoji | Agents typiques |
 |-------|-------|-----------------|
-| `define` | 💡 | tony, rodin, sensei, astride |
-| `plan` | 📋 | shuri (mode=todo), ranma, project-decomposer, picsou |
+| `define` | 💡 | tony, benjamin, astride |
+| `plan` | 📋 | shuri (mode=todo), picsou |
 | `build` | 🔨 | task-runner, brique, happy, isaac, andreide |
 | `verify` | ✅ | test-unit, test-e2e, visual-auditor |
-| `review` | 🔍 | sargeras, vision, godspeed, a11y/perf/seo-auditor, robocop |
-| `ship` | 🚀 | 2b3, deploy-*, brigitte, friday |
+| `review` | 🔍 | sargeras, vision, godspeed, robocop |
+| `ship` | 🚀 | 2b3, deploy-*, brigitte, shuri |
 | `orchestrator` | 🎭 | bruce, blackemperor, lovecraft, frontend-orchestrateur |
 
 Multi-phase : `phase: define, plan` (max 3, première = primaire).

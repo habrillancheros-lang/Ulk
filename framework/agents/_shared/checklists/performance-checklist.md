@@ -9,7 +9,7 @@ Modifications: none. Future ulk additions will be annotated inline with [ulk].
 
 # Performance Checklist
 
-Quick reference checklist for web application performance. Use alongside ulk agents `07-perf-auditor` and `45-sargeras`. *(Upstream note: "use alongside the `performance-optimization` skill" — Addy's original skill name.)*
+Quick reference checklist for web application performance. Use alongside ulk agents `05-vision` and `45-sargeras`. *(Upstream note: "use alongside the `performance-optimization` skill" — Addy's original skill name.)*
 
 ## Table of Contents
 

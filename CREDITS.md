@@ -157,7 +157,7 @@ Fetched on demand via `ulk skills update`, declared in
 - **[pm-skills](https://github.com/phuryn/pm-skills)** — Pawel Huryn · MIT
   - PM skills marketplace (68 skills / 9 plugins, Teresa Torres / Marty Cagan / Alberto Savoia canon). obiwan (61) references two plugins opt-in via Claude Code marketplace — pm-product-discovery (OST, assumption testing) and pm-data-analytics (A/B test, cohort) — not vendored; the other 7 plugins overlap obiwan / marketing-maestro (36) / frodo (62) / shuri (01). Bruce (25) routes product-discovery/analytics intents to obiwan.
 - **See, Act, Correct** — Olivier Wulveryck · article
-  - Amplifier-vs-compensatory durability framework for AI agents. Wired into _shared/model-policy.md § Durabilité (durability/sunset_when frontmatter on all 98 agents) and the recurring durability audit kata — classifies each agent on whether it gains or loses value as the underlying model improves.
+  - Amplifier-vs-compensatory durability framework for AI agents. Wired into _shared/model-policy.md § Durabilité (durability/sunset_when frontmatter on all 77 agents) and the recurring durability audit kata — classifies each agent on whether it gains or loses value as the underlying model improves.
 - **Sleep-time Compute** — UC Berkeley · academic paper
   - Conceptual inspiration for the Auto Dream background consolidation pipeline.
 - **[Top skills & plugins Claude Code 2026 (v3)](https://www.camilleroux.com/top-skills-plugins-claude-code-2026-v3/)** — Camille Roux · article
@@ -392,6 +392,9 @@ If you are an upstream author and believe this file under-credits your work, or 
 ---
 
 ## Appendix — credits by version
+
+### v6.0.2 — 2026-05-27
+- CREDITS.md auto-généré (generate-credits.cjs) + page /credits du site data-driven (site/src/data/credits.json).
 
 ### v6.0.1 — 2026-05-25
 - C1 — Troncature UTF-8 rune-safe (framework/cli/cmd/export.go) — buildAgentsMD tronquait les descriptions/invocations au byte, produisant U+FFFD sur les chaînes accentuées (ex: frodo — « audit générationnel »). Remplacé par []rune(s)[:n] sur les deux troncatures (descriptions > 90 chars, invocations > 40 chars). Ajout de 3 tests unitaires vérifiant utf8.ValidString sur des strings accentuées.

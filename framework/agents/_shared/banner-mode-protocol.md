@@ -11,7 +11,7 @@ Basculer en Banner Mode dès que **l'un** des signaux suivants apparaît :
 
 | Signal | Source | Seuil |
 |--------|--------|-------|
-| 🚨 Audit avec finding **critique** | sargeras / ed209 / vision / cutkiller / picsou | severity = critical |
+| 🚨 Audit avec finding **critique** | sargeras / ed209 / vision / picsou | severity = critical |
 | Phase **bloquée** depuis > 2 relances | Orchestrateur lui-même | 2 retours d'agent insuffisants |
 | **Scope creep** détecté | Orchestrateur vs spec.md | nouvelle feature non listée P0/P1 |
 | **Contexte > 80%** | Gandalf zone red | warning persistant |

@@ -500,9 +500,10 @@ var All = []Installable{
 				Unlocks: "Remplace WebFetch pour tout agent qui lit, cite ou indexe une page web.",
 				Without: "La lecture web passe par WebFetch, de qualité moindre et plus coûteux en tokens.",
 			}},
-		dep:     "curl",
-		runCmd:  []string{"sh", "-c", "if command -v curl.md >/dev/null 2>&1; then echo \"curl.md déjà présent : $(curl.md --version 2>/dev/null || echo installed)\"; exit 0; fi; curl -fsSL https://curl.md/install.sh | bash"},
-		message: "curl requis (préinstallé sur macOS/Linux). Alternatives : npm install -g curl.md · bun add -g curl.md. Service gratuit sans API key — voir _shared/curl-md-protocol.md.",
+		dep:     "npm",
+		// Install via npm (intégrité du registre) plutôt que `curl … | bash` sans checksum (CWE-494).
+		runCmd:  []string{"sh", "-c", "if command -v curl.md >/dev/null 2>&1; then echo \"curl.md déjà présent : $(curl.md --version 2>/dev/null || echo installed)\"; exit 0; fi; npm install -g curl.md"},
+		message: "npm requis (installé avec Node). Alternative : bun add -g curl.md. Service gratuit sans API key — voir _shared/curl-md-protocol.md.",
 	},
 	&ExternalModule{
 		base: base{key: "shot-scraper", flag: "--with-shot-scraper", label: "shot-scraper", description: "captures web headless (screenshots, JS, accessibilité) — remplace mcp__chrome-devtools__* (required)", enabledByDefault: true, category: "tools",

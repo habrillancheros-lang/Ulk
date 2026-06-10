@@ -1,7 +1,7 @@
 # Pencil Spec — Format `.pen`
 
 > Ce fichier contient la spécification du format `.pen` pour l'outil Pencil (prototypage UI).
-> Utilisé par pencil-generator (frontend/06) et agamotto (17).
+> Utilisé par agamotto (17).
 
 ---
 

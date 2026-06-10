@@ -73,12 +73,10 @@ export const AGENT_SPHERE: Record<string, SphereSlug> = {
   'orchestrators/74-thor':               'souverains',
   'orchestrators/75-loki':               'souverains',
   'orchestrators/47-lovecraft':          'souverains',
-  'orchestrators/35-project-decomposer': 'souverains',
 
   /* ── Les Oracles ── */
   'orchestrators/61-obiwan':    'oracles',
   'orchestrators/50-tony':      'oracles',
-  'session/46-rodin':           'oracles',
   'analyze/64-benjamin':        'oracles',
   'audit/40-astride':           'oracles',
 
@@ -87,11 +85,8 @@ export const AGENT_SPHERE: Record<string, SphereSlug> = {
   'mobile/48-andreide':              'forgerons',
   'mobile/49-happy':              'forgerons',
   'docs/71-georges':              'forgerons',
-  'frontend/31-ranma':            'forgerons',
   'frontend/58-stark':            'forgerons',
   'frontend/01-brique':           'forgerons',
-  'frontend/05-svg-analyzer':     'forgerons',
-  'frontend/06-pencil-generator': 'forgerons',
 
   /* ── Les Juges ── */
   'audit/45-sargeras':              'juges',
@@ -100,29 +95,20 @@ export const AGENT_SPHERE: Record<string, SphereSlug> = {
   'audit/66-harper':                'juges',
   'audit/73-harvey':                'juges',
   'audit/06-a11y-auditor':          'juges',
-  'audit/07-perf-auditor':          'juges',
-  'audit/32-seo-auditor':           'juges',
   'audit/62-frodo':                 'juges',
   'audit/60-agathe':                'juges',
   'audit/67-minitel':               'juges',
   'audit/41-amiral':                'juges',
   'audit/59-alex':                  'juges',
-  'audit/42-claude-md-optimizer':   'juges',
   'audit/72-hardcode':              'juges',
   'audit/69-feedback-loop':         'juges',
-  'audit/70-skills-radar':          'juges',
   'frontend/02-frontend-qa':        'juges',
   'frontend/03-visual-auditor':     'juges',
-  'frontend/04-backoffice-auditor': 'juges',
-  'frontend/07-shadcn-migrator':    'juges',
 
   /* ── Les Scribes ── */
   'docs/01-shuri':              'scribes',
   'docs/16-strange':            'scribes',
-  'docs/09-friday':             'scribes',
   'docs/17-agamotto':           'scribes',
-  'docs/39-obsidian-vault':     'scribes',
-  'docs/36-marketing-maestro':  'scribes',
   'session/68-doc-reset':       'scribes',
 
   /* ── Les Gardiens ── */
@@ -133,17 +119,13 @@ export const AGENT_SPHERE: Record<string, SphereSlug> = {
   'session/11-robocop':     'gardiens',
   'session/65-verify':      'gardiens',
   'routines/54-ci-guard':   'gardiens',
-  'session/55-context-audit': 'gardiens',
-  'audit/43-tools-checker': 'gardiens',
-  'audit/63-code-graph':    'gardiens',
   'session/04-task-runner': 'gardiens',
-  'session/38-sensei':      'gardiens',
 
   /* ── Les Messagers ── */
   'sync/21-bifrost':      'messagers',
   'sync/24-brigitte':     'messagers',
   'routines/53-routine':  'messagers',
-  'session/63-jean-claude': 'messagers',
+  'session/76-jean-claude': 'messagers',
 
   /* ── Les Intendants ── */
   'vps/00-orchestrateur':    'intendants',
@@ -165,12 +147,7 @@ export const AGENT_SPHERE: Record<string, SphereSlug> = {
   'vps/16-installateur':     'intendants',
 
   /* ── Les Économes ── */
-  'audit/26-picsou':    'economes',
-  'audit/56-killbill':  'economes',
-  'audit/51-cutkiller': 'economes',
-
-  /* ── Orchestrateurs frontend ── */
-  'frontend/00-orchestrateur': 'forgerons',
+  'audit/56-picsou':  'economes',
 };
 
 /** Ordre canonique des 9 sphères — source de vérité unique. */

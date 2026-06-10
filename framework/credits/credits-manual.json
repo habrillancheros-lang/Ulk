@@ -126,7 +126,7 @@
       "author": "Olivier Wulveryck",
       "url": null,
       "license": "article",
-      "context": "Amplifier-vs-compensatory durability framework for AI agents. Wired into _shared/model-policy.md § Durabilité (durability/sunset_when frontmatter on all 98 agents) and the recurring durability audit kata — classifies each agent on whether it gains or loses value as the underlying model improves."
+      "context": "Amplifier-vs-compensatory durability framework for AI agents. Wired into _shared/model-policy.md § Durabilité (durability/sunset_when frontmatter on all 77 agents) and the recurring durability audit kata — classifies each agent on whether it gains or loses value as the underlying model improves."
     }
   ],
   "site": [

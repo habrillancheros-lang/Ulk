@@ -10,11 +10,11 @@
 Plusieurs agents modifient les mêmes fichiers (docs/spec.md, docs/todo.md) :
 
 ```
-code-auditor  → ajoute section "Audit de code" dans docs/spec.md
-perf-auditor  → ajoute section "Performance" dans docs/spec.md
+vision        → ajoute section "Audit de code" dans docs/spec.md
+ed209         → ajoute section "Sécurité" dans docs/spec.md
 a11y-auditor  → ajoute section "Accessibilité" dans docs/spec.md
 task-runner   → modifie statuts dans docs/todo.md
-todo-generator → réécrit docs/todo.md entier
+shuri         → réécrit docs/todo.md entier
 ```
 
 **Risques :**
@@ -44,12 +44,11 @@ todo-generator → réécrit docs/todo.md entier
 
 | Agent | Section docs/spec.md | Emoji |
 |-------|----------------|-------|
-| spec-writer (01) | Tout le document initial | — |
-| code-auditor (05) | `## 📊 Audit de code` | 📊 |
+| shuri (01) | Tout le document initial | — |
+| vision (05) | `## 📊 Audit de code` | 📊 |
 | a11y-auditor (06) | `## ♿ Accessibilité` | ♿ |
-| perf-auditor (07) | `## ⚡ Performance` | ⚡ |
 | isaac (27) | `## 📱 API Mobile` | 📱 |
-| picsou (26) | `## 💰 Estimation des coûts` | 💰 |
+| picsou (56) | `## 💰 Estimation des coûts` | 💰 |
 
 ### Détection de section existante
 
@@ -200,8 +199,8 @@ AUTORISÉ : Chaque agent écrit dans son propre fichier de rapport
 
 ```
 Phase parallèle :
-  code-auditor  → écrit docs/audits/audit-code-YYYYMMDD.md (son fichier)
-  perf-auditor  → écrit docs/audits/audit-perf-YYYYMMDD.md (son fichier)
+  vision        → écrit docs/audits/audit-code-YYYYMMDD.md (son fichier)
+  ed209         → écrit docs/audits/audit-securite-YYYYMMDD.md (son fichier)
   a11y-auditor  → écrit docs/audits/audit-a11y-YYYYMMDD.md (son fichier)
 
 Phase séquentielle (après les parallèles) :

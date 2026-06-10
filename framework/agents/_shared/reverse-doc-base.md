@@ -73,7 +73,7 @@
 === [dossier de sortie] générée — Que faire maintenant ? ===
 
 1. Conserver tel quel ([dossier] comme référence isolée)
-2. Valider et indexer (friday mode=frontmatter)
+2. Valider et indexer (shuri mode=sync)
 3. [Option spécifique à l'agent — ex: export tokens, merger dans /docs]
 4. [Option spécifique — ex: remplacer la doc existante, aligner le code]
 ```

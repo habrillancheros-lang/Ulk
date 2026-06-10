@@ -156,4 +156,4 @@ Output : section "🎯 TOKEN OPTIMIZERS" dans le rapport gandalf, statut ✅/⚠
 
 - **Ne jamais sacrifier la qualité** d'un agent pour gagner des tokens. Si caveman dégrade un rapport → ne pas activer.
 - **Mesurer avant d'optimiser** : INTG-018 (re-run baseline après chaque phase) est la règle.
-- **Attention au cache write** : c'est 44% du budget, mais aucun outil de cette matrice ne le réduit directement. Levier principal : `claude-md-improver` (officiel) ou `claude-md-optimizer` (42).
+- **Attention au cache write** : c'est 44% du budget, mais aucun outil de cette matrice ne le réduit directement. Levier principal : `claude-md-improver` (plugin officiel) ou la skill `caveman-compress`.
