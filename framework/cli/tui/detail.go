@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
@@ -26,6 +27,40 @@ func truncateRunes(s string, max int) string {
 		return "…"
 	}
 	return string(r[:max-1]) + "…"
+}
+
+// TruncateWords coupe s à au plus max runes en respectant les mots entiers :
+// la coupe se fait au dernier espace avant la limite, suivie d'une ellipse —
+// jamais au milieu d'un mot (D2). Si le premier mot dépasse à lui seul la
+// limite, retombe sur une coupe par runes (truncateRunes).
+func TruncateWords(s string, max int) string {
+	if max <= 0 {
+		return ""
+	}
+	r := []rune(s)
+	if len(r) <= max {
+		return s
+	}
+	// Dernier espace strictement avant la position max-1 (place pour « … »).
+	cut := -1
+	for i := 0; i < max && i < len(r); i++ {
+		if r[i] == ' ' {
+			cut = i
+		}
+	}
+	if cut <= 0 {
+		return truncateRunes(s, max)
+	}
+	return strings.TrimRight(string(r[:cut]), " ") + "…"
+}
+
+// pluralize renvoie « n <singulier> » ou « n <pluriel> » selon n — formes
+// explicites plutôt que le paresseux « (s) » (D3).
+func pluralize(n int, singular, plural string) string {
+	if n == 1 || n == -1 {
+		return fmt.Sprintf("%d %s", n, singular)
+	}
+	return fmt.Sprintf("%d %s", n, plural)
 }
 
 // wrapText découpe s en lignes d'au plus width colonnes en coupant sur les

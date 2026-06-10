@@ -135,7 +135,8 @@ func PrintDone(r DoneResult) {
 	fmt.Println(styleDivider.Render("  " + strings.Repeat("─", 54)))
 	fmt.Println()
 
-	// 3 pas pour démarrer : cd → claude → bruce.
+	// 3 pas pour démarrer : cd → claude → bruce. Un séparateur « → » explicite
+	// entre le texte et la commande garde la ligne lisible en NO_COLOR (D4).
 	fmt.Println("  " + styleDoneItem.Render("3 pas pour démarrer :"))
 	fmt.Println()
 	starterSteps := []struct {
@@ -143,15 +144,15 @@ func PrintDone(r DoneResult) {
 	}{
 		{"01", "Placez-vous dans votre projet", "cd mon-projet", ""},
 		{"02", "Lancez Claude Code", "claude", ""},
-		{"03", "Démarrez l'orchestrateur en tapant ", "bruce", " dans le chat"},
+		{"03", "Démarrez l'orchestrateur", "bruce", " (à taper dans le chat)"},
 	}
 	for _, s := range starterSteps {
 		line := fmt.Sprintf("  %s  %s", styleDoneStepNum.Render(s.num), styleDoneItem.Render(s.txt))
 		if s.cmd != "" {
-			line += styleDoneCmd.Render(s.cmd)
+			line += styleDoneItemDim.Render("  →  ") + styleDoneCmd.Render(s.cmd)
 		}
 		if s.after != "" {
-			line += styleDoneItem.Render(s.after)
+			line += styleDoneItemDim.Render(s.after)
 		}
 		fmt.Println(line)
 	}

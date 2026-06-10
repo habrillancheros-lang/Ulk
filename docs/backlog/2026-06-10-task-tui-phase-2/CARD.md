@@ -1,7 +1,7 @@
 ---
 title: TUI phase 2 — dashboard faru-aware (J7), découpages god files, tests NO_COLOR/resize/HTML
 type: task
-status: todo
+status: done
 priority: high
 assigned: Mathieu Drouet
 created: 2026-06-10
@@ -67,9 +67,13 @@ Cohérence avec le reste de la carte : D1-D12 s'exécutent **après** les décou
 
 ## Critères d'acceptation
 
-- [ ] Sur le repo ulk (faru), le dashboard affiche les cartes du backlog avec leurs statuts ; mode obsidian legacy toujours fonctionnel
-- [ ] Aucun fichier TUI > 600L après découpage ; comportement inchangé (snapshots verts)
-- [ ] `NO_COLOR=1` produit une sortie sans séquences ANSI + test
-- [ ] Tests resize (40/160 cols) et HTML intégration présents
-- [ ] `go test ./...` vert
-- [ ] Design : D1-D6 appliqués (quick wins) ; D7-D12 appliqués ou explicitement reportés avec raison
+- [x] Sur le repo ulk (faru), le dashboard affiche les cartes du backlog avec leurs statuts (onglet 7 « Backlog » : 91 cartes, 6 ouvertes triées par priorité, validé sur ce repo) ; mode obsidian legacy → message dédié · `internal/backlog` (parser frontmatter sans dépendance) + `DetectDocMode`
+- [x] Aucun fichier TUI > 600L (max : dashboard/model.go 587L · wizard.go 530L) ; comportement inchangé. Écart assumé : `cmd/install.go` 690L = wiring cobra pur (cycle d'import tui↔installer interdit le déplacement, logique réelle extraite vers installer/run.go + audit.go)
+- [x] `NO_COLOR=1` → zéro séquence ANSI : lipgloss v1.1.0 le respecte nativement, **prouvé** par `TestNoColorDisablesANSI` (avec cas contrôle qui mord) — aucun forçage nécessaire
+- [x] Tests resize (40/160, pas de panic, lignes bornées) + HTML intégration (`writeHTMLReport` refactoré testable, snapshot mocké, t.TempDir)
+- [x] `go test ./...` vert — 8 packages, 323 tests
+- [x] Design : D1-D6 appliqués avec tests dédiés (fil d'Ariane unique, TruncateWords mot-entier, pluriels, séparateur →, position 2/5, --no-tui groupé par sections — vérifié par rendu réel) ; **D7-D12 reportés** : D9 (nommage familles Done) et D12 (langue FR/EN) attendent un arbitrage utilisateur ; D7/D8/D10/D11 structurels M à planifier après ces arbitrages
+
+## Journal d'exécution (2026-06-10, bloc 6 de la séquence autonome)
+
+Implémenté par agent délégué (spec inline), gates contre-vérifiés en session principale (build/vet/test, tailles, rendu --no-tui réel). Hors périmètre non fait : P0/P1 dans la statusline (mention CARD hors spec J7). 3 fichiers gofmt-sales préexistants laissés intacts (clean.go, catalog.go, launcher.go).

@@ -1,15 +1,11 @@
 package cmd
 
 import (
-	"bytes"
-	"encoding/json"
 	"fmt"
 	"os"
-	"os/exec"
-	"path/filepath"
-	"strings"
 	"time"
 
+	xterm "github.com/charmbracelet/x/term"
 	"github.com/izo/ulk/internal/installer"
 	"github.com/izo/ulk/tui"
 	"github.com/spf13/cobra"
@@ -589,88 +585,13 @@ func loadOrNewState(flags installFlags, claudeDir string) (*installer.State, boo
 	return installer.NewState(version, claudeDir), true
 }
 
-func resolveClaudeDir() (string, error) {
-	if v := os.Getenv("CLAUDE_DIR"); v != "" {
-		return v, nil
-	}
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return "", err
-	}
-	return filepath.Join(home, ".claude"), nil
-}
-
-// resolveSourceDir finds the ulk repo root containing framework/.
-// Priority: explicit flag > ULK_SOURCE env > binary-adjacent > persisted (~/.ulk/source-path) > cwd.
-func resolveSourceDir(explicit string) (string, error) {
-	if explicit != "" {
-		return validateSourceDir(explicit)
-	}
-	if v := os.Getenv("ULK_SOURCE"); v != "" {
-		return validateSourceDir(v)
-	}
-	// Walk up from executable location
-	if exe, err := os.Executable(); err == nil {
-		for dir := filepath.Dir(exe); dir != filepath.Dir(dir); dir = filepath.Dir(dir) {
-			if isSourceDir(dir) {
-				return dir, nil
-			}
-		}
-	}
-	// Persisted path from previous install
-	if dir := loadPersistedSourceDir(); dir != "" && isSourceDir(dir) {
-		return dir, nil
-	}
-	// Fallback: cwd (dev usage)
-	cwd, err := os.Getwd()
-	if err != nil {
-		return "", err
-	}
-	return validateSourceDir(cwd)
-}
-
-func sourcePathFile() string {
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return ""
-	}
-	return filepath.Join(home, ".ulk", "source-path")
-}
-
-func loadPersistedSourceDir() string {
-	p := sourcePathFile()
-	if p == "" {
-		return ""
-	}
-	b, err := os.ReadFile(p)
-	if err != nil {
-		return ""
-	}
-	return strings.TrimSpace(string(b))
-}
-
-func persistSourceDir(dir string) error {
-	p := sourcePathFile()
-	if p == "" {
-		return nil
-	}
-	if err := os.MkdirAll(filepath.Dir(p), 0755); err != nil {
-		return err
-	}
-	return os.WriteFile(p, []byte(dir+"\n"), 0644)
-}
-
-func validateSourceDir(dir string) (string, error) {
-	if !isSourceDir(dir) {
-		return "", fmt.Errorf("%q does not contain framework/commands", dir)
-	}
-	return dir, nil
-}
-
-func isSourceDir(dir string) bool {
-	_, err := os.Stat(filepath.Join(dir, "framework", "commands"))
-	return err == nil
-}
+// Thin aliases over internal/installer (logic moved there) — kept so every
+// cobra command file keeps its historical call sites.
+func resolveClaudeDir() (string, error)                { return installer.ResolveClaudeDir() }
+func resolveSourceDir(explicit string) (string, error) { return installer.ResolveSourceDir(explicit) }
+func persistSourceDir(dir string) error                { return installer.PersistSourceDir(dir) }
+func validateSourceDir(dir string) (string, error)     { return installer.ValidateSourceDir(dir) }
+func isSourceDir(dir string) bool                      { return installer.IsSourceDir(dir) }
 
 func printProgress(step, detail string) {
 	fmt.Printf("  %-20s %s\n", step, detail)
@@ -724,141 +645,46 @@ func countEnabledModules(state *installer.State) int {
 	return n
 }
 
+// printModules prints the module catalog grouped by the same sections as the
+// wizard (D6): section header + `on/total` counter, one line per module with
+// its description truncated word-safe to the terminal width.
 func printModules(state *installer.State) {
+	width := terminalWidth(100)
 	fmt.Println("\nModules:")
-	for _, m := range installer.All {
-		status := "○"
-		if state.Modules[m.Key()] {
-			status = "✓"
-		}
-		fmt.Printf("  %s  %-20s %s\n", status, m.Key(), m.Description())
-	}
-}
-
-type auditModuleEntry struct {
-	Key         string             `json:"key"`
-	Description string             `json:"description"`
-	Enabled     bool               `json:"enabled"`
-	Pedagogy    auditPedagogyEntry `json:"pedagogy"`
-}
-
-// auditPedagogyEntry mirrors installer.Pedagogy in the --audit-only JSON so
-// governance tooling (and the macOS app) can read the didactic content of
-// each module without parsing the catalog.
-type auditPedagogyEntry struct {
-	Why     string `json:"why"`
-	Unlocks string `json:"unlocks"`
-	Without string `json:"without"`
-}
-
-type auditManagedAgentsInfo struct {
-	AntCLIAvailable  bool     `json:"antCLIAvailable"`
-	AgentsToGenerate []string `json:"agentsToGenerate"`
-	AgentCount       int      `json:"agentCount"`
-}
-
-type auditReport struct {
-	GeneratedAt   string                  `json:"generatedAt"`
-	Version       string                  `json:"version"`
-	SourceDir     string                  `json:"sourceDir"`
-	ClaudeDir     string                  `json:"claudeDir"`
-	IsFirstRun    bool                    `json:"isFirstRun"`
-	Modules       []auditModuleEntry      `json:"modules"`
-	ManagedAgents *auditManagedAgentsInfo `json:"managedAgents,omitempty"`
-}
-
-// runAuditReport writes a pre-installation audit JSON to .ulk-reports/ without
-// touching ~/.claude. Useful for CI dry-runs and governance checks.
-// When managed-agents module is enabled, writes ma-audit-<ts>.json with agent details.
-func runAuditReport(state *installer.State, sourceDir, claudeDir string, isFirstRun bool) error {
-	modules := make([]auditModuleEntry, 0, len(installer.All))
-	enabled := 0
-	for _, m := range installer.All {
-		on := state.Modules[m.Key()]
-		if on {
-			enabled++
-		}
-		p := m.Pedagogy()
-		modules = append(modules, auditModuleEntry{
-			Key:         m.Key(),
-			Description: m.Description(),
-			Enabled:     on,
-			Pedagogy: auditPedagogyEntry{
-				Why:     p.Why,
-				Unlocks: p.Unlocks,
-				Without: p.Without,
-			},
-		})
-	}
-
-	now := time.Now().UTC()
-	r := auditReport{
-		GeneratedAt: now.Format(time.RFC3339),
-		Version:     state.Version,
-		SourceDir:   sourceDir,
-		ClaudeDir:   claudeDir,
-		IsFirstRun:  isFirstRun,
-		Modules:     modules,
-	}
-
-	stamp := now.Format("2006-01-02T150405Z")
-	prefix := "audit"
-
-	if state.Modules["managed-agents"] {
-		prefix = "ma-audit"
-		r.ManagedAgents = collectManagedAgentsInfo(sourceDir)
-	}
-
-	if err := os.MkdirAll(".ulk-reports", 0o755); err != nil {
-		return fmt.Errorf("create .ulk-reports: %w", err)
-	}
-	outPath := filepath.Join(".ulk-reports", prefix+"-"+stamp+".json")
-	data, err := json.MarshalIndent(r, "", "  ")
-	if err != nil {
-		return fmt.Errorf("marshal report: %w", err)
-	}
-	if err := os.WriteFile(outPath, data, 0o644); err != nil {
-		return fmt.Errorf("write report: %w", err)
-	}
-
-	fmt.Printf("[audit-only] %s\n", outPath)
-	fmt.Printf("  source   : %s\n", sourceDir)
-	fmt.Printf("  claude   : %s\n", claudeDir)
-	fmt.Printf("  first run: %v\n", isFirstRun)
-	fmt.Printf("  modules  : %d/%d enabled\n", enabled, len(modules))
-	if r.ManagedAgents != nil {
-		fmt.Printf("  ma agents: %d agents would be generated (ant CLI: %v)\n",
-			r.ManagedAgents.AgentCount, r.ManagedAgents.AntCLIAvailable)
-	}
-	return nil
-}
-
-// collectManagedAgentsInfo runs the generator in dry-run and checks ant CLI availability.
-func collectManagedAgentsInfo(sourceDir string) *auditManagedAgentsInfo {
-	info := &auditManagedAgentsInfo{}
-
-	_, err := exec.LookPath("ant")
-	info.AntCLIAvailable = err == nil
-
-	generatorPath := filepath.Join(sourceDir, "framework", "cheatheet", "generate-managed-agents.cjs")
-	if _, err := os.Stat(generatorPath); err == nil {
-		var buf bytes.Buffer
-		cmd := exec.Command("node", generatorPath, "--dry-run")
-		cmd.Stdout = &buf
-		cmd.Stderr = &buf
-		if err := cmd.Run(); err == nil {
-			for _, line := range strings.Split(buf.String(), "\n") {
-				line = strings.TrimSpace(line)
-				if strings.HasPrefix(line, "[dry]") {
-					agent := strings.TrimSpace(strings.TrimPrefix(line, "[dry]"))
-					if agent != "" {
-						info.AgentsToGenerate = append(info.AgentsToGenerate, agent)
-					}
-				}
+	for _, grp := range tui.BuildGroups() {
+		on := 0
+		for _, m := range grp.Modules {
+			if state.Modules[m.Key()] {
+				on++
 			}
 		}
+		fmt.Printf("\n  %s (%d/%d)\n", grp.Title, on, len(grp.Modules))
+		descWidth := width - 30 // "  ✓  " + key column (22) + padding
+		for _, m := range grp.Modules {
+			status := "○"
+			if state.Modules[m.Key()] {
+				status = "✓"
+			}
+			fmt.Printf("  %s  %-22s %s\n", status, m.Key(),
+				tui.TruncateWords(m.Description(), descWidth))
+		}
 	}
-	info.AgentCount = len(info.AgentsToGenerate)
+}
 
-	return info
+// terminalWidth returns the stdout width, or def when stdout is not a TTY.
+func terminalWidth(def int) int {
+	if w, _, err := xterm.GetSize(os.Stdout.Fd()); err == nil && w >= 40 {
+		return w
+	}
+	return def
+}
+
+// Audit report generation lives in internal/installer (audit.go); these
+// aliases keep the historical cmd-level call sites and tests.
+func runAuditReport(state *installer.State, sourceDir, claudeDir string, isFirstRun bool) error {
+	return installer.RunAuditReport(state, sourceDir, claudeDir, isFirstRun)
+}
+
+func collectManagedAgentsInfo(sourceDir string) *installer.AuditManagedAgentsInfo {
+	return installer.CollectManagedAgentsInfo(sourceDir)
 }

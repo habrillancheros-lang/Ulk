@@ -158,7 +158,7 @@ func TestPedagogyRenderedOnAllFourSurfaces(t *testing.T) {
 		// Positionner le curseur sur un module porteur de pédagogie et vérifier
 		// que son Why surface (tronqué à la largeur du terminal — on teste un
 		// fragment de tête, comme TestWizardModulesViewContainsPedagogy).
-		mods := m.sections[m.drillSection].group.modules
+		mods := m.sections[m.drillSection].group.Modules
 		surfaced := false
 		for i, candidate := range mods {
 			cped := candidate.Pedagogy()
@@ -178,7 +178,7 @@ func TestPedagogyRenderedOnAllFourSurfaces(t *testing.T) {
 		}
 		if !surfaced {
 			t.Errorf("wizard : la section %q ne contient aucun module à pédagogie testable",
-				m.sections[m.drillSection].group.title)
+				m.sections[m.drillSection].group.Title)
 		}
 	})
 }

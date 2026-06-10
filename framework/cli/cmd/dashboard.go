@@ -22,9 +22,9 @@ var dashboardCmd = &cobra.Command{
 	Short: "Interactive TUI dashboard — skills, CLIs, MCPs, modules, agents",
 	Long: `Launch an interactive terminal dashboard showing the current ulk installation state.
 
-Tabs: Overview · Modules · CLIs · MCPs · Skills · Agents
+Tabs: Overview · Modules · CLIs · MCPs · Skills · Agents · Backlog
 
-Keys: tab/←→/1-6 navigate tabs · ↑↓/jk scroll · r refresh · q quit
+Keys: tab/←→/1-7 navigate tabs · ↑↓/jk scroll · r refresh · q quit
       i install missing CLI · d delete skill · c copy agent invocation
 
 With --html: generate a self-contained HTML report and open it in the browser.

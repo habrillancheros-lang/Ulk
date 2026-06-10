@@ -91,6 +91,24 @@ func TestPrintDoneShowsUnlockedSection(t *testing.T) {
 	}
 }
 
+// TestPrintDoneStarterSeparator (D4): each starter step separates the text
+// from the command with an explicit « → » so the line stays readable when
+// styles are stripped (NO_COLOR): `01  Placez-vous…  →  cd mon-projet`.
+func TestPrintDoneStarterSeparator(t *testing.T) {
+	r := DoneResult{Commands: 1, Agents: 1, Skills: 1, Modules: 1, Version: "v6.6.0"}
+	out := captureOut(func() { PrintDone(r) })
+	// styleDoneCmd pads the command with one space on each side.
+	for _, want := range []string{
+		"Placez-vous dans votre projet  →   cd mon-projet ",
+		"Lancez Claude Code  →   claude ",
+		"Démarrez l'orchestrateur  →   bruce ",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("done screen missing separated step %q in:\n%s", want, out)
+		}
+	}
+}
+
 // TestPrintDoneNoUnlockedSectionWhenEmpty: with no enabled modules the
 // « débloqué » section is skipped entirely (no empty header).
 func TestPrintDoneNoUnlockedSectionWhenEmpty(t *testing.T) {

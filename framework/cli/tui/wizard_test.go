@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 
@@ -207,14 +208,14 @@ func TestWizardSectionsToggleAll(t *testing.T) {
 	m = pressKey(m, "a")
 	for _, sec := range m.sections {
 		if sec.countOn != sec.total {
-			t.Errorf("after 'a', section %q should be fully selected (%d/%d)", sec.group.title, sec.countOn, sec.total)
+			t.Errorf("after 'a', section %q should be fully selected (%d/%d)", sec.group.Title, sec.countOn, sec.total)
 		}
 	}
 	// 'a' again should disable all
 	m = pressKey(m, "a")
 	for _, sec := range m.sections {
 		if sec.countOn != 0 {
-			t.Errorf("after second 'a', section %q should be deselected", sec.group.title)
+			t.Errorf("after second 'a', section %q should be deselected", sec.group.Title)
 		}
 	}
 }
@@ -248,7 +249,7 @@ func TestWizardQuitCancelsFromSections(t *testing.T) {
 // firstNonEmptySection renvoie l'index de la première section ayant des modules.
 func firstNonEmptySection(m wizardModel) int {
 	for i, sec := range m.sections {
-		if len(sec.group.modules) > 0 {
+		if len(sec.group.Modules) > 0 {
 			return i
 		}
 	}
@@ -296,7 +297,7 @@ func TestWizardModulesNavigation(t *testing.T) {
 	idx := firstNonEmptySection(m)
 	m.cursor = idx
 	m = pressSpecial(m, tea.KeyRight)
-	mods := m.sections[m.drillSection].group.modules
+	mods := m.sections[m.drillSection].group.Modules
 	m = pressKey(m, "j")
 	want := 0
 	if len(mods) > 1 {
@@ -328,7 +329,7 @@ func TestWizardModulesToggle(t *testing.T) {
 	idx := firstNonEmptySection(m)
 	m.cursor = idx
 	m = pressSpecial(m, tea.KeyRight)
-	mod := m.sections[m.drillSection].group.modules[0]
+	mod := m.sections[m.drillSection].group.Modules[0]
 	before := m.selected[mod.Key()]
 	m = pressKey(m, " ")
 	if m.selected[mod.Key()] == before {
@@ -352,7 +353,7 @@ func TestWizardModulesViewContainsPedagogy(t *testing.T) {
 		}
 	}
 	// Pick a module that has pedagogy and verify its Why text surfaces.
-	mods := m.sections[m.drillSection].group.modules
+	mods := m.sections[m.drillSection].group.Modules
 	for i, mod := range mods {
 		ped := mod.Pedagogy()
 		if ped.Why == "" {
@@ -394,12 +395,37 @@ func minInt(a, b int) int {
 	return b
 }
 
+// TestWizardModulesSingleBreadcrumb (D1) : l'étape 2b rend UN SEUL fil
+// d'ariane fusionné — section + compteur + jauge — au lieu des deux lignes
+// empilées historiques.
+func TestWizardModulesSingleBreadcrumb(t *testing.T) {
+	m := advanceToSections(t)
+	idx := firstNonEmptySection(m)
+	m.cursor = idx
+	m = pressSpecial(m, tea.KeyRight)
+	v := m.View()
+
+	sec := m.sections[m.drillSection]
+	count := fmt.Sprintf("(%d/%d)", sec.countOn, sec.total)
+	if !strings.Contains(v, sec.group.Title+" "+count) {
+		t.Errorf("drill view should show %q next to the section name\nview:\n%s",
+			count, v)
+	}
+	// L'ancien second fil « Sections › Modules › Confirmation » a disparu.
+	if strings.Contains(v, "Confirmation") {
+		t.Errorf("drill view must not stack the step breadcrumb anymore\nview:\n%s", v)
+	}
+	if got := strings.Count(v, "Sections"); got != 1 {
+		t.Errorf("expected exactly one breadcrumb line, found %d 'Sections'", got)
+	}
+}
+
 func TestWizardModulesOverflowIndicator(t *testing.T) {
 	m := advanceToSections(t)
 	// Find a section large enough to overflow the viewport.
 	idx := -1
 	for i, sec := range m.sections {
-		if len(sec.group.modules) > modulesViewport {
+		if len(sec.group.Modules) > modulesViewport {
 			idx = i
 			break
 		}
@@ -513,8 +539,8 @@ func TestWizardViewSectionsContainsAllSections(t *testing.T) {
 	m := advanceToSections(t)
 	v := m.View()
 	for _, sec := range m.sections {
-		if !strings.Contains(v, sec.group.title) {
-			t.Errorf("sections view should contain %q", sec.group.title)
+		if !strings.Contains(v, sec.group.Title) {
+			t.Errorf("sections view should contain %q", sec.group.Title)
 		}
 	}
 }
@@ -532,16 +558,16 @@ func TestWizardTotalSelected(t *testing.T) {
 // ── Groups ────────────────────────────────────────────────────────────────────
 
 func TestBuildGroupsCount(t *testing.T) {
-	groups := buildGroups()
+	groups := BuildGroups()
 	if len(groups) == 0 {
 		t.Error("buildGroups should return at least one group")
 	}
 	total := 0
 	for _, grp := range groups {
-		if len(grp.modules) == 0 {
-			t.Errorf("group %q has no modules", grp.title)
+		if len(grp.Modules) == 0 {
+			t.Errorf("group %q has no modules", grp.Title)
 		}
-		total += len(grp.modules)
+		total += len(grp.Modules)
 	}
 	if total != len(installer.All) {
 		t.Errorf("groups total %d modules, want %d", total, len(installer.All))

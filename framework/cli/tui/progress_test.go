@@ -157,6 +157,33 @@ func TestProgressPrinter(t *testing.T) {
 	}
 }
 
+// TestProgressPrinterStepShowsPosition (D5): the printed line carries the
+// `current/total` position before the bar.
+func TestProgressPrinterStepShowsPosition(t *testing.T) {
+	out := captureStdout(t, func() {
+		p := NewProgressPrinter(5, nil)
+		p.Step("agents", "87 fichiers")
+		p.Step("skills", "")
+	})
+	for _, want := range []string{"1/5", "2/5"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("printer output missing position %q:\n%s", want, out)
+		}
+	}
+}
+
+// TestProgressModelViewShowsPosition (D5): the TUI bar is prefixed by the
+// `current/total` position.
+func TestProgressModelViewShowsPosition(t *testing.T) {
+	m := NewProgressModel(5, nil)
+	updated, _ := m.Update(StepMsg{Step: "agents"})
+	updated, _ = updated.(progressModel).Update(StepMsg{Step: "skills"})
+	view := updated.(progressModel).View()
+	if !strings.Contains(view, "2/5") {
+		t.Errorf("progress view missing 2/5 position:\n%s", view)
+	}
+}
+
 // ── Pedagogy surfacing (J3) ───────────────────────────────────────────────────
 
 // TestProgressModelStepShowsWhy is the J3 lock: a StepMsg whose Step matches a

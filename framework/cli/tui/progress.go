@@ -245,9 +245,10 @@ func (m progressModel) View() string {
 	if m.total > 0 {
 		pct = float64(m.current) / float64(m.total)
 	}
+	// Position `2/5` before the bar so progress is readable at a glance (D5).
 	b.WriteString("\n")
+	b.WriteString("  " + styleBarLabel.Render(fmt.Sprintf("%d/%d", m.current, m.total)))
 	b.WriteString("  " + m.bar.ViewAs(pct))
-	b.WriteString("  " + styleBarLabel.Render(fmt.Sprintf("%d / %d", m.current, m.total)))
 	b.WriteString("\n\n")
 
 	// ── Completed steps ─────────────────────────────────────────────────────
@@ -331,22 +332,23 @@ func NewProgressPrinter(total int, pedagogy map[string]installer.Pedagogy) *Prog
 
 // Step prints a single progress line, followed by a compact didactic line when
 // the module has a Why. One extra line per module — deliberately sober since
-// this mode targets CI/CD logs.
+// this mode targets CI/CD logs. The `2/5` position prefixes the bar (D5).
 func (p *ProgressPrinter) Step(step, detail string) {
 	p.current++
 	pct := 0
 	if p.total > 0 {
 		pct = p.current * 100 / p.total
 	}
+	pos := fmt.Sprintf("%d/%d", p.current, p.total)
 	bar := buildTextBar(pct, 20)
 	if detail != "" {
-		fmt.Printf("  %s  %s — %s\n", bar, step, detail)
+		fmt.Printf("  %s %s  %s — %s\n", pos, bar, step, detail)
 	} else {
-		fmt.Printf("  %s  %s\n", bar, step)
+		fmt.Printf("  %s %s  %s\n", pos, bar, step)
 	}
 	if p.pedagogy != nil {
 		if why := p.pedagogy[step].Why; why != "" {
-			fmt.Printf("  %s  %s\n", strings.Repeat(" ", 20), sprintDim("↳ "+why))
+			fmt.Printf("  %s  %s\n", strings.Repeat(" ", len(pos)+1+20), sprintDim("↳ "+why))
 		}
 	}
 }

@@ -18,10 +18,24 @@ func GenerateHTML(outputPath string, openBrowser bool) error {
 	if err != nil {
 		return fmt.Errorf("collecting snapshot: %w", err)
 	}
+	written, err := writeHTMLReport(snap, outputPath)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("Report generated: %s\n", written)
+	if openBrowser {
+		openFile(written)
+	}
+	return nil
+}
 
+// writeHTMLReport renders snap and writes the report to outputPath (default:
+// ~/.ulk-reports/dashboard-<ts>.html). Split from GenerateHTML so tests can
+// exercise the full render+write path with a mocked snapshot.
+func writeHTMLReport(snap *Snapshot, outputPath string) (string, error) {
 	html, err := renderHTML(snap)
 	if err != nil {
-		return fmt.Errorf("rendering HTML: %w", err)
+		return "", fmt.Errorf("rendering HTML: %w", err)
 	}
 
 	if outputPath == "" {
@@ -32,15 +46,9 @@ func GenerateHTML(outputPath string, openBrowser bool) error {
 	}
 
 	if err := os.WriteFile(outputPath, []byte(html), 0o644); err != nil {
-		return err
+		return "", err
 	}
-
-	fmt.Printf("Report generated: %s\n", outputPath)
-
-	if openBrowser {
-		openFile(outputPath)
-	}
-	return nil
+	return outputPath, nil
 }
 
 func collectSnapshot() (*Snapshot, error) {
@@ -61,6 +69,7 @@ func collectSnapshot() (*Snapshot, error) {
 	snap.CLIs = probeCLIs()
 	snap.Skills = listSkills(claudeDir)
 	snap.Agents = loadAgents()
+	snap.Backlog = loadBacklog()
 	c := loadCache()
 	snap.Cache = &c
 	return snap, nil
@@ -85,9 +94,9 @@ func renderHTML(snap *Snapshot) (string, error) {
 	}
 
 	tmpl, err := template.New("dashboard").Funcs(template.FuncMap{
-		"enabled": func(m map[string]bool) []string { return sortedKeys(m, true) },
+		"enabled":  func(m map[string]bool) []string { return sortedKeys(m, true) },
 		"disabled": func(m map[string]bool) []string { return sortedKeys(m, false) },
-		"join": strings.Join,
+		"join":     strings.Join,
 	}).Parse(htmlTemplate)
 	if err != nil {
 		return "", err
@@ -272,6 +281,45 @@ h1 { color: var(--mauve); font-size: 1.4rem; margin-bottom: 4px; }
   <p style="color:var(--overlay)">No skills installed. Run <code>./install.sh</code> to install bundled skills.</p>
   {{end}}
 </div>
+
+{{if .Snap.Backlog}}
+<div class="section">
+  <h2>Backlog{{if .Snap.Backlog.Total}} ({{.Snap.Backlog.Total}} cartes — {{.Snap.Backlog.DocMode}}){{end}}</h2>
+  {{if eq .Snap.Backlog.DocMode "obsidian"}}
+  <p style="color:var(--overlay)">mode obsidian — voir docs/todo.md</p>
+  {{else if not .Snap.Backlog.Total}}
+  <p style="color:var(--overlay)">docs/backlog/ vide.</p>
+  {{else}}
+  <div class="health">
+    {{range $st, $n := .Snap.Backlog.Counts}}<span class="badge badge-optional">{{$st}} {{$n}}</span>{{end}}
+  </div>
+  {{if .Snap.Backlog.Open}}
+  <table class="agents-table">
+    <thead>
+      <tr>
+        <th>Statut</th>
+        <th>Priorité</th>
+        <th>Type</th>
+        <th class="col-name">Titre</th>
+      </tr>
+    </thead>
+    <tbody>
+    {{range .Snap.Backlog.Open}}
+    <tr>
+      <td class="col-cat">{{.Status}}</td>
+      <td class="col-cat">{{.Priority}}</td>
+      <td class="col-cat">{{.Type}}</td>
+      <td class="col-name">{{.Title}}</td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p style="color:var(--overlay)">Aucune carte ouverte — backlog à jour.</p>
+  {{end}}
+  {{end}}
+</div>
+{{end}}
 
 {{if .Snap.Agents}}
 <div class="section">
