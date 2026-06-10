@@ -1,7 +1,7 @@
 ---
 title: Remédiation audit 4 axes — solutions décidées (cohérence · tokens · apfel · comms)
 type: task
-status: todo
+status: done
 priority: high
 assigned: Mathieu Drouet
 created: 2026-06-10
@@ -100,11 +100,18 @@ Le test d'abord : il transforme le Lot A en tâche mécanique vérifiable et pro
 
 ## Critères d'acceptation globaux
 
-- [ ] `archived-refs.test.mjs` existe, détectait les 9 arêtes, passe au vert après Lot A
-- [ ] 0 référence opérationnelle vers un agent archivé (agents actifs, blueprints, rules)
-- [ ] Base session ≤ 3,5K tokens (mesurée après B1/B2)
-- [ ] `gemma3:1b` canonique partout, 0 mention qwen dans les références vivantes
-- [ ] bruce Phase 5.0 auto-invoque verify (3/3 câblages alignés)
-- [ ] base-rules § Contexte injecté + 5/5 orchestrateurs avec `context_budget:`
-- [ ] Exception pinning managed documentée (model-policy + protocole + kata)
-- [ ] Golden tests + suite node:test + `generate-registry.cjs` verts
+- [x] `archived-refs.test.mjs` existe, détectait **140** violations (bien plus que les 9 arêtes estimées), passe au vert après Lot A
+- [x] 0 référence opérationnelle vers un agent archivé (agents actifs, blueprints, bundles, rules, Readme)
+- [x] Base session ≈ 3,4K tokens — atteint par **dé-import seul** : install-reference était déjà path-scopé, le @-import court-circuitait le scoping ; split B2 annulé (sans objet)
+- [x] `gemma3:1b` canonique partout (CLAUDE.md corrigé + justification § dans local-llm-protocol)
+- [x] bruce Phase 5.0 — **déjà conforme** (faux positif d'audit, voir Lot D)
+- [x] base-rules § Contexte injecté (hérité par tous) + 5/5 orchestrateurs avec `context_budget:` (déjà déclarés) + warning ULK-CM1 dans generate-registry.cjs
+- [x] Exception pinning managed documentée (model-policy + protocole + kata étapes 6-7)
+- [x] Golden tests + node:test (575) + `generate-registry.cjs` verts
+
+## Journal d'exécution (2026-06-10, blocs 1-5 + 7 de la séquence autonome)
+
+- **Lot G→A** : test rouge sur 140 violations (le scan exhaustif a trouvé 15× plus que l'audit manuel : Readme, bundles, blueprints, templates orphelins déplacés vers `_archived/checklists/`) → propagation complète → vert.
+- **Lot B** : résolu par 1 caractère ×2 (suppression des `@`) — le scoping existant fait le lazy-load. −5,9K tokens/session.
+- **Lot D** : faux positif (bruce auto-invoquait déjà). **Lot H2** : faux positif aussi (la table du protocole ne cite que les 9 agents réels). Leçon : les findings de sous-agents d'audit se contre-vérifient avant exécution.
+- **Lot H1/H3 restants** (🟡 opt-in) : généralisation du helper `llm-local.sh` dans les 9 agents + log d'usage `docs/apfel-report.md` — différés, non bloquants, à reprendre si la maintenance des guards inline devient coûteuse.

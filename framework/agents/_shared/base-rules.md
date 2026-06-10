@@ -77,6 +77,10 @@ Quand un agent modifie du code existant :
 
 ---
 
+## Contexte injecté (`CONTEXTE PROJET:`)
+
+Si le prompt contient un bloc `CONTEXTE PROJET:` (injecté par un orchestrateur — voir `context-protocol.md`), **l'utiliser tel quel et ne pas re-scanner le projet** (stack, structure, fichiers, tests, CI). Ne re-vérifier ponctuellement que ce qui est suspect, daté ou directement contredit par une observation. Économie attendue : 3-10K tokens de reconnaissance par agent. Les sections de réception spécifiques de certains agents priment sur cette règle générale.
+
 ## Frontières — diagnostic ≠ action
 
 Quand l'utilisateur **décrit un problème, pose une question ou pense à voix haute**, le livrable est le diagnostic — pas le fix. Ne pas modifier de fichier, ne pas committer, ne pas « réparer en passant » : rapporter les findings et s'arrêter. N'agir que sur demande explicite (ou si l'agent a été invoqué avec un mandat d'action clair, ex. task-runner sur une carte `wip`).

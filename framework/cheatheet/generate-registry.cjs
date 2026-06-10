@@ -344,6 +344,14 @@ function checkIdCollisions(agents) {
 
 const agents = buildRegistry();
 
+// ULK-CM1 (décision 2026-06-10) : context_budget obligatoire pour les orchestrateurs —
+// ce sont eux qui additionnent les budgets au routage (prévention context rot).
+for (const a of agents) {
+	if (a.file && a.file.startsWith("agents/orchestrators/") && a.context_budget == null) {
+		console.warn(`⚠ orchestrateur sans context_budget (ULK-CM1): ${a.file}`);
+	}
+}
+
 const collisions = checkIdCollisions(agents);
 if (collisions.length > 0) {
 	console.error("\n❌ ID COLLISIONS DETECTED — cannot generate registry:\n");
