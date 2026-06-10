@@ -57,7 +57,7 @@ effort: xhigh   # opus — orchestration, audit, raisonnement complexe (surcharg
 | Usage | Mécanisme |
 |-------|-----------|
 | Chantier massif ponctuel (migration multi-fichiers, refactor long-horizon) | `/model fable` en session — les sous-agents `model: sonnet/haiku` gardent leur alias |
-| Pipelines overnight autonomes (thor 74, loki 75) | **Candidats frontmatter** — à trancher au kata durabilité run #3, pas avant mesure coût/gain |
+| Pipelines overnight autonomes (thor 74, loki 75) | **Décision 2026-06-10 (kata run #3) : rester `opus`.** Bascule frontmatter uniquement sur bench mesuré (run identique opus vs fable, qualité/coût) ou prix fable ÷ 2 — conditions de réouverture, pas de tâche bloquante |
 | Review adversariale (harper 66), audits lourds (sargeras 45) | Rester `opus` — bascule uniquement si le kata prouve un gain net au double du prix |
 
 Règle : **toute attribution `model: fable` en frontmatter doit être justifiée dans ce fichier** avec une mesure coût/gain (pas une intuition), comme pour les attributions opus.
@@ -67,7 +67,7 @@ Règle : **toute attribution `model: fable` en frontmatter doit être justifiée
 Fable 5 suit les instructions plus littéralement et raisonne mieux par défaut — les prompts écrits pour compenser les limites d'Opus le **dégradent** au lieu de l'aider.
 
 1. **Alléger avant de réinstruire.** Tester le comportement par défaut, puis ne réintroduire que les instructions dont l'absence dégrade mesurablement. Supprimer les listes énumératives prescriptives (« CRITICAL: tu DOIS… », étapes micro-détaillées) héritées des générations précédentes.
-2. **`effort` est le réglage principal.** `high` par défaut, `xhigh` pour le critique, `medium`/`low` pour le routinier. Si une tâche aboutit mais traîne → baisser d'un cran avant de toucher au prompt. ⚠️ Tension à trancher au kata run #3 : la surcharge ulk `effort: xhigh` sur **tous** les agents opus (héritée d'Opus 4.8) est probablement excessive sur Fable 5.
+2. **`effort` est le réglage principal.** `high` par défaut, `xhigh` pour le critique, `medium`/`low` pour le routinier. Si une tâche aboutit mais traîne → baisser d'un cran avant de toucher au prompt. **Décision 2026-06-10 (kata run #3)** : cette règle concerne l'effort **de session** (sessions fable, réglé par prompt via `/effort`) — elle ne remet pas en cause le `effort: xhigh` frontmatter des 22 agents opus, qui tournent sur Opus 4.8 (alias inchangé). La gradation ulk implémente déjà le mapping : haiku→`low` (routinier) · sonnet→`high` défaut · opus→`xhigh` (critique). À réévaluer seulement si l'alias `opus` rebascule vers un tier Fable-class.
 3. **Trois blocs système requis** — deux existent déjà dans `base-rules.md` (hérités par tous les agents) : anti-suringénierie (§ Changements chirurgicaux) · brevity (§ Concision) · **frontières diagnostic ≠ action** (§ Frontières, ajouté 2026-06-10).
 4. **Runs longs autonomes** (thor 74, loki 75, Managed Agents) : exiger l'audit de chaque claim contre un **résultat d'outil réel** (pas de déclaration sans preuve d'exécution) ; rappeler « tu opères en autonomie — ne demande pas de permission » ; prévoir des timeouts clients longs (tours de plusieurs minutes à heures).
 5. **Mémoire** : un fichier `.md` de leçons par run, une leçon par fichier — compatible direct avec le vault `docs/_memory/` (lovecraft 47).

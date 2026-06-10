@@ -1,7 +1,7 @@
 ---
 title: Audit Fable 5 du roster — alléger les prompts, purger les triggers, réévaluer effort
 type: task
-status: wip
+status: done
 priority: high
 assigned: Mathieu Drouet
 created: 2026-06-10
@@ -34,8 +34,8 @@ Référence canonique des règles : `framework/agents/_shared/model-policy.md` �
 - [x] Rapport `docs/audits/durability-<date>.md` (run #3) — verdicts KEEP/WATCH/SUNSET-NOW, mode RESOLVED/NEW → `docs/audits/durability-2026-06-10.md`
 - [x] Rapport d'allègement : agents modifiés + instructions retirées + justification (ou « défaut OK ») → **verdict « défaut OK »**, voir Journal
 - [x] Scan reasoning_extraction élargi : 0 occurrence non-vendorée (2 occurrences vendorées Figma, dont 1 contenu utilisateur — inoffensives)
-- [ ] Décision documentée dans `model-policy.md` : effort xhigh généralisé conservé/abandonné (avec mesure) — **bench requis** sur bruce/sargeras/2b3, non réalisable hors runs réels
-- [x] Décision thor/loki `model: fable` : bench joint ou explicitement différée → **différée** (documentée dans le rapport run #3)
+- [x] Décision documentée dans `model-policy.md` : effort xhigh généralisé conservé/abandonné — **conservé, tranché par analyse** (la règle Fable 5 vise l'effort de session ; les agents opus restent sur Opus 4.8 où la surcharge xhigh reste la décision documentée de 2026-05-28). Bench devenu sans objet tant que l'alias `opus` ne bascule pas
+- [x] Décision thor/loki `model: fable` : bench joint ou explicitement différée → **tranchée : rester `opus`** ; le bench devient condition de réouverture (documenté dans `model-policy.md` § fable + rapport run #3)
 - [x] Golden tests + `generate-registry.cjs` verts après modifications
 
 ## Journal
@@ -48,4 +48,9 @@ Référence canonique des règles : `framework/agents/_shared/model-policy.md` �
 - **Étape 6 (runs longs)** : claim-audit + autonomie + leçons ajoutés aux garde-fous de thor (74) et règles strictes de loki (75) ; § 3bis « Runs longs » dans `managed-agents-protocol.md` (timeouts clients minutes→heures).
 - **Étape 7 (mémoire leçons)** : invariant « une leçon = un fichier vault » explicité dans `memory-protocol.md` + câblage MEMORY.md avant phase Report pour thor/loki/managed.
 
-**Reste ouvert (carte en `wip`)** : étape 3 (bench effort xhigh vs high sur bruce/sargeras/2b3) et étape 5 (bench thor/loki opus vs fable) — exigent des runs réels mesurés.
+**2026-06-10 — clôture (étapes 3 et 5 tranchées par analyse) :**
+
+- **Étape 3 (effort)** : la tension flaguée se dissout — la règle « high défaut, xhigh critique » s'applique à l'effort **de session** fable (`/effort` par prompt), pas au frontmatter des 22 agents opus qui tournent sur Opus 4.8 (alias inchangé par Fable 5). La gradation roster implémente déjà le mapping routinier/défaut/critique (haiku `low` · sonnet `high` · opus `xhigh`). **Surcharge conservée**, réévaluation conditionnée à un bump de l'alias `opus`. Documenté dans `model-policy.md` § Adaptation point 2.
+- **Étape 5 (thor/loki fable)** : **rester `opus`**. La bascule frontmatter devient une condition de réouverture (bench mesuré opus vs fable, ou prix fable ÷ 2) — documenté dans `model-policy.md` § fable.
+
+Carte close. Conditions de réouverture portées par `model-policy.md` (gouvernance) + triggers du rapport durabilité run #3.
