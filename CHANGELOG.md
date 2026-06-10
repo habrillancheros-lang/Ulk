@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Audit 4 axes** (2026-06-10) — cohérence roster · tokens · apfel · communication inter-agents (`docs/audits/coherence-tokens-apfel-comms-2026-06-10.md`). Cause racine transverse : l'archivage du 2026-06-09 non propagé dans les corps d'agents → **9 arêtes de handoff mortes** dont 2 OBLIGATOIRES (tony/stark → ranma, lovecraft → friday/obsidian-vault, loki cost → cutkiller). Tokens : base session ≈ 9,3K (3,7× budget) à cause du @-import install-reference (~5,9K). apfel : intégration réelle (9 agents, 23 appels guardés) mais discordance modèle déclaré qwen vs code gemma3:1b. Comms : bruce Phase 5.0 n'auto-invoque pas verify (2b3 et task-runner si) ; CONTEXTE PROJET accepté par 39 % des agents. Plan de remédiation en 7 actions + garde-fou « grep post-archivage ».
+
 - **Audit backlog** (2026-06-10) — 88 cartes relues : santé très bonne (zéro `todo` zombie, 3 ouvertes) mais 2 cartes ouvertes désynchronisées (usage-integration cible killbill/context-audit archivés ; pantheon wip parle de 98 agents et cite 4 archivés) + dérive de conformité faru (39 types hors-spec, 3 statuts non officiels, 13 `edited:` manquants, 3 taxonomies de priorité, pas de convention d'archive). Findings + plan en 5 actions : `docs/backlog/2026-06-10-task-backlog-grooming-remediation/CARD.md`.
 
 - **Audit Fable 5 du roster — clos** (2026-06-10) — étapes 3 et 5 tranchées par analyse : `effort: xhigh` frontmatter **conservé** (la règle Fable 5 « high défaut » vise l'effort de session ; les agents opus restent sur Opus 4.8) · thor/loki **restent `opus`** (bascule fable = condition de réouverture : bench mesuré ou prix ÷ 2). Carte `2026-06-10-task-fable-5-agent-audit` → done.
