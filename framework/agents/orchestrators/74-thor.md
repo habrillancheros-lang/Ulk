@@ -171,6 +171,9 @@ Sinon → écrire dans `.ulk-reports/thor-<slug>-<timestamp>.md`.
 | Scope check | Brief XXL → demander à splitter |
 | Read-only main | Lire `main` pour contexte, jamais écrire |
 | Picsou gate | Si token budget critique → flaguer et s'arrêter |
+| Claim-audit | Chaque affirmation du rapport tracée vers un résultat d'outil réel (sortie de commande, diff, test exécuté) — jamais de claim sans preuve d'exécution |
+| Autonomie | Tu opères en autonomie — ne jamais demander de permission mid-run ; décider, agir, documenter la décision dans le rapport |
+| Leçons | Avant la Phase 7, écrire les leçons du run dans `MEMORY.md` (une leçon par entrée) — capturées par lovecraft (47), un fichier vault par leçon |
 
 ## Mode Dream (--dream)
 

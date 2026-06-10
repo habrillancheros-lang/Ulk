@@ -34,6 +34,8 @@ Session active
        godspeed scan ──► lovecraft memory surface ──► résumé pertinent dans le diagnostic
 ```
 
+**Invariant leçons (2026-06-10)** : **une leçon = un fichier vault** (`docs/_memory/<categorie>/<entry>.md`). Les runs longs autonomes (thor 74, loki 75, managed agents) écrivent leurs leçons dans `MEMORY.md` (une leçon par entrée) **avant** leur phase Report — lovecraft les capture ensuite en un fichier par leçon.
+
 **Principe** : MEMORY.md est un **staging file** transient. Le vault Obsidian est la **source de vérité persistante**. `docs/_memory/VAULT-DIGEST.md` (pointé depuis CLAUDE.md) est la **surface de distribution** vers les nouvelles sessions.
 
 > **Cycle de consolidation REM-style** : voir `_shared/auto-dream-protocol.md`. **Capture écrit, dream nettoie.**

@@ -1,7 +1,7 @@
 ---
 title: Audit Fable 5 du roster — alléger les prompts, purger les triggers, réévaluer effort
 type: task
-status: todo
+status: wip
 priority: high
 assigned: Mathieu Drouet
 created: 2026-06-10
@@ -24,16 +24,28 @@ Référence canonique des règles : `framework/agents/_shared/model-policy.md` �
 1. **Alléger** — repérer les instructions énumératives prescriptives (« CRITICAL: tu DOIS… », micro-étapes, listes de garde-fous hérités d'Opus ≤ 4.6). Les retirer ; ne réintroduire que si un test du comportement par défaut montre une dégradation mesurable. Les golden tests (`framework/tests/agents/*.golden.md`) protègent les sections structurelles — les mettre à jour en même temps.
 2. **Purger les triggers `reasoning_extraction`** — toute instruction « explique/justifie ton raisonnement dans la réponse » (risque : refus + fallback silencieux Opus 4.8). Scan baseline 2026-06-10 : 1 seule occurrence, vendorée (`community-skills/figma/figma-code-connect/SKILL.md:92`, upstream Figma — ne pas modifier, signaler au prochain vendor update). Re-scanner avec des patterns élargis (EN + FR, « show your work », « détaille ta logique »).
 3. **Réévaluer `effort`** — la surcharge `effort: xhigh` sur les 22 agents opus est héritée d'Opus 4.8. Sur Fable 5 : `high` défaut, `xhigh` réservé au critique. Mesurer sur 2-3 agents représentatifs (bruce, sargeras, 2b3) avant de trancher la règle générale.
-4. **Durabilité (kata run #3)** — pour chaque `compensatory`/`mixed` : la `sunset_when` est-elle atteinte par un modèle 2× plus capable ? Re-tester en priorité les SUNSET-CANDIDATES (caveman-output, caveman-compress, session-defaults, gandalf).
+4. **Durabilité (kata run #3)** — pour chaque `compensatory`/`mixed` : la `sunset_when` est-elle atteinte par un modèle 2× plus capable ? Re-tester en priorité les SUNSET-CANDIDATES du run #2 (gandalf 34 ; code-graph 63 archivé depuis).
 5. **Candidats `model: fable`** — thor (74) et loki (75) uniquement : bench coût/gain (run identique opus vs fable) avant toute attribution frontmatter.
 6. **Runs longs** (thor, loki, managed agents) — ajouter au corps des agents : audit de chaque claim contre un résultat d'outil réel · rappel « tu opères en autonomie, ne demande pas de permission » · note timeouts clients longs (tours de minutes à heures).
 7. **Mémoire leçons** — câbler « un fichier `.md` de leçons par run, une leçon par fichier » dans le protocole mémoire (lovecraft 47, `docs/_memory/`).
 
 ## Critères d'acceptation
 
-- [ ] Rapport `docs/audits/durability-<date>.md` (run #3) — verdicts KEEP/WATCH/SUNSET-NOW, mode RESOLVED/NEW
-- [ ] Rapport d'allègement : agents modifiés + instructions retirées + justification (ou « défaut OK »)
-- [ ] Scan reasoning_extraction élargi : 0 occurrence non-vendorée
-- [ ] Décision documentée dans `model-policy.md` : effort xhigh généralisé conservé/abandonné (avec mesure)
-- [ ] Décision thor/loki `model: fable` : bench joint ou explicitement différée
-- [ ] Golden tests + `generate-registry.cjs` verts après modifications
+- [x] Rapport `docs/audits/durability-<date>.md` (run #3) — verdicts KEEP/WATCH/SUNSET-NOW, mode RESOLVED/NEW → `docs/audits/durability-2026-06-10.md`
+- [x] Rapport d'allègement : agents modifiés + instructions retirées + justification (ou « défaut OK ») → **verdict « défaut OK »**, voir Journal
+- [x] Scan reasoning_extraction élargi : 0 occurrence non-vendorée (2 occurrences vendorées Figma, dont 1 contenu utilisateur — inoffensives)
+- [ ] Décision documentée dans `model-policy.md` : effort xhigh généralisé conservé/abandonné (avec mesure) — **bench requis** sur bruce/sargeras/2b3, non réalisable hors runs réels
+- [x] Décision thor/loki `model: fable` : bench joint ou explicitement différée → **différée** (documentée dans le rapport run #3)
+- [x] Golden tests + `generate-registry.cjs` verts après modifications
+
+## Journal
+
+**2026-06-10 — passe exécutée (sauf benchs) :**
+
+- **Étape 1 (alléger) — verdict « défaut OK »** : le scan de densité prescriptive est un faux positif massif — les marqueurs `CRITICAL` sont des labels de sévérité d'audit, pas des instructions au modèle. Les `OBLIGATOIRE` restants (~15) sont des contraintes de contrat légitimes (prérequis VPS, double confirmation picsou avant kill, source de vérité design, handoff Ranma sur migration). Les passes antérieures (chirurgical, concision) avaient déjà retiré le hand-holding Opus. **Aucun allègement de masse nécessaire.**
+- **Étape 2 (reasoning_extraction)** : scan élargi FR+EN — 0 occurrence dans les agents ulk.
+- **Étape 4 (durabilité run #3)** : rapport produit. Fait clé : 5 des 6 WATCH et 1 des 2 SUNSET-CANDIDATES du run #2 ont été archivés le 2026-06-09 — file WATCH réduite à godspeed + xavier, gandalf seul SUNSET-CANDIDATE. 0 SUNSET-NOW (Fable 5 ne change pas le runtime par défaut ; coût inversé en session fable).
+- **Étape 6 (runs longs)** : claim-audit + autonomie + leçons ajoutés aux garde-fous de thor (74) et règles strictes de loki (75) ; § 3bis « Runs longs » dans `managed-agents-protocol.md` (timeouts clients minutes→heures).
+- **Étape 7 (mémoire leçons)** : invariant « une leçon = un fichier vault » explicité dans `memory-protocol.md` + câblage MEMORY.md avant phase Report pour thor/loki/managed.
+
+**Reste ouvert (carte en `wip`)** : étape 3 (bench effort xhigh vs high sur bruce/sargeras/2b3) et étape 5 (bench thor/loki opus vs fable) — exigent des runs réels mesurés.
