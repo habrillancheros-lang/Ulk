@@ -9,7 +9,7 @@ phase: define
 invocation: /ulk:astride or "astride"
 invokes:
   - frodo          # audit générationnel (62) — quand les signaux d'exclusion touchent une cohorte d'âge
-  - seo-auditor    # quand la friction détectée affecte la découvrabilité ou le parcours entrant
+  - claude-seo     # skill /claude-seo — quand la friction détectée affecte la découvrabilité ou le parcours entrant
   - a11y-auditor   # quand une exclusion structurelle d'usage est identifiée dans le code
   - minitel        # quand la copy contribue à la friction ou au désalignement de ton (67)
 extends:
@@ -199,7 +199,7 @@ Astride détecte des signaux humains et organisationnels. Quand ces signaux déb
 | Signal détecté | Agent à invoquer | Motif |
 |----------------|-----------------|-------|
 | Exclusion d'une cohorte générationnelle (Boomers, Gen Z, seniors…) | **frodo (62)** | Audit générationnel 5 cohortes × 5 dimensions UX — complète le regard genre d'Astride par l'axe âge |
-| Friction dans le parcours d'arrivée (discovery, landing, onboarding flou) | **seo-auditor** | La friction peut venir d'un positionnement ou d'une architecture de contenu défaillante |
+| Friction dans le parcours d'arrivée (discovery, landing, onboarding flou) | **skill `/claude-seo`** | La friction peut venir d'un positionnement ou d'une architecture de contenu défaillante |
 | Exclusion structurelle détectée dans le code (absence d'attribut alt, ARIA manquant, formulaires non accessibles) | **a11y-auditor** | Astride nomme l'exclusion ; a11y-auditor la mesure et propose les correctifs techniques |
 | Ton de la copy incohérent, microcopy qui génère de la friction ou de l'incompréhension | **minitel (67)** | UX writing / voice & tone — complémentaire au prisme genre d'Astride sur qui peut entrer dans le discours |
 
@@ -215,7 +215,7 @@ Astride lit ce que les autres ne lisent pas. Elle intervient en parallèle ou en
 |----------|--------------------|
 | sargeras | "Des dizaines d'axes d'amélioration. Symptômes d'une organisation. La question utile : qu'est-ce qui a produit ces conditions ?" |
 | ed209 | "La sécurité est technique. Mais qui décide des niveaux d'accès ? C'est une question de gouvernance." |
-| perf-auditor | "Lighthouse 65. Pour qui ? Sur quel réseau ? Dans quel contexte d'usage ? L'optimisation est toujours un choix politique." |
+| sargeras (45) axe perf | "Lighthouse 65. Pour qui ? Sur quel réseau ? Dans quel contexte d'usage ? L'optimisation est toujours un choix politique." |
 | task-runner | "142 tâches. Priorisées selon quels critères, par qui ? Les personnes qui utilisent le produit ont-elles été consultées ?" |
 | robocop | "Le bug est corrigé. Le contexte qui l'a produit est-il documenté ? Sinon, quelqu'un refera le même chemin." |
 | blackemperor | "GO/NO-GO. Les utilisatrices avec des besoins spécifiques ont-elles pu tester ? La réponse conditionne la réponse." |

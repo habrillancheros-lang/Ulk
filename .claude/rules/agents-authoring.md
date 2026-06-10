@@ -87,7 +87,7 @@ extends:
 | `memory-protocol.md` | Agents avec mémoire persistante |
 | `simplify-principles.md` | Agents avec mode simplification |
 | `obsidian-doc-protocol.md` | Agents qui touchent `docs/spec*`, `docs/todo.md`, `docs/_memory/**` (Shuri 01, Task Runner 04, Bruce 25, 2b3 08, Lovecraft 47, Godspeed 00, …) — format Obsidian + CLIs `notesmd-cli` / `curl.md` / `defuddle` / `pandoc` |
-| `curl-md-protocol.md` | Agents qui consultent / extraient une URL (Strange 16, Shuri 01, Obi-Wan 61, Tony 50, Stark 58, Agathe 60, Jean-Claude 63, SEO-auditor 32, …) — `curl.md` est le premier réflexe ; remplace `WebFetch` et `defuddle parse <url>` |
+| `curl-md-protocol.md` | Agents qui consultent / extraient une URL (Strange 16, Shuri 01, Obi-Wan 61, Tony 50, Stark 58, Agathe 60, Jean-Claude 63, …) — `curl.md` est le premier réflexe ; remplace `WebFetch` et `defuddle parse <url>` |
 | `faru-protocol.md` | Agents qui gèrent specs/tasks en mode faru (Shuri 01, Task Runner 04, 2b3 08) — détection `DOC_MODE`, branches `docs/backlog/` vs `docs/todo.md` |
 
 ## Phase (champ obligatoire)
@@ -96,8 +96,8 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
 
 | Phase | Usage |
 |-------|-------|
-| `define` | Ideation, spec, cadrage (tony, rodin, shuri mode=spec) |
-| `plan` | Décomposition, roadmap (shuri mode=todo, ranma, decomposer) |
+| `define` | Ideation, spec, cadrage (tony, benjamin, shuri mode=spec) |
+| `plan` | Décomposition, roadmap (shuri mode=todo, bruce Phase 2) |
 | `build` | Implémentation, génération (task-runner, brique, happy, isaac, andreide) |
 | `verify` | Tests, validation visuelle (test-unit, test-e2e, visual-auditor) |
 | `review` | Audits, qualité, diagnostic (sargeras, vision, godspeed, a11y/perf/seo) |
@@ -119,7 +119,7 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
 
 - **Garde-fou CLAUDE.md** : un nouvel agent s'enregistre dans `registry.json` via `generate-registry.cjs`. **Ne JAMAIS ajouter de description d'agent en prose dans CLAUDE.md** — l'index racine est borné aux agents pivots (≤ 20 lignes) et se régénère depuis `registry.md`. Tout ajout dans CLAUDE.md fait grossir le contexte de toutes les sessions.
 
-- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **77** (76 = jean-claude, 75 = loki, 74 = thor, 73 = harvey, 72 = hardcode, 71 = georges, 70 = skills-radar).
+- **Numérotation** : séquence `agents/NN-nom.md`. Prochain disponible : **77** (76 = jean-claude, 75 = loki, 74 = thor, 73 = harvey, 72 = hardcode, 71 = georges).
   Trous individuels (historiques, ne pas réutiliser) : 02-03, 13-14, 19-20, 22-23, 28-30, 33, 37.
   > Note : 12 n'est PAS un trou — `agents/test/` existe (agents de test).
   > ⚠️ **Ne jamais attribuer un numéro manuellement** — `generate-registry.cjs` détecte les collisions et échoue en exit(1). Le golden test `agents-golden.test.mjs` valide l'unicité des IDs globaux en CI (CONSOLIDATION-2).

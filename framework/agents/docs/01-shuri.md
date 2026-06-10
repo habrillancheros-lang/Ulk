@@ -1132,7 +1132,7 @@ ls docs/.obsidian/ 2>/dev/null && echo "VAULT_PRESENT" || echo "VAULT_ABSENT"
 ```
 ✅ Documentation mise à jour.
 💡 Vault Obsidian détecté → Lancer "obsidian doc sync" pour synchroniser le vault.
-   Ou en mode automatique : obsidian-vault (39) mode=update
+   Ou en mode automatique : `notesmd-cli` (vault sans app desktop — obsidian-doc-protocol)
 ```
 
 **Si vault absent** — proposer de créer le vault :

@@ -11,7 +11,7 @@ agents-used:
   - ulk:blackemperor
   - ulk:vision
   - ulk:robocop
-  - ulk:ranma
+  - ulk:tony   # mode=audit — plan de migration (absorbe l'ex-ranma)
   - ulk:shuri
   - ulk:2b3
 ---
@@ -20,7 +20,7 @@ agents-used:
 
 This blueprint guides a full legacy codebase modernization: Strange reverse-documents
 everything from source, Blackemperor runs a dedicated legacy audit and applies automated
-fixes, the Backend bundle (Vision + Robocop) handles code quality, Ranma produces a
+fixes, the Backend bundle (Vision + Robocop) handles code quality, Tony (mode=audit) produces a
 migration plan if a stack change is needed, Shuri regenerates spec.md and todo.md to
 reflect the current state, and 2b3 closes the session with a clean checkpoint.
 
@@ -46,7 +46,7 @@ subsequent agent works from a written understanding of what the code actually do
 
 ### 2. Legacy audit + automated fixes — `/ulk:blackemperor mode=legacy`
 
-Runs: `shuri spec` → `vision audit` → `[vision simplify + perf-auditor]` (parallel) →
+Runs: `shuri spec` → `vision audit` → `[vision simplify + sargeras (perf)]` (parallel) →
 `robocop` → `shuri sync`. Produces a before/after metrics report and a modernization
 roadmap in `docs/`.
 
@@ -56,10 +56,10 @@ If Blackemperor did not fully resolve all issues, run Vision (8-dimension audit)
 Robocop (targeted error fixing) for a second pass. Useful for codebases with deep
 technical debt that benefit from iterating.
 
-### 4. Migration plan (optional) — `/ulk:ranma`
+### 4. Migration plan (optional) — `/ulk:tony` mode=audit
 
 Only needed when a stack change is on the table (e.g. CRA → Vite, Vue 2 → Vue 3,
-PHP monolith → API + SPA). Ranma analyzes the source stack and produces a phased
+PHP monolith → API + SPA). Tony analyzes the source stack and produces a phased
 migration plan with effort estimates.
 
 ### 5. Regenerate spec + todo — `/ulk:shuri`
@@ -77,5 +77,5 @@ the repo in a clean, documented state.
 - `docs/rewrite/` — complete reverse documentation suite (6 files)
 - `docs/spec.md` — regenerated from current code reality
 - `docs/todo.md` — prioritized modernization backlog (P0–P3)
-- `docs/` — audit and migration reports from Blackemperor and Ranma
+- `docs/` — audit and migration reports from Blackemperor and Tony
 - Clean git commit with all changes tracked

@@ -1399,7 +1399,7 @@
       "category": "sync",
       "model": "sonnet",
       "phase": "ship",
-      "description": "Communicate product changes inside and outside the team — translate commits / changelogs for non-tech teams, write public release notes / announcements / posts, sync Notion / Linear / Resend. Use for 'release notes' / 'announce' / 'translate changelog' / 'update notion' / 'sync to linear' / 'brigitte'. Not for code changes (robocop) or LLM context docs (friday).",
+      "description": "Communicate product changes inside and outside the team — translate commits / changelogs for non-tech teams, write public release notes / announcements / posts, sync Notion / Linear / Resend. Use for 'release notes' / 'announce' / 'translate changelog' / 'update notion' / 'sync to linear' / 'brigitte'. Not for code changes (robocop) or LLM context docs (lovecraft/context-mode).",
       "tools": [
         "View",
         "Read",

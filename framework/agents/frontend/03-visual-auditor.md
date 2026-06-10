@@ -497,7 +497,7 @@ Lancer `robocop` pour fixer automatiquement :
 - [ ] Assets 404
 - [ ] Erreurs JS detectees
 
-Lancer `perf-auditor` pour analyse approfondie :
+Lancer `sargeras` (45, axe perf) pour analyse approfondie :
 - [ ] Bundle analysis
 - [ ] Lazy loading opportunities
 
@@ -612,18 +612,18 @@ Apres la capture visuelle et l'analyse DOM/CSS, deux skills complementaires peuv
 
 Convention : citer la skill et la loi/le pattern dans la section "Findings" du rapport, sans dupliquer son contenu (la skill produit son propre output structure).
 
-### Délégation SVG (svg-analyzer)
+### Délégation SVG (vision)
 
 Si l'inventaire initial détecte **> 5 SVG custom** (icônes inline, illustrations, animations SVG) :
 
 ```
 Task tool → subagent_type: "general-purpose"
-Prompt: "Read framework/agents/frontend/05-svg-analyzer.md then follow its instructions.
+Prompt: "Read framework/agents/audit/05-vision.md then follow its instructions (focus SVG : inventaire, a11y, optimisation).
 CONTEXTE: [liste des SVG détectés, chemins]
 Retourne : inventaire composants, problèmes a11y SVG, opportunités d'optimisation."
 ```
 
-Le rapport visual-auditor intègre la synthèse svg-analyzer dans la section "Assets & Performance" (ne pas dupliquer le détail — pointer vers le sous-rapport).
+Le rapport visual-auditor intègre la synthèse SVG dans la section "Assets & Performance" (ne pas dupliquer le détail — pointer vers le sous-rapport).
 
 ---
 

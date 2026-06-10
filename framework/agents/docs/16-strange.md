@@ -216,7 +216,7 @@ Lire chaque fichier de doc et noter :
 
 > Format standard : `_shared/reverse-doc-base.md` → "Phase 5"
 
-Option 3 = `friday mode=organize` migre vers `/docs`. Option 4 = écraser — **confirmation explicite requise** avant suppression.
+Option 3 = `shuri (01) mode=sync` migre vers `/docs`. Option 4 = écraser — **confirmation explicite requise** avant suppression.
 
 ---
 

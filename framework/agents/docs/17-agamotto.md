@@ -48,7 +48,7 @@ Produire un ensemble complet de documents dans `docs/design-system/` en analysan
 | Figma existant, doc absente ou obsolete | **Agamotto** |
 | Aligner code et design (trouver les ecarts) | **Agamotto** |
 | Implementer depuis un design | **brique** (15-frontend/01) |
-| Generer des fichiers .pen depuis le code | **pencil-generator** (15-frontend/06) |
+| Generer des fichiers .pen depuis le code | *(capacite retiree — ex-pencil-generator, archive 2026-06-09)* |
 
 ---
 
@@ -338,6 +338,5 @@ Phase 1.1 detection source → 1.2 extraction (Figma/Pencil/Penpot/local) → 1.
 |-------|----------|
 | **strange (16)** | Frere — Strange documente le code, Agamotto documente le design |
 | **brique (15-frontend/01)** | Complement — Agamotto documente, brique implemente |
-| **pencil-generator (15-frontend/06)** | Complement — pencil-generator genere du .pen depuis le code, Agamotto documente ce qui est dans le .pen |
 | **visual-auditor (15-frontend/03)** | Complement — visual-auditor audite le rendu web, Agamotto audite le fichier source design |
-| **friday (09)** | Post-traitement — friday valide le frontmatter et indexe les documents generes |
+| **shuri (01) mode=sync** | Post-traitement — valide le frontmatter et indexe les documents generes |

@@ -140,7 +140,7 @@ Chaque axe scoré /10 + verdict global pondéré.
 
 Toujours terminer par : "Voulez-vous que je détaille l'axe X / qu'on enchaîne sur une roadmap (mode `roadmap`) / qu'on creuse les opportunités IA (mode `llm-integration`) ?"
 
-> **Signal innovation community** : si `docs/skills-radar/` contient un rapport < 14 jours, signaler les candidats SPIKE/ADOPT dans l'axe "Opportunités IA" — ce sont des signaux d'innovation marché à intégrer à la roadmap produit.
+> **Signal innovation community** : si `ulk skills list` révèle des skills externes non évaluées, signaler les candidats SPIKE/ADOPT dans l'axe "Opportunités IA" — ce sont des signaux d'innovation marché à intégrer à la roadmap produit.
 
 ---
 
@@ -311,4 +311,4 @@ Toujours terminer par une proposition d'enchaînement : "Voulez-vous que Shuri (
 > - **`pm-product-discovery`** : `opportunity-solution-tree` (Teresa Torres — arbre opportunité→solution) · `identify-assumptions` + `prioritize-assumptions` (Savoia *The Right It* — cartographie + test des hypothèses risquées) → mode `advise` (valider une idée avant de coder) et axe *Vision/Parcours* du mode `audit`.
 > - **`pm-data-analytics`** : `ab-test-analysis` (significativité statistique A/B) · `cohort-analysis` (rétention par cohorte) → axe *Données & instrumentation* du mode `audit` et questions de churn/rétention en `advise`.
 >
-> Distinctes des cohortes **générationnelles** de Frodo (62, audience) et de `customer-research` (JTBD qualitatif). Installation : `/plugin marketplace add phuryn/pm-skills` puis `/plugin install pm-product-discovery pm-data-analytics`. Les 7 autres plugins (strategy, execution, GTM, marketing-growth, market-research, ai-shipping, toolkit) redondent obiwan / marketing-maestro (36) / shuri (01) — **ne pas** les installer.
+> Distinctes des cohortes **générationnelles** de Frodo (62, audience) et de `customer-research` (JTBD qualitatif). Installation : `/plugin marketplace add phuryn/pm-skills` puis `/plugin install pm-product-discovery pm-data-analytics`. Les 7 autres plugins (strategy, execution, GTM, marketing-growth, market-research, ai-shipping, toolkit) redondent obiwan mode=marketing / shuri (01) — **ne pas** les installer.

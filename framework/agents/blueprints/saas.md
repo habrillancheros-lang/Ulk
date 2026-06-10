@@ -13,7 +13,7 @@ stack:
 agents-used:
   - ulk:bruce
   - ulk:shuri
-  - bundle:backend (ulk:vision · ulk:robocop · ulk:perf-auditor)
+  - bundle:backend (ulk:vision · ulk:robocop · ulk:sargeras axe perf)
   - bundle:frontend (ulk:brique · ulk:frontend-qa · ulk:visual-auditor)
   - ulk:picsou
   - ulk:deploy:vercel
@@ -56,7 +56,7 @@ Génère `docs/spec.md` (cahier des charges) et `docs/todo.md` (Obsidian Kanban 
 ```
 bundle backend
 ```
-Vision audite l'architecture, Robocop corrige les erreurs de typage/lint, Perf-auditor identifie les N+1 et goulots potentiels. Résultat : routes API solides et schéma DB validé.
+Vision audite l'architecture, Robocop corrige les erreurs de typage/lint, Sargeras (axe perf) identifie les N+1 et goulots potentiels. Résultat : routes API solides et schéma DB validé.
 
 ### 4. Bundle Frontend — composants UI
 ```

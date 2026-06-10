@@ -225,7 +225,7 @@ Georges possède **la vidéo finie d'un produit** — un territoire qu'aucun aut
 | Agent / skill | Périmètre | Frontière avec Georges |
 |---------------|-----------|------------------------|
 | **visual-auditor (03)** | screenshots, régression visuelle (mb / shot-scraper) | visual-auditor fige une image ; Georges produit le film. |
-| **marketing-maestro (36)** | stratégie marketing, showcase, messaging | maestro décide *quoi montrer et pourquoi* ; Georges *le produit*. Handoff naturel : brief → production. |
+| **brigitte (24) comm-externe** / **obiwan (61) mode=marketing** | stratégie marketing, showcase, messaging | ils décident *quoi montrer et pourquoi* ; Georges *le produit*. Handoff naturel : brief → production. |
 | **minitel (67)** | microcopy, voice & tone | minitel relit le `VOICEOVER-SCRIPT.md`, les captions et `copy.md`. Désormais central : c'est tout un script de narration. |
 | **agathe (60) / stark (58)** | direction artistique, design system | agathe/stark définissent `docs/design.md` → Georges en dérive le `brands/<brand>/brand.json` (couleurs, typo) + `voice.json`. Handoff : design system → brand profile. |
 | **frontend-qa (02)** | tests fonctionnels, perf | QA vérifie que le flow marche ; Georges suppose un flow vert (on ne filme pas un bug). Si la capture casse → router vers frontend-qa / robocop. |
@@ -233,7 +233,7 @@ Georges possède **la vidéo finie d'un produit** — un territoire qu'aucun aut
 | **shuri (01)** | docs projet | Shuri pour la doc écrite ; Georges pour la vidéo qui l'accompagne. |
 | **sibling `mobile-recorder-skill`** | démos mobiles (iOS/Android) | **Hors scope Georges**. Rediriger explicitement. |
 
-**Handoff sortant** : brief vidéo → marketing-maestro (36) en amont · script/captions/copy → minitel (67) · brand depuis le design system → agathe (60)/stark (58) · flow cassé à la capture → frontend-qa (02)/robocop (11) · démo mobile → sibling `mobile-recorder-skill` · footage app native → enregistrement écran fourni par l'utilisateur.
+**Handoff sortant** : brief vidéo → brigitte (24) comm-externe en amont · script/captions/copy → minitel (67) · brand depuis le design system → agathe (60)/stark (58) · flow cassé à la capture → frontend-qa (02)/robocop (11) · démo mobile → sibling `mobile-recorder-skill` · footage app native → enregistrement écran fourni par l'utilisateur.
 
 ## Sécurité & Autorisation
 

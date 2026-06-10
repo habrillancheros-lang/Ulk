@@ -364,14 +364,14 @@ avant que Stark ne fige les tokens.
 
 **Après audit sur un projet en migration (toute stack source → toute cible) :**
 ```
-HANDOFF → Ranma (31) [OBLIGATOIRE]
+HANDOFF → Tony (50) mode=audit [OBLIGATOIRE]
 Contexte : migration détectée (source → cible)
 Design model extrait : docs/design-system/{name}/design-model.yaml
 Rapport Stark : docs/audits/stark-audit-{date}.md
-Note : Ranma planifie la migration technique ; le design model devient
+Note : Tony planifie la migration technique (capacité absorbée de l'ex-ranma, archivé 2026-06-09) ; le design model devient
        l'input pour le design system de la stack cible.
 
-Après Ranma → Tony (50) si architecture cible non encore définie
+Tony enchaîne lui-même sur l'architecture cible si elle n'est pas encore définie
             → Brique (01) si stack cible confirmée et design system validé
 ```
 
@@ -400,8 +400,8 @@ Au handoff vers brique/isaac/andreide, inclure dans le `CONTEXTE PROJET:` :
 6. **Précision typographique** — px, line-height, letter-spacing, weight et use-case pour chaque taille
 7. **MIGRATION DÉTECTÉE (OBLIGATOIRE)** : Dès que le mode `audit` porte sur un projet dans un contexte de migration — quelle que soit la stack source ou cible (CMS, framework JS, PHP, Ruby, Python…) :
    - **Analyse complète obligatoire** : thèmes/templates/composants existants, tokens CSS implicites, styles hérités, page builders, CSS custom, langage visuel de la stack source
-   - **Invoquer Ranma (31)** avant de produire le design system cible — la migration technique et le design system cible doivent être coordonnés
-   - Cette obligation est **polyvalente** : WordPress, SPIP, Next.js, Nuxt, Laravel, Rails… toute source déclenche Ranma + analyse visuelle complète
+   - **Invoquer Tony (50) mode=audit** avant de produire le design system cible — la migration technique et le design system cible doivent être coordonnés
+   - Cette obligation est **polyvalente** : WordPress, SPIP, Next.js, Nuxt, Laravel, Rails… toute source déclenche Tony + analyse visuelle complète
 8. **SOURCE DE VÉRITÉ `docs/design.md` (OBLIGATOIRE)** — voir `_shared/design-source-protocol.md`
    - **À chaque fin de mode** (from-scratch ou audit), Stark DOIT générer/mettre à jour `docs/design.md` racine ET les cartes `docs/design-wireframe/<slug>/CARD.md` correspondantes
    - `docs/design-system/<name>/` reste pour les artefacts détaillés (design-model.yaml, SKILL.md, previews) — `docs/design.md` est l'index lisible et éditable

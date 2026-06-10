@@ -358,4 +358,4 @@ Mode full :
 
 **Appelé par :** blackemperor (mode=audit, mode=legacy, mode=release)
 **Appelle :** /simplify (bundled skill natif)
-**Complète :** a11y-auditor (06), perf-auditor (07) pour audit complet multi-agents
+**Complète :** a11y-auditor (06), sargeras (45) axe perf pour audit complet multi-agents

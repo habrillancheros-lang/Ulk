@@ -58,7 +58,7 @@ Il ne propose jamais sans chiffrer impact × effort × risque.
 | `archi` | sous-agent archi review | couplages problématiques |
 | `secu` | ed209(52) scan rapide | vulnérabilités potentielles |
 | `dx` | sous-agent DX | friction développeur |
-| `cost` | cutkiller(51) analyse | gaspillages infra/token |
+| `cost` | picsou(56) audit read-only | gaspillages infra/token |
 
 Par défaut (sans `--axes`) : `dette` + `archi` + `perf` — les 3 axes à plus fort ROI.
 
@@ -77,7 +77,7 @@ Selon axes demandés, spawner en parallèle :
 
 - **dette** → `sargeras(45)` mode=light (lecture seule, pas de rapport complet)
 - **secu** → `ed209(52)` scan rapide
-- **cost** → `cutkiller(51)` analyse
+- **cost** → `picsou(56)` audit read-only
 
 Chaque sous-agent retourne : top 5 findings scorés, pas de rapport complet.
 

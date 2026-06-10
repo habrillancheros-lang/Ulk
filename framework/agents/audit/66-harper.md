@@ -441,7 +441,7 @@ with fresh eyes »*. Pas de compétition (un seul reviewer), juste le cadrage
 | Audit projet entier | `sargeras` (45) |
 | Vérifier code vs spec | `verify` (65) |
 | Audit sécurité OWASP | `ed209` (52) |
-| Audit a11y / perf / SEO | `a11y-auditor` (06) · `perf-auditor` (07) · `seo-auditor` (32) |
+| Audit a11y / perf / SEO | `a11y-auditor` (06) · `sargeras` (45) axe perf · skill `/claude-seo` |
 | Code review standard PR | plugin `/pr-review-toolkit:review-pr` ou skill `/code-review` |
 | Fix d'une erreur de build | `robocop` (11) |
 | Devil's advocate sur stratégie | `benjamin` (64) |

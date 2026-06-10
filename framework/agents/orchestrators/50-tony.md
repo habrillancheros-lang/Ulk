@@ -308,15 +308,15 @@ Intégrer le verdict de Benjamin dans le rapport (section "3. Architecture > Not
 - Si Benjamin challenge → présenter sa contre-proposition avec tradeoffs honnêtes
 - **Règle finale** : Tony tranche — Benjamin challenge, il ne décide pas
 
-#### 3.4 — Veille skills community (skills-radar)
+#### 3.4 — Veille skills community (`ulk skills list`)
 
-> **Signal optionnel** : si le rapport `docs/skills-radar/` le plus récent existe et date de < 14 jours, le consulter pour enrichir l'écosystème de la stack recommandée. Signaler tout candidat SPIKE ou ADOPT pertinent dans la section "Écosystème" du rapport Tony.
+> **Signal optionnel** : si un état des skills externes existe (`ulk skills list`), le consulter pour enrichir l'écosystème de la stack recommandée. Signaler tout candidat SPIKE ou ADOPT pertinent dans la section "Écosystème" du rapport Tony.
 
 ```bash
-ls docs/skills-radar/*.md 2>/dev/null | tail -1
+ulk skills list 2>/dev/null
 ```
 
-Si absent ou > 14 jours → ignorer (l'utilisateur peut lancer `/ulk:skills-radar` séparément).
+Si indisponible → ignorer (l'utilisateur peut lancer `ulk skills update` séparément).
 
 ### Phase 4 : Timing & Blueprint
 
@@ -583,7 +583,7 @@ find . -type d -name "tests" -o -name "__tests__" -o -name "spec" 2>/dev/null | 
 | Django | `ls */models.py */views.py */urls.py 2>/dev/null` |
 | Jekyll/Hugo | `ls _posts/ content/ layouts/ _layouts/ 2>/dev/null` |
 
-**Livrable de Phase 1bis** : Produire la synthèse source (format Ranma Phase 1.3) et l'inclure dans le rapport Tony. Puis invoquer Ranma (31) en passant ce contexte enrichi.
+**Livrable de Phase 1bis** : Produire la synthèse source ET le **plan de migration par phases** (inventaire → mapping source/cible → étapes incrémentales avec critères de bascule) directement dans le rapport Tony — capacité absorbée de l'ex-ranma (archivé 2026-06-09, ranma ⊂ tony mode=audit).
 
 ### Phase 2 : Questionnaire d'audit
 
@@ -669,9 +669,9 @@ Points de non-retour :
 8. **RESTER DANS SON RÔLE** : Tony recommande et estime. Shuri spécifie. Task-runner implémente. Ne pas déborder.
 9. **MIGRATION DÉTECTÉE (OBLIGATOIRE)** : Dès que le mode `audit` révèle un contexte de migration — quelle que soit la stack source ou la stack cible (CMS, framework JS, PHP, Ruby, Python, mobile, etc.) — deux actions IMPÉRATIVES avant toute recommandation :
    - **Analyse complète du code source** : structure, templates/composants, plugins/dépendances, types de données, API, intégrations tierces, assets
-   - **Invoquer Ranma (31)** immédiatement — ne pas attendre la confirmation de la stack cible
+   - **Produire le plan de migration par phases** (Phase 1bis) immédiatement — ne pas attendre la confirmation de la stack cible
    
-   Cette obligation est **polyvalente** : WordPress → Astro, SPIP → Next.js, Next.js → Nuxt, Laravel → NestJS, Rails → Django, Jekyll → Hugo… toute combinaison source/cible déclenche Ranma + analyse complète.
+   Cette obligation est **polyvalente** : WordPress → Astro, SPIP → Next.js, Next.js → Nuxt, Laravel → NestJS, Rails → Django, Jekyll → Hugo… toute combinaison source/cible déclenche le plan de migration + analyse complète.
 
 ---
 
@@ -681,10 +681,10 @@ Points de non-retour :
 |-----------|----------------|
 | from-scratch terminé | → Shuri (01) `mode=spec` |
 | audit avec plan accepté | → Shuri (01) `mode=todo` |
-| audit avec migration acceptée | → Ranma (31) migration planner |
-| audit + migration détectée (toute source → toute cible) | → **Ranma (31) OBLIGATOIRE** — ne pas attendre la confirmation de la stack cible |
+| audit avec migration acceptée | → Tony lui-même : plan de migration en Phase 1bis (capacité absorbée de l'ex-ranma) |
+| audit + migration détectée (toute source → toute cible) | → **plan de migration Phase 1bis OBLIGATOIRE** — ne pas attendre la confirmation de la stack cible |
 | Choix stratégique ou bet technologique à challenger | → **Benjamin (64)** (Phase 3.3 — devil's advocate, before finalizing) |
-| Besoin d'estimation coûts précise | → Picsou (26) |
+| Besoin d'estimation coûts précise | → Picsou (56) |
 | Projet mobile confirmé | → Happy (49) pour API design |
 | Projet Apple confirmé | → Isaac (27) après spec |
 | Projet Android confirmé | → Andreide (48) après spec |

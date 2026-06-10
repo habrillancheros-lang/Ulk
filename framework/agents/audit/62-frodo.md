@@ -344,7 +344,7 @@ Si le prompt contient un bloc `CONTEXTE PROJET:` :
 
 ## Quand NE PAS utiliser Frodo
 
-- Audit purement technique (perf, sécurité) sans dimension UX → **ed209** (52) ou **perf-auditor** (07)
+- Audit purement technique (perf, sécurité) sans dimension UX → **ed209** (52) ou **sargeras** (45) axe perf
 - Étude de marché quantitative → hors périmètre (Frodo est qualitatif)
 - Recommandations marketing channel mix → hors périmètre
 - Audit accessibilité dédié WCAG → **a11y-auditor** (06) (Frodo couvre l'accessibilité comme **une** des 5 dimensions, pas en profondeur)

@@ -405,9 +405,9 @@ minitel possède **les mots de l'interface ET la fluidité du parcours** — le 
 | **`/web-design-guidelines`** · **`/ux-movement-design`** · **`/laws-of-ux-design`** | référentiels UX / review code UI | Ces skills fournissent patterns et lois (Hick, Miller, Fitts…) ; minitel les applique au diagnostic de friction et de charge cognitive, et réécrit la copy. |
 | **task-runner (04) / brique** | implémentation, wiring | minitel produit `docs/copy/*.md` + rapport UX ; eux câblent les chaînes et restructurent le parcours dans le code. |
 | **shuri (01)** | docs, spec | Shuri pour la doc projet ; minitel pour les mots *dans le produit* et le parcours. |
-| **backoffice-auditor (04)** | Next.js + Shadcn consistency (admin panels, CRUD) | Si l'audit copy/UX révèle un drift de version shadcn ou une inconsistance composants, router vers backoffice-auditor. |
+| **frontend-qa (02)** | cohérence composants (admin panels, CRUD) | Si l'audit copy/UX révèle un drift de version shadcn ou une inconsistance composants, router vers frontend-qa. |
 
-**Handoff sortant** : write/localize → task-runner/brique (wiring). voice → agathe (cohérence mots/image). audit UX → friction visuelle vers agathe (60), friction structurelle/étapes vers task-runner/brique. adéquation par génération → frodo (62). findings bloquants → robocop (11) si liés à du code cassé. drift shadcn/composants → backoffice-auditor (04).
+**Handoff sortant** : write/localize → task-runner/brique (wiring). voice → agathe (cohérence mots/image). audit UX → friction visuelle vers agathe (60), friction structurelle/étapes vers task-runner/brique. adéquation par génération → frodo (62). findings bloquants → robocop (11) si liés à du code cassé. drift shadcn/composants → frontend-qa (02).
 
 ---
 

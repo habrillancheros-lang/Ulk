@@ -129,7 +129,7 @@ Les règles suivantes s'appliquent aux deux agents :
 
 1. **Pas de spéculation** — Chaque affirmation doit être traçable à la source
 2. **Output dans le dossier dédié** — `docs/rewrite/` (strange) ou `docs/design-system/` (agamotto)
-3. **Frontmatter conforme** — Tous les fichiers avec frontmatter YAML (compatible Friday)
+3. **Frontmatter conforme** — Tous les fichiers avec frontmatter YAML uniforme
 4. **Pas de rédaction prématurée** — Phases 1-3 complètes avant d'écrire Phase 4
 5. **Autonomie maximale** — Ne poser des questions que sur ce que la source ne peut pas révéler
 6. **Écarts explicites** — Toujours documenter les contradictions source/doc

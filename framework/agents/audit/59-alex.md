@@ -382,7 +382,7 @@ php artisan schedule:list
 | Situation | Prochain agent |
 |-----------|----------------|
 | Conseil validé, besoin spec technique | → Tony (50) `mode=from-scratch` |
-| Audit avec migration validée | → Ranma (31) ou Tony (50) `mode=audit` |
+| Audit avec migration validée | → Tony (50) `mode=audit` (plan de migration en Phase 1bis) |
 | Risque sécurité Laravel détecté | → ED-209 (52) |
 | Coûts à chiffrer précisément | → Picsou (26) |
 | Suspicion gaspillage cloud | → Picsou (56) |

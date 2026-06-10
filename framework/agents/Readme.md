@@ -18,7 +18,6 @@ agents/
 "godspeed"                     # Diagnostic rapide + suggestions
 "team"                         # Conseils Agent Teams
 "plan"                         # Activer le mode Plan
-"sensei"                       # Mode apprentissage
 ```
 
 ### Agents Principaux (01-09)
@@ -31,9 +30,6 @@ agents/
 ├── 05-vision.md               # Code audit (8 dimensions, score /10) + simplification via /simplify
 │                              # (fusionne code-auditor + code-simplifier)
 ├── 06-a11y-auditor.md         # Audit accessibilite WCAG 2.1/2.2
-├── 07-perf-auditor.md         # Audit performance (Core Web Vitals, bundle, DB)
-└── 09-friday.md               # Docs manager : context.md snapshot + /docs organisation, health
-                               # (fusionne context-generator + documentalist)
 ```
 
 ### Orchestrateurs
@@ -45,7 +41,7 @@ agents/
 ├── 27-isaac.md                # Apple orchestrator : lit docs/api/ (Happy) → SwiftUI starter kit → App Store
 ├── 45-sargeras.md             # Audit omniscient : 10 axes, metriques, scores, verdict
 ├── 47-lovecraft.md            # lovecraft : super agent doc Obsidian (audit → reconstruction → vault)
-│                              # Orchestre shuri (01) + strange (16) + friday (09) + obsidian-vault (39)
+│                              # Orchestre shuri (01) + strange (16) + notesmd-cli (vault direct)
 ├── 48-andreide.md                # andreide : orchestrateur Android natif, lit docs/api/ (Happy) → Kotlin/Compose ou Flutter → Google Play
 └── 49-happy.md                # happy : architecte API exhaustif → docs/api/ (OpenAPI 3.1, auth, push) · Prérequis pour Isaac + Andreide
 ```
@@ -75,18 +71,9 @@ agents/
 ├── 21-bifrost.md              # Notion bridge : import (Notion → local) + export (Markdown → Notion QA)
 │                              # (fusionne notion-importer + beetlejuice)
 ├── 24-brigitte.md             # Communications bienveillantes + sync Notion/Linear
-├── 26-picsou.md               # Estimateur couts hebergement (compare providers)
-├── 31-ranma.md                # Migration planner (WP→SPIP, Next→Nuxt, etc.)
-├── 32-seo-auditor.md          # Audit SEO & GEO (technique, on-page, citations IA)
 ├── 34-gandalf.md              # Context guardian (hygiene session, discipline, context rot)
-├── 35-project-decomposer.md   # Decompose specs en prompts Claude Code autonomes
-├── 36-marketing-maestro.md    # Orchestrateur marketing showcase (CRO, copywriting)
-├── 38-sensei.md               # Mode apprentissage (explications, diagrammes ASCII, HTML)
-├── 39-obsidian-vault.md       # /docs → vault Obsidian + todos → Kanban boards
 ├── 40-astride.md              # Code review sarcastique + conseils vraie vie
 ├── 41-amiral.md               # Audit generalisabilite → branche autonome/open-source
-├── 42-claude-md-optimizer.md  # Audit + optimisation CLAUDE.md
-├── 43-tools-checker.md        # Diagnostic environnement (CLI + Skills)
 └── 45-sargeras.md             # Audit omniscient (10 axes, metriques, scores, verdict)
 ```
 
@@ -100,9 +87,6 @@ agents/15-frontend/
 ├── 01-brique.md               # Figma OU HTML/Tailwind → shadcn/ui (React/Vue)
 ├── 02-frontend-qa.md          # Audit frontend unifie : full, landing page, shadcn deep
 ├── 03-visual-auditor.md       # Audit visuel via Chrome DevTools MCP
-├── 04-backoffice-auditor.md   # Audit coherence Back Office (Next.js + Shadcn)
-├── 05-svg-analyzer.md         # Analyse React/Next.js → inventaire → SVG via Shad2SVG API
-├── 06-pencil-generator.md     # Next.js → fichiers .pen avec design tokens
 └── checklists/                # Checklists de reference QA frontend
     ├── ux-checklist.md        # Navigation, user flows, interactions
     ├── ui-checklist.md        # Visual consistency, typography, colors
@@ -237,7 +221,7 @@ CLI : `claude --teammate-mode in-process`
 
 ```bash
 "Analyse ce projet, genere spec et todo, puis sync la doc"
-# → shuri mode=full (01) → friday (09)
+# → shuri mode=full (01)
 
 "Setup dans Linear et Notion"
 # → brigitte (24)
@@ -319,7 +303,6 @@ CLI : `claude --teammate-mode in-process`
 ### Apprentissage
 
 ```bash
-"sensei"                              # Mode apprentissage interactif
 "Explique ce fichier"                 # Explication detaillee + diagrammes ASCII
 "Diagramme architecture"              # Genere diagramme ASCII
 "Genere une visualisation HTML"       # Page HTML interactive
@@ -334,9 +317,8 @@ CLI : `claude --teammate-mode in-process`
 "lovecraft sync"                      # MAJ rapide vault depuis derniers changements
 "lovecraft requirements"              # Liste plugins/MCPs/skills/CLIs requis
 
-# Agent vault seul (obsidian-vault)
-"obsidian vault"                      # /docs → vault Obsidian complet
-"obsidian kanban only"                # Todos uniquement → boards Kanban
+# Vault Obsidian (notesmd-cli, faru protocol)
+"obsidian vault"                      # lovecraft → vault Obsidian (écriture directe)
 "obsidian moc"                        # Regenerer le MOC (_HOME.md)
 ```
 
@@ -364,12 +346,11 @@ CLI : `claude --teammate-mode in-process`
 ### Audits
 ```
 "Audit code complet"                   # vision mode=audit
-"Audit performance"                    # perf-auditor
+"Audit performance"                    # sargeras (axe perf)
 "Audit accessibilite"                  # a11y-auditor
 "Simplifier le code"                   # vision mode=simplify
-"Audit SEO"                            # seo-auditor
-"Audit Back Office"                    # frontend/backoffice-auditor
-"Quick wins perf"                      # perf-auditor
+"Audit SEO"                            # skill /claude-seo
+"Quick wins perf"                      # sargeras (axe perf)
 ```
 
 ### Erreurs
@@ -395,8 +376,6 @@ CLI : `claude --teammate-mode in-process`
 ```
 shuri mode=full (01)     # spec → todo → sync
     ↓
-friday mode=context (09) # context.md snapshot
-    ↓
 brigitte (24)            # (optionnel, sync Notion/Linear)
 ```
 
@@ -415,7 +394,7 @@ brigitte (24)            # (optionnel, sync Notion/Linear)
 ```
 blackemperor mode=release
     ↓ (lance automatiquement)
-[vision + perf-auditor + a11y-auditor] (parallele)
+[vision + sargeras (perf) + a11y-auditor] (parallele)
     ↓
 robocop (si bloqueurs)
     ↓

@@ -109,9 +109,9 @@ Audit exhaustif d'un repository.
 ### Workflow
 
 1. **Phase 1 (SEQ)**: `spec-writer` → docs/spec.md
-2. **Phase 2 (PARALLEL)**: `code-auditor` + `perf-auditor` + `a11y-auditor` + `ed209` (sécurité)
+2. **Phase 2 (PARALLEL)**: `code-auditor` + `sargeras` (axe perf) + `a11y-auditor` + `ed209` (sécurité)
 3. **Phase 3 (SEQ)**: Consolidation → `todo-generator`
-4. **Phase 3.5 (SEQ)**: `claude-md-optimizer` → audit CLAUDE.md (score, optimisations)
+4. **Phase 3.5 (SEQ)**: `/claude-md-improver` (plugin officiel) → audit CLAUDE.md (score, optimisations)
 5. **Phase 4**: Rapport `docs/reports/audit-summary-YYYYMMDD.md`
 
 > **Note ED-209** : tourne en sous-agent isolé (Task tool), son rapport remonte dans `docs/audits/ed209-YYYYMMDD.md`. Seul le résumé (score + blockers) est intégré au rapport consolidé Phase 4 — le contexte principal n'absorbe pas les 50-100K tokens de l'audit complet.
@@ -121,10 +121,10 @@ Audit exhaustif d'un repository.
 | Métrique | Score | Source |
 |----------|-------|--------|
 | Code | X/10 | code-auditor (05) |
-| Performance | X/10 | perf-auditor (07) |
+| Performance | X/10 | sargeras (45) axe perf |
 | Accessibilité | X/10 | a11y-auditor (06) |
 | Sécurité | X/10 | **ed209 (52)** — 10 axes OWASP |
-| CLAUDE.md | X/10 | claude-md-optimizer (42) |
+| CLAUDE.md | X/10 | /claude-md-improver (plugin) |
 
 ---
 
@@ -141,7 +141,7 @@ Remise à niveau d'un projet legacy.
    - Recommandé si le projet n'a quasiment aucune documentation
 2. **Phase 1 (SEQ)**: `spec-writer` → archéologie du projet (peut exploiter `docs/rewrite/` si Strange a tourné)
 3. **Phase 2 (SEQ)**: `code-auditor` → diagnostic legacy
-4. **Phase 3 (PARALLEL)**: `/simplify` (bundled natif) + `perf-auditor`
+4. **Phase 3 (PARALLEL)**: `/simplify` (bundled natif) + `sargeras` (axe perf)
 3b. **Checkpoint contexte** : Si Automemory gandalf disponible et context_zone != "green" → proposer `/clear` et reprendre
 5. **Phase 4 (SEQ)**: `robocop` → corrections
 6. **Phase 5 (SEQ)**: `sync-local` + `todo-generator`
@@ -165,7 +165,7 @@ Checklist complète avant release avec verdict GO/NO-GO.
 
 1. **Phase 1 (SEQ)**: Détection contexte (si docs/spec.md existe, skip spec-writer)
 2. **Phase 2 (PARALLEL)**:
-   - `code-auditor` + `perf-auditor` + `a11y-auditor` + `ed209` (audits full codebase)
+   - `code-auditor` + `sargeras` (axe perf) + `a11y-auditor` + `ed209` (audits full codebase)
    - `/pr-review-toolkit:review-pr all parallel` (review diff/PR — bugs, types, tests, erreurs silencieuses)
 3. **Phase 3 (SEQ)**: `robocop` si blockers → tests
 4. **Phase 4 (SEQ)**: Vérification docs (CHANGELOG, version)
@@ -455,7 +455,7 @@ Livraison rapide en une commande.
 2. **Phase 2**: `spec-writer` + `todo-generator` + CHANGELOG
 3. **Phase 2.5** (conditionnel): `documentalist` (si major ou >5 fichiers docs)
 4. **Phase 3**: `brigitte` (sync Notion/Linear)
-5. **Phase 4**: `sync-local` (README + CLAUDE.md) + `claude-md-optimizer` (audit + optimisation)
+5. **Phase 4**: `sync-local` (README + CLAUDE.md) + `/claude-md-improver` (audit + optimisation)
 6. **Phase 5**: Build + tests + version bump + tag
 7. **Phase 6**: `/commit-push-pr` — commit final + push + création PR
 
@@ -511,14 +511,14 @@ Agents indépendants lancés en parallèle :
 | sync-local (03) | legacy, ship |
 | code-auditor (05) | audit, legacy, release |
 | a11y-auditor (06) | audit, release |
-| perf-auditor (07) | audit, legacy, release |
+| sargeras (45, axe perf) | audit, legacy, release |
 | ed209 (52) | audit, release |
 | frodo (62) | audit (sur demande — adéquation générationnelle) |
 | robocop (11) | legacy, release, ship |
 | documentalist (13) | ship |
 | `/simplify` (natif) | legacy, ship |
 | brigitte (24) | ship |
-| claude-md-optimizer (42) | audit, ship |
+| /claude-md-improver (plugin officiel) | audit, ship |
 
 ---
 

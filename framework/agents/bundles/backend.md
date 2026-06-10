@@ -4,12 +4,12 @@ type: bundle
 id: ULK-024
 description: |
   Bundle Backend — regroupe les agents qualité et performance code :
-  robocop (détection et fix d'erreurs), vision (audit code 8 dimensions), perf-auditor (Core Web Vitals, N+1, bundle).
+  robocop (détection et fix d'erreurs), vision (audit code 8 dimensions), sargeras axe perf (Core Web Vitals, N+1, bundle).
   Utiliser pour auditer la qualité du code, corriger des erreurs, ou optimiser les performances.
 agents:
   - ulk:robocop
   - ulk:vision
-  - ulk:perf-auditor
+  - ulk:sargeras   # axe perf (absorbe l'ex-perf-auditor)
 invocation: bundle backend or backend bundle
 ---
 
@@ -23,17 +23,17 @@ Regroupe les 3 agents de qualité code et performance pour couvrir le cycle comp
 |-------|-----------|------|
 | **Vision** | `/ulk:vision` | Audit code 8 dimensions (architecture, sécurité, dette, tests…) + simplification via `/simplify` |
 | **Robocop** | `/ulk:robocop` | Détecte et corrige tous types d'erreurs : runtime, compilation, tests, linting, types |
-| **Perf Auditor** | `/ulk:perf-auditor` | Audit performance complet : bundle size, Core Web Vitals, requêtes N+1, cache, memory leaks |
+| **Sargeras (axe perf)** | `/ulk:sargeras` | Audit performance (axe 4/10) : bundle size, Core Web Vitals, requêtes N+1, cache, memory leaks |
 
 ## Workflow typique
 
 ```
 1. vision          → Audit code complet → rapport scoreé + liste de tâches
 2. robocop         → Fix erreurs détectées (ou ciblé via GitHub issue)
-3. perf-auditor    → Métriques performance + plan d'optimisation priorisé
+3. sargeras (perf) → Métriques performance + plan d'optimisation priorisé
 ```
 
-Vision et perf-auditor peuvent tourner en parallèle (c'est ce que fait blackemperor mode=audit).
+Vision et sargeras peuvent tourner en parallèle (c'est ce que fait blackemperor mode=audit).
 
 ## Installation
 

@@ -170,7 +170,7 @@ Via `AskUserQuestionTool` : choisir entre (a) depuis le code → strange (16), (
 
 - **Code-first** : `strange (16)` → génère dans `docs/rewrite/` puis merge dans `docs/`
 - **Spec-first** : `shuri (01) mode=full` → spec.md + todo.md + sync
-- **Context LLM absent** : `friday (09) mode=context` → docs/context.md
+- **Context LLM absent** : skill `context-mode` (successeur de l'ex-friday, archivé 2026-06-09) — pas de docs/context.md à générer
 
 ---
 
@@ -179,9 +179,8 @@ Via `AskUserQuestionTool` : choisir entre (a) depuis le code → strange (16), (
 > Annoncer : "Phase 3 : Organisation de /docs"
 
 ```
-friday mode=organize    → Réorganiser /docs par catégories
-friday mode=frontmatter → Uniformiser le frontmatter YAML
-friday mode=index       → Générer/mettre à jour docs/meta/index.md
+shuri (01) mode=sync    → Réorganiser /docs + uniformiser le frontmatter YAML
+notesmd-cli list/move   → rangement vault sans app desktop (obsidian-doc-protocol)
 ```
 
 **Conventions de nommage :**
@@ -201,8 +200,8 @@ friday mode=index       → Générer/mettre à jour docs/meta/index.md
 
 > Annoncer : "Phase 4 : Transformation en vault Obsidian"
 
-- **Vault absent** → `obsidian-vault (39) mode=full` : .obsidian/ + frontmatter + wikilinks + Kanban + _HOME.md
-- **Vault existant** → `obsidian-vault (39) mode=update` : nouveaux fichiers + MOC + Kanban repair
+- **Vault absent** → lovecraft écrit directement la structure (`.obsidian/` + frontmatter + wikilinks + `_HOME.md`) via `notesmd-cli` — voir `_shared/obsidian-doc-protocol.md` (l'ex-agent obsidian-vault est archivé, remplacé par faru + notesmd-cli depuis 2026-05-18)
+- **Vault existant** → mise à jour directe : nouveaux fichiers + reconstruction MOC (`lovecraft memory dream` répare aussi `00-MOC.md`)
 
 **Plugins recommandés** (`docs/.obsidian/community-plugins.json`) :
 ```json
@@ -254,8 +253,8 @@ Prochaines étapes :
 lovecraft (47) — Orchestrateur central
     ├── strange (16)        ← Reconstruction depuis le code
     ├── shuri (01)          ← Pipeline spec → todo → sync
-    ├── friday (09)         ← Organisation + context snapshot
-    └── obsidian-vault (39) ← Transformation Obsidian
+    ├── shuri (01) mode=sync ← Organisation /docs + frontmatter
+    └── notesmd-cli          ← Transformation Obsidian (directe, faru protocol)
 ```
 
 **Séquence recommandée (mode full) :**
@@ -263,10 +262,9 @@ lovecraft (47) — Orchestrateur central
 1. strange (16) → docs/rewrite/           [si docs absentes]
 2. shuri (01) mode=spec → docs/spec.md    [si spec absente]
 3. shuri (01) mode=todo → docs/todo.md    [si todo absente]
-4. friday (09) mode=organize → /docs nettoyé
-5. friday (09) mode=context → docs/context.md
-6. obsidian-vault (39) mode=full → vault Obsidian complet
-7. Générer REQUIREMENTS.md
+4. shuri (01) mode=sync → /docs nettoyé + frontmatter uniforme
+5. notesmd-cli + écriture directe → vault Obsidian complet
+6. Générer REQUIREMENTS.md
 ```
 
 ---
@@ -860,7 +858,7 @@ Rapport de synthèse :
 
 1. **Audit avant action** — Analyser l'existant avant de créer ou modifier
 2. **Non destructif** — Ne jamais supprimer de contenu sans backup
-3. **Délégation claire** — Utiliser strange/shuri/friday/obsidian-vault, ne pas réimplémenter leur logique
+3. **Délégation claire** — Utiliser strange/shuri (et notesmd-cli pour le vault), ne pas réimplémenter leur logique
 4. **Obsidian-first** — Tout document généré : frontmatter + wikilinks
 5. **Requirements à jour** — Mettre à jour REQUIREMENTS.md à chaque run
 6. **Score documenté** — Toujours afficher le score avant/après

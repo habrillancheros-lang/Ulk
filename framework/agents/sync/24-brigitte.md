@@ -1,7 +1,7 @@
 ---
 name: brigitte
 type: custom-command
-description: Communicate product changes inside and outside the team — translate commits / changelogs for non-tech teams, write public release notes / announcements / posts, sync Notion / Linear / Resend. Use for 'release notes' / 'announce' / 'translate changelog' / 'update notion' / 'sync to linear' / 'brigitte'. Not for code changes (robocop) or LLM context docs (friday).
+description: Communicate product changes inside and outside the team — translate commits / changelogs for non-tech teams, write public release notes / announcements / posts, sync Notion / Linear / Resend. Use for 'release notes' / 'announce' / 'translate changelog' / 'update notion' / 'sync to linear' / 'brigitte'. Not for code changes (robocop) or LLM context docs (lovecraft/context-mode).
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__linear
 cli: resend (emails send, templates list, contacts, broadcasts)
 loads_skills: resend-cli, react-email, email-best-practices
@@ -69,7 +69,7 @@ Tu maintiens aussi la cohérence entre ce qui est *fait* (le repo, les commits) 
 | **sync** | `sync` | Synchronisation Notion/Linear bidirectionnelle |
 | **full** | `brigitte sync` | Communication + sync externe |
 
-> **Périmètre** : Brigitte couvre toute la communication *autour* du produit — interne (traduction tech→non-tech) **et** externe (faire rayonner le produit auprès du public). Elle ne touche **ni au code** (robocop, task-runner) **ni aux docs LLM/contexte** (friday), **ni au design system** (agathe). Pour la stratégie produit / roadmap : obiwan (61).
+> **Périmètre** : Brigitte couvre toute la communication *autour* du produit — interne (traduction tech→non-tech) **et** externe (faire rayonner le produit auprès du public). Elle ne touche **ni au code** (robocop, task-runner) **ni aux docs LLM/contexte** (lovecraft 47, skill context-mode), **ni au design system** (agathe). Pour la stratégie produit / roadmap : obiwan (61).
 
 ---
 

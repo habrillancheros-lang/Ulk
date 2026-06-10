@@ -95,8 +95,8 @@ Policy (ULK-072): an agent must not stay in `specials/` for more than 2 versions
 
 ## Model Distribution
 
-- **opus** (20 agents): orchestration complexe, analyse multi-fichiers, génération architectures, design system from-scratch, devil's advocate, killswitch destructif. See `_shared/model-policy.md`.
-- **haiku** (3 agents): diagnostic structuré read-only (godspeed, gandalf, tools-checker) — output JSON/tableau, sans génération créative.
+- **opus** (22 agents): orchestration complexe, analyse multi-fichiers, génération architectures, design system from-scratch, devil's advocate, killswitch destructif. See `_shared/model-policy.md`.
+- **haiku** (2 agents): diagnostic structuré read-only (godspeed, gandalf) — output JSON/tableau, sans génération créative.
 - **sonnet** (all others): tâches focalisées, audits ciblés, automation.
 
 Never hardcode model versions — use aliases `fable` / `opus` / `sonnet` / `haiku` only. `fable` (Claude Fable 5, 2× le prix d'opus) est **session-only** (`/model fable`) — pas d'attribution frontmatter sans justification mesurée (`_shared/model-policy.md` § fable).
@@ -115,10 +115,8 @@ Never hardcode model versions — use aliases `fable` / `opus` / `sonnet` / `hai
 | `docs/spec.base` | shuri mode=spec — Obsidian Base agrégée (filtres + formules) | obsidian (legacy) |
 | `docs/todo.md` | shuri mode=todo — Obsidian Kanban plugin format (`kanban-plugin: board`) | obsidian (legacy) |
 | `CLAUDE.md`, `README.md` | shuri mode=sync | any |
-| `docs/context.md` | friday mode=context | any |
 | `docs/audits/sargeras-*.md` | sargeras (45) | any |
 | `docs/audits/ed209-*.md` | ed209 (52) | any |
-| `docs/audits/cutkiller-*.md` | cutkiller (51) | any |
 | `docs/audits/frodo-*.md` + `.json` | frodo (62) | any |
 | `docs/audits/audit-{a11y,perf,seo,visual,shadcn,marketing,frontend,landing,backoffice}-*.md` | agents d'audit automatisés | any |
 | `docs/reports/{astride,amiral,pre-release,claude-md-audit,audit-summary}-*.md` | reviews ponctuelles + blackemperor | any |
@@ -133,7 +131,7 @@ Never hardcode model versions — use aliases `fable` / `opus` / `sonnet` / `hai
 
 ### Convention `docs/audits/` vs `docs/reports/`
 
-- **`docs/audits/`** — rapports d'audit automatisés et récurrents (datés, comparables entre eux). Générés par les agents de la catégorie `audit/` (sargeras, ed209, cutkiller, frodo) et par les auditeurs spécialisés (a11y, perf, seo, visual, shadcn, backoffice, frontend-qa, marketing).
+- **`docs/audits/`** — rapports d'audit automatisés et récurrents (datés, comparables entre eux). Générés par les agents de la catégorie `audit/` (sargeras, ed209, picsou, frodo) et par les auditeurs spécialisés (a11y, perf, seo, visual, shadcn, backoffice, frontend-qa, marketing).
 - **`docs/reports/`** — rapports ponctuels, reviews custom, synthèses manuelles (astride, amiral, pre-release, claude-md-audit, blackemperor audit-summary).
 
 ## Configuration
