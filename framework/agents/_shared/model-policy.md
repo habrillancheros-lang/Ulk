@@ -5,6 +5,7 @@
 Les agents ulk utilisent des **alias relatifs** dans leur frontmatter :
 
 ```yaml
+model: fable   # → tier frontier au-dessus d'Opus (actuellement claude-fable-5) — voir § fable ci-dessous
 model: opus    # → dernier Claude Opus disponible (actuellement claude-opus-4-8)
 model: sonnet  # → dernier Claude Sonnet disponible (actuellement claude-sonnet-4-6)
 model: haiku   # → dernier Claude Haiku disponible (actuellement claude-haiku-4-5)
@@ -12,6 +13,8 @@ model: haiku   # → dernier Claude Haiku disponible (actuellement claude-haiku-
 
 **Avantage** : les agents bénéficient automatiquement des nouveaux modèles sans modification des fichiers.
 Ne jamais hardcoder une version (`claude-opus-4-5`, `claude-sonnet-4-6`) — utiliser uniquement l'alias.
+
+> **Fable 5 ≠ nouvel Opus (2026-06-09)** : Claude Fable 5 (`claude-fable-5`) est un **nouveau tier au-dessus d'Opus** (classe Mythos), pas une montée de version d'Opus. L'alias `opus` continue donc de résoudre vers `claude-opus-4-8` — aucun agent ne bascule automatiquement. Prix : $10/$50 par MTok (**2×** Opus 4.8), contexte 1M, sortie 128K. Surface API identique à Opus 4.8 sauf un breaking change : `thinking: {type: "disabled"}` explicite → 400 (omettre le paramètre). Son jumeau **Mythos 5** (safeguards levés, Project Glasswing) n'a pas d'accès API public — hors périmètre ulk.
 
 ---
 
@@ -46,6 +49,18 @@ effort: xhigh   # opus — orchestration, audit, raisonnement complexe (surcharg
 ---
 
 ## Critères de décision
+
+### `model: fable` — quand ?
+
+**Par défaut : jamais en frontmatter.** Fable 5 coûte 2× Opus pour un gain qui ne se justifie que sur les chantiers les plus exigeants. Conformément à la règle d'or du roster (la soustraction est le mode par défaut), l'usage canonique est **session-level** : `/model fable` au démarrage d'une session exceptionnelle, pas une attribution permanente d'agent.
+
+| Usage | Mécanisme |
+|-------|-----------|
+| Chantier massif ponctuel (migration multi-fichiers, refactor long-horizon) | `/model fable` en session — les sous-agents `model: sonnet/haiku` gardent leur alias |
+| Pipelines overnight autonomes (thor 74, loki 75) | **Candidats frontmatter** — à trancher au kata durabilité run #3, pas avant mesure coût/gain |
+| Review adversariale (harper 66), audits lourds (sargeras 45) | Rester `opus` — bascule uniquement si le kata prouve un gain net au double du prix |
+
+Règle : **toute attribution `model: fable` en frontmatter doit être justifiée dans ce fichier** avec une mesure coût/gain (pas une intuition), comme pour les attributions opus.
 
 ### `model: opus` — quand ?
 
@@ -196,6 +211,8 @@ Règle : **tout agent `compensatory` DOIT déclarer une `sunset_when`** (sinon l
 Le kata `2026-06-05-kata-agent-durability-audit` vérifie les conditions à chaque sortie de modèle + trimestriellement.
 
 **Derniers runs :** run #1 `2026-06-05` (baseline, Sonnet 3.x) · run #2 `2026-06-09` (Claude 4.x — Sonnet 4.6 + Opus 4.8 · aucun SUNSET-NOW · 2 SUNSET-CANDIDATE inchangés).
+
+**À planifier — run #3 (trigger : Fable 5, 2026-06-09)** : la sortie d'un tier frontier au-dessus d'Opus est exactement l'événement d'invalidation visé par la règle de gouvernance 4. À évaluer en priorité : les SUNSET-CANDIDATES (un modèle 2× plus capable compresse-t-il/synthétise-t-il nativement ?) et les candidats `model: fable` (thor, loki — mesure coût/gain).
 
 ```
 1. Revue à chaque génération majeure (Opus X → Opus X+1) — retester les SUNSET-CANDIDATES

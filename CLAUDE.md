@@ -161,7 +161,7 @@ Pivot agents (prochain #: **77**) — catalogue complet : `framework/agents/regi
 | 74 | thor | Pipeline overnight |
 | 75 | loki | Explorateur overnight |
 
-Agent models: **opus+xhigh** (orchestrateurs, audits lourds) · **haiku+low** (godspeed 00, gandalf 34) · **sonnet** (tous les autres). Session recommandée : `/model opus`. **Ne pas** utiliser `CLAUDE_CODE_SUBAGENT_MODEL`. Référence : `_shared/model-policy.md` · authoring : `.claude/rules/agents-authoring.md`.
+Agent models: **opus+xhigh** (orchestrateurs, audits lourds) · **haiku+low** (godspeed 00, gandalf 34) · **sonnet** (tous les autres). **fable** (Claude Fable 5, tier au-dessus d'opus, 2× prix) : session-only via `/model fable` — jamais en frontmatter sans justification mesurée. Session recommandée : `/model opus`. **Ne pas** utiliser `CLAUDE_CODE_SUBAGENT_MODEL`. Référence : `_shared/model-policy.md` · authoring : `.claude/rules/agents-authoring.md`.
 
 **Durabilité agents** (frontmatter `durability:` — *See, Act, Correct*, Wulveryck) — chaque agent est classé **amplificateur** (gagne en valeur quand le modèle progresse → `KEEP`), **compensateur** (contourne une limite actuelle → dette transitoire, `sunset_when` requis) ou **mixed**. Roster actuel : 74 amplificateurs / 2 mixed / 1 compensateur (77 agents). Rejouer l'audit à chaque sortie de modèle (kata `2026-06-05-kata-agent-durability-audit`). Réf : `_shared/model-policy.md` § Durabilité · `docs/audits/durability-2026-06-05.md`.
 
@@ -201,6 +201,7 @@ Skills essentielles :
 
 | Alias | Claude Code | Codex | Gemini | Mistral |
 |-------|-------------|-------|--------|---------|
+| fable | claude-fable-5 | o3 *(fallback)* | gemini-2.5-pro *(fallback)* | mistral-medium-3-5 *(fallback)* |
 | opus | claude-opus-4-8 | o3 | gemini-2.5-pro | mistral-medium-3-5 |
 | sonnet | claude-sonnet-4-6 | gpt-4o | gemini-2.5-flash | mistral-small-3-1 |
 | haiku | claude-haiku-4-5 | gpt-4o-mini | gemini-2.0-flash | mistral-nemo |

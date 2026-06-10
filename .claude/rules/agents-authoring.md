@@ -153,6 +153,8 @@ Référence complète : `agents/_shared/model-policy.md`
 
 Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opus` / `sonnet`.
 
+**`model: fable`** (Claude Fable 5, tier au-dessus d'opus, 2× prix) : **pas d'attribution frontmatter par défaut** — usage session-only via `/model fable`. Toute attribution frontmatter exige une justification mesurée coût/gain dans `_shared/model-policy.md` § fable.
+
 ## Agents avec mémoire persistante (`.claude/agents/`)
 
 9 agents utilisent `memory: local` — état inter-sessions dans `~/.claude/agent-memory-local/<agent>/` :

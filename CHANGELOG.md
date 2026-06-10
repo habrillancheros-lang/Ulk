@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Intégration Claude Fable 5** (sortie 2026-06-09) — Fable 5 (`claude-fable-5`, classe Mythos) est un **nouveau tier au-dessus d'Opus** ($10/$50 par MTok, 2× Opus 4.8 ; contexte 1M ; surface API identique à Opus 4.8 sauf `thinking: {type: "disabled"}` explicite → 400). L'alias `opus` continue de résoudre vers `claude-opus-4-8` — **aucun agent ne bascule**. Politique : `fable` est **session-only** (`/model fable`), pas d'attribution frontmatter sans mesure coût/gain ; candidats à évaluer au kata durabilité run #3 (thor 74, loki 75). Mythos 5 (safeguards levés, Project Glasswing) : pas d'accès API public, hors périmètre. Mises à jour :
+  - `_shared/model-policy.md` — alias `fable`, critères « `model: fable` — quand ? », trigger kata run #3.
+  - `CLAUDE.md`, `GEMINI.md`, `_shared/multi-provider-protocol.md` — ligne `fable` dans les tables de mapping (fallback top tier chez Codex/Gemini/Mistral).
+  - `agents-authoring.md`, `framework/agents/CLAUDE.md` — règle de gouvernance frontmatter.
+
 - **Alignement Claude Opus 4.8** (sortie 2026-05-28, Claude Code 2.1.154) — les alias relatifs `opus`/`sonnet`/`haiku` résolvent automatiquement vers 4.8, aucune modification d'agent requise. Mises à jour documentaires :
   - `_shared/model-policy.md`, `agents-authoring.md` — le défaut effort Opus passe de `xhigh` (4.7) à `high` (4.8) ; ulk **conserve `effort: xhigh`** sur tous les agents opus, désormais comme **surcharge délibérée au-dessus du défaut** (et non plus alignement sur le défaut).
   - `CLAUDE.md`, `GEMINI.md`, `_shared/multi-provider-protocol.md`, `README.md` — table de mapping modèles → `claude-opus-4-8` ; ajout note fast mode (2× rate / 2,5× vitesse, 3× moins cher que sur modèles précédents).
