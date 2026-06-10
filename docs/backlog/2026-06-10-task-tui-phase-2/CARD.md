@@ -37,6 +37,34 @@ Contrainte : découpage mécanique sans changement de comportement — les snaps
 - **Resize** : un test au-delà du width=100 figé (40 et 160 colonnes, pas de panic, truncation propre).
 - **Export HTML réel** : test d'intégration `dashboard --html` vers /tmp (pas seulement le template) avec `collectSnapshot` mocké ou binaire compilé.
 
+## Design — « plus jolie et efficace » (examen rendu réel, 2026-06-10)
+
+> Méthode : build du CLI + rendu effectif des surfaces (wizard 3 écrans via test temporaire, `--no-tui`, Done, progress, help). Palette Catppuccin Mocha centralisée dans `tui/output.go` : bonne base, rien à refondre — ce qui suit est du polish ciblé.
+
+### Quick wins (S, mécaniques)
+
+| # | Problème constaté (rendu réel) | Fix |
+|---|-------------------------------|-----|
+| D1 | **Drill-down 2b : double fil d'Ariane empilé** — `Sections › Infrastructure` ET `Sections › Modules › Confirmation ─ ● ─` s'affichent l'un sous l'autre (`wizard.go` View/header) | Fusionner en une ligne : `Sections › Infrastructure (0/4)    ─ ● ─` |
+| D2 | **Troncature mi-mot** dans le panneau pédagogique : « o… », « resten… » | Tronquer au mot entier, ou wrap 2 lignes max |
+| D3 | Pluralisation paresseuse « 6 module(s) actif(s) » | Formes singulier/pluriel explicites |
+| D4 | Done « 3 pas » : en NO_COLOR la commande colle à la phrase (« votre projet cd mon-projet ») | Séparateur explicite : `01  Placez-vous dans votre projet  →  cd mon-projet` |
+| D5 | Progress : barre sans position (`████░░ agents — …`) | Préfixer `2/5` |
+| D6 | `--no-tui` : **46 modules à plat**, descriptions débordantes multi-lignes, ✓/○ noyés | Grouper par les 7 sections du wizard (mêmes titres + compteurs `4/13`), description tronquée à 1 ligne sur la largeur terminal |
+
+### Structurels (M)
+
+| # | Problème | Fix |
+|---|----------|-----|
+| D7 | Panneau « RÉVÉLATION » : libellé criard, et pour une **section** le champ « Sans lui » affiche du remplissage (« 6 module(s) actif(s) sur 6 dans cette section ») | Titre du panneau = nom du module/section ; rubriques `Pourquoi · Débloque · Sans` alignées ; pour les sections, remplacer « Sans lui » par le top-3 des modules contenus avec leur état ●/○ |
+| D8 | Drill-down 2b : les lignes n'affichent que la clé (`vps`, `agent-teams`) — il faut déplacer le curseur module par module pour comprendre | Description dim 1 ligne à droite de chaque clé + compteur de section dans le titre + indicateur de scroll (`4–8 / 26`) quand la liste défile |
+| D9 | Done : familles « Orchestration / Audits / Outils réels » trompeuses (installer la skill `symbols` → « Orchestration ») — mapping `screens.go:191-202` | Aligner les familles sur les **sections du wizard** (cohérence wizard ↔ done) ou renommer par bénéfice (« Pour coder · Pour garder le contrôle · Sur votre machine ») |
+| D10 | Étape 2a : compteur sec « 12 / 74 sélectionnés » | Enrichir par l'impact : `12 modules → ~24 skills · 3 hooks · 2 CLIs` (données déjà dans le catalog) |
+| D11 | **Help cobra : 20 commandes à plat**, ordre alphabétique | `cobra.Group` : Installer (install, init, install-deps) · Maintenir (update, self-update, update-check, rollback, clean, migrate) · Inspecter (status, doctor, check, verify, agents, dashboard) · Avancé (export, ma, skills, completion) |
+| D12 | **FR/EN incohérent** : wizard FR · help cobra EN · `--no-tui` mixte | Trancher une langue par surface et s'y tenir (recommandé : FR partout — cobra le permet via `SetUsageTemplate` — ou EN partout ; l'aléatoire actuel fait amateur) |
+
+Cohérence avec le reste de la carte : D1-D12 s'exécutent **après** les découpages god files (mêmes fichiers — éviter les conflits), et les snapshots tests sont mis à jour en même temps que chaque fix (ils figent le rendu actuel, défauts inclus).
+
 ## Critères d'acceptation
 
 - [ ] Sur le repo ulk (faru), le dashboard affiche les cartes du backlog avec leurs statuts ; mode obsidian legacy toujours fonctionnel
@@ -44,3 +72,4 @@ Contrainte : découpage mécanique sans changement de comportement — les snaps
 - [ ] `NO_COLOR=1` produit une sortie sans séquences ANSI + test
 - [ ] Tests resize (40/160 cols) et HTML intégration présents
 - [ ] `go test ./...` vert
+- [ ] Design : D1-D6 appliqués (quick wins) ; D7-D12 appliqués ou explicitement reportés avec raison
