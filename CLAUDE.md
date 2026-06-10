@@ -29,7 +29,7 @@ ulk skills list / update [--dry-run]             # External skills (framework/sk
 ulk export --target codex|gemini|mistral|all     # Export context for multi-LLM CLIs
 ```
 
-Options et community skills : @.claude/rules/install-reference.md
+Options et community skills : `.claude/rules/install-reference.md` (path-scopé, chargé à la demande)
 
 ## Build, Test & Lint
 
@@ -70,7 +70,7 @@ Browser routing: *URL text → `curl.md` · stateful/login/form → `mb` · one-
 | `pandoc` | required | conversions multi-format |
 | `rtk` | required | compression sortie commandes verbose |
 
-LLM-local: `apfel` + `ollama qwen3.6:35b-a3b-mlx-bf16` — micro-tâches gratuites. Protocole : `_shared/local-llm-protocol.md`.
+LLM-local: `apfel` + `ollama gemma3:1b` — micro-tâches gratuites. Protocole : `_shared/local-llm-protocol.md`.
 Faru (doc-mode par défaut) : `docs/backlog/YYYY-MM-DD-TYPE-SLUG/CARD.md`. Protocole : `_shared/faru-protocol.md`.
 Mode documentaire : `faru` (défaut) · `coexist` · `obsidian` (legacy). Déclaré dans frontmatter `CLAUDE.md`.
 MCP-only : Figma. CLI-first : Linear (`framework/tools/linear.sh`), Notion (`brew install notion-cli`).
@@ -185,7 +185,7 @@ Activation : `./install.sh --with-session-defaults`.
 
 ## Skills (opt-in)
 
-Tous les flags d'install + détails : @.claude/rules/install-reference.md · `ulk skills list`
+Tous les flags d'install + détails : `.claude/rules/install-reference.md` · `ulk skills list`
 
 **Skills officielles Anthropic** (`anthropics/skills`, 17, registry préfixe `anthropic-`) installées en **global** via `ulk skills update` → disponibles à **tous les agents** (docx/pdf/pptx/xlsx · frontend-design · mcp-builder · skill-creator…). Protocole : `_shared/anthropic-skills-protocol.md`.
 
