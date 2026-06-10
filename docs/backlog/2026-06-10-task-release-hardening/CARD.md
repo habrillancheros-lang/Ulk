@@ -1,7 +1,7 @@
 ---
 title: Release hardening — self-update VPS, RELEASING.md, CI cloud minimal, supply-chain
 type: task
-status: todo
+status: wip
 priority: high
 assigned: Mathieu Drouet
 created: 2026-06-10
@@ -25,8 +25,12 @@ description: Corrige les incohérences de la chaîne de release - selfupdate.go 
 
 ## Critères d'acceptation
 
-- [ ] `ulk self-update` télécharge depuis `releases.regrets.app` (ou `ULK_RELEASES_URL`), fallback GitHub, checksums vérifiés sur les 2 chemins
-- [ ] `docs/RELEASING.md` couvre le flux complet + décision site/binaires
-- [ ] `test.yml` vert sur push (go + node)
-- [ ] Un clone frais sans tags compile avec la vraie version
-- [ ] skills-sources pinnées SHA · package-lock committé · govulncheck dans le gate
+- [x] `ulk self-update` télécharge depuis `releases.regrets.app` (ou `ULK_RELEASES_URL`), fallback GitHub, checksums vérifiés sur les 2 chemins — `fetchMirrorRelease` + manifests `release.json`/`latest.json` publiés par release.sh, tests httptest
+- [x] `docs/RELEASING.md` couvre le flux complet + décision site/binaires (Pages = site, VPS = binaires)
+- [x] `test.yml` créé (go test + node --test sur push/PR) — vert à vérifier au premier run CI sur la PR
+- [x] Un clone frais sans tags compile avec la vraie version (`git fetch --tags` dans install.sh)
+- [ ] **Reste (réseau requis)** : skills-sources pinnées SHA · package-lock committé + `npm ci` dans deploy-site.yml · govulncheck dans le gate pre-push — exécuter depuis une machine avec accès npm/GitHub
+
+## Journal (2026-06-10, bloc 5 de la séquence autonome)
+
+Actions 1-4 livrées (commit `85960d2`). Action 5 (supply-chain) différée : nécessite le réseau sortant (résolution des SHA upstream, npm install pour le lockfile) — non disponible de façon fiable dans l'environnement d'exécution.
