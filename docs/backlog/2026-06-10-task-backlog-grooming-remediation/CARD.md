@@ -48,6 +48,13 @@ description: Porte les findings de l'audit backlog du 2026-06-10 - santé global
 4. **Définir la convention d'archive backlog** : `docs/backlog/_archived/` (miroir du roster), critère = terminal depuis > 30 jours ; câbler dans la routine grooming (`2026-06-01-FEAT-backlog-grooming-routine`) et le scan godspeed.
 5. **Normalisation légère** (même passe que 4) : compléter les 13 `edited:` manquants, unifier la priorité sur high/medium/low (mapper P0→critical/high, P1→high, P2→medium, P3→low), ne **pas** renommer les dossiers existants (l'historique git prime sur l'esthétique des slugs — règle à inscrire dans le protocole).
 
+## Addendum 2026-06-10 (audit backlog·release·TUI — `docs/audits/backlog-release-tui-2026-06-10.md`)
+
+6. **Re-statuer `2026-05-18-task-ulk-180-homebrew-cask`** : `done` avec 100 % des critères décochés et zéro code (pas de .app/DMG/notarisation/cask) — passer en `cancelled` (si le cask macOS est abandonné au profit de la formule CLI GoReleaser) ou `todo` re-scopée. Trancher la confusion cask app ≠ formula CLI.
+7. **Note « superseded » sur `2026-05-31-OPS-MIGRATE-SITE-COOLIFY`** : contredite par la remédiation sargeras lot E (commit `0fbe665`, GitHub Pages rétabli comme cible unique du site). Documenter : Pages = site, VPS = binaires (`releases.regrets.app`).
+8. **Fusionner `SPEC.md` dans le CARD.md** de `2026-06-01-SPEC-declarative-workflows` (violation « un dossier = un CARD.md unique »).
+9. **Micro-fixes sargeras restants** (#5, #6, #10) : exemple mort `code-auditor` → `vision` dans `context-protocol.md:77` · mockups orphelins « 98 agents » dans `site/public/mockups/pantheon-*.html` (à traiter avec la sync pantheon, action 1) · purge/LFS des JPG bruts de l'historique git (M, à planifier séparément si lourd).
+
 ## Critères d'acceptation
 
 - [ ] Carte pantheon synchronisée avec le roster 77 et le travail landé
@@ -55,3 +62,4 @@ description: Porte les findings de l'audit backlog du 2026-06-10 - santé global
 - [ ] `faru-protocol.md` : types et statuts étendus documentés
 - [ ] Convention d'archive backlog documentée + câblée dans la routine grooming
 - [ ] 0 carte sans `edited:` · 1 seule taxonomie de priorité · slugs existants intouchés
+- [ ] ULK-180 re-statuée · note superseded sur OPS-MIGRATE-SITE-COOLIFY · SPEC.md satellite fusionné · micro-fixes sargeras #5/#6 appliqués
