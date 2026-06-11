@@ -10,6 +10,8 @@ invocation: /ulk:analyze:swiftui or "analyze swiftui"
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
+sphere: oracles
+epithet: "anatomiste des vues SwiftUI"
 ---
 
 # Agent SwiftUI Analyzer

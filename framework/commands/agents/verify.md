@@ -16,6 +16,8 @@ extends:
 context_budget: 6000
 loads_files: framework/agents/_shared/verify-protocol.md
 caveman: false
+sphere: gardiens
+epithet: "confronteur du dit au fait"
 ---
 
 # /ulk:verify — Spec ↔ Code Conformance

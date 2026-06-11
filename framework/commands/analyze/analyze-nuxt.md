@@ -10,6 +10,8 @@ invocation: /ulk:analyze:nuxt or "analyze nuxt"
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
+sphere: oracles
+epithet: "sourcier des composants Nuxt"
 ---
 
 # Agent Nuxt Analyzer

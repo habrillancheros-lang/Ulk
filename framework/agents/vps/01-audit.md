@@ -11,6 +11,8 @@ extends:
   - _shared/cli-tools-protocol.md
   - _shared/auditor-base.md
 phase: review
+sphere: intendants
+epithet: "arpenteur du domaine serveur"
 ---
 
 # Agent Audit VPS

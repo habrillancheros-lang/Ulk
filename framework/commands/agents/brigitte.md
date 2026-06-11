@@ -16,6 +16,8 @@ extends:
   - _shared/notion-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/resend-protocol.md
+sphere: messagers
+epithet: "traductrice pour les mortels"
 ---
 
 # Agent Brigitte — La Voix du Produit

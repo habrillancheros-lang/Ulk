@@ -10,6 +10,8 @@ extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
 phase: ship
+sphere: intendants
+epithet: "maître d'œuvre des mises en service"
 ---
 
 # Agent Déploiement VPS

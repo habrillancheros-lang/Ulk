@@ -15,6 +15,8 @@ extends:
   - _shared/shot-scraper-protocol.md
   - _shared/obscura-protocol.md
 loads_skills: ux-movement-design, laws-of-ux-design, modern-web-guidance
+sphere: juges
+epithet: "inquisiteur des interfaces vivantes"
 ---
 
 # Frontend QA Agent

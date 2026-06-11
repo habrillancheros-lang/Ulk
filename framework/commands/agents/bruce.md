@@ -26,6 +26,8 @@ loads_mcps: linear, notion, figma
 loads_files: docs/spec.md, docs/todo.md, CLAUDE.md
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
+sphere: souverains
+epithet: "ordonnateur des soixante-dix-sept"
 ---
 
 # Bruce - Point d'Entrée & Product Manager ulk

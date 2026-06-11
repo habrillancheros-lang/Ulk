@@ -15,7 +15,11 @@ import { z } from 'astro/zod';
 // ——— Agents ————————————————————————————————————————————————
 const agents = defineCollection({
   loader: glob({
-    pattern: '**/[0-9][0-9]-*.md',
+    // Agents numérotés + bundles opt-in (analyze/deploy/test, sans préfixe
+    // numérique — [a-z] exclut les README.md). _archived/ exclu explicitement :
+    // le loader glob ne filtre PAS les répertoires underscore (fuite constatée
+    // 2026-06-10 — 21 agents archivés publiés en pages fantômes).
+    pattern: ['**/[0-9][0-9]-*.md', '{analyze,deploy,test}/[a-z]*.md', '!_archived/**'],
     base: '../framework/agents',
   }),
   schema: z
@@ -33,6 +37,8 @@ const agents = defineCollection({
       durability: z.string().optional(),
       sunset_when: z.string().optional(),
       handoffs: z.array(z.string()).optional(),
+      sphere: z.string().optional(),
+      epithet: z.string().optional(),
     })
     .passthrough(),
 });

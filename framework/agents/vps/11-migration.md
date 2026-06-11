@@ -9,6 +9,8 @@ invocation: /ulk:migration-vps
 extends:
   - _shared/base-rules.md
 phase: plan
+sphere: intendants
+epithet: "passeur d'infrastructures entières"
 ---
 
 # Agent Migration VPS

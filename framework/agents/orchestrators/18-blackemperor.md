@@ -21,6 +21,8 @@ context_budget: 20000
 loads_files: docs/07-spec/spec.md, docs/todo.md, CLAUDE.md
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
+sphere: souverains
+epithet: "empereur aux cinq masques"
 ---
 
 # Black Emperor - Orchestrateur Unifié

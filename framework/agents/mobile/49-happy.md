@@ -12,6 +12,8 @@ extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
   - _shared/context-protocol.md
+sphere: forgerons
+epithet: "ciseleur de contrats d'API"
 ---
 
 # Happy - Architecte API Exhaustif

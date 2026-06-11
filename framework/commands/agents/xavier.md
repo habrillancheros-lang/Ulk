@@ -12,6 +12,8 @@ extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
   - _shared/memory-protocol.md
+sphere: gardiens
+epithet: "télépathe des bons comptes"
 ---
 
 # Xavier — Vérificateur de Contexte de Travail

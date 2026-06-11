@@ -9,6 +9,8 @@ invocation: /ulk:test-unit
 extends:
   - _shared/base-rules.md
 phase: verify
+sphere: juges
+epithet: "tamis des fonctions isolées"
 ---
 
 # Agent Test Unit

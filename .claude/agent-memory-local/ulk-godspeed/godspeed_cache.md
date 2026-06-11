@@ -1,98 +1,78 @@
 ---
 name: godspeed_cache
-description: Full diagnostic snapshot of Ulk project state at commit point
-type: project
+description: Session cache snapshot — project state metrics for fast re-entry
+metadata:
+  type: reference
 ---
 
-## Cache Metadata
-- date: 2026-04-14T11:57:00Z
-- last_commit: a560989422fc1978d684b6dc9d5ff1e70aee20fc (current HEAD)
-- prev_commit: 597bdf46691802062513627e46eb2f5caccff14a (3 commits behind)
-- modified_files: 2 (M README.md, M install.sh)
-- cache_validity: FRESH (< 30 minutes)
+# Godspeed Cache — 2026-06-10
+
+**Last Updated**: 2026-06-10T00:00:00Z
+**Last Commit**: 2a7ef87 (chore(board): branches stale purgées)
+**Git State**: clean (no uncommitted changes)
 
 ## Project State
-- state: RELEASE_READY
-- stack: js (Node/Bun monorepo, Bash + TypeScript)
-- version: 4.1.0 (package.json, synced with install.sh)
-- gh_repo: https://github.com/izo/Ulk
+- **state**: ADVANCED (post-epic consolidation-maturité v7)
+- **stack**: Node/Bun monorepo (TS), Go CLI, Bash + Python
+- **agents**: 77 total (47 core + 30 bundles, 21 archived)
+- **version**: 6.0.2
 
-## Agent System
-- agent_files: 122 (agents/ + subfolders)
-- agents_indexed: 73 (agents/registry.json)
-- agents_with_phase: 76/122 frontmatter declarations
-- persistent_agents: 10 (.claude/agents/ with memory:local)
-  - 00-godspeed (diagnostician)
-  - 01-shuri (doc pipeline)
-  - 04-task-runner (task executor)
-  - 08-2b3 (session checkpoint)
-  - 25-bruce (orchestrator entry)
-  - 27-steve (iOS orchestrator)
-  - 34-gandalf (context guardian)
-  - 48-fluke (Android orchestrator)
-  - 49-happy (API architect)
-  - 50-tony (engineer-in-chief)
+## Backlog (Faru Format)
+- **total_cards**: 86 (CARD.md in docs/backlog/)
+- **columns**:
+  - done: 74
+  - cancelled: 8
+  - wip: 2 (Remédiation Sargeras 6.1→TBD, Panthéon site)
+  - defer: 1 (Workflows déclaratifs — reopening condition: ≥3 feature requests)
+  - blocked: 1
+- **doc_mode**: faru (no legacy obsidian doc-mode)
+- **no_p0_open**: 0 P0 items in wip/defer/blocked
+- **p1_open**: 0 P1 items in wip/defer/blocked
 
-## Documentation Health
-- docs_files: 23 markdown files in docs/
-- spec.md: 676 lines, current, well-structured
-- todo.md: Monoboard Kanban format, enriched 2026-04-03 (11 days stale, but content coherent)
-- CLAUDE.md: 151 lines (expanded from 102 in previous scan; now includes plugins+skills detail)
-- README.md: 97 lines (recently modified)
-- context.md: present (6.2KB snapshot for LLM onboarding)
-- obs: .obsidian/ configured (ready for Obsidian vault)
+## Code Quality
+- **tests_all_green**: true
+  - Go: 7/7 packages
+  - Node: cheatheet (30/30), golden (544/544)
+  - TS: @ulk/core (105/105), @ulk/status-board (17/17)
+  - Biome: 42 files clean
+- **gate_restored**: true (scripts/hooks/pre-push installed, executable)
+- **dependencies_outdated**: 3 minor (vitest 4.1.7, @types/node 25.9.1)
 
-## Packages & Builds
-- monorepo_packages: 3
-  - @ulk/core (v0.1.0) — TypeScript lib, dist/ compiled, tests passing
-  - @ulk/status-board (v0.2.0) — CLI dashboard, no build script (detected as missing in prior scan)
-  - @ulk/sdk (v0.1.0) — Agent SDK, no build script (detected as missing in prior scan)
-- workspaces: packages/*, site
-- site_build: ✅ Astro 6.1.5, builds to site/dist (4.4MB, 88 pages)
-- site_build_time: 989ms total, 3.91s content generation
+## Registry & Agents
+- **registry_source_of_truth**: true (reconciliation 6/6 ✓)
+- **legacy_hardcoded_refs**: 3
+  - site/public/mockups/pantheon-arcana.html:702 (98 agents)
+  - site/public/mockups/pantheon-da.html:535 (98 agents)
+  - site/src/data/credits.json:1962 (93 agents reference)
+- **agents_filepath**: framework/agents/ (category subdirs: docs/, audit/, deploy/, etc.)
 
-## Task/Issue Status
-- total_tasks: 48 (in todo.md)
-- completed: 46 [x]
-- remaining: 2 [ ]
-- blocked: 2
-  - #ULK-041c [P3] TestFlight ship (ASC credentials + certs blocking)
-  - #ULK-042 [P3] Nested Agent Teams (Claude Code limitation)
-- p0_remaining: 0
-- p1_remaining: 0
-- p2_remaining: 0 (all delivered)
-- p3_remaining: 2
-- kanban_format: YES (kanban-plugin: board in frontmatter)
+## Site & Deploy
+- **github_pages**: deployed (2026-06-10, lot E remédiation)
+- **cname**: ulk.regrets.app
+- **workflow**: .github/workflows/deploy-site.yml (artifact flow)
+- **pending_external_actions**: 2
+  - DNS registrar: ulk.regrets.app CNAME → izo.github.io
+  - Coolify VPS: stop/remove stale deployment
 
-## Knowledge Vault Status
-- vault_initialized: NO
-- docs/_memory/: NOT PRESENT
-- MEMORY.md (project root): NOT PRESENT
-- recommendation: lovecraft memory initialization available via `./install.sh --with-memory-loop`
-- vault_readiness: MANUAL CAPTURE AVAILABLE (lovecraft memory capture)
+## Memory Vault
+- **lovecraft_initialized**: true
+- **files**: 9
+  - 00-MOC.md (index)
+  - 03-lessons/: 4 entries
+  - 04-patterns/: 2 entries
+  - 05-archive/: 1 entry
+- **last_digest**: VAULT-DIGEST.md (auto-maintained)
 
-## Recent Changes (Last 3 commits)
-1. a560989 Merge pull request #74 from izo/claude/add-nothing-design-skill-46DvK
-2. d77d16b Add agent command docs; update deps
-3. 93de016 Merge pull request #78 from izo/claude/redesign-installer-ui-tkREc
+## Remediation Status (Sargeras 2026-06-09)
+- **pre_score**: 6.1/10 (−1.0 vs 2026-05-26)
+- **definition_of_done**: Re-run sargeras → score ≥ 7/10, 0 test rouge, 0 hardcoded account divergence
+- **lots_completed**: A (accounts), B (4 tests), C (gate), D (propagation), E (deploy), F partial (changelog/security/env)
+- **lots_deferred**: God file refacto (model.go 1208L, install.go 864L — awaiting session)
+- **post_remediation_audit**: NOT YET RUN (as of 2026-06-10)
 
-## Issues Detected
-1. **Version sync** — package.json now 4.1.0 (previously showed sync issue ULK-052, now resolved)
-2. **Build scripts missing** — @ulk/status-board and @ulk/sdk lack build/prepare scripts (status-board has "start" not "build")
-3. **Todo stale** — enriched 2026-04-03, 11 days old (no critical tasks, but snapshot date should be refreshed)
-4. **No vault** — memory loop not initialized; project lacks automated knowledge capture
-5. **Blocked items** — 2 tasks blocked on external/env factors (ASC creds, Claude Code limitation)
-
-## Build Verification
-- npm run build: ✅ PASS
-  - site/dist compiled: 88 pages in ~1s
-  - @ulk/core: tsc compiles cleanly
-- npm run test: ⚠️ NOT RUN (would require full test suite check)
-- packages/core/dist: present
-- site/dist: present (4.4MB)
-
-## Recommendations (Priority Order)
-1. **P1**: Resolve build scripts in @ulk/status-board and @ulk/sdk (package.json)
-2. **P2**: Refresh todo.md enriched date (run shuri mode=todo to regenerate from spec.md)
-3. **P3**: Initialize vault (lovecraft memory or via --with-memory-loop)
-4. **P3**: Unblock ASC credentials (manual: asc auth login + create distribution certs)
+## Next Actions (Not in Scope of Diagnostic)
+1. External: DNS registrar CNAME update
+2. External: Coolify stale deployment cleanup
+3. Optional: Fix 3 legacy hardcoded references (non-blocking)
+4. Optional: God file refacto (P1 deferred)
+5. Optional: Re-run sargeras audit to confirm score ≥ 7/10

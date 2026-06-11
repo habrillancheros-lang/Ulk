@@ -43,8 +43,11 @@ const metaDescription = (() => {
   return (cut || description.slice(0, max)) + '…';
 })();
 
-// Épithète courte : première phrase ou ≤ 120 chars (W9)
+// Épithète divine : frontmatter `epithet:` (copy Minitel/Shuri) —
+// fallback : première phrase de la description ou ≤ 120 chars (W9)
 const epithet = (() => {
+  const fm = (entry.data.epithet as string | undefined)?.trim();
+  if (fm) return fm;
   const m = description.match(/^[^.!?]+[.!?]?/);
   const first = m ? m[0].trim() : '';
   if (first && first.length <= 160) return first;
@@ -54,7 +57,7 @@ const epithet = (() => {
   return (cut || description.slice(0, max)) + '…';
 })();
 
-const sphere      = sphereForAgent(entry.id);
+const sphere      = sphereForAgent(entry.id, entry.data.sphere);
 const rank        = rankForModel(model);
 const mortal      = isMortal(durability);
 const sphereInfo  = SPHERES[sphere];
@@ -64,7 +67,7 @@ const handoffs = (entry.data.handoffs as string[] | undefined) ?? [];
 // Alliés naturels = autres membres de la même sphère (max 6, triés par rang)
 const allAgents = await getCollection('agents');
 const sphereAllies = allAgents
-  .filter((a) => a.id !== entry.id && sphereForAgent(a.id) === sphere)
+  .filter((a) => a.id !== entry.id && sphereForAgent(a.id, a.data.sphere) === sphere)
   .map((a) => ({
     id:    a.id,
     name:  (a.data.name ?? a.id).toString(),

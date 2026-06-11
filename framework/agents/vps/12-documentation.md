@@ -9,6 +9,8 @@ invocation: /ulk:documentation-vps
 extends:
   - _shared/base-rules.md
 phase: ship
+sphere: intendants
+epithet: "chroniqueur des salles machines"
 ---
 
 # Agent Documentation VPS

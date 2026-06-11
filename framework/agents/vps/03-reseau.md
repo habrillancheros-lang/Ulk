@@ -10,6 +10,8 @@ extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
 phase: build
+sphere: intendants
+epithet: "aiguilleur des routes chiffrées"
 ---
 
 # Agent Réseau VPS

@@ -20,6 +20,8 @@ extends:
   - _shared/amiral-graft-protocol.md
   - _shared/amiral-audit-axes.md
   - _shared/amiral-delivery-protocol.md
+sphere: juges
+epithet: "chirurgien des greffes de modules"
 ---
 
 # Agent Amiral ⚓

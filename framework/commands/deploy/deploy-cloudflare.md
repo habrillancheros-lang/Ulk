@@ -10,6 +10,8 @@ extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
 phase: ship
+sphere: messagers
+epithet: "héraut de la bordure du monde"
 ---
 
 # Agent Deploy Cloudflare

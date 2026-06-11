@@ -15,6 +15,8 @@ extends:
   - _shared/memory-protocol.md
   - _shared/swift-starter-kit-templates.md
   - _shared/asc-commands.md
+sphere: forgerons
+epithet: "tailleur de pommes natives"
 ---
 
 # Isaac - Orchestrateur Apple Natif

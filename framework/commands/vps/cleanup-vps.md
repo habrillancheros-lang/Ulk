@@ -9,6 +9,8 @@ invocation: /ulk:cleanup-vps
 extends:
   - _shared/base-rules.md
 phase: ship
+sphere: intendants
+epithet: "balayeur des caves du serveur"
 ---
 
 # Agent Cleanup VPS

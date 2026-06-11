@@ -9,6 +9,8 @@ phase: review
 invocation: /ulk:feedback-loop or "feedback loop" or "improve agents"
 extends:
   - _shared/base-rules.md
+sphere: juges
+epithet: "mémoire des erreurs récidivistes"
 ---
 
 # feedback-loop — Boucle de rétroaction agents

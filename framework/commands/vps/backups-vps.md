@@ -9,6 +9,8 @@ invocation: /ulk:backups-vps
 extends:
   - _shared/base-rules.md
 phase: ship
+sphere: intendants
+epithet: "enfouisseur de trésors restaurables"
 ---
 
 # Agent Backups VPS

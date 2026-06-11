@@ -13,6 +13,8 @@ extends:
   - _shared/context-protocol.md
   - _shared/cli-tools-protocol.md
   - _shared/memory-protocol.md
+sphere: forgerons
+epithet: "fondeur d'androïdes verts"
 ---
 
 # Andreide - Orchestrateur Android Natif

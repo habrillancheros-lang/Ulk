@@ -30,6 +30,8 @@ refuses_mode: log
 permissions: scoped-write
 permissions_scope:
   - "docs/**"
+sphere: oracles
+epithet: "augure des fondations techniques"
 ---
 
 # Tony — Ingénieur en Chef ulk

@@ -34,7 +34,7 @@ const grouped: Record<SphereSlug, AgentEntry[]> = Object.fromEntries(
 
 for (const entry of agents) {
   const model = (entry.data.model as string | undefined) ?? '';
-  const sphere = sphereForAgent(entry.id);
+  const sphere = sphereForAgent(entry.id, entry.data.sphere);
   grouped[sphere].push({
     id:          entry.id,
     name:        (entry.data.name ?? entry.id).toString(),

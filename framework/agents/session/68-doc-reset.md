@@ -10,6 +10,8 @@ invocation: /ulk:doc-reset or "doc-reset"
 extends:
   - _shared/base-rules.md
   - _shared/faru-protocol.md
+sphere: scribes
+epithet: "rebouteux des documentations brisées"
 ---
 
 # doc-reset — Remise en état documentaire

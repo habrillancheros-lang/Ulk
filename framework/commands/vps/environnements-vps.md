@@ -9,6 +9,8 @@ invocation: /ulk:environnements-vps
 extends:
   - _shared/base-rules.md
 phase: build
+sphere: intendants
+epithet: "cloisonneur des trois royaumes"
 ---
 
 # Agent Environnements VPS

@@ -50,7 +50,8 @@ function parseFrontmatter(content) {
 				inMultiline = true;
 				currentIndent = line.indexOf(key);
 			} else if (value.trim() !== "") {
-				result[key] = value.trim();
+				// Strip surrounding quotes (YAML quoted scalars: epithet: "...")
+				result[key] = value.trim().replace(/^(['"])(.*)\1$/, "$2");
 			}
 		} else if (inMultiline && line.match(/^\s+\S/)) {
 			multilineValue.push(line.trim());
@@ -165,6 +166,9 @@ function buildRegistry() {
 			// Durability tracking (See/Act/Correct — amplifier vs compensatory)
 			durability: fm.durability || null,
 			sunset_when: fm.sunset_when || null,
+			// Panthéon (site — sphère de pouvoir + épithète divine)
+			sphere: fm.sphere || null,
+			epithet: fm.epithet || null,
 		});
 	}
 

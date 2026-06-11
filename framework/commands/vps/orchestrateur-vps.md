@@ -11,6 +11,8 @@ extends:
   - _shared/cli-tools-protocol.md
   - _shared/agent-teams.md
 phase: orchestrator
+sphere: intendants
+epithet: "régisseur des seize offices"
 ---
 
 # Agent Orchestrateur VPS

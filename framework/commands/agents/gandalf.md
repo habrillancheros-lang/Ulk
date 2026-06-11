@@ -17,6 +17,8 @@ extends:
   - _shared/obsidian-doc-protocol.md
   - _shared/caveman-protocol.md
 caveman: true
+sphere: gardiens
+epithet: "barrière des quatre-vingts pour cent"
 ---
 
 # Gandalf - Context Guardian

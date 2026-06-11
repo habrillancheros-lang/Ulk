@@ -12,6 +12,8 @@ extends:
   - _shared/stack-detection.md
   - _shared/auditor-base.md
   - _shared/obsidian-doc-protocol.md
+sphere: juges
+epithet: "garant des portes ouvertes à tous"
 ---
 
 # Agent A11y Auditor

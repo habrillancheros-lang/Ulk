@@ -26,6 +26,8 @@ permissions_scope:
 context_budget: 14000
 loads_files: docs/design.md
 mcp_cap_strategy: none
+sphere: forgerons
+epithet: "réalisateur de visions animées"
 ---
 
 # georges — Réalisateur de démos (AI-native)

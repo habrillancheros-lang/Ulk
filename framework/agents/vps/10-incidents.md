@@ -9,6 +9,8 @@ invocation: /ulk:incidents-vps
 extends:
   - _shared/base-rules.md
 phase: review
+sphere: intendants
+epithet: "urgentiste des nuits de panne"
 ---
 
 # Agent Incidents VPS

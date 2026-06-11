@@ -19,7 +19,7 @@ const agentCount = allAgents.length;
 const sphereCounts: Record<SphereSlug, number> = Object.fromEntries(
   Object.keys(SPHERES).map((s) => [s, 0])
 ) as Record<SphereSlug, number>;
-for (const a of allAgents) sphereCounts[sphereForAgent(a.id)]++;
+for (const a of allAgents) sphereCounts[sphereForAgent(a.id, a.data.sphere)]++;
 
 const sphereOrder = SPHERE_ORDER;
 

@@ -14,6 +14,8 @@ extends:
   - _shared/context-protocol.md
   - _shared/memory-protocol.md
   - _shared/obsidian-doc-protocol.md
+sphere: juges
+epithet: "diapason des plateformes musicales"
 ---
 
 # Alex — Conseiller-Auditeur Musitech

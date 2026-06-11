@@ -34,6 +34,8 @@ loads_files: docs/design.md, docs/design-wireframe/_index.md
 loads_skills: hallmark, hue, figma-implement-design, figma-use, logo-generator, ux-movement-design, laws-of-ux-design, creative-director, design-md
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
+sphere: juges
+epithet: "vigie de la ligne juste"
 ---
 
 # Agathe — Direction Artistique

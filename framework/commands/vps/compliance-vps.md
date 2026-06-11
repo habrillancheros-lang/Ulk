@@ -9,6 +9,8 @@ invocation: /ulk:compliance-vps
 extends:
   - _shared/base-rules.md
 phase: review
+sphere: intendants
+epithet: "notaire des accès et des traces"
 ---
 
 # Agent Compliance VPS

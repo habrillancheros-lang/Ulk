@@ -22,6 +22,8 @@ permissions_scope:
   - "docs/backlog/**"
   - "docs/audits/**"
   - ".ulk-reports/**"
+sphere: souverains
+epithet: "rôdeur des backlogs nocturnes"
 ---
 
 # Loki — Overnight Explorer & Dream Mode

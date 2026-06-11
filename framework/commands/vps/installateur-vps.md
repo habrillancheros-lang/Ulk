@@ -9,6 +9,8 @@ invocation: /ulk:installateur-vps
 extends:
   - _shared/base-rules.md
 phase: build
+sphere: intendants
+epithet: "semeur de services à la demande"
 ---
 
 # Agent Installateur/Configurateur VPS

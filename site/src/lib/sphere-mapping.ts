@@ -1,13 +1,12 @@
 /**
- * Mapping agent-id → sphère du Panthéon ulk
- * Produit par Obi-Wan (61) · 2026-06-08
+ * Sphères du Panthéon ulk — présentation (noms, glyphes, icônes) + helpers.
  *
  * Sphères : souverains | oracles | forgerons | juges | scribes |
  *           gardiens | messagers | intendants | economes
  *
- * Les IDs Astro correspondent au chemin relatif depuis framework/agents/
- * sans l'extension .md, pour les fichiers matchant [0-9][0-9]-*.md.
- * Ex : "orchestrators/25-bruce", "session/08-2b3", "vps/01-audit"
+ * L'appartenance d'un agent à une sphère vit dans son frontmatter
+ * (`sphere:`) — source de vérité unique, propagée dans registry.json.
+ * Taxonomie initiale : Obi-Wan (61) · 2026-06-08.
  */
 
 export type SphereSlug =
@@ -61,94 +60,6 @@ export const SPHERES: Record<SphereSlug, SphereInfo> = {
   },
 };
 
-/**
- * Mapping agent-id (Astro content collection) → sphère.
- * L'id Astro est le chemin relatif depuis framework/agents/ sans .md.
- * Pattern glob : **\/[0-9][0-9]-*.md
- */
-export const AGENT_SPHERE: Record<string, SphereSlug> = {
-  /* ── Les Souverains ── */
-  'orchestrators/25-bruce':              'souverains',
-  'orchestrators/18-blackemperor':       'souverains',
-  'orchestrators/74-thor':               'souverains',
-  'orchestrators/75-loki':               'souverains',
-  'orchestrators/47-lovecraft':          'souverains',
-
-  /* ── Les Oracles ── */
-  'orchestrators/61-obiwan':    'oracles',
-  'orchestrators/50-tony':      'oracles',
-  'analyze/64-benjamin':        'oracles',
-  'audit/40-astride':           'oracles',
-
-  /* ── Les Forgerons ── */
-  'mobile/27-isaac':              'forgerons',
-  'mobile/48-andreide':              'forgerons',
-  'mobile/49-happy':              'forgerons',
-  'docs/71-georges':              'forgerons',
-  'frontend/58-stark':            'forgerons',
-  'frontend/01-brique':           'forgerons',
-
-  /* ── Les Juges ── */
-  'audit/45-sargeras':              'juges',
-  'audit/52-ed209':                 'juges',
-  'audit/05-vision':                'juges',
-  'audit/66-harper':                'juges',
-  'audit/73-harvey':                'juges',
-  'audit/06-a11y-auditor':          'juges',
-  'audit/62-frodo':                 'juges',
-  'audit/60-agathe':                'juges',
-  'audit/67-minitel':               'juges',
-  'audit/41-amiral':                'juges',
-  'audit/59-alex':                  'juges',
-  'audit/72-hardcode':              'juges',
-  'audit/69-feedback-loop':         'juges',
-  'frontend/02-frontend-qa':        'juges',
-  'frontend/03-visual-auditor':     'juges',
-
-  /* ── Les Scribes ── */
-  'docs/01-shuri':              'scribes',
-  'docs/16-strange':            'scribes',
-  'docs/17-agamotto':           'scribes',
-  'session/68-doc-reset':       'scribes',
-
-  /* ── Les Gardiens ── */
-  'session/00-godspeed':    'gardiens',
-  'session/34-gandalf':     'gardiens',
-  'session/57-xavier':      'gardiens',
-  'session/08-2b3':         'gardiens',
-  'session/11-robocop':     'gardiens',
-  'session/65-verify':      'gardiens',
-  'routines/54-ci-guard':   'gardiens',
-  'session/04-task-runner': 'gardiens',
-
-  /* ── Les Messagers ── */
-  'sync/21-bifrost':      'messagers',
-  'sync/24-brigitte':     'messagers',
-  'routines/53-routine':  'messagers',
-  'session/76-jean-claude': 'messagers',
-
-  /* ── Les Intendants ── */
-  'vps/00-orchestrateur':    'intendants',
-  'vps/01-audit':            'intendants',
-  'vps/02-securite':         'intendants',
-  'vps/03-reseau':           'intendants',
-  'vps/04-docker':           'intendants',
-  'vps/05-deploiement':      'intendants',
-  'vps/06-cicd':             'intendants',
-  'vps/07-monitoring':       'intendants',
-  'vps/08-backups':          'intendants',
-  'vps/09-couts-ressources': 'intendants',
-  'vps/10-incidents':        'intendants',
-  'vps/11-migration':        'intendants',
-  'vps/12-documentation':    'intendants',
-  'vps/13-compliance':       'intendants',
-  'vps/14-cleanup':          'intendants',
-  'vps/15-environnements':   'intendants',
-  'vps/16-installateur':     'intendants',
-
-  /* ── Les Économes ── */
-  'audit/56-picsou':  'economes',
-};
 
 /** Ordre canonique des 9 sphères — source de vérité unique. */
 export const SPHERE_ORDER: SphereSlug[] = [
@@ -156,12 +67,20 @@ export const SPHERE_ORDER: SphereSlug[] = [
   'scribes', 'gardiens', 'messagers', 'intendants', 'economes',
 ];
 
-/** Résout la sphère d'un agent. Fallback : 'gardiens' si inconnu. */
-export function sphereForAgent(agentId: string): SphereSlug {
-  if (!(agentId in AGENT_SPHERE)) {
-    console.warn(`[sphere-mapping] agent non mappé : "${agentId}" — fallback gardiens`);
-  }
-  return AGENT_SPHERE[agentId] ?? 'gardiens';
+/**
+ * Résout la sphère d'un agent depuis son frontmatter (`sphere:`).
+ *
+ * Source de vérité : le frontmatter des agents (framework/agents/**.md),
+ * propagé dans registry.json par generate-registry.cjs. Plus de mapping
+ * manuel ici — leçon de la remédiation sargeras 2026-06-09 : dériver,
+ * ne jamais recopier.
+ *
+ * Fallback : 'gardiens' si absent ou inconnu (avec warning build).
+ */
+export function sphereForAgent(agentId: string, fmSphere?: string | null): SphereSlug {
+  if (fmSphere && fmSphere in SPHERES) return fmSphere as SphereSlug;
+  console.warn(`[sphere-mapping] sphère frontmatter absente ou inconnue pour "${agentId}" (reçu: ${JSON.stringify(fmSphere)}) — fallback gardiens`);
+  return 'gardiens';
 }
 
 /** Rang divin basé sur le modèle de l'agent. */

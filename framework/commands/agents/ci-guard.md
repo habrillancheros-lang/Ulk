@@ -18,6 +18,8 @@ managed-agents:
   custom_tools: [gh_pr_create]
   trigger: webhook-check_suite.completed
   output_path: /mnt/session/outputs/ci-guard-{ts}.md
+sphere: gardiens
+epithet: "veilleur des pipelines verts"
 ---
 
 # CI Guard (54)

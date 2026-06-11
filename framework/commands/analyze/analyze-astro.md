@@ -10,6 +10,8 @@ invocation: /ulk:analyze:astro or "analyze astro"
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
+sphere: oracles
+epithet: "scruteur des îles d'Astro"
 ---
 
 # Agent Astro Analyzer

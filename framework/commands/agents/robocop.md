@@ -16,6 +16,8 @@ extends:
   - _shared/worktree-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/caveman-protocol.md
+sphere: gardiens
+epithet: "pacificateur des builds en flammes"
 ---
 
 # Robocop - Error Hunter & Fixer

@@ -10,6 +10,8 @@ extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
 phase: verify
+sphere: intendants
+epithet: "guetteur des courbes et des alertes"
 ---
 
 # Agent Monitoring VPS

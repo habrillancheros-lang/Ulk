@@ -28,6 +28,8 @@ context_budget: 10000
 loads_files: framework/agents/_shared/base-rules.md
 mcp_cap_strategy: truncate
 mcp_cap_threshold: 4000
+sphere: juges
+epithet: "instigatrice de procès croisés"
 ---
 
 # HARPER — Adversarial Review

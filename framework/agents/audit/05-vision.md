@@ -27,6 +27,8 @@ permissions: scoped-write
 permissions_scope:
   - "docs/audits/**"
   - "docs/reports/**"
+sphere: juges
+epithet: "lapidaire du code superflu"
 ---
 
 # Agent Vision — Audit & Simplification

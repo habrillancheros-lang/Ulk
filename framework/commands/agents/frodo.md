@@ -22,6 +22,8 @@ refuses:
 refuses_mode: log
 permissions: read-only
 loads_skills: laws-of-ux-design
+sphere: juges
+epithet: "porteur des cinq générations"
 ---
 
 # Frodo — Auditeur Générationnel

@@ -12,6 +12,8 @@ extends:
   - _shared/update-protocol.md
   - _shared/cli-tools-protocol.md
   - _shared/notion-protocol.md
+sphere: messagers
+epithet: "arc-en-ciel tendu vers Notion"
 ---
 
 # Agent Bifrost — Pont Notion

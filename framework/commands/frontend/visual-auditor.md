@@ -19,6 +19,8 @@ loads_files: docs/design.md, docs/design-wireframe/_index.md
 loads_skills: hallmark, laws-of-ux-design, ux-movement-design, modern-web-guidance
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
+sphere: juges
+epithet: "rétine aux mille captures"
 ---
 
 # Visual Auditor - Agent d'Audit Visuel

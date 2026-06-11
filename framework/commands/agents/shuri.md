@@ -29,6 +29,8 @@ permissions_scope:
   - "docs/**"
   - "CLAUDE.md"
   - "README.md"
+sphere: scribes
+epithet: "tisseuse de specs et de backlogs"
 ---
 
 # Agent Shuri — Pipeline Documentaire

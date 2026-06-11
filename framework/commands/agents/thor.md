@@ -22,6 +22,8 @@ refuses:
   - "bash:git push origin main*"
   - "bash:git push origin master*"
   - "bash:git merge --no-ff main*"
+sphere: souverains
+epithet: "marteau des nuits ouvrées"
 ---
 
 # Thor — Autonomous Overnight Executor

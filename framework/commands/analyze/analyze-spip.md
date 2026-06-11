@@ -10,6 +10,8 @@ invocation: /ulk:analyze:spip or "analyze spip"
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
+sphere: oracles
+epithet: "exégète des squelettes"
 ---
 
 # Agent SPIP Analyzer

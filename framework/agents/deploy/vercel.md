@@ -10,6 +10,8 @@ extends:
   - _shared/base-rules.md
   - _shared/cli-tools-protocol.md
 phase: ship
+sphere: messagers
+epithet: "courrier des previews éphémères"
 ---
 
 # Agent Deploy Vercel

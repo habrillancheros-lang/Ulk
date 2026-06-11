@@ -12,6 +12,8 @@ extends:
   - _shared/base-rules.md
   - _shared/linear-protocol.md
   - _shared/cli-tools-protocol.md
+sphere: messagers
+epithet: "karatéka des tickets entrants"
 ---
 
 # Jean-Claude — Agent Support

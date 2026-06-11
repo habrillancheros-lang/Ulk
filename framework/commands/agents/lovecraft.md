@@ -66,6 +66,8 @@ managed-agents:
         type: object
         properties:
           since: {type: string, description: "Date ISO YYYY-MM-DD — filtre depuis"}
+sphere: souverains
+epithet: "seigneur des mémoires englouties"
 ---
 
 # Agent Lovecraft — Hub Documentation Obsidian

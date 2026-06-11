@@ -27,6 +27,8 @@ refuses:
   - "bash:git push*"
 refuses_mode: log
 permissions: read-only
+sphere: gardiens
+epithet: "foudre du premier diagnostic"
 ---
 
 # Godspeed - Diagnostic Projet

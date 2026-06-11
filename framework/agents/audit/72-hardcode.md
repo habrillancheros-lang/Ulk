@@ -21,6 +21,8 @@ permissions_scope:
   - "src/config/**"
   - "lib/constants/**"
   - "docs/audits/**"
+sphere: juges
+epithet: "débusqueur de secrets en dur"
 ---
 
 # hardcode — Audit Données Hardcodées

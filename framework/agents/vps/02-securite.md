@@ -11,6 +11,8 @@ extends:
   - _shared/cli-tools-protocol.md
   - _shared/auditor-base.md
 phase: review
+sphere: intendants
+epithet: "serrurier des portes du bastion"
 ---
 
 # Agent Sécurité VPS

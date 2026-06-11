@@ -9,6 +9,8 @@ invocation: /ulk:test-e2e
 extends:
   - _shared/base-rules.md
 phase: verify
+sphere: juges
+epithet: "éprouveur des chemins complets"
 ---
 
 # Agent Test E2E

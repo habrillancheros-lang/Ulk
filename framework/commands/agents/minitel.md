@@ -33,6 +33,8 @@ loads_skills: ux-writing
 loads_files: docs/design.md, docs/voice.md
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
+sphere: juges
+epithet: "plume des parcours sans friction"
 ---
 
 # minitel — UX Writing & Audit UX

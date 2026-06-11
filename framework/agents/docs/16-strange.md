@@ -21,6 +21,8 @@ context_budget: 30000
 loads_files: CLAUDE.md, README.md
 mcp_cap_strategy: truncate
 mcp_cap_threshold: 8000
+sphere: scribes
+epithet: "archéologue des codes muets"
 ---
 
 # Agent Strange — Reverse Documentation

@@ -9,6 +9,8 @@ invocation: /ulk:couts-ressources-vps
 extends:
   - _shared/base-rules.md
 phase: plan
+sphere: intendants
+epithet: "comptable des ressources vives"
 ---
 
 # Agent Coûts & Ressources VPS

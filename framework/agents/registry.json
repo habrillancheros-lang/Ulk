@@ -37,7 +37,9 @@
       "mcp_cap_threshold": 4000,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "souverains",
+      "epithet": "empereur aux cinq masques"
     },
     {
       "id": 25,
@@ -78,7 +80,9 @@
       "mcp_cap_threshold": 4000,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "souverains",
+      "epithet": "ordonnateur des soixante-dix-sept"
     },
     {
       "id": 75,
@@ -111,7 +115,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "souverains",
+      "epithet": "rôdeur des backlogs nocturnes"
     },
     {
       "id": 47,
@@ -148,7 +154,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "souverains",
+      "epithet": "seigneur des mémoires englouties"
     },
     {
       "id": 61,
@@ -195,7 +203,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "oracles",
+      "epithet": "arbitre des destinées produit"
     },
     {
       "id": 74,
@@ -229,7 +239,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "souverains",
+      "epithet": "marteau des nuits ouvrées"
     },
     {
       "id": 50,
@@ -265,7 +277,9 @@
       "mcp_cap_threshold": 4000,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "oracles",
+      "epithet": "augure des fondations techniques"
     },
     {
       "id": 17,
@@ -317,7 +331,9 @@
       "mcp_cap_threshold": 4000,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "scribes",
+      "epithet": "liseur des maquettes endormies"
     },
     {
       "id": 71,
@@ -352,7 +368,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "forgerons",
+      "epithet": "réalisateur de visions animées"
     },
     {
       "id": 1,
@@ -389,7 +407,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "scribes",
+      "epithet": "tisseuse de specs et de backlogs"
     },
     {
       "id": 16,
@@ -427,7 +447,9 @@
       "mcp_cap_threshold": 8000,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "scribes",
+      "epithet": "archéologue des codes muets"
     },
     {
       "id": 6,
@@ -461,7 +483,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "garant des portes ouvertes à tous"
     },
     {
       "id": 60,
@@ -508,7 +532,9 @@
       "mcp_cap_threshold": 4000,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "vigie de la ligne juste"
     },
     {
       "id": 59,
@@ -542,7 +568,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "diapason des plateformes musicales"
     },
     {
       "id": 41,
@@ -577,7 +605,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "chirurgien des greffes de modules"
     },
     {
       "id": 40,
@@ -608,7 +638,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "oracles",
+      "epithet": "sondeuse des courants humains"
     },
     {
       "id": 52,
@@ -641,7 +673,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "exécuteur aux dix canons"
     },
     {
       "id": 69,
@@ -674,7 +708,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "mémoire des erreurs récidivistes"
     },
     {
       "id": 62,
@@ -709,7 +745,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "porteur des cinq générations"
     },
     {
       "id": 72,
@@ -742,7 +780,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "débusqueur de secrets en dur"
     },
     {
       "id": 66,
@@ -777,7 +817,9 @@
       "mcp_cap_threshold": 4000,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "instigatrice de procès croisés"
     },
     {
       "id": 73,
@@ -812,7 +854,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "juge au double visage"
     },
     {
       "id": 67,
@@ -851,7 +895,9 @@
       "mcp_cap_threshold": 4000,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "plume des parcours sans friction"
     },
     {
       "id": 56,
@@ -885,7 +931,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "economes",
+      "epithet": "grippe-sou des factures cloud"
     },
     {
       "id": 45,
@@ -921,7 +969,9 @@
       "mcp_cap_threshold": 4000,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "œil qui pèse toute chose"
     },
     {
       "id": 5,
@@ -955,7 +1005,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "lapidaire du code superflu"
     },
     {
       "id": 8,
@@ -991,7 +1043,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "gardiens",
+      "epithet": "scelleur des étapes franchies"
     },
     {
       "id": 68,
@@ -1022,7 +1076,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "scribes",
+      "epithet": "rebouteux des documentations brisées"
     },
     {
       "id": 34,
@@ -1051,7 +1107,9 @@
       "mcp_cap_threshold": null,
       "effort": "low",
       "durability": "compensatory",
-      "sunset_when": "\"Context windows ≥ 2M tokens + native context-budget management make proactive 50%/80% watchdogs unnecessary; model no longer drifts as context fills.\""
+      "sunset_when": "Context windows ≥ 2M tokens + native context-budget management make proactive 50%/80% watchdogs unnecessary; model no longer drifts as context fills.",
+      "sphere": "gardiens",
+      "epithet": "barrière des quatre-vingts pour cent"
     },
     {
       "id": 0,
@@ -1085,7 +1143,9 @@
       "mcp_cap_threshold": null,
       "effort": "low",
       "durability": "mixed",
-      "sunset_when": "\"The caching/pre-digest half (avoiding orchestrator reconnaissance to save tokens) dies once context is cheap and orchestrators can scan directly; the state-classification judgment half survives.\""
+      "sunset_when": "The caching/pre-digest half (avoiding orchestrator reconnaissance to save tokens) dies once context is cheap and orchestrators can scan directly; the state-classification judgment half survives.",
+      "sphere": "gardiens",
+      "epithet": "foudre du premier diagnostic"
     },
     {
       "id": 76,
@@ -1116,7 +1176,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "messagers",
+      "epithet": "karatéka des tickets entrants"
     },
     {
       "id": 11,
@@ -1152,7 +1214,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "gardiens",
+      "epithet": "pacificateur des builds en flammes"
     },
     {
       "id": 4,
@@ -1190,7 +1254,9 @@
       "mcp_cap_threshold": 4000,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "gardiens",
+      "epithet": "bête de somme du backlog"
     },
     {
       "id": 65,
@@ -1224,7 +1290,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "gardiens",
+      "epithet": "confronteur du dit au fait"
     },
     {
       "id": 57,
@@ -1255,7 +1323,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "mixed",
-      "sunset_when": "\"The account/context-confusion guardrail is compensatory and fades as models reliably track project identity; the destructive-action safety gate (confirm before wrong-account ops) stays valuable regardless of model IQ.\""
+      "sunset_when": "The account/context-confusion guardrail is compensatory and fades as models reliably track project identity; the destructive-action safety gate (confirm before wrong-account ops) stays valuable regardless of model IQ.",
+      "sphere": "gardiens",
+      "epithet": "télépathe des bons comptes"
     },
     {
       "id": 48,
@@ -1264,7 +1334,7 @@
       "category": "mobile",
       "model": "opus",
       "phase": "build",
-      "description": "\"Generate compilable Kotlin / Compose or Flutter starter kit for Android phone / tablet / TV / Wear OS → Google Play. Reads docs/api/. Use for 'Android app' / 'Flutter starter' / 'andreide'. Prerequisite: happy (49).\"",
+      "description": "Generate compilable Kotlin / Compose or Flutter starter kit for Android phone / tablet / TV / Wear OS → Google Play. Reads docs/api/. Use for 'Android app' / 'Flutter starter' / 'andreide'. Prerequisite: happy (49).",
       "tools": [
         "Task",
         "Read",
@@ -1289,7 +1359,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "forgerons",
+      "epithet": "fondeur d'androïdes verts"
     },
     {
       "id": 49,
@@ -1323,7 +1395,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "forgerons",
+      "epithet": "ciseleur de contrats d'API"
     },
     {
       "id": 27,
@@ -1332,7 +1406,7 @@
       "category": "mobile",
       "model": "opus",
       "phase": "build",
-      "description": "\"Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS / tvOS / visionOS → App Store Connect. Reads docs/api/. Use for 'Apple app' / 'iOS starter kit' / 'swift'. Prerequisite: happy (49).\"",
+      "description": "Generate compilable Swift 6 / SwiftUI starter kit for iOS / macOS / watchOS / tvOS / visionOS → App Store Connect. Reads docs/api/. Use for 'Apple app' / 'iOS starter kit' / 'swift'. Prerequisite: happy (49).",
       "tools": [
         "Task",
         "Read",
@@ -1357,7 +1431,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "forgerons",
+      "epithet": "tailleur de pommes natives"
     },
     {
       "id": 21,
@@ -1390,7 +1466,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "messagers",
+      "epithet": "arc-en-ciel tendu vers Notion"
     },
     {
       "id": 24,
@@ -1428,7 +1506,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "messagers",
+      "epithet": "traductrice pour les mortels"
     },
     {
       "id": null,
@@ -1462,7 +1542,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "oracles",
+      "epithet": "scruteur des îles d'Astro"
     },
     {
       "id": null,
@@ -1496,7 +1578,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "oracles",
+      "epithet": "déchiffreur des deux routeurs"
     },
     {
       "id": null,
@@ -1530,7 +1614,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "oracles",
+      "epithet": "sourcier des composants Nuxt"
     },
     {
       "id": null,
@@ -1564,7 +1650,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "oracles",
+      "epithet": "exégète des squelettes"
     },
     {
       "id": null,
@@ -1598,7 +1686,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "oracles",
+      "epithet": "anatomiste des vues SwiftUI"
     },
     {
       "id": 64,
@@ -1632,7 +1722,9 @@
       "mcp_cap_threshold": null,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "oracles",
+      "epithet": "avocat du doute fécond"
     },
     {
       "id": null,
@@ -1665,7 +1757,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "messagers",
+      "epithet": "émissaire des nuées d'Amazon"
     },
     {
       "id": null,
@@ -1698,7 +1792,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "messagers",
+      "epithet": "héraut de la bordure du monde"
     },
     {
       "id": null,
@@ -1731,7 +1827,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "messagers",
+      "epithet": "armateur des flottes de conteneurs"
     },
     {
       "id": null,
@@ -1764,7 +1862,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "messagers",
+      "epithet": "coursier volant des backends"
     },
     {
       "id": null,
@@ -1797,7 +1897,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "messagers",
+      "epithet": "livreur des sites statiques"
     },
     {
       "id": null,
@@ -1830,7 +1932,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "messagers",
+      "epithet": "courrier des previews éphémères"
     },
     {
       "id": 54,
@@ -1862,7 +1966,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "gardiens",
+      "epithet": "veilleur des pipelines verts"
     },
     {
       "id": 53,
@@ -1895,7 +2001,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "messagers",
+      "epithet": "horloger des rites récurrents"
     },
     {
       "id": null,
@@ -1929,7 +2037,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "éprouveur des chemins complets"
     },
     {
       "id": null,
@@ -1963,7 +2073,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "tamis des fonctions isolées"
     },
     {
       "id": 1,
@@ -2014,7 +2126,9 @@
       "mcp_cap_threshold": 4000,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "forgerons",
+      "epithet": "bâtisseuse brique à brique"
     },
     {
       "id": 2,
@@ -2051,7 +2165,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "inquisiteur des interfaces vivantes"
     },
     {
       "id": 58,
@@ -2096,7 +2212,9 @@
       "mcp_cap_threshold": 4000,
       "effort": "xhigh",
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "forgerons",
+      "epithet": "forgeur d'armures graphiques"
     },
     {
       "id": 3,
@@ -2136,7 +2254,9 @@
       "mcp_cap_threshold": 4000,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "rétine aux mille captures"
     },
     {
       "id": 1,
@@ -2169,7 +2289,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "arpenteur du domaine serveur"
     },
     {
       "id": 8,
@@ -2202,7 +2324,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "enfouisseur de trésors restaurables"
     },
     {
       "id": 6,
@@ -2235,7 +2359,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "mécanicien des livraisons continues"
     },
     {
       "id": 14,
@@ -2268,7 +2394,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "balayeur des caves du serveur"
     },
     {
       "id": 13,
@@ -2301,7 +2429,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "notaire des accès et des traces"
     },
     {
       "id": 9,
@@ -2334,7 +2464,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "comptable des ressources vives"
     },
     {
       "id": 5,
@@ -2367,7 +2499,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "maître d'œuvre des mises en service"
     },
     {
       "id": 4,
@@ -2400,7 +2534,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "charpentier des conteneurs"
     },
     {
       "id": 12,
@@ -2433,7 +2569,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "chroniqueur des salles machines"
     },
     {
       "id": 15,
@@ -2466,7 +2604,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "cloisonneur des trois royaumes"
     },
     {
       "id": 10,
@@ -2499,7 +2639,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "urgentiste des nuits de panne"
     },
     {
       "id": 16,
@@ -2532,7 +2674,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "semeur de services à la demande"
     },
     {
       "id": 11,
@@ -2565,7 +2709,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "passeur d'infrastructures entières"
     },
     {
       "id": 7,
@@ -2598,7 +2744,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "guetteur des courbes et des alertes"
     },
     {
       "id": 0,
@@ -2632,7 +2780,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "régisseur des seize offices"
     },
     {
       "id": 3,
@@ -2665,7 +2815,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "aiguilleur des routes chiffrées"
     },
     {
       "id": 2,
@@ -2698,7 +2850,9 @@
       "mcp_cap_threshold": null,
       "effort": null,
       "durability": "amplifier",
-      "sunset_when": null
+      "sunset_when": null,
+      "sphere": "intendants",
+      "epithet": "serrurier des portes du bastion"
     }
   ]
 }

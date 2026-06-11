@@ -10,6 +10,8 @@ invocation: /ulk:analyze:next or "analyze next"
 extends:
   - _shared/base-rules.md
   - _shared/stack-detection.md
+sphere: oracles
+epithet: "déchiffreur des deux routeurs"
 ---
 
 # Agent Next.js Analyzer

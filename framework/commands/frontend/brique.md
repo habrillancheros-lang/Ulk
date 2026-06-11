@@ -16,6 +16,8 @@ loads_files: docs/design.md, docs/design-wireframe/_index.md
 loads_skills: hallmark, figma-implement-design, figma-use, shadcn, ux-movement-design, modern-web-guidance
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
+sphere: forgerons
+epithet: "bâtisseuse brique à brique"
 ---
 
 # Brique - Component Transformer (Figma/HTML → shadcn/ui)

@@ -22,6 +22,8 @@ loads_files: docs/design.md, docs/design-wireframe/_index.md
 loads_skills: hallmark, figma-use, figma-implement-design
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
+sphere: scribes
+epithet: "liseur des maquettes endormies"
 ---
 
 # Agent Agamotto — Reverse Design System

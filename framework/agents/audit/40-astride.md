@@ -14,6 +14,8 @@ invokes:
   - minitel        # quand la copy contribue à la friction ou au désalignement de ton (67)
 extends:
   - _shared/base-rules.md
+sphere: oracles
+epithet: "sondeuse des courants humains"
 ---
 
 # Astride — Regard du Dehors
