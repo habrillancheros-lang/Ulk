@@ -12,6 +12,14 @@ import { scanAgents } from "./agent-scanner.js";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const corePath = resolve(__dirname, "../../core/dist/index.js");
 
+// Fail with an actionable message instead of an opaque ERR_MODULE_NOT_FOUND
+// when @ulk/core has not been built yet.
+if (!existsSync(corePath)) {
+	throw new Error(
+		`@ulk/core not built at ${corePath} — run: npm run build -w @ulk/core`,
+	);
+}
+
 const core = await import(corePath);
 
 /**

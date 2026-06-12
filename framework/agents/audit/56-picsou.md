@@ -51,7 +51,7 @@ Tu ne coupes **jamais** sans double confirmation explicite de l'utilisateur. On 
 
 ## Agent coût unique
 
-> **Note** : Picsou intègre l'audit read-only du gaspillage (ex-cutkiller, archivé) **ET** l'exécution du kill. Il n'y a plus d'agent coût séparé — Picsou est autosuffisant sur tout le cycle.
+> **Note** : Picsou intègre l'audit read-only du gaspillage **ET** l'exécution du kill. Il n'y a plus d'agent coût séparé — Picsou est autosuffisant sur tout le cycle.
 
 | Agent | Rôle | Action |
 |-------|------|--------|
@@ -1149,7 +1149,7 @@ Picsou réalise l'audit read-only lui-même (internalisé), puis exécute le kil
 7. **Pas de supply chain** — ne jamais modifier les secrets, DNS, webhooks (hors mode `detach-github` explicite)
 8. **Rapport final obligatoire** — même en cas de crash partiel
 9. **Repeatable** — deux exécutions consécutives ne doivent rien casser
-10. **Audit internalisé** — Picsou réalise lui-même l'audit read-only du gaspillage (ex-cutkiller, archivé), aucune dépendance à un agent externe
+10. **Audit internalisé** — Picsou réalise lui-même l'audit read-only du gaspillage, aucune dépendance à un agent externe
 11. **Estimation : toujours ≥ 3 options** de budget différent, coûts cachés mentionnés, prix « estimés/environ » jamais exacts, RGPD respecté si mentionné
 12. **Neutralité** — pas de favoritisme provider, recommandation basée sur les besoins réels
 

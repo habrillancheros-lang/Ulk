@@ -23,7 +23,7 @@ check_file() {
   echo "$file" | grep -qE "$TEXT_EXT" || return 0
   [ -f "$file" ] || return 0
   # Fichiers registre/données légitimes : URLs intentionnelles, pas des configs hardcodées
-  echo "$file" | grep -qE '(site/src/data/credits\.json|framework/credits/credits-manual\.json|framework/skills-sources\.json|framework/tools/cli-registry\.json|framework/cli/internal/installer/catalog\.go)' && return 0
+  echo "$file" | grep -qE '(site/src/data/credits\.json|framework/credits/credits-manual\.json|framework/skills-sources\.json|framework/tools/cli-registry\.json|framework/cli/internal/installer/catalog\.go|biome\.json)' && return 0
 
   local lineno=0
   while IFS= read -r line; do

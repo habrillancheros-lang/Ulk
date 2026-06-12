@@ -22,7 +22,7 @@
     "prepare": "cp scripts/hooks/* .git/hooks/ && chmod +x .git/hooks/pre-commit .git/hooks/pre-push"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4"
+    "@biomejs/biome": "^2.4.16"
   },
   "author": "izo",
   "license": "MIT"

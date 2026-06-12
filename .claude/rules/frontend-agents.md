@@ -27,10 +27,10 @@ The **brique** agent (`15-frontend/01-brique.md`) uses design rules for pixel-pe
 | Brique | `01-brique.md` | Figma/HTML to shadcn/ui (adaptive) |
 | Frontend QA | `02-frontend-qa.md` | 3 modes: full, landing, shadcn |
 | Visual Auditor | `03-visual-auditor.md` | shot-scraper screenshots/accessibility/JS analysis |
-| Backoffice | `04-backoffice-auditor.md` | Next.js + Shadcn consistency |
-| SVG Analyzer | `05-svg-analyzer.md` | Component inventory + SVG |
-| Pencil | `06-pencil-generator.md` | Next.js to .pen files |
-| Shadcn Migrator | `07-shadcn-migrator.md` | Migration plan to pure shadcn/ui |
+| Backoffice | `04-backoffice-auditor.md` | Next.js + Shadcn consistency (archivé 2026-06-09 — voir _archived/) |
+| SVG Analyzer | `05-svg-analyzer.md` | Component inventory + SVG (archivé 2026-06-09 — voir _archived/) |
+| Pencil | `06-pencil-generator.md` | Next.js to .pen files (archivé 2026-06-09 — voir _archived/) |
+| Shadcn Migrator | `07-shadcn-migrator.md` | Migration plan to pure shadcn/ui (archivé 2026-06-09 — voir _archived/) |
 
 ## Plugin Marketplace
 

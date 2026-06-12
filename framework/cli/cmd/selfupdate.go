@@ -15,9 +15,14 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"time"
 
 	"github.com/spf13/cobra"
 )
+
+// selfUpdateHTTPClient bounds self-update network calls (release metadata +
+// binary download) so an unresponsive host cannot hang the CLI forever.
+var selfUpdateHTTPClient = &http.Client{Timeout: 120 * time.Second}
 
 var selfUpdateCmd = &cobra.Command{
 	Use:   "self-update",
@@ -36,7 +41,7 @@ func init() {
 	rootCmd.AddCommand(selfUpdateCmd)
 }
 
-const ulkReleasesAPI = "https://api.github.com/repos/izo/ulk/releases/latest"
+const ulkReleasesAPI = "https://api.github.com/repos/izo/ulk/releases/latest" // nocheck
 
 type ghRelease struct {
 	TagName string `json:"tag_name"`
@@ -184,7 +189,7 @@ func fetchExpectedHash(release *ghRelease, assetName string) (string, error) {
 func fetchLatestRelease(specificVersion string) (*ghRelease, error) {
 	url := ulkReleasesAPI
 	if specificVersion != "" {
-		url = fmt.Sprintf("https://api.github.com/repos/izo/ulk/releases/tags/%s", specificVersion)
+		url = fmt.Sprintf("https://api.github.com/repos/izo/ulk/releases/tags/%s", specificVersion) // nocheck
 	}
 	data, err := httpGet(url)
 	if err != nil {
@@ -217,7 +222,7 @@ func assetURL(rel *ghRelease, name string) string {
 }
 
 func httpGet(url string) ([]byte, error) {
-	resp, err := http.Get(url) //nolint:noctx
+	resp, err := selfUpdateHTTPClient.Get(url) //nolint:noctx
 	if err != nil {
 		return nil, err
 	}

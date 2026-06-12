@@ -6,16 +6,33 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/spf13/cobra"
+	yaml "go.yaml.in/yaml/v3"
 )
 
 const managedAgentsAPIBase = "https://api.anthropic.com/v1" // nocheck
 const managedAgentsBeta = "managed-agents-2026-04-01"
+
+// maHTTPClient bounds regular request/response calls so the CLI cannot hang
+// indefinitely on an unresponsive API.
+var maHTTPClient = &http.Client{Timeout: 60 * time.Second}
+
+// maStreamHTTPClient is used for SSE: no overall Timeout (it would cut a healthy
+// long-lived stream) but connection-level deadlines still prevent a stuck dial.
+var maStreamHTTPClient = &http.Client{
+	Transport: &http.Transport{
+		DialContext:           (&net.Dialer{Timeout: 15 * time.Second}).DialContext,
+		TLSHandshakeTimeout:   15 * time.Second,
+		ResponseHeaderTimeout: 30 * time.Second,
+	},
+}
 
 var maCmd = &cobra.Command{
 	Use:   "ma <agent> <prompt>",
@@ -86,72 +103,27 @@ func parseAgentYAMLFile(filePath string) (*agentYAML, error) {
 	if err != nil {
 		return nil, err
 	}
-	ag := &agentYAML{}
-	lines := strings.Split(string(data), "\n")
-	inSystem := false
-	inTools := false
-	var systemLines []string
-
-	for _, line := range lines {
-		if strings.HasPrefix(line, "#") {
-			continue
-		}
-		if !inSystem && !inTools {
-			// Only parse top-level keys (no leading whitespace)
-			if len(line) > 0 && (line[0] == ' ' || line[0] == '\t') {
-				continue
-			}
-			kv := strings.SplitN(line, ":", 2)
-			if len(kv) != 2 {
-				continue
-			}
-			key, val := strings.TrimSpace(kv[0]), strings.TrimSpace(kv[1])
-			switch key {
-			case "name":
-				ag.name = val
-			case "description":
-				ag.description = strings.Trim(val, "'\"")
-			case "model":
-				ag.model = val
-			case "environment":
-				ag.environment = val
-			case "system":
-				inSystem = true
-				systemLines = nil
-			case "tools":
-				inTools = true
-			}
-		} else if inSystem {
-			// detect end of block: new top-level key
-			if len(line) > 0 && line[0] != ' ' && line[0] != '\t' && strings.Contains(line, ":") {
-				ag.system = strings.Join(systemLines, "\n")
-				inSystem = false
-				inTools = false
-				kv := strings.SplitN(line, ":", 2)
-				if len(kv) == 2 && strings.TrimSpace(kv[0]) == "tools" {
-					inTools = true
-				}
-			} else {
-				// strip 2-space indent from literal block scalar
-				stripped := line
-				if strings.HasPrefix(stripped, "  ") {
-					stripped = stripped[2:]
-				}
-				systemLines = append(systemLines, stripped)
-			}
-		} else if inTools {
-			if len(line) > 0 && line[0] != ' ' && line[0] != '\t' {
-				inTools = false
-				continue
-			}
-			t := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(line), "- "))
-			if t != "" {
-				ag.tools = append(ag.tools, t)
-			}
-		}
+	// Use a real YAML parser: the previous hand-rolled line scanner silently
+	// truncated literal block scalars (system prompts), provisioning managed
+	// agents with an empty system prompt and no error.
+	var raw struct {
+		Name        string   `yaml:"name"`
+		Description string   `yaml:"description"`
+		Model       string   `yaml:"model"`
+		Environment string   `yaml:"environment"`
+		System      string   `yaml:"system"`
+		Tools       []string `yaml:"tools"`
 	}
-	if inSystem {
-		ag.system = strings.Join(systemLines, "\n")
+	if err := yaml.Unmarshal(data, &raw); err != nil {
+		return nil, fmt.Errorf("parse %s: %w", filePath, err)
+	}
+	ag := &agentYAML{
+		name:        raw.Name,
+		description: raw.Description,
+		model:       raw.Model,
+		environment: raw.Environment,
+		system:      raw.System,
+		tools:       raw.Tools,
 	}
 	return ag, nil
 }
@@ -233,18 +205,19 @@ func maAPIRequest(method, endpoint, apiKey string, payload interface{}) (map[str
 	req.Header.Set("content-type", "application/json")
 	req.Header.Set("accept", "application/json")
 
-	resp, err := http.DefaultClient.Do(req)
+	resp, err := maHTTPClient.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("request: %w", err)
 	}
 	defer resp.Body.Close()
 
+	if resp.StatusCode >= 400 {
+		errBody, _ := io.ReadAll(resp.Body)
+		return nil, fmt.Errorf("API %d: %s", resp.StatusCode, strings.TrimSpace(string(errBody)))
+	}
 	var result map[string]interface{}
 	if decErr := json.NewDecoder(resp.Body).Decode(&result); decErr != nil {
 		return nil, fmt.Errorf("decode response: %w", decErr)
-	}
-	if resp.StatusCode >= 400 {
-		return nil, fmt.Errorf("API %d: %v", resp.StatusCode, result)
 	}
 	return result, nil
 }
@@ -323,6 +296,12 @@ func runMAProvision(cmd *cobra.Command, _ []string) error {
 		if dryRun {
 			fmt.Printf("  [dry] %s → POST /v1/agents (model=%s env=%s tools=%v)\n",
 				ag.name, payload.Model, payload.Environment, ag.tools)
+			continue
+		}
+		// Fail fast rather than provisioning a blank agent: a named agent with
+		// no system prompt is a source/parse error, never a valid state.
+		if payload.SystemPrompt == "" {
+			fmt.Fprintf(os.Stderr, "  ✗ %s: empty system prompt — skipped (check the .agent.yaml source)\n", ag.name)
 			continue
 		}
 		result, err := maAPIRequest(http.MethodPost, "/agents", apiKey, payload)
@@ -427,7 +406,7 @@ func streamManagedAgent(apiKey, agentID, prompt string) error {
 	req.Header.Set("content-type", "application/json")
 	req.Header.Set("accept", "text/event-stream")
 
-	resp, err := http.DefaultClient.Do(req)
+	resp, err := maStreamHTTPClient.Do(req)
 	if err != nil {
 		return fmt.Errorf("API request: %w", err)
 	}

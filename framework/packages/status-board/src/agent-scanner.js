@@ -3,8 +3,7 @@
 // Uses @ulk/sdk validate logic to collect agent health metrics
 // ============================================================================
 
-import { existsSync, readdirSync } from "node:fs";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseFrontmatter } from "../../ulk-sdk/src/lib/frontmatter.js";
 import { validateFile } from "../../ulk-sdk/src/validate.js";

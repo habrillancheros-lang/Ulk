@@ -9,7 +9,7 @@ phase: define
 invocation: /ulk:astride or "astride"
 invokes:
   - frodo          # audit générationnel (62) — quand les signaux d'exclusion touchent une cohorte d'âge
-  - seo-auditor    # quand la friction détectée affecte la découvrabilité ou le parcours entrant
+  - /ai-seo         # quand la friction détectée affecte la découvrabilité ou le parcours entrant (skill /ai-seo)
   - a11y-auditor   # quand une exclusion structurelle d'usage est identifiée dans le code
   - minitel        # quand la copy contribue à la friction ou au désalignement de ton (67)
 extends:
@@ -201,7 +201,7 @@ Astride détecte des signaux humains et organisationnels. Quand ces signaux déb
 | Signal détecté | Agent à invoquer | Motif |
 |----------------|-----------------|-------|
 | Exclusion d'une cohorte générationnelle (Boomers, Gen Z, seniors…) | **frodo (62)** | Audit générationnel 5 cohortes × 5 dimensions UX — complète le regard genre d'Astride par l'axe âge |
-| Friction dans le parcours d'arrivée (discovery, landing, onboarding flou) | **seo-auditor** | La friction peut venir d'un positionnement ou d'une architecture de contenu défaillante |
+| Friction dans le parcours d'arrivée (discovery, landing, onboarding flou) | skill **`/ai-seo`** | La friction peut venir d'un positionnement ou d'une architecture de contenu défaillante |
 | Exclusion structurelle détectée dans le code (absence d'attribut alt, ARIA manquant, formulaires non accessibles) | **a11y-auditor** | Astride nomme l'exclusion ; a11y-auditor la mesure et propose les correctifs techniques |
 | Ton de la copy incohérent, microcopy qui génère de la friction ou de l'incompréhension | **minitel (67)** | UX writing / voice & tone — complémentaire au prisme genre d'Astride sur qui peut entrer dans le discours |
 
