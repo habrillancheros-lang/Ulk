@@ -31,8 +31,8 @@ agents/
 ├── 05-vision.md               # Code audit (8 dimensions, score /10) + simplification via /simplify
 │                              # (fusionne code-auditor + code-simplifier)
 ├── 06-a11y-auditor.md         # Audit accessibilite WCAG 2.1/2.2
-├── 07-perf-auditor.md         # Audit performance (Core Web Vitals, bundle, DB)
 └── 09-friday.md               # Docs manager : context.md snapshot + /docs organisation, health
+# perf-auditor (07) archivé 2026-06-09 (_archived/) → sargeras (45) axe performance, harper (66) adversarial
                                # (fusionne context-generator + documentalist)
 ```
 
@@ -45,7 +45,7 @@ agents/
 ├── 27-isaac.md                # Apple orchestrator : lit docs/api/ (Happy) → SwiftUI starter kit → App Store
 ├── 45-sargeras.md             # Audit omniscient : 10 axes, metriques, scores, verdict
 ├── 47-lovecraft.md            # lovecraft : super agent doc Obsidian (audit → reconstruction → vault)
-│                              # Orchestre shuri (01) + strange (16) + friday (09) + obsidian-vault (39)
+│                              # Orchestre shuri (01) + strange (16) + friday (09) ; vault Obsidian via notesmd-cli + skills kepano (ex-obsidian-vault 39, archivé 2026-06-09)
 ├── 48-andreide.md                # andreide : orchestrateur Android natif, lit docs/api/ (Happy) → Kotlin/Compose ou Flutter → Google Play
 └── 49-happy.md                # happy : architecte API exhaustif → docs/api/ (OpenAPI 3.1, auth, push) · Prérequis pour Isaac + Andreide
 ```
@@ -82,11 +82,11 @@ agents/
 ├── 35-project-decomposer.md   # Decompose specs en prompts Claude Code autonomes
 ├── 36-marketing-maestro.md    # Orchestrateur marketing showcase (CRO, copywriting)
 ├── 38-sensei.md               # Mode apprentissage (explications, diagrammes ASCII, HTML)
-├── 39-obsidian-vault.md       # /docs → vault Obsidian + todos → Kanban boards
 ├── 40-astride.md              # Code review sarcastique + conseils vraie vie
 ├── 41-amiral.md               # Audit generalisabilite → branche autonome/open-source
-├── 42-claude-md-optimizer.md  # Audit + optimisation CLAUDE.md
 ├── 43-tools-checker.md        # Diagnostic environnement (CLI + Skills)
+# obsidian-vault (39) archivé 2026-06-09 (_archived/) → notesmd-cli + skills kepano (legacy) / shuri mode=refactor (migration faru)
+# claude-md-optimizer (42) archivé 2026-06-09 (_archived/) → skill /claude-md-improver (Anthropic)
 └── 45-sargeras.md             # Audit omniscient (10 axes, metriques, scores, verdict)
 ```
 
@@ -100,10 +100,9 @@ agents/15-frontend/
 ├── 01-brique.md               # Figma OU HTML/Tailwind → shadcn/ui (React/Vue)
 ├── 02-frontend-qa.md          # Audit frontend unifie : full, landing page, shadcn deep
 ├── 03-visual-auditor.md       # Audit visuel via Chrome DevTools MCP
-├── 04-backoffice-auditor.md   # Audit coherence Back Office (Next.js + Shadcn)
-├── 05-svg-analyzer.md         # Analyse React/Next.js → inventaire → SVG via Shad2SVG API
-├── 06-pencil-generator.md     # Next.js → fichiers .pen avec design tokens
 └── checklists/                # Checklists de reference QA frontend
+# backoffice-auditor (04) archivé 2026-06-09 (_archived/) → frontend-qa (02) / visual-auditor (03)
+# svg-analyzer (05), pencil-generator (06), shadcn-migrator (07) archivés 2026-06-09 (_archived/) → brique (01)
     ├── ux-checklist.md        # Navigation, user flows, interactions
     ├── ui-checklist.md        # Visual consistency, typography, colors
     ├── tailwind-checklist.md  # Tailwind config, patterns, v4
@@ -334,10 +333,7 @@ CLI : `claude --teammate-mode in-process`
 "lovecraft sync"                      # MAJ rapide vault depuis derniers changements
 "lovecraft requirements"              # Liste plugins/MCPs/skills/CLIs requis
 
-# Agent vault seul (obsidian-vault)
-"obsidian vault"                      # /docs → vault Obsidian complet
-"obsidian kanban only"                # Todos uniquement → boards Kanban
-"obsidian moc"                        # Regenerer le MOC (_HOME.md)
+# Vault Obsidian seul : ex-obsidian-vault (39) archivé 2026-06-09 → notesmd-cli + skills kepano, ou shuri mode=refactor
 ```
 
 ---
@@ -364,12 +360,11 @@ CLI : `claude --teammate-mode in-process`
 ### Audits
 ```
 "Audit code complet"                   # vision mode=audit
-"Audit performance"                    # perf-auditor
+"Audit performance"                    # sargeras (axe performance) — harper en mode adversarial
 "Audit accessibilite"                  # a11y-auditor
 "Simplifier le code"                   # vision mode=simplify
 "Audit SEO"                            # seo-auditor
-"Audit Back Office"                    # frontend/backoffice-auditor
-"Quick wins perf"                      # perf-auditor
+"Audit Back Office"                    # frontend-qa / visual-auditor
 ```
 
 ### Erreurs
@@ -415,7 +410,7 @@ brigitte (24)            # (optionnel, sync Notion/Linear)
 ```
 blackemperor mode=release
     ↓ (lance automatiquement)
-[vision + perf-auditor + a11y-auditor] (parallele)
+[vision + sargeras + a11y-auditor] (parallele)
     ↓
 robocop (si bloqueurs)
     ↓

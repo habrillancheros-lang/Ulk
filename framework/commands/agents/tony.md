@@ -310,15 +310,9 @@ Intégrer le verdict de Benjamin dans le rapport (section "3. Architecture > Not
 - Si Benjamin challenge → présenter sa contre-proposition avec tradeoffs honnêtes
 - **Règle finale** : Tony tranche — Benjamin challenge, il ne décide pas
 
-#### 3.4 — Veille skills community (skills-radar)
+#### 3.4 — Veille skills community (`ulk skills update`)
 
-> **Signal optionnel** : si le rapport `docs/skills-radar/` le plus récent existe et date de < 14 jours, le consulter pour enrichir l'écosystème de la stack recommandée. Signaler tout candidat SPIKE ou ADOPT pertinent dans la section "Écosystème" du rapport Tony.
-
-```bash
-ls docs/skills-radar/*.md 2>/dev/null | tail -1
-```
-
-Si absent ou > 14 jours → ignorer (l'utilisateur peut lancer `/ulk:skills-radar` séparément).
+> **Signal optionnel** : lancer `ulk skills update` pour obtenir les candidats SPIKE/ADOPT récents et enrichir l'écosystème de la stack recommandée. Signaler tout candidat pertinent dans la section "Écosystème" du rapport Tony.
 
 ### Phase 4 : Timing & Blueprint
 

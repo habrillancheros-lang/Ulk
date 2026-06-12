@@ -499,7 +499,7 @@ Lancer `robocop` pour fixer automatiquement :
 - [ ] Assets 404
 - [ ] Erreurs JS detectees
 
-Lancer `perf-auditor` pour analyse approfondie :
+Lancer `sargeras` (45, axe performance) pour analyse approfondie :
 - [ ] Bundle analysis
 - [ ] Lazy loading opportunities
 

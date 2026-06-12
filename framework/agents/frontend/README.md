@@ -10,31 +10,29 @@ Cette famille d'agents regroupe tous les outils liés au frontend, design, et in
 | **Brique** | `01-brique.md` | Figma/HTML → shadcn/ui | `/ulk:frontend:brique` |
 | **Frontend QA** | `02-frontend-qa.md` | Audit QA (UX, UI, code) | `/ulk:frontend:frontend-qa` |
 | **Visual Auditor** | `03-visual-auditor.md` | Audit visuel via Chrome DevTools | `/ulk:frontend:visual-auditor` |
-| **Backoffice Auditor** | `04-backoffice-auditor.md` | Audit cohérence Back Office | `/ulk:frontend:backoffice-auditor` |
-| **SVG Analyzer** | `05-svg-analyzer.md` | Génération de SVG mockups | `/ulk:frontend:svg-analyzer` |
-| **Pencil Generator** | `06-pencil-generator.md` | Next.js → .pen files | `/ulk:frontend:pencil-generator` |
+| ~~Backoffice Auditor~~ | `04-backoffice-auditor.md` | Audit cohérence Back Office (archivé 2026-06-09 — voir `_archived/` ; utiliser `frontend-qa` (02) / `visual-auditor` (03)) | — |
+| ~~SVG Analyzer~~ | `05-svg-analyzer.md` | Génération de SVG mockups (archivé 2026-06-09 — voir `_archived/`) | — |
+| ~~Pencil Generator~~ | `06-pencil-generator.md` | Next.js → .pen files (archivé 2026-06-09 — voir `_archived/`) | — |
 
 ## Quand utiliser ces agents
 
 ### Transformation & Génération
 - **Figma → Code** : `brique` (01) transforme des designs Figma en composants shadcn/ui
 - **HTML/Tailwind → shadcn** : `brique` (01) convertit du HTML/Tailwind existant
-- **Génération SVG** : `svg-analyzer` (05) génère des mockups SVG depuis React/Next.js
-- **Génération Pencil** : `pencil-generator` (06) crée des .pen files depuis Next.js
 
 ### Audits
 - **Audit complet frontend** : `frontend-qa` (02) en mode `full`
 - **Audit landing page** : `frontend-qa` (02) en mode `landing`
 - **Audit shadcn/ui** : `frontend-qa` (02) en mode `shadcn`
 - **Audit visuel** : `visual-auditor` (03) avec screenshots et analyse DOM/CSS
-- **Audit Back Office** : `backoffice-auditor` (04) pour cohérence UX/UI des BO
+- **Audit Back Office** : `frontend-qa` (02) / `visual-auditor` (03) (ex-`backoffice-auditor`, archivé 2026-06-09)
 
 ## Workflows combinés
 
 ### Audit complet frontend (parallèle)
 ```
 orchestrateur mode=audit-complet
-  → Lance en parallèle : frontend-qa + visual-auditor + backoffice-auditor
+  → Lance en parallèle : frontend-qa + visual-auditor
   → Génère rapport consolidé
 ```
 
@@ -67,13 +65,6 @@ brique (figma → shadcn)
 - ✅ Spacing précis (mapping confirmé, pas deviné)
 - ✅ Composants mappés automatiquement
 - ✅ Adaptable React/Vue automatiquement
-
-### Analyse → Mockup
-```
-svg-analyzer (inventaire pages/composants)
-  → Génération SVG mockups
-  → Documentation architecture frontend
-```
 
 ## Checklists
 
@@ -151,7 +142,7 @@ Voir `design-system/README.md` pour la documentation complète.
 
 - Tous les agents partagent une expertise **shadcn/ui**
 - Tous supportent **React** et **Vue** (détection automatique de la stack)
-- La plupart utilisent le model **opus** (sauf frontend-qa, pencil-generator → sonnet)
+- La plupart utilisent le model **opus** (sauf frontend-qa → sonnet)
 - **Brique** détecte automatiquement la stack cible et adapte le code généré
 - Les agents acceptent le `CONTEXTE PROJET` des orchestrateurs pour éviter la reconnaissance
 - **Design system rules** recommandées pour fidélité pixel-perfect (voir `design-system/`)

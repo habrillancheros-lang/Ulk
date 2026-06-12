@@ -46,7 +46,7 @@ subsequent agent works from a written understanding of what the code actually do
 
 ### 2. Legacy audit + automated fixes — `/ulk:blackemperor mode=legacy`
 
-Runs: `shuri spec` → `vision audit` → `[vision simplify + perf-auditor]` (parallel) →
+Runs: `shuri spec` → `vision audit` → `[vision simplify + sargeras]` (parallel, axe performance) →
 `robocop` → `shuri sync`. Produces a before/after metrics report and a modernization
 roadmap in `docs/`.
 

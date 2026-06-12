@@ -6,6 +6,7 @@
   "agents": [
     {
       "id": 18,
+      "uid": "18",
       "name": "blackemperor",
       "file": "agents/orchestrators/18-blackemperor.md",
       "category": "orchestrators",
@@ -43,6 +44,7 @@
     },
     {
       "id": 25,
+      "uid": "25",
       "name": "bruce",
       "file": "agents/orchestrators/25-bruce.md",
       "category": "orchestrators",
@@ -86,6 +88,7 @@
     },
     {
       "id": 75,
+      "uid": "75",
       "name": "loki",
       "file": "agents/orchestrators/75-loki.md",
       "category": "orchestrators",
@@ -121,6 +124,7 @@
     },
     {
       "id": 47,
+      "uid": "47",
       "name": "lovecraft",
       "file": "agents/orchestrators/47-lovecraft.md",
       "category": "orchestrators",
@@ -160,6 +164,7 @@
     },
     {
       "id": 61,
+      "uid": "61",
       "name": "obiwan",
       "file": "agents/orchestrators/61-obiwan.md",
       "category": "orchestrators",
@@ -209,6 +214,7 @@
     },
     {
       "id": 74,
+      "uid": "74",
       "name": "thor",
       "file": "agents/orchestrators/74-thor.md",
       "category": "orchestrators",
@@ -245,6 +251,7 @@
     },
     {
       "id": 50,
+      "uid": "50",
       "name": "tony",
       "file": "agents/orchestrators/50-tony.md",
       "category": "orchestrators",
@@ -283,6 +290,7 @@
     },
     {
       "id": 17,
+      "uid": "17",
       "name": "agamotto",
       "file": "agents/docs/17-agamotto.md",
       "category": "docs",
@@ -337,6 +345,7 @@
     },
     {
       "id": 71,
+      "uid": "71",
       "name": "georges",
       "file": "agents/docs/71-georges.md",
       "category": "docs",
@@ -374,6 +383,7 @@
     },
     {
       "id": 1,
+      "uid": "01",
       "name": "shuri",
       "file": "agents/docs/01-shuri.md",
       "category": "docs",
@@ -413,6 +423,7 @@
     },
     {
       "id": 16,
+      "uid": "16",
       "name": "strange",
       "file": "agents/docs/16-strange.md",
       "category": "docs",
@@ -453,6 +464,7 @@
     },
     {
       "id": 6,
+      "uid": "06",
       "name": "a11y-auditor",
       "file": "agents/audit/06-a11y-auditor.md",
       "category": "audit",
@@ -489,6 +501,7 @@
     },
     {
       "id": 60,
+      "uid": "60",
       "name": "agathe",
       "file": "agents/audit/60-agathe.md",
       "category": "audit",
@@ -538,6 +551,7 @@
     },
     {
       "id": 59,
+      "uid": "59",
       "name": "alex",
       "file": "agents/audit/59-alex.md",
       "category": "audit",
@@ -574,6 +588,7 @@
     },
     {
       "id": 41,
+      "uid": "41",
       "name": "amiral",
       "file": "agents/audit/41-amiral.md",
       "category": "audit",
@@ -611,6 +626,7 @@
     },
     {
       "id": 40,
+      "uid": "40",
       "name": "astride",
       "file": "agents/audit/40-astride.md",
       "category": "audit",
@@ -644,6 +660,7 @@
     },
     {
       "id": 52,
+      "uid": "52",
       "name": "ed209",
       "file": "agents/audit/52-ed209.md",
       "category": "audit",
@@ -679,6 +696,7 @@
     },
     {
       "id": 69,
+      "uid": "69",
       "name": "feedback-loop",
       "file": "agents/audit/69-feedback-loop.md",
       "category": "audit",
@@ -714,6 +732,7 @@
     },
     {
       "id": 62,
+      "uid": "62",
       "name": "frodo",
       "file": "agents/audit/62-frodo.md",
       "category": "audit",
@@ -751,6 +770,7 @@
     },
     {
       "id": 72,
+      "uid": "72",
       "name": "hardcode",
       "file": "agents/audit/72-hardcode.md",
       "category": "audit",
@@ -786,6 +806,7 @@
     },
     {
       "id": 66,
+      "uid": "66",
       "name": "harper",
       "file": "agents/audit/66-harper.md",
       "category": "audit",
@@ -823,6 +844,7 @@
     },
     {
       "id": 73,
+      "uid": "73",
       "name": "harvey",
       "file": "agents/audit/73-harvey.md",
       "category": "audit",
@@ -860,6 +882,7 @@
     },
     {
       "id": 67,
+      "uid": "67",
       "name": "minitel",
       "file": "agents/audit/67-minitel.md",
       "category": "audit",
@@ -901,6 +924,7 @@
     },
     {
       "id": 56,
+      "uid": "56",
       "name": "picsou",
       "file": "agents/audit/56-picsou.md",
       "category": "audit",
@@ -937,6 +961,7 @@
     },
     {
       "id": 45,
+      "uid": "45",
       "name": "sargeras",
       "file": "agents/audit/45-sargeras.md",
       "category": "audit",
@@ -975,6 +1000,7 @@
     },
     {
       "id": 5,
+      "uid": "05",
       "name": "vision",
       "file": "agents/audit/05-vision.md",
       "category": "audit",
@@ -1011,6 +1037,7 @@
     },
     {
       "id": 8,
+      "uid": "08",
       "name": "2b3",
       "file": "agents/session/08-2b3.md",
       "category": "session",
@@ -1049,6 +1076,7 @@
     },
     {
       "id": 68,
+      "uid": "68",
       "name": "doc-reset",
       "file": "agents/session/68-doc-reset.md",
       "category": "session",
@@ -1082,6 +1110,7 @@
     },
     {
       "id": 34,
+      "uid": "34",
       "name": "gandalf",
       "file": "agents/session/34-gandalf.md",
       "category": "session",
@@ -1113,6 +1142,7 @@
     },
     {
       "id": 0,
+      "uid": "00",
       "name": "godspeed",
       "file": "agents/session/00-godspeed.md",
       "category": "session",
@@ -1149,6 +1179,7 @@
     },
     {
       "id": 76,
+      "uid": "76",
       "name": "jean-claude",
       "file": "agents/session/76-jean-claude.md",
       "category": "session",
@@ -1182,6 +1213,7 @@
     },
     {
       "id": 11,
+      "uid": "11",
       "name": "robocop",
       "file": "agents/session/11-robocop.md",
       "category": "session",
@@ -1220,6 +1252,7 @@
     },
     {
       "id": 4,
+      "uid": "04",
       "name": "task-runner",
       "file": "agents/session/04-task-runner.md",
       "category": "session",
@@ -1260,6 +1293,7 @@
     },
     {
       "id": 65,
+      "uid": "65",
       "name": "verify",
       "file": "agents/session/65-verify.md",
       "category": "session",
@@ -1296,6 +1330,7 @@
     },
     {
       "id": 57,
+      "uid": "57",
       "name": "xavier",
       "file": "agents/session/57-xavier.md",
       "category": "session",
@@ -1329,6 +1364,7 @@
     },
     {
       "id": 48,
+      "uid": "48",
       "name": "andreide",
       "file": "agents/mobile/48-andreide.md",
       "category": "mobile",
@@ -1365,6 +1401,7 @@
     },
     {
       "id": 49,
+      "uid": "49",
       "name": "happy",
       "file": "agents/mobile/49-happy.md",
       "category": "mobile",
@@ -1401,6 +1438,7 @@
     },
     {
       "id": 27,
+      "uid": "27",
       "name": "isaac",
       "file": "agents/mobile/27-isaac.md",
       "category": "mobile",
@@ -1437,6 +1475,7 @@
     },
     {
       "id": 21,
+      "uid": "21",
       "name": "bifrost",
       "file": "agents/sync/21-bifrost.md",
       "category": "sync",
@@ -1472,6 +1511,7 @@
     },
     {
       "id": 24,
+      "uid": "24",
       "name": "brigitte",
       "file": "agents/sync/24-brigitte.md",
       "category": "sync",
@@ -1512,6 +1552,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "analyze-astro",
       "file": "agents/analyze/astro.md",
       "category": "analyze",
@@ -1548,6 +1589,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "analyze-next",
       "file": "agents/analyze/next.md",
       "category": "analyze",
@@ -1584,6 +1626,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "analyze-nuxt",
       "file": "agents/analyze/nuxt.md",
       "category": "analyze",
@@ -1620,6 +1663,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "analyze-spip",
       "file": "agents/analyze/spip.md",
       "category": "analyze",
@@ -1656,6 +1700,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "analyze-swiftui",
       "file": "agents/analyze/swiftui.md",
       "category": "analyze",
@@ -1692,6 +1737,7 @@
     },
     {
       "id": 64,
+      "uid": "64",
       "name": "benjamin",
       "file": "agents/analyze/64-benjamin.md",
       "category": "analyze",
@@ -1728,6 +1774,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "deploy-aws",
       "file": "agents/deploy/aws.md",
       "category": "deploy",
@@ -1763,6 +1810,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "deploy-cloudflare",
       "file": "agents/deploy/cloudflare.md",
       "category": "deploy",
@@ -1798,6 +1846,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "deploy-docker",
       "file": "agents/deploy/docker.md",
       "category": "deploy",
@@ -1833,6 +1882,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "deploy-fly",
       "file": "agents/deploy/fly.md",
       "category": "deploy",
@@ -1868,6 +1918,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "deploy-netlify",
       "file": "agents/deploy/netlify.md",
       "category": "deploy",
@@ -1903,6 +1954,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "deploy-vercel",
       "file": "agents/deploy/vercel.md",
       "category": "deploy",
@@ -1938,6 +1990,7 @@
     },
     {
       "id": 54,
+      "uid": "54",
       "name": "ci-guard",
       "file": "agents/routines/54-ci-guard.md",
       "category": "routines",
@@ -1972,6 +2025,7 @@
     },
     {
       "id": 53,
+      "uid": "53",
       "name": "routine",
       "file": "agents/routines/53-routine.md",
       "category": "routines",
@@ -2007,6 +2061,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "test-e2e",
       "file": "agents/test/e2e.md",
       "category": "test",
@@ -2043,6 +2098,7 @@
     },
     {
       "id": null,
+      "uid": null,
       "name": "test-unit",
       "file": "agents/test/unit.md",
       "category": "test",
@@ -2079,6 +2135,7 @@
     },
     {
       "id": 1,
+      "uid": "frontend-01",
       "name": "brique",
       "file": "agents/frontend/01-brique.md",
       "category": "frontend",
@@ -2132,6 +2189,7 @@
     },
     {
       "id": 2,
+      "uid": "frontend-02",
       "name": "frontend-qa",
       "file": "agents/frontend/02-frontend-qa.md",
       "category": "frontend",
@@ -2171,6 +2229,7 @@
     },
     {
       "id": 58,
+      "uid": "frontend-58",
       "name": "stark",
       "file": "agents/frontend/58-stark.md",
       "category": "frontend",
@@ -2218,6 +2277,7 @@
     },
     {
       "id": 3,
+      "uid": "frontend-03",
       "name": "visual-auditor",
       "file": "agents/frontend/03-visual-auditor.md",
       "category": "frontend",
@@ -2260,6 +2320,7 @@
     },
     {
       "id": 1,
+      "uid": "vps-01",
       "name": "audit-vps",
       "file": "agents/vps/01-audit.md",
       "category": "vps",
@@ -2295,6 +2356,7 @@
     },
     {
       "id": 8,
+      "uid": "vps-08",
       "name": "backups-vps",
       "file": "agents/vps/08-backups.md",
       "category": "vps",
@@ -2330,6 +2392,7 @@
     },
     {
       "id": 6,
+      "uid": "vps-06",
       "name": "cicd-vps",
       "file": "agents/vps/06-cicd.md",
       "category": "vps",
@@ -2365,6 +2428,7 @@
     },
     {
       "id": 14,
+      "uid": "vps-14",
       "name": "cleanup-vps",
       "file": "agents/vps/14-cleanup.md",
       "category": "vps",
@@ -2400,6 +2464,7 @@
     },
     {
       "id": 13,
+      "uid": "vps-13",
       "name": "compliance-vps",
       "file": "agents/vps/13-compliance.md",
       "category": "vps",
@@ -2435,6 +2500,7 @@
     },
     {
       "id": 9,
+      "uid": "vps-09",
       "name": "couts-ressources-vps",
       "file": "agents/vps/09-couts-ressources.md",
       "category": "vps",
@@ -2470,6 +2536,7 @@
     },
     {
       "id": 5,
+      "uid": "vps-05",
       "name": "deploiement-vps",
       "file": "agents/vps/05-deploiement.md",
       "category": "vps",
@@ -2505,6 +2572,7 @@
     },
     {
       "id": 4,
+      "uid": "vps-04",
       "name": "docker-vps",
       "file": "agents/vps/04-docker.md",
       "category": "vps",
@@ -2540,6 +2608,7 @@
     },
     {
       "id": 12,
+      "uid": "vps-12",
       "name": "documentation-vps",
       "file": "agents/vps/12-documentation.md",
       "category": "vps",
@@ -2575,6 +2644,7 @@
     },
     {
       "id": 15,
+      "uid": "vps-15",
       "name": "environnements-vps",
       "file": "agents/vps/15-environnements.md",
       "category": "vps",
@@ -2610,6 +2680,7 @@
     },
     {
       "id": 10,
+      "uid": "vps-10",
       "name": "incidents-vps",
       "file": "agents/vps/10-incidents.md",
       "category": "vps",
@@ -2645,6 +2716,7 @@
     },
     {
       "id": 16,
+      "uid": "vps-16",
       "name": "installateur-vps",
       "file": "agents/vps/16-installateur.md",
       "category": "vps",
@@ -2680,6 +2752,7 @@
     },
     {
       "id": 11,
+      "uid": "vps-11",
       "name": "migration-vps",
       "file": "agents/vps/11-migration.md",
       "category": "vps",
@@ -2715,6 +2788,7 @@
     },
     {
       "id": 7,
+      "uid": "vps-07",
       "name": "monitoring-vps",
       "file": "agents/vps/07-monitoring.md",
       "category": "vps",
@@ -2750,6 +2824,7 @@
     },
     {
       "id": 0,
+      "uid": "vps-00",
       "name": "orchestrateur-vps",
       "file": "agents/vps/00-orchestrateur.md",
       "category": "vps",
@@ -2786,6 +2861,7 @@
     },
     {
       "id": 3,
+      "uid": "vps-03",
       "name": "reseau-vps",
       "file": "agents/vps/03-reseau.md",
       "category": "vps",
@@ -2821,6 +2897,7 @@
     },
     {
       "id": 2,
+      "uid": "vps-02",
       "name": "securite-vps",
       "file": "agents/vps/02-securite.md",
       "category": "vps",

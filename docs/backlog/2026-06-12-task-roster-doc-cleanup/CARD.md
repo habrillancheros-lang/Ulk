@@ -1,7 +1,8 @@
 ---
 title: Roster — purge des refs archivées en doc + scoping IDs VPS
 type: task
-status: todo
+status: done
+completed: 2026-06-12
 assigned: shuri
 description: Nettoyer les références aux agents archivés restant dans les docs de référence (Readme, README, blueprints, CLAUDE.md table) + namespacer les IDs VPS + câbler depcruiser-protocol (audit roster 2026-06-12).
 created: 2026-06-12
@@ -32,7 +33,13 @@ Les références archivées en **instructions actives** ont été corrigées (2 
 
 ## Critères de done
 
-- [ ] 0 ref archivée présentée comme agent actif dans les docs
-- [ ] IDs VPS namespacés, golden test `agents-golden.test.mjs` vert
-- [ ] depcruiser-protocol référencé par au moins un agent actif
-- [ ] `node framework/cheatheet/generate-registry.cjs` régénéré + commité
+- [x] 0 ref archivée présentée comme agent actif dans les docs (sweep Readme.md, frontend/README.md, CLAUDE.md, blueprints saas/legacy-revival — refs historiques/changelogs préservées)
+- [x] IDs VPS namespacés via champ `uid` (`vps-09`, `frontend-01`), `id` numérique préservé pour back-compat ; golden test `agents-golden.test.mjs` vert (+ assertion unicité `uid`)
+- [x] depcruiser-protocol référencé par ci-guard (54) ET sargeras (45) dans `extends:`
+- [x] `generate-registry.cjs` + `generate-commands.cjs` régénérés (registry.json/md + 13 commands en sync)
+
+## Réalisé (2026-06-12)
+
+- **Doc sweep** : refs `perf-auditor`→sargeras(45), `obsidian-vault`→notesmd-cli/shuri refactor, `claude-md-optimizer`→skill `/claude-md-improver`, `backoffice-auditor`→frontend-qa(02)/visual-auditor(03), `cutkiller`→picsou(56), `shadcn-migrator`/`svg-analyzer`/`pencil-generator`→archivés (retirés ou marqués). Tables descriptives marquées « (archivé 2026-06-09) » ; pipelines/instructions actionnables pointent vers le successeur.
+- **IDs VPS** : `generate-registry.cjs` émet désormais un champ `uid` qualifié — catégories à numérotation locale (`frontend`, `vps`) préfixées (`vps-00`…`vps-16`, `frontend-01`…), global = id zéro-paddé. `id` numérique inchangé (golden test + status-board intacts). Invariant verrouillé par un nouveau test golden (unicité `uid` + préfixe `vps-`).
+- **depcruiser** : ajouté à `extends:` de ci-guard (54, pattern *CI enforcement*) et sargeras (45, *axe architectural*) — conforme à la section « Agents concernés » du protocole.

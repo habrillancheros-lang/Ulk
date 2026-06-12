@@ -233,4 +233,24 @@ describe('registry : invariants structurels', () => {
     const unnamed = registry.agents.filter(a => !a.name);
     assert.deepEqual(unnamed.map(a => a.file), [], 'agents sans name détectés');
   });
+
+  test('uid est globalement unique (frontend/ et vps/ namespacés)', () => {
+    const withUid = registry.agents.filter(a => a.uid);
+    const seen = new Map();
+    const dups = [];
+    for (const agent of withUid) {
+      if (seen.has(agent.uid)) {
+        dups.push(`${agent.uid}: ${seen.get(agent.uid)} vs ${agent.name} (${agent.file})`);
+      } else {
+        seen.set(agent.uid, agent.name);
+      }
+    }
+    assert.deepEqual(dups, [], `uid dupliqués :\n${dups.join('\n')}`);
+    // Les agents VPS doivent porter le préfixe vps- (sinon ils collisionnent
+    // avec l'espace global numérique une fois le registry aplati).
+    const vpsUnqualified = registry.agents.filter(
+      a => a.category === 'vps' && a.uid && !a.uid.startsWith('vps-')
+    );
+    assert.deepEqual(vpsUnqualified.map(a => a.file), [], 'agents VPS sans préfixe vps- dans uid');
+  });
 });

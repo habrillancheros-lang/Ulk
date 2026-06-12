@@ -13,7 +13,7 @@ stack:
 agents-used:
   - ulk:bruce
   - ulk:shuri
-  - bundle:backend (ulk:vision · ulk:robocop · ulk:perf-auditor)
+  - bundle:backend (ulk:vision · ulk:robocop · ulk:sargeras)
   - bundle:frontend (ulk:brique · ulk:frontend-qa · ulk:visual-auditor)
   - ulk:picsou
   - ulk:deploy:vercel

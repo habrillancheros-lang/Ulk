@@ -137,11 +137,26 @@ function buildRegistry() {
 		const idMatch = path.basename(relPath).match(/^(\d+)-/);
 		const numericId = idMatch ? Number.parseInt(idMatch[1], 10) : null;
 
+		// Qualified, globally-unique id. `id` stays numeric for back-compat, but
+		// frontend/ and vps/ use intentional LOCAL numbering (0-16) that collides
+		// with global agents in the flat registry. `uid` namespaces those local
+		// categories (e.g. "vps-09", "frontend-01") so any consumer keying by a
+		// single field can address every agent unambiguously. Global agents keep
+		// the zero-padded numeric form ("25").
+		const category = detectCategory(relPath);
+		const uid =
+			numericId === null
+				? null
+				: LOCAL_ID_CATEGORIES.has(category)
+					? `${category}-${String(numericId).padStart(2, "0")}`
+					: String(numericId).padStart(2, "0");
+
 		agents.push({
 			id: numericId,
+			uid,
 			name: fm.name,
 			file: `agents/${relPath}`,
-			category: detectCategory(relPath),
+			category,
 			model: fm.model || "sonnet",
 			phase: fm.phase || null,
 			description: fm.description

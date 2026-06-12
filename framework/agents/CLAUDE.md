@@ -118,9 +118,8 @@ Never hardcode model versions — use aliases `opus` / `sonnet` / `haiku` only.
 | `docs/context.md` | friday mode=context | any |
 | `docs/audits/sargeras-*.md` | sargeras (45) | any |
 | `docs/audits/ed209-*.md` | ed209 (52) | any |
-| `docs/audits/cutkiller-*.md` | cutkiller (51) | any |
 | `docs/audits/frodo-*.md` + `.json` | frodo (62) | any |
-| `docs/audits/audit-{a11y,perf,seo,visual,shadcn,marketing,frontend,landing,backoffice}-*.md` | agents d'audit automatisés | any |
+| `docs/audits/audit-{a11y,perf,seo,visual,marketing,frontend,landing}-*.md` | agents d'audit automatisés | any |
 | `docs/reports/{astride,amiral,pre-release,claude-md-audit,audit-summary}-*.md` | reviews ponctuelles + blackemperor | any |
 | `docs/api/` | happy (49) | any |
 | `docs/apple-starter-kit/` | isaac (27) | any |
@@ -133,7 +132,7 @@ Never hardcode model versions — use aliases `opus` / `sonnet` / `haiku` only.
 
 ### Convention `docs/audits/` vs `docs/reports/`
 
-- **`docs/audits/`** — rapports d'audit automatisés et récurrents (datés, comparables entre eux). Générés par les agents de la catégorie `audit/` (sargeras, ed209, cutkiller, frodo) et par les auditeurs spécialisés (a11y, perf, seo, visual, shadcn, backoffice, frontend-qa, marketing).
+- **`docs/audits/`** — rapports d'audit automatisés et récurrents (datés, comparables entre eux). Générés par les agents de la catégorie `audit/` (sargeras, ed209, frodo) et par les auditeurs spécialisés (a11y, perf, seo, visual, frontend-qa, marketing).
 - **`docs/reports/`** — rapports ponctuels, reviews custom, synthèses manuelles (astride, amiral, pre-release, claude-md-audit, blackemperor audit-summary).
 
 ## Configuration
