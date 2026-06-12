@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { nextId, padId } from "./lib/agent-ids.js";
 import { agentTemplate } from "./lib/template.js";
@@ -40,7 +40,6 @@ export function runCreate(args) {
 	const filename = `${slug}.md`;
 
 	const content = agentTemplate({
-		id: paddedId,
 		name,
 		description,
 		model,

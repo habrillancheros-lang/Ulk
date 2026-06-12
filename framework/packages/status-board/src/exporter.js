@@ -7,7 +7,7 @@
  * Export dashboard data as a JSON object matching dashboard.schema.json.
  */
 export function exportDashboardJSON(data) {
-	const { metrics, root } = data;
+	const { metrics } = data;
 	if (!metrics) {
 		return {
 			version: "1.0.0",
@@ -39,7 +39,7 @@ export function exportDashboardJSON(data) {
 		repository: {
 			owner: "izo",
 			name: slugify(metrics.projectName),
-			url: `https://github.com/izo/${slugify(metrics.projectName)}`,
+			url: `https://github.com/izo/${slugify(metrics.projectName)}`, // nocheck
 			defaultBranch: "main",
 		},
 		health,

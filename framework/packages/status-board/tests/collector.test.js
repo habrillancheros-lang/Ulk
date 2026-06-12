@@ -10,9 +10,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const srcPath = resolve(__dirname, "../src/collector.js");
 
-const { collectProjectData, computeMetrics, findProjectRoot } = await import(
-	srcPath
-);
+const { collectProjectData, findProjectRoot } = await import(srcPath);
 
 // Monorepo root — used only for findProjectRoot walk-up tests (has CLAUDE.md)
 const MONOREPO_ROOT = resolve(__dirname, "../../../..");

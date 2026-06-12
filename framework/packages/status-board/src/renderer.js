@@ -248,7 +248,7 @@ export function renderDashboard(data) {
 
 	// Agent inventory (v2)
 	if (data.agents) {
-		const { total, valid, invalid, byModel, invalidAgents } = data.agents;
+		const { total, valid, byModel, invalidAgents } = data.agents;
 		const healthPct = total > 0 ? Math.round((valid / total) * 100) : 100;
 		const agentLines = [
 			`  ${progressBar(healthPct, 20)}  ${c.bold(String(valid))}/${total} agents valides`,

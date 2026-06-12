@@ -28,7 +28,6 @@ function parseFrontmatter(content) {
 	const raw = match[1];
 	const result = {};
 	let currentKey = null;
-	let currentIndent = 0;
 	let multilineValue = [];
 	let inMultiline = false;
 
@@ -48,7 +47,6 @@ function parseFrontmatter(content) {
 
 			if (value.trim() === "|") {
 				inMultiline = true;
-				currentIndent = line.indexOf(key);
 			} else if (value.trim() !== "") {
 				// Strip surrounding quotes (YAML quoted scalars: epithet: "...")
 				result[key] = value.trim().replace(/^(['"])(.*)\1$/, "$2");

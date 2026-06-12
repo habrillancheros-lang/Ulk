@@ -52,20 +52,21 @@ try:
             pass
 
     # --- Session bypass ---
-    # Check both the hook process env AND inline `SENTINEL_BYPASS=1` / `export SENTINEL_BYPASS=1`
-    # in the command string, because the hook runs before bash executes so `export X=1 && git push`
-    # never sets X in the hook's environment.
-    inline_bypass = bool(re.search(r'(?:^|[\s;&|]|export\s+)SENTINEL_BYPASS=1\b', command))
-    if os.environ.get("SENTINEL_BYPASS") == "1" or inline_bypass:
+    # Two channels only, both unambiguous:
+    #   1. SENTINEL_BYPASS=1 in the hook's real environment.
+    #   2. SENTINEL_BYPASS=1 as a strict command *prefix* (Claude Code sets the
+    #      var in the command string, not the env, because PreToolUse runs before
+    #      the Bash tool executes).
+    # The previous broad `re.search(...SENTINEL_BYPASS=1...)` matched the string
+    # ANYWHERE in the command, so `echo "SENTINEL_BYPASS=1" && git push --force`
+    # silently unlocked the gate. Removed — a mere mention must not bypass.
+    if os.environ.get("SENTINEL_BYPASS") == "1":
         _log(".ulk-reports/sentinel-log.jsonl", {
             "ts": _ts(), "trigger": "bypass", "command": command[:200],
-            "mode": "bypass", "action": "allowed",
-            "reason": "env_bypass" if os.environ.get("SENTINEL_BYPASS") == "1" else "inline_bypass"
+            "mode": "bypass", "action": "allowed", "reason": "env_bypass"
         })
         sys.exit(0)
 
-    # Inline env var prefix: SENTINEL_BYPASS=1 git push ... (Claude Code sets it in the command string,
-    # not in the hook process environment, because PreToolUse runs before the Bash tool executes)
     if re.match(r'^SENTINEL_BYPASS=1\s+', command):
         _log(".ulk-reports/sentinel-log.jsonl", {
             "ts": _ts(), "trigger": "bypass", "command": command[:200],

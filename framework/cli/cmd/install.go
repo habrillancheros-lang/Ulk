@@ -51,6 +51,7 @@ type installFlags struct {
 	withStatusline         bool
 	withFaru               bool
 	withoutFaru            bool
+	withoutObsidianSkills  bool
 	withUpdateCheck        bool
 	withoutUpdateCheck     bool
 	withHandoff            bool
@@ -142,6 +143,7 @@ func init() {
 	f.Bool("with-statusline", false, "Install ulk statusline (cwd · model · ctx% · P0 Kanban · git hash)")
 	f.Bool("with-faru", false, "Install faru kanban CLI (default since 2026-05-18; flag kept for compat)")
 	f.Bool("without-faru", false, "Skip faru install (keeps project in obsidian legacy mode)")
+	f.Bool("without-obsidian-skills", false, "Skip the bundled Obsidian/kepano skills (enabled by default)")
 	f.Bool("with-update-check", false, "Install daily update-check hook (default on; flag kept for compat)")
 	f.Bool("without-update-check", false, "Skip the daily update-check hook (Bruce Phase 0.6)")
 	f.Bool("with-handoff-hook", false, "Install /ulk:handoff skill + Stop/SessionStart hooks (session continuity snapshot — 0 tokens)")
@@ -421,6 +423,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-statusline", &flags.withStatusline)
 	boolFlag("with-faru", &flags.withFaru)
 	boolFlag("without-faru", &flags.withoutFaru)
+	boolFlag("without-obsidian-skills", &flags.withoutObsidianSkills)
 	boolFlag("with-update-check", &flags.withUpdateCheck)
 	boolFlag("without-update-check", &flags.withoutUpdateCheck)
 	boolFlag("with-handoff-hook", &flags.withHandoff)
@@ -544,6 +547,9 @@ func applyFlags(flags installFlags, state *installer.State) {
 	// These run AFTER the additive --with-* loop so the user's intent wins.
 	if flags.withoutFaru {
 		state.Modules["faru"] = false
+	}
+	if flags.withoutObsidianSkills {
+		state.Modules["obsidian-skills"] = false
 	}
 	if flags.withoutUpdateCheck {
 		state.Modules["update-check"] = false

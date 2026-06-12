@@ -1,14 +1,7 @@
 /**
  * Generate a new agent markdown file from the given options.
  */
-export function agentTemplate({
-	id,
-	name,
-	description,
-	model,
-	tools,
-	invocation,
-}) {
+export function agentTemplate({ name, description, model, tools }) {
 	const fm = [
 		"---",
 		`name: ${name}`,

@@ -1,7 +1,8 @@
 ---
 title: Hygiène outillage — biome v2, flag obsidian, hooks, portabilité bash
 type: task
-status: todo
+status: done
+completed: 2026-06-12
 assigned: robocop
 description: Warnings non bloquants de l'audit 2026-06-12 — biome v1→v2, flag --without-obsidian-skills non implémenté, durcissements sentinel/refusal-scope, portabilité bash 3.2 d'auto-skill-generate.sh.
 created: 2026-06-12
@@ -16,22 +17,24 @@ tags: [ulk, tooling, lint, hooks, portability]
 
 **TOOL-followup** · [P2/P3]
 
-## Reste à faire
+## Réalisé (2026-06-12)
 
 ### Code (audit code §W)
-- [ ] 🟠 **biome.json désynchronisé v1→v2** — lint TS entièrement cassé (`organizeImports` + `files.ignore` invalides en Biome v2). `npx biome migrate --write` suffit
-- [ ] 🟠 **`--without-obsidian-skills` documenté mais non implémenté** dans `cmd/install.go` — flag ignoré silencieusement. L'implémenter ou retirer de la doc
+- [x] 🟠 **biome.json v1→v2** — migré (`biome migrate`) ; lint TS opérationnel (commit `abc3e06`)
+- [x] 🟠 **9 warnings biome résiduels** — code mort nettoyé : `currentIndent` (generate-registry.cjs), `root`/`invalid`/`computeMetrics` (status-board), imports inutilisés + params `id`/`invocation` (ulk-sdk). `biome check` = 0 warning
+- [x] 🟠 **`--without-obsidian-skills`** implémenté dans `cmd/install.go` (symétrique à `--without-faru` : flag + struct + `applyFlags` désactive `obsidian-skills`). Tests `TestApplyFlagsWithoutObsidianSkills` + opt-out par défaut
 
 ### Sécurité (audit ed209, MEDIUM)
-- [ ] 🟡 **refusal-scope.sh:135** — sanitiser `agent_name` lu depuis `$TMPDIR/ulk-active-agent` : `re.sub(r'[^a-zA-Z0-9_-]','',agent_name)[:64]` (path traversal cache)
-- [ ] 🟡 **sentinel.sh:58** — supprimer la détection regex inline de `SENTINEL_BYPASS=1` (contournable par toute commande contenant la string) ; garder uniquement `os.environ.get("SENTINEL_BYPASS")=="1"`
+- [x] 🟡 **refusal-scope.sh** — `agent_name` sanitisé `re.sub(r'[^A-Za-z0-9_-]','',…)[:64]` juste après lecture de `$TMPDIR/ulk-active-agent` (bloque le path traversal du cache)
+- [x] 🟡 **sentinel.sh** — détection large `re.search(...SENTINEL_BYPASS=1...)` supprimée (débloquée par `echo "SENTINEL_BYPASS=1" && git push`) ; ne restent que l'env `SENTINEL_BYPASS=1` + le préfixe strict `^SENTINEL_BYPASS=1\s+` (méthode légitime documentée)
 
 ### Portabilité
-- [ ] 🟡 **auto-skill-generate.sh** — les heredocs `$(cat <<EOF)` ne parsent pas sous **bash 3.2** (macOS stock) : `unexpected EOF`. Le script ne tourne que sous bash 4+/5+. Refactorer en variables intermédiaires ou exiger bash ≥ 4 explicitement (`#!/usr/bin/env bash` + check version). Découvert lors du fix SEC-3 (2026-06-12)
+- [x] 🟡 **auto-skill-generate.sh** — garde-fou de version ajouté (`BASH_VERSINFO[0] < 4` → message actionnable + exit 1). bash lit les commandes incrémentalement → le guard s'exécute avant le heredoc fautif. Vérifié : fire propre sous bash 3.2, message « brew install bash »
 
 ## Critères de done
 
-- [ ] `npm run lint` (biome) passe sur framework/packages + cheatheet
-- [ ] Flag `--without-obsidian-skills` fonctionnel OU retiré de install-reference.md
-- [ ] refusal-scope + sentinel durcis, hooks toujours fail-safe
-- [ ] auto-skill-generate.sh exécutable sous bash 3.2 OU garde-fou de version
+- [x] `biome check` passe sur framework/packages + cheatheet (0 warning)
+- [x] Flag `--without-obsidian-skills` fonctionnel + testé
+- [x] refusal-scope + sentinel durcis, Python compile, hooks toujours fail-safe
+- [x] auto-skill-generate.sh : garde-fou bash ≥ 4 (fire propre sous 3.2)
+- [x] `go test ./...` vert (356) + node tests verts

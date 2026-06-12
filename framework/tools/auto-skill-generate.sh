@@ -18,6 +18,19 @@
 
 set -euo pipefail
 
+# ─── Bash version guard ───────────────────────────────────────────────────────
+# This script uses `$(cat <<EOF …)` heredocs inside command substitution, which
+# bash 3.2 (macOS stock /bin/bash) cannot parse — it dies with a cryptic
+# "unexpected EOF while looking for matching quote". bash reads commands
+# incrementally, so this early guard runs before the offending heredoc is parsed
+# and turns the cryptic failure into an actionable message. Production runs use
+# bash 4+/5+ (Homebrew, Linux); only stock macOS /bin/bash hits this.
+if [ -z "${BASH_VERSION:-}" ] || [ "${BASH_VERSINFO[0]}" -lt 4 ]; then
+  echo "auto-skill-generate.sh requires bash ≥ 4 (found ${BASH_VERSION:-non-bash})." >&2
+  echo "macOS stock /bin/bash is 3.2 — install a newer bash: brew install bash" >&2
+  exit 1
+fi
+
 # ─── Args ─────────────────────────────────────────────────────────────────────
 
 SLUG=""

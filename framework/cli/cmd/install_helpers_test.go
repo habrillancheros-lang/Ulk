@@ -12,6 +12,27 @@ import (
 	"github.com/spf13/cobra"
 )
 
+// ── applyFlags opt-out (--without-*) ────────────────────────────────────────
+
+func TestApplyFlagsWithoutObsidianSkills(t *testing.T) {
+	// obsidian-skills is enabledByDefault; --without-obsidian-skills must flip
+	// it off even though it starts true.
+	state := &installer.State{Modules: map[string]bool{"obsidian-skills": true}}
+	applyFlags(installFlags{withoutObsidianSkills: true}, state)
+	if state.Modules["obsidian-skills"] {
+		t.Error("--without-obsidian-skills must disable the obsidian-skills module")
+	}
+}
+
+func TestApplyFlagsKeepsObsidianSkillsByDefault(t *testing.T) {
+	// Without the opt-out, the default-enabled module stays on.
+	state := &installer.State{Modules: map[string]bool{"obsidian-skills": true}}
+	applyFlags(installFlags{}, state)
+	if !state.Modules["obsidian-skills"] {
+		t.Error("obsidian-skills must remain enabled when --without-obsidian-skills is absent")
+	}
+}
+
 // ── countEnabledModules ─────────────────────────────────────────────────────
 
 func TestCountEnabledModulesEmpty(t *testing.T) {
@@ -97,7 +118,7 @@ func registeredCmd() *cobra.Command {
 		"with-logo-generator-skill", "with-web-design-skill",
 		"with-ux-movement-skill", "with-laws-of-ux-skill", "with-lang-game-skill", "with-visual-explainer-skill", "with-ai-adoption-skill", "with-ehmo-web-skill", "with-curl-md",
 		"with-accountability", "with-context-mode", "with-refusal-scope", "with-sentinel",
-		"with-statusline", "with-faru", "without-faru", "with-update-check", "without-update-check", "with-kami-skill", "with-code-graph",
+		"with-statusline", "with-faru", "without-faru", "without-obsidian-skills", "with-update-check", "without-update-check", "with-kami-skill", "with-code-graph",
 		"with-cloud-clis", "with-database-clis", "with-security-clis", "with-notif-clis",
 		"with-container-clis", "with-monitoring-clis", "with-ai-clis", "with-doc-clis",
 		"with-data-clis", "with-design-clis", "with-devops-clis", "with-mobile-clis",

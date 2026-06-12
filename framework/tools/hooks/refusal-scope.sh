@@ -125,6 +125,12 @@ try:
         except Exception:
             pass
 
+    # Sanitize: agent_name is interpolated into cache-file paths and globs below.
+    # Strip anything outside [A-Za-z0-9_-] (drops "/", "..", etc.) and cap length
+    # so a tampered ulk-active-agent cannot escape TMPDIR via path traversal.
+    if agent_name:
+        agent_name = re.sub(r"[^A-Za-z0-9_-]", "", agent_name)[:64] or None
+
     # --- Load agent frontmatter (cached) ---
     agent_refuses = []
     agent_mode = global_mode

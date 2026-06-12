@@ -1,5 +1,4 @@
 import { readdirSync } from "node:fs";
-import { join } from "node:path";
 
 // Historical gaps — must not be reused
 const RESERVED_IDS = new Set([
