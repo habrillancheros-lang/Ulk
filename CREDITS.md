@@ -224,7 +224,7 @@ instructions where available.
 
 ### container
 - [Docker CLI (`docker`)](https://get.docker.com)
-- [Helm (Kubernetes package manager) (`helm`)](https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3)
+- [Helm (Kubernetes package manager) (`helm`)](https://raw.githubusercontent.com/helm/helm/v3.16.4/scripts/get-helm-3)
 - [k9s (Kubernetes TUI) (`k9s`)](https://github.com/derailed/k9s)
 - [kubectl (Kubernetes CLI) (`kubectl`)](https://kubernetes.io)
 - [lazydocker (`lazydocker`)](https://github.com/jesseduffield/lazydocker)
@@ -273,7 +273,7 @@ instructions where available.
 - Peekaboo (macOS screenshot/OCR) (`peekaboo`)
 - pngquant (PNG optimizer) (`pngquant`)
 - ranger (file manager TUI) (`ranger`)
-- [RTK (Rust Token Killer) (`rtk`)](https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh)
+- [RTK (Rust Token Killer) (`rtk`)](https://raw.githubusercontent.com/rtk-ai/rtk/v0.42.4/install.sh)
 - ShellCheck (`shellcheck`)
 
 ### devops
@@ -367,7 +367,7 @@ instructions where available.
 - [age (encryption tool) (`age`)](https://github.com/FiloSottile/age)
 - [Bitwarden CLI (bw) (`bw`)](https://github.com/bitwarden/clients)
 - [Doppler CLI (`doppler`)](https://cli.doppler.com/install.sh)
-- [Gitleaks (`gitleaks`)](https://raw.githubusercontent.com/gitleaks/gitleaks/master/scripts/install.sh)
+- [Gitleaks (`gitleaks`)](https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz)
 - [mkcert (HTTPS local) (`mkcert`)](https://github.com/FiloSottile/mkcert/releases/latest/download/mkcert-linux-amd64)
 - [SOPS (Secrets OPerationS) (`sops`)](https://github.com/getsops/sops/releases/latest/download/sops-linux-amd64)
 - Trivy (`trivy`)

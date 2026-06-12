@@ -519,7 +519,8 @@
       "check": "rtk --version",
       "install": {
         "macos": "brew install rtk",
-        "linux": "curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh",
+        "linux": "curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/v0.42.4/install.sh | sh",
+        "linux_sha256": "d6eb73a772903e13ff34ee1be8a8b24e896ba9a978f20d2279a08b4083ea6f77",
         "cargo": "cargo install --git https://github.com/rtk-ai/rtk",
         "note": "Proxy CLI qui compresse la sortie des commandes verbose (-60 à -90% tokens). Source: github.com/rtk-ai/rtk (MIT). Adopté en base ulk depuis 2026-04-27. ⚠️ Collision de nom avec reachingforthejack/rtk (Rust Type Kit) : vérifier avec `rtk --version` (doit afficher rtk-ai/rtk)."
       },
@@ -1390,8 +1391,8 @@
       "check": "gitleaks version",
       "install": {
         "macos": "brew install gitleaks",
-        "linux": "curl -sSfL https://raw.githubusercontent.com/gitleaks/gitleaks/master/scripts/install.sh | sh -s -- -b /usr/local/bin",
-        "note": "Scanne secrets dans git history + working tree. Intégrable en pre-commit hook. Consommateur principal : ED-209 (52)."
+        "linux": "curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz && echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz' | sha256sum -c - && tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks && sudo mv /tmp/gitleaks /usr/local/bin/gitleaks",
+        "note": "Scanne secrets dans git history + working tree. Intégrable en pre-commit hook. Consommateur principal : ED-209 (52). L'ancien script master/scripts/install.sh renvoyait 404 (HEAD flottante) : remplacé par la release tarball v8.30.1 (URL immuable + SHA256 vérifié inline, linux x64). Pour une autre archi, ajuster l'asset (arm64/armv7)."
       },
       "replaces_mcp": null,
       "required_by": [
@@ -2270,8 +2271,9 @@
       "check": "helm version",
       "install": {
         "macos": "brew install helm",
-        "linux": "curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash",
-        "note": "Gestionnaire de packages Kubernetes. Source : https://helm.sh (Apache 2.0). Activation ulk : ./install.sh --with-container-clis."
+        "linux": "curl -fsSL https://raw.githubusercontent.com/helm/helm/v3.16.4/scripts/get-helm-3 | bash",
+        "linux_sha256": "c909b416fe831e0bf21442e068cef0312cfc7313a39cc0ad0cf1a91fdf47860d",
+        "note": "Gestionnaire de packages Kubernetes. Source : https://helm.sh (Apache 2.0). Activation ulk : ./install.sh --with-container-clis. Script get-helm-3 épinglé au tag v3.16.4 (URL immuable + SHA256 vérifié)."
       },
       "required_by": [
         "--with-container-clis"

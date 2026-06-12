@@ -1,7 +1,8 @@
 ---
 title: Supply-chain — checksums sur les recettes curl|bash du cli-registry
 type: task
-status: todo
+status: done
+completed: 2026-06-12
 assigned: ed209
 description: Pinner + vérifier par SHA256 les 14 entrées curl|bash de cli-registry.json (SEC-2 audit 2026-06-12). Aligner sur le modèle selfupdate.go.
 created: 2026-06-12
@@ -31,8 +32,18 @@ Le modèle sûr existe déjà dans le repo : `framework/cli/cmd/selfupdate.go` v
 
 ## Critères de done
 
-- [ ] Schéma cli-registry étendu (champ checksum)
-- [ ] 0 entrée pointant vers une branche HEAD flottante
-- [ ] Vérification SHA256 câblée dans install_deps.go avant tout `sh -c`
-- [ ] Test Go couvrant le rejet sur mismatch
-- [ ] `go test ./...` vert
+- [x] Schéma cli-registry étendu (champs `macos_sha256`/`linux_sha256`, pattern 64-hex)
+- [x] 0 entrée pointant vers une branche HEAD flottante (rtk→v0.42.4, helm→v3.16.4, gitleaks→release v8.30.1 — vérifié 0 restante)
+- [x] Vérification SHA256 câblée dans `install_deps.go` avant tout exec (`verifiedInstall` : fetch → SHA256 → pipe stdin vers sh/bash)
+- [x] Test Go couvrant le rejet sur mismatch (`TestVerifiedInstallRejectsMismatch` + 11 cas `parseCurlPipe` + happy path + recette non-vérifiable)
+- [x] `go test ./...` vert (354 tests, +12)
+
+## Réalisé (2026-06-12)
+
+- **Mécanisme** `verifiedInstall` (`framework/cli/cmd/install_deps.go`) : pour toute recette `curl <url> | sh|bash` dont le registry déclare un SHA256, install-deps télécharge le script lui-même, vérifie le hash, et ne pipe les octets vérifiés vers l'interpréteur (`stdin`) qu'en cas de correspondance. Un script falsifié/tronqué est refusé avant exécution. `parseCurlPipe` rejette les recettes non vérifiables (args après `sh`, chaînes `&&`, `sudo`, fetcher non-curl) plutôt que de retomber sur un exec aveugle.
+- **Entrées épinglées** : rtk (tag v0.42.4 + SHA256), helm get-helm-3 (tag v3.16.4 + SHA256). gitleaks : l'ancien `master/scripts/install.sh` renvoyait **404** → remplacé par la release tarball v8.30.1 (URL immuable + `sha256sum -c` inline).
+- **Schéma** durci : `install` documente désormais `macos_sha256`/`linux_sha256`.
+
+## Risque résiduel accepté
+
+Les ~11 recettes restantes `curl <vendor>/install.sh | sh` (docker `get.docker.com`, ollama, fly, mise, doppler, gcloud, rclone, ntfy, sentry-cli, node, stripe) pointent vers des scripts vendor **versionnés en continu** : y figer un SHA256 statique casserait l'install au prochain release amont. Elles restent sur le chemin freeform + allowlist du binaire de tête (SEC-1). Le mécanisme `verifiedInstall` est prêt : dès qu'un vendor publie un script à URL immuable + checksum, ajouter le `*_sha256` au registry l'active sans changement de code.

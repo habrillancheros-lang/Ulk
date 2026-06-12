@@ -6,10 +6,20 @@ import (
 )
 
 // CLIInstall holds platform-specific install commands for a tool.
+//
+// MacOSSHA256/LinuxSHA256 are optional. When set, the matching install recipe
+// must be a simple `curl <url> | sh|bash` pipe: install-deps then downloads the
+// script itself, verifies its SHA256 against the declared hash, and only then
+// pipes the verified bytes to the interpreter — closing the supply-chain gap
+// where a tampered remote script would otherwise execute unchecked. Recipes
+// without a declared hash keep the legacy freeform path (vendor `install.sh`
+// URLs float by version and cannot be pinned).
 type CLIInstall struct {
-	MacOS string `json:"macos"`
-	Linux string `json:"linux"`
-	Note  string `json:"note,omitempty"`
+	MacOS       string `json:"macos"`
+	Linux       string `json:"linux"`
+	Note        string `json:"note,omitempty"`
+	MacOSSHA256 string `json:"macos_sha256,omitempty"`
+	LinuxSHA256 string `json:"linux_sha256,omitempty"`
 }
 
 // CLITool represents one entry in cli-registry.json.

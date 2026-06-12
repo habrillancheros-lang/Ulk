@@ -2,16 +2,26 @@ package cmd
 
 import (
 	"bufio"
+	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
+	"io"
+	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
+	"time"
 
 	"github.com/izo/ulk/internal/registry"
 	"github.com/spf13/cobra"
 )
+
+// depHTTPClient fetches install scripts for checksum-verified installs. A bound
+// timeout keeps a hung mirror from stalling the whole install-deps run.
+var depHTTPClient = &http.Client{Timeout: 30 * time.Second}
 
 func init() {
 	f := installDepsCmd.Flags()
@@ -99,6 +109,19 @@ func runInstallDeps(cmd *cobra.Command, _ []string) error {
 			fmt.Printf("  ○  %-20s  no install command for this platform\n", t.Command)
 			continue
 		}
+		// Verified path: when the registry declares a SHA256 for this platform,
+		// fetch the piped script ourselves, check its hash, and only then run it.
+		if expectedHash := installSHA256For(t); expectedHash != "" {
+			fmt.Printf("  installing %-16s … (verifying checksum)\n", t.Command)
+			if err := verifiedInstall(installCmd, expectedHash); err != nil {
+				fmt.Printf("  ✗  %-20s  %v\n", t.Command, err)
+				failed++
+			} else {
+				fmt.Printf("  ✓  %-20s  checksum verified\n", t.Command)
+				installed++
+			}
+			continue
+		}
 		if !installCmdAllowed(installCmd) {
 			lead := "?"
 			if fields := strings.Fields(installCmd); len(fields) > 0 {
@@ -178,4 +201,82 @@ func installCmdAllowed(installCmd string) bool {
 		return false
 	}
 	return allowedInstallers[fields[0]]
+}
+
+// installSHA256For returns the declared script checksum for the current
+// platform, or "" when none is set.
+func installSHA256For(t registry.CLITool) string {
+	if runtime.GOOS == "darwin" {
+		return t.Install.MacOSSHA256
+	}
+	return t.Install.LinuxSHA256
+}
+
+// parseCurlPipe matches a simple `curl [flags] <url> | sh|bash` recipe and
+// returns the script URL and the interpreter. ok is false for anything more
+// elaborate (extra args after the interpreter, && chains, sudo, non-curl
+// fetchers) — those recipes cannot be safely verified by re-fetching a single
+// URL, so the caller must reject them rather than fall back to blind exec.
+func parseCurlPipe(recipe string) (scriptURL, interp string, ok bool) {
+	left, right, found := strings.Cut(recipe, "|")
+	if !found {
+		return "", "", false
+	}
+	leftFields := strings.Fields(left)
+	if len(leftFields) == 0 || leftFields[0] != "curl" {
+		return "", "", false
+	}
+	for _, f := range leftFields[1:] {
+		if strings.HasPrefix(f, "http://") || strings.HasPrefix(f, "https://") {
+			scriptURL = f
+		}
+	}
+	if scriptURL == "" {
+		return "", "", false
+	}
+	rightFields := strings.Fields(right)
+	if len(rightFields) != 1 {
+		return "", "", false // trailing args (e.g. `sh -s -- ...`) → not verifiable
+	}
+	if rightFields[0] != "sh" && rightFields[0] != "bash" {
+		return "", "", false
+	}
+	return scriptURL, rightFields[0], true
+}
+
+// verifiedInstall downloads the script piped by a `curl <url> | sh` recipe,
+// checks its SHA256 against expectedHash, and only on a match feeds the
+// verified bytes to the interpreter via stdin. A tampered or truncated script
+// is rejected before a single line runs.
+func verifiedInstall(recipe, expectedHash string) error {
+	scriptURL, interp, ok := parseCurlPipe(recipe)
+	if !ok {
+		return fmt.Errorf("recipe not a verifiable `curl <url> | sh` pipe: %q", recipe)
+	}
+
+	resp, err := depHTTPClient.Get(scriptURL)
+	if err != nil {
+		return fmt.Errorf("fetch script: %w", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode >= 400 {
+		return fmt.Errorf("fetch script: HTTP %d from %s", resp.StatusCode, scriptURL)
+	}
+	script, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return fmt.Errorf("read script: %w", err)
+	}
+
+	sum := sha256.Sum256(script)
+	actual := hex.EncodeToString(sum[:])
+	if !strings.EqualFold(actual, expectedHash) {
+		return fmt.Errorf("SHA256 mismatch — expected %s, got %s (refusing to run %s)",
+			expectedHash, actual, scriptURL)
+	}
+
+	cmd := exec.Command(interp)
+	cmd.Stdin = bytes.NewReader(script)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	return cmd.Run()
 }

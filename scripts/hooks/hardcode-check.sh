@@ -32,6 +32,10 @@ check_file() {
     # Bypass pragma : # nocheck  ou  # hardcode-ok  ou  // nocheck  (Go/JS)
     echo "$line" | grep -qiE '(#|//)\s*(nocheck|hardcode-ok)' && continue
 
+    # Déclaration JSON Schema (`"$schema": "http://json-schema.org/..."`) :
+    # URL de spec normative, jamais une config/secret hardcodé.
+    echo "$line" | grep -qE '"\$schema"\s*:' && continue
+
     # --- SECRETS : mot-clé + valeur non-vide entre quotes ---
     if echo "$line" | grep -qiE \
       '(password|passwd|pwd|secret|api_key|apikey|api_secret|access_token|auth_token|private_key|client_secret|bearer)\s*[:=]\s*["\x27][^"\x27 ]{6,}["\x27]'; then

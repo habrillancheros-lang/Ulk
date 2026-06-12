@@ -15,7 +15,24 @@
           "name": { "type": "string" },
           "command": { "type": ["string", "null"] },
           "check": { "type": ["string", "null"] },
-          "install": { "type": "object" },
+          "install": {
+            "type": "object",
+            "properties": {
+              "macos": { "type": "string" },
+              "linux": { "type": "string" },
+              "note": { "type": "string" },
+              "macos_sha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$",
+                "description": "Optional. SHA256 of the script piped by a `curl <url> | sh|bash` macOS recipe. When set, install-deps fetches and verifies the script before executing it."
+              },
+              "linux_sha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$",
+                "description": "Optional. SHA256 of the script piped by a `curl <url> | sh|bash` Linux recipe. When set, install-deps fetches and verifies the script before executing it."
+              }
+            }
+          },
           "replaces_mcp": { "type": ["string", "null"] },
           "required_by": { "type": "array", "items": { "type": "string" } },
           "priority": { "enum": ["essential", "required", "recommended", "optional", "mcp-only"] },
