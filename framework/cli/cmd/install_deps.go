@@ -269,7 +269,7 @@ func verifiedInstall(recipe, expectedHash string) error {
 
 	sum := sha256.Sum256(script)
 	actual := hex.EncodeToString(sum[:])
-	if !strings.EqualFold(actual, expectedHash) {
+	if actual != expectedHash {
 		return fmt.Errorf("SHA256 mismatch — expected %s, got %s (refusing to run %s)",
 			expectedHash, actual, scriptURL)
 	}

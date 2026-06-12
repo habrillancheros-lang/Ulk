@@ -50,18 +50,6 @@ try:
     if not target:
         sys.exit(0)
 
-    # --- Session bypass ---
-    if os.environ.get("ULK_REFUSAL_BYPASS") == "1":
-        _log(".ulk-reports/refusal-log.jsonl", {
-            "ts": _ts(), "agent": "any", "tool": tool_name, "target": target[:200],
-            "check": "bypass", "mode": "bypass", "action": "allowed", "reason": "env_bypass"
-        })
-        sys.exit(0)
-
-    # --- One-shot bypass detection ---
-    bypass_match = re.match(r'^\[BYPASS:\s*([^\]]+)\]', target)
-    bypass_reason = bypass_match.group(1).strip() if bypass_match else None
-
     def _ts():
         return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
@@ -73,6 +61,18 @@ try:
                 f.write(json.dumps(entry) + "\n")
         except Exception:
             pass
+
+    # --- Session bypass ---
+    if os.environ.get("ULK_REFUSAL_BYPASS") == "1":
+        _log(".ulk-reports/refusal-log.jsonl", {
+            "ts": _ts(), "agent": "any", "tool": tool_name, "target": target[:200],
+            "check": "bypass", "mode": "bypass", "action": "allowed", "reason": "env_bypass"
+        })
+        sys.exit(0)
+
+    # --- One-shot bypass detection ---
+    bypass_match = re.match(r'^\[BYPASS:\s*([^\]]+)\]', target)
+    bypass_reason = bypass_match.group(1).strip() if bypass_match else None
 
     def _enforce(check_type, pattern_or_reason, effective_mode, agent_name, bypass_reason):
         """Log + optionally block. Returns True if blocked."""
