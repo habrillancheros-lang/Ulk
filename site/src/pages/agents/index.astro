@@ -305,7 +305,11 @@ type AgentCard = (typeof withSlug)[number];
     const badgeMemory = modal.querySelector<HTMLElement>('[data-field="memory"]')!;
     const badgeInvocation = modal.querySelector<HTMLElement>('[data-field="invocation"]')!;
 
+    // Remember which card opened the dialog so focus returns there on close (WCAG 2.4.3).
+    let lastTrigger: HTMLElement | null = null;
+
     function openCard(card: HTMLButtonElement) {
+      lastTrigger = card;
       const d = card.dataset;
       iconEl.setAttribute('icon', d.icon ?? '');
       numEl.textContent = d.num ?? '';
@@ -352,6 +356,11 @@ type AgentCard = (typeof withSlug)[number];
 
     modal.addEventListener('close', () => {
       document.body.classList.remove('uz-modal-open');
+      // Restore focus to the triggering card (covers close button, Escape, and click-outside).
+      if (lastTrigger && document.contains(lastTrigger)) {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
     });
 
     modal.addEventListener('click', (e) => {

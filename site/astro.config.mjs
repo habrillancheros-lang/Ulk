@@ -18,6 +18,10 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
+  // Prefetch internal links on hover for snappier navigation (no extra deps).
+  prefetch: {
+    defaultStrategy: 'hover',
+  },
   server: {
     port: 4321,
   },

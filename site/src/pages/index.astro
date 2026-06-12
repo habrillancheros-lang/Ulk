@@ -361,7 +361,9 @@ cd ulk && ./install.sh`}</code></pre>
     font-size: var(--uz-label);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.92);
+    /* Scrim guarantees AA legibility over the bright cyan/magenta gradient stops. */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
     margin: 0;
   }
 
@@ -392,7 +394,9 @@ cd ulk && ./install.sh`}</code></pre>
   .pn-hero-platform {
     font-family: var(--uz-font-mono);
     font-size: var(--uz-caption);
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.88);
+    /* Scrim guarantees AA legibility over the bright cyan/magenta gradient stops. */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin: 0;

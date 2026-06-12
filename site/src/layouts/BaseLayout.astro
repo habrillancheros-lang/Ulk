@@ -90,6 +90,14 @@ const navRight = [
     <meta property="og:image" content={new URL('/ulk.png', Astro.site).toString()} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={new URL('/ulk.png', Astro.site).toString()} />
+    {/*
+      iconify-icon web component (runtime CDN) — kept on purpose, NOT redundant with astro-icon.
+      astro-icon's <Icon> inlines SVG at build time but only for statically-known icon names.
+      The <iconify-icon> web component is required for icons assigned at runtime via JS — e.g.
+      the agents modal sets iconEl.setAttribute('icon', d.icon) in src/pages/agents/index.astro:310,
+      where the icon name is unknown until the user opens a dialog. astro-icon cannot cover this.
+      Loaded with `defer` so it never blocks first paint.
+    */}
     <script defer src="https://cdn.jsdelivr.net/npm/iconify-icon@2/dist/iconify-icon.min.js"></script>
   </head>
   <body>
@@ -125,29 +133,31 @@ const navRight = [
 
     <style>
       .nd-skip {
-        position: absolute;
-        left: -9999px;
-        top: auto;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-      }
-
-      .nd-skip:focus {
         position: fixed;
         left: var(--uz-space-md);
         top: var(--uz-space-md);
-        width: auto;
-        height: auto;
+        z-index: 100;
         padding: var(--uz-space-xs) var(--uz-space-md);
         background: var(--uz-accent);
         color: #fff;
-        z-index: 100;
         font-family: var(--uz-font-mono);
         font-size: var(--uz-label);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         text-decoration: none;
+        /* Hidden off-screen via transform (stays in layout/AT tree), slides in on focus. */
+        transform: translateY(calc(-100% - var(--uz-space-md)));
+        transition: transform 0.15s ease;
+      }
+
+      .nd-skip:focus {
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .nd-skip {
+          transition: none;
+        }
       }
 
       main {

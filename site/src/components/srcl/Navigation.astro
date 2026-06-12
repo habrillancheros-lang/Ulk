@@ -53,6 +53,7 @@ function isActive(href: string): boolean {
             <a
               href={item.href}
               class:list={['nd-nav__link', isActive(item.href) && 'is-active']}
+              aria-current={isActive(item.href) ? 'page' : undefined}
             >
               {item.label.toUpperCase()}
             </a>
@@ -70,6 +71,7 @@ function isActive(href: string): boolean {
             <a
               href={item.href}
               class:list={['nd-nav__link nd-nav__link--secondary', isActive(item.href) && 'is-active']}
+              aria-current={isActive(item.href) ? 'page' : undefined}
             >
               {item.label.toUpperCase()}
             </a>
@@ -92,6 +94,7 @@ function isActive(href: string): boolean {
           <a
             href={item.href}
             class:list={['nd-nav__drawer-link', isActive(item.href) && 'is-active']}
+            aria-current={isActive(item.href) ? 'page' : undefined}
           >
             {item.label.toUpperCase()}
           </a>
@@ -103,6 +106,7 @@ function isActive(href: string): boolean {
           <a
             href={item.href}
             class:list={['nd-nav__drawer-link', isActive(item.href) && 'is-active']}
+            aria-current={isActive(item.href) ? 'page' : undefined}
           >
             {item.label.toUpperCase()}
           </a>
