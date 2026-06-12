@@ -32,6 +32,16 @@ status: ongoing
 - [ ] 🟠 **[phuryn/claude-usage](https://github.com/phuryn/claude-usage)** — historique par session / jour / semaine, où est passé le spend
   - Synergie possible : Killbill (56) `api-budget` mode
 
+### Sécurité / découverte de vulnérabilités
+
+- [ ] **[anthropics/defending-code-reference-harness](https://github.com/anthropics/defending-code-reference-harness)** — implémentation de référence Anthropic (Python, non maintenue comme produit) pour la **découverte + remédiation autonome de vulnérabilités** via Claude.
+  - **Deux couches** : (a) skills interactives `.claude/skills/` — `/threat-model` · `/vuln-scan` · `/triage` · `/patch` · `/customize` (read/write, sans sandbox) ; (b) pipeline autonome `harness/` 7 étapes *Build → Recon → Find → Verify → Dedupe → Report → Patch*, sandbox **gVisor** (egress limité à l'API Claude), Docker + **ASAN**, repro de crash + PoC.
+  - ⚠️ **Pas** de l'anti-prompt-injection (le nom trompe) : « defending » = *find & fix*. Cible de référence = **sécurité mémoire C/C++** (buffer overflow, UAF).
+  - **Hors-profil comme outil** : stacks ulk = Go/TS/Node/Markdown, pas C/C++ → ne pas vendorer le harness. **Valeur = référence de patterns** :
+    1. faire évoluer **ed209 (52)** d'audit-only OWASP vers un cycle `triage → patch → verify` (le gros manque actuel) — s'inspirer du découpage en skills `/threat-model → /vuln-scan → /triage → /patch` ;
+    2. reprendre le pattern d'isolation **gVisor + egress-restricted** pour durcir les **managed agents** / **sentinel** (agents autonomes sandboxés) ;
+    3. triage/dedupe cross-run → réutilisable pour tout audit répété (sargeras 45).
+
 ---
 
 ## 2 — CLIs à tester
@@ -210,3 +220,5 @@ Memory files : `CLAUDE.md` 4.3k · `install-reference.md` 2.7k · `session-pract
 - [ ] **ULK-???** — résoudre contradiction Playwright (désactiver le plugin officiel)
 - [ ] **ULK-???** — purger mémoire stale godspeed (34 j) ou la rafraîchir
 - [ ] **ULK-???** — corriger nom Coolify CLI dans la liste (`coolify-cli` au lieu de `coolify`)
+- [ ] **ULK-???** — ed209 (52) v2 : ajouter cycle `triage → patch → verify` inspiré de `defending-code-reference-harness` (aujourd'hui audit-only)
+- [ ] **ULK-???** — durcir managed agents / sentinel : pattern sandbox gVisor + egress-restricted (réf. harness Anthropic)
