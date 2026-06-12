@@ -1,0 +1,76 @@
+# .goreleaser.yaml — ulk CLI release configuration
+# Docs: https://goreleaser.com/customization/
+# Usage (from framework/cli/):
+#   goreleaser release --clean                  # full release
+#   goreleaser build --snapshot --clean         # dry-run, no publish
+
+version: 2
+
+project_name: ulk
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./...
+
+builds:
+  - id: ulk
+    main: .
+    binary: ulk
+    ldflags:
+      - -s -w
+      - -X github.com/izo/ulk/cmd.version={{.Version}}
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      - goos: linux
+        goarch: arm64
+
+archives:
+  - id: ulk
+    builds: [ulk]
+    name_template: "ulk_{{ .Os }}-{{ .Arch }}"
+    format: tar.gz
+    files:
+      - none*
+
+checksum:
+  name_template: "checksums.txt"
+  algorithm: sha256
+
+release:
+  github:
+    owner: izo
+    name: Ulk
+  draft: false
+  prerelease: auto
+  name_template: "ulk {{.Version}}"
+
+brews:
+  - name: ulk
+    repository:
+      owner: izo
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+      branch: main
+      pull_request:
+        enabled: false
+    commit_author:
+      name: ulk-bot
+      email: noreply@github.com
+    commit_msg_template: "brew(ulk): update formula to {{ .Tag }}"
+    homepage: "https://ulk.regrets.app" # nocheck
+    description: "AI-assisted development toolkit — 77 specialized agents for Claude Code"
+    license: "MIT"
+    skip_upload: false
+    folder: Formula
+    install: |
+      bin.install "ulk"
+    test: |
+      system "#{bin}/ulk", "status"
