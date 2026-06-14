@@ -87,7 +87,7 @@ Authored by ulk and shipped in the toolkit (listed for completeness).
 - **session-defaults** — session-defaults
 - **symbols** — symbols
 
-## External skills — registry (21)
+## External skills — registry (22)
 
 Fetched on demand via `ulk skills update`, declared in
 `framework/skills-sources.json`.
@@ -112,6 +112,8 @@ Fetched on demand via `ulk skills update`, declared in
   - gh-cli
 - [https://contrib.spip.net/SPIP-Cli](https://contrib.spip.net/SPIP-Cli) — GPL-3.0 · docs
   - spip-cli
+- [https://github.com/google/skills](https://github.com/google/skills) — Apache-2.0 · docs
+  - google-cloud-skills
 - [https://pandoc.org/MANUAL.html](https://pandoc.org/MANUAL.html) — GPL-2.0 · docs
   - pandoc
 - [MobAI-App/desktop-recorder-skill](https://github.com/MobAI-App/desktop-recorder-skill) — MIT · registry

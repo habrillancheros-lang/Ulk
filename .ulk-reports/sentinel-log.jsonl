@@ -2,3 +2,4 @@
 {"ts": "2026-04-29T18:26:37Z", "trigger": "pre-push", "command": "git push origin main", "mode": "remind", "cleared": true, "cascade": ["xavier", "ed209"], "action": "allowed"}
 {"ts": "2026-04-29T18:26:41Z", "trigger": "pre-deploy", "command": "vercel --prod", "mode": "remind", "cleared": false, "cascade": ["killbill", "ed209"], "action": "blocked"}
 {"ts": "2026-04-29T18:26:41Z", "trigger": "bypass", "command": "vercel --prod", "mode": "bypass", "action": "allowed", "reason": "env_bypass"}
+{"ts": "2026-06-12T20:41:27Z", "trigger": "bypass", "command": "cd /Users/izo/Dev/Docs/Ulk\necho \"=== extraire + valider le python embarqu\u00e9 de chaque hook ===\"\nfor h in refusal-scope sentinel; do\n  # Les hooks embarquent du python via python3 - <<'PY' ... ; on test", "mode": "bypass", "action": "allowed", "reason": "inline_bypass"}

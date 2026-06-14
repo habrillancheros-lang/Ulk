@@ -427,5 +427,12 @@
     "type": "registry",
     "description": "Skill officielle Anthropic — test d'applications web (navigateur). Coexiste avec mb/shot-scraper/obscura. Hints : frontend-qa (02), gstack. Global → tous les agents. Voir _shared/anthropic-skills-protocol.md.",
     "license": "Apache-2.0"
+  },
+  {
+    "slug": "google-cloud-skills",
+    "source_url": "https://github.com/google/skills",
+    "type": "docs",
+    "description": "Suite officielle Google Cloud (Apache-2.0, 13.7k★) — 20 skills GCP + Gemini API. Cherry-pick par slug : `npx skills add google/skills --skill <slug>`. Cloud Basics : bigquery-basics · cloud-run-basics · gke-basics · firebase-basics · cloud-sql-basics · alloydb-basics · workload-manager-basics. Agent Platform : gemini-api · gemini-interactions-api · managed-agents-api · agent-platform-skill-registry. Recettes IAM/réseau : google-cloud-recipe-onboarding · google-cloud-recipe-auth · google-cloud-networking-observability. Well-Architected Framework (6 modules) : google-cloud-waf-security · google-cloud-waf-reliability · google-cloud-waf-cost-optimization · google-cloud-waf-operational-excellence · google-cloud-waf-performance-optimization · google-cloud-waf-sustainability. Hints : tony (50) pour arbitrage cloud, picsou (56) pour waf-cost-optimization, ed209 (52) pour waf-security.",
+    "license": "Apache-2.0"
   }
 ]

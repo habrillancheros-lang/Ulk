@@ -503,6 +503,15 @@
     },
     {
       "repo": null,
+      "url": "https://github.com/google/skills",
+      "license": "Apache-2.0",
+      "type": "docs",
+      "skills": [
+        "google-cloud-skills"
+      ]
+    },
+    {
+      "repo": null,
       "url": "https://pandoc.org/MANUAL.html",
       "license": "GPL-2.0",
       "type": "docs",
