@@ -185,13 +185,13 @@ describe("getItemsByStatus", () => {
 		const done = getItemsByStatus(result, "done");
 		// 1 checked in backlog + 2 in Done column = 3
 		expect(done.length).toBeGreaterThanOrEqual(3);
-		// biome-ignore lint/suspicious/useIterableCallbackReturn: test assertion style
+		// biome-ignore lint/complexity/noForEach: test assertion style
 		done.forEach((item) => expect(item.status).toBe("done"));
 	});
 
 	it("filters pending items", () => {
 		const pending = getItemsByStatus(result, "pending");
-		// biome-ignore lint/suspicious/useIterableCallbackReturn: test assertion style
+		// biome-ignore lint/complexity/noForEach: test assertion style
 		pending.forEach((item) => expect(item.status).toBe("pending"));
 	});
 });
@@ -202,14 +202,14 @@ describe("getItemsByPriority", () => {
 	it("filters P0 items", () => {
 		const p0 = getItemsByPriority(result, "P0");
 		expect(p0.length).toBeGreaterThanOrEqual(2);
-		// biome-ignore lint/suspicious/useIterableCallbackReturn: test assertion style
+		// biome-ignore lint/complexity/noForEach: test assertion style
 		p0.forEach((item) => expect(item.priority).toBe("P0"));
 	});
 
 	it("filters P2 items", () => {
 		const p2 = getItemsByPriority(result, "P2");
 		expect(p2.length).toBeGreaterThanOrEqual(2);
-		// biome-ignore lint/suspicious/useIterableCallbackReturn: test assertion style
+		// biome-ignore lint/complexity/noForEach: test assertion style
 		p2.forEach((item) => expect(item.priority).toBe("P2"));
 	});
 });
