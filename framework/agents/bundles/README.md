@@ -6,7 +6,7 @@ Les bundles regroupent des agents complémentaires par domaine pour réduire la 
 
 | Bundle | ID | Agents | Description |
 |--------|----|--------|-------------|
-| [Frontend](./frontend.md) | ULK-023 | brique · frontend-qa · visual-auditor | Design → composant → audit → validation visuelle |
+| [Frontend](./frontend.md) | ULK-023 | brique · khadgar · visual-auditor | Design → composant → audit → validation visuelle |
 | [Backend](./backend.md) | ULK-024 | vision · robocop · perf-auditor | Audit code → correction erreurs → optimisation performance |
 | [Mobile](./mobile.md) | ULK-025 | agamotto · isaac · bill | Design system → API → starter kit iOS + Android |
 

@@ -9,7 +9,7 @@ Modifications: none. Future ulk additions will be annotated inline with [ulk].
 
 # Accessibility Checklist
 
-Quick reference for WCAG 2.1 AA compliance. Use alongside ulk agents `06-a11y-auditor` and `15-frontend/02-frontend-qa`. *(Upstream note: "use alongside the `frontend-ui-engineering` skill" — Addy's original skill name; ulk uses its own frontend agents.)*
+Quick reference for WCAG 2.1 AA compliance. Use alongside ulk agents `06-a11y-auditor` and `15-frontend/02-khadgar`. *(Upstream note: "use alongside the `frontend-ui-engineering` skill" — Addy's original skill name; ulk uses its own frontend agents.)*
 
 ## Table of Contents
 

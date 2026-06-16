@@ -95,13 +95,13 @@ agents/
 ```
 agents/15-frontend/
 ├── 00-orchestrateur.md        # Orchestrateur frontend unifie (point d'entree)
-│                              # Bundle Frontend : brique → frontend-qa → visual-auditor
+│                              # Bundle Frontend : brique → khadgar → visual-auditor
 │                              # Invocation bundle : /ulk:frontend:bundle ou "bundle frontend"
 ├── 01-brique.md               # Figma OU HTML/Tailwind → shadcn/ui (React/Vue)
-├── 02-frontend-qa.md          # Audit frontend unifie : full, landing page, shadcn deep
+├── 02-khadgar.md          # Audit frontend unifie : full, landing page, shadcn deep
 ├── 03-visual-auditor.md       # Audit visuel via Chrome DevTools MCP
 └── checklists/                # Checklists de reference QA frontend
-# backoffice-auditor (04) archivé 2026-06-09 (_archived/) → frontend-qa (02) / visual-auditor (03)
+# backoffice-auditor (04) archivé 2026-06-09 (_archived/) → khadgar (02) / visual-auditor (03)
 # svg-analyzer (05), pencil-generator (06), shadcn-migrator (07) archivés 2026-06-09 (_archived/) → brique (01)
     ├── ux-checklist.md        # Navigation, user flows, interactions
     ├── ui-checklist.md        # Visual consistency, typography, colors
@@ -295,9 +295,9 @@ CLI : `claude --teammate-mode in-process`
 ### Frontend (15-frontend/)
 
 ```bash
-"bundle frontend" → 15-frontend/00              # Bundle : brique → frontend-qa → visual-auditor
+"bundle frontend" → 15-frontend/00              # Bundle : brique → khadgar → visual-auditor
 "/ulk:frontend:bundle" → 15-frontend/00         # Bundle Frontend (alias direct)
-"Audit frontend" → 15-frontend/02               # Frontend QA unifie
+"Audit frontend" → 15-frontend/02               # Khadgar — Frontend QA unifié
 "Audit visuel" → 15-frontend/03                 # Chrome DevTools MCP
 "Audit Back Office" → 15-frontend/04            # Coherence Next.js + Shadcn
 "Figma → shadcn" → 15-frontend/01               # brique
@@ -364,7 +364,7 @@ CLI : `claude --teammate-mode in-process`
 "Audit accessibilite"                  # a11y-auditor
 "Simplifier le code"                   # vision mode=simplify
 "Audit SEO"                            # seo-auditor
-"Audit Back Office"                    # frontend-qa / visual-auditor
+"Audit Back Office"                    # khadgar / visual-auditor
 ```
 
 ### Erreurs

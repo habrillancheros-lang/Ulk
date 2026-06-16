@@ -1,6 +1,6 @@
 # Frontend QA Checklists
 
-Reference checklists for the Frontend QA Agent (`15-frontend/02-frontend-qa.md`).
+Reference checklists for Khadgar (the Frontend QA agent) (`15-frontend/02-khadgar.md`).
 
 ## Checklists Overview
 
@@ -25,7 +25,7 @@ All checklists use consistent severity markers:
 
 ## Usage
 
-These checklists are **reference documents** for the Frontend QA Agent. They provide structured criteria for evaluating frontend code quality.
+These checklists are **reference documents** for Khadgar (the Frontend QA agent). They provide structured criteria for evaluating frontend code quality.
 
 The agent uses these checklists during Phase 2 (Audit Execution) to systematically evaluate:
 1. User experience quality

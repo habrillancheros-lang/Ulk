@@ -40,7 +40,7 @@ npx skills add anthropics/skills --skill <slug> -a claude-code -g -y
 | `slack-gif-creator` | Génération de GIFs pour Slack | Apache-2.0 | brigitte (24) — niche |
 | `theme-factory` | Génération de thèmes (couleurs, tokens) | Apache-2.0 | agathe (60), stark (58) — *coexiste avec `/hue`* |
 | `web-artifacts-builder` | Construction d'artefacts web self-contained | Apache-2.0 | brique (01-frontend), visual-explainer |
-| `webapp-testing` | Test d'applications web (navigateur) | Apache-2.0 | frontend-qa (02), gstack — *coexiste avec `mb`/`shot-scraper`/`obscura`* |
+| `webapp-testing` | Test d'applications web (navigateur) | Apache-2.0 | khadgar (02), gstack — *coexiste avec `mb`/`shot-scraper`/`obscura`* |
 
 ---
 

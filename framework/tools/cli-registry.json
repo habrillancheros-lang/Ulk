@@ -188,7 +188,7 @@
       "required_by": [
         "brique (15-frontend/01)",
         "visual-auditor (15-frontend/03)",
-        "frontend-qa (15-frontend/02)",
+        "khadgar (15-frontend/02)",
         "agamotto"
       ],
       "priority": "mcp-only",
@@ -735,7 +735,7 @@
       "replaces_mcp": "figma-mcp (partiel)",
       "required_by": [
         "brique (15-frontend/01)",
-        "frontend-qa (15-frontend/02)",
+        "khadgar (15-frontend/02)",
         "visual-auditor (15-frontend/03)",
         "agamotto"
       ],
@@ -762,7 +762,7 @@
       "replaces_mcp": null,
       "required_by": [
         "brique (15-frontend/01)",
-        "frontend-qa (15-frontend/02)",
+        "khadgar (15-frontend/02)",
         "backoffice-auditor (15-frontend/04)",
         "shadcn-migrator (15-frontend/07)"
       ],
@@ -831,7 +831,7 @@
       "replaces_mcp": null,
       "required_by": [
         "visual-auditor (15-frontend/03)",
-        "frontend-qa (15-frontend/02)"
+        "khadgar (15-frontend/02)"
       ],
       "priority": "optional",
       "category": "dev-tools",
@@ -1592,7 +1592,7 @@
       "replaces_mcp": "chrome-devtools-mcp",
       "required_by": [
         "visual-auditor",
-        "frontend-qa",
+        "khadgar",
         "seo-auditor",
         "agamotto"
       ],
@@ -2939,7 +2939,7 @@
       "replaces_mcp": null,
       "required_by": [
         "visual-auditor",
-        "frontend-qa",
+        "khadgar",
         "seo-auditor",
         "agamotto",
         "frodo",
@@ -2972,7 +2972,7 @@
       },
       "required_by": [
         "visual-auditor",
-        "frontend-qa",
+        "khadgar",
         "seo-auditor",
         "agamotto"
       ],

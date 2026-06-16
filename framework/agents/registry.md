@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-06-12
+date: 2026-06-16
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -130,7 +130,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:frontend:brique` | sonnet | 🔨build | Transforms Figma designs OR Tailwind/HTML into shadcn/ui components (React/Vue) |
-| `/ulk:frontend:frontend-qa` | sonnet | ✅verify, 🔍review | Audit frontend — UX / UI / Tailwind / shadcn (full mode), landing page conver... |
+| `/ulk:frontend:khadgar` | sonnet | ✅verify, 🔍review | Audit frontend — UX / UI / Tailwind / shadcn (full mode), landing page conver... |
 | `/ulk:stark` | **opus**·xhigh | 💡define | Generate a complete design system from a brand brief / URL / screenshots — pa... |
 | `/ulk:frontend:visual-auditor` | sonnet | ✅verify | Audit visuel complet via shot-scraper (screenshots, PDF, a11y) + Obscura (JS ... |
 

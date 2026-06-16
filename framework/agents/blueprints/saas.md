@@ -14,7 +14,7 @@ agents-used:
   - ulk:bruce
   - ulk:shuri
   - bundle:backend (ulk:vision · ulk:robocop · ulk:sargeras)
-  - bundle:frontend (ulk:brique · ulk:frontend-qa · ulk:visual-auditor)
+  - bundle:frontend (ulk:brique · ulk:khadgar · ulk:visual-auditor)
   - ulk:picsou
   - ulk:deploy:vercel
   - ulk:2b3
@@ -62,7 +62,7 @@ Vision audite l'architecture, Robocop corrige les erreurs de typage/lint, Perf-a
 ```
 bundle frontend
 ```
-Brique génère les composants shadcn/ui, Frontend-QA audite qualité UX/UI/Tailwind, Visual-auditor valide le rendu via screenshots multi-viewport.
+Brique génère les composants shadcn/ui, Khadgar (Frontend QA) audite qualité UX/UI/Tailwind, Visual-auditor valide le rendu via screenshots multi-viewport.
 
 ### 5. Estimation des coûts
 ```

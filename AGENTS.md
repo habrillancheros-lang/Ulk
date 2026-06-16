@@ -134,7 +134,7 @@ docs/
 | **frontend-orchestrateur** | opus | `frontend` | Orchestre tous les agents frontend |
 | **stark** | opus | `design system` / `stark` | Génère un design system complet (palette, typo, tokens) |
 | **brique** | sonnet | `figma to code` / `brique` | Figma → shadcn/ui (React/Vue) |
-| **frontend-qa** | sonnet | `frontend audit` | Audit UX/UI/Tailwind/shadcn |
+| **khadgar** | sonnet | `frontend audit` | Audit UX/UI/Tailwind/shadcn |
 | **visual-auditor** | sonnet | `visual audit` | Audit visuel (screenshots, a11y, regressions) |
 | **backoffice-auditor** | sonnet | `backoffice audit` | Audit Back-Office (Next.js + Shadcn) |
 | **shadcn-migrator** | sonnet | `shadcn migration` | Migration vers shadcn/ui |

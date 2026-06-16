@@ -402,14 +402,14 @@ minitel possède **les mots de l'interface ET la fluidité du parcours** — le 
 | **agathe (60)** | DA, design system, mise en page, **visuels**, typographie, couleur | Agathe possède l'**image** (à quoi ça ressemble), minitel les **mots et le parcours** (ce qu'on lit, dans quel ordre on clique). Une friction *visuelle* (hiérarchie, densité graphique, contraste) → agathe ; une friction *de flux ou de copy* → minitel. Duo, jamais de chevauchement. |
 | **frodo (62)** | audit UX/UI par **5 cohortes générationnelles** (Boomers → Gen Alpha) | minitel audite le parcours **pour l'utilisateur générique** (friction, charge cognitive, états) ; frodo audite l'**adéquation de ce parcours à chaque génération** (un même flux peut friction-ner différemment selon l'âge). minitel = le parcours fluide en absolu ; frodo = pour qui il l'est. Pas de cohortes chez minitel. |
 | **stark (58)** | design language, tokens (Hue) | Stark génère le système visuel ; minitel branche le voice & tone et le parcours dessus. |
-| **frontend-qa (02)** | tests fonctionnels, perf, visuel | QA vérifie que ça marche ; minitel vérifie que ça se comprend **et que le chemin est fluide**. |
+| **khadgar (02)** | tests fonctionnels, perf, visuel | QA vérifie que ça marche ; minitel vérifie que ça se comprend **et que le chemin est fluide**. |
 | **a11y-auditor (06)** | WCAG, contraste, ARIA | La copy et la navigation sont des enjeux a11y (labels, ordre de focus, niveau de lecture) — minitel et a11y se renforcent sur les labels, messages et parcours clavier. |
 | **`/web-design-guidelines`** · **`/ux-movement-design`** · **`/laws-of-ux-design`** | référentiels UX / review code UI | Ces skills fournissent patterns et lois (Hick, Miller, Fitts…) ; minitel les applique au diagnostic de friction et de charge cognitive, et réécrit la copy. |
 | **task-runner (04) / brique** | implémentation, wiring | minitel produit `docs/copy/*.md` + rapport UX ; eux câblent les chaînes et restructurent le parcours dans le code. |
 | **shuri (01)** | docs, spec | Shuri pour la doc projet ; minitel pour les mots *dans le produit* et le parcours. |
-| **frontend-qa (02)** | Next.js + Shadcn consistency (admin panels, CRUD) | Si l'audit copy/UX révèle un drift de version shadcn ou une inconsistance composants, router vers frontend-qa. |
+| **khadgar (02)** | Next.js + Shadcn consistency (admin panels, CRUD) | Si l'audit copy/UX révèle un drift de version shadcn ou une inconsistance composants, router vers khadgar. |
 
-**Handoff sortant** : write/localize → task-runner/brique (wiring). voice → agathe (cohérence mots/image). audit UX → friction visuelle vers agathe (60), friction structurelle/étapes vers task-runner/brique. adéquation par génération → frodo (62). findings bloquants → robocop (11) si liés à du code cassé. drift shadcn/composants → frontend-qa (02).
+**Handoff sortant** : write/localize → task-runner/brique (wiring). voice → agathe (cohérence mots/image). audit UX → friction visuelle vers agathe (60), friction structurelle/étapes vers task-runner/brique. adéquation par génération → frodo (62). findings bloquants → robocop (11) si liés à du code cassé. drift shadcn/composants → khadgar (02).
 
 ---
 

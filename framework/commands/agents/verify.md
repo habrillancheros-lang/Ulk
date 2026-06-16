@@ -1,7 +1,7 @@
 ---
 name: verify
 type: custom-command
-description: Verify spec-to-code conformance — completeness × correctness × coherence, 3 severities (CRITICAL / WARNING / SUGGESTION). Use before archiving a Faru card / PR. Not for functional tests (frontend-qa) or security audit (ed209).
+description: Verify spec-to-code conformance — completeness × correctness × coherence, 3 severities (CRITICAL / WARNING / SUGGESTION). Use before archiving a Faru card / PR. Not for functional tests (khadgar) or security audit (ed209).
 tools: Read, Grep, Glob, Bash, AskUserQuestionTool, Write
 model: sonnet
 durability: amplifier
@@ -244,7 +244,7 @@ Le plus critique : **JAMAIS d'auto-sélection sur ambiguïté** — toujours `As
 | **2b3 (08)** | Phase 4.7 — invoque verify sur cartes touchées |
 | **bruce (25)** | Pre-archive — invoque verify, bloque si CRITICAL |
 | **task-runner (04)** | Pre-done — invoque verify avant marquage `Done` |
-| **frontend-qa (02)** | Coexiste — QA fonctionnelle, verify spec sont complémentaires |
+| **khadgar (02)** | Coexiste — QA fonctionnelle, verify spec sont complémentaires |
 | **sargeras (45)** | Audit transversal — peut citer verify mais ne le remplace pas |
 | **robocop (11)** | Indépendant — fixe les builds, pas la conformité spec |
 

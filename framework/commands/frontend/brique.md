@@ -94,7 +94,7 @@ bunx --bun skills add shadcn/ui
 npx skills add shadcn/ui
 ```
 
-Une fois installé, le skill est disponible globalement dans `~/.claude/skills/` et tous les agents frontend (brique, frontend-qa) en bénéficient automatiquement.
+Une fois installé, le skill est disponible globalement dans `~/.claude/skills/` et tous les agents frontend (brique, khadgar) en bénéficient automatiquement.
 
 **Avantages des design rules** :
 - ✅ Couleurs exactes (pas d'approximation)

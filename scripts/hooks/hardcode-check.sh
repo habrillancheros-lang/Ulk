@@ -24,6 +24,8 @@ check_file() {
   [ -f "$file" ] || return 0
   # Fichiers registre/données légitimes : URLs intentionnelles, pas des configs hardcodées
   echo "$file" | grep -qE '(site/src/data/credits\.json|framework/credits/credits-manual\.json|framework/skills-sources\.json|framework/tools/cli-registry\.json|framework/cli/internal/installer/catalog\.go|biome\.json)' && return 0
+  # Fichiers vendeur/tiers : plugins Obsidian, exports multi-LLM (.gemini, .vibe)
+  echo "$file" | grep -qE '(docs/\.obsidian/plugins/|framework/cli/\.gemini/|framework/cli/\.vibe/)' && return 0
 
   local lineno=0
   while IFS= read -r line; do

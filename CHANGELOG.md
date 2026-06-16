@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Renommage `frontend-qa` → `khadgar`** (frontend/02, 2026-06-16) — l'auditeur frontend gagne un nom de persona (Khadgar, l'archiviste-mage de la Kirin Tor ; sphère `juges`, épithète « inquisiteur des interfaces vivantes » conservés). Renommage transverse propagé : fichier agent + golden, `registry.{json,md}`, `commands/`, `managed-agents/`, exports `.gemini`/`.vibe`, `AGENTS.md`, registres `tools/{cli,skills}-registry.json`, `credits`, site (`agent-icons.ts`). Compte d'agents inchangé (77). Les occurrences `frontend-qa` restantes sont volontaires (archives datées, skills tierces homonymes). Nettoyage de 2 orphelins `managed-agents` d'agents archivés.
 - **Alignement Claude Opus 4.8** (sortie 2026-05-28, Claude Code 2.1.154) — les alias relatifs `opus`/`sonnet`/`haiku` résolvent automatiquement vers 4.8, aucune modification d'agent requise. Mises à jour documentaires :
   - `_shared/model-policy.md`, `agents-authoring.md` — le défaut effort Opus passe de `xhigh` (4.7) à `high` (4.8) ; ulk **conserve `effort: xhigh`** sur tous les agents opus, désormais comme **surcharge délibérée au-dessus du défaut** (et non plus alignement sur le défaut).
   - `CLAUDE.md`, `GEMINI.md`, `_shared/multi-provider-protocol.md`, `README.md` — table de mapping modèles → `claude-opus-4-8` ; ajout note fast mode (2× rate / 2,5× vitesse, 3× moins cher que sur modèles précédents).
@@ -33,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Khadgar — mode `walkthrough` (recette QA filmée)** (2026-06-16) — 4ᵉ mode de l'agent `khadgar` (ex-`frontend-qa`, frontend/02) : test joué **en live et filmé** via `mb record`, navigation démonstrative (`mb move` = mousemove, highlight outline, marqueur de chapitre 3 s), audits console/liens/images/responsive, puis **rapport HTML auto-suffisant** (screenshots base64) partageable à un non-tech. Portage **iso 1:1** de la recette QA de Shubham Sharma (`playwright-cli` → `mb`, **Playwright interdit** par la règle ulk). Table de correspondance commande-par-commande dans l'agent. Outputs : `docs/audits/walkthrough-<name>-YYYYMMDD.{html,webm}`.
 - **Durabilité des agents — amplificateur vs compensateur** (cadre *See, Act, Correct*, O. Wulveryck, 2026-06-04) — nouvel axe de classification du roster qui répond à *« cet agent sera-t-il plus ou moins utile quand le modèle sera 2× plus intelligent ? »*.
   - `_shared/model-policy.md` § Durabilité — rubrique : **amplificateur** (exploite une capacité que le modèle fait mieux en progressant → `KEEP`), **compensateur** (contourne une limite actuelle — budget tokens, oubli, introspection runtime → dette transitoire, `sunset_when` obligatoire), **mixed** (cœur durable + coque compensatoire).
   - Frontmatter agents — champs `durability:` / `sunset_when:` appliqués à l'ensemble du roster ; tout `compensatory` DOIT déclarer une condition d'invalidation.

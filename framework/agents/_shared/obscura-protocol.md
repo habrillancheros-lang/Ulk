@@ -180,7 +180,7 @@ Tout agent qui faisait `shot-scraper javascript URL "…"`, `shot-scraper multi 
    - `shot-scraper multi shots.yml` (sans screenshots) → `obscura scrape urls.txt --eval "JS"`
 4. **Conserver** `shot-scraper` pour : screenshots, PDF, accessibility tree, auth.
 
-Agents directement concernés : **visual-auditor (03)**, **frontend-qa (02)**, **agamotto (17)**.
+Agents directement concernés : **visual-auditor (03)**, **khadgar (02)**, **agamotto (17)**.
 
 ## Fallback si Obscura absent
 

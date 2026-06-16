@@ -21,7 +21,7 @@
 | Doute sur conformité | À tout moment | `/ulk:verify <slug>` |
 
 **Ne pas confondre avec** :
-- `frontend-qa (02)` → tests fonctionnels/perf/visuels (le code marche-t-il ?)
+- `khadgar (02)` → tests fonctionnels/perf/visuels (le code marche-t-il ?)
 - `sargeras (45)` → audit 10 axes scoré (qualité globale du repo)
 - `ed209 (52)` → audit sécurité OWASP
 - `robocop (11)` → fix erreurs build/CI
@@ -229,7 +229,7 @@ Si le rapport est trop confus ou si l'agent dérive : `/rewind` au début de la 
 | **`2b3 (08)`** | Phase 4.7 (après code review, avant commit) → run automatique sur cartes touchées |
 | **`task-runner (04)`** | Avant marquage `done` d'une carte → run automatique |
 | **`robocop (11)`** | Pas concerné (corrige les builds, pas la conformité spec) |
-| **`frontend-qa (02)`** | Coexiste : QA fonctionnelle ≠ verify spec. Les deux peuvent être enchaînés. |
+| **`khadgar (02)`** | Coexiste : QA fonctionnelle ≠ verify spec. Les deux peuvent être enchaînés. |
 | **`sargeras (45)`** | Audit transversal ≠ verify carte. Sargeras peut citer verify mais ne le remplace pas. |
 
 ---

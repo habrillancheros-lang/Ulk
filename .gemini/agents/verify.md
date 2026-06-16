@@ -90,7 +90,7 @@ Classifier :
 
 ## Règles
 
-- **Ne pas confondre avec** : tests fonctionnels (frontend-qa), audit sécurité (ed209), audit qualité (sargeras)
+- **Ne pas confondre avec** : tests fonctionnels (khadgar), audit sécurité (ed209), audit qualité (sargeras)
 - **Verify répond à** : spec ↔ code seulement
 - **Jamais de fix** — uniquement le rapport de conformité
 - **Anti-faux-positifs** : doute = SUGGESTION (pas CRITICAL)

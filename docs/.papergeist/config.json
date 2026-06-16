@@ -1,0 +1,23 @@
+{
+  "folderConfigs" : {
+    " _inbox" : {
+      "cardOrder" : {
+
+      },
+      "icon" : "❓",
+      "lens" : "list",
+      "sortAscending" : true,
+      "sortKey" : "title"
+    },
+    "audits" : {
+      "cardOrder" : {
+
+      },
+      "icon" : "🧠",
+      "lens" : "list",
+      "sortAscending" : true,
+      "sortKey" : "title"
+    }
+  },
+  "isObsidianVault" : false
+}

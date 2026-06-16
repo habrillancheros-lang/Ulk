@@ -597,7 +597,7 @@ Task tool → subagent_type: "visual-auditor"
 Prompt: "Comparaison visuelle staging vs production. Detecter regressions visuelles avant release."
 ```
 
-### Appel depuis frontend-qa (16)
+### Appel depuis khadgar (16)
 
 ```
 Task tool → subagent_type: "visual-auditor"

@@ -138,7 +138,7 @@ Fetched on demand via `ulk skills update`, declared in
 ## Verbatim imports (1)
 
 - **[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)** — Addy Osmani · MIT · 2026-04-09 · ULK-048
-  - 4 reference checklists imported verbatim (WCAG, Core Web Vitals, OWASP, AAA testing) — wired into 06-a11y-auditor, 07-perf-auditor, 45-sargeras, frontend-qa, and the test agents. The 20 skills, 3 personas, and 7 slash commands were NOT imported.
+  - 4 reference checklists imported verbatim (WCAG, Core Web Vitals, OWASP, AAA testing) — wired into 06-a11y-auditor, 07-perf-auditor, 45-sargeras, khadgar, and the test agents. The 20 skills, 3 personas, and 7 slash commands were NOT imported.
   - `framework/agents/_shared/checklists/accessibility-checklist.md`
   - `framework/agents/_shared/checklists/performance-checklist.md`
   - `framework/agents/_shared/checklists/security-checklist.md`

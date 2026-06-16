@@ -48,13 +48,13 @@
       "id": "ulk-figma",
       "path": "skills/cli-figma",
       "replaces_mcp": "figma-mcp (partiel)",
-      "required_by": ["brique", "frontend-qa", "visual-auditor"]
+      "required_by": ["brique", "khadgar", "visual-auditor"]
     },
     {
       "id": "ulk-shadcn",
       "path": "skills/cli-shadcn",
       "replaces_mcp": null,
-      "required_by": ["brique", "frontend-qa", "backoffice-auditor"]
+      "required_by": ["brique", "khadgar", "backoffice-auditor"]
     },
     {
       "id": "ulk-pgcli",
@@ -80,14 +80,14 @@
       "id": "frontend-design",
       "source": "npx skills add anthropics/skills --skill frontend-design -a claude-code -g -y",
       "installs": "277K+",
-      "useful_for": ["brique", "frontend-qa", "visual-auditor"]
+      "useful_for": ["brique", "khadgar", "visual-auditor"]
     },
     {
       "id": "shadcn/ui",
       "source": "bunx --bun skills add shadcn/ui",
       "alt_source": "npx skills add shadcn/ui",
       "installs": "N/A",
-      "useful_for": ["brique", "frontend-qa", "backoffice-auditor", "shadcn-migrator", "frontend:orchestrateur"],
+      "useful_for": ["brique", "khadgar", "backoffice-auditor", "shadcn-migrator", "frontend:orchestrateur"],
       "note": "Skill officiel shadcn/ui : composants, theming, registry, install via CLI shadcn. Préférer bunx --bun pour la vitesse."
     },
     {
@@ -121,7 +121,7 @@
       "id": "geoffreycrofte/luxembourg-accessibility-skillset",
       "source": "./install.sh --with-a11y-skills",
       "installs": "N/A",
-      "useful_for": ["sargeras", "brique", "frontend-qa", "visual-auditor"],
+      "useful_for": ["sargeras", "brique", "khadgar", "visual-auditor"],
       "note": "4 skills accessibilité (raweb-code, raweb-audit, raam-code, raam-audit) basés sur RAWeb 1.1 (web) et RAAM 1.1 (mobile). Inclut 136+ critères, méthodologies de test, glossaire et 30 patterns WAI-ARIA APG. Requiert jq."
     }
   ]

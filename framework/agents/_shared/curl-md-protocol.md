@@ -142,7 +142,7 @@ Tout agent qui faisait **`WebFetch <URL> "<prompt>"`** ou **`defuddle parse <URL
 5. **Conserver** `shot-scraper` pour le visuel (screenshots, PDF, a11y, auth).
 6. **Conserver** `obscura` pour le scraping JS-rendered, le JS eval, le multi-URL parallèle et le CDP.
 
-Agents directement concernés (consultation / extraction web) : **strange (16)**, **shuri (01)**, **obiwan (61)**, **tony (50)**, **stark (58)**, **agathe (60)**, **jean-claude (76)**, **frontend-qa (02)**, **agamotto (17)**, **2b3 (08)** quand il documente un brief externe, **bruce (25)** lors d'un cadrage initial sur URL publique.
+Agents directement concernés (consultation / extraction web) : **strange (16)**, **shuri (01)**, **obiwan (61)**, **tony (50)**, **stark (58)**, **agathe (60)**, **jean-claude (76)**, **khadgar (02)**, **agamotto (17)**, **2b3 (08)** quand il documente un brief externe, **bruce (25)** lors d'un cadrage initial sur URL publique.
 
 ## Fallback si curl.md est down / réseau bloqué
 

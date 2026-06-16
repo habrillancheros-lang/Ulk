@@ -245,7 +245,7 @@ Tout agent qui :
 4. **capture un screenshot dans une session déjà ouverte** **doit** utiliser `mb shot` (pas `shot-scraper`).
 5. **doit déclarer dans son frontmatter** : `extends: _shared/mini-browser-protocol.md` + ajouter `Bash` aux tools.
 
-Agents concernés (hint d'invocation) : visual-auditor (03), frontend-qa (02), agamotto (17), frodo (62), brique, vision (05), agents qui auditent ou démonstent une UI.
+Agents concernés (hint d'invocation) : visual-auditor (03), khadgar (02), agamotto (17), frodo (62), brique, vision (05), agents qui auditent ou démonstent une UI.
 
 ## Liens
 

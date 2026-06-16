@@ -87,7 +87,7 @@ Dans Claude Code, invoquez les agents avec :
 |-------|-------------|
 | `orchestrateur` | Orchestrateur frontend - route vers le bon agent |
 | `brique` | Figma OU HTML/Tailwind → composants shadcn/ui (React/Vue) |
-| `frontend-qa` | Audit frontend UX/UI (full, landing, shadcn) |
+| `khadgar` | Audit frontend UX/UI (full, landing, shadcn) |
 | `visual-auditor` | Audit visuel via Chrome DevTools MCP |
 | `backoffice-auditor` | Audit cohérence Back Office (Next.js + Shadcn) |
 | `svg-analyzer` | Analyse React/Next.js → inventaire pages/composants → génère SVG via Shad2SVG |
@@ -150,7 +150,7 @@ commands/
 ├── frontend/         # Frontend agents (7)
 │   ├── orchestrateur.md   # Frontend orchestrator
 │   ├── brique.md          # Figma/HTML → shadcn/ui
-│   ├── frontend-qa.md     # Audit frontend UX/UI
+│   ├── khadgar.md     # Audit frontend UX/UI
 │   ├── visual-auditor.md  # Audit visuel Chrome DevTools
 │   ├── backoffice-auditor.md  # Audit cohérence BO
 │   ├── svg-analyzer.md    # SVG mockup generator

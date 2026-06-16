@@ -132,7 +132,7 @@ Never hardcode model versions — use aliases `opus` / `sonnet` / `haiku` only.
 
 ### Convention `docs/audits/` vs `docs/reports/`
 
-- **`docs/audits/`** — rapports d'audit automatisés et récurrents (datés, comparables entre eux). Générés par les agents de la catégorie `audit/` (sargeras, ed209, frodo) et par les auditeurs spécialisés (a11y, perf, seo, visual, frontend-qa, marketing).
+- **`docs/audits/`** — rapports d'audit automatisés et récurrents (datés, comparables entre eux). Générés par les agents de la catégorie `audit/` (sargeras, ed209, frodo) et par les auditeurs spécialisés (a11y, perf, seo, visual, khadgar, marketing).
 - **`docs/reports/`** — rapports ponctuels, reviews custom, synthèses manuelles (astride, amiral, pre-release, claude-md-audit, blackemperor audit-summary).
 
 ## Configuration

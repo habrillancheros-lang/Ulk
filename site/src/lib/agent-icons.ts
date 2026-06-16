@@ -43,7 +43,7 @@ const byKey: Record<string, string> = {
   sargeras: 'warning-alt-filled',              // legendary 10-axis audit
   'a11y-auditor': 'accessibility',
   'visual-auditor': 'image-search',
-  'frontend-qa': 'screen',
+  'khadgar': 'screen',
   astride: 'star',
   amiral: 'direction-curve',
   'analyze-astro': 'code',

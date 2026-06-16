@@ -263,6 +263,8 @@ Catégories : `orchestrators/` · `docs/` · `audit/` · `session/` · `mobile/`
 
 Derniers ajouts (56-70) : Xavier (vérif contexte) · Stark (designer en chef) · Alex (musitech) · Agathe (DA garante du goût) · Frodo (audit générationnel) · Jean-Claude (support virtuel issues) · Benjamin (devil's advocate & DD lens) · **Verify (65)** (spec ↔ code conformance, câblé dans 2b3/bruce/task-runner) · **Harper (66)** (adversarial review — N reviewers en compétition, carrot + stick) · **Minitel (67)** (UX Writer — microcopy, voice & tone, modes write/audit/voice/localize) · **doc-reset (68)** (audit + réparation documentaire, mode `--fix`) · **feedback-loop (69)** (méta-analyse patterns d'échec inter-sessions via accountability.jsonl) · **skills-radar (70)** (veille community skills hebdomadaire).
 
+Évolutions récentes : **Khadgar (02)** — ex-`frontend-qa`, l'auditeur frontend gagne un nom de persona et un 4ᵉ mode `walkthrough` (« recette QA filmée ») : test joué en live et **filmé via `mb`** (navigation démonstrative, chapitres), audits console/liens/images/responsive, puis **rapport HTML auto-suffisant** partageable à un non-tech. Invocation : `khadgar`, `recette filmée [URL]`, `QA walkthrough`.
+
 ### Distribution modèle & effort
 
 | Tier | Effort | # agents | Usage |

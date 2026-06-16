@@ -727,7 +727,7 @@ PARALLÈLE (indépendants, même CONTEXTE PROJET) :
   visual-auditor (15-frontend/03)─┘
 ```
 
-Si "audit complet" : lancer les audits ci-dessus en parallèle + frontend-qa si projet web.
+Si "audit complet" : lancer les audits ci-dessus en parallèle + khadgar si projet web.
 
 #### 5.3 - Rapport consolidé
 
@@ -837,7 +837,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "on reprend" / "je reviens" / "resume" | **Resume** | Lancer Godspeed → Mode Resume adapté à l'état |
 | "c'est fini ?" / "on est bons ?" / "ready?" | **Review** | Lancer Godspeed → vérifier si prêt (P0 done, audits OK) → proposer ship ou audit |
 | "j'ai un bug" / "ça marche pas" / "error" / [message d'erreur] | **Fix** | Lancer robocop avec le contexte d'erreur |
-| "c'est moche" / "UX pas top" / "design à revoir" | **QA** | Lancer frontend-qa ou visual-auditor |
+| "c'est moche" / "UX pas top" / "design à revoir" | **QA** | Lancer khadgar ou visual-auditor |
 | "on peut livrer ?" / "prêt pour la prod ?" | **Ship** | Lancer blackemperor mode=release → GO/NO-GO |
 | "fais tout" / "débrouille-toi" / "auto" | **Autonomous** | Mode autonome : task-runner en boucle sur les P0 |
 | "thor" / "lancer le marteau" / "fire and forget" / "fais ça cette nuit" / "pendant que je dors" | **Overnight Exec** | Lancer thor (74) — pipeline autonome overnight : brief → PR draft |
@@ -850,7 +850,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "audit générationnel" / "generational audit" / "pour qui ce produit" / "audit cohorte" / "audit audience" | **Audit Générationnel** | Lancer frodo (62) — 5 cohortes × 5 dimensions |
 | "audit omniscient" / "état des lieux" / "audit 10 axes" / "sargeras" | **Audit Omniscient** | Lancer sargeras (45) — audit stratégique 10 axes |
 | "audit visuel" / "DA review" / "audit graphique" / "agathe" | **Audit Design** | Lancer agathe (60) — DA review + design system |
-| "audit ui" / "migration shadcn" / "convertir en shadcn" | **Audit UI** | Lancer frontend-qa (15-frontend/02) — audit UI + cohérence shadcn |
+| "audit ui" / "migration shadcn" / "convertir en shadcn" | **Audit UI** | Lancer khadgar (15-frontend/02) — audit UI + cohérence shadcn |
 | "reverse design system" / "agamotto" / "design depuis figma" | **Reverse Design** | Lancer agamotto — extraction design system depuis Figma/Pencil |
 | "design system" / "design language" / "stark" / "marque" | **Design System** | Lancer stark (58) — design system complet via Hue |
 | "stratégie produit" / "audit produit" / "product strategy" / "CPO" / "obiwan" / "discovery" / "test d'hypothèse" / "A/B test" / "cohorte rétention" | **Product Strategy** | Lancer obiwan (61) — Chief Product Officer, audit/advise/roadmap produit. Enrichi (opt-in) par les plugins `pm-product-discovery` (OST, assumption testing) + `pm-data-analytics` (A/B, cohortes) du marketplace `phuryn/pm-skills` — voir `.claude/rules/install-reference.md` |
@@ -925,7 +925,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `gogogo` | blackemperor (18) | Mode turbo express |
 | `simplify` | vision (05) mode=simplify | Simplifier le code |
 | `design` | brique (15-frontend/01) | Figma/HTML → shadcn/ui |
-| `qa` | frontend-qa (15-frontend/02) | QA frontend |
+| `qa` | khadgar (15-frontend/02) | QA frontend |
 | `costs` | picsou (56) | Estimation hébergement + audit + kill cloud waste |
 | `budget` | picsou (56) api-budget | Rapport tokens Claude estimés + coût mensuel |
 | `audit code` | vision (05) mode=audit | Audit qualité du code |
@@ -964,7 +964,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | `frontend` / `suite frontend` | blackemperor (18) mode=frontend | Orchestre suite frontend complète (brique/QA/visual) |
 | `context-audit` / `audit setup` | skill `/context-audit` | Health score contexte 0-100 |
 | `alex` / `musitech` | alex (59) | Audit Laravel music/IA/APIs musicales |
-| `audit ui` | frontend-qa (15-frontend/02) | Audit UI + cohérence shadcn |
+| `audit ui` | khadgar (15-frontend/02) | Audit UI + cohérence shadcn |
 | `banner` / `banner mode` | Bruce (25) | Force entrée en Banner Mode (résolution directe) |
 
 ### Modes spéciaux

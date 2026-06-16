@@ -385,7 +385,7 @@ var All = []Installable{
 		base: base{key: "ux-movement-design", flag: "--with-ux-movement-skill", label: "ux-movement-design", description: "ux-movement-design (rogertinch, MIT) — UX advisor sur le corpus UX Movement (319 articles, Anthony Hobday, 2020–2026) : diagnostic + pattern + tradeoff", removeGlobs: []string{"skills/ux-movement-design"}, category: "skills-opt",
 			pedagogy: Pedagogy{
 				Why:     "Conseiller UX adossé au corpus UX Movement (319 articles) : diagnostic, mécanisme, pattern, tradeoff.",
-				Unlocks: "Corpus UX pour agathe (60), stark (58), frontend-qa (02) et brique.",
+				Unlocks: "Corpus UX pour agathe (60), stark (58), khadgar (02) et brique.",
 				Without: "Les agents design conseillent sans corpus UX de référence structuré.",
 			}},
 		communitySubdir: "rogertinch/ux-movement-design",
@@ -485,7 +485,7 @@ var All = []Installable{
 		base: base{key: "ehmo-web-platform", flag: "--with-ehmo-web-skill", label: "web-platform-guidelines", description: "web-platform-guidelines (ehmo, MIT) — référentiel design web + WCAG 2.2 (70+ règles, 11 catégories) ; renommée de web-design-guidelines pour éviter la collision avec la skill vercel-labs", removeGlobs: []string{"skills/web-platform-guidelines"}, category: "skills-opt",
 			pedagogy: Pedagogy{
 				Why:     "Référentiel design web framework-agnostique (WCAG 2.2, MDN, web.dev) : a11y, responsive, sémantique, perf, dark mode.",
-				Unlocks: "Skill web-platform-guidelines pour agathe (60), stark (58), brique, frontend-qa (02).",
+				Unlocks: "Skill web-platform-guidelines pour agathe (60), stark (58), brique, khadgar (02).",
 				Without: "Pas de référentiel design web côté ehmo ; seule la review de code vercel-labs (/web-design-guidelines) reste disponible.",
 			}},
 		communitySubdir: "ehmo-web-platform/web-platform-guidelines",
@@ -509,7 +509,7 @@ var All = []Installable{
 		base: base{key: "shot-scraper", flag: "--with-shot-scraper", label: "shot-scraper", description: "captures web headless (screenshots, JS, accessibilité) — remplace mcp__chrome-devtools__* (required)", enabledByDefault: true, category: "tools",
 			pedagogy: Pedagogy{
 				Why:     "Captures web headless one-shot : screenshots, PDF, arbre d'accessibilité, authentification interactive.",
-				Unlocks: "Audit visuel et a11y pour visual-auditor (03), frontend-qa (02), seo-auditor (32).",
+				Unlocks: "Audit visuel et a11y pour visual-auditor (03), khadgar (02), seo-auditor (32).",
 				Without: "Pas de capture web : audit visuel et accessibilité sans preuve rendue.",
 			}},
 		dep:             "pip3",
@@ -521,7 +521,7 @@ var All = []Installable{
 		base: base{key: "mini-browser", flag: "--with-mini-browser", label: "mini-browser", description: "mb CLI navigateur Unix pour agents (runablehq, MIT) — observe/act loop, fill heuristique, recording, audit (required, primaire)", enabledByDefault: true, category: "tools",
 			pedagogy: Pedagogy{
 				Why:     "CLI navigateur Unix pour les interactions stateful : login, formulaires, parcours multi-étapes, recording.",
-				Unlocks: "Navigateur primaire de visual-auditor (03), frontend-qa (02), seo-auditor (32), brique.",
+				Unlocks: "Navigateur primaire de visual-auditor (03), khadgar (02), seo-auditor (32), brique.",
 				Without: "Aucun outil pour tester un parcours stateful : login et formulaires hors de portée des agents.",
 			}},
 		dep:             "npm",
@@ -533,7 +533,7 @@ var All = []Installable{
 		base: base{key: "obscura", flag: "--with-obscura", label: "obscura", description: "headless browser Rust — scraping JS, multi-URL parallèle, CDP (required, coexiste avec shot-scraper)", category: "tools",
 			pedagogy: Pedagogy{
 				Why:     "Navigateur headless en Rust, léger : scraping de pages JS-rendered, eval JS, multi-URL parallèle, serveur CDP.",
-				Unlocks: "Scraping de données rapide pour visual-auditor (03), frontend-qa (02), seo-auditor (32).",
+				Unlocks: "Scraping de données rapide pour visual-auditor (03), khadgar (02), seo-auditor (32).",
 				Without: "Le scraping multi-URL et JS-rendered passe par des outils plus lourds et plus lents.",
 			}},
 		dep:             "curl",

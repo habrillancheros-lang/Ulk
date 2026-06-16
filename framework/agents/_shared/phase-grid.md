@@ -62,7 +62,7 @@ phase: build, review           # Multi-phase (max 2-3, séparées par virgule)
 | **test-unit (12/unit)** | Configure + génère tests unitaires |
 | **test-e2e (12/e2e)** | Configure + exécute tests E2E |
 | **visual-auditor (15/03)** | Audit visuel via Chrome DevTools |
-| **frontend-qa (15/02)** | `phase: verify, review` — QA frontend 3 modes |
+| **khadgar (15/02)** | `phase: verify, review` — QA frontend 3 modes |
 
 ### review — Quality Gates & Audits
 

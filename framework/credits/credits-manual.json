@@ -61,7 +61,7 @@
         "framework/agents/_shared/checklists/security-checklist.md",
         "framework/agents/_shared/checklists/testing-patterns.md"
       ],
-      "context": "4 reference checklists imported verbatim (WCAG, Core Web Vitals, OWASP, AAA testing) — wired into 06-a11y-auditor, 07-perf-auditor, 45-sargeras, frontend-qa, and the test agents. The 20 skills, 3 personas, and 7 slash commands were NOT imported."
+      "context": "4 reference checklists imported verbatim (WCAG, Core Web Vitals, OWASP, AAA testing) — wired into 06-a11y-auditor, 07-perf-auditor, 45-sargeras, khadgar, and the test agents. The 20 skills, 3 personas, and 7 slash commands were NOT imported."
     }
   ],
   "inspirations": [
