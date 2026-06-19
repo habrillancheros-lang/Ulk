@@ -209,7 +209,8 @@
         "prioritize-assumptions",
         "ab-test-analysis",
         "cohort-analysis",
-        "avoid-ai-writing"
+        "avoid-ai-writing",
+        "fable-mode"
       ],
       "loads_mcps": [],
       "loads_files": [],

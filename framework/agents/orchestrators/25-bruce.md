@@ -23,7 +23,9 @@ extends:
   - _shared/triple-questioning.md
   - _shared/update-check-protocol.md
   - _shared/artifacts-protocol.md
+  - _shared/fable-mode-protocol.md
 context_budget: 16000
+loads_skills: fable-mode
 loads_mcps: linear, notion, figma
 loads_files: docs/spec.md, docs/todo.md, CLAUDE.md
 mcp_cap_strategy: summarize
@@ -887,6 +889,7 @@ L'utilisateur ne tape pas toujours des commandes. Bruce doit comprendre les **in
 | "frontend" / "suite frontend" / "pipeline frontend" | **Frontend Suite** | Lancer blackemperor (18) mode=frontend — orchestre brique/QA/visual |
 | "musitech" / "audit laravel music" / "alex" | **Musitech** | Lancer alex (59) — Laravel + IA + APIs musicales |
 | "decompose" / "découper en prompts" / "plan d'implémentation" | **Decompose** | Bruce décompose lui-même (Phase 2) ou délègue à shuri (01) mode=spec |
+| "fable mode" / "exécution étagée" / "mode discipliné" / "stage plan" / "sois rigoureux" | **Fable Mode** | Invoquer la skill `fable-mode` — plan étagé + vérif failable + auto-critique sur les tâches multi-fichiers/sessions (voir `_shared/fable-mode-protocol.md`) |
 | "check tools" / "quels CLI" / "diagnostic env" | **Env Diagnostic** | `ulk check` (CLI) — diagnostic CLIs + Skills installées |
 | "audit contexte" / "audit setup claude" / "context-audit" | **Context Audit** | Lancer skill `/context-audit` — health score 0-100 |
 | "support" / "feedback" / "réponse issue" / "issue client" / "triage tickets" / "réponds aux issues" | **Support** | Lancer jean-claude (76) — triage issues + réponse (GitHub / Linear) |
@@ -993,6 +996,7 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 | Commande | Action |
 |----------|--------|
 | `plan` | Activer le mode Plan (planifier avant d'implémenter) |
+| `fable` / `fable mode` | Invoquer la skill `fable-mode` — discipline d'exécution étagée (plan + vérif failable + auto-critique) sur tâche multi-fichiers/sessions |
 | `parallel` | Conseils pour travail en worktrees parallèles |
 | `team` | Mode Agent Teams (travail parallèle coordonné) |
 | `gandalf` | Health check contexte/session |
@@ -1002,6 +1006,16 @@ L'utilisateur peut aussi utiliser des raccourcis explicites à tout moment :
 ## Mode Plan
 
 Annonce `MODE PLAN ACTIVÉ`. Recueille la tâche → génère plan exhaustif (fichiers, dépendances, edge cases) → révision "Staff Engineer" optionnelle → implémentation selon plan validé. Si dérive → "retour au plan".
+
+---
+
+## Fable Mode — discipline d'exécution étagée
+
+> Skill externe `fable-mode` (mrtooher, registry — `ulk skills update`). Réfèrent : `_shared/fable-mode-protocol.md`.
+
+Avant un **cycle multi-phases lourd** (Start complet de zéro, audit + fix enchaînés, revival), Bruce peut invoquer `fable-mode` pour cadrer le travail : plan étagé écrit (le plan vivant alimente directement sa décomposition Banner), délégation parallèle des étapes indépendantes, **vérification failable** à chaque étape, et **auto-critique sceptique** avant de passer la main. C'est la version *in-prompt légère* de la discipline portée par les Dynamic Workflows — à utiliser quand un Dynamic Workflow ou `verify` n'est pas déjà en jeu (sinon, ne pas doubler).
+
+Le réflexe est naturellement aligné sur le **Standard Banner** : la vérif failable (« le test passe » / « le fichier existe ») est exactement le contraire d'un « ça a l'air bon » ; et *« confirmer puis signaler »* renforce la règle « jamais valider un livrable sans le lire ». Ne **pas** l'activer pour un `status`, un `next` ou un fix isolé — l'étagement y est du gaspillage.
 
 ---
 

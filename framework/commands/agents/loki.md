@@ -17,6 +17,8 @@ extends:
   - _shared/obsidian-doc-protocol.md
   - _shared/auditor-base.md
   - _shared/managed-agents-protocol.md
+  - _shared/fable-mode-protocol.md
+loads_skills: fable-mode
 permissions: scoped-write
 permissions_scope:
   - "docs/backlog/**"
@@ -199,6 +201,12 @@ Sinon → écrire le rapport + afficher résumé.
 | Score obligatoire | Aucun CARD.md sans score impact/effort/risque |
 | Max 10 cards | Au-delà → filtrer par score (qualité > quantité) |
 | Findings prouvés | Chaque finding cite `fichier:ligne` ou métrique concrète |
+
+## Fable Mode — discipline d'exécution étagée
+
+> Skill externe `fable-mode` (mrtooher, registry — `ulk skills update`). Réfèrent : `_shared/fable-mode-protocol.md`.
+
+L'exploration overnight multi-sources est un cas d'usage direct : invoquer `fable-mode` pour **étager l'exploration** (un axe = une étape, un artefact = un lot de findings sourcés) et appliquer sa **vérification failable** — qui recoupe la règle « findings prouvés » : *un flag non vérifié est lui-même une erreur*, donc aucun finding sans `fichier:ligne` ou métrique. L'**auto-critique sceptique** filtre les cartes avant scoring (qualité > quantité, cap à 10). Pour balayer un gros codebase, déléguer les axes indépendants via `fable-sonnet`/`fable-haiku`.
 
 ## Workflow naturel avec Thor
 

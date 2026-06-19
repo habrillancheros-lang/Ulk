@@ -17,7 +17,9 @@ extends:
   - _shared/obsidian-doc-protocol.md
   - _shared/context-manifest-protocol.md
   - _shared/caveman-protocol.md
+  - _shared/fable-mode-protocol.md
 context_budget: 20000
+loads_skills: fable-mode
 loads_files: docs/07-spec/spec.md, docs/todo.md, CLAUDE.md
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
@@ -626,6 +628,14 @@ Après que tous les teammates aient terminé :
 - Les teammates finissent leur requête en cours avant shutdown (peut être lent)
 - Une seule équipe par session — cleanup avant d'en créer une nouvelle
 - Les teammates ne peuvent pas spawner d'autres teammates (pas d'imbrication)
+
+---
+
+## Fable Mode — discipline d'exécution étagée
+
+> Skill externe `fable-mode` (mrtooher, registry — `ulk skills update`). Réfèrent : `_shared/fable-mode-protocol.md`.
+
+Sur **tout mode multi-agents** (audit / legacy / release / ship), invoquer `fable-mode` pour cadrer le run : étager les phases en un plan écrit vivant, déléguer en parallèle les sous-travaux indépendants (les audits le sont par nature), et **vérifier chaque retour avec un check failable** avant consolidation (« le rapport existe et couvre ses N axes », pas « ça a l'air complet »). Auto-critique sceptique du rapport consolidé avant livraison. Pour les phases volumineuses, `fable-sonnet`/`fable-haiku` portent le pinning de modèle côté skill. Ne pas doubler avec un Dynamic Workflow déjà en cours.
 
 ---
 
