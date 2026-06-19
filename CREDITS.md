@@ -87,7 +87,7 @@ Authored by ulk and shipped in the toolkit (listed for completeness).
 - **session-defaults** — session-defaults
 - **symbols** — symbols
 
-## External skills — registry (21)
+## External skills — registry (22)
 
 Fetched on demand via `ulk skills update`, declared in
 `framework/skills-sources.json`.
@@ -126,6 +126,8 @@ Fetched on demand via `ulk skills update`, declared in
   - hallmark
 - [resend/resend-skills](https://github.com/resend/resend-skills) — MIT · registry
   - agent-email-inbox, email-best-practices, react-email, resend, resend-cli
+- [shadcn/improve](https://github.com/shadcn/improve) — MIT · registry
+  - improve
 - [shadcn/ui](https://github.com/shadcn/ui) — MIT · registry
   - shadcn
 - [sickn33/antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills) — MIT · registry

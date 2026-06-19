@@ -570,6 +570,15 @@
       ]
     },
     {
+      "repo": "shadcn/improve",
+      "url": "https://github.com/shadcn/improve",
+      "license": "MIT",
+      "type": "registry",
+      "skills": [
+        "improve"
+      ]
+    },
+    {
       "repo": "shadcn/ui",
       "url": "https://github.com/shadcn/ui",
       "license": "MIT",
