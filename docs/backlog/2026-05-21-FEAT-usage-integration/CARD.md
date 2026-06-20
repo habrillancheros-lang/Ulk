@@ -1,11 +1,11 @@
 ---
 title: Intégration du /usage natif de Claude Code dans ulk
 type: feature
-status: blocked
+status: cancelled
 assigned: Mathieu Drouet
 created: 2026-05-21
-edited: 2026-05-21
-blocked_by: Claude Code release (Boris Cherny annonce 2026-05-21 — CLI d'abord, Desktop ensuite)
+edited: 2026-06-20
+cancelled_reason: Annulée manuellement 2026-06-20 — /usage natif non sorti en GA, carte reste indéfiniment bloquée
 description: Consommer le breakdown /usage (Skills · Subagents · MCPs · Plugins) depuis Gandalf (34), Killbill (56), Context Audit (55) et snapshot dans 2b3 (08).
 ---
 
