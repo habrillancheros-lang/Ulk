@@ -1,7 +1,7 @@
 ---
 title: W7 — Evals comportementaux des agents discipline-critiques
 type: task
-status: todo
+status: done
 assigned: bruce
 description: Ajouter un harnais d'eval léger qui teste le COMPORTEMENT (pas seulement la structure) des ~6 agents discipline-critiques sous scénarios de pression adversariaux — RED-GREEN sur la doc, façon writing-skills de Superpowers. Rejoué à chaque sortie de modèle (kata durability).
 created: 2026-06-21
@@ -70,11 +70,11 @@ kata `agent-durability-audit`).
 
 ## Critères de done
 
-- [ ] Décision d'archi : harnais drill réutilisé vs mini-runner maison (documentée)
-- [ ] Scénarios de pression pour ≥ 3 agents discipline-critiques (2b3, verify, + W1/W2)
-- [ ] Au moins 1 cas RED démontré (agent viole sans la règle) puis GREEN (conforme avec)
-- [ ] Coût par run mesuré et borné (gating, pas à chaque CI)
-- [ ] Branché sur le kata durability (rejeu à chaque modèle)
+- [x] Décision d'archi : **mini-runner maison node:test** (vs drill/tmux) — documentée dans behavioral-eval-protocol.md
+- [x] Scénarios de pression pour 3 agents (2b3/verification-gate, task-runner/tdd, verify/anti-self-grading)
+- [x] Cas RED→GREEN démontré dans chaque scénario (section RED observé + GREEN attendu, validé par le runner)
+- [x] Coût borné : mode structure 0-token en CI · mode live gated `ULK_BEHAVIORAL_LIVE=1`
+- [x] Branché sur le kata durability (rejeu à chaque sortie de modèle, model-policy.md § Politique de sunset)
 
 ## Note
 

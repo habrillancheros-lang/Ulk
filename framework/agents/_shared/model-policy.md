@@ -220,6 +220,13 @@ Règle : **tout agent `compensatory` DOIT déclarer une `sunset_when`** (sinon l
 
 Le kata `2026-06-05-kata-agent-durability-audit` vérifie les conditions à chaque sortie de modèle + trimestriellement.
 
+> **Evals comportementaux (rejeu à chaque sortie de modèle)** : à chaque génération
+> majeure, rejouer aussi les evals comportementaux des agents discipline-critiques en mode
+> live (`ULK_BEHAVIORAL_LIVE=1 node --test framework/tests/agents-behavioral/`, cf.
+> `_shared/behavioral-eval-protocol.md`). Un nouveau modèle peut invalider une dette
+> compensatoire **ou** changer la façon dont un agent réagit sous pression — les deux se
+> vérifient au même moment.
+
 **Derniers runs :** run #1 `2026-06-05` (baseline, Sonnet 3.x) · run #2 `2026-06-09` (Claude 4.x — Sonnet 4.6 + Opus 4.8 · aucun SUNSET-NOW · 2 SUNSET-CANDIDATE inchangés).
 
 ```

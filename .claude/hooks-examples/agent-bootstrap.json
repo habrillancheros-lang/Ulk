@@ -1,0 +1,20 @@
+{
+  "_comment": "ulk agent-bootstrap hook — copy the 'hooks' block into your ~/.claude/settings.json. At each SessionStart, injects a BOUNDED pivot-agent mini-card + the 'check for a relevant agent before responding' rule + a short Red Flags table. Pure bash, 0 Claude tokens. OPT-IN by design (the most invasive forcing-function — kept strictly opt-in to respect the context budget). Imported from obra/superpowers using-superpowers auto-injection (MIT), adapted to ulk's manual-invocation philosophy. See agents/_shared/behavioral-eval-protocol.md and SUPERPOWERS-W8.",
+  "_install": "Run ./install.sh --with-agent-bootstrap to copy the script into ~/.claude/hooks/. The hooks block is NOT auto-merged into settings.json — by design (it alters the cache prefix of every session). Merge manually when you accept that tradeoff.",
+  "_caution": "This hook adds ~12 lines to every session's context. Respect context-hygiene Rule 5 (lock the prefix): enabling/disabling it mid-project invalidates the cache prefix. Measure the overhead before promoting it beyond opt-in.",
+
+  "hooks": {
+    "SessionStart": [
+      {
+        "_comment": "Agent bootstrap — bounded pivot mini-card + verification rule + Red Flags. Non-blocking. Never invokes Claude. No-op outside a git repo.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/agent-bootstrap.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

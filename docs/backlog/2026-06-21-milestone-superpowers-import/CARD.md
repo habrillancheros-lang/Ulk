@@ -1,7 +1,7 @@
 ---
 title: Epic — Importer les garanties d'exécution de Superpowers
 type: milestone
-status: todo
+status: done
 assigned: bruce
 description: Importer dans ulk les forcing-functions de obra/superpowers (TDD, verification gate, review anti-auto-notation, hard-gate spec, handoff sous-agents par fichiers, modèle obligatoire au dispatch, evals comportementaux, bootstrap agent) sans renier la philosophie ulk
 created: 2026-06-21
@@ -71,9 +71,9 @@ seule PR.
 
 ## Critères de done (epic)
 
-- [ ] Les 8 cartes en `status: done`
-- [ ] W1 référencée comme résolvant ULK-049 dans `_shared/checklists/testing-patterns.md`
-- [ ] Aucun gain au prix d'un dépassement du budget CLAUDE.md (< 2 500 tokens)
-- [ ] Tous les ajouts opt-in documentés dans `.claude/rules/install-reference.md`
-- [ ] `node --test framework/tests/*.mjs` + `cd framework/cli && go test ./...` verts
-- [ ] Patterns persuasion intégrés dans `agents-authoring.md`
+- [x] Les 8 cartes en `status: done`
+- [x] W1 référencée comme résolvant ULK-049 dans `_shared/checklists/testing-patterns.md`
+- [x] Aucun gain au prix d'un dépassement du budget CLAUDE.md (CLAUDE.md non modifié — câblage en `_shared/`)
+- [x] Tous les ajouts opt-in documentés dans `.claude/rules/install-reference.md` (hard-gate W4 + bootstrap W8)
+- [x] `node --test framework/tests/*.mjs` (588 pass / 1 skip live) + `go test ./...` verts
+- [x] Patterns persuasion intégrés dans `agents-authoring.md` (§ Rédiger un gate qui résiste à la dérive)

@@ -55,6 +55,7 @@ type installFlags struct {
 	withUpdateCheck        bool
 	withoutUpdateCheck     bool
 	withHandoff            bool
+	withAgentBootstrap     bool
 	withAutoSkillReview    bool
 	withKami               bool
 	withCodeGraph          bool
@@ -147,6 +148,7 @@ func init() {
 	f.Bool("with-update-check", false, "Install daily update-check hook (default on; flag kept for compat)")
 	f.Bool("without-update-check", false, "Skip the daily update-check hook (Bruce Phase 0.6)")
 	f.Bool("with-handoff-hook", false, "Install /ulk:handoff skill + Stop/SessionStart hooks (session continuity snapshot — 0 tokens)")
+	f.Bool("with-agent-bootstrap", false, "Install opt-in SessionStart agent-discovery forcing-function (bounded pivot mini-card + Red Flags — 0 tokens)")
 	f.Bool("with-kami-skill", false, "Install kami documents skill (npx skills add tw93/kami)")
 	f.Bool("with-code-graph", false, "Print Code Review Graph install instructions (Python 3.10+ required)")
 	f.Bool("with-session-defaults", false, "Install /session-defaults skill (writes CLAUDE_CODE_DISABLE_1M_CONTEXT + CLAUDE_AUTOCOMPACT_PCT_OVERRIDE to settings.json)")
@@ -427,6 +429,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-update-check", &flags.withUpdateCheck)
 	boolFlag("without-update-check", &flags.withoutUpdateCheck)
 	boolFlag("with-handoff-hook", &flags.withHandoff)
+	boolFlag("with-agent-bootstrap", &flags.withAgentBootstrap)
 	boolFlag("with-auto-skill-review", &flags.withAutoSkillReview)
 	boolFlag("with-kami-skill", &flags.withKami)
 	boolFlag("with-code-graph", &flags.withCodeGraph)
@@ -512,6 +515,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("statusline", flags.withStatusline)
 	set("faru", flags.withFaru)
 	set("handoff-hook", flags.withHandoff)
+	set("agent-bootstrap", flags.withAgentBootstrap)
 	set("auto-skill-review", flags.withAutoSkillReview)
 	set("kami", flags.withKami)
 	set("code-graph", flags.withCodeGraph)

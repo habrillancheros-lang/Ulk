@@ -210,6 +210,16 @@ var All = []Installable{
 		scriptSrc: "handoff.sh",
 		configSrc: "handoff.json",
 	},
+	&HookModule{
+		base: base{key: "agent-bootstrap", flag: "--with-agent-bootstrap", label: "agent-bootstrap", description: "forcing-function SessionStart (opt-in) : mini-carte pivots + règle 'vérifie un agent pertinent avant de répondre' + Red Flags, 0 tokens Claude", category: "hooks",
+			pedagogy: Pedagogy{
+				Why:     "Pousse à vérifier l'agent pertinent avant de répondre (ulk est sinon 100 % invocation manuelle).",
+				Unlocks: "Mini-carte BORNÉE des pivots + Red Flags au démarrage. Pur shell, 0 token.",
+				Without: "L'agent pertinent n'est utilisé que si l'utilisateur tape son nom — le bon outil est souvent oublié.",
+			}},
+		scriptSrc: "agent-bootstrap.sh",
+		configSrc: "agent-bootstrap.json",
+	},
 	&NoopModule{
 		base: base{key: "auto-skill-review", flag: "--with-auto-skill-review", label: "auto-skill-review", description: "génération auto de skills depuis docs/_memory/ (mode review — patterns → ~/.claude/skills/_pending/)", category: "hooks",
 			pedagogy: Pedagogy{
@@ -500,7 +510,7 @@ var All = []Installable{
 				Unlocks: "Remplace WebFetch pour tout agent qui lit, cite ou indexe une page web.",
 				Without: "La lecture web passe par WebFetch, de qualité moindre et plus coûteux en tokens.",
 			}},
-		dep:     "npm",
+		dep: "npm",
 		// Install via npm (intégrité du registre) plutôt que `curl … | bash` sans checksum (CWE-494).
 		runCmd:  []string{"sh", "-c", "if command -v curl.md >/dev/null 2>&1; then echo \"curl.md déjà présent : $(curl.md --version 2>/dev/null || echo installed)\"; exit 0; fi; npm install -g curl.md"},
 		message: "npm requis (installé avec Node). Alternative : bun add -g curl.md. Service gratuit sans API key — voir _shared/curl-md-protocol.md.",

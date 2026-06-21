@@ -112,7 +112,7 @@ func registeredCmd() *cobra.Command {
 	// Mirror the subset we care about — same flag names as install.go init().
 	for _, name := range []string{
 		"with-vps", "with-teams", "with-figma-mcp", "with-addy-skills", "with-a11y-skills",
-		"with-obsidian-skills", "with-nothing-design", "with-memory-loop", "with-xavier-hook", "with-handoff-hook", "with-auto-skill-review",
+		"with-obsidian-skills", "with-nothing-design", "with-memory-loop", "with-xavier-hook", "with-handoff-hook", "with-agent-bootstrap", "with-auto-skill-review",
 		"with-cli-telemetry", "with-cwb-app-icon", "with-managed-agents", "with-hue-skill",
 		"with-caveman-skill", "with-caveman-output-skill", "with-tech-debt-skill", "with-engineering-rules", "with-caveman-shrink",
 		"with-logo-generator-skill", "with-web-design-skill",

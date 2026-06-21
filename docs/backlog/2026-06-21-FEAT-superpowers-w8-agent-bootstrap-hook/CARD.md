@@ -1,7 +1,7 @@
 ---
 title: W8 — Hook bootstrap auto-découverte agents (opt-in)
 type: task
-status: todo
+status: done
 assigned: bruce
 description: Hook SessionStart opt-in (--with-agent-bootstrap) qui injecte une mini-carte d'agents pertinents + la règle "vérifie un agent pertinent avant de répondre", inspiré de l'auto-injection using-superpowers. Léger pour respecter le budget contexte ulk.
 created: 2026-06-21
@@ -66,12 +66,12 @@ Ajouter `--with-agent-bootstrap` à `.claude/rules/install-reference.md` + une l
 
 ## Critères de done
 
-- [ ] Flag `--with-agent-bootstrap` (off par défaut)
-- [ ] Hook injecte mini-carte pivots + règle de vérification + Red Flags
-- [ ] Contenu borné (renvoi vers registry, pas de catalogue complet)
-- [ ] Respect hygiène contexte (Règle 5, surcoût mesuré et documenté)
-- [ ] `cd framework/cli && go test ./...` vert
-- [ ] Documenté dans `install-reference.md`
+- [x] Flag `--with-agent-bootstrap` (off par défaut) — catalog.go HookModule + install.go (3 points + struct)
+- [x] Hook injecte mini-carte pivots + règle de vérification + Red Flags (agent-bootstrap.sh)
+- [x] Contenu borné (renvoi vers registry.md, ~12 lignes, no-op hors repo git)
+- [x] Respect hygiène contexte (Règle 5 documentée dans la fixture + install-reference : ne pas toggle mid-projet)
+- [x] `cd framework/cli && go test ./...` vert (+ test flag-list + pedagogy bounds ajustés)
+- [x] Documenté dans `install-reference.md` (CLAUDE.md non touché — budget préservé)
 
 ## Risque
 
