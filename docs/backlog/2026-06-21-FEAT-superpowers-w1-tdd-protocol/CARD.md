@@ -1,7 +1,7 @@
 ---
 title: W1 — Protocole TDD (RED-GREEN-REFACTOR)
 type: task
-status: todo
+status: done
 assigned: task-runner
 description: Créer _shared/tdd-protocol.md (loi de fer test-first inspirée de Superpowers) et le câbler dans task-runner + prompts sous-agents implémenteurs, avec preuve RED/GREEN obligatoire dans le rapport — résout ULK-049
 created: 2026-06-21
@@ -71,13 +71,13 @@ Remplacer la note ULK-049 par un renvoi vers `_shared/tdd-protocol.md` (résolu)
 
 ## Critères de done
 
-- [ ] `_shared/tdd-protocol.md` créé (loi de fer + cycle + exceptions + Red Flags + evidence)
-- [ ] task-runner (04) `extends:` le protocole et exige l'evidence RED/GREEN
-- [ ] Prompt sous-agent implémenteur exige la section TDD Evidence
-- [ ] `testing-patterns.md` ne référence plus ULK-049 comme ouvert
-- [ ] `node framework/cheatheet/generate-registry.cjs` régénéré sans erreur
-- [ ] Golden test de task-runner mis à jour si une section requise change
-- [ ] Patterns persuasion (Authority/Commitment) appliqués au phrasé
+- [x] `_shared/tdd-protocol.md` créé (loi de fer + cycle + exceptions + Red Flags + evidence)
+- [x] task-runner (04) `extends:` le protocole et exige l'evidence RED/GREEN (Phase 2.2)
+- [x] Prompt sous-agent implémenteur exige la section TDD Evidence (Phase 2.0)
+- [x] `testing-patterns.md` ne référence plus ULK-049 comme ouvert (renvoi vers tdd-protocol)
+- [x] `node framework/cheatheet/generate-registry.cjs` régénéré sans erreur
+- [x] Golden test de task-runner mis à jour (pattern `tdd-protocol` requis)
+- [x] Patterns persuasion (Authority/Commitment/Red-Flags) appliqués + documentés dans agents-authoring.md
 
 ## Suite
 

@@ -16,6 +16,7 @@ extends:
   - _shared/memory-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/faru-protocol.md
+  - _shared/tdd-protocol.md
   - _shared/context-manifest-protocol.md
   - _shared/caveman-protocol.md
 context_budget: 10000
@@ -197,6 +198,13 @@ Selon la complexité de la tâche :
 /feature-dev [titre et description de la tâche]
 ```
 
+> **TDD Evidence requise au dispatch** (cf. `_shared/tdd-protocol.md`) : tout prompt
+> de sous-agent implémenteur doit exiger, dans le rapport retourné, la section
+> **TDD Evidence** — commande RED + sa sortie d'échec, puis commande GREEN + sa sortie
+> de succès. Un rapport de sous-agent sans cette preuve est une allégation non vérifiée
+> (cf. `_shared/verify-protocol.md` § *Ne pas faire confiance au rapport*) : relire le
+> diff et les tests soi-même avant d'accepter.
+
 Le plugin `/feature-dev` orchestre automatiquement :
 1. Discovery (comprendre ce qui doit être fait)
 2. Codebase Exploration (2-3 agents code-explorer en parallèle)
@@ -258,16 +266,27 @@ Avant de coder, marque la tâche comme "en cours" :
 
 ### 2.2 - Exécution
 
+> **TDD obligatoire** (voir `_shared/tdd-protocol.md`, classe *Rigid*) : pour toute
+> **feature ou bugfix**, suivre le cycle RED-GREEN-REFACTOR — écrire d'abord le test
+> qui échoue, puis le code minimal qui le fait passer. Code écrit avant son test →
+> supprimé. Exceptions nommées explicitement (prototype, codegen, config pure, glue
+> triviale). En cas de doute → `AskUserQuestion`.
+
 Pour chaque étape du plan (Phase 2.0.5) :
 
-1. **Implémenter** l'étape
-2. **Vérifier** le critère `verify:` défini — boucler jusqu'à satisfaction (ne pas passer à l'étape suivante si le `verify:` échoue)
-3. **Cocher** la sous-tâche correspondante
+1. 🔴 **RED** — écrire le test du comportement voulu, le lancer, vérifier qu'il échoue pour la bonne raison
+2. 🟢 **GREEN** — écrire le minimum de code de production qui fait passer le test
+3. 🔵 **REFACTOR** — nettoyer sans changer le comportement ; tests restent verts
+4. **Vérifier** le critère `verify:` défini — boucler jusqu'à satisfaction (ne pas passer à l'étape suivante si le `verify:` échoue)
+5. **Cocher** la sous-tâche correspondante, avec la **TDD Evidence** (commande RED + sortie d'échec, commande GREEN + sortie de succès)
 
 ```markdown
-- [x] Sous-tâche 1 ✓ [heure] — verify: tests passent ✓
+- [x] Sous-tâche 1 ✓ [heure] — TDD: 🔴 billing.test.ts fail → 🟢 1 passed
 - [ ] Sous-tâche 2
 ```
+
+> Pour les étapes exemptées de TDD (cf. exceptions du protocole), l'annoter :
+> `- [x] Sous-tâche 2 ✓ — TDD exempté (config pure)`.
 
 **Règle chirurgicale** (voir `_shared/base-rules.md` § *Changements chirurgicaux*) : ne modifier que les fichiers directement concernés par l'étape courante. Si du code adjacent semble améliorable → noter dans le rapport final, ne pas toucher.
 

@@ -21,6 +21,7 @@ required_patterns:
   - "P1"
   - "/feature-dev"
   - "/batch"
+  - "tdd-protocol"
 
 forbidden_patterns:
   - "TODO:"

@@ -9,7 +9,7 @@ Modifications: none. Future ulk additions will be annotated inline with [ulk].
 
 # Testing Patterns Reference
 
-Quick reference for common testing patterns across the stack. Use alongside ulk agents `12-test/unit.md`, `12-test/e2e.md`, and `04-task-runner.md`. *(Upstream note: "use alongside the `test-driven-development` skill" — Addy's original skill name; ulk does not yet have a dedicated TDD agent, see ULK-049+ backlog.)*
+Quick reference for common testing patterns across the stack. Use alongside ulk agents `12-test/unit.md`, `12-test/e2e.md`, and `04-task-runner.md`. *(Upstream note: "use alongside the `test-driven-development` skill" — Addy's original skill name.)* [ulk] The test-first discipline lives in **`_shared/tdd-protocol.md`** (RED-GREEN-REFACTOR, classe Rigid) — câblée dans task-runner (04). Résout ULK-049.
 
 ## Table of Contents
 

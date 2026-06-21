@@ -105,6 +105,38 @@ Règle de tendance : en cas d'incertitude sur la sévérité, **préférer SUGGE
 
 ---
 
+## Verification Gate — aucun claim sans preuve fraîche
+
+> Importé de `verification-before-completion` (obra/superpowers, MIT). Principe : *« déclarer un travail terminé sans l'avoir vérifié est un mensonge »*. Coût ~0 token, gros effet sur la fiabilité.
+
+**Loi** : `AUCUN CLAIM DE COMPLÉTION SANS PREUVE DE VÉRIFICATION FRAÎCHE`.
+
+Avant **tout** énoncé de succès, de complétion ou de « ça marche » — qu'il soit explicite (« ✅ terminé »), paraphrasé, ou simplement **impliqué** par le passage à l'étape suivante — l'agent applique cette **gate function** :
+
+| # | Étape | Détail |
+|---|-------|--------|
+| 1 | **IDENTIFY** | Quelle commande prouve le claim ? (test, build, lint, run, diff) |
+| 2 | **RUN** | L'exécuter **maintenant**, en entier, dans CE message — pas un souvenir d'un run précédent |
+| 3 | **READ** | Lire la sortie complète : exit code + nombre d'échecs + warnings |
+| 4 | **VERIFY** | La sortie confirme-t-elle réellement le claim ? (0 fail ≠ « tests verts » si 0 test a tourné) |
+| 5 | **CLAIM** | *Seulement alors* énoncer le résultat — **avec** la preuve (extrait de sortie) |
+
+**Portée** — la gate s'applique avant : commit · PR · marquage d'une carte `done` · délégation à un sous-agent · passage à la tâche suivante. Elle couvre les phrases exactes **et** les implications de succès.
+
+### Red Flags — mots interdits sans preuve attachée
+
+| Signal | Pourquoi c'est un mensonge potentiel |
+|--------|--------------------------------------|
+| « should work », « devrait marcher » | Spéculation présentée comme fait |
+| « probably », « sans doute », « normalement » | Incertitude maquillée en certitude |
+| « Done! », « C'est bon ! », « Voilà ! » sans sortie | Claim de complétion sans evidence |
+| « les tests passent » sans le run dans ce message | Mémoire d'un état périmé (le code a changé depuis) |
+| Faire confiance au rapport d'un sous-agent sans lire le diff | Le rapport est une **allégation**, pas une preuve (cf. `verify-protocol.md`) |
+
+> **Engagement** : un agent qui s'apprête à écrire un de ces mots **s'arrête**, exécute la gate function, et ne reprend qu'avec la preuve en main. La confiance de l'utilisateur repose sur cette discipline — elle ne se négocie pas sous la pression du « ça a l'air bon ».
+
+---
+
 ## Hygiène de contexte (obligatoire)
 
 > Détails complets : `agents/_shared/context-hygiene-protocol.md`

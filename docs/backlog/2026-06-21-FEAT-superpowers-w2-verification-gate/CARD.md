@@ -1,7 +1,7 @@
 ---
 title: W2 — Verification gate anti-auto-mensonge
 type: task
-status: todo
+status: done
 assigned: task-runner
 description: Ajouter une "Verification Gate" dans base-rules.md (aucun claim de succès sans sortie de commande fraîche dans le même message), inspirée du skill verification-before-completion de Superpowers — 0 token, fiabilité immédiate
 created: 2026-06-21
@@ -57,11 +57,11 @@ référencent la règle (ils `extends:` déjà `base-rules.md` — vérifier que
 
 ## Critères de done
 
-- [ ] Section « Verification Gate » + gate function 5 étapes dans `base-rules.md`
-- [ ] Table de Red Flags (mots interdits sans preuve)
-- [ ] Portée explicite (paraphrases + implications, pas seulement phrases exactes)
-- [ ] 2b3 / robocop / task-runner / verify couverts (héritage confirmé)
-- [ ] Reste dans le budget (section concise, pas de duplication)
+- [x] Section « Verification Gate » + gate function 5 étapes dans `base-rules.md`
+- [x] Table de Red Flags (mots interdits sans preuve)
+- [x] Portée explicite (paraphrases + implications, pas seulement phrases exactes)
+- [x] 2b3 / robocop / task-runner / verify couverts (héritage `base-rules.md` confirmé)
+- [x] Reste dans le budget (section concise, pas de duplication)
 
 ## Note
 

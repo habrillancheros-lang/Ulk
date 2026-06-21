@@ -1,7 +1,7 @@
 ---
 title: W3 — Review « ne pas faire confiance au rapport »
 type: task
-status: todo
+status: done
 assigned: verify
 description: Inscrire dans verify-protocol.md + verify (65) + 2b3 la posture anti auto-notation de Superpowers — le rapport/plan/code sont des allégations non vérifiées, un rationale ne baisse jamais la sévérité d'un finding
 created: 2026-06-21
@@ -63,12 +63,12 @@ Phase 4.5/4.7 : le verdict de review ne fait pas confiance aux claims du code/du
 
 ## Critères de done
 
-- [ ] Sous-section « Ne pas faire confiance au rapport » dans `verify-protocol.md`
-- [ ] Règle : un rationale ne baisse jamais une sévérité
-- [ ] Cas *plan-mandated defect* → finding Important, humain tranche
-- [ ] Calibration Critical/Important/Minor clarifiée
-- [ ] verify (65) + 2b3 alignés
-- [ ] Louange-avant-issues documentée
+- [x] Sous-section « Ne pas faire confiance au rapport » dans `verify-protocol.md`
+- [x] Règle : un rationale ne baisse jamais une sévérité
+- [x] Cas *plan-mandated defect* → finding WARNING (Important), humain tranche
+- [x] Calibration Critical/Important/Minor clarifiée (mappée CRITICAL/WARNING/SUGGESTION)
+- [x] verify (65) hérite verify-protocol.md + 2b3 Phase 4.5 aligné
+- [x] Louange-avant-issues documentée
 
 ## Note
 

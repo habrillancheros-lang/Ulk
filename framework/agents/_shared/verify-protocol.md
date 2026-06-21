@@ -75,6 +75,42 @@ signaler sans bloquer un flux pour un doute.
 
 ---
 
+## Ne pas faire confiance au rapport
+
+> Importé de `requesting-code-review` + `task-reviewer-prompt` (obra/superpowers, MIT).
+> *« a stated rationale never downgrades a finding's severity »* ·
+> *« the plan's authorship does not grade its own work; the human decides »*.
+
+Le reviewer juge **le diff**, pas le récit qui l'accompagne. Le rapport de l'implémenteur,
+le rationale d'un plan, les commentaires de code et les messages de commit sont des
+**allégations non vérifiées** — ils orientent la lecture, ils ne la concluent pas.
+
+| Règle | Conséquence |
+|-------|-------------|
+| Un rationale énoncé **ne baisse jamais** la sévérité d'un finding | « laissé tel quel par YAGNI », « simple volontairement » ne neutralisent pas un défaut réel |
+| Un travail ne se note pas lui-même | Que le plan ou le code affirme sa propre conformité ne vaut pas vérification ; l'humain tranche |
+| Défaut **mandaté par le plan** | Si le brief exige explicitement ce que la grille traite comme défaut (test qui n'assert rien, duplication verbatim) → finding **WARNING** labellisé *plan-mandated* ; ne pas le supprimer, laisser l'humain arbitrer |
+| Louange avant issues | Reconnaître les points forts réels **avant** de lister les problèmes — une louange juste rend les critiques crédibles, elle ne les adoucit pas |
+
+**Red Flag de review** : se surprendre à écrire *« le rapport dit que c'est testé, donc OK »*
+→ stop, lire le diff et le test soi-même (cf. `base-rules.md` § *Verification Gate*).
+
+### Calibration des sévérités
+
+Reprend les définitions du `task-reviewer-prompt` de Superpowers, mappées sur la
+nomenclature ulk (CRITICAL / WARNING / SUGGESTION) :
+
+| Sévérité ulk | Équivalent Superpowers | Définition |
+|--------------|------------------------|------------|
+| 🔴 **CRITICAL** | Critical | Le code ne fait pas ce que la spec demande, casse un invariant, introduit une faille, ou un test ne teste rien. **Bloque l'archive.** |
+| 🟠 **WARNING** | Important | Divergence réelle spec ↔ code, couverture manquante, défaut *plan-mandated*. Devrait être corrigé ; archive autorisé avec mention. |
+| 🟡 **SUGGESTION** | Minor | Style, nommage, micro-duplication sans risque. Nice-to-fix. |
+
+La calibration **ne dépend pas** de ce que l'auteur dit de son code — seulement de
+l'écart observé entre le diff et l'intention spécifiée.
+
+---
+
 ## Pipeline canonique (6 étapes)
 
 ### 1. Sélection de la cible

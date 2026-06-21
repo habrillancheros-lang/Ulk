@@ -179,6 +179,7 @@ Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opu
 - `cli-tools-protocol.md` — priorité CLI > MCP (mentionne notesmd-cli, curl.md, defuddle, pandoc)
 - `curl-md-protocol.md` — **URL → Markdown** : `curl.md` premier réflexe (depuis 2026-05-07), remplace `WebFetch` et `defuddle parse <url>`
 - `obsidian-doc-protocol.md` — **format canonique** spec/todo/mémoire (Obsidian) + CLIs (notesmd-cli, curl.md, defuddle, pandoc)
+- `tdd-protocol.md` — **RED-GREEN-REFACTOR** (classe Rigid) : loi de fer test-first, TDD Evidence obligatoire, Red Flags. Hérité par task-runner (04). Résout ULK-049.
 
 ## Format todo.md (Obsidian Kanban plugin)
 
@@ -258,6 +259,30 @@ node --test framework/tests/agents-golden.test.mjs
 - `--since 90d` — fenêtre large (agents de niche potentiellement obsolètes)
 - `--json` — sortie JSON pour scripts ou reporting
 - `--usage` — overlay accountability.jsonl (attribution ratio affiché)
+
+## Rédiger un gate qui résiste à la dérive (persuasion)
+
+> Source : `persuasion-principles.md` (obra/superpowers, MIT), citant Meincke et al.
+> (2025, N=28 000) : les techniques de persuasion font passer la conformité d'un agent
+> de **33 % à 72 %**. Un gate (verification, TDD, hard-gate spec) n'est efficace que s'il
+> est *rédigé* pour tenir sous la pression du « ça irait plus vite sans ».
+
+Quand on écrit une règle bloquante ou une discipline non négociable (dans un protocole
+`_shared/`, une phase d'agent, un gate), appliquer ces trois leviers :
+
+| Levier | Technique de rédaction | Exemple (W1-W3) |
+|--------|------------------------|-----------------|
+| **Authority** | Énoncer la loi en majuscules + citer la source qui la fonde (étude, repo, incident chiffré) | `AUCUN CODE DE PRODUCTION SANS UN TEST QUI ÉCHOUE D'ABORD` + provenance Superpowers |
+| **Commitment** | Un bloc *Engagement* qui nomme l'action que l'agent s'engage à faire face au signal de dérive | « un agent qui se surprend à formuler une de ces phrases revient à RED » |
+| **Red-Flags** | Une table des rationalisations typiques *verbatim*, en face de leur réalité | « Juste cette fois, c'est trivial » → « trivial est exactement là où les régressions se cachent » |
+
+**Pourquoi verbatim** : nommer la rationalisation exacte que l'agent va se formuler
+(« je teste après ») la neutralise au moment où elle surgit. Une table de Red Flags
+générique (« ne soyez pas paresseux ») n'a aucun effet ; la phrase précise, si.
+
+**Ne pas confondre persuasion et agressivité** : ulk n'importe **pas** le CLAUDE.md
+anti-slop féroce de Superpowers (lié à leur exposition OSS, 94 % de rejet de PR). Le ton
+reste celui d'ulk — ferme sur la discipline, courtois sur la forme.
 
 ## Règle d'or — gouvernance du roster (epic consolidation-maturité v7)
 
