@@ -7,6 +7,7 @@ model: haiku
 durability: compensatory
 sunset_when: "Context windows ≥ 2M tokens + native context-budget management make proactive 50%/80% watchdogs unnecessary; model no longer drifts as context fills."
 effort: low
+context_budget: 2000
 phase: review
 invocation: /ulk:gandalf or "gandalf"
 extends:

@@ -1,7 +1,8 @@
 ---
 title: Architecture agents v2 — roster, catégories, durabilité
 type: architecture
-status: todo
+status: done
+completed: 2026-06-21
 assigned: bruce
 description: Refonte du roster agents — nouvelles catégories, re-audit durabilité post-modèle, adoption Context Manifest, numérotation révisée
 created: 2026-06-14
