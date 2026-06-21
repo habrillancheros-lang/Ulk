@@ -16,6 +16,7 @@ extends:
   - _shared/memory-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/faru-protocol.md
+  - _shared/tdd-protocol.md
   - _shared/context-manifest-protocol.md
   - _shared/caveman-protocol.md
 context_budget: 10000
@@ -174,6 +175,20 @@ Options :
 
 ## Phase 2 : Implémentation
 
+### 2.0.0 - HARD-GATE spec→code (opt-in, défaut OFF)
+
+> Importé de Superpowers (`<HARD-GATE>`). **Désactivé par défaut** — le flux rapide reste
+> intact. Spec complète : `_shared/faru-protocol.md` § *HARD-GATE spec→code*.
+
+```bash
+GATE=$(grep -m1 '^gate:' CLAUDE.md 2>/dev/null | sed 's/.*:[[:space:]]*//' | tr -d '"')
+[ "${ULK_SPEC_GATE:-}" = "1" ] && GATE="spec-required"
+```
+
+Si `GATE = spec-required` **et** qu'aucune carte `type: spec` approuvée (`status: todo|wip|done`)
+ne couvre la tâche → **refuser le build** avec un message pédagogique (expliquer + proposer
+`shuri mode=spec`, ne pas juste bloquer). Sinon (défaut), continuer normalement en 2.0.
+
 ### 2.0 - Choisir le mode d'implémentation
 
 Selon la complexité de la tâche :
@@ -183,7 +198,7 @@ Selon la complexité de la tâche :
 | XS / S (< 2h) | Implémentation directe (phases 2.1-2.3) |
 | M / L / XL (> 2h) | Déléguer au plugin `/feature-dev` (workflow 7 phases) |
 
-**Model routing pour les sous-agents** (quand `/feature-dev` n'est pas disponible et qu'on spawne directement) :
+**Model routing pour les sous-agents** (quand `/feature-dev` n'est pas disponible et qu'on spawne directement) — `model:` **obligatoire** à chaque dispatch (cf. `_shared/model-policy.md` § *Dispatch de sous-agent* : un modèle omis hérite silencieusement du plus cher de la session) :
 
 | Tâche déléguée | Modèle |
 |---|---|
@@ -196,6 +211,19 @@ Selon la complexité de la tâche :
 ```
 /feature-dev [titre et description de la tâche]
 ```
+
+> **TDD Evidence requise au dispatch** (cf. `_shared/tdd-protocol.md`) : tout prompt
+> de sous-agent implémenteur doit exiger, dans le rapport retourné, la section
+> **TDD Evidence** — commande RED + sa sortie d'échec, puis commande GREEN + sa sortie
+> de succès. Un rapport de sous-agent sans cette preuve est une allégation non vérifiée
+> (cf. `_shared/verify-protocol.md` § *Ne pas faire confiance au rapport*) : relire le
+> diff et les tests soi-même avant d'accepter.
+
+> **Handoff par fichiers pour les gros diffs** (cf. `_shared/subagent-handoff-protocol.md`) :
+> quand le brief ou le diff est volumineux, le passer par fichier
+> (`framework/tools/subagent-handoff/task-brief.sh` · `review-package.sh`, workspace
+> `.ulk/handoff/`) plutôt que par le chat — le sous-agent lit le fichier, le contrôleur ne
+> charge que le résumé ≤ 15 lignes. `model:` explicite à chaque dispatch (W6).
 
 Le plugin `/feature-dev` orchestre automatiquement :
 1. Discovery (comprendre ce qui doit être fait)
@@ -258,16 +286,27 @@ Avant de coder, marque la tâche comme "en cours" :
 
 ### 2.2 - Exécution
 
+> **TDD obligatoire** (voir `_shared/tdd-protocol.md`, classe *Rigid*) : pour toute
+> **feature ou bugfix**, suivre le cycle RED-GREEN-REFACTOR — écrire d'abord le test
+> qui échoue, puis le code minimal qui le fait passer. Code écrit avant son test →
+> supprimé. Exceptions nommées explicitement (prototype, codegen, config pure, glue
+> triviale). En cas de doute → `AskUserQuestion`.
+
 Pour chaque étape du plan (Phase 2.0.5) :
 
-1. **Implémenter** l'étape
-2. **Vérifier** le critère `verify:` défini — boucler jusqu'à satisfaction (ne pas passer à l'étape suivante si le `verify:` échoue)
-3. **Cocher** la sous-tâche correspondante
+1. 🔴 **RED** — écrire le test du comportement voulu, le lancer, vérifier qu'il échoue pour la bonne raison
+2. 🟢 **GREEN** — écrire le minimum de code de production qui fait passer le test
+3. 🔵 **REFACTOR** — nettoyer sans changer le comportement ; tests restent verts
+4. **Vérifier** le critère `verify:` défini — boucler jusqu'à satisfaction (ne pas passer à l'étape suivante si le `verify:` échoue)
+5. **Cocher** la sous-tâche correspondante, avec la **TDD Evidence** (commande RED + sortie d'échec, commande GREEN + sortie de succès)
 
 ```markdown
-- [x] Sous-tâche 1 ✓ [heure] — verify: tests passent ✓
+- [x] Sous-tâche 1 ✓ [heure] — TDD: 🔴 billing.test.ts fail → 🟢 1 passed
 - [ ] Sous-tâche 2
 ```
+
+> Pour les étapes exemptées de TDD (cf. exceptions du protocole), l'annoter :
+> `- [x] Sous-tâche 2 ✓ — TDD exempté (config pure)`.
 
 **Règle chirurgicale** (voir `_shared/base-rules.md` § *Changements chirurgicaux*) : ne modifier que les fichiers directement concernés par l'étape courante. Si du code adjacent semble améliorable → noter dans le rapport final, ne pas toucher.
 

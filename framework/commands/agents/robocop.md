@@ -7,6 +7,9 @@ model: opus
 durability: amplifier
 effort: xhigh
 caveman: true
+context_budget: 14000
+mcp_cap_strategy: summarize
+mcp_cap_threshold: 4000
 phase: review
 isolation: worktree
 invocation: /ulk:robocop or "robocop"

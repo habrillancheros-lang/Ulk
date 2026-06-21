@@ -314,6 +314,8 @@ Intégrer le verdict de Benjamin dans le rapport (section "3. Architecture > Not
 
 > **Signal optionnel** : lancer `ulk skills update` pour obtenir les candidats SPIKE/ADOPT récents et enrichir l'écosystème de la stack recommandée. Signaler tout candidat pertinent dans la section "Écosystème" du rapport Tony.
 
+> **GCP spécifique** : si le projet cible Google Cloud, activer les skills `google/skills` (Apache-2.0) au besoin — `google-cloud-basics` (IAM/VPC), `google-cloud-run` (serverless), `google-cloud-well-architected` (framework coût/fiabilité/sécurité). Auth via ADC : `gcloud auth application-default login`. Modèles Gemini via `ulk export --target vertex`. Bases de données via MCP Toolbox (googleapis/mcp-toolbox). Référence : `_shared/gcp-protocol.md`.
+
 ### Phase 4 : Timing & Blueprint
 
 #### 4.1 — Estimation de timing
