@@ -1,7 +1,8 @@
 ---
 title: Milestone — ulk v7
 type: milestone
-status: todo
+status: done
+completed: 2026-06-21
 assigned: bruce
 description: Trois chantiers structurants — Multi-LLM v2 (Gemini natif, locaux), intégration GCP/Vertex AI, refonte architecture agents v2
 created: 2026-06-14

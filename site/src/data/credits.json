@@ -1958,6 +1958,18 @@
   ],
   "timeline": [
     {
+      "version": "7.0.0",
+      "date": "2026-06-21",
+      "items": [
+        "ulk export --target vertex — génère VERTEX.md à la racine du projet : auth ADC (gcloud auth application-default login), mapping modèles (gemini-2.5-pro/flash/2.0-flash), guide Workload Identity pour CI/CD. Vertex AI est désormais un target de première classe aux côtés de Codex / Gemini CLI / Mistral Vibe.",
+        "google-cloud-skills × 20 (google/skills, Apache-2.0) au registry — cherry-pick par slug : google-cloud-basics · google-cloud-run · google-cloud-storage · google-cloud-armor · google-cloud-bigquery · google-cloud-firestore · google-cloud-sql · google-cloud-logging · google-agent-builder · google-cloud-well-architected + 10 autres. Install : ulk skills update ou npx skills add google/skills --skill <slug>.",
+        "_shared/gcp-protocol.md — protocole GCP ulk : MCP Toolbox for Databases (googleapis/mcp-toolbox, 6 sources : BigQuery/Firestore/AlloyDB/Cloud SQL/Spanner/Looker, ADC-only), Developer Knowledge MCP (anti-hallucination API Google sur Cloud/Firebase/Android/SecOps), cherry-pick skills, cohérence ADC.",
+        "tony (50) §3.4 : note Vertex/Cloud Run/skills GCP",
+        "gcloud CLI documenté dans install-reference.md comme opt-in (Vertex AI ADC uniquement).",
+        "install-reference.md — section google-cloud-skills × 20 dans les Skills externes (cherry-pick, ADC, protocole)."
+      ]
+    },
+    {
       "version": "6.3.0",
       "date": "2026-06-21",
       "items": [

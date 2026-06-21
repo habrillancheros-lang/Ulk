@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.0.0] — 2026-06-21
+
+> Trois chantiers structurants : support Gemini via Vertex AI ADC, intégration GCP native (skills, MCP Toolbox, Developer Knowledge MCP), et refonte de l'architecture agents (policy de modèles, durabilité, context manifests).
+
+### Added
+
+- **`ulk export --target vertex`** — génère `VERTEX.md` à la racine du projet : auth ADC (`gcloud auth application-default login`), mapping modèles (gemini-2.5-pro/flash/2.0-flash), guide Workload Identity pour CI/CD. Vertex AI est désormais un target de première classe aux côtés de Codex / Gemini CLI / Mistral Vibe.
+- **`google-cloud-skills × 20`** (google/skills, Apache-2.0) au registry — cherry-pick par slug : `google-cloud-basics` · `google-cloud-run` · `google-cloud-storage` · `google-cloud-armor` · `google-cloud-bigquery` · `google-cloud-firestore` · `google-cloud-sql` · `google-cloud-logging` · `google-agent-builder` · `google-cloud-well-architected` + 10 autres. Install : `ulk skills update` ou `npx skills add google/skills --skill <slug>`.
+- **`_shared/gcp-protocol.md`** — protocole GCP ulk : MCP Toolbox for Databases (`googleapis/mcp-toolbox`, 6 sources : BigQuery/Firestore/AlloyDB/Cloud SQL/Spanner/Looker, ADC-only), Developer Knowledge MCP (anti-hallucination API Google sur Cloud/Firebase/Android/SecOps), cherry-pick skills, cohérence ADC.
+- **Developer Knowledge MCP** documenté dans `multi-provider-protocol.md` — ancre les agents sur la documentation Google officielle et à jour.
+- **Context Manifests** (`_shared/context-manifest-protocol.md`, ULK-CM1) — frontmatter étendu `context_budget` + `loads_skills` + `mcp_cap_strategy` sur 3 agents pilotes (sargeras 45, ed209 52, tony 50). Bruce calcule la somme avant routing pour prévenir le context rot.
+
+### Changed
+
+- **Protocole modèles** (`_shared/model-policy.md`) — politique formalisée opus/sonnet/haiku : critères de choix, table de routage par agent, règle effort (`xhigh` sur tous les agents `model: opus`, `low` sur `model: haiku`), durabilité Wulveryck.
+- **Durabilité agents** — 77 agents classés `amplifier` / `compensatory` / `mixed` (See, Act, Correct, Wulveryck). Roster : 74 amplificateurs / 2 mixed / 1 compensateur. Audit : `docs/audits/durability-2026-06-05.md`. Rejouable à chaque sortie de modèle.
+- **Archivage 2026-06-09** — 21 agents archivés dans `framework/agents/_archived/` (traîne morte epic consolidation-maturité). Fusions : picsou (56) = ex-killbill + ex-picsou (26) ; benjamin (64) absorbe rodin (46). Agents persona préservés (alex 59, astride 40, brigitte 24).
+- **`_shared/local-llm-protocol.md`** — modèle de référence mis à jour : `gemma3:1b` → `qwen3.6:35b-a3b-mlx-bf16` (MoE 35B, 3.5B actifs, 128K ctx, MLX Apple Silicon, ~2-5s/appel).
+- **Table des alias modèles** (`CLAUDE.md` + `multi-provider-protocol.md`) — colonne Gemini → Gemini / Vertex AI ; note ADC explicite.
+- **Hints GCP** dans 3 agents pivots :
+  - tony (50) §3.4 : note Vertex/Cloud Run/skills GCP
+  - ed209 (52) : section GCP dans Points de vigilance (Cloud Armor WAF, IAM principe du moindre privilège, Secret Manager, audit logs)
+  - picsou (56) §A.4 : GCS + table GCP enterprise (BigQuery, Firestore, Cloud SQL, Cloud Run, pricing indicatif)
+- **`gcloud CLI`** documenté dans `install-reference.md` comme opt-in (Vertex AI ADC uniquement).
+- **`install-reference.md`** — section `google-cloud-skills × 20` dans les Skills externes (cherry-pick, ADC, protocole).
+- **`ulk export`** — commande étendue : `codex|gemini|mistral|vertex|all` (était `codex|gemini|mistral|all`).
+- **Registry** — `registry.json` + `registry.md` régénérés (77 agents, durability annotations).
+
+### Fixed
+
+- Alignement `CLAUDE.md` racine avec la table Multi-LLM (Vertex AI ADC, `VERTEX.md`).
+
 ## [6.3.0] — 2026-06-21
 
 > Import des garanties d'exécution de [Superpowers](https://github.com/obra/superpowers) (epic W1–W8) + refonte du Panthéon + portail de releases auto-hébergé.

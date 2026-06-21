@@ -397,6 +397,14 @@ If you are an upstream author and believe this file under-credits your work, or 
 
 ## Appendix — credits by version
 
+### v7.0.0 — 2026-06-21
+- ulk export --target vertex — génère VERTEX.md à la racine du projet : auth ADC (gcloud auth application-default login), mapping modèles (gemini-2.5-pro/flash/2.0-flash), guide Workload Identity pour CI/CD. Vertex AI est désormais un target de première classe aux côtés de Codex / Gemini CLI / Mistral Vibe.
+- google-cloud-skills × 20 (google/skills, Apache-2.0) au registry — cherry-pick par slug : google-cloud-basics · google-cloud-run · google-cloud-storage · google-cloud-armor · google-cloud-bigquery · google-cloud-firestore · google-cloud-sql · google-cloud-logging · google-agent-builder · google-cloud-well-architected + 10 autres. Install : ulk skills update ou npx skills add google/skills --skill <slug>.
+- _shared/gcp-protocol.md — protocole GCP ulk : MCP Toolbox for Databases (googleapis/mcp-toolbox, 6 sources : BigQuery/Firestore/AlloyDB/Cloud SQL/Spanner/Looker, ADC-only), Developer Knowledge MCP (anti-hallucination API Google sur Cloud/Firebase/Android/SecOps), cherry-pick skills, cohérence ADC.
+- tony (50) §3.4 : note Vertex/Cloud Run/skills GCP
+- gcloud CLI documenté dans install-reference.md comme opt-in (Vertex AI ADC uniquement).
+- install-reference.md — section google-cloud-skills × 20 dans les Skills externes (cherry-pick, ADC, protocole).
+
 ### v6.3.0 — 2026-06-21
 - Epic Superpowers W1–W8 — garanties d'exécution importées (8 cartes, 3 PRs) — forcing-functions de obra/superpowers (MIT) câblées dans l'architecture _shared/ ulk sans renier l'invocation manuelle :
 - Skill shadcn/improve (registry) — advisor codebase read-only, audit 9 catégories, priorisation par leverage (impact ÷ effort), plans de handoff auto-suffisants dans plans/. Complémentaire à sargeras (45) / ed209 (52) / tech-debt-audit / verify (65).
