@@ -7,6 +7,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.3.0] — 2026-06-21
+
+> Import des garanties d'exécution de [Superpowers](https://github.com/obra/superpowers) (epic W1–W8) + refonte du Panthéon + portail de releases auto-hébergé.
+
+### Added
+
+- **Epic Superpowers W1–W8 — garanties d'exécution importées** (8 cartes, 3 PRs) — forcing-functions de `obra/superpowers` (MIT) câblées dans l'architecture `_shared/` ulk **sans renier l'invocation manuelle** :
+  - **W1 — Protocole TDD** (`_shared/tdd-protocol.md`) : loi RED-GREEN-REFACTOR, *aucun code de production sans un test qui échoue d'abord*, format TDD Evidence (commande + sortie rouge → verte). Résout ULK-049. Câblé task-runner (04) Phase 2.2.
+  - **W2 — Verification Gate** (`_shared/base-rules.md`) : aucun claim sans preuve fraîche (IDENTIFY→RUN→READ→VERIFY→CLAIM) + table de Red Flags. Câblé 2b3 (08) Phase 4.5.
+  - **W3 — Review anti-auto-notation** (`_shared/verify-protocol.md`) : « ne pas faire confiance au rapport » ; le rationale invoqué ne dégrade jamais la sévérité ; calibration Superpowers ↔ ulk.
+  - **W4 — HARD-GATE spec→code** (opt-in) : `gate: spec-required` dans le frontmatter `CLAUDE.md` ou `ULK_SPEC_GATE=1` → task-runner (04) / bruce (25) refusent le build sans carte `type: spec` approuvée. Défaut OFF (flux rapide intact).
+  - **W5 — Handoff sous-agents par fichiers** (`_shared/subagent-handoff-protocol.md` + 3 scripts) : workspace `.ulk/handoff/` auto-ignoré (jamais sous `.git/`), brief/diff/rapport par fichiers, ~3–5K → ~150–300 tokens sur un diff de 400 lignes. Scripts écrits en TDD (dogfooding de W1 : 🔴 3 failed → 🟢 3 passed).
+  - **W6 — Modèle obligatoire au dispatch** (`_shared/model-policy.md`) : `model:` requis sur tout dispatch de sous-agent, table de routage haiku/sonnet/opus.
+  - **W7 — Evals comportementaux** (`framework/tests/agents-behavioral/`) : mini-runner node:test (arbitrage vs drill/tmux documenté), 3 scénarios de pression adversariaux (2b3, task-runner, verify), mode structure 0-token en CI + mode live gated `ULK_BEHAVIORAL_LIVE=1`, rejoués au kata durability.
+  - **W8 — Hook bootstrap agents** (opt-in, `--with-agent-bootstrap`) : mini-carte des pivots + règle « vérifie un agent pertinent avant de répondre » + Red Flags en SessionStart, pur shell (0 token), no-op hors repo git. ⚠️ altère le préfixe de cache → **strictement opt-in**, off par défaut.
+  - Patterns de persuasion (Meincke et al. 2025, N=28 000 — Authority / Commitment / Red-Flags) intégrés dans `agents-authoring.md` pour que les gates résistent à la dérive. **CLAUDE.md non modifié** (budget < 2 500 tok préservé — tout le câblage vit dans `_shared/`).
+- **Portail de releases auto-hébergé** (`releases.regrets.app`) — page d'index GoReleaser, design `ulk-zed-orange` (light-first, radius 0, Geist Sans/Mono), liens binaires macOS/Linux corrigés (underscore → dash), déployé sur VPS Coolify.
+- **Skill `shadcn/improve`** (registry) — advisor codebase read-only, audit 9 catégories, priorisation par leverage (impact ÷ effort), plans de handoff auto-suffisants dans `plans/`. Complémentaire à sargeras (45) / ed209 (52) / tech-debt-audit / verify (65).
+
+### Changed
+
+- **Migration Biome v1.9.4 → v2.4.16** — `organizeImports` → `assist.actions.source`, `files.ignore` → `files.includes`, nouvelle règle `useIterableCallbackReturn` (4 `forEach` → `for...of` dans `todo-parser.test.ts`).
+- **Refonte du Panthéon** (site) — 77 agents avec sphère + épithète complets, navigation `/agents` → `/pantheon`, filtres avancés (recherche / modèle / durabilité), 254 pages **WCAG AA** vérifiées (shot-scraper accessibility).
+- Registry régénéré (`registry.{json,md}`) après le renommage khadgar ; exports `.gemini` / `.vibe` resynchronisés.
+
+### Removed
+
+- **Carte `usage-integration` annulée** — `/usage` natif jamais sorti en GA, blocage indéfini.
+
+## [6.2.0] — 2026-06-16
+
+### Changed
+
+- **Renommage `frontend-qa` → `khadgar`** (frontend/02, 2026-06-16) — l'auditeur frontend gagne un nom de persona (Khadgar, l'archiviste-mage de la Kirin Tor ; sphère `juges`, épithète « inquisiteur des interfaces vivantes » conservés). Renommage transverse propagé : fichier agent + golden, `registry.{json,md}`, `commands/`, `managed-agents/`, exports `.gemini`/`.vibe`, `AGENTS.md`, registres `tools/{cli,skills}-registry.json`, `credits`, site (`agent-icons.ts`). Compte d'agents inchangé (77). Les occurrences `frontend-qa` restantes sont volontaires (archives datées, skills tierces homonymes). Nettoyage de 2 orphelins `managed-agents` d'agents archivés.
+
+### Added
+
+- **Khadgar — mode `walkthrough` (recette QA filmée)** (2026-06-16) — 4ᵉ mode de l'agent `khadgar` (ex-`frontend-qa`, frontend/02) : test joué **en live et filmé** via `mb record`, navigation démonstrative (`mb move` = mousemove, highlight outline, marqueur de chapitre 3 s), audits console/liens/images/responsive, puis **rapport HTML auto-suffisant** (screenshots base64) partageable à un non-tech. Portage **iso 1:1** de la recette QA de Shubham Sharma (`playwright-cli` → `mb`, **Playwright interdit** par la règle ulk). Table de correspondance commande-par-commande dans l'agent. Outputs : `docs/audits/walkthrough-<name>-YYYYMMDD.{html,webm}`.
+- **`.goreleaser.yaml`** — releases Homebrew automatisées (`-X .../cmd.version={{.Version}}` injecté au build → la version = le tag git).
+- **Vague v7 (backlog)** — cartes multi-llm v2, gcp/vertex, agents-v2 + note GCC.
+
+## [6.1.0] — 2026-06-12
+
 ### Removed
 
 - **Archivage du roster 93 → 77 agents** (2026-06-09, epic consolidation-maturité v7) — 21 agents déplacés dans `framework/agents/_archived/` (traîne morte). Fusions : `picsou` (56) = ex-killbill + ex-picsou (26) ; `benjamin` (64) absorbe ex-rodin (46). Rapports : `docs/audits/archivage-roster-2026-06-09.md` + `archivage-justifications-2026-06-09.md`.
@@ -23,7 +66,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Renommage `frontend-qa` → `khadgar`** (frontend/02, 2026-06-16) — l'auditeur frontend gagne un nom de persona (Khadgar, l'archiviste-mage de la Kirin Tor ; sphère `juges`, épithète « inquisiteur des interfaces vivantes » conservés). Renommage transverse propagé : fichier agent + golden, `registry.{json,md}`, `commands/`, `managed-agents/`, exports `.gemini`/`.vibe`, `AGENTS.md`, registres `tools/{cli,skills}-registry.json`, `credits`, site (`agent-icons.ts`). Compte d'agents inchangé (77). Les occurrences `frontend-qa` restantes sont volontaires (archives datées, skills tierces homonymes). Nettoyage de 2 orphelins `managed-agents` d'agents archivés.
 - **Alignement Claude Opus 4.8** (sortie 2026-05-28, Claude Code 2.1.154) — les alias relatifs `opus`/`sonnet`/`haiku` résolvent automatiquement vers 4.8, aucune modification d'agent requise. Mises à jour documentaires :
   - `_shared/model-policy.md`, `agents-authoring.md` — le défaut effort Opus passe de `xhigh` (4.7) à `high` (4.8) ; ulk **conserve `effort: xhigh`** sur tous les agents opus, désormais comme **surcharge délibérée au-dessus du défaut** (et non plus alignement sur le défaut).
   - `CLAUDE.md`, `GEMINI.md`, `_shared/multi-provider-protocol.md`, `README.md` — table de mapping modèles → `claude-opus-4-8` ; ajout note fast mode (2× rate / 2,5× vitesse, 3× moins cher que sur modèles précédents).
@@ -34,7 +76,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Khadgar — mode `walkthrough` (recette QA filmée)** (2026-06-16) — 4ᵉ mode de l'agent `khadgar` (ex-`frontend-qa`, frontend/02) : test joué **en live et filmé** via `mb record`, navigation démonstrative (`mb move` = mousemove, highlight outline, marqueur de chapitre 3 s), audits console/liens/images/responsive, puis **rapport HTML auto-suffisant** (screenshots base64) partageable à un non-tech. Portage **iso 1:1** de la recette QA de Shubham Sharma (`playwright-cli` → `mb`, **Playwright interdit** par la règle ulk). Table de correspondance commande-par-commande dans l'agent. Outputs : `docs/audits/walkthrough-<name>-YYYYMMDD.{html,webm}`.
 - **Durabilité des agents — amplificateur vs compensateur** (cadre *See, Act, Correct*, O. Wulveryck, 2026-06-04) — nouvel axe de classification du roster qui répond à *« cet agent sera-t-il plus ou moins utile quand le modèle sera 2× plus intelligent ? »*.
   - `_shared/model-policy.md` § Durabilité — rubrique : **amplificateur** (exploite une capacité que le modèle fait mieux en progressant → `KEEP`), **compensateur** (contourne une limite actuelle — budget tokens, oubli, introspection runtime → dette transitoire, `sunset_when` obligatoire), **mixed** (cœur durable + coque compensatoire).
   - Frontmatter agents — champs `durability:` / `sunset_when:` appliqués à l'ensemble du roster ; tout `compensatory` DOIT déclarer une condition d'invalidation.

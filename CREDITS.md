@@ -395,6 +395,19 @@ If you are an upstream author and believe this file under-credits your work, or 
 
 ## Appendix — credits by version
 
+### v6.3.0 — 2026-06-21
+- Epic Superpowers W1–W8 — garanties d'exécution importées (8 cartes, 3 PRs) — forcing-functions de obra/superpowers (MIT) câblées dans l'architecture _shared/ ulk sans renier l'invocation manuelle :
+- Skill shadcn/improve (registry) — advisor codebase read-only, audit 9 catégories, priorisation par leverage (impact ÷ effort), plans de handoff auto-suffisants dans plans/. Complémentaire à sargeras (45) / ed209 (52) / tech-debt-audit / verify (65).
+
+### v6.2.0 — 2026-06-16
+- Renommage frontend-qa → khadgar (frontend/02, 2026-06-16) — l'auditeur frontend gagne un nom de persona (Khadgar, l'archiviste-mage de la Kirin Tor ; sphère juges, épithète « inquisiteur des interfaces vivantes » conservés). Renommage transverse propagé : fichier agent + golden, registry.{json,md}, commands/, managed-agents/, exports .gemini/.vibe, AGENTS.md, registres tools/{cli,skills}-registry.json, credits, site (agent-icons.ts). Compte d'agents inchangé (77). Les occurrences frontend-qa restantes sont volontaires (archives datées, skills tierces homonymes). Nettoyage de 2 orphelins managed-agents d'agents archivés.
+- Khadgar — mode walkthrough (recette QA filmée) (2026-06-16) — 4ᵉ mode de l'agent khadgar (ex-frontend-qa, frontend/02) : test joué en live et filmé via mb record, navigation démonstrative (mb move = mousemove, highlight outline, marqueur de chapitre 3 s), audits console/liens/images/responsive, puis rapport HTML auto-suffisant (screenshots base64) partageable à un non-tech. Portage iso 1:1 de la recette QA de Shubham Sharma (playwright-cli → mb, Playwright interdit par la règle ulk). Table de correspondance commande-par-commande dans l'agent. Outputs : docs/audits/walkthrough-<name>-YYYYMMDD.{html,webm}.
+
+### v6.1.0 — 2026-06-12
+- Comptes d'agents alignés sur registry.json (77) : CLAUDE.md, framework/agents/CLAUDE.md, README.md, AGENTS.md, GEMINI.md, site (BaseLayout, docs, pantheon, ia), model-policy.md, credits-manual.json, portail releases.
+- docs/site-docs/{token-economy,reference}.md, session-defaults skill + install-reference.md — défaut effort + mentions 1M context rendues version-agnostiques (4.7/4.8).
+- framework/community-skills/hardcode-audit/ — skill /hardcode-audit (scan), :fix (migration .env + constantes nommées), :install (hook).
+
 ### v6.0.2 — 2026-05-27
 - CREDITS.md auto-généré (generate-credits.cjs) + page /credits du site data-driven (site/src/data/credits.json).
 
