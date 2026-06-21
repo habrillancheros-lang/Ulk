@@ -1,7 +1,7 @@
 ---
 title: W6 — Modèle obligatoire au dispatch
 type: task
-status: todo
+status: done
 assigned: task-runner
 description: Imposer la spécification explicite de model: à chaque dispatch de sous-agent (model-policy.md + garde/lint) — un modèle omis hérite silencieusement du plus cher de la session (constat Superpowers). Aligné focus coût ulk.
 created: 2026-06-21
@@ -61,8 +61,8 @@ chaque template de dispatch.
 
 ## Critères de done
 
-- [ ] Règle « modèle obligatoire au dispatch » dans `model-policy.md`
-- [ ] Rappel anti `CLAUDE_CODE_SUBAGENT_MODEL`
-- [ ] Templates de dispatch de task-runner portent un `model:` explicite
-- [ ] (Optionnel) garde/test qui détecte un dispatch sans modèle
-- [ ] Cohérent avec la table de routing existante
+- [x] Règle « modèle obligatoire au dispatch » dans `model-policy.md`
+- [x] Rappel anti `CLAUDE_CODE_SUBAGENT_MODEL`
+- [x] Templates de dispatch de task-runner portent un `model:` explicite (renvoi model-policy)
+- [ ] (Optionnel, non fait) garde/test qui détecte un dispatch sans modèle — reporté
+- [x] Cohérent avec la table de routing existante (haiku/sonnet/opus)

@@ -1,7 +1,7 @@
 ---
 title: W4 — HARD-GATE spec→code (mode strict opt-in)
 type: task
-status: todo
+status: done
 assigned: bruce
 description: Ajouter un mode opt-in qui refuse le passage en build si aucun CARD.md de spec approuvé n'existe — calqué sur le <HARD-GATE> du brainstorming de Superpowers, sans casser le flux rapide ulk
 created: 2026-06-21
@@ -62,9 +62,9 @@ spec. Appliquer la dégradation gracieuse de `base-rules.md`.
 
 ## Critères de done
 
-- [ ] Mécanisme opt-in choisi (A/B) et implémenté
-- [ ] Définition « spec approuvée » en mode faru
-- [ ] Refus pédagogique (explique + propose shuri), pas un simple blocage
-- [ ] Flux rapide intact quand le gate n'est pas activé (défaut = off)
-- [ ] Documenté dans `install-reference.md`
-- [ ] Golden tests des agents touchés mis à jour
+- [x] Mécanisme opt-in choisi (B projet `gate: spec-required` + A surcharge `ULK_SPEC_GATE`) et implémenté
+- [x] Définition « spec approuvée » en mode faru (carte type: spec liée, status todo/wip/done)
+- [x] Refus pédagogique (explique + propose shuri mode=spec), pas un simple blocage
+- [x] Flux rapide intact quand le gate n'est pas activé (défaut = off)
+- [x] Documenté dans `install-reference.md` (note config, pas un flag)
+- [x] Golden tests des agents touchés verts (bruce 22, task-runner 70 — aucune section requise retirée)

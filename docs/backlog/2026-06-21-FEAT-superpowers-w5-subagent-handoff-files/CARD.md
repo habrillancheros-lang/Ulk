@@ -1,7 +1,7 @@
 ---
 title: W5 — Handoff sous-agents par fichiers
 type: task
-status: todo
+status: done
 assigned: tony
 description: Créer _shared/subagent-handoff-protocol.md + scripts shell (brief/diff/report hors-contexte) calqués sur le SDD de Superpowers — briefs de tâche, diffs et rapports transitent par fichiers et n'entrent jamais dans le contexte du contrôleur. Gain token direct.
 created: 2026-06-21
@@ -68,11 +68,11 @@ hint dans task-runner (04) quand il dispatche.
 
 ## Critères de done
 
-- [ ] Protocole créé (workspace hors `.git/`, brief, review-package, rapport ≤ 15 lignes)
-- [ ] 3 scripts shell fonctionnels + testés (un `run-*.sh` ou test mjs)
-- [ ] Workspace self-ignoring (n'apparaît pas dans `git status`)
-- [ ] Renvois depuis dynamic-workflows + agent-teams
-- [ ] Mesure indicative du gain token documentée (avant/après sur 1 cas)
+- [x] Protocole créé (workspace hors `.git/`, brief, review-package, rapport ≤ 15 lignes)
+- [x] 3 scripts shell fonctionnels + testés (test mjs `subagent-handoff.test.mjs`, TDD RED→GREEN)
+- [x] Workspace self-ignoring (n'apparaît pas dans `git status` — asserté par le test)
+- [x] Renvois depuis dynamic-workflows + agent-teams (+ hint task-runner)
+- [x] Mesure indicative du gain token documentée (~3-5k → ~150-300 tok sur diff 400 lignes)
 
 ## Suite
 

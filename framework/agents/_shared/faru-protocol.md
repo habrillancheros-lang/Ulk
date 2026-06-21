@@ -471,6 +471,60 @@ docs/
 `## Done` (rien en Backlog/Todo/In Progress), il peut être archivé. Idem pour
 `docs/spec.md`.
 
+## HARD-GATE spec→code (opt-in)
+
+> Importé du `<HARD-GATE>` de `brainstorming` (obra/superpowers, MIT) : interdire toute
+> implémentation avant l'existence d'une spec approuvée. ulk valorise aussi la rapidité →
+> ce gate est **opt-in** et **par défaut désactivé** : le flux rapide reste intact.
+
+### Activation (2 niveaux)
+
+| Niveau | Mécanisme | Portée |
+|--------|-----------|--------|
+| **Projet** (recommandé) | `gate: spec-required` dans le frontmatter de `CLAUDE.md` | Toutes les sessions du projet |
+| **Session** (surcharge) | variable `ULK_SPEC_GATE=1` | La session courante uniquement |
+
+```bash
+# Détection (réutilisable par task-runner / bruce)
+GATE=$(grep -m1 '^gate:' CLAUDE.md 2>/dev/null | sed 's/.*:[[:space:]]*//' | tr -d '"')
+[ "${ULK_SPEC_GATE:-}" = "1" ] && GATE="spec-required"
+```
+
+### Définition « spec approuvée » (mode faru)
+
+Une tâche est **couverte par une spec approuvée** si, dans `docs/backlog/`, il existe une
+carte `type: spec` :
+
+- liée à la tâche (via `links:` ou même slug d'epic / champ `spec:` partagé), et
+- de `status: todo`, `wip` ou `done` (donc **pas** `cancelled` ni un brouillon).
+
+```bash
+# Une spec approuvée existe-t-elle pour le slug d'epic ?
+spec_ok=$(grep -rl '^type: spec' docs/backlog/*/CARD.md 2>/dev/null \
+  | xargs grep -lE '^status: (todo|wip|done)' 2>/dev/null | head -1)
+```
+
+### Comportement du gate
+
+Quand `GATE = spec-required` **et** qu'aucune spec approuvée ne couvre la tâche, l'agent
+(task-runner en tête) **refuse de passer en build** et applique un **refus pédagogique**
+(pas un simple blocage — cf. `base-rules.md` § *Dégradation gracieuse*) :
+
+```
+🚧 HARD-GATE spec→code actif (gate: spec-required)
+
+Aucune spec approuvée ne couvre cette tâche. Le mode strict refuse de coder
+sur des hypothèses non examinées.
+
+Pour débloquer :
+1. Générer la spec — `shuri mode=spec` crée une carte type: spec
+2. Lier une spec existante — ajouter son chemin dans links: de la CARD
+3. Désactiver le gate ponctuellement — ULK_SPEC_GATE=0 (ou retirer gate: de CLAUDE.md)
+```
+
+> **Défaut = off** : sans `gate:` dans `CLAUDE.md` ni `ULK_SPEC_GATE`, rien ne change —
+> le flux rapide spec-recommandée-mais-non-bloquante reste le comportement par défaut.
+
 ## Référence
 
 - Source : https://github.com/fluado/faru (MIT)

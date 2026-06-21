@@ -131,3 +131,9 @@ Cadrage côté ulk :
 
 Voir aussi : `claude-code-mastery.md` §7c · `agent-teams.md` · `model-policy.md`
 (champ `effort:`) · `context-hygiene-protocol.md` (Règle 5).
+
+> **Échange par fichiers (token economy)** : les `agent()` d'un Workflow qui s'échangent
+> des briefs, diffs ou rapports volumineux **doivent** passer par `subagent-handoff-protocol.md`
+> (workspace `.ulk/handoff/`, scripts `task-brief.sh` / `review-package.sh`) — le diff ne
+> transite jamais par le contexte du contrôleur. Modèle obligatoire à chaque `agent()`
+> (cf. `model-policy.md` § *Dispatch de sous-agent*).

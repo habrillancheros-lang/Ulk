@@ -144,6 +144,31 @@ Tous les agents non listés ci-dessus : session/ (sauf godspeed/gandalf/robocop)
 
 ---
 
+## Dispatch de sous-agent — `model:` OBLIGATOIRE
+
+> Importé de `subagent-driven-development` (obra/superpowers, MIT) : *« an omitted model
+> silently inherits the session's most expensive one »*. Aligné avec le focus coût d'ulk
+> (picsou, session lock, cache).
+
+**Loi** : tout dispatch de sous-agent (`Task tool`, `agent()` dans un Workflow, spawn
+Agent Teams) **DOIT** porter un `model:` explicite. Un modèle omis hérite silencieusement
+du modèle le plus coûteux de la session — un sous-agent mécanique tournant sur opus est un
+surcoût invisible.
+
+| Tâche déléguée | `model:` à spécifier |
+|---|---|
+| Collecte, grep, inventaire, listing | `haiku` |
+| Analyse de code, synthèse, audit ciblé, décision bornée | `sonnet` |
+| Orchestration complexe, spec ouverte, conception | `opus` |
+
+> **Engagement** : avant tout `Task`/`agent()`, vérifier que `model:` est présent. Un
+> dispatch sans modèle explicite est un bug de coût, pas un défaut de style.
+
+⚠️ **Ne pas** utiliser `CLAUDE_CODE_SUBAGENT_MODEL` (règle ulk existante) — la sélection
+se fait par dispatch, pas par variable d'environnement globale qui masque le choix.
+
+---
+
 ## Durabilité — amplificateur vs compensateur
 
 > Cadre issu de *See, Act, Correct* (O. Wulveryck, 2026-06-04). Référence audit : `docs/audits/agent-amplifier-2026-06-05.md`

@@ -351,6 +351,12 @@ Phase consolidation (Lead seul) :
   lead → met à jour docs/todo.md (une seule écriture)
 ```
 
+> **Échange par fichiers (token economy)** : les teammates écrivent leurs rapports
+> détaillés dans des fichiers (workspace `.ulk/handoff/`, cf.
+> `subagent-handoff-protocol.md`) ; le lead lit les **résumés ≤ 15 lignes** et n'ouvre le
+> détail que si nécessaire. Pour reviewer un gros diff, passer par `review-package.sh`
+> plutôt que de coller le diff dans le prompt.
+
 ### 3. Donner du contexte aux teammates
 
 Les teammates chargent le contexte projet automatiquement (CLAUDE.md, MCP, skills),

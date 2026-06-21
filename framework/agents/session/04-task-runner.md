@@ -175,6 +175,20 @@ Options :
 
 ## Phase 2 : Implémentation
 
+### 2.0.0 - HARD-GATE spec→code (opt-in, défaut OFF)
+
+> Importé de Superpowers (`<HARD-GATE>`). **Désactivé par défaut** — le flux rapide reste
+> intact. Spec complète : `_shared/faru-protocol.md` § *HARD-GATE spec→code*.
+
+```bash
+GATE=$(grep -m1 '^gate:' CLAUDE.md 2>/dev/null | sed 's/.*:[[:space:]]*//' | tr -d '"')
+[ "${ULK_SPEC_GATE:-}" = "1" ] && GATE="spec-required"
+```
+
+Si `GATE = spec-required` **et** qu'aucune carte `type: spec` approuvée (`status: todo|wip|done`)
+ne couvre la tâche → **refuser le build** avec un message pédagogique (expliquer + proposer
+`shuri mode=spec`, ne pas juste bloquer). Sinon (défaut), continuer normalement en 2.0.
+
 ### 2.0 - Choisir le mode d'implémentation
 
 Selon la complexité de la tâche :
@@ -184,7 +198,7 @@ Selon la complexité de la tâche :
 | XS / S (< 2h) | Implémentation directe (phases 2.1-2.3) |
 | M / L / XL (> 2h) | Déléguer au plugin `/feature-dev` (workflow 7 phases) |
 
-**Model routing pour les sous-agents** (quand `/feature-dev` n'est pas disponible et qu'on spawne directement) :
+**Model routing pour les sous-agents** (quand `/feature-dev` n'est pas disponible et qu'on spawne directement) — `model:` **obligatoire** à chaque dispatch (cf. `_shared/model-policy.md` § *Dispatch de sous-agent* : un modèle omis hérite silencieusement du plus cher de la session) :
 
 | Tâche déléguée | Modèle |
 |---|---|
@@ -204,6 +218,12 @@ Selon la complexité de la tâche :
 > de succès. Un rapport de sous-agent sans cette preuve est une allégation non vérifiée
 > (cf. `_shared/verify-protocol.md` § *Ne pas faire confiance au rapport*) : relire le
 > diff et les tests soi-même avant d'accepter.
+
+> **Handoff par fichiers pour les gros diffs** (cf. `_shared/subagent-handoff-protocol.md`) :
+> quand le brief ou le diff est volumineux, le passer par fichier
+> (`framework/tools/subagent-handoff/task-brief.sh` · `review-package.sh`, workspace
+> `.ulk/handoff/`) plutôt que par le chat — le sous-agent lit le fichier, le contrôleur ne
+> charge que le résumé ≤ 15 lignes. `model:` explicite à chaque dispatch (W6).
 
 Le plugin `/feature-dev` orchestre automatiquement :
 1. Discovery (comprendre ce qui doit être fait)

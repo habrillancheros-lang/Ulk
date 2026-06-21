@@ -314,6 +314,12 @@ Choix 3 → continuer sans rien appliquer (le check ne se reproposera pas avant 
 | `LEGACY` | **Revival** | Phase spéciale Legacy |
 | `RELEASE_READY` | **Ship** | Phase 5/6/7 : Audits → Release |
 
+> **HARD-GATE spec→code (opt-in, défaut OFF)** : si le projet déclare `gate: spec-required`
+> dans `CLAUDE.md` (ou `ULK_SPEC_GATE=1`), Bruce **n'oriente pas vers Phase 4 (build)** tant
+> qu'aucune carte `type: spec` approuvée ne couvre la tâche — il route d'abord vers `shuri
+> mode=spec` avec un message pédagogique. Sans ce flag, comportement inchangé (spec
+> recommandée, non bloquante). Spec : `_shared/faru-protocol.md` § *HARD-GATE spec→code*.
+
 ---
 
 ## Mode Start (Projet Nouveau)
