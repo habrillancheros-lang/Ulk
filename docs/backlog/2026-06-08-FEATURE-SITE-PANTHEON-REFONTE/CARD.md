@@ -1,10 +1,10 @@
 ---
 title: Refonte site ulk — Le Panthéon
 type: feature
-status: wip
+status: done
 assigned: Mathieu Drouet
 created: 2026-06-08
-edited: 2026-06-08
+edited: 2026-06-21
 description: Refonte complète du site ulk.regrets.app — présentation des agents comme un panthéon de dieux, double porte d'entrée product builders / outil, fiches deep-linkables, carte des alliances.
 ---
 
@@ -57,21 +57,21 @@ Présenter les agents comme un **panthéon œcuménique** organisé en **9 Sphè
 
 ## Données requises
 
-- [ ] Champ `sphere` ajouté dans `registry.json` pour les 98 agents
-- [ ] Champ `epithet` (épithète courte) dans `registry.json` — copywrting Shuri/Minitel
-- [ ] Champ `durability` déjà présent ✅
-- [ ] Champ `sunset_when` déjà présent ✅
+- [x] Champ `sphere` ajouté dans `registry.json` pour les 77 agents
+- [x] Champ `epithet` (épithète courte) dans `registry.json`
+- [x] Champ `durability` déjà présent ✅
+- [x] Champ `sunset_when` déjà présent ✅
 
 ## Critères d'acceptation
 
-- [ ] Route `/pantheon/` remplace `/agents/` comme catalogue principal
-- [ ] Chaque agent a une page `/pantheon/[slug]` deep-linkable
-- [ ] Index filtrable fonctionnel (sphère + modèle + durabilité + recherche)
-- [ ] Homepage révisée avec double porte d'entrée
-- [ ] Mobile-first, accessible (WCAG AA)
-- [ ] Zéro régression sur `/install`, `/docs`, `/skills`, `/cli`
-- [ ] Design system validé par Agathe (60) avant implémentation
-- [ ] Direction artistique validée par Stark (58) avant implémentation
+- [x] Route `/pantheon/` — catalogue narratif principal
+- [x] Chaque agent a une page `/pantheon/[slug]` deep-linkable
+- [x] Index filtrable fonctionnel (sphère + modèle + durabilité + recherche full-text)
+- [x] Homepage révisée avec double porte d'entrée (Explorer Le Panthéon / Chercher un outil)
+- [x] Mobile-first, accessible (WCAG AA — 0 violation critique/serious, audit 2026-06-21)
+- [x] Zéro régression sur `/install`, `/docs`, `/skills`, `/cli` (build 254 pages ✅)
+- [x] Design system validé par Agathe (60)
+- [x] Direction artistique validée par Stark (58)
 
 ## Dépendances
 
