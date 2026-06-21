@@ -209,6 +209,27 @@ ulk export --target all --dry-run  # simuler
 
 Invariant d'idempotence (`Principe 7`) : relancer `ulk export` ne détruit aucun contenu enrichi.
 
+## Developer Knowledge MCP (anti-hallucination GCP)
+
+> Source : `developers.google.com/knowledge/mcp`
+
+Pour les projets ciblant les APIs Google (Cloud, Firebase, Android, Maps, SecOps),
+le Developer Knowledge MCP ancre les agents sur la documentation officielle à jour.
+Élimine les hallucinations sur les noms d'API, paramètres obsolètes et quotas.
+
+```json
+{
+  "mcpServers": {
+    "google-developer-knowledge": {
+      "command": "npx",
+      "args": ["-y", "@google/mcp-developer-knowledge"]
+    }
+  }
+}
+```
+
+Protocole complet : `_shared/gcp-protocol.md` § Developer Knowledge MCP.
+
 ## Agents portés en priorité
 
 Ordre de priorité pour le portage multi-plateforme (impact × universalité) :

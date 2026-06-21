@@ -87,7 +87,7 @@ Authored by ulk and shipped in the toolkit (listed for completeness).
 - **session-defaults** — session-defaults
 - **symbols** — symbols
 
-## External skills — registry (22)
+## External skills — registry (23)
 
 Fetched on demand via `ulk skills update`, declared in
 `framework/skills-sources.json`.
@@ -106,6 +106,8 @@ Fetched on demand via `ulk skills update`, declared in
   - android-design-guidelines, ios-design-guidelines, ipados-design-guidelines, macos-design-guidelines, tvos-design-guidelines, watchos-design-guidelines
 - [garrytan/gstack](https://github.com/garrytan/gstack) — MIT · registry
   - gstack
+- [google/skills](https://github.com/google/skills) — Apache-2.0 · registry
+  - google-cloud-skills
 - [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) — Apache-2.0 · registry
   - modern-web-guidance
 - [https://cli.github.com/manual/](https://cli.github.com/manual/) — MIT · docs

@@ -435,5 +435,13 @@
     "type": "registry",
     "description": "Advisor codebase read-only (shadcn, MIT) — audite 9 catégories (correctness, security, perf, tests, tech-debt, deps, DX, docs, direction), priorise par leverage (impact ÷ effort) et écrit des plans handoff auto-suffisants dans plans/ pour qu'un modèle moins cher les exécute (dispatch en worktree git isolé + review tech-lead). NE modifie JAMAIS le code source lui-même. Variantes : quick/deep/security/branch/next/plan/execute/reconcile. Garde anti-prompt-injection (repo = data), pas de commande mutante, pas de reproduction de secrets. Complémentaire (pas redondant) à sargeras (45, audit scoré 10 axes), ed209 (52, OWASP), tech-debt-audit (dette in-place), verify (65). Mode execute : câbler sur /effort, ne PAS utiliser CLAUDE_CODE_SUBAGENT_MODEL (voir model-policy). Hints : sargeras (45), bruce (25), task-runner (04).",
     "license": "MIT"
+  },
+  {
+    "slug": "google-cloud-skills",
+    "repo": "google/skills",
+    "skill": null,
+    "type": "registry",
+    "description": "Suite officielle Google Cloud (Apache-2.0, 20 skills, cherry-pick par slug). Slugs recommandés : google-cloud-basics (IAM, VPC, quotas), google-cloud-run (déploiement serverless), google-cloud-storage (GCS, lifecycle), google-cloud-sql, google-cloud-firestore, google-cloud-bigquery, google-cloud-logging, google-cloud-armor (WAF), google-agent-builder (Vertex AI Agent Builder), google-cloud-well-architected (framework). Installation : npx skills add google/skills --skill <slug>. Auth via ADC (voir multi-provider-protocol.md § Vertex AI ADC). Hints : tony (50) arbitrage GCP, picsou (56) waf-cost-optimization, ed209 (52) Cloud Armor.",
+    "license": "Apache-2.0"
   }
 ]

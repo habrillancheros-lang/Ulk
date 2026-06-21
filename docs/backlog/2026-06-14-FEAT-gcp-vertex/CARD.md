@@ -1,7 +1,8 @@
 ---
 title: Intégration GCP / Vertex AI — skills, MCP Toolbox, protocoles
 type: feature
-status: todo
+status: done
+completed: 2026-06-21
 assigned: tony
 description: Ancrer ulk dans l'écosystème GCP — skills google/skills au registry, MCP Toolbox for Databases documenté, Developer Knowledge MCP protocolisé
 created: 2026-06-14
@@ -9,6 +10,7 @@ edited: 2026-06-14
 links:
   - "[[2026-06-14-milestone-v7]]"
   - "[[2026-06-14-FEAT-multi-llm-v2]]"
+depends_on: 2026-06-14-FEAT-multi-llm-v2
 priority: medium
 effort: M
 tags: [ulk, v7, gcp, vertex-ai, skills, mcp, bigquery]

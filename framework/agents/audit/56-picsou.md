@@ -235,6 +235,19 @@ Déterminer le profil en croisant traffic × concurrents × taille DB × compati
 | **Cloudflare R2** | 10 Go | Gratuit | ~0.015 €/Go |
 | **Backblaze B2** | 10 Go | 1 Go gratuit | ~0.005 €/Go |
 | **AWS S3** | 5 Go (12 mois) | ~0.09 €/Go | ~0.023 €/Go |
+| **Google Cloud Storage** | 5 Go (12 mois) | 0.08 €/Go | ~0.020 €/Go |
+
+**Google Cloud Platform (enterprise/GCP-natif) :**
+
+| Service | Offre gratuite | Usage typique | Prix indicatif |
+|---------|---------------|--------------|----------------|
+| **Cloud Run** | 2M req/mois | Serverless containers | ~0.40 €/M req |
+| **Cloud SQL** | 1 instance (trial) | Postgres/MySQL managé | ~25 €/mois (micro) |
+| **BigQuery** | 10 Go stockage + 1 To requêtes/mois | Analytics | ~5 €/To requêtes |
+| **Firestore** | 1 Go stockage + 50K opérations/jour | NoSQL temps réel | ~0.06 €/10K écritures |
+| **GCS** | 5 Go (12 mois) | Stockage objets | ~0.020 €/Go/mois |
+
+> GCP pertinent si : équipe déjà dans l'écosystème Google, usage BigQuery/Firestore, conformité enterprise (VPC-SC, CMEK), ou Gemini via Vertex AI (ADC). Skills d'approfondissement : `google-cloud-bigquery`, `google-cloud-well-architected` · Référence : `_shared/gcp-protocol.md`
 
 ### CLIs de déploiement disponibles
 
