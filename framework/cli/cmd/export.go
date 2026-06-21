@@ -12,16 +12,17 @@ import (
 )
 
 var exportCmd = &cobra.Command{
-	Use:   "export --target codex|gemini|mistral|all",
+	Use:   "export --target codex|gemini|mistral|vertex|all",
 	Short: "Export ulk agent context for other LLM CLIs",
 	Long: `Generate context files from framework/agents/registry.json for use with
 other AI CLI tools: OpenAI Codex CLI (AGENTS.md), Google Gemini CLI (GEMINI.md +
-.gemini/agents/), and Mistral Vibe (.vibe/agents/).
+.gemini/agents/), Mistral Vibe (.vibe/agents/), and Vertex AI ADC (VERTEX.md).
 
 Examples:
   ulk export --target codex
   ulk export --target gemini
   ulk export --target mistral
+  ulk export --target vertex
   ulk export --target all
   ulk export --target all --output /path/to/project --dry-run`,
 	RunE: runExport,
@@ -82,6 +83,8 @@ func runExport(cmd *cobra.Command, _ []string) error {
 		return exportGemini(registry, sourceDir, output, dryRun)
 	case "mistral":
 		return exportMistral(registry, sourceDir, output, dryRun)
+	case "vertex":
+		return exportVertex(registry, output, dryRun)
 	case "all":
 		if err := exportCodex(registry, output, dryRun); err != nil {
 			return err
@@ -89,9 +92,12 @@ func runExport(cmd *cobra.Command, _ []string) error {
 		if err := exportGemini(registry, sourceDir, output, dryRun); err != nil {
 			return err
 		}
-		return exportMistral(registry, sourceDir, output, dryRun)
+		if err := exportMistral(registry, sourceDir, output, dryRun); err != nil {
+			return err
+		}
+		return exportVertex(registry, output, dryRun)
 	default:
-		return fmt.Errorf("unknown target %q — use codex, gemini, mistral, or all", target)
+		return fmt.Errorf("unknown target %q — use codex, gemini, mistral, vertex, or all", target)
 	}
 }
 
@@ -350,6 +356,82 @@ func exportMistral(registry agentRegistry, sourceDir, output string, dryRun bool
 		fmt.Printf("✓ wrote .vibe/agents/ (%d TOML configs)\n", count)
 	}
 	return nil
+}
+
+// ─── Vertex AI ADC ────────────────────────────────────────────────────────────
+
+func exportVertex(registry agentRegistry, output string, dryRun bool) error {
+	destPath := filepath.Join(output, "VERTEX.md")
+	content := buildVertexMD(registry)
+	if dryRun {
+		fmt.Printf("[dry-run] would write %s (%d bytes)\n", destPath, len(content))
+		return nil
+	}
+	if err := os.WriteFile(destPath, []byte(content), 0644); err != nil {
+		return fmt.Errorf("write %s: %w", destPath, err)
+	}
+	fmt.Printf("✓ wrote %s\n", destPath)
+	return nil
+}
+
+func buildVertexMD(registry agentRegistry) string {
+	now := time.Now().Format("2006-01-02")
+	return fmt.Sprintf(`# ulk — AI-Assisted Development Toolkit (Vertex AI)
+
+> **VERTEX.md** — auto-generated on %s by `+"`ulk export --target vertex`"+`
+> Fichier de contexte projet pour Google Gemini via Vertex AI (ADC — sans clé API).
+> Mêmes agents et modèles que GEMINI.md, authentification cloud-native distincte.
+> Pour Gemini CLI avec API key : voir GEMINI.md.
+
+## Auth Setup (une fois par machine)
+
+`+"```bash"+`
+# Installer gcloud CLI
+brew install --cask google-cloud-sdk
+
+# S'authentifier avec Application Default Credentials
+gcloud auth application-default login
+
+# Configurer le projet GCP cible
+gcloud config set project <your-project-id>
+
+# Vérifier
+gcloud auth application-default print-access-token
+`+"```"+`
+
+## Mapping modèles ulk → Vertex AI
+
+| Alias ulk | Vertex AI (même que Gemini CLI) |
+|-----------|--------------------------------|
+| opus | gemini-2.5-pro |
+| sonnet | gemini-2.5-flash |
+| haiku | gemini-2.0-flash |
+
+## Agents disponibles
+
+Voir GEMINI.md et .gemini/agents/ pour la liste complète — modèles et workflows identiques.
+Vertex AI ne requiert pas de fichiers d'agents séparés : le routage ADC est géré
+par la configuration gcloud, pas par les fichiers de contexte des agents.
+
+## Avantages Vertex AI vs GEMINI_API_KEY
+
+- Pas de clé API en clair dans l'environnement (ADC via gcloud)
+- Quotas et billing isolés par projet GCP
+- Vertex AI Safety filters configurables par région
+- Audit trail natif Google Cloud Logging
+- Conforme aux politiques d'entreprise (IAM, VPC-SC, CMEK)
+
+## Workflow standard ulk
+
+1. @godspeed → diagnostic projet
+2. @bruce → orchestration
+3. @task-runner → implémentation
+4. @2b3 → checkpoint fin de session
+
+## Total agents : %d
+
+Référence : framework/agents/_shared/multi-provider-protocol.md § Vertex AI ADC
+`, now, len(registry.Agents))
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────

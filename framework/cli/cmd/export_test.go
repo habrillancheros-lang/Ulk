@@ -54,3 +54,32 @@ func TestTruncateRuneSafe_PureASCII(t *testing.T) {
 		t.Errorf("expected 90 runes, got %d", len([]rune(got)))
 	}
 }
+
+func TestBuildVertexMD_ContainsADCInstructions(t *testing.T) {
+	md := buildVertexMD(agentRegistry{})
+
+	checks := []string{
+		"gcloud auth application-default login",
+		"VERTEX.md",
+		"gemini-2.5-pro",
+		"gemini-2.5-flash",
+		"gemini-2.0-flash",
+		"Vertex AI",
+	}
+	for _, want := range checks {
+		if !strings.Contains(md, want) {
+			t.Errorf("buildVertexMD: missing %q", want)
+		}
+	}
+}
+
+func TestBuildVertexMD_AgentCountReflectsRegistry(t *testing.T) {
+	reg := agentRegistry{Agents: []agentEntry{
+		{Name: "bruce", Model: "opus"},
+		{Name: "godspeed", Model: "haiku"},
+	}}
+	md := buildVertexMD(reg)
+	if !strings.Contains(md, "Total agents : 2") {
+		t.Errorf("buildVertexMD: agent count not reflected in output")
+	}
+}

@@ -197,14 +197,15 @@ Skills essentielles :
 
 ## Multi-LLM Support (V6)
 
-`ulk export --target codex|gemini|mistral|all` — génère `AGENTS.md`, `GEMINI.md`, `.gemini/agents/`, `.vibe/agents/`.
+`ulk export --target codex|gemini|mistral|vertex|all` — génère `AGENTS.md`, `GEMINI.md`, `.gemini/agents/`, `.vibe/agents/`, `VERTEX.md`.
 
-| Alias | Claude Code | Codex | Gemini | Mistral |
-|-------|-------------|-------|--------|---------|
+| Alias | Claude Code | Codex | Gemini / Vertex AI | Mistral |
+|-------|-------------|-------|---------------------|---------|
 | opus | claude-opus-4-8 | o3 | gemini-2.5-pro | mistral-medium-3-5 |
 | sonnet | claude-sonnet-4-6 | gpt-4o | gemini-2.5-flash | mistral-small-3-1 |
 | haiku | claude-haiku-4-5 | gpt-4o-mini | gemini-2.0-flash | mistral-nemo |
 
+Vertex AI : mêmes model IDs, auth via ADC (`gcloud auth application-default login`) — pas de `GEMINI_API_KEY`. Voir `VERTEX.md` généré par `--target vertex`.
 Protocole : `_shared/multi-provider-protocol.md`.
 
 ## Cloud Routines

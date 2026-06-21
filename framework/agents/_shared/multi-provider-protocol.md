@@ -13,10 +13,10 @@ ulk est architecturé autour du format Claude Code (frontmatter YAML + custom-co
 │  (frontmatter Claude Code + corps Markdown)         │
 └──────────────────────┬──────────────────────────────┘
                        │ ulk export --target
-         ┌─────────────┼──────────────┬──────────────┐
-         ▼             ▼              ▼              ▼
-    AGENTS.md      GEMINI.md    .gemini/agents/   .vibe/agents/
-    (Codex CLI)    (Gemini)     (sous-agents)     (Mistral Vibe)
+         ┌─────────────┼──────────────┬──────────────┬──────────────┐
+         ▼             ▼              ▼              ▼              ▼
+    AGENTS.md      GEMINI.md    .gemini/agents/   .vibe/agents/  VERTEX.md
+    (Codex CLI)    (Gemini)     (sous-agents)     (Mistral Vibe) (Vertex AI ADC)
 ```
 
 ## Fichiers de contexte par plateforme
@@ -26,6 +26,7 @@ ulk est architecturé autour du format Claude Code (frontmatter YAML + custom-co
 | OpenAI Codex CLI | `AGENTS.md` | — (skills séparés) | 32 KiB |
 | Google Gemini CLI | `GEMINI.md` | `.gemini/agents/<name>.md` | illimité |
 | Mistral Vibe | `AGENTS.md` + `.vibe/agents/<name>.toml` | configs TOML | — |
+| Vertex AI (ADC) | `VERTEX.md` | — (mêmes agents que Gemini) | illimité |
 
 ### Discovery
 
@@ -149,17 +150,54 @@ Ces règles de `base-rules.md` s'appliquent à toutes les plateformes :
 - `Task` → remote agent dispatch (via ACP — Agent Client Protocol)
 - Isolation worktree non native (émuler via scripts)
 
+## Vertex AI ADC
+
+Vertex AI utilise les mêmes model IDs Gemini mais une authentification cloud-native sans clé API.
+
+### Auth (une fois par machine)
+
+```bash
+brew install --cask google-cloud-sdk
+gcloud auth application-default login
+gcloud config set project <your-project-id>
+```
+
+### Fichier généré : `VERTEX.md`
+
+`ulk export --target vertex` génère `VERTEX.md` à la racine du projet — fichier de contexte
+qui documente l'auth ADC pour les agents qui en ont besoin. Il ne remplace pas `GEMINI.md`
+(maintenu manuellement) mais le complète pour les environnements cloud (CI, GCP, VPC-SC).
+
+### Mapping Vertex AI (identique Gemini CLI)
+
+| Alias ulk | Vertex AI model |
+|-----------|----------------|
+| opus | gemini-2.5-pro |
+| sonnet | gemini-2.5-flash |
+| haiku | gemini-2.0-flash |
+
+### Quand choisir Vertex AI vs Gemini CLI
+
+| Critère | Gemini CLI (GEMINI_API_KEY) | Vertex AI (ADC) |
+|---------|----------------------------|-----------------|
+| Setup | `export GEMINI_API_KEY=...` | `gcloud auth application-default login` |
+| Billing | Compte Google personnel | Projet GCP (facturation entreprise) |
+| Quotas | Partagés API | Isolés par projet |
+| CI/CD | Envar secret | Workload Identity (sans secret) |
+| Conformité | Usage personnel | Enterprise (IAM, CMEK, VPC-SC) |
+
 ## Régénération
 
 ```bash
 ulk export --target codex    # → skip AGENTS.md (maintenu main) — log informatif
 ulk export --target gemini   # → skip GEMINI.md (maintenu main) + copie .gemini/agents/
 ulk export --target mistral  # → copie .vibe/agents/
+ulk export --target vertex   # → génère VERTEX.md (auth ADC)
 ulk export --target all      # → tous les formats
 ulk export --target all --dry-run  # simuler
 ```
 
-**Périmètre `ulk export` (Option B, v6.0.1)** :
+**Périmètre `ulk export` (Option B, v6.0.1+vertex)** :
 
 | Fichier | Géré par | Comportement |
 |---------|----------|-------------|
@@ -167,6 +205,7 @@ ulk export --target all --dry-run  # simuler
 | `GEMINI.md` | Manuel | Skippé par `ulk export --target gemini` — éditer directement |
 | `.gemini/agents/*.md` | `ulk export` | Copié depuis `.gemini/agents/` du repo source |
 | `.vibe/agents/*.toml` | `ulk export` | Copié depuis `.vibe/agents/` du repo source |
+| `VERTEX.md` | `ulk export` | Généré depuis registry.json — documente auth ADC |
 
 Invariant d'idempotence (`Principe 7`) : relancer `ulk export` ne détruit aucun contenu enrichi.
 

@@ -1,4 +1,4 @@
-# Local LLM Protocol — apfel + ollama gemma3:1b
+# Local LLM Protocol — apfel + ollama qwen3.6:35b-a3b-mlx-bf16
 
 > Deux options de LLM local pour déléguer les micro-tâches mécaniques.
 > Toutes deux optionnelles — fallback Claude si absentes.
@@ -7,19 +7,19 @@
 
 ```bash
 APFEL=$(apfel -q "ok" >/dev/null 2>&1 && echo "yes" || echo "no")
-OLLAMA=$(ollama list 2>/dev/null | grep -q "gemma3:1b" && echo "yes" || echo "no")
+OLLAMA=$(ollama list 2>/dev/null | grep -q "qwen3.6:35b-a3b-mlx-bf16" && echo "yes" || echo "no")
 ```
 
 ## Comparatif
 
-| | apfel | ollama gemma3:1b |
-|--|-------|-----------------|
-| Plateforme | macOS 26+ Apple Silicon | macOS · Linux · Windows |
+| | apfel | ollama qwen3.6:35b-a3b-mlx-bf16 |
+|--|-------|----------------------------------|
+| Plateforme | macOS 26+ Apple Silicon | macOS Apple Silicon (MLX BF16) |
 | Contexte | ~4K tokens | 128K tokens |
-| Taille | — (Apple Intelligence) | ~815MB |
-| Vitesse | Ultra-rapide (Neural Engine) | ~2-5s |
-| Installation | `brew install Arthur-Ficial/tap/apfel` | `brew install ollama && ollama pull gemma3:1b` |
-| Idéal pour | Fichiers courts (< 200 lignes) | Diffs longs, commit messages |
+| Taille | — (Apple Intelligence) | ~20GB (MoE : ~3.5B params actifs) |
+| Vitesse | Ultra-rapide (Neural Engine) | ~2-5s (MoE efficace sur ANE) |
+| Installation | `brew install Arthur-Ficial/tap/apfel` | `brew install ollama && ollama pull qwen3.6:35b-a3b-mlx-bf16` |
+| Idéal pour | Fichiers courts (< 200 lignes) | Diffs longs, commit messages, raisonnement |
 
 ## Règle de priorité
 
@@ -36,7 +36,7 @@ Contexte long (diff, multi-fichiers) → ollama > apfel (stat seulement) > Claud
 if [ "$APFEL" = "yes" ] && [ "$(wc -l < "$file")" -lt 200 ]; then
   result=$(apfel -q -f "$file" "PROMPT")
 elif [ "$OLLAMA" = "yes" ]; then
-  result=$(head -200 "$file" | ollama run gemma3:1b "PROMPT" 2>/dev/null)
+  result=$(head -200 "$file" | ollama run qwen3.6:35b-a3b-mlx-bf16 "PROMPT" 2>/dev/null)
 else
   # Lire avec Read et analyser directement
 fi
@@ -46,7 +46,7 @@ fi
 
 ```bash
 if [ "$OLLAMA" = "yes" ]; then
-  result=$(git diff HEAD | ollama run gemma3:1b "PROMPT" 2>/dev/null)
+  result=$(git diff HEAD | ollama run qwen3.6:35b-a3b-mlx-bf16 "PROMPT" 2>/dev/null)
 elif [ "$APFEL" = "yes" ]; then
   result=$(apfel -q "PROMPT: $(git diff --stat HEAD)")
 else
@@ -75,7 +75,7 @@ fi
 
 ## Contraintes
 
-| | apfel | ollama gemma3:1b |
+| | apfel | ollama qwen3.6:35b-a3b-mlx-bf16 |
 |--|-------|-----------------|
 | Contexte max | ~4K tokens | 128K tokens |
 | Fichier max | < 200 lignes | Très large |

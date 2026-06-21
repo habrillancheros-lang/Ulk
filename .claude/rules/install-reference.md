@@ -117,6 +117,11 @@ Install : binaires releases GitHub (`obscura-{aarch64-macos|x86_64-macos|x86_64-
 Usage : `obscura fetch <url> --eval "<js>" [--selector S --wait-until networkidle --timeout 10000 --stealth]` · `obscura scrape urls.txt --concurrency N --eval "<js>" --format json` · `obscura serve --port 9222 --stealth`.
 Règle : *shot-scraper pour ce qui est visuel, Obscura pour ce qui est donnée*. Obscura prend les use cases scraping JS-rendered, JS eval, multi-URL parallèle (workers natifs Rust ~5-10× plus rapides que `shot-scraper multi`), serveur CDP (clients Puppeteer/Playwright). Protocole : `framework/agents/_shared/obscura-protocol.md`. Agents : visual-auditor (03), khadgar (02), seo-auditor (32), agamotto (17).
 
+gcloud CLI (Google Cloud SDK) — **opt-in pour Vertex AI ADC**. Requis uniquement si vous utilisez Google Gemini via Vertex AI (sans `GEMINI_API_KEY`). Non installé par `./install.sh` — setup manuel une fois par machine.
+Install : `brew install --cask google-cloud-sdk` (macOS) · `curl https://sdk.cloud.google.com | bash` (Linux). Vérifier : `gcloud --version`.
+Auth ADC : `gcloud auth application-default login` → écrit `~/.config/gcloud/application_default_credentials.json`. Projet : `gcloud config set project <project-id>`.
+Contexte ulk : `ulk export --target vertex` génère `VERTEX.md` documentant ce flow. Protocole : `framework/agents/_shared/multi-provider-protocol.md` § Vertex AI ADC. Requis si vous utilisez Gemini en contexte GCP/enterprise (IAM, VPC-SC, billing isolé) ; inutile si vous avez `GEMINI_API_KEY`.
+
 RTK (Rust Token Killer) — proxy CLI qui compresse la sortie des commandes verbose (-60 à -90% tokens). Adopté en base ulk depuis 2026-04-27 (priority `required` dans `framework/tools/cli-registry.json`).
 
 Install : `brew install rtk` (macOS) · `curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh` (Linux/macOS) · `cargo install --git https://github.com/rtk-ai/rtk` · binaires : github.com/rtk-ai/rtk/releases.

@@ -1,7 +1,8 @@
 ---
 title: Multi-LLM v2 — Gemini natif, modèles locaux, Codex amélioré
 type: feature
-status: todo
+status: done
+completed: 2026-06-21
 assigned: tony
 description: Extension du support multi-LLM — Gemini via Vertex AI ADC (sans clé API), amélioration du protocole modèles locaux (ollama/apfel), Codex mis à jour, `ulk export` étendu
 created: 2026-06-14
