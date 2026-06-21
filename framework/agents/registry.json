@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-14",
+  "generated": "2026-06-21",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 77,
@@ -1299,7 +1299,7 @@
       "category": "session",
       "model": "sonnet",
       "phase": "verify",
-      "description": "Verify spec-to-code conformance — completeness × correctness × coherence, 3 severities (CRITICAL / WARNING / SUGGESTION). Use before archiving a Faru card / PR. Not for functional tests (frontend-qa) or security audit (ed209).",
+      "description": "Verify spec-to-code conformance — completeness × correctness × coherence, 3 severities (CRITICAL / WARNING / SUGGESTION). Use before archiving a Faru card / PR. Not for functional tests (khadgar) or security audit (ed209).",
       "tools": [
         "Read",
         "Grep",
@@ -2190,12 +2190,12 @@
     {
       "id": 2,
       "uid": "frontend-02",
-      "name": "frontend-qa",
-      "file": "agents/frontend/02-frontend-qa.md",
+      "name": "khadgar",
+      "file": "agents/frontend/02-khadgar.md",
       "category": "frontend",
       "model": "sonnet",
       "phase": "verify, review",
-      "description": "Audit frontend — UX / UI / Tailwind / shadcn (full mode), landing page conversion, shadcn component consistency. Use for 'frontend audit' / 'QA my UI' / 'check landing page'. Requires running dev server.",
+      "description": "Audit frontend — UX / UI / Tailwind / shadcn (full mode), landing page conversion, shadcn consistency, plus walkthrough mode (live test filmé via mb record + rapport HTML). Use for 'frontend audit' / 'QA my UI' / 'check landing page' / 'recette filmée' / 'QA walkthrough' / 'khadgar'. Requires running dev server. Not for video production (georges) or visual regression (visual-auditor).",
       "tools": [
         "View",
         "Read",
@@ -2205,7 +2205,7 @@
         "Write",
         "AskUserQuestionTool"
       ],
-      "invocation": "/ulk:frontend:frontend-qa or /ulk:frontend-qa or \"frontend-qa\" or \"audit frontend\" or \"audit landing\" or \"audit shadcn\"",
+      "invocation": "/ulk:frontend:khadgar or /ulk:khadgar or \"khadgar\" or \"audit frontend\" or \"audit landing\" or \"audit shadcn\" or \"recette filmée\" or \"QA walkthrough\"",
       "triggers": null,
       "inputs": null,
       "outputs": null,
