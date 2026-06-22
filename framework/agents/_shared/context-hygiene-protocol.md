@@ -87,13 +87,16 @@ Un sub-agent (Task tool, `subagent_type:`) démarre avec un **contexte propre**.
 
 ### Conséquences pratiques
 
-| Pour | Conséquence |
-|------|-------------|
-| **Explorations lourdes** (grep multi-fichiers, recherche de patterns) | → toujours déléguer à un sub-agent (Explore, general-purpose) |
-| **Lecture de gros fichiers** dont seul un résumé compte | → sub-agent + demander un résumé borné |
-| **Recherches web** (WebFetch/WebSearch sur N pages) | → sub-agent dédié |
+| Pour | Sub-agent recommandé |
+|------|---------------------|
+| **Exploration codebase pour implémenter** (suit imports, mappe dépendances) | → `explore-codebase` |
+| **Recherche doc librairie** (Context7 MCP first) | → `explore-docs` |
+| **Recherche web rapide** (WebSearch + WebFetch, max 2–3 fetches) | → `websearch` |
+| **Exécution conditionnelle ≤5 tâches destructives** (vérifie avant d'agir) | → `action` |
+| **Explorations lourdes read-only** (grep multi-fichiers, inventaire) | → `Explore` ou `general-purpose` |
+| **Lecture de gros fichiers** dont seul un résumé compte | → `general-purpose` + résumé borné |
 | **Audits parallèles** (sécurité, perf, a11y) | → 1 sub-agent par axe, en parallèle |
-| **Synthèse finale** | → toujours faite par l'agent principal (qui a la vue d'ensemble) |
+| **Synthèse finale** | → toujours faite par l'agent principal (vue d'ensemble) |
 
 ### Anti-pattern
 
