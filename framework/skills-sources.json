@@ -443,5 +443,13 @@
     "type": "registry",
     "description": "Suite officielle Google Cloud (Apache-2.0, 20 skills, cherry-pick par slug). Slugs recommandés : google-cloud-basics (IAM, VPC, quotas), google-cloud-run (déploiement serverless), google-cloud-storage (GCS, lifecycle), google-cloud-sql, google-cloud-firestore, google-cloud-bigquery, google-cloud-logging, google-cloud-armor (WAF), google-agent-builder (Vertex AI Agent Builder), google-cloud-well-architected (framework). Installation : npx skills add google/skills --skill <slug>. Auth via ADC (voir multi-provider-protocol.md § Vertex AI ADC). Hints : tony (50) arbitrage GCP, picsou (56) waf-cost-optimization, ed209 (52) Cloud Armor.",
     "license": "Apache-2.0"
+  },
+  {
+    "slug": "asc-skills",
+    "repo": "rudrankriyam/asc-skills",
+    "skill": null,
+    "type": "registry",
+    "description": "Suite App Store Connect via le CLI `asc` (Rork) — 22 skills, cherry-pick par slug. Couvre l'intégralité du cycle de vie iOS/macOS : asc-signing-setup (certs, provisioning, sync), asc-build-lifecycle (builds Xcode, archives), asc-testflight-orchestration (groupes, testers, What to Test), asc-submission-health (validation, review status), asc-release-flow (release notes, go-live), asc-metadata-sync (metadata, screenshots, localization), asc-workflow (automations multi-étapes .asc/workflow.json), asc-xcode-build (build local), asc-aso-audit (ASO optimisation), asc-crash-triage (Crashlytics / crashes TestFlight), asc-notarization (notarisation macOS), asc-ppp-pricing (prix par région), asc-revenuecat-catalog-sync (IAP RevenueCat), asc-whats-new-writer (release notes IA). Installation : npx skills add rudrankriyam/asc-skills --skill <slug>. Hints d'invocation : isaac (27) phases signing/build/submit, andreide (48) build iOS.",
+    "license": "MIT"
   }
 ]

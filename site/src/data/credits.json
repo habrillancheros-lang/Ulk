@@ -579,6 +579,15 @@
       ]
     },
     {
+      "repo": "rudrankriyam/asc-skills",
+      "url": "https://github.com/rudrankriyam/asc-skills",
+      "license": "MIT",
+      "type": "registry",
+      "skills": [
+        "asc-skills"
+      ]
+    },
+    {
       "repo": "shadcn/improve",
       "url": "https://github.com/shadcn/improve",
       "license": "MIT",
