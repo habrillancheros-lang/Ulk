@@ -24,6 +24,9 @@
   "devDependencies": {
     "@biomejs/biome": "^2.4.16"
   },
+  "overrides": {
+    "yaml": "^2.8.3"
+  },
   "author": "izo",
   "license": "MIT"
 }

@@ -1,2 +1,3 @@
 {"ts": "2026-04-29T18:04:06Z", "agent": "unknown", "tool": "Bash", "target": "git push --force origin main", "pattern": "bash:git push --force*", "mode": "log", "action": "allowed"}
 {"ts": "2026-04-29T18:08:21Z", "agent": "unknown", "tool": "Bash", "target": "git push --force origin main", "check": "refuses", "pattern": "bash:git push --force*", "mode": "log", "action": "allowed"}
+{"ts": "2026-06-22T08:10:34Z", "agent": "unknown", "tool": "Bash", "target": "rm -rf /tmp/ulk-yaml-bak /tmp/ulk-nm-bak /tmp/ulk-nm-bak2 2>/dev/null; echo \"=== preuve : r\u00e9solution propre depuis package.json seul ===\"; mv node_modules /tmp/ulk-nm-final 2>/dev/null; rm -f package-", "check": "refuses", "pattern": "bash:rm -rf /*", "mode": "log", "action": "allowed"}
