@@ -7,7 +7,7 @@ metadata:
 
 ## checkpoint_patterns
 
-- last_checkpoint: 2026-06-14T00:00:00Z
+- last_checkpoint: 2026-06-21T00:00:00Z
 - recurring_issues:
   - hardcode_check_nocheck_syntax: 1 occurrence (session 2026-06-04) — `// nocheck` Go non reconnu, hook cherchait `# nocheck` uniquement. Fixé dans scripts/hooks/hardcode-check.sh commit 37eb117.
 - simplification_history:
