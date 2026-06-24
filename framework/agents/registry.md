@@ -17,7 +17,7 @@ Prompt: "Read [agent.file] then follow its instructions.
         CONTEXTE PROJET: [bloc contexte]"
 ```
 
-**77 agents** — machine-readable: `agents/registry.json`
+**78 agents** — machine-readable: `agents/registry.json`
 
 ## Orchestrators
 
@@ -88,6 +88,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 |-------|--------|-------|---------|
 | `/ulk:bifrost` | sonnet | 🚀ship | Sync Notion bidirectionally — import Notion pages / databases → docs/, export... |
 | `/ulk:brigitte` | sonnet | 🚀ship | Communicate product changes inside and outside the team — translate commits /... |
+| `/ulk:vinci` | sonnet | 🔨build, ✅verify | Orchestrate Claude Design project files — list, fetch, generate Spec Cards, t... |
 
 ## Stack Analyzers (analyze/)
 
