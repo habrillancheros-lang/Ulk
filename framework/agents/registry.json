@@ -2,7 +2,7 @@
   "generated": "2026-06-24",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
-  "count": 77,
+  "count": 78,
   "agents": [
     {
       "id": 18,
@@ -1551,6 +1551,44 @@
       "sunset_when": null,
       "sphere": "messagers",
       "epithet": "traductrice pour les mortels"
+    },
+    {
+      "id": 80,
+      "uid": "80",
+      "name": "vinci",
+      "file": "agents/sync/80-vinci.md",
+      "category": "sync",
+      "model": "sonnet",
+      "phase": "build, verify",
+      "description": "Orchestrate Claude Design project files — list, fetch, generate Spec Cards, track implementation status, detect visual drift. Use for 'vinci' / 'claude design' / 'design sync' / 'spec card' / 'design impl'. Not for Figma (agamotto), design system tokens (agathe), or visual audit (visual-auditor).",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Write",
+        "Edit",
+        "Task",
+        "AskUserQuestionTool",
+        "DesignSync"
+      ],
+      "invocation": "/ulk:vinci or \"vinci\" or \"claude design\" or \"design sync\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null,
+      "sphere": "messagers",
+      "epithet": "architecte du pont art-code"
     },
     {
       "id": null,

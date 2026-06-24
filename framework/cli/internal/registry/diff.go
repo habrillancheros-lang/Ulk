@@ -46,6 +46,14 @@ var Buckets = []BucketDef{
 	{Key: "skills/claude-health", Module: "claude-health", Path: "framework/community-skills/claude-health"},
 	{Key: "skills/understand-anything", Module: "understand-anything", Path: "framework/community-skills/understand-anything"},
 	{Key: "skills/jeffallan-skills", Module: "jeffallan-skills", Path: "framework/community-skills/jeffallan-skills"},
+	{Key: "skills/oneshot", Module: "oneshot", Path: "framework/community-skills/oneshot"},
+	{Key: "skills/prompt-creator", Module: "prompt-creator", Path: "framework/community-skills/prompt-creator"},
+	{Key: "skills/merge", Module: "merge", Path: "framework/community-skills/merge"},
+	{Key: "skills/skill-manager", Module: "skill-manager", Path: "framework/community-skills/skill-manager"},
+	{Key: "skills/environments-manager", Module: "environments-manager", Path: "framework/community-skills/environments-manager"},
+	{Key: "skills/agents-managers", Module: "agents-managers", Path: "framework/community-skills/agents-managers"},
+	{Key: "skills/nextjs", Module: "nextjs-skills", Path: "framework/community-skills/nextjs"},
+	{Key: "skills/playwright-qa", Module: "playwright-qa", Path: "framework/community-skills/playwright-qa"},
 }
 
 // ComputeChecksums hashes each active bucket in sourceDir.

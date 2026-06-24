@@ -18,75 +18,83 @@ import (
 // installFlags holds all parsed flags for `ulk install`.
 type installFlags struct {
 	// module toggles
-	withVPS                bool
-	withTeams              bool
-	withFigmaMCP           bool
-	withAddy               bool
-	withA11y               bool
-	withObsidian           bool
-	withNothing            bool
-	withMemoryLoop         bool
-	withXavier             bool
-	withTelemetry          bool
-	withCWBAppIcon         bool
-	withManagedAgents      bool
-	withHue                bool
-	withCaveman            bool
-	withCavemanOutput      bool
-	withTechDebt           bool
-	withEngineeringRules   bool
-	withCavemanShrink      bool
-	withLogoGenerator      bool
-	withWebDesign          bool
-	withUXMovement         bool
-	withLawsOfUX           bool
-	withLangGame           bool
-	withVisualExplainer    bool
-	withAIAdoption         bool
-	withEhmoWeb            bool
-	withAccountability     bool
-	withContextMode        bool
-	withRefusalScope       bool
-	withSentinel           bool
-	withStatusline         bool
-	withFaru               bool
-	withoutFaru            bool
-	withoutObsidianSkills  bool
-	withUpdateCheck        bool
-	withoutUpdateCheck     bool
-	withHandoff            bool
-	withAgentBootstrap     bool
-	withAutoSkillReview    bool
-	withKami               bool
-	withCodeGraph          bool
-	withCloudCLIs          bool
-	withDatabaseCLIs       bool
-	withSecurityCLIs       bool
-	withNotifCLIs          bool
-	withContainerCLIs      bool
-	withMonitoringCLIs     bool
-	withAICLIs             bool
-	withDocCLIs            bool
-	withDataCLIs           bool
-	withDesignCLIs         bool
-	withDevOpsCLIs         bool
-	withMobileCLIs         bool
-	withCurlMD             bool
-	withMiniBrowser        bool
-	withSessionDefaults    bool
-	withTokenEfficient     bool
-	withBestPractice       bool
-	withClaudeSEO          bool
-	withClaudeHealth       bool
-	withUnderstandAnything bool
-	withJeffallanSkills    bool
-	withClaudeHUD          bool
-	withClaudeSubconscious bool
-	withCodeburn           bool
-	withClaudoscope        bool
-	withClaudeReplay       bool
-	withDesktopRecorder    bool
-	withFigmaSkills        bool
+	withVPS                 bool
+	withTeams               bool
+	withFigmaMCP            bool
+	withAddy                bool
+	withA11y                bool
+	withObsidian            bool
+	withNothing             bool
+	withMemoryLoop          bool
+	withXavier              bool
+	withTelemetry           bool
+	withCWBAppIcon          bool
+	withManagedAgents       bool
+	withHue                 bool
+	withCaveman             bool
+	withCavemanOutput       bool
+	withTechDebt            bool
+	withEngineeringRules    bool
+	withCavemanShrink       bool
+	withLogoGenerator       bool
+	withWebDesign           bool
+	withUXMovement          bool
+	withLawsOfUX            bool
+	withLangGame            bool
+	withVisualExplainer     bool
+	withAIAdoption          bool
+	withEhmoWeb             bool
+	withAccountability      bool
+	withContextMode         bool
+	withRefusalScope        bool
+	withSentinel            bool
+	withStatusline          bool
+	withFaru                bool
+	withoutFaru             bool
+	withoutObsidianSkills   bool
+	withUpdateCheck         bool
+	withoutUpdateCheck      bool
+	withHandoff             bool
+	withAgentBootstrap      bool
+	withAutoSkillReview     bool
+	withKami                bool
+	withCodeGraph           bool
+	withCloudCLIs           bool
+	withDatabaseCLIs        bool
+	withSecurityCLIs        bool
+	withNotifCLIs           bool
+	withContainerCLIs       bool
+	withMonitoringCLIs      bool
+	withAICLIs              bool
+	withDocCLIs             bool
+	withDataCLIs            bool
+	withDesignCLIs          bool
+	withDevOpsCLIs          bool
+	withMobileCLIs          bool
+	withCurlMD              bool
+	withMiniBrowser         bool
+	withSessionDefaults     bool
+	withTokenEfficient      bool
+	withBestPractice        bool
+	withClaudeSEO           bool
+	withClaudeHealth        bool
+	withUnderstandAnything  bool
+	withJeffallanSkills     bool
+	withClaudeHUD           bool
+	withClaudeSubconscious  bool
+	withCodeburn            bool
+	withClaudoscope         bool
+	withClaudeReplay        bool
+	withDesktopRecorder     bool
+	withOneshot             bool
+	withPromptCreator       bool
+	withMerge               bool
+	withSkillManager        bool
+	withEnvironmentsManager bool
+	withAgentsManagers      bool
+	withNextJSSkills        bool
+	withPlaywrightQA        bool
+	withFigmaSkills         bool
 	// behaviour
 	dryRun    bool
 	noTUI     bool
@@ -178,6 +186,14 @@ func init() {
 	f.Bool("with-claudoscope", false, "Print install instructions for Claudoscope macOS dashboard (cordwainersmith)")
 	f.Bool("with-claude-replay", false, "Print install instructions for claude-replay HTML session replayer (es617)")
 	f.Bool("with-desktop-recorder-skill", false, "Install desktop-recorder skill (MobAI-App, MIT) + deskagent CLI (brew, macOS 14+ Apple Silicon) — macOS screencasts via ScreenCaptureKit")
+	f.Bool("with-oneshot-skill", false, "Install /oneshot skill (izo, MIT) — ultra-fast Explore→Code→Test→Ship workflow, absorbs commit+ultrathink")
+	f.Bool("with-prompt-creator-skill", false, "Install /prompt-creator skill (izo, MIT) — expert prompt engineering for Claude/GPT, Phase 0 discovery interview (from grill-me)")
+	f.Bool("with-merge-skill", false, "Install /merge skill (izo, MIT) — intelligent branch merge + Mode FIX for PR review comments (absorbs fix-pr-comments)")
+	f.Bool("with-skill-manager-skill", false, "Install /skill-manager skill (izo, MIT) — SKILL.md authoring across platforms + AGENTS.md/rules management (absorbs rules-manager)")
+	f.Bool("with-environments-manager-skill", false, "Install /environments-manager skill (izo, MIT) — per-worktree setup for Claude Code, Cursor, Codex; worktree-up/down/dev scripts")
+	f.Bool("with-agents-managers-skill", false, "Install /agents-managers skill (izo, MIT) — expert guide for creating Claude Code agents with ulk conventions")
+	f.Bool("with-nextjs-skills", false, "Install Next.js skill bundle (izo, MIT) — 4 skills: nextjs-setup-project, nextjs-add-prisma-db, nextjs-setup-better-auth, create-vitejs-app")
+	f.Bool("with-playwright-qa-skill", false, "Install /playwright-qa skill (Shubham Sharma, MIT) — live QA audit: headed browser, video+chapters, console errors, HTML report")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("fast", false, "Quick reinstall — skips wizard, plain output")
@@ -460,6 +476,14 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-claudoscope", &flags.withClaudoscope)
 	boolFlag("with-claude-replay", &flags.withClaudeReplay)
 	boolFlag("with-desktop-recorder-skill", &flags.withDesktopRecorder)
+	boolFlag("with-oneshot-skill", &flags.withOneshot)
+	boolFlag("with-prompt-creator-skill", &flags.withPromptCreator)
+	boolFlag("with-merge-skill", &flags.withMerge)
+	boolFlag("with-skill-manager-skill", &flags.withSkillManager)
+	boolFlag("with-environments-manager-skill", &flags.withEnvironmentsManager)
+	boolFlag("with-agents-managers-skill", &flags.withAgentsManagers)
+	boolFlag("with-nextjs-skills", &flags.withNextJSSkills)
+	boolFlag("with-playwright-qa-skill", &flags.withPlaywrightQA)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("fast", &flags.fast)
@@ -546,6 +570,14 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("claudoscope", flags.withClaudoscope)
 	set("claude-replay", flags.withClaudeReplay)
 	set("desktop-recorder", flags.withDesktopRecorder)
+	set("oneshot", flags.withOneshot)
+	set("prompt-creator", flags.withPromptCreator)
+	set("merge", flags.withMerge)
+	set("skill-manager", flags.withSkillManager)
+	set("environments-manager", flags.withEnvironmentsManager)
+	set("agents-managers", flags.withAgentsManagers)
+	set("nextjs-skills", flags.withNextJSSkills)
+	set("playwright-qa", flags.withPlaywrightQA)
 
 	// --without-* flags: explicit opt-out for modules that are enabledByDefault.
 	// These run AFTER the additive --with-* loop so the user's intent wins.
