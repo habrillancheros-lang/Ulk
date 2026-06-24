@@ -268,46 +268,6 @@ func impactedAgents(reg *registry.CLIRegistry, command string) []string {
 	return nil
 }
 
-// printRegistryImpact reports missing tools from the full registry that have
-// impacted agents, for tools not already shown in the keyTools list.
-func printRegistryImpact(reg *registry.CLIRegistry) {
-	// build set of already-shown commands
-	shown := make(map[string]bool, len(keyTools))
-	for _, t := range keyTools {
-		shown[t.name] = true
-	}
-
-	var lines []string
-	for _, t := range reg.Tools {
-		if shown[t.Command] {
-			continue
-		}
-		if _, err := exec.LookPath(t.Command); err == nil {
-			continue
-		}
-		var agents []string
-		for _, a := range t.RequiredBy {
-			if !strings.HasPrefix(a, "--") {
-				agents = append(agents, a)
-			}
-		}
-		if len(agents) == 0 {
-			continue
-		}
-		lines = append(lines, fmt.Sprintf("  ❌  %-18s — %d agent(s) dégradé(s): %s",
-			t.Command, len(agents), strings.Join(agents, ", ")))
-	}
-
-	if len(lines) > 0 {
-		fmt.Println()
-		fmt.Println("Outils manquants avec impact agent:")
-		fmt.Println()
-		for _, l := range lines {
-			fmt.Println(l)
-		}
-	}
-}
-
 // ── helpers ─────────────────────────────────────────────────────────────────
 
 func dirExists(path string) bool {

@@ -21,7 +21,6 @@ var (
 	styleOutDim     = lipgloss.NewStyle().Foreground(cSurface2)
 	styleOutChanged = lipgloss.NewStyle().Foreground(cMauve)
 	styleOutHint    = lipgloss.NewStyle().Foreground(cSubtext0)
-	styleOutCmd     = lipgloss.NewStyle().Foreground(cGreen).Background(cSurface0).PaddingLeft(1).PaddingRight(1)
 	styleOutCount   = lipgloss.NewStyle().Foreground(cMauve).Bold(true)
 )
 
@@ -33,51 +32,7 @@ func PrintTitle(title string) {
 	fmt.Println()
 }
 
-// PrintSuccess prints a green success line.
-func PrintSuccess(msg string) {
-	fmt.Printf("  %s  %s\n", styleOutOK.Render("✓"), styleOutValue.Render(msg))
-}
-
-// PrintFail prints a peach failure line with optional hint.
-func PrintFail(msg, hint string) {
-	line := fmt.Sprintf("  %s  %s", styleOutFail.Render("✗"), styleOutValue.Render(msg))
-	if hint != "" {
-		line += "  " + styleOutHint.Render("→ "+hint)
-	}
-	fmt.Println(line)
-}
-
-// ── status ───────────────────────────────────────────────────────────────────
-
-// PrintStatusCounts prints the 3 counters for `ulk status`.
-func PrintStatusCounts(nCmds, nAgents, nSkills int) {
-	dot := styleOutDim.Render("  ·  ")
-	fmt.Println("  " +
-		styleOutLabel.Render("Commands") + styleOutCount.Render(fmt.Sprintf("%d", nCmds)) +
-		dot +
-		styleOutLabel.Render("Subagents") + styleOutCount.Render(fmt.Sprintf("%d", nAgents)) +
-		dot +
-		styleOutLabel.Render("Skills") + styleOutCount.Render(fmt.Sprintf("%d", nSkills)))
-	fmt.Println()
-}
-
 // ── doctor / verify ──────────────────────────────────────────────────────────
-
-// CheckLine prints one diagnostic line: ✓ / ✗ / ⚡ (auto-fixed).
-func CheckLine(ok, fixed bool, label, hint string) {
-	switch {
-	case ok:
-		fmt.Printf("  %s  %s\n", styleOutOK.Render("✓"), styleOutValue.Render(label))
-	case fixed:
-		fmt.Printf("  %s  %s\n", styleOutWarn.Render("⚡"), styleOutValue.Render(label)+" "+styleOutMuted.Render("(auto-fixed)"))
-	default:
-		line := fmt.Sprintf("  %s  %s", styleOutFail.Render("✗"), styleOutValue.Render(label))
-		if hint != "" {
-			line += "  " + styleOutHint.Render("→ "+hint)
-		}
-		fmt.Println(line)
-	}
-}
 
 // DoctorItem is one check result for BuildDoctorContent.
 type DoctorItem struct {
@@ -123,23 +78,6 @@ func BuildDoctorContent(items []DoctorItem, pass, fail, fixed int) string {
 	return b.String()
 }
 
-// PrintDoctorSummary prints the pass/fail/fixed summary line.
-func PrintDoctorSummary(pass, fail, fixed int) {
-	fmt.Println()
-	fmt.Println(styleDivider.Render("  " + strings.Repeat("─", 52)))
-	parts := []string{
-		styleOutOK.Render(fmt.Sprintf("%d passé(s)", pass)),
-	}
-	if fail > 0 {
-		parts = append(parts, styleOutFail.Render(fmt.Sprintf("%d échoué(s)", fail)))
-	}
-	if fixed > 0 {
-		parts = append(parts, styleOutWarn.Render(fmt.Sprintf("%d corrigé(s)", fixed)))
-	}
-	fmt.Println("  " + strings.Join(parts, styleOutDim.Render("  ·  ")))
-	fmt.Println()
-}
-
 // ── check ────────────────────────────────────────────────────────────────────
 
 // ToolEntry is one row in the CLI tools list.
@@ -148,29 +86,6 @@ type ToolEntry struct {
 	Hint  string
 	Found bool
 	Path  string
-}
-
-// PrintCheckTools prints the CLI tools grid for `ulk check`.
-func PrintCheckTools(tools []ToolEntry, agents []AgentImpact) {
-	fmt.Println()
-	for _, t := range tools {
-		if t.Found {
-			fmt.Printf("  %s  %-16s%s\n",
-				styleOutOK.Render("✓"),
-				styleOutValue.Render(t.Name),
-				styleOutMuted.Render(t.Path))
-		} else {
-			impact := agentImpactFor(t.Name, agents)
-			line := fmt.Sprintf("  %s  %-16s%s",
-				styleOutMuted.Render("○"),
-				styleOutMuted.Render(t.Name),
-				styleOutHint.Render(t.Hint+" — non trouvé"))
-			if impact != "" {
-				line += " " + styleOutFail.Render(impact)
-			}
-			fmt.Println(line)
-		}
-	}
 }
 
 // AgentImpact carries the CLI-to-agent impact info for --impact mode.
@@ -188,75 +103,7 @@ func agentImpactFor(cmd string, impacts []AgentImpact) string {
 	return ""
 }
 
-// PrintCheckSummary prints the found/total count.
-func PrintCheckSummary(found, total int) {
-	fmt.Println()
-	if found == total {
-		fmt.Printf("  %s  %s\n", styleOutOK.Render("✓"), styleOutValue.Render(fmt.Sprintf("%d/%d outils trouvés", found, total)))
-	} else {
-		fmt.Printf("  %s  %s\n",
-			styleOutWarn.Render("!"),
-			styleOutValue.Render(fmt.Sprintf("%d/%d outils trouvés", found, total)))
-	}
-	fmt.Println()
-}
-
-// PrintCheckSkills prints the installed skills list.
-func PrintCheckSkills(skills []string) {
-	for _, s := range skills {
-		fmt.Printf("  %s  %s\n", styleOutOK.Render("✓"), styleOutValue.Render(s))
-	}
-	if len(skills) == 0 {
-		fmt.Printf("  %s  %s\n", styleOutMuted.Render("○"), styleOutMuted.Render("aucune skill ulk — lancez ulk install"))
-	} else {
-		fmt.Println()
-		fmt.Printf("  %s skill(s)\n", styleOutCount.Render(fmt.Sprintf("%d", len(skills))))
-	}
-	fmt.Println()
-}
-
 // ── clean ─────────────────────────────────────────────────────────────────────
-
-// PrintOrphanReport prints the orphan report for `ulk clean`.
-func PrintOrphanReport(r *installer.OrphanReport) {
-	if len(r.Commands) > 0 {
-		fmt.Printf("  %s %s\n",
-			styleOutChanged.Render("Commands"),
-			styleOutDim.Render(fmt.Sprintf("(%d)", len(r.Commands))))
-		for _, rel := range r.Commands {
-			fmt.Printf("    %s  %s\n", styleOutDim.Render("·"), styleOutMuted.Render("commands/ulk/"+rel))
-		}
-		fmt.Println()
-	}
-	if len(r.Agents) > 0 {
-		fmt.Printf("  %s %s\n",
-			styleOutChanged.Render("Agents"),
-			styleOutDim.Render(fmt.Sprintf("(%d)", len(r.Agents))))
-		for _, name := range r.Agents {
-			fmt.Printf("    %s  %s\n", styleOutDim.Render("·"), styleOutMuted.Render("agents/"+name))
-		}
-		fmt.Println()
-	}
-	if len(r.Skills) > 0 {
-		fmt.Printf("  %s %s\n",
-			styleOutChanged.Render("Skills"),
-			styleOutDim.Render(fmt.Sprintf("(%d)", len(r.Skills))))
-		for _, name := range r.Skills {
-			fmt.Printf("    %s  %s\n", styleOutDim.Render("·"), styleOutMuted.Render("skills/"+name+"/"))
-		}
-		fmt.Println()
-	}
-}
-
-// PrintCleanDryRun prints the dry-run footer.
-func PrintCleanDryRun(n int) {
-	fmt.Println(styleDivider.Render("  " + strings.Repeat("─", 52)))
-	fmt.Printf("  %s  %s\n",
-		styleOutWarn.Render("~"),
-		styleOutValue.Render(fmt.Sprintf("%d orphelin(s) détecté(s)", n))+
-			"  "+styleOutHint.Render("→ lancez ulk clean pour supprimer"))
-	fmt.Println()
-}
 
 // PrintCleanDone prints the success footer after actual removal.
 func PrintCleanDone(n int) {
@@ -285,50 +132,7 @@ type SkillSource struct {
 	Source  string
 }
 
-// PrintSkillsList prints the skill sources table.
-func PrintSkillsList(sources []SkillSource) {
-	colSlug := 28
-	colType := 10
-	colLic := 8
-	header := fmt.Sprintf("  %-*s  %-*s  %-*s  %s",
-		colSlug, "SLUG", colType, "TYPE", colLic, "LICENCE", "SOURCE")
-	fmt.Println(styleOutDim.Render(header))
-	fmt.Println(styleOutDim.Render("  " + strings.Repeat("─", 52)))
-	for _, s := range sources {
-		slug := styleOutValue.Render(s.Slug)
-		typ := styleOutMuted.Render(s.Type)
-		lic := styleOutMuted.Render(s.License)
-		src := styleOutHint.Render(s.Source)
-		fmt.Printf("  %-*s  %-*s  %-*s  %s\n",
-			colSlug+lipgloss.Width(slug)-len(s.Slug), slug,
-			colType+lipgloss.Width(typ)-len(s.Type), typ,
-			colLic+lipgloss.Width(lic)-len(s.License), lic,
-			src)
-	}
-	fmt.Println()
-	fmt.Printf("  %s source(s)\n", styleOutCount.Render(fmt.Sprintf("%d", len(sources))))
-	fmt.Println()
-}
-
 // ── rollback ─────────────────────────────────────────────────────────────────
-
-// PrintRollbackInfo prints the backup card for `ulk rollback`.
-func PrintRollbackInfo(info *installer.BackupInfo) {
-	label := func(s string) string { return styleOutLabel.Render(s) }
-	val := func(s string) string { return styleOutValue.Render(s) }
-	fmt.Printf("  %s%s\n", label("Chemin"), val(info.Path))
-	fmt.Printf("  %s%s\n", label("Version"), val(info.Version))
-	fmt.Printf("  %s%s\n", label("Créée"), val(info.CreatedAt.Format("2006-01-02 15:04:05 UTC")))
-	fmt.Println()
-}
-
-// PrintRollbackDryRun prints the dry-run footer.
-func PrintRollbackDryRun() {
-	fmt.Printf("  %s  %s\n",
-		styleOutWarn.Render("~"),
-		styleOutMuted.Render("(dry-run — aucun changement appliqué)"))
-	fmt.Println()
-}
 
 // PrintRollbackRestoring prints the "restoring" line.
 func PrintRollbackRestoring() {
@@ -454,60 +258,6 @@ func PrintSkillsUpdateDone(ok int) {
 		styleOutOK.Render("✓"),
 		styleOutValue.Render(fmt.Sprintf("%d skill(s) mis à jour", ok)))
 	fmt.Println()
-}
-
-// ── verify ────────────────────────────────────────────────────────────────────
-
-// PrintVerifyHeader prints the `ulk verify` opening line.
-func PrintVerifyHeader() {
-	fmt.Printf("  %s  %s\n",
-		styleOutChanged.Render("↻"),
-		styleOutValue.Render("Vérification de l'installation…"))
-	fmt.Println()
-}
-
-// PrintVerifySummary prints the verify pass/fail summary.
-func PrintVerifySummary(pass, fail int) {
-	fmt.Println()
-	fmt.Println(styleDivider.Render("  " + strings.Repeat("─", 52)))
-	if fail == 0 {
-		fmt.Printf("  %s  %s\n",
-			styleOutOK.Render("✓"),
-			styleOutValue.Render(fmt.Sprintf("%d vérification(s) passée(s)", pass)))
-	} else {
-		fmt.Printf("  %s  %s  %s  %s\n",
-			styleOutFail.Render("✗"),
-			styleOutOK.Render(fmt.Sprintf("%d passée(s)", pass)),
-			styleOutDim.Render("·"),
-			styleOutFail.Render(fmt.Sprintf("%d échouée(s)", fail)))
-	}
-	fmt.Println()
-}
-
-// PrintVerifyOptional prints the optional LLM section header.
-func PrintVerifyOptional() {
-	fmt.Println()
-	fmt.Printf("  %s\n", styleOutDim.Render("LLM local (optionnel — 0 token Claude)"))
-	fmt.Println()
-}
-
-// PrintVerifyOptionalItem prints one optional LLM tool line.
-func PrintVerifyOptionalItem(ok bool, name, hint string) {
-	if ok {
-		fmt.Printf("  %s  %s\n", styleOutOK.Render("✓"), styleOutValue.Render(name))
-	} else {
-		fmt.Printf("  %s  %-18s%s\n",
-			styleOutMuted.Render("○"),
-			styleOutMuted.Render(name),
-			styleOutHint.Render(hint))
-	}
-}
-
-// ── shared helpers ────────────────────────────────────────────────────────────
-
-// PrintCmd renders a command suggestion in the Done-screen style.
-func PrintCmd(cmd string) string {
-	return styleOutCmd.Render(cmd)
 }
 
 // ── Build* helpers (string content for panel display) ────────────────────────

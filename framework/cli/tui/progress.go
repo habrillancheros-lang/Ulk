@@ -44,7 +44,7 @@ const barWidth = 40
 // pedagogyFloor is the minimum time a module's micro-explanation (Why) stays
 // visible. Without it, a fast install would flip the didactic text faster than
 // a reader can parse it — the text would just flicker. UX constraint (Agathe).
-const pedagogyFloor = 1200 * time.Millisecond
+const pedagogyFloor = 1200 * time.Millisecond // nocheck — UX floor documenté ci-dessus
 
 // ── Messages ──────────────────────────────────────────────────────────────────
 
@@ -348,31 +348,6 @@ func (p *ProgressPrinter) Step(step, detail string) {
 		if why := p.pedagogy[step].Why; why != "" {
 			fmt.Printf("  %s  %s\n", strings.Repeat(" ", 20), sprintDim("↳ "+why))
 		}
-	}
-}
-
-// SubStep prints a per-tool line indented under the current step.
-// In non-TUI mode we skip "installing" lines (they would be replaced by the
-// final state and add noise on a flat stdout) and only print final outcomes.
-func (p *ProgressPrinter) SubStep(tool, status, detail string) {
-	if status == SubStatusInstalling {
-		return
-	}
-	var glyph string
-	switch status {
-	case SubStatusInstalled:
-		glyph = "✓"
-	case SubStatusSkipped:
-		glyph = "⊘"
-	case SubStatusFailed:
-		glyph = "✗"
-	default:
-		glyph = "·"
-	}
-	if detail != "" {
-		fmt.Printf("         %s %s — %s\n", glyph, tool, detail)
-	} else {
-		fmt.Printf("         %s %s\n", glyph, tool)
 	}
 }
 

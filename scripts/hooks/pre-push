@@ -14,6 +14,20 @@ echo "▶ pre-push gate — go test + node --test"
 if command -v go >/dev/null 2>&1; then
   ( cd framework/cli && go test ./... ) || {
     echo "✗ go test échoué — push bloqué" >&2; exit 1; }
+
+  # --- 1b. deadcode — bloque la réintroduction de fonctions mortes (-test inclut
+  #          le code de test pour ne pas faux-positiver sur les helpers sous test).
+  if command -v deadcode >/dev/null 2>&1; then
+    DEAD=$(cd framework/cli && deadcode -test ./... 2>/dev/null)
+  else
+    DEAD=$(cd framework/cli && go run golang.org/x/tools/cmd/deadcode@latest -test ./... 2>/dev/null)
+  fi
+  if [ -n "$DEAD" ]; then
+    echo "✗ deadcode — fonction(s) morte(s) détectée(s), push bloqué :" >&2
+    echo "$DEAD" >&2
+    echo "  → supprimez-les ou câblez-les (cf. 2026-06-24-chore-cli-dead-code)" >&2
+    exit 1
+  fi
 else
   echo "⚠️  go absent — gate Go sauté" >&2
 fi

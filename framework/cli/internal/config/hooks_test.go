@@ -10,14 +10,6 @@ import (
 // fixturesDir pointe vers les fixtures réelles du projet
 var fixturesDir = filepath.Join("..", "..", "..", "..", ".claude", "hooks-examples")
 
-func writeJSON(t *testing.T, dir, name string, v any) string {
-	t.Helper()
-	data, _ := json.Marshal(v)
-	p := filepath.Join(dir, name)
-	os.WriteFile(p, data, 0644)
-	return p
-}
-
 func readHooks(t *testing.T, path string) map[string][]HookEntry {
 	t.Helper()
 	data, err := os.ReadFile(path)
