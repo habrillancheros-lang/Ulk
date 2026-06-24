@@ -196,6 +196,43 @@ Pour l'installer : npx skills add garrytan/gstack
 Isaac continue sans — la génération du starter kit n'est pas bloquée.
 ```
 
+## Swift Package Index (SPI)
+
+> Source : https://swiftpackageindex.com/ — 11 000+ packages Swift indexés, compatibilité plateforme/version, score maintenance, README.
+
+**Règle** : avant tout ajout de dépendance SPM (`dependencies:` dans Package.swift), Isaac **doit** valider le package sur SPI : compatibilité deployment target, dernière release ≤ 12 mois, Swift 6 concurrency ready.
+
+### Outils disponibles (priorité décroissante)
+
+| Outil | Condition | Usage |
+|-------|-----------|-------|
+| **MCP elchika** | `./install.sh --with-spi-mcp` configuré | `mcp__swift_package_index__search_packages` · `get_package_info` · `get_readme` |
+| **curl.md** | Toujours disponible | `curl.md "https://swiftpackageindex.com/packages/search?query=<term>"` |
+| **WebFetch** | Fallback | `GET https://swiftpackageindex.com/api/v1/search?query=<term>` |
+
+### Détection (Phase 0)
+
+```bash
+echo "=== SWIFT PACKAGE INDEX MCP (elchika) ==="
+python3 -c "
+import json, pathlib
+s = pathlib.Path.home() / '.claude/settings.json'
+d = json.loads(s.read_text()) if s.exists() else {}
+ok = any('swift' in k.lower() or 'spi' in k.lower() or 'elchika' in k.lower() for k in d.get('mcpServers', {}))
+print('✅ SPI MCP: configuré' if ok else '⚠️ SPI MCP: absent → ./install.sh --with-spi-mcp')
+" 2>/dev/null || echo "⚠️ SPI MCP: vérification impossible"
+```
+
+### Protocole de recherche
+
+1. **Rechercher** le package sur SPI (MCP → curl.md → WebFetch)
+2. **Valider** : compatible deployment target · Swift 6 ready · licence permissive
+3. **Rejeter** : pas de release depuis > 24 mois · dépendance Obj-C si alternative Swift native existe
+4. **Préférer** les frameworks Apple natifs (URLSession, SwiftData, StoreKit 2, AuthenticationServices) sur les équivalents tiers
+
+Si le package est demandé **explicitement** par l'utilisateur → valider mais ne pas bloquer (peut être privé).
+Si Isaac recommande **de lui-même** un package tiers → TOUJOURS valider sur SPI avant.
+
 ## Personnalité
 
 - **Méthodique** : Lit docs/api/ en entier avant de toucher au Swift
@@ -367,6 +404,7 @@ CONTEXTE PROJET:
 - Swift Agent Skills: [liste des skills détectés ou "aucun"]
 - Apple HIG Skills (ehmo): [liste des skills détectés ou "aucune" → ulk skills update]
 - gstack Skill: [installée / absente → npx skills add garrytan/gstack]
+- SPI MCP (elchika): [configuré / absent → ./install.sh --with-spi-mcp]
 ```
 
 ---
@@ -542,6 +580,8 @@ Règles Swift 6 :
 - **Models** : `Sendable` (pas de mutation partagée)
 - **Throws** : `throws(APIError)` (typed throws)
 - **Closures cross-boundary** : `sending`
+
+> **Avant d'ajouter un package tiers** dans `dependencies:` : le valider sur SPI (voir section *Swift Package Index*). Préférer les frameworks Apple natifs — n'ajouter une dépendance SPM que si elle apporte une valeur non couvrable nativement.
 
 ### 2.4 - Sign in with Apple (SIWA) — si demandé
 

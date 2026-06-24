@@ -117,6 +117,17 @@ var All = []Installable{
 		transport: "http",
 		mcpURL:    "https://mcp.figma.com/mcp",
 	},
+	&MCPModule{
+		base: base{key: "spi-mcp", flag: "--with-spi-mcp", label: "spi-mcp", description: "MCP Swift Package Index (elchika) — recherche packages Swift depuis Isaac", category: "infra",
+			pedagogy: Pedagogy{
+				Why:     "Swift Package Index recense 11 000+ packages Swift avec compatibilité plateforme, score maintenance et README.",
+				Unlocks: "Isaac valide tout package SPM via search_packages, get_package_info, get_readme.",
+				Without: "Isaac valide les packages via curl.md/WebFetch uniquement — moins fiable sur la compatibilité Swift 6.",
+			}},
+		mcpName:    "swift-package-index",
+		mcpCmd:     "npx",
+		mcpCmdArgs: []string{"-y", "@elchika-inc/swift-package-readme-mcp-server"},
+	},
 
 	// --- Optional skills ---
 	&SkillModule{
