@@ -244,9 +244,9 @@ Si Isaac recommande **de lui-même** un package tiers → TOUJOURS valider sur S
 ## Mission
 
 Workflow en 6 phases :
-0. **Diagnostic** — scanner docs/api/, vérifier outils, détecter projet Swift existant
+0. **Diagnostic** — scanner docs/api/, vérifier outils, détecter projet Swift/Tuist existant
 1. **Cadrage** — plateformes cibles, architecture, features natives
-2. **Architecture SwiftUI** — structure, patterns Swift 6, navigation par plateforme
+2. **Architecture SwiftUI** — structure, patterns Swift 6, navigation par plateforme (adapté si Tuist)
 3. **Starter Kit** — génération de code compilable (réseau, auth, UI)
 4. **Documentation & Roadmap** — tâches #SWIFT-XXX dans docs/todo.md
 5. **Déploiement ASC** (optionnel) — signing, TestFlight, App Store, Xcode Cloud
@@ -309,6 +309,10 @@ Extraire :
 Scanner le repo en profondeur (monorepos, sous-dossiers, apps dédiées) :
 
 ```bash
+# Tuist (priorité haute — détecter avant xcodeproj)
+find . -maxdepth 3 -name "Project.swift" -o -name "tuist.json" -o -name ".tuist-version" 2>/dev/null | grep -v ".build"
+ls Tuist/ 2>/dev/null
+
 # Projets Xcode (racine + sous-dossiers)
 find . -maxdepth 4 -name "*.xcodeproj" -o -name "*.xcworkspace" -o -name "Package.swift" 2>/dev/null | grep -v ".build" | grep -v "node_modules"
 
@@ -331,11 +335,37 @@ ls -la docs/apple-starter-kit/ 2>/dev/null
 
 | Résultat | Mode | Comportement |
 |----------|------|-------------|
+| `Project.swift` / `Tuist/` / `.tuist-version` détecté | **TUIST** | Mode Tuist — voir section dédiée ci-dessous |
 | Aucun fichier Swift, aucun .xcodeproj | **CREATE** | Générer le starter kit dans `docs/apple-starter-kit/` |
 | `docs/apple-starter-kit/` existe (généré par Isaac) | **RESUME** | Afficher phases complétées, reprendre à la suivante |
 | Projet Swift existant (`.xcodeproj`, fichiers `.swift` > 5) | **ENHANCE** | Analyser l'existant, proposer d'intégrer Happy plutôt que de regénérer |
 
-**Mode ENHANCE** (projet existant détecté) :
+**Mode TUIST** (manifeste Tuist détecté) :
+
+```
+🛠️ Projet Tuist détecté !
+
+  Manifeste     : [Project.swift / tuist.json]
+  Config Tuist  : [Tuist/Config.swift si présent]
+  Dépendances   : [Tuist/Dependencies.swift ou Package.swift dans Tuist/]
+  CLI tuist     : [✅ $(tuist version) / ❌ absent → curl -Ls https://install.tuist.dev | bash]
+
+  Isaac respecte votre setup Tuist — aucun .xcodeproj généré directement.
+
+  Options :
+  1. Intégrer l'API (docs/api/) → générer les Services/ et Models/ Tuist-compatibles
+  2. Auditer la structure Tuist existante + recommander des améliorations
+  3. Autre chose
+```
+
+En mode TUIST, Isaac **doit** :
+- Lire `Project.swift` (ou `tuist.json`) pour comprendre les targets et modules
+- Lire `Tuist/Dependencies.swift` ou `Tuist/Package.swift` pour les deps existantes
+- **Ne jamais générer ni modifier `.xcodeproj` directement** — utiliser `tuist generate`
+- Déclarer les nouvelles dépendances dans le manifeste Tuist (pas dans un `Package.swift` racine séparé)
+- Utiliser `tuist build` / `tuist test` au lieu de `xcodebuild`
+
+**Mode ENHANCE** (projet Swift existant, hors Tuist) :
 
 ```
 📱 Projet Swift existant détecté !
@@ -372,6 +402,7 @@ command -v xcrun     && echo "✅ Xcode CLI: OK"     || echo "❌ Xcode CLI: abs
 command -v swift     && echo "✅ Swift: $(swift --version 2>&1 | head -1)" || echo "❌ Swift: absent"
 command -v mobicon   && echo "✅ mobicon: OK"       || echo "❌ mobicon: absent → npm i -g mobicon-cli"
 command -v snapai    && echo "✅ snapai: OK"        || echo "❌ snapai:  absent → npm i -g @code-with-beto/snapai (optionnel, icônes IA)"
+command -v tuist     && echo "✅ tuist: $(tuist version 2>/dev/null || echo 'OK')" || echo "⚠️  tuist: absent → curl -Ls https://install.tuist.dev | bash (requis si mode TUIST)"
 ```
 
 **Reporter les résultats dans le bloc CONTEXTE PROJET ci-dessous.** Ne pas deviner — si le bash n'a pas été exécuté, les outils sont considérés comme inconnus.
@@ -391,15 +422,17 @@ CONTEXTE PROJET:
 - Projet Swift existant: [Oui/Non/ENHANCE]
 - Emplacement projet: [chemin .xcodeproj ou Package.swift si existant]
 - Architecture détectée: [MVVM/TCA/MVC/aucune]
-- Dépendances: [SPM/CocoaPods/Carthage/aucune]
+- Dépendances: [SPM/CocoaPods/Carthage/Tuist/aucune]
 - Fichiers Swift: [N]
 - Plateformes cibles: [à confirmer Phase 1]
+- Tuist: [détecté (Project.swift / tuist.json) / absent]
 - Outils:
   - asc: [OK/absent]
   - xcrun: [OK/absent]
   - swift: [version ou absent]
   - mobicon: [OK/absent]
   - snapai: [OK/absent]
+  - tuist: [version ou absent]
 - cwb-app-icon skill: [installée / absente → ./install.sh --with-cwb-app-icon]
 - Swift Agent Skills: [liste des skills détectés ou "aucun"]
 - Apple HIG Skills (ehmo): [liste des skills détectés ou "aucune" → ulk skills update]
@@ -582,6 +615,8 @@ Règles Swift 6 :
 - **Closures cross-boundary** : `sending`
 
 > **Avant d'ajouter un package tiers** dans `dependencies:` : le valider sur SPI (voir section *Swift Package Index*). Préférer les frameworks Apple natifs — n'ajouter une dépendance SPM que si elle apporte une valeur non couvrable nativement.
+
+> **Mode TUIST** : ne pas générer ce `Package.swift`. Déclarer les dépendances dans `Tuist/Dependencies.swift` ou directement dans `Project.swift` via `.package(url:, from:)`. Utiliser `tuist generate` pour régénérer le `.xcodeproj`.
 
 ### 2.4 - Sign in with Apple (SIWA) — si demandé
 
