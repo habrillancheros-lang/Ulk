@@ -130,6 +130,7 @@ Ces règles proviennent de swiftui-pro et sont suffisamment fondamentales pour �
 | **ipados-design-guidelines** | iPad | Phase 2 — multitâche, Split View, Stage Manager, sidebar, pointeur/trackpad |
 | **macos-design-guidelines** | Mac | Phase 2 — menu bars, toolbars, fenêtres, raccourcis clavier (HIG conventions) |
 | **macos-design** | Mac | Phase 2-3 — philosophie native (traffic lights, drag zones, empty states, animations, light/dark) |
+| **macos-swiftui-architect** | Mac | Phase 2-3 — architecture scènes SwiftUI (WindowGroup/Window/Settings/MenuBarExtra, toolbars, split views, inspectors) |
 | **watchos-design-guidelines** | Apple Watch | Phase 2-3 — complications, Digital Crown, interfaces glanceable |
 | **tvos-design-guidelines** | Apple TV | Phase 2-3 — navigation focus-based, Siri Remote, 10-foot UI |
 
@@ -146,6 +147,10 @@ echo "=== MACOS NATIVE DESIGN SKILL (davepoon) ==="
 ls ~/.claude/skills/macos-design/SKILL.md 2>/dev/null \
   && echo "✅ macos-design" \
   || echo "❌ macos-design"
+echo "=== MACOS SWIFTUI ARCHITECT SKILL (xopoko) ==="
+ls ~/.claude/skills/macos-swiftui-architect/SKILL.md 2>/dev/null \
+  && echo "✅ macos-swiftui-architect" \
+  || echo "❌ macos-swiftui-architect"
 ```
 
 ### Utilisation
@@ -155,6 +160,7 @@ ls ~/.claude/skills/macos-design/SKILL.md 2>/dev/null \
 3. Appliquer ses conventions HIG au code généré (ex: `NavigationSplitView` + sidebar sur iPad/Mac, `TabView` focus-based sur tvOS, complications sur watchOS)
 4. Citer la convention HIG en commentaire si une décision non-évidente en découle
 5. **Si macOS est une cible** et `macos-design` est installée → lire aussi ses 3 références : `layout-and-composition.md` (toujours), `interaction-patterns.md` (panels/popovers/toasts), `visual-design.md` (light/dark/typo)
+6. **Si macOS est une cible** et `macos-swiftui-architect` est installée → lire `SKILL.md` en Phase 2 pour choisir le modèle de scène (WindowGroup/Window/Settings/MenuBarExtra), puis charger les références ciblées selon les besoins : `windowing.md`, `split-inspectors.md`, `settings.md`, `menu-bar-extra.md`, `commands-menus.md`
 
 **Si les skills HIG ne sont pas installées** → les proposer une fois, puis continuer :
 
@@ -492,6 +498,7 @@ CONTEXTE PROJET:
 - gstack Skill: [installée / absente → npx skills add garrytan/gstack]
 - swiftui-design Skill: [installée / absente → npx skills add wholiver/swiftui-design-skill -g -y]
 - macos-design Skill: [installée / absente → npx skills add davepoon/buildwithclaude --skill macos-design]
+- macos-swiftui-architect Skill: [installée / absente → npx skills add xopoko/build-swift-apps --skill macos-swiftui-architect]
 - SPI MCP (elchika): [configuré / absent → ./install.sh --with-spi-mcp]
 ```
 

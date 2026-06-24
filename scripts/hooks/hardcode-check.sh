@@ -24,6 +24,8 @@ check_file() {
   [ -f "$file" ] || return 0
   # Fichiers registre/données légitimes : URLs intentionnelles, pas des configs hardcodées
   echo "$file" | grep -qE '(site/src/data/credits\.json|framework/credits/credits-manual\.json|framework/skills-sources\.json|framework/tools/cli-registry\.json|framework/cli/internal/installer/catalog\.go|biome\.json)' && return 0
+  # Fichiers exemples/hooks : métadonnées upstream (_upstream, _credit), pas des configs opérationnelles
+  echo "$file" | grep -qE '\.claude/hooks-examples/' && return 0
   # Fichiers vendeur/tiers : plugins Obsidian, exports multi-LLM (.gemini, .vibe)
   echo "$file" | grep -qE '(docs/\.obsidian/plugins/|framework/cli/\.gemini/|framework/cli/\.vibe/)' && return 0
 

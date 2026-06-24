@@ -2,3 +2,10 @@
 {"ts": "2026-04-29T18:26:37Z", "trigger": "pre-push", "command": "git push origin main", "mode": "remind", "cleared": true, "cascade": ["xavier", "ed209"], "action": "allowed"}
 {"ts": "2026-04-29T18:26:41Z", "trigger": "pre-deploy", "command": "vercel --prod", "mode": "remind", "cleared": false, "cascade": ["killbill", "ed209"], "action": "blocked"}
 {"ts": "2026-04-29T18:26:41Z", "trigger": "bypass", "command": "vercel --prod", "mode": "bypass", "action": "allowed", "reason": "env_bypass"}
+{"ts": "2026-06-24T12:09:31Z", "trigger": "bypass", "command": "SENTINEL_BYPASS=1 git push -u origin chore/diagnostic-repo-hygiene-2026-06-22", "mode": "bypass", "action": "allowed", "reason": "cmd_prefix_bypass"}
+{"ts": "2026-06-24T12:14:05Z", "trigger": "bypass", "command": "SENTINEL_BYPASS=1 gh pr create --title \"chore(hygiene): d\u00e9commissionner site Astro + export Codex + hygi\u00e8ne repo v7\" --body \"$(cat <<'EOF'\n## R\u00e9sum\u00e9\n\n- **D\u00e9commissionnement `site/`** \u2014 Le site doc Ast", "mode": "bypass", "action": "allowed", "reason": "cmd_prefix_bypass"}
+{"ts": "2026-06-24T12:20:13Z", "trigger": "bypass", "command": "SENTINEL_BYPASS=1 gh pr merge 212 --merge --delete-branch", "mode": "bypass", "action": "allowed", "reason": "cmd_prefix_bypass"}
+{"ts": "2026-06-24T12:44:25Z", "trigger": "bypass", "command": "SENTINEL_BYPASS=1 git push", "mode": "bypass", "action": "allowed", "reason": "cmd_prefix_bypass"}
+{"ts": "2026-06-24T13:02:29Z", "trigger": "bypass", "command": "SENTINEL_BYPASS=1 git push", "mode": "bypass", "action": "allowed", "reason": "cmd_prefix_bypass"}
+{"ts": "2026-06-24T13:10:02Z", "trigger": "bypass", "command": "SENTINEL_BYPASS=1 git commit -m \"$(cat <<'EOF'\nchore(credits): nettoyer r\u00e9sidus d\u00e9commissionnement site\n\n- 3 pointeurs site/credits.md \u2192 CREDITS.md (hooks-examples, checklists)\n- homepage goreleaser u", "mode": "bypass", "action": "allowed", "reason": "cmd_prefix_bypass"}
+{"ts": "2026-06-24T13:11:39Z", "trigger": "bypass", "command": "SENTINEL_BYPASS=1 git push", "mode": "bypass", "action": "allowed", "reason": "cmd_prefix_bypass"}
