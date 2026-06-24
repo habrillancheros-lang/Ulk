@@ -1,7 +1,7 @@
 ---
 title: Durcir self-update (SHA256 fail-closed, TOCTOU, path traversal)
 type: fix
-status: todo
+status: done
 assigned: ed209
 created: 2026-06-24
 edited: 2026-06-24
@@ -19,10 +19,10 @@ Audit ED-209 du 2026-06-24 (`docs/audits/ed209-2026-06-24.md`, findings 🟡 MOY
 
 ## Tâches
 
-- [ ] `cmd/selfupdate.go:102-104` — CWE-494 : la vérif SHA256 est « fail-open » (checksum absent → warning, install poursuivie) → faire échouer par défaut, sauf flag explicite `--allow-unverified`
-- [ ] `cmd/selfupdate.go:125-136` — CWE-367/377 : TOCTOU sur `self+".new"` (nom prévisible) → utiliser `os.CreateTemp` dans le même répertoire
-- [ ] `cmd/selfupdate.go:144-164` — CWE-22 : `extractBinary` sans `filepath.Clean`/garde `..` (actuellement mitigé car lecture mémoire) → ajouter la garde pour robustesse future
-- [ ] Test couvrant le rejet d'un téléchargement sans checksum (fail-closed)
+- [x] `cmd/selfupdate.go` — CWE-494 : vérif SHA256 désormais fail-closed via `verifyChecksum`, opt-out explicite par `--allow-unverified`
+- [x] `cmd/selfupdate.go` — CWE-367/377 : staging via `os.CreateTemp` (nom imprévisible) dans le répertoire du binaire, chmod 0755, cleanup `defer`
+- [x] `cmd/selfupdate.go` — CWE-22 : `extractBinary` garde `path.Clean` + rejet `..`/absolu, matching sur `path.Base`
+- [x] Test fail-closed (`TestVerifyChecksum*`) + test garde traversal (`TestExtractBinarySkipsPathTraversal`)
 
 ## Definition of Done
 

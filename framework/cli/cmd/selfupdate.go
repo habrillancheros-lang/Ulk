@@ -12,6 +12,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"path"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -38,6 +39,7 @@ func init() {
 	f := selfUpdateCmd.Flags()
 	f.Bool("check", false, "Check for updates without applying them")
 	f.String("version", "", "Install a specific version (e.g. v5.1.0)")
+	f.Bool("allow-unverified", false, "Install even if the SHA256 checksum cannot be verified (NOT recommended)")
 	rootCmd.AddCommand(selfUpdateCmd)
 }
 
@@ -91,16 +93,16 @@ func runSelfUpdate(cmd *cobra.Command, _ []string) error {
 		return fmt.Errorf("download: %w", err)
 	}
 
-	// Verify SHA256 before replacing the binary.
+	// Verify SHA256 before replacing the binary. Fail closed when the checksum
+	// is unavailable unless the operator explicitly opted into unverified installs.
+	allowUnverified, _ := cmd.Flags().GetBool("allow-unverified")
+	if err := verifyChecksum(data, expectedHash, allowUnverified); err != nil {
+		return err
+	}
 	if expectedHash != "" {
-		sum := sha256.Sum256(data)
-		actualHash := hex.EncodeToString(sum[:])
-		if actualHash != expectedHash {
-			return fmt.Errorf("SHA256 mismatch — expected %s, got %s", expectedHash, actualHash)
-		}
 		fmt.Println("✓ Checksum verified")
 	} else {
-		fmt.Fprintf(os.Stderr, "⚠ Warning: checksums.txt not available for %s — SHA256 verification skipped\n", release.TagName)
+		fmt.Fprintf(os.Stderr, "⚠ Warning: checksums.txt not available for %s — installing without verification (--allow-unverified)\n", release.TagName)
 	}
 
 	// Extract the binary from the downloaded archive before installing.
@@ -122,9 +124,23 @@ func runSelfUpdate(cmd *cobra.Command, _ []string) error {
 	}
 	self, _ = filepath.EvalSymlinks(self)
 
-	tmp := self + ".new"
-	if err := os.WriteFile(tmp, installData, 0755); err != nil {
+	// Stage the new binary under an unpredictable name in the same directory to
+	// avoid a TOCTOU window on a guessable path (CWE-367/377).
+	tmpFile, err := os.CreateTemp(filepath.Dir(self), ".ulk-update-*")
+	if err != nil {
+		return fmt.Errorf("create staging file: %w", err)
+	}
+	tmp := tmpFile.Name()
+	defer os.Remove(tmp) // no-op once renamed into place
+	if _, err := tmpFile.Write(installData); err != nil {
+		tmpFile.Close()
 		return fmt.Errorf("write new binary: %w", err)
+	}
+	if err := tmpFile.Close(); err != nil {
+		return fmt.Errorf("finalize new binary: %w", err)
+	}
+	if err := os.Chmod(tmp, 0755); err != nil {
+		return fmt.Errorf("chmod new binary: %w", err)
 	}
 
 	old := self + ".old"
@@ -156,11 +172,34 @@ func extractBinary(archive []byte, name string) ([]byte, error) {
 		if err != nil {
 			return nil, fmt.Errorf("tar: %w", err)
 		}
-		if h.Name == name || strings.HasSuffix(h.Name, "/"+name) {
+		// Guard against path traversal in archive entry names (CWE-22): tar
+		// entries are slash-separated, so normalize with the path package.
+		clean := path.Clean(h.Name)
+		if clean == ".." || strings.HasPrefix(clean, "../") || path.IsAbs(clean) {
+			continue
+		}
+		if path.Base(clean) == name {
 			return io.ReadAll(tr)
 		}
 	}
 	return nil, fmt.Errorf("binary %q not found in archive", name)
+}
+
+// verifyChecksum enforces SHA256 verification before install. When the expected
+// hash is empty (checksums.txt missing or asset unlisted) it fails closed unless
+// the caller explicitly opted into an unverified install (CWE-494).
+func verifyChecksum(data []byte, expectedHash string, allowUnverified bool) error {
+	if expectedHash == "" {
+		if allowUnverified {
+			return nil
+		}
+		return fmt.Errorf("checksum unavailable — refusing unverified update (use --allow-unverified to override)")
+	}
+	sum := sha256.Sum256(data)
+	if actual := hex.EncodeToString(sum[:]); actual != expectedHash {
+		return fmt.Errorf("SHA256 mismatch — expected %s, got %s", expectedHash, actual)
+	}
+	return nil
 }
 
 // fetchExpectedHash downloads checksums.txt from the release and returns

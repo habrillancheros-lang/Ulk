@@ -1,6 +1,11 @@
 package cmd
 
 import (
+	"archive/tar"
+	"bytes"
+	"compress/gzip"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -150,5 +155,63 @@ func TestFetchExpectedHashAssetNotListed(t *testing.T) {
 	}
 	if hash != "" {
 		t.Errorf("expected empty when asset not listed in checksums.txt, got %q", hash)
+	}
+}
+
+// ── verifyChecksum (fail-closed, CWE-494) ───────────────────────────────────
+
+func TestVerifyChecksumFailsClosedWithoutHash(t *testing.T) {
+	if err := verifyChecksum([]byte("payload"), "", false); err == nil {
+		t.Fatal("expected fail-closed error when checksum is unavailable")
+	}
+}
+
+func TestVerifyChecksumAllowUnverifiedOptOut(t *testing.T) {
+	if err := verifyChecksum([]byte("payload"), "", true); err != nil {
+		t.Fatalf("--allow-unverified must skip verification, got %v", err)
+	}
+}
+
+func TestVerifyChecksumMatch(t *testing.T) {
+	data := []byte("payload")
+	sum := sha256.Sum256(data)
+	if err := verifyChecksum(data, hex.EncodeToString(sum[:]), false); err != nil {
+		t.Fatalf("expected nil on matching checksum, got %v", err)
+	}
+}
+
+func TestVerifyChecksumMismatch(t *testing.T) {
+	if err := verifyChecksum([]byte("payload"), "deadbeef", false); err == nil {
+		t.Fatal("expected error on checksum mismatch")
+	}
+}
+
+// ── extractBinary (path traversal, CWE-22) ──────────────────────────────────
+
+func TestExtractBinarySkipsPathTraversal(t *testing.T) {
+	var buf bytes.Buffer
+	gw := gzip.NewWriter(&buf)
+	tw := tar.NewWriter(gw)
+	entries := []struct{ name, body string }{
+		{"../../etc/ulk", "evil"},      // traversal entry must be skipped
+		{"ulk_darwin_arm64/ulk", "ok"}, // legit nested binary
+	}
+	for _, e := range entries {
+		if err := tw.WriteHeader(&tar.Header{Name: e.name, Mode: 0o755, Size: int64(len(e.body))}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := tw.Write([]byte(e.body)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	tw.Close()
+	gw.Close()
+
+	got, err := extractBinary(buf.Bytes(), "ulk")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if string(got) != "ok" {
+		t.Fatalf("traversal entry leaked — expected legit binary 'ok', got %q", got)
 	}
 }
