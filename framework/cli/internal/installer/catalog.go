@@ -126,7 +126,7 @@ var All = []Installable{
 			}},
 		mcpName:    "swift-package-index",
 		mcpCmd:     "npx",
-		mcpCmdArgs: []string{"-y", "@elchika-inc/swift-package-readme-mcp-server"},
+		mcpCmdArgs: []string{"@elchika-inc/swift-package-readme-mcp-server"},
 	},
 
 	// --- Optional skills ---

@@ -17,7 +17,7 @@ paths:
 ./install.sh --with-vps                   # + agents VPS
 ./install.sh --with-teams                 # + Agent Teams (expérimental)
 ./install.sh --with-figma-mcp             # + configurer le serveur MCP Figma automatiquement
-./install.sh --with-spi-mcp              # + MCP Swift Package Index (elchika) — recherche/info/README packages Swift depuis Isaac
+./install.sh --with-spi-mcp              # + MCP Swift Package Index (elchika) — prérequis : npm install -g @elchika-inc/swift-package-readme-mcp-server
 ./install.sh --with-addy-skills           # + skills addyosmani
 ./install.sh --with-a11y-skills           # + skills accessibilité (RAWeb/RAAM)
 ./install.sh --without-obsidian-skills    # opt-out skills Obsidian (5 bundlées par défaut depuis 2026-04-29)
