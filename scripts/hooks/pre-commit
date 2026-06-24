@@ -26,13 +26,16 @@ if command -v node >/dev/null 2>&1; then
   }
 fi
 
-# --- 4. gofmt — bloque tout fichier Go non formaté ---
+# --- 4. gofmt — bloque les fichiers Go STAGÉS non formatés (cohérent avec hardcode-check) ---
 if command -v gofmt >/dev/null 2>&1; then
-  UNFMT=$(gofmt -l framework/cli/ 2>/dev/null)
-  if [ -n "$UNFMT" ]; then
-    echo "✗ gofmt — fichier(s) Go non formaté(s) :" >&2
-    echo "$UNFMT" >&2
-    echo "  → gofmt -w framework/cli/" >&2
-    exit 1
+  STAGED_GO=$(git diff --staged --name-only --diff-filter=ACMR | grep '\.go$')
+  if [ -n "$STAGED_GO" ]; then
+    UNFMT=$(echo "$STAGED_GO" | xargs gofmt -l 2>/dev/null)
+    if [ -n "$UNFMT" ]; then
+      echo "✗ gofmt — fichier(s) Go stagé(s) non formaté(s) :" >&2
+      echo "$UNFMT" >&2
+      echo "  → gofmt -w <fichier>" >&2
+      exit 1
+    fi
   fi
 fi

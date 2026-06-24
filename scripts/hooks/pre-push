@@ -17,16 +17,22 @@ if command -v go >/dev/null 2>&1; then
 
   # --- 1b. deadcode — bloque la réintroduction de fonctions mortes (-test inclut
   #          le code de test pour ne pas faux-positiver sur les helpers sous test).
+  #          La capture est dans un `if` pour que set -e n'abandonne pas le push si
+  #          l'outil échoue (offline, build cassé) — dans ce cas le gate est sauté.
   if command -v deadcode >/dev/null 2>&1; then
-    DEAD=$(cd framework/cli && deadcode -test ./... 2>/dev/null)
+    DC_RUN="deadcode -test ./..."
   else
-    DEAD=$(cd framework/cli && go run golang.org/x/tools/cmd/deadcode@latest -test ./... 2>/dev/null)
+    DC_RUN="go run golang.org/x/tools/cmd/deadcode@latest -test ./..."
   fi
-  if [ -n "$DEAD" ]; then
-    echo "✗ deadcode — fonction(s) morte(s) détectée(s), push bloqué :" >&2
-    echo "$DEAD" >&2
-    echo "  → supprimez-les ou câblez-les (cf. 2026-06-24-chore-cli-dead-code)" >&2
-    exit 1
+  if DEAD=$(cd framework/cli && $DC_RUN 2>/dev/null); then
+    if [ -n "$DEAD" ]; then
+      echo "✗ deadcode — fonction(s) morte(s) détectée(s), push bloqué :" >&2
+      echo "$DEAD" >&2
+      echo "  → supprimez-les ou câblez-les (cf. 2026-06-24-chore-cli-dead-code)" >&2
+      exit 1
+    fi
+  else
+    echo "⚠️  deadcode indisponible (offline ?) — gate deadcode sauté" >&2
   fi
 else
   echo "⚠️  go absent — gate Go sauté" >&2

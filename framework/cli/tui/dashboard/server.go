@@ -118,7 +118,7 @@ func ServeLocal(port int, noOpen bool) error {
 			http.NotFound(w, r)
 			return
 		}
-		snap, _ := collectSnapshot()
+		snap, _ := collectSnapshot(claudeDir)
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		html, err := renderServeHTML(snap, port)
 		if err != nil {
@@ -130,7 +130,7 @@ func ServeLocal(port int, noOpen bool) error {
 
 	// GET /api/snapshot — JSON snapshot
 	mux.HandleFunc("/api/snapshot", func(w http.ResponseWriter, r *http.Request) {
-		snap, err := collectSnapshot()
+		snap, err := collectSnapshot(claudeDir)
 		if err != nil {
 			http.Error(w, err.Error(), 500)
 			return

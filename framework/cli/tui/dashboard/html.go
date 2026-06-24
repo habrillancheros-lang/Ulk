@@ -14,7 +14,7 @@ import (
 
 // GenerateHTML builds a self-contained HTML report and optionally opens it.
 func GenerateHTML(outputPath string, openBrowser bool) error {
-	snap, err := collectSnapshot()
+	snap, err := collectSnapshot(claudeDirPath())
 	if err != nil {
 		return fmt.Errorf("collecting snapshot: %w", err)
 	}
@@ -43,8 +43,7 @@ func GenerateHTML(outputPath string, openBrowser bool) error {
 	return nil
 }
 
-func collectSnapshot() (*Snapshot, error) {
-	claudeDir := claudeDirPath()
+func collectSnapshot(claudeDir string) (*Snapshot, error) {
 	snap := &Snapshot{LoadedAt: time.Now()}
 
 	if out, err := exec.Command("ulk", "status", "--json").Output(); err == nil {

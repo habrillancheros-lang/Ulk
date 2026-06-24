@@ -920,11 +920,12 @@ func copyToClipboard(text string) tea.Cmd {
 
 // ── Data loading ──────────────────────────────────────────────────────────────
 
-func loadSnapshot(_ string) tea.Cmd {
+func loadSnapshot(claudeDir string) tea.Cmd {
 	return func() tea.Msg {
 		// Reuse collectSnapshot() (html.go) — single source for snapshot gathering
-		// (incl. StatusOK + Cache). The dashboard resolves the same claudeDirPath().
-		snap, _ := collectSnapshot()
+		// (incl. StatusOK + Cache), parameterized by claudeDir so the TUI and the
+		// HTML report resolve the same directory the rest of the model operates on.
+		snap, _ := collectSnapshot(claudeDir)
 		return snapshotMsg{snap: *snap}
 	}
 }
