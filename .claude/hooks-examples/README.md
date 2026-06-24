@@ -57,7 +57,7 @@ Supprimer le bloc correspondant de `~/.claude/settings.json`. Aucun nettoyage ul
 
 ## `simplify-ignore` — Protection bloc contre `/simplify`
 
-> Imported verbatim from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, ULK-048). Voir `agents/_shared/simplify-principles.md` pour la philosophie sous-jacente et `site/credits.md` pour l'attribution.
+> Imported verbatim from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, ULK-048). Voir `agents/_shared/simplify-principles.md` pour la philosophie sous-jacente et `CREDITS.md` pour l'attribution.
 
 ### Pourquoi
 

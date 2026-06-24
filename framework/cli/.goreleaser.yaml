@@ -65,7 +65,7 @@ brews:
       name: ulk-bot
       email: noreply@github.com
     commit_msg_template: "brew(ulk): update formula to {{ .Tag }}"
-    homepage: "https://ulk.regrets.app" # nocheck
+    homepage: "https://github.com/izo/Ulk" # nocheck
     description: "AI-assisted development toolkit — 77 specialized agents for Claude Code"
     license: "MIT"
     skip_upload: false

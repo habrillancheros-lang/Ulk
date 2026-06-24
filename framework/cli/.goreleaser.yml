@@ -36,7 +36,7 @@ brews:
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     directory: Formula
-    homepage: "https://ulk.regrets.app" # nocheck
+    homepage: "https://github.com/izo/Ulk" # nocheck
     description: "ulk — AI-assisted development toolkit (77 agents for Claude Code)"
     license: "MIT"
     skip_upload: auto  # skip pre-releases (rc, beta) automatically

@@ -128,7 +128,8 @@ Ces règles proviennent de swiftui-pro et sont suffisamment fondamentales pour �
 |-------|-----------|-----------------|
 | **ios-design-guidelines** | iPhone | Phase 1-2 — composants iOS, Dynamic Type, Dark Mode, conformité HIG |
 | **ipados-design-guidelines** | iPad | Phase 2 — multitâche, Split View, Stage Manager, sidebar, pointeur/trackpad |
-| **macos-design-guidelines** | Mac | Phase 2 — menu bars, toolbars, fenêtres, raccourcis clavier |
+| **macos-design-guidelines** | Mac | Phase 2 — menu bars, toolbars, fenêtres, raccourcis clavier (HIG conventions) |
+| **macos-design** | Mac | Phase 2-3 — philosophie native (traffic lights, drag zones, empty states, animations, light/dark) |
 | **watchos-design-guidelines** | Apple Watch | Phase 2-3 — complications, Digital Crown, interfaces glanceable |
 | **tvos-design-guidelines** | Apple TV | Phase 2-3 — navigation focus-based, Siri Remote, 10-foot UI |
 
@@ -141,6 +142,10 @@ echo "=== APPLE HIG SKILLS (ehmo, registry) ==="
 for slug in ios-design-guidelines ipados-design-guidelines macos-design-guidelines watchos-design-guidelines tvos-design-guidelines; do
   ls ~/.claude/skills/$slug/SKILL.md 2>/dev/null && echo "✅ $slug" || echo "❌ $slug"
 done
+echo "=== MACOS NATIVE DESIGN SKILL (davepoon) ==="
+ls ~/.claude/skills/macos-design/SKILL.md 2>/dev/null \
+  && echo "✅ macos-design" \
+  || echo "❌ macos-design"
 ```
 
 ### Utilisation
@@ -149,6 +154,7 @@ done
 2. Lire son SKILL.md au début de la phase navigation/views concernée
 3. Appliquer ses conventions HIG au code généré (ex: `NavigationSplitView` + sidebar sur iPad/Mac, `TabView` focus-based sur tvOS, complications sur watchOS)
 4. Citer la convention HIG en commentaire si une décision non-évidente en découle
+5. **Si macOS est une cible** et `macos-design` est installée → lire aussi ses 3 références : `layout-and-composition.md` (toujours), `interaction-patterns.md` (panels/popovers/toasts), `visual-design.md` (light/dark/typo)
 
 **Si les skills HIG ne sont pas installées** → les proposer une fois, puis continuer :
 
@@ -485,6 +491,7 @@ CONTEXTE PROJET:
 - Apple HIG Skills (ehmo): [liste des skills détectés ou "aucune" → ulk skills update]
 - gstack Skill: [installée / absente → npx skills add garrytan/gstack]
 - swiftui-design Skill: [installée / absente → npx skills add wholiver/swiftui-design-skill -g -y]
+- macos-design Skill: [installée / absente → npx skills add davepoon/buildwithclaude --skill macos-design]
 - SPI MCP (elchika): [configuré / absent → ./install.sh --with-spi-mcp]
 ```
 

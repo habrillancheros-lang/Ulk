@@ -34,7 +34,7 @@ Tous les fichiers sont **verbatim** (pas de modification du contenu upstream). C
 
 ## Licence
 
-Upstream MIT. Crédit Addy Osmani dans `site/credits.md`. Ces fichiers sont re-distribués sous la licence ulk (MIT) avec attribution préservée dans chaque header.
+Upstream MIT. Crédit Addy Osmani dans `CREDITS.md`. Ces fichiers sont re-distribués sous la licence ulk (MIT) avec attribution préservée dans chaque header.
 
 ## Contexte
 
