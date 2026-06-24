@@ -10,7 +10,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **framework/packages/core** — Shared TypeScript library (parser, types, GitHub client)
 - **framework/packages/status-board** — Project tracking dashboard
 - **framework/schemas/** — JSON Schemas shared between JS/TS packages (todo, spec, project, dashboard, recettage)
-- **site/** — Documentation (GitHub Pages, Astro)
 - **framework/cheatheet/** — Doc generator (Node.js, no dependencies)
 - **install.sh** — Wrapper 21 lignes → `ulk install` (Go CLI, `framework/cli/`)
 - **framework/cli/** — CLI Go : installateur, modules typés, bundles CLI, `ulk install-deps`, `ulk check --impact`, `ulk dashboard` (TUI Bubble Tea + export HTML)
@@ -20,7 +19,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 node framework/cheatheet/generate-registry.cjs   # Regenerate framework/agents/registry.json + registry.md
 node framework/cheatheet/generate-commands.cjs   # Regenerate commands/ from agents/ (auto-run by install.sh)
-node framework/cheatheet/generate-credits.cjs    # Regenerate CREDITS.md + site/src/data/credits.json
+node framework/cheatheet/generate-credits.cjs    # Regenerate CREDITS.md
 ./install.sh                                     # Install agents (compile + run ulk install)
 ./uninstall.sh                                   # Remove installation
 ulk install --audit-only                         # Audit pré-install → .ulk-reports/audit-<ts>.json
@@ -214,9 +213,8 @@ Protocole : `_shared/multi-provider-protocol.md`.
 
 ## Important Notes
 
-- `package.json` at root is for workspaces (packages/*, site) — agents are dependency-free Markdown
+- `package.json` at root is for workspaces (packages/*) — agents are dependency-free Markdown
 - Agent Teams: experimental, `.claude/settings.local.json`
-- Site: https://ulk.regrets.app — GitHub Pages via `.github/workflows/deploy-site.yml` (push `main` sur `site/**`) · CNAME : `site/public/CNAME`
 - Mastery tips: `_shared/claude-code-mastery.md`
 - Upgrade: `git pull && ./install.sh`
 - Knowledge vault : `docs/_memory/` (auto-généré par lovecraft, ne pas éditer ici)
