@@ -93,6 +93,7 @@ type installFlags struct {
 	withEnvironmentsManager bool
 	withAgentsManagers      bool
 	withNextJSSkills        bool
+	withPlaywrightQA        bool
 	withFigmaSkills         bool
 	// behaviour
 	dryRun    bool
@@ -192,6 +193,7 @@ func init() {
 	f.Bool("with-environments-manager-skill", false, "Install /environments-manager skill (izo, MIT) — per-worktree setup for Claude Code, Cursor, Codex; worktree-up/down/dev scripts")
 	f.Bool("with-agents-managers-skill", false, "Install /agents-managers skill (izo, MIT) — expert guide for creating Claude Code agents with ulk conventions")
 	f.Bool("with-nextjs-skills", false, "Install Next.js skill bundle (izo, MIT) — 4 skills: nextjs-setup-project, nextjs-add-prisma-db, nextjs-setup-better-auth, create-vitejs-app")
+	f.Bool("with-playwright-qa-skill", false, "Install /playwright-qa skill (Shubham Sharma, MIT) — live QA audit: headed browser, video+chapters, console errors, HTML report")
 	f.Bool("dry-run", false, "Simulate without writing anything")
 	f.Bool("no-tui", false, "Non-interactive mode (CI/CD friendly)")
 	f.Bool("fast", false, "Quick reinstall — skips wizard, plain output")
@@ -481,6 +483,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-environments-manager-skill", &flags.withEnvironmentsManager)
 	boolFlag("with-agents-managers-skill", &flags.withAgentsManagers)
 	boolFlag("with-nextjs-skills", &flags.withNextJSSkills)
+	boolFlag("with-playwright-qa-skill", &flags.withPlaywrightQA)
 	boolFlag("dry-run", &flags.dryRun)
 	boolFlag("no-tui", &flags.noTUI)
 	boolFlag("fast", &flags.fast)
@@ -574,6 +577,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("environments-manager", flags.withEnvironmentsManager)
 	set("agents-managers", flags.withAgentsManagers)
 	set("nextjs-skills", flags.withNextJSSkills)
+	set("playwright-qa", flags.withPlaywrightQA)
 
 	// --without-* flags: explicit opt-out for modules that are enabledByDefault.
 	// These run AFTER the additive --with-* loop so the user's intent wins.

@@ -162,6 +162,16 @@ Quand le trigger se produit, ouvrir une issue GitHub ulk et assigner le responsa
 | Trigger | Évolutions Claude Code Skills standard · Nouvelles conventions ulk (durability, golden tests) · Releases Better Auth / Codex Local Environments |
 | Fréquence estimée | ~1-2x/an · Skills 100% maison — aucune dépendance upstream directe |
 
+### Playwright QA (1 skill)
+| Champ | Valeur |
+|-------|--------|
+| Dossier | `community-skills/playwright-qa/` |
+| Source | Inbox `docs/_inbox/Shubam - QA/Prompt.md` — adapté ulk (juin 2026) |
+| Licence | MIT |
+| Responsable | **@izo** (mainteneur ulk) |
+| Trigger | Évolutions API `playwright-cli` · Nouveau format de rapport HTML demandé |
+| Fréquence estimée | Rarement — skill workflow, stable par nature |
+
 ### Next.js Bundle (4 skills)
 | Champ | Valeur |
 |-------|--------|

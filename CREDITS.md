@@ -11,7 +11,7 @@ CLI registry, skills sources, vendored skill frontmatter, and a small
 curated file for inspirations and site design. To update it, change the
 underlying source and run `node framework/cheatheet/generate-credits.cjs`.
 
-## Vendored skills — third-party (37)
+## Vendored skills — third-party (38)
 
 Skills whose content is bundled in `framework/community-skills/`, credited
 to their upstream authors.
@@ -68,6 +68,8 @@ to their upstream authors.
   - nothing-design
 - **oneshot** — MIT
   - oneshot
+- **playwright-qa** — MIT · [github.com/shubham-sharma-dev/playwright-qa (adaptation ulk)](https://github.com/shubham-sharma-dev/playwright-qa (adaptation ulk))
+  - playwright-qa
 - **prompt-creator** — MIT
   - prompt-creator
 - **rogertinch** — Roger Tinch · MIT · [github.com/rogertinch/claude-skills/tree/main/lang-game-design](https://github.com/rogertinch/claude-skills/tree/main/lang-game-design) · 2026-05-16

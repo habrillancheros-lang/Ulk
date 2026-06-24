@@ -730,6 +730,17 @@ var All = []Installable{
 		skillPrefix:     "",
 	},
 
+	&SkillModule{
+		base: base{key: "playwright-qa", flag: "--with-playwright-qa-skill", label: "playwright-qa", description: "/playwright-qa (Shubham Sharma, MIT) — audit QA live : headed browser, vidéo+chapters, console, rapport HTML (distinct de l'agent e2e CI)", removeGlobs: []string{"skills/playwright-qa"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Audit QA live enregistré (vidéo+chapters) avec rapport HTML — pas des tests CI : session humain-lisible.",
+				Unlocks: "Skill /playwright-qa ; complément de e2e (CI) et shot-scraper (captures one-shot).",
+				Without: "Pas de workflow QA live enregistré : les audits se font manuellement, sans rapport auto.",
+			}},
+		communitySubdir: "playwright-qa",
+		skillPrefix:     "playwright-qa",
+	},
+
 	// --- CLI bundles (install from cli-registry.json) ---
 	&BundleModule{
 		base: base{key: "cloud-clis", flag: "--with-cloud-clis", label: "cloud-clis", description: "aws · gcloud · doctl · railway · fly…", category: "clis",

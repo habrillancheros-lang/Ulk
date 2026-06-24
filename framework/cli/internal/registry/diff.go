@@ -53,6 +53,7 @@ var Buckets = []BucketDef{
 	{Key: "skills/environments-manager", Module: "environments-manager", Path: "framework/community-skills/environments-manager"},
 	{Key: "skills/agents-managers", Module: "agents-managers", Path: "framework/community-skills/agents-managers"},
 	{Key: "skills/nextjs", Module: "nextjs-skills", Path: "framework/community-skills/nextjs"},
+	{Key: "skills/playwright-qa", Module: "playwright-qa", Path: "framework/community-skills/playwright-qa"},
 }
 
 // ComputeChecksums hashes each active bucket in sourceDir.

@@ -88,6 +88,7 @@ paths:
 ./install.sh --with-environments-manager-skill # + skill /environments-manager (izo, MIT) — worktree-up/down/dev idempotents ; DB isolée ; Claude Code, Cursor, Codex ; refs Codex Local Environments
 ./install.sh --with-agents-managers-skill # + skill /agents-managers (izo, MIT) — création agents Claude Code (XML prompts, tools, background) + conventions ulk (durability, golden tests, numbering 80-99)
 ./install.sh --with-nextjs-skills         # + bundle 4 skills Next.js (izo, MIT) : nextjs-setup-project (Next.js 15+TanStack+shadcn+themes), nextjs-add-prisma-db (Prisma+PostgreSQL), nextjs-setup-better-auth (Better Auth+Email OTP+Resend), create-vitejs-app (Vite+Tailwind v4+shadcn)
+./install.sh --with-playwright-qa-skill   # + skill /playwright-qa (Shubham Sharma, MIT) — audit QA live : headed browser, vidéo .webm + chapters, console errors, audit liens, rapport HTML auto ; distinct de l'agent e2e (CI). Prérequis : npm install -g playwright-cli
 ./install.sh --dry-run                    # Simuler sans modifier
 ./install.sh --wizard                     # Forcer le wizard interactif même sur reinstall
 ```
