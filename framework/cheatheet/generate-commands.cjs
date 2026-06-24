@@ -89,6 +89,12 @@ function isSkipped(filename) {
 // ── Adapter loading ─────────────────────────────────────────────────────────
 
 function loadAdapter(toolId) {
+	// CWE-22: toolId feeds a dynamic require() path — restrict to a safe charset
+	// so a crafted --target cannot traverse outside ./adapters/.
+	if (!/^[a-z0-9-]+$/.test(toolId)) {
+		console.error(`  ✗ invalid target "${toolId}" (expected [a-z0-9-]+)`);
+		process.exit(1);
+	}
 	try {
 		const mod = require(`./adapters/${toolId}.cjs`);
 		if (!mod.adapter || typeof mod.adapter.formatFile !== "function") {

@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # hardcode-check — détecte les données hardcodées avant commit (mode strict)
 # Bypass ligne : # nocheck  ou  # hardcode-ok  en fin de ligne
 # Aucune dépendance externe — shell POSIX pur

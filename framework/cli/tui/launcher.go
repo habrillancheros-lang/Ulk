@@ -74,7 +74,7 @@ func (m launcherModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				m.cursor++
 			}
 		case "1", "2", "3", "4", "5", "6", "7", "8":
-			idx := int(msg.String()[0]-'1')
+			idx := int(msg.String()[0] - '1')
 			if idx >= 0 && idx < len(launcherItems) {
 				m.cursor = idx
 				m.selected = launcherItems[idx].args

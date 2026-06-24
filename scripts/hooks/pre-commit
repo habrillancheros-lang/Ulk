@@ -13,7 +13,7 @@ node_modules/.bin/biome check framework/packages framework/cheatheet || exit 1
 
 # --- 2. Hardcode check ---
 if [ -f "$HOOKS_DIR/hardcode-check.sh" ]; then
-  sh "$HOOKS_DIR/hardcode-check.sh" || exit 1
+  bash "$HOOKS_DIR/hardcode-check.sh" || exit 1
 fi
 
 # --- 3. Credits drift check (remplace .github/workflows/credits.yml) ---
@@ -24,4 +24,15 @@ if command -v node >/dev/null 2>&1; then
     echo "✗ credits drift — lance: node framework/cheatheet/generate-credits.cjs" >&2
     exit 1
   }
+fi
+
+# --- 4. gofmt — bloque tout fichier Go non formaté ---
+if command -v gofmt >/dev/null 2>&1; then
+  UNFMT=$(gofmt -l framework/cli/ 2>/dev/null)
+  if [ -n "$UNFMT" ]; then
+    echo "✗ gofmt — fichier(s) Go non formaté(s) :" >&2
+    echo "$UNFMT" >&2
+    echo "  → gofmt -w framework/cli/" >&2
+    exit 1
+  fi
 fi

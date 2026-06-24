@@ -177,7 +177,6 @@ func installCmdFor(t registry.CLITool) string {
 	return t.Install.Linux
 }
 
-
 // installSHA256For returns the declared script checksum for the current
 // platform, or "" when none is set.
 func installSHA256For(t registry.CLITool) string {

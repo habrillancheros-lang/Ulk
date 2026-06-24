@@ -920,26 +920,12 @@ func copyToClipboard(text string) tea.Cmd {
 
 // ── Data loading ──────────────────────────────────────────────────────────────
 
-func loadSnapshot(claudeDir string) tea.Cmd {
+func loadSnapshot(_ string) tea.Cmd {
 	return func() tea.Msg {
-		snap := Snapshot{LoadedAt: time.Now()}
-
-		out, _ := exec.Command("ulk", "status", "--json").Output()
-		_ = json.Unmarshal(out, &snap.Status)
-
-		if dout, err := exec.Command("ulk", "doctor", "--json").Output(); err == nil {
-			var dr doctorJSON
-			if json.Unmarshal(dout, &dr) == nil {
-				snap.Doctor = &dr
-			}
-		}
-
-		snap.MCPs = loadMCPs(claudeDir)
-		snap.CLIs = probeCLIs()
-		snap.Skills = listSkills(claudeDir)
-		snap.Agents = loadAgents()
-
-		return snapshotMsg{snap: snap}
+		// Reuse collectSnapshot() (html.go) — single source for snapshot gathering
+		// (incl. StatusOK + Cache). The dashboard resolves the same claudeDirPath().
+		snap, _ := collectSnapshot()
+		return snapshotMsg{snap: *snap}
 	}
 }
 
