@@ -1,6 +1,6 @@
 ---
 title: "3 concrete use cases with ulk"
-slug: use-cases
+slug: use-cases-en
 type: blog
 order: 5
 date: 2026-05-23

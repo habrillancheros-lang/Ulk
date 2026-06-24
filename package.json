@@ -1,6 +1,6 @@
 {
   "name": "ulk",
-  "version": "6.1.0",
+  "version": "7.0.0",
   "private": true,
   "description": "AI-assisted development toolkit",
   "type": "module",

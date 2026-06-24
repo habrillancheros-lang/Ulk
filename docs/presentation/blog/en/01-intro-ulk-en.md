@@ -1,6 +1,6 @@
 ---
 title: "ulk: 90 specialized AI agents for Claude Code"
-slug: intro-ulk
+slug: intro-ulk-en
 type: blog
 order: 1
 date: 2026-05-23
