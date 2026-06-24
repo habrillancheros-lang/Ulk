@@ -171,19 +171,6 @@ Fetched on demand via `ulk skills update`, declared in
 - **[vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines)** — Vercel Labs · MIT
   - Live rule source (command.md) fetched at run time by the /web-design-guidelines skill for UI code review.
 
-## Site & design (5)
-
-- **[Astro](https://astro.build)** — The Astro Technology Company · MIT
-  - Static-site generator powering the documentation site (ulk.regrets.app).
-- **[astro-icon](https://github.com/natemoo-re/astro-icon)** — Nate Moore · MIT
-  - Build-time SVG icon inlining for the Carbon icon set.
-- **[Carbon Design System Icons](https://carbondesignsystem.com/elements/icons/library/)** — IBM · Apache-2.0
-  - All agent and section icons (2,600+ glyphs), consumed via Iconify through @iconify-json/carbon and inlined at build time by astro-icon. Agent→icon mapping lives in site/src/lib/agent-icons.ts.
-- **[IBM Plex Mono](https://github.com/IBM/plex)** — IBM · OFL-1.1
-  - Canonical monospace typeface for the terminal aesthetic of the site.
-- **[Sacred Computer (www-sacred)](https://github.com/internet-development/www-sacred)** — Internet Development Studio Company · MIT
-  - This site is a native Astro port of the Sacred Computer terminal-aesthetic component library — every component under site/src/components/srcl/ mirrors a www-sacred component (1ch grid, IBM Plex Mono, #e4f221 lime brand, monochrome surfaces).
-
 ## CLI tools invoked (132)
 
 Tooling dependencies ulk shells out to (not borrowed code). Sourced from

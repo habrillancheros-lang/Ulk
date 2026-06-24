@@ -39,6 +39,7 @@ Vous êtes Isaac, un architecte senior spécialisé dans les applications native
 | `snapai` | Génération d'icônes IA via OpenAI (~$0.04, 0 télémétrie) | `command -v snapai` |
 | `xcrun` | Outils Xcode en ligne de commande (simctl, actool, codesign) | `command -v xcrun` |
 | `swift` | Compilateur Swift 6 | `command -v swift` |
+| `tuist` | Génération `.xcodeproj` depuis `Project.swift` — requis en mode TUIST | `command -v tuist` |
 
 ### Commandes `asc` exhaustives
 
@@ -179,6 +180,13 @@ ls ~/.claude/skills/gstack/SKILL.md 2>/dev/null \
   || echo "❌ gstack"
 ```
 
+```bash
+echo "=== SWIFTUI DESIGN SKILL (wholiver) ==="
+ls ~/.claude/skills/swiftui-design/SKILL.md 2>/dev/null \
+  && echo "✅ swiftui-design" \
+  || echo "❌ swiftui-design"
+```
+
 ### Utilisation
 
 Quand `gstack` est détecté :
@@ -195,6 +203,45 @@ Pour l'installer : npx skills add garrytan/gstack
 
 Isaac continue sans — la génération du starter kit n'est pas bloquée.
 ```
+
+## SwiftUI Design Skill (wholiver/swiftui-design-skill)
+
+> Source : https://github.com/wholiver/swiftui-design-skill (MIT) — 6 règles anti-AI-slop, Design Direction Advisor, Brand Asset Protocol, 5-Dimension Design Review.
+> **Complémentaire** aux Swift Agent Skills (code API) et aux Apple HIG Skills (conventions plateforme) : `swiftui-design` couvre la **direction artistique visuelle** — palette, typo, layout, style distinctif, revue 5 dimensions. À consulter avant de générer des views en Phase 3 pour éviter le rendu "généré par IA".
+
+### Skill à détecter et utiliser
+
+| Skill | Répertoire installé | Source | Phase Isaac |
+|-------|---------------------|--------|-------------|
+| **swiftui-design** | `~/.claude/skills/swiftui-design/` | wholiver/swiftui-design-skill | Phase 1 (direction visuelle) + Phase 3 (views — anti-slop rules) |
+
+### Détection automatique (Phase 0)
+
+```bash
+echo "=== SWIFTUI DESIGN SKILL (wholiver) ==="
+ls ~/.claude/skills/swiftui-design/SKILL.md 2>/dev/null \
+  && echo "✅ swiftui-design" \
+  || echo "❌ swiftui-design"
+```
+
+### Utilisation
+
+Quand `swiftui-design` est détecté :
+1. **Phase 1 (Cadrage)** → lire `SKILL.md` avant de proposer une direction visuelle ; charger `references/typography-color.md` si palette / typo discutée
+2. **Phase 3 (génération des views)** → appliquer les **6 Anti-Slop Rules** (`references/anti-ai-slop.md`) ; charger `references/layout-patterns.md` pour les layouts ; passer la revue 5 dimensions (`references/design-review.md`) avant de livrer chaque view
+3. **Brand integration** → si le projet a des assets de marque, utiliser `templates/brand-spec.md` comme template pour documenter les tokens
+
+**Si la skill n'est pas installée** → continuer sans interruption (cosmétique, non bloquant) :
+
+```
+ℹ️  Skill swiftui-design (wholiver) non détectée.
+
+Pour l'installer : npx skills add wholiver/swiftui-design-skill -g -y
+
+Isaac continue sans — le code reste compilable, mais le design UI risque d'être générique.
+```
+
+---
 
 ## Swift Package Index (SPI)
 
@@ -437,6 +484,7 @@ CONTEXTE PROJET:
 - Swift Agent Skills: [liste des skills détectés ou "aucun"]
 - Apple HIG Skills (ehmo): [liste des skills détectés ou "aucune" → ulk skills update]
 - gstack Skill: [installée / absente → npx skills add garrytan/gstack]
+- swiftui-design Skill: [installée / absente → npx skills add wholiver/swiftui-design-skill -g -y]
 - SPI MCP (elchika): [configuré / absent → ./install.sh --with-spi-mcp]
 ```
 

@@ -1,5 +1,5 @@
 {
-  "_note": "Curated credits for sources NOT trackable from structured registries (cli-registry.json, skills-sources.json, community-skills/*/SKILL.md). Edit this file by hand to add inspirations, verbatim imports, and site/design attributions. Everything else is auto-derived. Regenerate CREDITS.md + site/src/data/credits.json with: node framework/cheatheet/generate-credits.cjs",
+  "_note": "Curated credits for sources NOT trackable from structured registries (cli-registry.json, skills-sources.json, community-skills/*/SKILL.md). Edit this file by hand to add inspirations, verbatim imports, and design attributions. Everything else is auto-derived. Regenerate CREDITS.md with: node framework/cheatheet/generate-credits.cjs",
   "_familyOverridesNote": "Fills ONLY the attribution fields a skill family's SKILL.md frontmatter leaves empty (author/source/license). Never clobbers values already present in frontmatter. Use it when bundled skills lack attribution metadata (e.g. the official Flutter skills carry no source/author).",
   "familyOverrides": {
     "flutter": {
@@ -127,43 +127,6 @@
       "url": null,
       "license": "article",
       "context": "Amplifier-vs-compensatory durability framework for AI agents. Wired into _shared/model-policy.md § Durabilité (durability/sunset_when frontmatter on all 77 agents) and the recurring durability audit kata — classifies each agent on whether it gains or loses value as the underlying model improves."
-    }
-  ],
-  "site": [
-    {
-      "name": "Sacred Computer (www-sacred)",
-      "author": "Internet Development Studio Company",
-      "url": "https://github.com/internet-development/www-sacred",
-      "license": "MIT",
-      "context": "This site is a native Astro port of the Sacred Computer terminal-aesthetic component library — every component under site/src/components/srcl/ mirrors a www-sacred component (1ch grid, IBM Plex Mono, #e4f221 lime brand, monochrome surfaces)."
-    },
-    {
-      "name": "Carbon Design System Icons",
-      "author": "IBM",
-      "url": "https://carbondesignsystem.com/elements/icons/library/",
-      "license": "Apache-2.0",
-      "context": "All agent and section icons (2,600+ glyphs), consumed via Iconify through @iconify-json/carbon and inlined at build time by astro-icon. Agent→icon mapping lives in site/src/lib/agent-icons.ts."
-    },
-    {
-      "name": "IBM Plex Mono",
-      "author": "IBM",
-      "url": "https://github.com/IBM/plex",
-      "license": "OFL-1.1",
-      "context": "Canonical monospace typeface for the terminal aesthetic of the site."
-    },
-    {
-      "name": "Astro",
-      "author": "The Astro Technology Company",
-      "url": "https://astro.build",
-      "license": "MIT",
-      "context": "Static-site generator powering the documentation site (ulk.regrets.app)."
-    },
-    {
-      "name": "astro-icon",
-      "author": "Nate Moore",
-      "url": "https://github.com/natemoo-re/astro-icon",
-      "license": "MIT",
-      "context": "Build-time SVG icon inlining for the Carbon icon set."
     }
   ]
 }
