@@ -1,20 +1,17 @@
 {
   "name": "ulk",
-  "version": "6.1.0",
+  "version": "7.0.0",
   "private": true,
   "description": "AI-assisted development toolkit",
   "type": "module",
   "workspaces": [
-    "framework/packages/*",
-    "site"
+    "framework/packages/*"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "build:core": "npm run build -w @ulk/core",
     "build:status-board": "npm run build -w @ulk/status-board",
-    "build:site": "npm run build -w @ulk/site",
     "clean": "npm run clean --workspaces --if-present",
-    "dev:site": "npm run dev -w @ulk/site",
     "status-board": "npm run start -w @ulk/status-board --",
     "gen:credits": "node framework/cheatheet/generate-credits.cjs",
     "gen:credits:check": "node framework/cheatheet/generate-credits.cjs --check",

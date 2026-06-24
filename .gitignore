@@ -52,8 +52,6 @@ __pycache__/
 
 # Build artifacts
 dist/
-site/build/
-site/.astro/
 packages/core/build/
 packages/status-board/build/
 framework/cli/app/build/bin/
@@ -127,9 +125,6 @@ framework/managed-agents/**/*.agent.yaml
 # Evaluation test repos (sous-repos git, local only)
 evaluate/test_repos/
 
-# Reports locaux du site (local only)
-site/.ulk-reports/
-
 # Accountability journal + rapports ulk (local only, gitignored par protocole)
 .ulk-reports/
 
@@ -141,4 +136,3 @@ bin/
 framework/commands-cursor/
 framework/commands-codex/
 framework/commands-windsurf/
-site/public/.claude/

@@ -65,6 +65,22 @@ if ! git diff --quiet HEAD; then
   exit 1
 fi
 
+# ── Version reconciliation guard ──────────────────────────────────────────────
+# Public version surfaces must match the tag being cut. Sentinel against drift
+# (équivalent du check de comptage d'agents dérivé de registry.json) : README
+# badge + root package.json sont des surfaces manuelles qui dérivent silencieusement
+# du tag goreleaser. On refuse de release tant qu'elles divergent.
+SEMVER="${VERSION#v}"
+PKG_VERSION="$(node -p "require('$REPO_ROOT/package.json').version" 2>/dev/null || echo '?')"
+README_VERSION="$(grep -oE 'version-[0-9]+\.[0-9]+\.[0-9]+' "$REPO_ROOT/README.md" | head -1 | sed 's/version-//')"
+if [ "$PKG_VERSION" != "$SEMVER" ] || [ "$README_VERSION" != "$SEMVER" ]; then
+  echo "Error: version drift — tag=$SEMVER · package.json=$PKG_VERSION · README badge=$README_VERSION" >&2
+  echo "  Align both to $SEMVER before releasing:" >&2
+  echo "    npm pkg set version=$SEMVER" >&2
+  echo "    sed -i '' 's/version-[0-9.]*-purple/version-$SEMVER-purple/' README.md" >&2
+  exit 1
+fi
+
 if [ -z "${GITHUB_TOKEN:-}" ]; then
   echo "Error: GITHUB_TOKEN is not set" >&2
   echo "  export GITHUB_TOKEN=<your-token>  # needs: contents:write" >&2

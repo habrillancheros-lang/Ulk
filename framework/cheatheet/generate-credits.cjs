@@ -3,8 +3,7 @@
  * generate-credits.cjs — Credits aggregator.
  *
  * Aggregates every third-party attribution in the repo into a single
- * deterministic CREDITS.md (repo root) + site/src/data/credits.json (consumed
- * by site/src/pages/credits.astro).
+ * deterministic CREDITS.md (repo root).
  *
  * Data sources (single source of truth — never hand-edit the outputs):
  *   - framework/tools/cli-registry.json          → CLI tooling dependencies
@@ -35,9 +34,8 @@ const MANUAL = path.join(ROOT, "framework", "credits", "credits-manual.json");
 const CHANGELOG = path.join(ROOT, "CHANGELOG.md");
 
 const OUT_MD = path.join(ROOT, "CREDITS.md");
-const OUT_JSON = path.join(ROOT, "site", "src", "data", "credits.json");
 
-const REPO_URL = "https://github.com/izo/Ulk";
+const REPO_URL = "https://github.com/izo/Ulk"; // nocheck
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -186,7 +184,7 @@ function buildExternalSkills() {
 		if (!byRepo.has(repo)) {
 			byRepo.set(repo, {
 				repo: s.repo || null,
-				url: s.repo ? `https://github.com/${s.repo}` : s.source_url || null,
+				url: s.repo ? `https://github.com/${s.repo}` : s.source_url || null, // nocheck
 				license: s.license || null,
 				type: s.type || null,
 				skills: [],
@@ -451,7 +449,6 @@ function main() {
 	const check = process.argv.includes("--check");
 	const data = build();
 	const md = renderMarkdown(data);
-	const json = `${JSON.stringify(data, null, 2)}\n`;
 
 	if (check) {
 		const drift = [];
@@ -460,7 +457,6 @@ function main() {
 			if (cur !== content) drift.push(path.relative(ROOT, file));
 		};
 		cmp(OUT_MD, md);
-		cmp(OUT_JSON, json);
 		if (drift.length) {
 			console.error(
 				`✗ credits out of date: ${drift.join(", ")}\n  Run: node framework/cheatheet/generate-credits.cjs`,
@@ -471,9 +467,7 @@ function main() {
 		return;
 	}
 
-	fs.mkdirSync(path.dirname(OUT_JSON), { recursive: true });
 	fs.writeFileSync(OUT_MD, md);
-	fs.writeFileSync(OUT_JSON, json);
 
 	const counts = {
 		vendoredThirdParty: data.vendoredSkills.thirdParty.length,
@@ -485,7 +479,7 @@ function main() {
 		verbatimImports: data.verbatimImports.length,
 		timelineVersions: data.timeline.length,
 	};
-	console.log("✓ wrote CREDITS.md + site/src/data/credits.json");
+	console.log("✓ wrote CREDITS.md");
 	console.log(`  ${JSON.stringify(counts)}`);
 }
 
