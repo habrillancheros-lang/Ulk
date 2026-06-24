@@ -1,7 +1,7 @@
 ---
 title: Corriger les échecs silencieux du CLI (clean, dashboard, status)
 type: fix
-status: todo
+status: done
 assigned: vision
 created: 2026-06-24
 edited: 2026-06-24
@@ -19,10 +19,10 @@ Audit vision (05) du 2026-06-24 (`docs/audits/vision-2026-06-24.md`, findings **
 
 ## Tâches
 
-- [ ] `framework/cli/internal/installer/clean.go:37` + `helpers.go:106` — `RemoveOrphans`/`fsRemoveAll` avalent `os.RemoveAll` → propager l'erreur pour que `ulk clean` reflète les échecs de suppression
-- [ ] `framework/cli/tui/dashboard/server.go:259,263,271` — actions mutatives (`install_cli`/`update_ulk`/`toggle_module`) via `_ = cmd.Run()` ; `/api/action` répond `{"ok":true}` avant exécution (goroutine) → remonter le vrai statut d'exécution à l'UI
-- [ ] `framework/cli/tui/dashboard/html.go:51` — `_ = json.Unmarshal(out, &snap.Status)` laisse un statut à zéro silencieux si `ulk status` échoue → ajouter un flag `StatusOK`
-- [ ] Tests couvrant le chemin d'erreur de `ulk clean`
+- [x] `fsRemoveAll` retourne désormais `error` ; `RemoveOrphans` agrège via `errors.Join` et `cmd/clean.go` propage → `ulk clean` sort non-zéro si une suppression échoue (flux d'install marqués `_ =` best-effort explicites)
+- [x] `executeAction` retourne `error` ; `/api/action` est synchrone et renvoie `actionResponse{ok,error}` + HTTP 500 sur échec au lieu de `{"ok":true}` systématique
+- [x] `Snapshot.StatusOK` ajouté ; `collectSnapshot` ne le met à `true` que si `ulk status --json` réussit ET parse
+- [x] `TestRemoveOrphansReportsRemovalError` (parent read-only, skip root/windows) + assertions nil sur les chemins de succès
 
 ## Definition of Done
 

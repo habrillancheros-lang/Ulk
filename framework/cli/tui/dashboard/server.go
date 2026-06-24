@@ -187,13 +187,16 @@ func ServeLocal(port int, noOpen bool) error {
 			return
 		}
 
-		go func() {
-			executeAction(req.Action, req.Target, claudeDir)
-			b.broadcast()
-		}()
+		err := executeAction(req.Action, req.Target, claudeDir)
+		b.broadcast()
 
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"ok":true}`))
+		resp := actionResponse{OK: err == nil}
+		if err != nil {
+			resp.Error = err.Error()
+			w.WriteHeader(http.StatusInternalServerError)
+		}
+		_ = json.NewEncoder(w).Encode(resp)
 	})
 
 	addr := fmt.Sprintf("127.0.0.1:%d", port)
@@ -234,42 +237,50 @@ func ServeLocal(port int, noOpen bool) error {
 
 // ── Actions ───────────────────────────────────────────────────────────────────
 
-func executeAction(action, target, claudeDir string) {
+// actionResponse is the JSON payload returned by POST /api/action so the UI can
+// reflect the real execution outcome instead of an unconditional {"ok":true}.
+type actionResponse struct {
+	OK    bool   `json:"ok"`
+	Error string `json:"error,omitempty"`
+}
+
+func executeAction(action, target, claudeDir string) error {
 	switch action {
 	case "delete_skill":
 		if target == "" || strings.Contains(target, "..") {
-			return
+			return fmt.Errorf("invalid skill target")
 		}
 		skillPath := filepath.Join(claudeDir, "skills", target)
 		// Verify path is inside skills dir before removing
 		if !strings.HasPrefix(skillPath, filepath.Join(claudeDir, "skills")) {
-			return
+			return fmt.Errorf("target escapes skills directory")
 		}
-		_ = os.RemoveAll(skillPath)
+		return os.RemoveAll(skillPath)
 
 	case "install_cli":
 		// target is the CLI name; look up install command from registry
 		installCmd := lookupInstallCmd(target)
 		if installCmd == "" {
-			return
+			return fmt.Errorf("no install command known for %q", target)
 		}
 		cmd := exec.Command("sh", "-c", installCmd)
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
-		_ = cmd.Run()
+		return cmd.Run()
 
 	case "update_ulk":
 		cmd := exec.Command("sh", "-c", "brew upgrade ulk 2>/dev/null || ulk update 2>/dev/null")
-		_ = cmd.Run()
+		return cmd.Run()
 
 	case "toggle_module":
 		// target is the module name — delegate to ulk CLI
 		if target == "" || strings.Contains(target, "..") || strings.ContainsAny(target, ";|&$`") {
-			return
+			return fmt.Errorf("invalid module target")
 		}
 		cmd := exec.Command("ulk", "module", "toggle", target)
-		_ = cmd.Run()
+		return cmd.Run()
 	}
+	return fmt.Errorf("unknown action %q", action)
 }
 
 func lookupInstallCmd(cliName string) string {

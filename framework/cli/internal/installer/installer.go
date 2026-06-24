@@ -125,14 +125,14 @@ func (i *Installer) copyCommands() error {
 
 	// Remove legacy dirs (woodman, wm, ulk-old)
 	for _, legacy := range []string{"woodman", "wm", "ulk-old"} {
-		fsRemoveAll(filepath.Join(i.commandsDir, legacy), i.opts.DryRun)
+		_ = fsRemoveAll(filepath.Join(i.commandsDir, legacy), i.opts.DryRun) // best-effort cleanup
 	}
 
 	if err := fsCopyDir(src, dst, i.opts.DryRun); err != nil {
 		return err
 	}
 	if !i.enabled("vps") {
-		fsRemoveAll(filepath.Join(dst, "vps"), i.opts.DryRun)
+		_ = fsRemoveAll(filepath.Join(dst, "vps"), i.opts.DryRun) // best-effort cleanup
 	}
 
 	n, _ := fsCountFiles(dst, ".md")
@@ -161,7 +161,7 @@ func (i *Installer) copySubagents() error {
 			continue
 		}
 		dst := filepath.Join(i.agentsDir, "ulk-"+e.Name())
-		fsRemoveAll(dst, i.opts.DryRun)
+		_ = fsRemoveAll(dst, i.opts.DryRun) // best-effort during (un)install
 		if err := fsCopyFile(filepath.Join(src, e.Name()), dst); err != nil {
 			return err
 		}
@@ -215,7 +215,7 @@ func (i *Installer) copyUlkSkills() error {
 			continue
 		}
 		dst := filepath.Join(i.skillsDir, "ulk-"+e.Name())
-		fsRemoveAll(dst, i.opts.DryRun)
+		_ = fsRemoveAll(dst, i.opts.DryRun) // best-effort during (un)install
 		if err := fsCopyDir(skillSrc, dst, i.opts.DryRun); err != nil {
 			return err
 		}

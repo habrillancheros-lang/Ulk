@@ -19,7 +19,7 @@ func fsSkillDir(ctx *Context, src, prefix, label string) error {
 		if prefix == name { // prefix already is the full name — avoid doubling
 			dst = filepath.Join(ctx.SkillsDir, prefix)
 		}
-		fsRemoveAll(dst, ctx.DryRun)
+		_ = fsRemoveAll(dst, ctx.DryRun) // best-effort during (un)install
 		if err := fsCopyDir(src, dst, ctx.DryRun); err != nil {
 			return err
 		}
@@ -46,7 +46,7 @@ func fsSkillDir(ctx *Context, src, prefix, label string) error {
 			continue
 		}
 		dst := filepath.Join(ctx.SkillsDir, prefix+e.Name())
-		fsRemoveAll(dst, ctx.DryRun)
+		_ = fsRemoveAll(dst, ctx.DryRun) // best-effort during (un)install
 		if err := fsCopyDir(skillSrc, dst, ctx.DryRun); err != nil {
 			return err
 		}
@@ -99,11 +99,11 @@ func fsMkdir(path string, dryRun bool) error {
 	return os.MkdirAll(path, 0755)
 }
 
-func fsRemoveAll(path string, dryRun bool) {
+func fsRemoveAll(path string, dryRun bool) error {
 	if dryRun {
-		return
+		return nil
 	}
-	os.RemoveAll(path)
+	return os.RemoveAll(path)
 }
 
 func fileExists(path string) bool {

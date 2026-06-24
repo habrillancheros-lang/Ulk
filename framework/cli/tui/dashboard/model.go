@@ -37,8 +37,8 @@ var (
 
 var (
 	styleTab = lipgloss.NewStyle().
-		Foreground(cOverlay).
-		Padding(0, 2)
+			Foreground(cOverlay).
+			Padding(0, 2)
 
 	styleTabActive = lipgloss.NewStyle().
 			Foreground(cMauve).
@@ -96,12 +96,12 @@ type doctorJSON struct {
 }
 
 type cliEntry struct {
-	Name        string
-	Priority    string
-	Cmd         string
-	Installed   bool
-	Version     string
-	InstallCmd  string // e.g. "brew install gh"
+	Name       string
+	Priority   string
+	Cmd        string
+	Installed  bool
+	Version    string
+	InstallCmd string // e.g. "brew install gh"
 }
 
 type mcpEntry struct {
@@ -120,6 +120,7 @@ type agentEntry struct {
 
 type Snapshot struct {
 	Status   statusJSON
+	StatusOK bool // false when `ulk status --json` failed or did not parse
 	Doctor   *doctorJSON
 	CLIs     []cliEntry
 	MCPs     []mcpEntry
@@ -165,9 +166,9 @@ const (
 
 type confirmState struct {
 	kind    confirmKind
-	message string // displayed to user
+	message string   // displayed to user
 	cmd     []string // command to run on confirm
-	target  string // skill name to delete, or CLI cmd
+	target  string   // skill name to delete, or CLI cmd
 }
 
 // ── Messages ──────────────────────────────────────────────────────────────────

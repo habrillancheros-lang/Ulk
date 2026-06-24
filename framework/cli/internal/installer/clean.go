@@ -1,6 +1,8 @@
 package installer
 
 import (
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -33,20 +35,29 @@ func FindOrphans(sourceDir, claudeDir string) (*OrphanReport, error) {
 	return r, nil
 }
 
-// RemoveOrphans deletes all orphaned paths. If dryRun, it is a no-op (paths are only reported).
-func RemoveOrphans(claudeDir string, r *OrphanReport, dryRun bool) {
+// RemoveOrphans deletes all orphaned paths. If dryRun, it is a no-op (paths are
+// only reported). It returns a joined error listing every removal that failed so
+// `ulk clean` can surface a non-zero exit instead of falsely reporting success.
+func RemoveOrphans(claudeDir string, r *OrphanReport, dryRun bool) error {
+	var errs []error
+	remove := func(path string) {
+		if err := fsRemoveAll(path, dryRun); err != nil {
+			errs = append(errs, fmt.Errorf("remove %s: %w", path, err))
+		}
+	}
 	cmdBase := filepath.Join(claudeDir, "commands", "ulk")
 	for _, rel := range r.Commands {
-		fsRemoveAll(filepath.Join(cmdBase, rel), dryRun)
+		remove(filepath.Join(cmdBase, rel))
 	}
 	agentsDir := filepath.Join(claudeDir, "agents")
 	for _, name := range r.Agents {
-		fsRemoveAll(filepath.Join(agentsDir, name), dryRun)
+		remove(filepath.Join(agentsDir, name))
 	}
 	skillsDir := filepath.Join(claudeDir, "skills")
 	for _, name := range r.Skills {
-		fsRemoveAll(filepath.Join(skillsDir, name), dryRun)
+		remove(filepath.Join(skillsDir, name))
 	}
+	return errors.Join(errs...)
 }
 
 // commandOrphans finds files in ~/.claude/commands/ulk/ with no matching file in framework/commands/.

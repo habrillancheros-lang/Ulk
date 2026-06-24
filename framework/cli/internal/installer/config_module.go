@@ -66,7 +66,7 @@ func (m *ConfigModule) Install(ctx *Context) error {
 
 func (m *ConfigModule) Uninstall(ctx *Context) error {
 	if m.scriptDst != "" {
-		fsRemoveAll(filepath.Join(ctx.ClaudeDir, m.scriptDst), ctx.DryRun)
+		_ = fsRemoveAll(filepath.Join(ctx.ClaudeDir, m.scriptDst), ctx.DryRun) // best-effort during uninstall
 	}
 	return nil
 }

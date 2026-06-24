@@ -59,7 +59,7 @@ func (m *HookModule) installScript(ctx *Context) error {
 
 func (m *HookModule) Uninstall(ctx *Context) error {
 	if m.scriptSrc != "" {
-		fsRemoveAll(filepath.Join(ctx.HooksDir, m.scriptSrc), ctx.DryRun)
+		_ = fsRemoveAll(filepath.Join(ctx.HooksDir, m.scriptSrc), ctx.DryRun) // best-effort during uninstall
 	}
 	return nil
 }

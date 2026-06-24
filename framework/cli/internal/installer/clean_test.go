@@ -3,6 +3,7 @@ package installer
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
@@ -77,7 +78,9 @@ func TestRemoveOrphans(t *testing.T) {
 		t.Fatal("expected orphans, got none")
 	}
 
-	RemoveOrphans(claude, report, false)
+	if err := RemoveOrphans(claude, report, false); err != nil {
+		t.Fatalf("RemoveOrphans: %v", err)
+	}
 
 	// Orphans should be gone
 	assertAbsent(t, claude, "commands/ulk/agents/old-agent.md")
@@ -97,7 +100,9 @@ func TestRemoveOrphansDryRun(t *testing.T) {
 		t.Fatalf("FindOrphans: %v", err)
 	}
 
-	RemoveOrphans(claude, report, true) // dry-run
+	if err := RemoveOrphans(claude, report, true); err != nil { // dry-run
+		t.Fatalf("RemoveOrphans dry-run: %v", err)
+	}
 
 	// Nothing should have been removed (dry-run)
 	assertPresent(t, claude, "commands/ulk/agents/old-agent.md")
@@ -109,11 +114,13 @@ func TestFindOrphansClean(t *testing.T) {
 	src, claude := buildCleanFixture(t)
 
 	// Remove the orphan manually so the installation is clean
-	RemoveOrphans(claude, &OrphanReport{
+	if err := RemoveOrphans(claude, &OrphanReport{
 		Commands: []string{filepath.Join("agents", "old-agent.md")},
 		Agents:   []string{"ulk-removed.md"},
 		Skills:   []string{"figma-old-skill"},
-	}, false)
+	}, false); err != nil {
+		t.Fatalf("RemoveOrphans: %v", err)
+	}
 
 	report, err := FindOrphans(src, claude)
 	if err != nil {
@@ -121,6 +128,34 @@ func TestFindOrphansClean(t *testing.T) {
 	}
 	if report.Total() != 0 {
 		t.Errorf("expected 0 orphans after cleanup, got %d: %+v", report.Total(), report)
+	}
+}
+
+// TestRemoveOrphansReportsRemovalError verifies a failed deletion surfaces as an
+// error instead of being swallowed (W3). Simulated by making the parent dir
+// read-only so removing the child file is denied.
+func TestRemoveOrphansReportsRemovalError(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("directory permission semantics differ on Windows")
+	}
+	if os.Geteuid() == 0 {
+		t.Skip("permission-denied removal is not reproducible as root")
+	}
+	claude := t.TempDir()
+	agentsDir := filepath.Join(claude, "agents")
+	if err := os.MkdirAll(agentsDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(agentsDir, "ulk-ghost.md"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(agentsDir, 0o500); err != nil { // read+exec, no write → child removal denied
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(agentsDir, 0o755) }) // restore so TempDir cleanup succeeds
+
+	if err := RemoveOrphans(claude, &OrphanReport{Agents: []string{"ulk-ghost.md"}}, false); err == nil {
+		t.Fatal("expected an error when removal is denied, got nil")
 	}
 }
 

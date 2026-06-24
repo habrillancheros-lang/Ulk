@@ -37,7 +37,7 @@ func (m *SkillModule) Uninstall(ctx *Context) error {
 	for _, g := range m.removeGlobs {
 		matches, _ := filepath.Glob(filepath.Join(ctx.ClaudeDir, g))
 		for _, match := range matches {
-			fsRemoveAll(match, ctx.DryRun)
+			_ = fsRemoveAll(match, ctx.DryRun) // best-effort during uninstall
 		}
 	}
 	return nil

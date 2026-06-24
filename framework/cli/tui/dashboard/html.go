@@ -47,8 +47,9 @@ func collectSnapshot() (*Snapshot, error) {
 	claudeDir := claudeDirPath()
 	snap := &Snapshot{LoadedAt: time.Now()}
 
-	out, _ := exec.Command("ulk", "status", "--json").Output()
-	_ = json.Unmarshal(out, &snap.Status)
+	if out, err := exec.Command("ulk", "status", "--json").Output(); err == nil {
+		snap.StatusOK = json.Unmarshal(out, &snap.Status) == nil
+	}
 
 	if dout, err := exec.Command("ulk", "doctor", "--json").Output(); err == nil {
 		var dr doctorJSON
@@ -85,9 +86,9 @@ func renderHTML(snap *Snapshot) (string, error) {
 	}
 
 	tmpl, err := template.New("dashboard").Funcs(template.FuncMap{
-		"enabled": func(m map[string]bool) []string { return sortedKeys(m, true) },
+		"enabled":  func(m map[string]bool) []string { return sortedKeys(m, true) },
 		"disabled": func(m map[string]bool) []string { return sortedKeys(m, false) },
-		"join": strings.Join,
+		"join":     strings.Join,
 	}).Parse(htmlTemplate)
 	if err != nil {
 		return "", err

@@ -68,11 +68,12 @@ func runClean(cmd *cobra.Command, _ []string) error {
 		return nil
 	}
 
-	installer.RemoveOrphans(claudeDir, report, false)
+	if err := installer.RemoveOrphans(claudeDir, report, false); err != nil {
+		return fmt.Errorf("some orphans could not be removed: %w", err)
+	}
 	tui.PrintCleanDone(report.Total())
 	return nil
 }
-
 
 // regenCommands regenerates framework/commands/ from framework/agents/ via generate-commands.cjs.
 // Fail-soft: missing node or missing script is silently ignored.
