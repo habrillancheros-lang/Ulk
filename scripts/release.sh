@@ -143,7 +143,14 @@ echo "✓ Tag pushed"
 echo ""
 echo "→ Running GoReleaser..."
 cd "$CLI_DIR"
-goreleaser release --clean
+# cosign + syft activent la signature des checksums et le SBOM (cf. .goreleaser.yml).
+# En leur absence, on saute proprement au lieu de bloquer la release.
+SKIP_FLAGS=""
+if ! command -v cosign >/dev/null 2>&1 || ! command -v syft >/dev/null 2>&1; then
+  echo "⚠️  cosign/syft absents — signature + SBOM sautés (brew install cosign syft pour activer)" >&2
+  SKIP_FLAGS="--skip=sign,sbom"
+fi
+goreleaser release --clean $SKIP_FLAGS
 
 # ── Upload to VPS (releases.regrets.app) ────────────────────────────────────
 

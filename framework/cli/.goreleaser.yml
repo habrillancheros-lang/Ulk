@@ -29,6 +29,24 @@ archives:
 checksum:
   name_template: "checksums.txt"
 
+# Supply-chain (CWE-347) : signer le fichier de checksums avec cosign (keyless OIDC)
+# et générer un SBOM par archive (syft). release.sh saute proprement signature+SBOM
+# quand cosign/syft sont absents — voir scripts/release.sh.
+signs:
+  - cmd: cosign
+    certificate: "${artifact}.pem"
+    args:
+      - "sign-blob"
+      - "--output-certificate=${certificate}"
+      - "--output-signature=${signature}"
+      - "${artifact}"
+      - "--yes"
+    artifacts: checksum
+    output: true
+
+sboms:
+  - artifacts: archive
+
 brews:
   - name: ulk
     repository:
