@@ -1,5 +1,29 @@
 # Changelog — ulk CLI Go
 
+## v7.1.0 (2026-06-24)
+
+### Agent vinci (#80) — orchestrateur Claude Design générique
+
+Nouvel agent `vinci` (80) — point d'entrée unique pour tout workflow design impliquant des skills tierces (hallmark, hue, figma, open-design). 6 modes : `list`, `sync`, `impl`, `audit`, `card`, `dashboard`. Fichier sync `framework/agents/sync/80-vinci.md`.
+
+### 16 skills opt-in — dev workflow & QA
+
+**Dev workflow (6 skills Melvynx × izo, absorption croisée) :**
+- `--with-oneshot-skill` — workflow 4 phases Explore→Code→Test→Ship (absorbe commit + ultrathink)
+- `--with-prompt-creator-skill` — prompt engineering + Phase 0 discovery interview (absorbe grill-me)
+- `--with-merge-skill` — Mode MERGE (conflits contextuel) + Mode FIX (commentaires PR, absorbe fix-pr-comments)
+- `--with-skill-manager-skill` — authoring SKILL.md + AGENTS.md/.agents/rules/*.md (absorbe rules-manager)
+- `--with-environments-manager-skill` — worktree idempotents, DB isolée, Claude Code/Cursor/Codex (absorbe codex-environment)
+- `--with-agents-managers-skill` — création agents CC (system prompts, tools, background) + conventions ulk
+
+**Next.js bundle (4 skills izo) :**
+- `--with-nextjs-skills` — `nextjs-setup-project` (Next.js 15+TanStack+shadcn) · `nextjs-add-prisma-db` · `nextjs-setup-better-auth` (Better Auth+OTP+Resend) · `create-vitejs-app` (Vite+Tailwind v4)
+
+**QA live (1 skill) :**
+- `--with-playwright-qa-skill` — headed browser `playwright-cli`, vidéo .webm + chapters, console errors, audit liens, rapport HTML auto (distinct de l'agent `e2e` CI)
+
+Catalogue CLI : 44 → **52 modules** (+8 flags).
+
 ## Unreleased
 
 ### Daily update check (Bruce Phase 0.6)
