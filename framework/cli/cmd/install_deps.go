@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/izo/ulk/internal/installer"
 	"github.com/izo/ulk/internal/registry"
 	"github.com/spf13/cobra"
 )
@@ -122,7 +123,7 @@ func runInstallDeps(cmd *cobra.Command, _ []string) error {
 			}
 			continue
 		}
-		if !installCmdAllowed(installCmd) {
+		if !installer.InstallCmdAllowed(installCmd) {
 			lead := "?"
 			if fields := strings.Fields(installCmd); len(fields) > 0 {
 				lead = fields[0]
@@ -176,32 +177,6 @@ func installCmdFor(t registry.CLITool) string {
 	return t.Install.Linux
 }
 
-// allowedInstallers is the set of leading binaries an install recipe may start
-// with. Install recipes are genuine shell one-liners (pipes, &&, sudo), so they
-// must run through `sh -c`; we cannot drop the shell. This allowlist is
-// defense-in-depth: it rejects a wholesale-tampered registry entry (e.g.
-// "rm -rf /") while still permitting the legitimate package-manager recipes.
-// It is not a complete injection guard — a recipe like "brew install x; evil"
-// still passes the leading-token check, which is why the interactive
-// confirmation in installMissingTools remains the second barrier.
-var allowedInstallers = map[string]bool{
-	"brew": true, "tap": true, "npm": true, "npx": true, "pnpm": true,
-	"yarn": true, "pip": true, "pip3": true, "pipx": true, "uv": true,
-	"cargo": true, "go": true, "gem": true, "bundle": true, "dotnet": true,
-	"curl": true, "wget": true, "sh": true, "bash": true, "sudo": true,
-	"apt": true, "apt-get": true, "snap": true, "port": true, "mas": true,
-	"gh": true, "ollama": true,
-}
-
-// installCmdAllowed reports whether the recipe's leading token is a known
-// installer. Empty recipes are rejected.
-func installCmdAllowed(installCmd string) bool {
-	fields := strings.Fields(installCmd)
-	if len(fields) == 0 {
-		return false
-	}
-	return allowedInstallers[fields[0]]
-}
 
 // installSHA256For returns the declared script checksum for the current
 // platform, or "" when none is set.

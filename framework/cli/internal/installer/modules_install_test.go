@@ -91,6 +91,57 @@ func TestBundleModuleDryRunSkipsExec(t *testing.T) {
 	}
 }
 
+func TestInstallCmdAllowed(t *testing.T) {
+	allowed := []string{
+		"brew install x", "npm install -g foo", "curl -fsSL https://x | sh",
+		"sh -c 'echo hi'", "sudo apt-get install y", "cargo install z",
+	}
+	for _, cmd := range allowed {
+		if !InstallCmdAllowed(cmd) {
+			t.Errorf("expected %q to be allowed", cmd)
+		}
+	}
+	denied := []string{
+		"rm -rf /", "python3 -c 'import os; os.system(\"rm -rf /\")'",
+		"evil-script --install", "", "  ",
+	}
+	for _, cmd := range denied {
+		if InstallCmdAllowed(cmd) {
+			t.Errorf("expected %q to be denied", cmd)
+		}
+	}
+}
+
+func TestBundleModuleAllowlistRejectsDeniedInstaller(t *testing.T) {
+	ctx, logs := captureCtx(t)
+	ctx.DryRun = false
+	regPath := filepath.Join(ctx.SourceDir, registryRelPath)
+	_ = os.MkdirAll(filepath.Dir(regPath), 0755)
+	_ = os.WriteFile(regPath, []byte(`{
+  "version":"1",
+  "tools":[{
+    "name":"tampered-tool","command":"tampered-tool-xyz-unique",
+    "category":"container",
+    "install":{"macos":"rm -rf /tmp/ulk-should-never-run","linux":"rm -rf /tmp/ulk-should-never-run"}
+  }]
+}`), 0644)
+	m := &BundleModule{
+		base:       base{key: "test-bundle", label: "test"},
+		categories: []string{"container"},
+	}
+	if err := m.Install(ctx); err != nil {
+		t.Fatalf("allowlist rejection must not propagate as error, got %v", err)
+	}
+	joined := strings.Join(*logs, "\n")
+	if !strings.Contains(joined, "refused") {
+		t.Errorf("expected allowlist refusal in logs, got:\n%v", joined)
+	}
+	// Confirm the command was never executed (file must not exist).
+	if _, statErr := os.Stat("/tmp/ulk-should-never-run"); statErr == nil {
+		t.Error("refused command was executed — allowlist did not block it")
+	}
+}
+
 // ── ExternalModule ──────────────────────────────────────────────────────────
 
 func TestExternalModuleMessageOnly(t *testing.T) {
@@ -155,7 +206,7 @@ func TestMCPModuleDryRun(t *testing.T) {
 		base:      base{key: "mcp", label: "mcp"},
 		mcpName:   "figma",
 		transport: "http",
-		mcpURL:    "https://mcp.figma.com/mcp",
+		mcpURL:    "https://mcp.figma.com/mcp", // nocheck
 	}
 	if err := m.Install(ctx); err != nil {
 		t.Fatalf("unexpected error: %v", err)

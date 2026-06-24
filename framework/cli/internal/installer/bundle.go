@@ -72,6 +72,18 @@ func (m *BundleModule) Install(ctx *Context) error {
 			m.record(ctx, toolName, subStatusSkipped, "[dry-run] "+installCmd, "")
 			continue
 		}
+		if !InstallCmdAllowed(installCmd) {
+			lead := "?"
+			if fields := strings.Fields(installCmd); len(fields) > 0 {
+				lead = fields[0]
+			}
+			failed++
+			msg := fmt.Sprintf("refused: %q is not an allowed installer", lead)
+			failures = append(failures, fmt.Sprintf("%s: %s", t.Command, msg))
+			ctx.progressTool(toolName, subStatusFailed, msg)
+			m.record(ctx, toolName, subStatusFailed, msg, installCmd)
+			continue
+		}
 		// Announce the in-flight install so the TUI can show a live arrow
 		// next to the tool while brew/npm/pip churn. The same toolName key
 		// is reused on the final event, replacing this entry in place.
@@ -193,6 +205,32 @@ func requiresSudo(stderr string) bool {
 // record appends the per-tool outcome to the run-wide Result so the final
 // recap can group results across all bundles. recipe carries the install
 // command for failed tools so the Done screen can propose a fix.
+// allowedInstallers is the canonical allowlist of leading binaries for CLI
+// install recipes. See InstallCmdAllowed for the rationale.
+var allowedInstallers = map[string]bool{
+	"brew": true, "tap": true, "npm": true, "npx": true, "pnpm": true,
+	"yarn": true, "pip": true, "pip3": true, "pipx": true, "uv": true,
+	"cargo": true, "go": true, "gem": true, "bundle": true, "dotnet": true,
+	"curl": true, "wget": true, "sh": true, "bash": true, "sudo": true,
+	"apt": true, "apt-get": true, "snap": true, "port": true, "mas": true,
+	"gh": true, "ollama": true,
+}
+
+// InstallCmdAllowed reports whether the recipe's leading token is a known
+// installer. Empty recipes are rejected. This is the shared guard for both
+// the bundle install path (BundleModule.Install) and cmd/install_deps.go.
+// It is defense-in-depth: a tampered registry entry like "rm -rf /" is
+// rejected, while legitimate package-manager recipes pass through. It does
+// not protect against injection within an allowed recipe (e.g. "brew install
+// x; evil") — interactive confirmation remains the second barrier.
+func InstallCmdAllowed(installCmd string) bool {
+	fields := strings.Fields(installCmd)
+	if len(fields) == 0 {
+		return false
+	}
+	return allowedInstallers[fields[0]]
+}
+
 func (m *BundleModule) record(ctx *Context, tool, status, detail, recipe string) {
 	if ctx.Result == nil {
 		return
