@@ -11,7 +11,7 @@ CLI registry, skills sources, vendored skill frontmatter, and a small
 curated file for inspirations and site design. To update it, change the
 underlying source and run `node framework/cheatheet/generate-credits.cjs`.
 
-## Vendored skills — third-party (30)
+## Vendored skills — third-party (37)
 
 Skills whose content is bundled in `framework/community-skills/`, credited
 to their upstream authors.
@@ -20,6 +20,8 @@ to their upstream authors.
   - raam-audit, raam-code
 - **a11y** — luxembourg-accessibility-skillset · CC-BY-3.0-LU · [github.com/accessibility-luxembourg/ReferentielAccessibiliteWeb](https://github.com/accessibility-luxembourg/ReferentielAccessibiliteWeb) · 1.2.0
   - raweb-audit, raweb-code
+- **agents-managers** — MIT
+  - agents-managers
 - **ai-adoption** — MIT · [github.com/StephanSchmidt/loupe](https://github.com/StephanSchmidt/loupe) · methodology ported 2026-05-23
   - ai-adoption
 - **architecture-diagram** — Cocoon AI (hello@cocoon-ai.com) · MIT · [github.com/Cocoon-AI/architecture-diagram-generator](https://github.com/Cocoon-AI/architecture-diagram-generator) · 1.0
@@ -38,6 +40,8 @@ to their upstream authors.
   - cwb-app-icon
 - **ehmo-web-platform** — platform-design-skills (ehmo) · MIT · [github.com/ehmo/platform-design-skills](https://github.com/ehmo/platform-design-skills) · 1.0.0
   - web-platform-guidelines
+- **environments-manager** — MIT
+  - environments-manager
 - **figma** — Figma · Figma Terms of Service · [github.com/figma/figma-developer-mcp](https://github.com/figma/figma-developer-mcp) · 2025-04
   - figma-code-connect, figma-create-design-system-rules, figma-create-new-file, figma-generate-design, figma-generate-library, figma-implement-design, figma-use
 - **flutter** — Flutter team · BSD-3-Clause · [github.com/flutter/skills](https://github.com/flutter/skills)
@@ -56,14 +60,24 @@ to their upstream authors.
   - json-canvas, obsidian-bases, obsidian-cli, obsidian-markdown
 - **logo-generator** — op7418 · MIT · [github.com/op7418/logo-generator-skill](https://github.com/op7418/logo-generator-skill)
   - logo-generator
+- **merge** — MIT
+  - merge
+- **nextjs** — MIT
+  - create-vitejs-app, nextjs-add-prisma-db, nextjs-setup-better-auth, nextjs-setup-project
 - **nothing** — dominikmartn · MIT · [github.com/dominikmartn/nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill) · 3.0.0
   - nothing-design
+- **oneshot** — MIT
+  - oneshot
+- **prompt-creator** — MIT
+  - prompt-creator
 - **rogertinch** — Roger Tinch · MIT · [github.com/rogertinch/claude-skills/tree/main/lang-game-design](https://github.com/rogertinch/claude-skills/tree/main/lang-game-design) · 2026-05-16
   - lang-game-design
 - **rogertinch** — Roger Tinch · MIT · [github.com/rogertinch/claude-skills/tree/main/laws-of-ux-design](https://github.com/rogertinch/claude-skills/tree/main/laws-of-ux-design) · 2026-05-16
   - laws-of-ux-design
 - **rogertinch** — Roger Tinch · MIT · [github.com/rogertinch/claude-skills/tree/main/ux-movement-design](https://github.com/rogertinch/claude-skills/tree/main/ux-movement-design) · 2026-05-16
   - ux-movement-design
+- **skill-manager** — MIT
+  - skill-manager
 - **swift** — Paul Hudson · MIT · [github.com/twostraws/wwdc](https://github.com/twostraws/wwdc) · swift-6.1
   - ios-accessibility, swift-architecture, swift-concurrency-pro, swift-security, swift-testing-pro, swiftdata-pro, swiftui-pro
 - **tech-debt-audit** — MIT · [github.com/ksimback/tech-debt-skill](https://github.com/ksimback/tech-debt-skill) · main@2026-05-08

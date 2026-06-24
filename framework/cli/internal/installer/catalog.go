@@ -658,6 +658,78 @@ var All = []Installable{
 		skipIfInstalled: "deskagent",
 	},
 
+	// --- Dev workflow skills (from inbox Melvynx, absorbed + improved) ---
+	&SkillModule{
+		base: base{key: "oneshot", flag: "--with-oneshot-skill", label: "oneshot", description: "/oneshot (izo, MIT) — Explore→Code→Test→Ship ultra-rapide, absorbe commit+ultrathink", removeGlobs: []string{"skills/oneshot"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Workflow 4 phases sans bruit : Explore minimaliste, Code direct, Test ciblé, Ship optionnel (commit conventionnel).",
+				Unlocks: "Skill /oneshot — idéale pour les features isolées et les bugfixes ponctuels.",
+				Without: "Pas de scaffold de workflow court : les features simples suivent le même cycle lourd que les chantiers complexes.",
+			}},
+		communitySubdir: "oneshot",
+		skillPrefix:     "oneshot",
+	},
+	&SkillModule{
+		base: base{key: "prompt-creator", flag: "--with-prompt-creator-skill", label: "prompt-creator", description: "/prompt-creator (izo, MIT) — prompt engineering expert Claude/GPT avec interview de découverte Phase 0 (from grill-me)", removeGlobs: []string{"skills/prompt-creator"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Phase 0 discovery interview avant d'écrire : but, modèle, cas limites, format — plus de prompts sans contexte.",
+				Unlocks: "Skill /prompt-creator — system prompts, few-shot, stress tests (Anthropic + OpenAI).",
+				Without: "Les prompts sont écrits sans phase de découverte : résultats incohérents, itérations coûteuses.",
+			}},
+		communitySubdir: "prompt-creator",
+		skillPrefix:     "prompt-creator",
+	},
+	&SkillModule{
+		base: base{key: "merge", flag: "--with-merge-skill", label: "merge", description: "/merge (izo, MIT) — fusion intelligente de branches + Mode FIX pour les commentaires de review PR (absorbe fix-pr-comments)", removeGlobs: []string{"skills/merge"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "MERGE : résolution conflits contextuelle. FIX : fetch + implémentation commentaires PR non résolus.",
+				Unlocks: "Skill /merge pour la gestion des PR : résolution conflits + réponse review en un workflow.",
+				Without: "Pas de skill unifiée pour les conflits et les commentaires de review : deux flux séparés, risque d'oubli.",
+			}},
+		communitySubdir: "merge",
+		skillPrefix:     "merge",
+	},
+	&SkillModule{
+		base: base{key: "skill-manager", flag: "--with-skill-manager-skill", label: "skill-manager", description: "/skill-manager (izo, MIT) — authoring SKILL.md multi-platform + gestion AGENTS.md et .agents/rules/ (absorbe rules-manager)", removeGlobs: []string{"skills/skill-manager"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Outil unique pour créer des skills (CC/Codex/Cursor) et gérer les règles projet (AGENTS.md + .agents/rules/*.md).",
+				Unlocks: "Skill /skill-manager — subcommands init, add <name>, optimize.",
+				Without: "L'authoring de skills et de règles projet se fait sans guideline — conventions incohérentes, champs manquants.",
+			}},
+		communitySubdir: "skill-manager",
+		skillPrefix:     "skill-manager",
+	},
+	&SkillModule{
+		base: base{key: "environments-manager", flag: "--with-environments-manager-skill", label: "environments-manager", description: "/environments-manager (izo, MIT) — setup per-worktree pour Claude Code, Cursor, Codex ; scripts worktree-up/down/dev idempotents", removeGlobs: []string{"skills/environments-manager"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Configure un worktree frais en un run : env files, deps, DB isolée, scripts communs — identique sur tous les IDEs.",
+				Unlocks: "Skill /environments-manager avec références Codex Local Environments + Worktrees.",
+				Without: "Chaque développeur configure manuellement son worktree — setup non reproducible, risque de pollution de DB.",
+			}},
+		communitySubdir: "environments-manager",
+		skillPrefix:     "environments-manager",
+	},
+	&SkillModule{
+		base: base{key: "agents-managers", flag: "--with-agents-managers-skill", label: "agents-managers", description: "/agents-managers (izo, MIT) — guide expert création agents Claude Code avec conventions ulk (frontmatter, golden tests, politique modèle)", removeGlobs: []string{"skills/agents-managers"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Couvre la création d'agents (system prompts, outils, modèle), l'exécution background et les conventions ulk.",
+				Unlocks: "Skill /agents-managers : durability, sunset_when, refuses, golden tests, numbering 80-99.",
+				Without: "Les agents ulk sont créés sans guide : champs manquants, pas de golden test, mauvaise sélection de modèle.",
+			}},
+		communitySubdir: "agents-managers",
+		skillPrefix:     "agents-managers",
+	},
+	&SkillModule{
+		base: base{key: "nextjs-skills", flag: "--with-nextjs-skills", label: "nextjs-skills (bundle 4)", description: "bundle Next.js (izo, MIT) — 4 skills : nextjs-setup-project, nextjs-add-prisma-db, nextjs-setup-better-auth, create-vitejs-app", removeGlobs: []string{"skills/nextjs-setup-project", "skills/nextjs-add-prisma-db", "skills/nextjs-setup-better-auth", "skills/create-vitejs-app"}, category: "skills-opt",
+			pedagogy: Pedagogy{
+				Why:     "Bundle 4 skills couvrant le cycle complet Next.js 15 : scaffold → DB Prisma → auth Better Auth → app Vite.js.",
+				Unlocks: "4 skills nextjs : setup-project, add-prisma-db, setup-better-auth, create-vitejs-app.",
+				Without: "Le bootstrap d'une app Next.js se fait manuellement : TanStack Query, shadcn, Prisma, Better Auth, OTP non câblés.",
+			}},
+		communitySubdir: "nextjs",
+		skillPrefix:     "",
+	},
+
 	// --- CLI bundles (install from cli-registry.json) ---
 	&BundleModule{
 		base: base{key: "cloud-clis", flag: "--with-cloud-clis", label: "cloud-clis", description: "aws · gcloud · doctl · railway · fly…", category: "clis",

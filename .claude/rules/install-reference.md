@@ -80,6 +80,14 @@ paths:
 ./install.sh --with-claudoscope             # + instructions install Claudoscope (cordwainersmith) — app macOS native, dashboard inter-sessions
 ./install.sh --with-claude-replay           # + instructions install claude-replay (es617) — convertit transcripts en lecteurs HTML autonomes
 ./install.sh --with-desktop-recorder-skill # + skill desktop-recorder (MobAI-App, MIT) + CLI deskagent (brew, macOS 14+ Apple Silicon) — screencasts macOS déterministes via ScreenCaptureKit + AXPress + Vision OCR ; pipeline explore→screenplay→dry-run→record→export. Mode scénariste disponible hors Apple Silicon.
+# --- Skills dev workflow (inbox Melvynx, absorbed + improved) ---
+./install.sh --with-oneshot-skill         # + skill /oneshot (izo, MIT) — Explore→Code→Test→Ship ultra-rapide ; Phase SHIP optionnelle (commit conventionnel) ; absorbe commit + ultrathink
+./install.sh --with-prompt-creator-skill  # + skill /prompt-creator (izo, MIT) — prompt engineering Claude/GPT ; Phase 0 discovery interview (absorbe grill-me) ; stress_test_mode
+./install.sh --with-merge-skill           # + skill /merge (izo, MIT) — Mode MERGE (conflits contextuel) + Mode FIX (commentaires PR non résolus, absorbe fix-pr-comments) ; FIX→MERGE combinable
+./install.sh --with-skill-manager-skill   # + skill /skill-manager (izo, MIT) — authoring SKILL.md (CC, Codex, Cursor) + AGENTS.md/.agents/rules/*.md (absorbe rules-manager) ; init, add, optimize
+./install.sh --with-environments-manager-skill # + skill /environments-manager (izo, MIT) — worktree-up/down/dev idempotents ; DB isolée ; Claude Code, Cursor, Codex ; refs Codex Local Environments
+./install.sh --with-agents-managers-skill # + skill /agents-managers (izo, MIT) — création agents Claude Code (XML prompts, tools, background) + conventions ulk (durability, golden tests, numbering 80-99)
+./install.sh --with-nextjs-skills         # + bundle 4 skills Next.js (izo, MIT) : nextjs-setup-project (Next.js 15+TanStack+shadcn+themes), nextjs-add-prisma-db (Prisma+PostgreSQL), nextjs-setup-better-auth (Better Auth+Email OTP+Resend), create-vitejs-app (Vite+Tailwind v4+shadcn)
 ./install.sh --dry-run                    # Simuler sans modifier
 ./install.sh --wizard                     # Forcer le wizard interactif même sur reinstall
 ```

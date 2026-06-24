@@ -152,6 +152,26 @@ Quand le trigger se produit, ouvrir une issue GitHub ulk et assigner le responsa
 | Trigger | Mise à jour upstream (nouveaux articles UX Movement, révisions Laws of UX, nouvelles publications Eric M. Lang) · Évolutions Claude Code Skills standard |
 | Fréquence estimée | ~1-2x/an · Corpus stables (319 articles UX Movement clos, 30 laws figées, 28 tenets Lang) ; surface évolutive minime |
 
+### Dev Workflow Skills — izo (6 skills)
+| Champ | Valeur |
+|-------|--------|
+| Dossiers | `community-skills/oneshot/` · `prompt-creator/` · `merge/` · `skill-manager/` · `environments-manager/` · `agents-managers/` |
+| Source | Inbox `docs/_inbox/agents-Melvynx/skills/` — absorbé + amélioré (juin 2026) |
+| Licence | MIT |
+| Responsable | **@izo** (mainteneur ulk) |
+| Trigger | Évolutions Claude Code Skills standard · Nouvelles conventions ulk (durability, golden tests) · Releases Better Auth / Codex Local Environments |
+| Fréquence estimée | ~1-2x/an · Skills 100% maison — aucune dépendance upstream directe |
+
+### Next.js Bundle (4 skills)
+| Champ | Valeur |
+|-------|--------|
+| Dossier | `community-skills/nextjs/` (nextjs-setup-project · nextjs-add-prisma-db · nextjs-setup-better-auth · create-vitejs-app) |
+| Source | Inbox `docs/_inbox/agents-Melvynx/skills/` — nettoyé (URLs NowStack supprimées) + amélioré |
+| Licence | MIT |
+| Responsable | **@izo** (mainteneur ulk) |
+| Trigger | Next.js 16+ · Prisma 7+ breaking changes · Better Auth 2.0+ · Tailwind v5 · shadcn/ui breaking changes |
+| Fréquence estimée | ~1-2x/an · Évolutions des versions majeures des frameworks |
+
 ---
 
 ## Process de mise à jour
