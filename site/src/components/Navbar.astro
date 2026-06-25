@@ -1,0 +1,103 @@
+---
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+
+const links = [
+  { href: '/pantheon/', label: 'Panthéon' },
+  { href: '/docs/',     label: 'Docs' },
+  { href: '/install/',  label: 'Install' },
+];
+---
+
+<header class="navbar">
+  <div class="navbar-inner container">
+    <a href="/" class="brand" aria-label="Ulk — accueil">
+      <span class="brand-name">Ulk</span>
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links">
+        {links.map(l => (
+          <li>
+            <a
+              href={l.href}
+              class={`nav-link ${current === l.href ? 'nav-link--active' : ''}`}
+              aria-current={current === l.href ? 'page' : undefined}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="/install/" class="cta">Installer</a>
+  </div>
+</header>
+
+<style>
+.navbar {
+  position: sticky;
+  top: 5px; /* compense le liseré */
+  z-index: 50;
+  background: var(--ar-glass);
+  backdrop-filter: var(--ar-glass-blur);
+  -webkit-backdrop-filter: var(--ar-glass-blur);
+  border-bottom: 1px solid var(--ar-line);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--ar-space-2xl);
+  height: 56px;
+}
+
+.brand { text-decoration: none; }
+
+.brand-name {
+  font-family: var(--ar-font-display);
+  font-size: 28px;
+  color: var(--ar-ink);
+  line-height: 1;
+  text-transform: none;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--ar-space-xl);
+  flex: 1;
+}
+
+.nav-link {
+  font-family: var(--ar-font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: var(--ar-track-ui);
+  color: var(--ar-ink-2);
+  text-decoration: none;
+  transition: color var(--ar-motion-fast);
+}
+.nav-link:hover,
+.nav-link--active { color: var(--ar-ink); }
+
+.cta {
+  font-family: var(--ar-font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: var(--ar-track-ui);
+  color: var(--ar-surface);
+  background: var(--ar-ink);
+  padding: 8px 16px;
+  border-radius: var(--ar-radius-sm);
+  text-decoration: none;
+  transition: background var(--ar-motion-fast), color var(--ar-motion-fast);
+  white-space: nowrap;
+}
+.cta:hover { background: var(--ar-magenta-ink); }
+</style>

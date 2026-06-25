@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import TarotCard from '../components/TarotCard.astro';
+import { SPHERES } from '../data/spheres';
+
+// Teaser : 3 sphères phares
+const featured = SPHERES.filter(s =>
+  ['souverains', 'juges', 'forgerons'].includes(s.key)
+);
+---
+
+<Base title="Accueil" current="/">
+  <!-- Hero -->
+  <section class="hero container">
+    <div class="hero-text">
+      <p class="ar-kicker">78 agents · 9 sphères</p>
+      <h1 class="ar-hero">
+        Le Panthéon des<br />
+        <span class="accent">agents IA</span>
+      </h1>
+      <p class="ar-lede">
+        Ulk est une boîte à outils IA open source pour Claude Code.
+        Chaque agent est une arcane — un office, une compétence, un pouvoir.
+      </p>
+      <div class="hero-actions">
+        <a href="/install/" class="btn-primary">Installer</a>
+        <a href="/pantheon/" class="btn-ghost">Voir le Panthéon</a>
+      </div>
+    </div>
+
+    <div class="hero-cards" aria-hidden="true">
+      {featured.map((s, i) => (
+        <div class={`hero-card hero-card--${i}`}>
+          <TarotCard
+            number={s.number}
+            name={s.name}
+            role={s.role}
+            sphere={s.key}
+            img={s.img}
+            count={s.agents.length}
+            href={`/pantheon/${s.key}/`}
+          />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Teaser sphères -->
+  <section class="section-spheres container">
+    <h2 class="ar-display section-title">9 Sphères de pouvoir</h2>
+    <div class="spheres-grid">
+      {SPHERES.map(s => (
+        <a href={`/pantheon/${s.key}/`} class="sphere-row">
+          <span class="sphere-num ar-numeral">{s.number}</span>
+          <span class="sphere-name ar-display">{s.name}</span>
+          <span class="sphere-role ar-label">{s.role}</span>
+          <span class="sphere-count ar-label">{s.agents.length}</span>
+        </a>
+      ))}
+    </div>
+    <div class="section-cta">
+      <a href="/pantheon/" class="btn-primary">Explorer le Panthéon</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ar-space-4xl);
+  align-items: center;
+  padding-top: var(--ar-space-5xl);
+  padding-bottom: var(--ar-space-5xl);
+}
+.accent { color: var(--ar-magenta-ink); }
+.hero-text { max-width: 540px; }
+.hero-actions {
+  display: flex;
+  gap: var(--ar-space-lg);
+  margin-top: var(--ar-space-2xl);
+  flex-wrap: wrap;
+}
+.btn-primary {
+  font-family: var(--ar-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--ar-ink);
+  color: var(--ar-surface);
+  padding: 12px 28px;
+  border-radius: var(--ar-radius-sm);
+  text-decoration: none;
+  transition: background var(--ar-motion-fast);
+}
+.btn-primary:hover { background: var(--ar-magenta-ink); }
+.btn-ghost {
+  font-family: var(--ar-font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ar-ink-2);
+  padding: 12px 28px;
+  border: 1px solid var(--ar-line-strong);
+  border-radius: var(--ar-radius-sm);
+  text-decoration: none;
+  transition: border-color var(--ar-motion-fast), color var(--ar-motion-fast);
+}
+.btn-ghost:hover { border-color: var(--ar-ink); color: var(--ar-ink); }
+
+/* Éventail de cartes */
+.hero-cards {
+  position: relative;
+  height: 420px;
+}
+.hero-card {
+  position: absolute;
+  width: 160px;
+}
+.hero-card--0 { left: 40px;  top: 20px;  transform: rotate(-13deg); z-index: 1; }
+.hero-card--1 { left: 130px; top: 0;     transform: rotate(0deg);   z-index: 3; }
+.hero-card--2 { left: 220px; top: 20px;  transform: rotate(13deg);  z-index: 1; }
+
+/* Section sphères */
+.section-spheres { padding-top: var(--ar-space-5xl); }
+.section-title {
+  font-size: var(--ar-text-h2);
+  margin-bottom: var(--ar-space-2xl);
+}
+.spheres-grid {
+  border-top: 1px solid var(--ar-line);
+  display: flex;
+  flex-direction: column;
+}
+.sphere-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr 40px;
+  align-items: center;
+  gap: var(--ar-space-xl);
+  padding: var(--ar-space-lg) 0;
+  border-bottom: 1px solid var(--ar-line);
+  text-decoration: none;
+  transition: background var(--ar-motion-fast);
+}
+.sphere-row:hover { background: var(--ar-surface-2); }
+.sphere-num { font-size: 20px; color: var(--ar-magenta-ink); }
+.sphere-name { font-size: 20px; }
+.sphere-role { color: var(--ar-ink-3); }
+.sphere-count { text-align: right; }
+.section-cta { margin-top: var(--ar-space-3xl); }
+
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-cards { display: none; }
+}
+</style>

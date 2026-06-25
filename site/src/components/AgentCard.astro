@@ -1,0 +1,183 @@
+---
+import Badge from './Badge.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  number: string;
+  name: string;
+  sphere: string;
+  sphereLabel?: string;
+  model?: 'opus' | 'sonnet' | 'haiku';
+  description?: string;
+  img?: string;
+  href?: string;
+}
+
+const { number, name, sphere, sphereLabel, model = 'sonnet', description, img, href = '#' } = Astro.props;
+const dark = !!img;
+---
+
+<a href={href} class={`agent-card ${dark ? 'agent-card--dark' : ''}`} data-sphere={sphere}>
+  {dark && (
+    <>
+      <img src={img} alt="" class="engraving" />
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="frame" aria-hidden="true"></div>
+    </>
+  )}
+
+  <div class="inner">
+    <div class="header">
+      <span class="numeral">{number}</span>
+      <Badge model={model} onDark={dark}>{model.charAt(0).toUpperCase() + model.slice(1)}</Badge>
+    </div>
+    <div class="body">
+      <div class="agent-name">{name}</div>
+      {sphereLabel && <div class="sphere-label">{sphereLabel}</div>}
+      {description && <div class="agent-desc">{description}</div>}
+      <div class="agent-icon">
+        <Icon sphere={sphere} size={15} />
+      </div>
+    </div>
+  </div>
+
+  <div class="reflet" aria-hidden="true"></div>
+</a>
+
+<style>
+.agent-card {
+  position: relative;
+  border: 1px solid var(--ar-line-strong);
+  border-radius: var(--ar-radius-lg);
+  overflow: hidden;
+  background: var(--ar-surface);
+  box-shadow: var(--ar-shadow-soft);
+  transform: translateY(0);
+  transition:
+    transform var(--ar-motion-base),
+    box-shadow var(--ar-motion-base),
+    border-color var(--ar-motion-base);
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+}
+.agent-card:hover {
+  transform: translateY(var(--ar-lift-agent));
+  box-shadow: var(--ar-shadow-hover);
+  border-color: var(--ar-magenta-ink);
+}
+.agent-card:focus-visible {
+  outline: var(--ar-focus-ring);
+  outline-offset: var(--ar-focus-offset);
+}
+
+/* Variante sombre (avec gravure) */
+.agent-card--dark {
+  border-color: var(--ar-ink);
+  background: var(--ar-ink);
+}
+
+.engraving {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  filter: var(--ar-engraving-filter);
+  opacity: 0.92;
+  transition: opacity var(--ar-motion-base);
+}
+.agent-card:hover .engraving { opacity: 1; }
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13,0,25,.12) 0%, rgba(13,0,25,.28) 38%, rgba(13,0,25,.78) 66%, rgba(13,0,25,.95) 100%);
+}
+
+.frame {
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(255, 0, 255, 0.22);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.inner {
+  position: relative;
+  z-index: 4;
+}
+
+.header {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--ar-line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.agent-card--dark .header { border-bottom-color: rgba(255,255,255,.12); }
+
+.numeral {
+  font-family: var(--ar-font-numeral);
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  color: var(--ar-magenta-ink);
+  line-height: 1;
+}
+.agent-card--dark .numeral { color: #F4B8EE; text-shadow: 0 1px 5px rgba(0,0,0,.6); }
+
+.body { padding: 11px 16px 15px; }
+
+.agent-name {
+  font-family: var(--ar-font-display);
+  font-size: 23px;
+  color: var(--ar-ink);
+  line-height: 1;
+}
+.agent-card--dark .agent-name { color: #F4ECFF; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+
+.sphere-label {
+  font-family: var(--ar-font-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ar-magenta-ink);
+  margin-top: 7px;
+}
+.agent-card--dark .sphere-label { color: #F4B8EE; text-shadow: 0 1px 6px rgba(0,0,0,.75); }
+
+.agent-desc {
+  font-family: var(--ar-font-serif);
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--ar-ink-3);
+  margin-top: 7px;
+  line-height: 1.5;
+}
+.agent-card--dark .agent-desc { color: #D6C8EE; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+
+.agent-icon { margin-top: 10px; }
+
+/* Reflet holographique au survol */
+.reflet {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: screen;
+  background: linear-gradient(118deg, transparent 34%, rgba(255,255,255,.10) 46%, rgba(255,0,255,.18) 50%, rgba(0,229,255,.13) 56%, transparent 68%);
+  background-size: 250% 250%;
+  background-position: 0% 0%;
+  opacity: 0;
+  transition: background-position .7s ease, opacity .3s ease;
+}
+.agent-card:hover .reflet {
+  opacity: 1;
+  background-position: 100% 100%;
+}
+</style>

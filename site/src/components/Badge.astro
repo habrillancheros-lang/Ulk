@@ -1,0 +1,35 @@
+---
+interface Props {
+  model?: 'opus' | 'sonnet' | 'haiku' | 'neutral';
+  onDark?: boolean;
+}
+const { model = 'neutral', onDark = false } = Astro.props;
+---
+
+<span class={`badge badge--${model} ${onDark ? 'badge--dark' : ''}`}>
+  <slot>{model}</slot>
+</span>
+
+<style>
+.badge {
+  font-family: var(--ar-font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--ar-radius-xs);
+  line-height: 1.2;
+  display: inline-block;
+}
+.badge--opus   { background: var(--ar-magenta-soft); color: var(--ar-magenta-ink); border-color: var(--ar-magenta-ink); }
+.badge--haiku  { background: var(--ar-aqua-soft);    color: var(--ar-aqua-ink);    border-color: var(--ar-aqua-ink); }
+.badge--sonnet,
+.badge--neutral { background: var(--ar-surface-2); color: var(--ar-ink-2); border-color: var(--ar-line-strong); }
+
+.badge--dark.badge--opus   { background: rgba(255,0,255,0.20);   color: #F7C5F0; border-color: rgba(255,0,255,0.72); }
+.badge--dark.badge--haiku  { background: rgba(0,229,255,0.16);   color: #A6EEFF; border-color: rgba(0,229,255,0.66); }
+.badge--dark.badge--sonnet,
+.badge--dark.badge--neutral { background: rgba(255,255,255,0.12); color: #ECE2FB; border-color: rgba(255,255,255,0.34); }
+</style>

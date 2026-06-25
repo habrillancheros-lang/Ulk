@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import AgentCard from '../../components/AgentCard.astro';
+import { SPHERES, type SphereKey } from '../../data/spheres';
+import registry from '@registry';
+
+export function getStaticPaths() {
+  return SPHERES.map(s => ({ params: { sphere: s.key } }));
+}
+
+const { sphere: sphereKey } = Astro.params;
+const sphere = SPHERES.find(s => s.key === sphereKey)!;
+
+// Agents de cette sphère depuis le registry
+const agentData = (registry as any).agents as Array<{
+  name: string; model: string; description: string;
+}>;
+const agentMap = Object.fromEntries(agentData.map((a: any) => [a.name, a]));
+
+// Index numérotation globale
+const allAgents = SPHERES.flatMap(s => s.agents);
+---
+
+<Base
+  title={sphere.name}
+  description={`${sphere.name} — ${sphere.role} · ${sphere.agents.length} agents Ulk`}
+  current="/pantheon/"
+>
+  <div class="container">
+    <!-- En-tête sphère -->
+    <header class="sphere-header">
+      <div class="sphere-hero">
+        <img src={sphere.img} alt="" class="sphere-engraving" />
+        <div class="sphere-scrim"></div>
+        <div class="sphere-meta">
+          <p class="ar-kicker">{sphere.number}</p>
+          <h1 class="ar-hero sphere-title">{sphere.name}</h1>
+          <p class="sphere-role ar-label">{sphere.role} · {sphere.agents.length} agents</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Grille agents -->
+    <div class="agents-grid">
+      {sphere.agents.map(slug => {
+        const agent = agentMap[slug];
+        const globalIndex = allAgents.indexOf(slug);
+        const number = String(globalIndex + 1).padStart(2, '0');
+        if (!agent) return null;
+        return (
+          <AgentCard
+            number={number}
+            name={agent.name}
+            sphere={sphereKey as SphereKey}
+            sphereLabel={sphere.name}
+            model={agent.model ?? 'sonnet'}
+            description={agent.description}
+            href={`/agents/${agent.name}/`}
+          />
+        );
+      })}
+    </div>
+
+    <nav class="sphere-nav" aria-label="Autres sphères">
+      <a href="/pantheon/" class="btn-ghost">← Toutes les sphères</a>
+    </nav>
+  </div>
+</Base>
+
+<style>
+.sphere-header { margin-bottom: var(--ar-space-4xl); }
+
+.sphere-hero {
+  position: relative;
+  height: 320px;
+  border-radius: var(--ar-radius-xl);
+  overflow: hidden;
+  background: var(--ar-ink);
+  margin-top: var(--ar-space-3xl);
+}
+.sphere-engraving {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: var(--ar-engraving-filter);
+  opacity: 0.85;
+}
+.sphere-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10,0,20,.85) 0%, rgba(10,0,20,.40) 60%, rgba(10,0,20,.10) 100%);
+}
+.sphere-meta {
+  position: relative;
+  z-index: 2;
+  padding: var(--ar-space-3xl);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.sphere-title { color: #F4ECFF; margin: var(--ar-space-sm) 0; }
+.sphere-role { color: #C9B8E8; }
+
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--ar-space-xl);
+  padding-bottom: var(--ar-space-5xl);
+}
+
+.sphere-nav { padding-bottom: var(--ar-space-4xl); }
+.btn-ghost {
+  font-family: var(--ar-font-ui);
+  font-size: 13px;
+  color: var(--ar-ink-2);
+  text-decoration: none;
+  border: 1px solid var(--ar-line-strong);
+  padding: 10px 20px;
+  border-radius: var(--ar-radius-sm);
+  display: inline-block;
+  transition: border-color var(--ar-motion-fast), color var(--ar-motion-fast);
+}
+.btn-ghost:hover { border-color: var(--ar-ink); color: var(--ar-ink); }
+</style>

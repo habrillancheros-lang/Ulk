@@ -1,0 +1,190 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  number: string;
+  name: string;
+  role: string;
+  sphere: string;
+  img: string;
+  count?: number;
+  href?: string;
+}
+
+const { number, name, role, sphere, img, count, href = '#' } = Astro.props;
+---
+
+<a href={href} class="tarot-card" data-sphere={sphere}>
+  <img src={img} alt="" class="engraving" />
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="reflet" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true"></div>
+
+  <div class="numeral">{number}</div>
+
+  {count != null && (
+    <div class="count">{count} agents</div>
+  )}
+
+  <div class="sphere-icon">
+    <Icon sphere={sphere} size={15} color="#5BE7FA" />
+  </div>
+
+  <div class="meta">
+    <div class="card-name">{name}</div>
+    {role && <div class="card-role">{role}</div>}
+  </div>
+</a>
+
+<style>
+.tarot-card {
+  position: relative;
+  aspect-ratio: 0.62;
+  border-radius: var(--ar-radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--ar-ink);
+  background: var(--ar-ink);
+  box-shadow: var(--ar-shadow-card);
+  transform: translateY(0);
+  transition:
+    transform var(--ar-motion-card),
+    box-shadow var(--ar-motion-card),
+    border-color var(--ar-motion-card);
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+}
+.tarot-card:hover {
+  transform: translateY(var(--ar-lift-card));
+  box-shadow: var(--ar-shadow-hover), 0 0 26px rgba(255, 0, 255, 0.22);
+  border-color: var(--ar-magenta-ink);
+}
+.tarot-card:focus-visible {
+  outline: var(--ar-focus-ring);
+  outline-offset: var(--ar-focus-offset);
+}
+
+/* Gravure plein cadre */
+.engraving {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  filter: var(--ar-engraving-filter);
+}
+
+/* Scrim sombre (jamais de dégradé clair) */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 0, 20, 0.62) 0%,
+    rgba(10, 0, 20, 0) 22%,
+    rgba(10, 0, 20, 0) 48%,
+    rgba(10, 0, 20, 0.78) 82%,
+    rgba(10, 0, 20, 0.94) 100%
+  );
+}
+
+/* Reflet glacé au survol */
+.reflet {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    118deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.10) 44%,
+    rgba(255, 0, 255, 0.16) 50%,
+    rgba(0, 229, 255, 0.12) 56%,
+    transparent 68%
+  );
+  background-size: 250% 250%;
+  background-position: 0% 0%;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: background-position 700ms ease, opacity 280ms ease;
+}
+.tarot-card:hover .reflet {
+  opacity: 1;
+  background-position: 100% 100%;
+}
+
+/* Cadre inset magenta */
+.frame {
+  position: absolute;
+  inset: 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 0, 255, 0.30);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.numeral {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 7;
+  font-family: var(--ar-font-numeral);
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  color: #F4B8EE;
+  line-height: 1;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.count {
+  position: absolute;
+  bottom: 13px;
+  left: 12px;
+  z-index: 7;
+  font-family: var(--ar-font-ui);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #F4B8EE;
+}
+
+.sphere-icon {
+  position: absolute;
+  bottom: 11px;
+  right: 11px;
+  z-index: 7;
+}
+
+.meta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0 12px 16px;
+  z-index: 7;
+  text-align: center;
+}
+
+.card-name {
+  font-family: var(--ar-font-display);
+  font-size: 21px;
+  color: #F4ECFF;
+  line-height: 1.05;
+}
+
+.card-role {
+  font-family: var(--ar-font-ui);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #C9B8E8;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+</style>

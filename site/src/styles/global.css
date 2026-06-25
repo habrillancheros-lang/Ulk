@@ -1,0 +1,151 @@
+/* ULK · ARCANA — Feuille globale
+   Importe les 4 couches du design system dans l'ordre requis. */
+
+@import url('https://fonts.googleapis.com/css2?family=Jacquard+24&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  /* Colors */
+  --ar-paper:        #F4F0FB;
+  --ar-surface:      #FFFFFF;
+  --ar-surface-2:    #EBE3F7;
+  --ar-line:         #E0D5F0;
+  --ar-line-strong:  #CBB8E6;
+  --ar-ink:          #1A0033;
+  --ar-ink-2:        #3D2159;
+  --ar-ink-3:        #7A6A92;
+  --ar-magenta-ink:  #A4128F;
+  --ar-magenta:      #FF00FF;
+  --ar-aqua-ink:     #0E7490;
+  --ar-aqua:         #00E5FF;
+  --ar-magenta-soft: rgba(164, 18, 143, 0.12);
+  --ar-aqua-soft:    rgba(14, 116, 144, 0.12);
+  --ar-page-bg: radial-gradient(150% 90% at 50% -25%, #FBF7FF 0%, #F1EBFA 55%, #ECE3F7 100%);
+  --ar-engraving-filter: grayscale(1) contrast(1.07) brightness(1.05) sepia(0.42) hue-rotate(226deg) saturate(1.7);
+
+  /* Typography */
+  --ar-font-display: 'Jacquard 24', 'UnifrakturCook', serif;
+  --ar-font-serif:   'EB Garamond', Georgia, 'Times New Roman', serif;
+  --ar-font-ui:      'Inter', ui-sans-serif, system-ui, sans-serif;
+  --ar-font-numeral: 'EB Garamond', Georgia, serif;
+  --ar-text-hero:    clamp(40px, 5vw, 66px);
+  --ar-text-h1:      40px;
+  --ar-text-h2:      32px;
+  --ar-text-arcane:  26px;
+  --ar-text-card:    21px;
+  --ar-text-num:     26px;
+  --ar-text-lede:    19px;
+  --ar-text-body:    16px;
+  --ar-text-body-sm: 13px;
+  --ar-text-ui:      12px;
+  --ar-text-label:   10px;
+  --ar-text-micro:   8px;
+  --ar-weight-regular: 400;
+  --ar-weight-medium:  500;
+  --ar-weight-semibold: 600;
+  --ar-weight-bold:    700;
+  --ar-lh-tight: 1.04;
+  --ar-lh-snug:  1.2;
+  --ar-lh-body:  1.6;
+  --ar-lh-ui:    1.4;
+  --ar-track-ui:     0.04em;
+  --ar-track-label:  0.15em;
+  --ar-track-kicker: 0.28em;
+  --ar-track-micro:  0.2em;
+
+  /* Effects */
+  --ar-space-2xs: 2px;  --ar-space-xs: 4px;   --ar-space-sm: 8px;
+  --ar-space-md:  12px; --ar-space-lg: 16px;  --ar-space-xl: 24px;
+  --ar-space-2xl: 32px; --ar-space-3xl: 48px; --ar-space-4xl: 64px;
+  --ar-space-5xl: 96px;
+  --ar-radius-none: 0; --ar-radius-xs: 2px; --ar-radius-sm: 3px;
+  --ar-radius-md:  6px; --ar-radius-lg: 8px; --ar-radius-xl: 10px;
+  --ar-border-hair: 1px;
+  --ar-shadow-card:   0 12px 30px rgba(26, 0, 51, 0.12);
+  --ar-shadow-raised: 0 12px 32px rgba(26, 0, 51, 0.14);
+  --ar-shadow-hover:  0 24px 50px rgba(26, 0, 51, 0.20);
+  --ar-shadow-soft:   0 4px 16px rgba(26, 0, 51, 0.08);
+  --ar-glow-magenta:  0 0 22px rgba(255, 0, 255, 0.20);
+  --ar-glow-aqua:     0 0 22px rgba(0, 229, 255, 0.18);
+  --ar-glass:         rgba(255, 255, 255, 0.72);
+  --ar-glass-blur:    blur(10px);
+  --ar-frame-line:    rgba(164, 18, 143, 0.32);
+  --ar-motion-fast:  120ms cubic-bezier(0.2, 0, 0.2, 1);
+  --ar-motion-base:  200ms cubic-bezier(0.2, 0, 0.2, 1);
+  --ar-motion-card:  250ms cubic-bezier(0.2, 0, 0.2, 1);
+  --ar-lift-card:    -8px;
+  --ar-lift-agent:   -4px;
+  --ar-focus-ring:   2px solid var(--ar-magenta-ink);
+  --ar-focus-offset: 2px;
+}
+
+[data-theme='dark'], .dark {
+  --ar-paper:        #0D0019;
+  --ar-surface:      #160028;
+  --ar-surface-2:    #200035;
+  --ar-line:         #2E1456;
+  --ar-line-strong:  #4A2080;
+  --ar-ink:          #F0E8FF;
+  --ar-ink-2:        #C9B8E8;
+  --ar-ink-3:        #8B76A8;
+  --ar-magenta-ink:  #E040CA;
+  --ar-magenta:      #FF00FF;
+  --ar-aqua-ink:     #22D3EE;
+  --ar-aqua:         #00E5FF;
+  --ar-magenta-soft: rgba(224, 64, 202, 0.16);
+  --ar-aqua-soft:    rgba(34, 211, 238, 0.16);
+  --ar-page-bg: radial-gradient(150% 90% at 50% -15%, #2A0050 0%, #140026 45%, #0D0019 100%);
+  --ar-engraving-filter: grayscale(1) contrast(1.07) brightness(1.2) sepia(0.42) hue-rotate(226deg) saturate(1.7);
+  --ar-shadow-card:   0 12px 30px rgba(0, 0, 0, 0.40);
+  --ar-shadow-hover:  0 24px 50px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 0, 255, 0.20);
+  --ar-shadow-soft:   0 4px 16px rgba(0, 0, 0, 0.30);
+  --ar-frame-line:    rgba(224, 64, 202, 0.38);
+  --ar-glass:         rgba(13, 0, 25, 0.78);
+  --border-accent:    var(--ar-magenta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Reset minimal ── */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-body);
+  line-height: var(--ar-lh-body);
+  color: var(--ar-ink);
+  background: var(--ar-paper);
+  background-image: var(--ar-page-bg);
+  min-height: 100dvh;
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ── Liseré améthyste supérieur ── */
+body::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: linear-gradient(90deg, var(--ar-magenta-ink) 0%, var(--ar-aqua-ink) 100%);
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+}
+
+/* ── Utilitaires typo Arcana ── */
+.ar-hero    { font-family: var(--ar-font-display); font-size: var(--ar-text-hero); line-height: var(--ar-lh-tight); color: var(--ar-ink); text-transform: none; }
+.ar-display { font-family: var(--ar-font-display); line-height: var(--ar-lh-snug); color: var(--ar-ink); text-transform: none; }
+.ar-lede    { font-family: var(--ar-font-serif); font-size: var(--ar-text-lede); line-height: var(--ar-lh-body); color: var(--ar-ink-2); }
+.ar-body    { font-family: var(--ar-font-serif); font-size: var(--ar-text-body); line-height: var(--ar-lh-body); color: var(--ar-ink-2); }
+.ar-lore    { font-family: var(--ar-font-serif); font-style: italic; color: var(--ar-ink-3); }
+.ar-label   { font-family: var(--ar-font-ui); font-size: var(--ar-text-label); font-weight: var(--ar-weight-semibold); letter-spacing: var(--ar-track-label); text-transform: uppercase; color: var(--ar-ink-3); }
+.ar-kicker  { font-family: var(--ar-font-ui); font-size: var(--ar-text-label); font-weight: var(--ar-weight-medium); letter-spacing: var(--ar-track-kicker); text-transform: uppercase; color: var(--ar-magenta-ink); }
+.ar-numeral { font-family: var(--ar-font-numeral); font-weight: var(--ar-weight-medium); font-size: var(--ar-text-num); letter-spacing: 0.08em; color: var(--ar-magenta-ink); line-height: 1; }
+
+/* ── Container ── */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 var(--ar-space-xl); }

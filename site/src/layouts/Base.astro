@@ -1,0 +1,53 @@
+---
+import Navbar from '../components/Navbar.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+}
+
+const {
+  title,
+  description = 'Ulk — Panthéon de 78 agents IA pour Claude Code.',
+  current,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <title>{title} — Ulk</title>
+
+    <!-- Tokens + styles globaux -->
+    <link rel="stylesheet" href="/styles/global.css" />
+
+    <!-- Favicon (logo seal) -->
+    <link rel="icon" type="image/png" href="/logo/ulk-seal.png" />
+  </head>
+  <body>
+    <Navbar current={current} />
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <span class="ar-label">Ulk v7 · MIT · CC0 engravings</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+.site-footer {
+  border-top: 1px solid var(--ar-line);
+  padding: var(--ar-space-xl) 0;
+  margin-top: var(--ar-space-5xl);
+}
+</style>

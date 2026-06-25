@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarotCard from '../../components/TarotCard.astro';
+import { SPHERES } from '../../data/spheres';
+---
+
+<Base
+  title="Panthéon"
+  description="Les 9 sphères de pouvoir du Panthéon Ulk — 78 agents organisés en arcanes."
+  current="/pantheon/"
+>
+  <div class="container">
+    <header class="page-header">
+      <p class="ar-kicker">Panthéon</p>
+      <h1 class="ar-hero">Les 9 Sphères</h1>
+      <p class="ar-lede">
+        78 agents regroupés en 9 familles d'arcanes.
+        Chaque sphère gouverne un domaine du développement assisté par IA.
+      </p>
+    </header>
+
+    <div class="spheres-grid">
+      {SPHERES.map(sphere => (
+        <TarotCard
+          number={sphere.number}
+          name={sphere.name}
+          role={sphere.role}
+          sphere={sphere.key}
+          img={sphere.img}
+          count={sphere.agents.length}
+          href={`/pantheon/${sphere.key}/`}
+        />
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+.page-header {
+  padding: var(--ar-space-5xl) 0 var(--ar-space-3xl);
+  max-width: 640px;
+}
+.page-header h1 { margin: var(--ar-space-sm) 0 var(--ar-space-lg); }
+
+.spheres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--ar-space-2xl);
+  padding-bottom: var(--ar-space-5xl);
+}
+</style>
