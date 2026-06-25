@@ -55,7 +55,7 @@ const allAgents = SPHERES.flatMap(s => s.agents);
             sphereLabel={sphere.name}
             model={agent.model ?? 'sonnet'}
             description={agent.description}
-            href={`/agents/${agent.name}/`}
+            href={`/agents/${sphereKey}/${agent.name}/`}
           />
         );
       })}

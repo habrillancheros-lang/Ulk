@@ -1,29 +1,22 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { baseSeriesSchema } from '@izo/hyperfocale';
 
-// agents — collection gérée par @izo/hyperfocale (Content Layer post-patch v0.6.0)
+// agents — fiches hyperfocales, classées par sphère
 // Générer le contenu : npm run gen (scripts/generate-content.mjs)
 const agents = defineCollection({
   loader: glob({ pattern: '**/index.{md,mdx}', base: './src/content/agents' }),
-  schema: (ctx) =>
-    baseSeriesSchema(ctx).extend({
-      number: z.string(),
-      sphere: z.string(),
-      model: z.enum(['opus', 'sonnet', 'haiku']).default('sonnet'),
-      invocation: z.string().optional(),
-    }),
-});
-
-// docs — pages de documentation (install, CLI, skills, etc.)
-const docs = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/docs' }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
-    section: z.string().optional(),
-    order: z.number().default(99),
+    number: z.string(),
+    sphere: z.string(),
+    model: z.enum(['opus', 'sonnet', 'haiku']).default('sonnet'),
+    invocation: z.string().optional(),
+    durability: z.string().optional(),
+    // champs requis par les helpers hyperfocale (published/draft)
+    published: z.boolean().default(true),
+    draft: z.boolean().default(false),
   }),
 });
 
-export const collections = { agents, docs };
+export const collections = { agents };

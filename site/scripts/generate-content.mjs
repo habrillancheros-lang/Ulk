@@ -1,19 +1,24 @@
 /**
  * generate-content.mjs
- * Lit framework/agents/registry.json et génère src/content/agents/<slug>/index.md
- * pour chaque agent actif. Idempotent — ne réécrit pas si le fichier existe déjà.
+ * Lit framework/agents/registry.json et génère :
+ *   src/content/agents/<sphère>/<slug>/index.md
+ *   src/content/agents/<sphère>/<slug>/media/.gitkeep
+ *
+ * Classement par sphère selon spheres.ts (source de vérité du site).
+ * Idempotent — ne réécrit pas si index.md existe déjà.
  *
  * Usage : npm run gen
  */
 
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
-import { join, dirname, fileURLToPath } from 'node:path';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const root  = join(__dir, '..');
 const reg   = JSON.parse(readFileSync(join(root, '../framework/agents/registry.json'), 'utf8'));
 
-// Mapping agent slug → sphère (depuis src/data/spheres.ts, copie statique)
+// Source de vérité : spheres.ts — adaptation intentionnelle registry→site
 const SPHERE_MAP = {
   blackemperor: 'souverains', bruce: 'souverains', loki: 'souverains', lovecraft: 'souverains', thor: 'souverains',
   obiwan: 'oracles', tony: 'oracles', astride: 'oracles', agathe: 'oracles', frodo: 'oracles', benjamin: 'oracles',
@@ -45,48 +50,86 @@ const SPHERE_NAMES = {
   messagers: 'Les Messagers', intendants: 'Les Intendants', economes: 'Les Économes',
 };
 
+const SPHERE_ROLES = {
+  souverains: 'Orchestration', oracles: 'Stratégie & conseil', forgerons: 'Build & création',
+  juges: 'Audit & sécurité', scribes: 'Documentation', gardiens: 'Contexte & hygiène',
+  messagers: 'Sync & déploiement', intendants: 'Infrastructure VPS', economes: 'Coûts & trésor',
+};
+
+// Numérotation globale dans l'ordre spheres.ts (cohérence avec [sphere].astro)
+const SPHERE_ORDER = ['souverains','oracles','forgerons','juges','scribes','gardiens','messagers','intendants','economes'];
+const ALL_AGENTS_ORDERED = SPHERE_ORDER.flatMap(s =>
+  Object.entries(SPHERE_MAP).filter(([, sphere]) => sphere === s).map(([slug]) => slug)
+);
+
 let created = 0;
 let skipped = 0;
 
-// Numérotation séquentielle 01–78 par ordre d'id dans le registry
-const sortedAgents = [...reg.agents]
-  .filter(a => a.name)
-  .sort((a, b) => (a.id ?? 999) - (b.id ?? 999));
+const sortedAgents = [...reg.agents].filter(a => a.name).sort((a, b) => (a.id ?? 999) - (b.id ?? 999));
 
-sortedAgents.forEach((agent, idx) => {
-  const slug   = agent.name;
-  const number = String(idx + 1).padStart(2, '0');
-  const sphere = SPHERE_MAP[slug] ?? 'gardiens';
+sortedAgents.forEach(agent => {
+  const slug       = agent.name;
+  const sphere     = SPHERE_MAP[slug] ?? 'gardiens';
   const sphereName = SPHERE_NAMES[sphere];
-  const model  = agent.model ?? 'sonnet';
-  const invocation = agent.invocation ?? `/ulk:${slug}`;
-  const desc   = agent.description ?? '';
+  const sphereRole = SPHERE_ROLES[sphere];
 
-  const dir    = join(root, 'src/content/agents', slug);
-  const target = join(dir, 'index.md');
+  const globalIndex = ALL_AGENTS_ORDERED.indexOf(slug);
+  const number = String(globalIndex + 1).padStart(2, '0');
+
+  const model      = agent.model ?? 'sonnet';
+  const invocation = agent.invocation ?? `/ulk:${slug}`;
+  const desc       = agent.description ?? '';
+  const epithet    = agent.epithet ?? '';
+  const durability = agent.durability ?? 'amplificateur';
+  const toolsCount = Array.isArray(agent.tools) ? agent.tools.length : 0;
+  const budget     = agent.context_budget ?? null;
+
+  const agentDir = join(root, 'src/content/agents', sphere, slug);
+  const target   = join(agentDir, 'index.md');
+  const mediaDir = join(agentDir, 'media');
 
   if (existsSync(target)) { skipped++; return; }
 
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(agentDir, { recursive: true });
+  mkdirSync(mediaDir, { recursive: true });
+  writeFileSync(join(mediaDir, '.gitkeep'), '', 'utf8');
 
-  const frontmatter = [
+  // Première invocation canonique (avant espace/virgule/or)
+  const invocationShort = invocation.split(/[\s,]|( or )/)[0];
+
+  const lines = [
     '---',
-    `title: "${agent.name}"`,
+    `title: "${epithet || slug}"`,
+    `description: "${desc.replace(/"/g, '\\"').slice(0, 200)}"`,
     `number: "${number}"`,
     `sphere: "${sphere}"`,
     `model: "${model}"`,
-    `description: "${desc.replace(/"/g, '\\"')}"`,
-    `invocation: "${invocation}"`,
+    `invocation: "${invocationShort}"`,
+    `durability: "${durability}"`,
     '---',
     '',
-    `> **${sphereName}** · Agent ${number}`,
+    `> **${sphereName}** · ${sphereRole} · Agent ${number}`,
     '',
-    desc,
+    `## ${slug}`,
     '',
-  ].join('\n');
+  ];
 
-  writeFileSync(target, frontmatter, 'utf8');
+  if (epithet) lines.push(`*${epithet}*`, '');
+  lines.push(desc, '');
+  lines.push(
+    '## Invocation',
+    '',
+    '```bash',
+    invocationShort,
+    '```',
+    '',
+    `**Modèle** : \`${model}\` · **Tools** : ${toolsCount}${budget ? ` · **Budget** : ${budget.toLocaleString('fr-FR')} tokens` : ''}`,
+    '',
+  );
+
+  writeFileSync(target, lines.join('\n'), 'utf8');
   created++;
 });
 
 console.log(`✓ ${created} agents créés · ${skipped} ignorés (déjà existants)`);
+console.log(`  Structure : src/content/agents/<sphère>/<slug>/index.md + media/`);
