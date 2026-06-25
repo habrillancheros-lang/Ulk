@@ -1,0 +1,275 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Badge from '../../../components/Badge.astro';
+import Icon from '../../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('agents');
+  return entries.map(entry => {
+    const [sphere, slug] = entry.id.split('/');
+    return { params: { sphere, agent: slug }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { sphere: sphereKey } = Astro.params;
+const { title, description, number, model, invocation, durability } = entry.data;
+const { Content } = await render(entry);
+
+const SPHERE_NAMES: Record<string, string> = {
+  souverains: 'Les Souverains', oracles: 'Les Oracles', forgerons: 'Les Forgerons',
+  juges: 'Les Juges', scribes: 'Les Scribes', gardiens: 'Les Gardiens',
+  messagers: 'Les Messagers', intendants: 'Les Intendants', economes: 'Les Économes',
+};
+const sphereName = SPHERE_NAMES[sphereKey] ?? sphereKey;
+const agentSlug = entry.id.split('/')[1];
+---
+
+<Base
+  title={`${agentSlug} — ${title}`}
+  description={description}
+  current="/pantheon/"
+>
+  <div class="container">
+
+    <!-- Hero fiche -->
+    <header class="agent-hero">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/pantheon/">Panthéon</a>
+        <span aria-hidden="true">›</span>
+        <a href={`/pantheon/${sphereKey}/`}>{sphereName}</a>
+        <span aria-hidden="true">›</span>
+        <span>{agentSlug}</span>
+      </nav>
+
+      <div class="hero-header">
+        <div class="hero-numeral">{number}</div>
+        <div class="hero-meta">
+          <h1 class="ar-hero agent-title">{agentSlug}</h1>
+          <p class="agent-epithet">{title}</p>
+          <div class="hero-badges">
+            <Badge model={model as any}>{model.charAt(0).toUpperCase() + model.slice(1)}</Badge>
+            <span class="sphere-chip">
+              <Icon sphere={sphereKey} size={12} />
+              {sphereName}
+            </span>
+            {durability && (
+              <span class={`durability-chip durability-chip--${durability}`}>{durability}</span>
+            )}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Corps -->
+    <div class="agent-body">
+
+      <!-- Invocation -->
+      {invocation && (
+        <aside class="invocation-block">
+          <p class="invocation-label">Invocation</p>
+          <code class="invocation-code">{invocation}</code>
+        </aside>
+      )}
+
+      <!-- Markdown -->
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <!-- Navigation retour -->
+    <nav class="agent-nav" aria-label="Navigation sphère">
+      <a href={`/pantheon/${sphereKey}/`} class="btn-ghost">← {sphereName}</a>
+    </nav>
+
+  </div>
+</Base>
+
+<style>
+/* ── Breadcrumb ── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ar-font-ui);
+  font-size: 12px;
+  color: var(--ar-ink-3);
+  margin-top: var(--ar-space-3xl);
+  margin-bottom: var(--ar-space-2xl);
+}
+.breadcrumb a {
+  color: var(--ar-ink-2);
+  text-decoration: none;
+  transition: color var(--ar-motion-fast);
+}
+.breadcrumb a:hover { color: var(--ar-magenta-ink); }
+
+/* ── Hero ── */
+.agent-hero { margin-bottom: var(--ar-space-4xl); }
+
+.hero-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ar-space-2xl);
+}
+
+.hero-numeral {
+  font-family: var(--ar-font-numeral);
+  font-size: clamp(72px, 12vw, 120px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ar-magenta-ink);
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.22;
+  user-select: none;
+}
+
+.hero-meta { padding-top: 4px; }
+
+.agent-title {
+  color: var(--ar-ink);
+  margin: 0 0 var(--ar-space-sm);
+}
+
+.agent-epithet {
+  font-family: var(--ar-font-serif);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--ar-ink-3);
+  margin: 0 0 var(--ar-space-lg);
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sphere-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--ar-font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ar-ink-2);
+  border: 1px solid var(--ar-line-strong);
+  border-radius: var(--ar-radius-xs);
+  padding: 3px 8px;
+}
+
+.durability-chip {
+  font-family: var(--ar-font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--ar-radius-xs);
+  border: 1px solid var(--ar-line-strong);
+  color: var(--ar-ink-3);
+}
+.durability-chip--amplifier { border-color: var(--ar-aqua-ink); color: var(--ar-aqua-ink); }
+
+/* ── Body ── */
+.agent-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ar-space-3xl);
+  max-width: 760px;
+}
+
+.invocation-block {
+  background: var(--ar-surface-2);
+  border: 1px solid var(--ar-line-strong);
+  border-left: 3px solid var(--ar-magenta-ink);
+  border-radius: var(--ar-radius-sm);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.invocation-label {
+  font-family: var(--ar-font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ar-magenta-ink);
+  white-space: nowrap;
+  margin: 0;
+}
+
+.invocation-code {
+  font-family: var(--ar-font-mono);
+  font-size: 15px;
+  color: var(--ar-ink);
+  background: none;
+}
+
+/* ── Prose Markdown ── */
+.prose {
+  font-family: var(--ar-font-serif);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ar-ink-2);
+}
+.prose :global(h2) {
+  font-family: var(--ar-font-display);
+  font-size: 22px;
+  color: var(--ar-ink);
+  margin: var(--ar-space-3xl) 0 var(--ar-space-sm);
+  font-weight: 400;
+}
+.prose :global(p) { margin: 0 0 var(--ar-space-md); }
+.prose :global(blockquote) {
+  border-left: 2px solid var(--ar-magenta-ink);
+  margin: 0 0 var(--ar-space-md);
+  padding: 4px 0 4px 18px;
+  font-style: italic;
+  color: var(--ar-ink-3);
+}
+.prose :global(pre) {
+  background: var(--ar-surface-2);
+  border: 1px solid var(--ar-line-strong);
+  border-radius: var(--ar-radius-sm);
+  padding: 16px 20px;
+  overflow-x: auto;
+  margin: 0 0 var(--ar-space-md);
+}
+.prose :global(code) {
+  font-family: var(--ar-font-mono);
+  font-size: 14px;
+  color: var(--ar-aqua-ink);
+}
+.prose :global(pre code) { color: var(--ar-ink); }
+.prose :global(strong) { color: var(--ar-ink); font-weight: 600; }
+
+/* ── Nav retour ── */
+.agent-nav { padding: var(--ar-space-4xl) 0; }
+.btn-ghost {
+  font-family: var(--ar-font-ui);
+  font-size: 13px;
+  color: var(--ar-ink-2);
+  text-decoration: none;
+  border: 1px solid var(--ar-line-strong);
+  padding: 10px 20px;
+  border-radius: var(--ar-radius-sm);
+  display: inline-block;
+  transition: border-color var(--ar-motion-fast), color var(--ar-motion-fast);
+}
+.btn-ghost:hover { border-color: var(--ar-ink); color: var(--ar-ink); }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .hero-header { flex-direction: column; gap: var(--ar-space-md); }
+  .hero-numeral { font-size: 64px; }
+}
+</style>
