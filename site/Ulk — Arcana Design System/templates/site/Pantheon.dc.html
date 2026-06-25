@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./ds-base.js"></script>
+<script src="./site-data.js"></script>
+<style>html,body{margin:0;padding:0;}</style>
+</helmet>
+
+<div data-theme="{{ themeAttr }}" data-screen-label="Panthéon" style="min-height:100vh; background:var(--ar-page-bg); color:var(--ar-ink); font-family:var(--ar-font-ui); overflow-x:hidden; transition:background 250ms ease;">
+
+  <div style="height:5px; background:var(--ar-magenta-ink); box-shadow:0 0 14px rgba(255,0,255,.35);"></div>
+
+  <header style="position:sticky; top:0; z-index:50; backdrop-filter:var(--ar-glass-blur); -webkit-backdrop-filter:var(--ar-glass-blur); background:var(--ar-glass); border-bottom:1px solid var(--ar-line);">
+    <nav style="max-width:1180px; margin:0 auto; padding:12px 28px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
+      <a href="Accueil.dc.html" style="display:flex; align-items:center; gap:11px; text-decoration:none;">
+        <x-import component-from-global-scope="UlkArcanaDesignSystem_d796c7.LogoMark" src="{{ seal }}" size="{{ sealSize }}" hint-size="30px,30px"></x-import>
+        <span style="font-family:var(--ar-font-display); font-size:26px; color:var(--ar-ink); line-height:1;">Ulk</span>
+      </a>
+      <div style="display:flex; align-items:center; gap:26px;">
+        <a href="Pantheon.dc.html" style="font-family:var(--ar-font-ui); font-size:12px; letter-spacing:.04em; color:var(--ar-magenta-ink); font-weight:600; text-decoration:none;">Panthéon</a>
+        <a href="Accueil.dc.html#pipeline" style="font-family:var(--ar-font-ui); font-size:12px; letter-spacing:.04em; color:var(--ar-ink-2); text-decoration:none;" style-hover="color:var(--ar-magenta-ink);">Pipeline</a>
+        <a href="FicheAgent.dc.html?slug=bruce" style="font-family:var(--ar-font-ui); font-size:12px; letter-spacing:.04em; color:var(--ar-ink-2); text-decoration:none;" style-hover="color:var(--ar-magenta-ink);">Fiche agent</a>
+        <button onClick="{{ toggleTheme }}" aria-label="Basculer le thème" style="display:inline-flex; align-items:center; gap:7px; cursor:pointer; background:transparent; border:1px solid var(--ar-line-strong); border-radius:3px; padding:6px 11px; font-family:var(--ar-font-ui); font-size:9px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--ar-ink-3);" style-hover="border-color:var(--ar-magenta-ink); color:var(--ar-magenta-ink);">
+          <span style="width:9px; height:9px; border-radius:50%; border:1.5px solid currentColor; background:linear-gradient(90deg, currentColor 50%, transparent 50%);"></span>{{ themeLabel }}
+        </button>
+        <x-import component-from-global-scope="UlkArcanaDesignSystem_d796c7.Button" as="a" href="{{ githubHref }}" size="sm" hint-size="100px,36px">GitHub</x-import>
+      </div>
+    </nav>
+  </header>
+
+  <main style="max-width:1180px; margin:0 auto; padding:0 28px;">
+
+    <!-- ===== INDEX : les 9 sphères ===== -->
+    <sc-if value="{{ isIndex }}" hint-placeholder-val="{{ true }}">
+      <header style="padding:56px 0 8px; text-align:center;">
+        <div style="font-family:var(--ar-font-ui); font-size:10px; font-weight:500; letter-spacing:.28em; text-transform:uppercase; color:var(--ar-magenta-ink);">98 arcanes · 9 sphères</div>
+        <h1 style="font-family:var(--ar-font-display); font-size:clamp(42px,5vw,64px); color:var(--ar-ink); margin:14px 0 0; font-weight:400;">Le Panthéon</h1>
+        <p style="font-family:var(--ar-font-serif); font-size:18px; color:var(--ar-ink-2); max-width:52ch; margin:14px auto 0; line-height:1.6;">Chaque sphère préside à un office. Tirez une carte, convoquez la divinité, laissez-la œuvrer.</p>
+      </header>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; padding:36px 0 56px;">
+        <sc-for list="{{ spheres }}" as="s" hint-placeholder-count="9">
+          <x-import component-from-global-scope="UlkArcanaDesignSystem_d796c7.TarotCard" number="{{ s.no }}" name="{{ s.name }}" sphere="{{ s.slug }}" img="{{ s.img }}" role="{{ s.role }}" count="{{ s.count }}" as="a" href="{{ s.href }}" hint-size="100%,520px"></x-import>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===== DÉTAIL d'une sphère ===== -->
+    <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:28px 0 0;">
+        <a href="Pantheon.dc.html" style="font-family:var(--ar-font-serif); font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ar-ink-3); text-decoration:none;" style-hover="color:var(--ar-magenta-ink);">← Les 9 sphères</a>
+      </div>
+      <div style="margin:18px 0 0; position:relative; border-radius:8px; overflow:hidden; border:1px solid var(--ar-ink); height:310px; background:var(--ar-ink);">
+        <img src="{{ sphere.img }}" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 25%; filter:var(--ar-engraving-filter);">
+        <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(10,0,20,.95) 8%, rgba(10,0,20,.78) 42%, rgba(10,0,20,.15) 78%, rgba(10,0,20,0) 100%);"></div>
+        <div style="position:absolute; inset:9px; border:1px solid rgba(255,0,255,.26); border-radius:6px; pointer-events:none;"></div>
+        <div style="position:relative; padding:clamp(24px,5vw,40px); max-width:560px;">
+          <div style="font-family:var(--ar-font-numeral); font-weight:500; font-size:26px; letter-spacing:.04em; color:#F4B8EE;">{{ sphere.no }}</div>
+          <h1 style="font-family:var(--ar-font-display); font-size:clamp(34px,6vw,48px); color:#F4ECFF; margin:6px 0 0; line-height:1; font-weight:400;">{{ sphere.name }}</h1>
+          <div style="display:flex; align-items:center; gap:9px; font-family:var(--ar-font-serif); font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#F4B8EE; margin-top:13px;">
+            <x-import component-from-global-scope="UlkArcanaDesignSystem_d796c7.Icon" sphere="{{ sphere.slug }}" size="{{ iconLg }}" color="#5BE7FA" hint-size="16px,16px"></x-import>
+            <span>{{ sphere.meta }}</span>
+          </div>
+          <p style="font-family:var(--ar-font-serif); font-style:italic; font-size:17px; line-height:1.55; color:#D6C8EE; margin-top:14px; max-width:40ch;">{{ sphere.blurb }}</p>
+        </div>
+      </div>
+      <div style="padding:36px 0 56px;">
+        <div style="font-family:var(--ar-font-ui); font-size:10px; font-weight:500; letter-spacing:.28em; text-transform:uppercase; color:var(--ar-magenta-ink);">Les arcanes de la sphère</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:18px;">
+          <sc-for list="{{ agents }}" as="a" hint-placeholder-count="6">
+            <x-import component-from-global-scope="UlkArcanaDesignSystem_d796c7.AgentCard" number="{{ a.num }}" name="{{ a.name }}" sphere="{{ a.slug }}" spherelabel="{{ a.sphereLabel }}" model="{{ a.model }}" description="{{ a.desc }}" img="{{ a.img }}" as="a" href="{{ a.href }}" hint-size="100%,220px"></x-import>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+  </main>
+
+  <footer style="border-top:1px solid var(--ar-line); background:var(--ar-surface);">
+    <div style="max-width:1180px; margin:0 auto; padding:28px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:11px;">
+        <x-import component-from-global-scope="UlkArcanaDesignSystem_d796c7.LogoMark" src="{{ seal }}" size="{{ sealSize }}" hint-size="30px,30px"></x-import>
+        <span style="font-family:var(--ar-font-display); font-size:22px; color:var(--ar-ink);">Ulk</span>
+        <span style="font-family:var(--ar-font-serif); font-size:13px; color:var(--ar-ink-3); margin-left:6px;">Panthéon d'agents IA pour Claude Code.</span>
+      </div>
+      <div style="font-family:var(--ar-font-ui); font-size:10px; letter-spacing:.04em; color:var(--ar-ink-3); text-align:right;">Gravures CC0 · Met Museum &amp; BnF — Icônes <span style="color:var(--ar-aqua-ink);">Streamline Pixel</span> (CC BY 4.0)</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:860}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let t = null;
+    try { t = localStorage.getItem('ulk-theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') t = 'light';
+    this.state = { theme: t };
+    this.toggleTheme = this.toggleTheme.bind(this);
+  }
+  toggleTheme() {
+    const t = this.state.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('ulk-theme', t); } catch (e) {}
+    this.setState({ theme: t });
+  }
+  componentDidMount() {
+    if (!window.ULK_DATA) {
+      this._iv = setInterval(() => { if (window.ULK_DATA) { clearInterval(this._iv); this._iv = null; this.forceUpdate(); } }, 60);
+    }
+  }
+  componentWillUnmount() { if (this._iv) clearInterval(this._iv); }
+
+  slugParam() {
+    try { return new URLSearchParams(location.search).get('sphere'); } catch (e) { return null; }
+  }
+
+  renderVals() {
+    const dark = this.state.theme === 'dark';
+    const d = window.ULK_DATA;
+    const slug = this.slugParam();
+    const base = {
+      themeAttr: dark ? 'dark' : '', isDark: dark,
+      toggleTheme: this.toggleTheme, themeLabel: dark ? 'Clair' : 'Sombre',
+      sealSize: 30, iconLg: 16,
+      seal: '../../assets/logo/ulk-seal.png',
+      githubHref: 'https://github.com/izo/Ulk',
+      isIndex: !slug, isDetail: !!slug,
+      spheres: [], agents: [],
+      sphere: { no: '', name: '', slug: 'souverains', img: '', blurb: '', meta: '' },
+    };
+    if (!d) return base;
+    base.seal = d.SEAL;
+    base.spheres = d.SPHERES.map((s) => ({
+      no: s.no, name: s.name, slug: s.slug, role: s.subtitle,
+      img: d.RAW(s.slug), count: s.agents.length + ' agents',
+      href: 'Pantheon.dc.html?sphere=' + s.slug,
+    }));
+    if (slug) {
+      const s = d.SPHERES.find((x) => x.slug === slug) || d.SPHERES[0];
+      base.sphere = {
+        no: s.no, name: s.name, slug: s.slug, img: d.RAW(s.slug), blurb: s.blurb,
+        meta: s.subtitle + ' · ' + s.agents.length + ' agents',
+      };
+      base.agents = s.agents.map((a) => ({
+        num: d.pad(a.n), name: a.name, slug: s.slug, model: a.model, desc: a.desc,
+        sphereLabel: s.name.replace('Les ', '') + ' · ' + s.subtitle,
+        img: d.RAW(s.slug), href: 'FicheAgent.dc.html?slug=' + d.slugify(a.name),
+      }));
+    }
+    return base;
+  }
+}
+</script>
+</body>
+</html>

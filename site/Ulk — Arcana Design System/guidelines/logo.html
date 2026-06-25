@@ -1,0 +1,39 @@
+<!-- @dsCard group="Brand" viewport="700x230" name="Le sceau — Ulk, le Vallhund" subtitle="Médaillon gravé : le chien des Vikings drapé de dentelle. Logo primaire, nu." -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--ar-paper); font-family: var(--ar-font-ui); }
+  .card { padding: 24px 32px; display: flex; align-items: center; gap: 30px; }
+  .seal { position: relative; width: 168px; height: 168px; border-radius: 50%; background: var(--ar-ink); border: 1px solid var(--ar-ink); box-shadow: var(--ar-shadow-raised); flex-shrink: 0; }
+  .seal .med { position: absolute; inset: 5px; border-radius: 50%; overflow: hidden; }
+  .seal .med img { width: 108%; height: 108%; margin: -4% 0 0 -4%; object-fit: cover; filter: var(--ar-engraving-filter); }
+  .seal .ring { position: absolute; inset: 5px; border-radius: 50%; border: 1px solid var(--ar-frame-line); z-index: 2; }
+  .info { display: flex; flex-direction: column; gap: 8px; }
+  .info h3 { font-family: var(--ar-font-display); font-size: 40px; color: var(--ar-ink); margin: 0; line-height: .9; }
+  .info p { font-family: var(--ar-font-serif); font-style: italic; font-size: 15px; line-height: 1.5; color: var(--ar-ink-3); margin: 0; max-width: 38ch; }
+  .sizes { display: flex; align-items: flex-end; gap: 16px; margin-top: 6px; }
+  .mini { border-radius: 50%; overflow: hidden; border: 1px solid var(--ar-ink); }
+  .mini img { width: 100%; height: 100%; object-fit: cover; filter: var(--ar-engraving-filter); display: block; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="seal">
+      <div class="med"><img src="../assets/logo/ulk-seal.png" alt="Ulk"></div>
+      <div class="ring"></div>
+    </div>
+    <div class="info">
+      <h3>Ulk</h3>
+      <p>Le sceau du panthéon : Ulk, le Vallhund suédois — « le chien des Vikings » — drapé de dentelle, gravé au médaillon. Logo primaire, toujours circulaire, toujours nu : ni chiffre, ni rune.</p>
+      <div class="sizes">
+        <div class="mini" style="width:48px;height:48px"><img src="../assets/logo/ulk-seal.png" alt=""></div>
+        <div class="mini" style="width:34px;height:34px"><img src="../assets/logo/ulk-seal.png" alt=""></div>
+        <div class="mini" style="width:24px;height:24px"><img src="../assets/logo/ulk-seal.png" alt=""></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

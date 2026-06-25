@@ -1,0 +1,114 @@
+/* ============================================================
+   ULK · ARCANA — Typography tokens
+   Trois fontes, trois offices :
+   · Jacquard 24  → titres, noms d'arcanes, wordmark. JAMAIS full caps.
+   · EB Garamond  → corps, descriptions, lore. Italic = descriptif.
+   · Inter        → UI, labels, données, badges. Tracking large.
+   Échelle ratio 1.25.
+   ============================================================ */
+
+:root {
+  /* ── Familles ── */
+  --ar-font-display: 'Jacquard 24', 'UnifrakturCook', serif;
+  --ar-font-serif:   'EB Garamond', Georgia, 'Times New Roman', serif;
+  --ar-font-ui:      'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Numéraux romains — EB Garamond, JAMAIS Jacquard (illisible en blackletter). */
+  --ar-font-numeral: 'EB Garamond', Georgia, 'Times New Roman', serif;
+
+  /* ── Échelle display (Jacquard 24, casse mixte) ── */
+  --ar-text-hero:    clamp(40px, 5vw, 66px);  /* hero */
+  --ar-text-h1:      40px;                     /* titre de section haut */
+  --ar-text-h2:      32px;                     /* titre de section */
+  --ar-text-arcane:  26px;                     /* nom d'arcane (grande carte) */
+  --ar-text-card:    21px;                     /* nom de sphère sur carte */
+  --ar-text-num:     26px;                     /* numéro romain d'arcane */
+
+  /* ── Échelle corps (EB Garamond) ── */
+  --ar-text-lede:    19px;     /* chapô / lede */
+  --ar-text-body:    16px;     /* corps standard */
+  --ar-text-body-sm: 13px;     /* corps réduit, descriptions de carte */
+
+  /* ── Échelle UI (Inter) ── */
+  --ar-text-ui:      12px;     /* nav, liens UI */
+  --ar-text-label:   10px;     /* labels, badges, kickers */
+  --ar-text-micro:   8px;      /* micro-labels, count agents */
+
+  /* ── Graisses ── */
+  --ar-weight-regular: 400;
+  --ar-weight-medium:  500;
+  --ar-weight-semibold: 600;
+  --ar-weight-bold:    700;
+
+  /* ── Hauteurs de ligne ── */
+  --ar-lh-tight:   1.04;   /* @kind other */
+  --ar-lh-snug:    1.2; /* @kind other */
+  --ar-lh-body:    1.6;    /* @kind other */
+  --ar-lh-ui:      1.4; /* @kind other */
+
+  /* ── Interlettrage (Inter UI) ── */
+  --ar-track-ui:     0.04em;   /* nav, liens — minimum */
+  --ar-track-label:  0.15em;   /* labels uppercase */
+  --ar-track-kicker: 0.28em;   /* kickers très espacés */
+  --ar-track-micro:  0.2em;
+}
+
+/* ============================================================
+   Classes utilitaires de specimen — pour usage rapide et cards.
+   ============================================================ */
+.ar-hero {
+  font-family: var(--ar-font-display);
+  font-size: var(--ar-text-hero);
+  line-height: var(--ar-lh-tight);
+  color: var(--ar-ink);
+  text-transform: none;          /* Jacquard 24 jamais en full caps */
+}
+.ar-display {
+  font-family: var(--ar-font-display);
+  line-height: var(--ar-lh-snug);
+  color: var(--ar-ink);
+  text-transform: none;
+}
+.ar-lede {
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-lede);
+  line-height: var(--ar-lh-body);
+  color: var(--ar-ink-2);
+}
+.ar-body {
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-body);
+  line-height: var(--ar-lh-body);
+  color: var(--ar-ink-2);
+}
+.ar-lore {
+  font-family: var(--ar-font-serif);
+  font-style: italic;
+  color: var(--ar-ink-3);
+}
+.ar-label {
+  font-family: var(--ar-font-ui);
+  font-size: var(--ar-text-label);
+  font-weight: var(--ar-weight-semibold);
+  letter-spacing: var(--ar-track-label);
+  text-transform: uppercase;
+  color: var(--ar-ink-3);
+}
+.ar-kicker {
+  font-family: var(--ar-font-ui);
+  font-size: var(--ar-text-label);
+  font-weight: var(--ar-weight-medium);
+  letter-spacing: var(--ar-track-kicker);
+  text-transform: uppercase;
+  color: var(--ar-magenta-ink);
+}
+/* Numéral romain d'arcane — EB Garamond, accent magenta. Le tarot se chiffre
+   en roman serif, jamais en blackletter. */
+.ar-numeral {
+  font-family: var(--ar-font-numeral);
+  font-weight: var(--ar-weight-medium);
+  font-size: var(--ar-text-num);
+  letter-spacing: 0.08em;
+  color: var(--ar-magenta-ink);
+  line-height: 1;
+  font-feature-settings: 'liga' 0;
+}

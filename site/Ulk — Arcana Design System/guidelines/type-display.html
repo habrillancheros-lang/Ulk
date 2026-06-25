@@ -1,0 +1,29 @@
+<!-- @dsCard group="Type" viewport="700x210" name="Jacquard 24 — Display" subtitle="Blackletter pour noms & wordmark. Numéraux arabes en EB Garamond, jamais Jacquard." -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--ar-paper); font-family: var(--ar-font-ui); }
+  .card { padding: 26px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .big { font-family: var(--ar-font-display); font-size: 58px; line-height: 1; color: var(--ar-ink); }
+  .row { display: flex; align-items: baseline; gap: 22px; }
+  .num { font-family: var(--ar-font-numeral); font-weight: 500; font-size: 32px; letter-spacing: .04em; color: var(--ar-magenta-ink); }
+  .meta { font-family: var(--ar-font-ui); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ar-ink-3); }
+  .note { font-family: var(--ar-font-ui); font-size: 10px; line-height: 1.5; color: var(--ar-ink-3); }
+  .note b { color: var(--ar-magenta-ink); }
+  .bad { font-family: var(--ar-font-display); font-size: 24px; color: var(--ar-ink-3); opacity: .5; text-decoration: line-through; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="big">Bruce · Sargeras</div>
+    <div class="row">
+      <span class="num">01</span><span class="num">45</span><span class="num">98</span>
+      <span class="meta">Numéraux arabes — EB Garamond, accent magenta</span>
+    </div>
+    <div class="note">Les titres &amp; noms d'arcanes sont en <b>Jacquard 24</b> (casse mixte). Mais <b>les chiffres ne se composent JAMAIS en Jacquard</b> <span class="bad">45</span> — et <b>pas de chiffres romains</b>. Les numéros d'arcane sont <b>arabes</b>, en <b>EB Garamond</b>.</div>
+  </div>
+</body>
+</html>

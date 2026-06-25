@@ -1,0 +1,62 @@
+<!-- @dsCard group="Brand" viewport="700x250" name="Traitement gravure" subtitle="Carte sombre, gravure plein cadre, reflet glacé au survol. Aucun dégradé clair." -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--ar-paper); font-family: var(--ar-font-ui); }
+  .card { padding: 24px 32px; display: flex; gap: 26px; align-items: center; }
+  .frame {
+    position: relative; width: 150px; height: 210px; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--ar-ink); background: var(--ar-ink); box-shadow: var(--ar-shadow-card);
+    flex-shrink: 0; cursor: pointer;
+    transition: transform .25s cubic-bezier(.2,0,.2,1), box-shadow .25s, border-color .25s;
+  }
+  .frame img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 16%;
+    filter: var(--ar-engraving-filter);
+  }
+  .scrim { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10,0,20,.6) 0%, rgba(10,0,20,0) 24%, rgba(10,0,20,0) 54%, rgba(10,0,20,.85) 90%); }
+  .inset { position: absolute; inset: 7px; border: 1px solid rgba(255,0,255,.30); border-radius: 6px; z-index: 3; pointer-events: none; }
+  .num { position: absolute; top: 11px; left: 0; right: 0; text-align: center; z-index: 4;
+    font-family: var(--ar-font-numeral); font-weight: 500; font-size: 22px; letter-spacing: .08em; color: #F4B8EE; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+  .nm { position: absolute; bottom: 26px; left: 0; right: 0; text-align: center; z-index: 4;
+    font-family: var(--ar-font-display); font-size: 19px; color: #F4ECFF; }
+  .ic { position: absolute; bottom: 9px; right: 10px; z-index: 4; color: #5BE7FA; line-height: 0; }
+  .sheen {
+    position: absolute; inset: 0; z-index: 5; pointer-events: none; mix-blend-mode: screen;
+    background: linear-gradient(118deg, transparent 34%, rgba(255,255,255,.12) 45%, rgba(255,0,255,.20) 50%, rgba(0,229,255,.14) 55%, transparent 66%);
+    background-size: 250% 250%; background-position: 0% 0%; opacity: 0;
+    transition: background-position .7s ease, opacity .3s ease;
+  }
+  .frame:hover { transform: translateY(-8px); box-shadow: var(--ar-shadow-hover), 0 0 26px rgba(255,0,255,.22); border-color: var(--ar-magenta-ink); }
+  .frame:hover .sheen { background-position: 100% 100%; opacity: 1; }
+  .info { display: flex; flex-direction: column; gap: 9px; }
+  .info h4 { font-family: var(--ar-font-display); font-size: 22px; color: var(--ar-ink); margin: 0; }
+  .info p { font-family: var(--ar-font-serif); font-size: 14px; line-height: 1.55; color: var(--ar-ink-3); margin: 0; max-width: 40ch; }
+  .steps { font-family: var(--ar-font-ui); font-size: 9px; letter-spacing: .04em; color: var(--ar-magenta-ink); }
+  .hint { font-family: var(--ar-font-ui); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ar-aqua-ink); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="frame">
+      <img src="../assets/illustrations/raw/juges.jpg" alt="Gravure des Juges">
+      <div class="scrim"></div>
+      <div class="num">04</div>
+      <div class="nm">Les Juges</div>
+      <svg class="ic" width="15" height="15" viewBox="0 0 32 32" fill="currentColor"><path fill="currentColor" d="M23.62 15.24v-3.05H22.1v3.05h-1.53v3.05h1.53v1.52h1.52v1.52h4.57v-1.52h1.52v-1.52h1.53v-3.05h-1.53v-3.05h-1.52v3.05zm3.05-6.1h1.52v3.05h-1.52Zm-1.53 0h1.53V4.57h1.52V3.05h-3.05v1.52H22.1V6.1h3.04zm-1.52 0h1.52v3.05h-1.52ZM12.95 30.48v-1.53h-1.52v1.53H9.9V32h13.72v-1.52H22.1v-1.53h-1.53v1.53zm6.1-24.38h3.05v1.52h-3.05Zm-1.53-4.58h1.53v1.53h-1.53Z"/><path fill="currentColor" d="M16 27.43h-3.05v1.52h7.62v-1.52h-3.05V9.14h1.53V7.62h-1.53V3.05H16v6.09h-3.05v1.53H16zM16 0h1.52v1.52H16Zm-1.52 1.52H16v1.53h-1.52ZM9.9 10.67h3.05v1.52H9.9ZM3.81 22.86v-3.05H2.29v3.05H.76v3.05h1.53v1.52h1.52v1.52h4.57v-1.52H9.9v-1.52h1.53v-3.05H9.9v-3.05H8.38v3.05z"/><path fill="currentColor" d="M6.86 16.76h1.52v3.05H6.86Zm0-4.57H9.9v1.53H6.86Zm-3.05 4.57h1.52v3.05H3.81Zm3.05 0v-3.04H3.81v1.52h1.52v1.52z"/></svg>
+      <div class="inset"></div>
+      <div class="sheen"></div>
+    </div>
+    <div class="info">
+      <h4>La carte est un objet sombre</h4>
+      <p>La gravure CC0 occupe tout le cadre sur fond encre — désaturée puis <b>teintée vers l'améthyste</b> du panthéon (duotone léger via le token <code>--ar-engraving-filter</code>). Le texte repose sur un <b>scrim sombre</b>, jamais sur un dégradé clair. Au survol, un <b>reflet glacé</b> magenta/aqua balaie la carte, comme une vraie carte à collectionner.</p>
+      <div class="steps">var(--ar-engraving-filter) · duotone améthyste · scrim sombre · reflet au survol</div>
+      <div class="hint">↑ survolez la carte</div>
+    </div>
+  </div>
+</body>
+</html>

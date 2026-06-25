@@ -1,0 +1,364 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/brand/**",
+              "components/cards/**",
+              "components/core/**",
+              "components/navigation/**",
+              "ui_kits/site/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Jacquard 24|EB Garamond|Inter))/i]",
+        "message": "Font not provided by the design system. Available: Jacquard 24, EB Garamond, Inter."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AgentCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:number|name|sphere|sphereLabel|model|description|as|href|style|key|ref|className|style|children)$/]",
+        "message": "<AgentCard> doesn't accept that prop. Declared props: number, name, sphere, sphereLabel, model, description, as, href, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AgentCard'] > JSXAttribute[name.name='sphere'] > Literal[value!=/^(?:souverains|oracles|forgerons|juges|scribes|gardiens|messagers|intendants|economes)$/]",
+        "message": "<AgentCard> sphere must be one of 'souverains' | 'oracles' | 'forgerons' | 'juges' | 'scribes' | 'gardiens' | 'messagers' | 'intendants' | 'economes'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AgentCard'] > JSXAttribute[name.name='model'] > Literal[value!=/^(?:opus|sonnet|haiku)$/]",
+        "message": "<AgentCard> model must be one of 'opus' | 'sonnet' | 'haiku'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AgentCard'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:div|a|article)$/]",
+        "message": "<AgentCard> as must be one of 'div' | 'a' | 'article'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:model|onDark|children|style|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: model, onDark, children, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='model'] > Literal[value!=/^(?:opus|sonnet|haiku|neutral)$/]",
+        "message": "<Badge> model must be one of 'opus' | 'sonnet' | 'haiku' | 'neutral'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|as|href|onClick|children|style|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, as, href, onClick, children, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|ghost)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'ghost'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:button|a)$/]",
+        "message": "<Button> as must be one of 'button' | 'a'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|sphere|size|color|style|key|ref|className|style|children)$/]",
+        "message": "<Icon> doesn't accept that prop. Declared props: name, sphere, size, color, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute[name.name='sphere'] > Literal[value!=/^(?:souverains|oracles|forgerons|juges|scribes|gardiens|messagers|intendants|economes)$/]",
+        "message": "<Icon> sphere must be one of 'souverains' | 'oracles' | 'forgerons' | 'juges' | 'scribes' | 'gardiens' | 'messagers' | 'intendants' | 'economes'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LogoMark'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|glow|src|style|key|ref|className|style|children)$/]",
+        "message": "<LogoMark> doesn't accept that prop. Declared props: size, glow, src, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Navbar'] > JSXAttribute > JSXIdentifier[name!=/^(?:brand|seal|items|cta|sticky|style|key|ref|className|style|children)$/]",
+        "message": "<Navbar> doesn't accept that prop. Declared props: brand, seal, items, cta, sticky, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TarotCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:number|name|role|sphere|img|count|as|href|style|key|ref|className|style|children)$/]",
+        "message": "<TarotCard> doesn't accept that prop. Declared props: number, name, role, sphere, img, count, as, href, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TarotCard'] > JSXAttribute[name.name='sphere'] > Literal[value!=/^(?:souverains|oracles|forgerons|juges|scribes|gardiens|messagers|intendants|economes)$/]",
+        "message": "<TarotCard> sphere must be one of 'souverains' | 'oracles' | 'forgerons' | 'juges' | 'scribes' | 'gardiens' | 'messagers' | 'intendants' | 'economes'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TarotCard'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:article|a|div)$/]",
+        "message": "<TarotCard> as must be one of 'article' | 'a' | 'div'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "AgentCard": {
+        "replaces": []
+      },
+      "Badge": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "Icon": {
+        "replaces": []
+      },
+      "LogoMark": {
+        "replaces": []
+      },
+      "Navbar": {
+        "replaces": []
+      },
+      "TarotCard": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--ar-aqua",
+      "--ar-aqua-ink",
+      "--ar-aqua-soft",
+      "--ar-border-accent",
+      "--ar-border-hair",
+      "--ar-engraving-filter",
+      "--ar-focus-offset",
+      "--ar-focus-ring",
+      "--ar-font-display",
+      "--ar-font-numeral",
+      "--ar-font-serif",
+      "--ar-font-ui",
+      "--ar-frame-line",
+      "--ar-glass",
+      "--ar-glass-blur",
+      "--ar-glass-dark",
+      "--ar-glass-light",
+      "--ar-glow-aqua",
+      "--ar-glow-magenta",
+      "--ar-ink",
+      "--ar-ink-2",
+      "--ar-ink-3",
+      "--ar-lh-body",
+      "--ar-lh-snug",
+      "--ar-lh-tight",
+      "--ar-lh-ui",
+      "--ar-lift-agent",
+      "--ar-lift-card",
+      "--ar-line",
+      "--ar-line-strong",
+      "--ar-magenta",
+      "--ar-magenta-ink",
+      "--ar-magenta-soft",
+      "--ar-motion-base",
+      "--ar-motion-card",
+      "--ar-motion-fast",
+      "--ar-page-bg",
+      "--ar-paper",
+      "--ar-radius-lg",
+      "--ar-radius-md",
+      "--ar-radius-none",
+      "--ar-radius-sm",
+      "--ar-radius-xl",
+      "--ar-radius-xs",
+      "--ar-shadow-card",
+      "--ar-shadow-hover",
+      "--ar-shadow-raised",
+      "--ar-shadow-soft",
+      "--ar-shadow-spread",
+      "--ar-space-2xl",
+      "--ar-space-2xs",
+      "--ar-space-3xl",
+      "--ar-space-4xl",
+      "--ar-space-5xl",
+      "--ar-space-lg",
+      "--ar-space-md",
+      "--ar-space-sm",
+      "--ar-space-xl",
+      "--ar-space-xs",
+      "--ar-surface",
+      "--ar-surface-2",
+      "--ar-text-arcane",
+      "--ar-text-body",
+      "--ar-text-body-sm",
+      "--ar-text-card",
+      "--ar-text-h1",
+      "--ar-text-h2",
+      "--ar-text-hero",
+      "--ar-text-label",
+      "--ar-text-lede",
+      "--ar-text-micro",
+      "--ar-text-num",
+      "--ar-text-ui",
+      "--ar-track-kicker",
+      "--ar-track-label",
+      "--ar-track-micro",
+      "--ar-track-ui",
+      "--ar-weight-bold",
+      "--ar-weight-medium",
+      "--ar-weight-regular",
+      "--ar-weight-semibold",
+      "--border-accent",
+      "--border-default",
+      "--border-strong",
+      "--glow-cool",
+      "--glow-warm",
+      "--icon-economes",
+      "--icon-forgerons",
+      "--icon-gardiens",
+      "--icon-intendants",
+      "--icon-juges",
+      "--icon-messagers",
+      "--icon-oracles",
+      "--icon-scribes",
+      "--icon-souverains",
+      "--surface-card",
+      "--surface-page",
+      "--surface-raised",
+      "--text-accent",
+      "--text-icon",
+      "--text-muted",
+      "--text-primary",
+      "--text-secondary"
+    ],
+    "tokenKinds": {
+      "--ar-paper": "color",
+      "--ar-surface": "color",
+      "--ar-surface-2": "color",
+      "--ar-line": "color",
+      "--ar-line-strong": "color",
+      "--ar-ink": "color",
+      "--ar-ink-2": "color",
+      "--ar-ink-3": "color",
+      "--ar-magenta-ink": "color",
+      "--ar-magenta": "color",
+      "--ar-aqua-ink": "color",
+      "--ar-aqua": "color",
+      "--ar-magenta-soft": "color",
+      "--ar-aqua-soft": "color",
+      "--ar-page-bg": "color",
+      "--ar-engraving-filter": "other",
+      "--text-primary": "font",
+      "--text-secondary": "font",
+      "--text-muted": "font",
+      "--text-accent": "font",
+      "--text-icon": "font",
+      "--surface-page": "color",
+      "--surface-card": "color",
+      "--surface-raised": "color",
+      "--border-default": "color",
+      "--border-strong": "color",
+      "--border-accent": "color",
+      "--glow-warm": "color",
+      "--glow-cool": "color",
+      "--icon-souverains": "other",
+      "--icon-oracles": "other",
+      "--icon-forgerons": "other",
+      "--icon-juges": "other",
+      "--icon-scribes": "other",
+      "--icon-gardiens": "other",
+      "--icon-messagers": "other",
+      "--icon-intendants": "other",
+      "--icon-economes": "other",
+      "--ar-font-display": "font",
+      "--ar-font-serif": "font",
+      "--ar-font-ui": "font",
+      "--ar-font-numeral": "font",
+      "--ar-text-hero": "font",
+      "--ar-text-h1": "font",
+      "--ar-text-h2": "font",
+      "--ar-text-arcane": "font",
+      "--ar-text-card": "font",
+      "--ar-text-num": "font",
+      "--ar-text-lede": "font",
+      "--ar-text-body": "font",
+      "--ar-text-body-sm": "font",
+      "--ar-text-ui": "font",
+      "--ar-text-label": "font",
+      "--ar-text-micro": "font",
+      "--ar-weight-regular": "font",
+      "--ar-weight-medium": "font",
+      "--ar-weight-semibold": "font",
+      "--ar-weight-bold": "font",
+      "--ar-lh-tight": "other",
+      "--ar-lh-snug": "other",
+      "--ar-lh-body": "other",
+      "--ar-lh-ui": "other",
+      "--ar-track-ui": "spacing",
+      "--ar-track-label": "spacing",
+      "--ar-track-kicker": "spacing",
+      "--ar-track-micro": "spacing",
+      "--ar-space-2xs": "spacing",
+      "--ar-space-xs": "spacing",
+      "--ar-space-sm": "spacing",
+      "--ar-space-md": "spacing",
+      "--ar-space-lg": "spacing",
+      "--ar-space-xl": "spacing",
+      "--ar-space-2xl": "spacing",
+      "--ar-space-3xl": "spacing",
+      "--ar-space-4xl": "spacing",
+      "--ar-space-5xl": "spacing",
+      "--ar-radius-none": "radius",
+      "--ar-radius-xs": "radius",
+      "--ar-radius-sm": "radius",
+      "--ar-radius-md": "radius",
+      "--ar-radius-lg": "radius",
+      "--ar-radius-xl": "radius",
+      "--ar-border-hair": "spacing",
+      "--ar-border-accent": "spacing",
+      "--ar-shadow-card": "shadow",
+      "--ar-shadow-raised": "shadow",
+      "--ar-shadow-hover": "shadow",
+      "--ar-shadow-spread": "shadow",
+      "--ar-shadow-soft": "shadow",
+      "--ar-glow-magenta": "shadow",
+      "--ar-glow-aqua": "shadow",
+      "--ar-glass-light": "color",
+      "--ar-glass-dark": "color",
+      "--ar-glass": "color",
+      "--ar-glass-blur": "other",
+      "--ar-frame-line": "color",
+      "--ar-motion-fast": "other",
+      "--ar-motion-base": "other",
+      "--ar-motion-card": "other",
+      "--ar-lift-card": "spacing",
+      "--ar-lift-agent": "spacing",
+      "--ar-focus-ring": "color",
+      "--ar-focus-offset": "spacing"
+    },
+    "fontFamilies": [
+      "EB Garamond",
+      "Inter",
+      "Jacquard 24"
+    ]
+  }
+}

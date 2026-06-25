@@ -1,0 +1,16 @@
+/* ============================================================
+   ULK · ARCANA — Webfonts
+   All three families are served from Google Fonts. The @import
+   below pulls in their @font-face declarations (woff2) so the
+   compiler ships them to consumers.
+
+   · Jacquard 24 — blackletter display (arcane names, wordmark)
+   · EB Garamond — humanist serif (body, lore, descriptions)
+   · Inter       — grotesque sans (UI, labels, data, badges)
+
+   NOTE FOR MAINTAINERS: these are Google-hosted. If you need the
+   binaries vendored locally, download the woff2 files into
+   tokens/fonts/ and replace this @import with @font-face rules.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Jacquard+24&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap');

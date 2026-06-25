@@ -1,0 +1,25 @@
+<!-- @dsCard group="Type" viewport="700x190" name="Inter — UI, labels & kickers" subtitle="Grotesque. Tracking large, uppercase pour labels & badges." -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--ar-paper); font-family: var(--ar-font-ui); }
+  .card { padding: 26px 32px; display: flex; flex-direction: column; gap: 16px; }
+  .kicker { font-size: 10px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--ar-magenta-ink); }
+  .nav { display: flex; gap: 24px; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: var(--ar-ink-2); }
+  .badges { display: flex; gap: 8px; }
+  .badge { font-size: 8px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 3px 7px; border-radius: 2px; background: var(--ar-surface-2); color: var(--ar-ink-3); }
+  .meta { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ar-ink-3); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="kicker">Open Source · Claude Code</div>
+    <nav class="nav"><span>Les 9 sphères</span><span>Les arcanes</span><span>Tirage</span><span>Docs</span></nav>
+    <div class="badges"><span class="badge">Opus</span><span class="badge">Sonnet</span><span class="badge">Haiku</span></div>
+    <div class="meta">Inter · kicker .28em · nav 12px .04em · badge 8px .12em</div>
+  </div>
+</body>
+</html>

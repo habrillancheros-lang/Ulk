@@ -1,0 +1,30 @@
+<!-- @dsCard group="Colors" viewport="700x200" name="Accents — Magenta & Aqua" subtitle="-ink = texte/lien. Vivide = glow & bordure décor UNIQUEMENT." -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--ar-paper); font-family: var(--ar-font-ui); }
+  .card { padding: 22px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .grid { display: flex; gap: 14px; }
+  .sw { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+  .chip { height: 48px; border-radius: 6px; border: 1px solid var(--ar-line); }
+  .name { font-size: 10px; font-weight: 600; color: var(--ar-ink); }
+  .hex { font-size: 9px; color: var(--ar-ink-3); }
+  .note { font-size: 9px; line-height: 1.5; color: var(--ar-ink-3); }
+  .note b { color: var(--ar-magenta-ink); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="grid">
+      <div class="sw"><div class="chip" style="background:var(--ar-magenta-ink)"></div><div class="name">magenta-ink</div><div class="hex">#A4128F · texte</div></div>
+      <div class="sw"><div class="chip" style="background:var(--ar-magenta);box-shadow:0 0 16px rgba(255,0,255,.4)"></div><div class="name">magenta</div><div class="hex">#FF00FF · glow</div></div>
+      <div class="sw"><div class="chip" style="background:var(--ar-aqua-ink)"></div><div class="name">aqua-ink</div><div class="hex">#0E7490 · runes</div></div>
+      <div class="sw"><div class="chip" style="background:var(--ar-aqua);box-shadow:0 0 16px rgba(0,229,255,.4)"></div><div class="name">aqua</div><div class="hex">#00E5FF · glow</div></div>
+    </div>
+    <div class="note">Règle absolue — <b>#FF00FF</b> et <b>#00E5FF</b> ne remplissent aucune surface en mode clair : lueur ou liseré décoratif seulement. <b>PAS D'ORANGE.</b></div>
+  </div>
+</body>
+</html>

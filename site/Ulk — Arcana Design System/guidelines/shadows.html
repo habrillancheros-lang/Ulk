@@ -1,0 +1,24 @@
+<!-- @dsCard group="Spacing" viewport="700x190" name="Ombres & lueurs" subtitle="Ombres froides améthyste. Glow magenta/aqua décoratif." -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--ar-paper); font-family: var(--ar-font-ui); }
+  .card { padding: 30px 32px 26px; display: flex; gap: 26px; align-items: center; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .box { width: 96px; height: 60px; background: var(--ar-surface); border: 1px solid var(--ar-line); border-radius: 8px; }
+  .lab { font-size: 10px; font-weight: 600; color: var(--ar-ink); }
+  .sub { font-size: 9px; color: var(--ar-ink-3); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="col"><div class="box" style="box-shadow:var(--ar-shadow-soft)"></div><div class="lab">soft</div><div class="sub">carte agent</div></div>
+    <div class="col"><div class="box" style="box-shadow:var(--ar-shadow-card)"></div><div class="lab">card</div><div class="sub">carte tarot</div></div>
+    <div class="col"><div class="box" style="box-shadow:var(--ar-shadow-hover)"></div><div class="lab">hover</div><div class="sub">survol</div></div>
+    <div class="col"><div class="box" style="border-color:var(--ar-magenta-ink);box-shadow:var(--ar-glow-magenta)"></div><div class="lab">glow magenta</div><div class="sub">décor</div></div>
+  </div>
+</body>
+</html>

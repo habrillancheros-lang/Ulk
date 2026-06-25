@@ -33,3 +33,10 @@ metadata:
   - Note structurelle : numérotation agents dans [sphere].astro (flatMap order) vs generate-content.mjs (registry.id order) — désynchronisation potentielle à corriger avant go-live.
   - set:html dans Icon.astro : dict statique, pas d'injection utilisateur — sécurisé.
   - console.log dans generate-content.mjs:92 — script CLI, non bloquant.
+- last_checkpoint: 2026-06-25T16:10:00Z
+- session_notes_2026_06_25b:
+  - Commit dc8e13ff : conformité DS Arcana Accueil.dc.html (20 fichiers, 686 ins / 129 del).
+  - Scope = 5 composants Astro modifiés + purge 9×-duotone.webp + ajout 4×-thumb.webp.
+  - Audit Vinci complet : 3 critical / 8 high / 5 medium drifts — tous corrigés.
+  - Hardcode-check hook passé proprement (0 données hardcodées).
+  - Bruce Band restructuré en <a> wrapping — pattern correct pour lien interactif full-bleed avec border-radius.

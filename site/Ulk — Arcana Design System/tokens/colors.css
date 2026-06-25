@@ -1,0 +1,101 @@
+/* ============================================================
+   ULK · ARCANA — Color tokens
+   "Violet Tempest" adapté : l'améthyste est l'encre, le magenta
+   et l'aqua sont des lueurs (glow / bordure décorative) — ils ne
+   remplissent JAMAIS une surface en mode clair.
+
+   Mode clair = défaut · Mode sombre = [data-theme='dark'] / .dark
+   ============================================================ */
+
+:root {
+  /* ── Base — surfaces & lignes (mode clair) ── */
+  --ar-paper:        #F4F0FB;   /* fond de page, papier améthyste teinté */
+  --ar-surface:      #FFFFFF;   /* cartes, panels */
+  --ar-surface-2:    #EBE3F7;   /* surfaces surélevées */
+  --ar-line:         #E0D5F0;   /* bordure standard */
+  --ar-line-strong:  #CBB8E6;   /* bordure forte */
+
+  /* ── Encre — texte (mode clair) ── */
+  --ar-ink:          #1A0033;   /* texte primaire — Dark Amethyst */
+  --ar-ink-2:        #3D2159;   /* texte secondaire */
+  --ar-ink-3:        #7A6A92;   /* texte tertiaire / muted */
+
+  /* ── Accents — lueurs froides & chaudes ── */
+  --ar-magenta-ink:  #A4128F;   /* accent texte / lien / numéro d'arcane */
+  --ar-magenta:      #FF00FF;   /* glow / bordure décorative UNIQUEMENT */
+  --ar-aqua-ink:     #0E7490;   /* accent secondaire — icônes de sphère, hover froid */
+  --ar-aqua:         #00E5FF;   /* glow froid UNIQUEMENT */
+
+  /* ── Voiles d'accent (fonds très doux, ratio bas) ── */
+  --ar-magenta-soft: rgba(164, 18, 143, 0.12);
+  --ar-aqua-soft:    rgba(14, 116, 144, 0.12);
+
+  /* ── Fond de page — halo radial améthyste ── */
+  --ar-page-bg: radial-gradient(150% 90% at 50% -25%, #FBF7FF 0%, #F1EBFA 55%, #ECE3F7 100%);
+
+  /* ── Filtre gravure (carte tarot, mode clair) ── */
+  --ar-engraving-filter: grayscale(1) contrast(1.07) brightness(1.05) sepia(0.42) hue-rotate(226deg) saturate(1.7); /* @kind other */
+
+  /* ── Sémantique — alias d'usage ── */
+  --text-primary:    var(--ar-ink);
+  --text-secondary:  var(--ar-ink-2);
+  --text-muted:      var(--ar-ink-3);
+  --text-accent:     var(--ar-magenta-ink);
+  --text-icon:       var(--ar-aqua-ink);
+  --surface-page:    var(--ar-paper);
+  --surface-card:    var(--ar-surface);
+  --surface-raised:  var(--ar-surface-2);
+  --border-default:  var(--ar-line);
+  --border-strong:   var(--ar-line-strong);
+  --border-accent:   var(--ar-magenta-ink);
+  --glow-warm:       var(--ar-magenta);
+  --glow-cool:       var(--ar-aqua);
+}
+
+/* ── Mode sombre — nuit améthyste profonde ── */
+[data-theme='dark'],
+.dark {
+  --ar-paper:        #0D0019;
+  --ar-surface:      #160028;
+  --ar-surface-2:    #200035;
+  --ar-line:         #2E1456;
+  --ar-line-strong:  #4A2080;
+
+  --ar-ink:          #F0E8FF;   /* givre — texte primaire */
+  --ar-ink-2:        #C9B8E8;
+  --ar-ink-3:        #8B76A8;
+
+  --ar-magenta-ink:  #E040CA;   /* AA 5.1:1 sur nuit */
+  --ar-magenta:      #FF00FF;   /* glow vivide autorisé sur nuit */
+  --ar-aqua-ink:     #22D3EE;   /* AAA 11.2:1 */
+  --ar-aqua:         #00E5FF;
+
+  --ar-magenta-soft: rgba(224, 64, 202, 0.16);
+  --ar-aqua-soft:    rgba(34, 211, 238, 0.16);
+
+  --ar-page-bg: radial-gradient(150% 90% at 50% -15%, #2A0050 0%, #140026 45%, #0D0019 100%);
+
+  --ar-engraving-filter: grayscale(1) contrast(1.07) brightness(1.2) sepia(0.42) hue-rotate(226deg) saturate(1.7); /* @kind other */
+
+  /* en mode sombre, la bordure d'accent peut être le magenta vivide */
+  --border-accent:   var(--ar-magenta);
+}
+
+/* ============================================================
+   Les 9 sphères — icônes Streamline Pixel (CC BY 4.0, pixel-art).
+   PAS DE RUNES — règle cardinale. On utilise le set Streamline Pixel
+   (streamlinehq.com/icons/pixel), grille 32px, inliné dans le composant Icon.
+   Couleur des icônes de sphère : --ar-aqua-ink.
+   Référence : --icon-<sphere>
+   ============================================================ */
+:root {
+  --icon-souverains: 'interface-essential-crown';      /* @kind other */
+  --icon-oracles:    'interface-essential-light-bulb'; /* @kind other */
+  --icon-forgerons:  'interface-essential-hammer-1';   /* @kind other */
+  --icon-juges:      'business-product-scale';         /* @kind other */
+  --icon-scribes:    'content-files-open-book';        /* @kind other */
+  --icon-gardiens:   'interface-essential-protect-guard'; /* @kind other */
+  --icon-messagers:  'interface-essential-send-mail';  /* @kind other */
+  --icon-intendants: 'coding-apps-websites-database';  /* @kind other */
+  --icon-economes:   'business-product-piggy-bank';    /* @kind other */
+}

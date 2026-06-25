@@ -1,0 +1,24 @@
+<!-- @dsCard group="Type" viewport="700x230" name="Échelle typographique" subtitle="Ratio 1.25 — hero, titres, arcane, corps, label." -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--ar-paper); font-family: var(--ar-font-ui); }
+  .card { padding: 22px 32px; display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; align-items: baseline; gap: 16px; }
+  .row .spec { font-family: var(--ar-font-display); color: var(--ar-ink); line-height: 1; }
+  .tag { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--ar-ink-3); white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="row"><span class="spec" style="font-size:48px">Hero</span><span class="tag">66 / clamp · Jacquard</span></div>
+    <div class="row"><span class="spec" style="font-size:32px">Titre section</span><span class="tag">32px · Jacquard</span></div>
+    <div class="row"><span class="spec" style="font-size:26px">Nom d'arcane</span><span class="tag">26px · Jacquard</span></div>
+    <div class="row"><span class="spec" style="font-family:var(--ar-font-serif);font-size:16px;color:var(--ar-ink-2)">Corps de texte</span><span class="tag">16px · Garamond</span></div>
+    <div class="row"><span class="spec" style="font-family:var(--ar-font-ui);font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ar-ink-3)">Label</span><span class="tag">10px · Inter</span></div>
+  </div>
+</body>
+</html>

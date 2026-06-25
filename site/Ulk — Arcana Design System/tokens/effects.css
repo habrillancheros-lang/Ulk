@@ -1,0 +1,84 @@
+/* ============================================================
+   ULK · ARCANA — Spacing, radii, shadow & motion tokens
+   ============================================================ */
+
+:root {
+  /* ── Espacement — grille de base 4px ── */
+  --ar-space-2xs:  2px;
+  --ar-space-xs:   4px;
+  --ar-space-sm:   8px;
+  --ar-space-md:   12px;
+  --ar-space-lg:   16px;
+  --ar-space-xl:   24px;
+  --ar-space-2xl:  32px;
+  --ar-space-3xl:  48px;
+  --ar-space-4xl:  64px;
+  --ar-space-5xl:  96px;
+
+  /* ── Rayons ──
+     0 sur éléments lapidaires (titres, séparateurs, badges texte).
+     3px sur petits contrôles (boutons, badges, champs).
+     6–10px sur cartes uniquement. */
+  --ar-radius-none:  0;
+  --ar-radius-xs:    2px;   /* badge modèle */
+  --ar-radius-sm:    3px;   /* boutons, champs, nav-cta */
+  --ar-radius-md:    6px;   /* carte hero, panel */
+  --ar-radius-lg:    8px;   /* carte agent, arc-card, logo-mark */
+  --ar-radius-xl:    10px;  /* carte tarot (sphère) */
+
+  /* ── Largeur des bordures ── */
+  --ar-border-hair:   1px;
+  --ar-border-accent: 5px;   /* liseré supérieur de page */
+
+  /* ── Ombres (mode clair) — froides, améthyste ── */
+  --ar-shadow-card:   0 12px 30px rgba(26, 0, 51, 0.12);
+  --ar-shadow-raised: 0 12px 32px rgba(26, 0, 51, 0.14);
+  --ar-shadow-hover:  0 24px 50px rgba(26, 0, 51, 0.20);
+  --ar-shadow-spread: 0 24px 54px rgba(26, 0, 51, 0.22);
+  --ar-shadow-soft:   0 4px 16px rgba(26, 0, 51, 0.08);
+
+  /* ── Lueurs décoratives (bordure / box-shadow uniquement) ── */
+  --ar-glow-magenta:  0 0 22px rgba(255, 0, 255, 0.20);
+  --ar-glow-aqua:     0 0 22px rgba(0, 229, 255, 0.18);
+
+  /* ── Voiles glassmorphism (navbar) ── */
+  --ar-glass-light:   rgba(255, 255, 255, 0.72);
+  --ar-glass-dark:    rgba(13, 0, 25, 0.78);
+  --ar-glass:         rgba(255, 255, 255, 0.72);  /* navbar — bascule en mode sombre */
+  --ar-glass-blur:    blur(10px); /* @kind other */
+
+  /* ── Cadre tarot — couleur du liseré intérieur ── */
+  --ar-frame-line:    rgba(164, 18, 143, 0.32);
+
+  /* ── Mouvement ── */
+  --ar-motion-fast:  120ms cubic-bezier(0.2, 0, 0.2, 1); /* @kind other */
+  --ar-motion-base:  200ms cubic-bezier(0.2, 0, 0.2, 1); /* @kind other */
+  --ar-motion-card:  250ms cubic-bezier(0.2, 0, 0.2, 1); /* @kind other */
+  --ar-lift-card:    -8px;   /* @kind spacing */
+  --ar-lift-agent:   -4px;   /* @kind spacing */
+
+  /* ── Focus ── */
+  --ar-focus-ring:   2px solid var(--ar-magenta-ink);
+  --ar-focus-offset: 2px; /* @kind spacing */
+}
+
+/* ── Ombres mode sombre — noires + lueur magenta discrète ── */
+[data-theme='dark'],
+.dark {
+  --ar-shadow-card:   0 12px 30px rgba(0, 0, 0, 0.40);
+  --ar-shadow-raised: 0 12px 32px rgba(0, 0, 0, 0.50);
+  --ar-shadow-hover:  0 24px 50px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 0, 255, 0.20);
+  --ar-shadow-spread: 0 24px 54px rgba(0, 0, 0, 0.50), 0 0 18px rgba(255, 0, 255, 0.08);
+  --ar-shadow-soft:   0 4px 16px rgba(0, 0, 0, 0.30);
+  --ar-frame-line:    rgba(224, 64, 202, 0.38);
+  --ar-glass:         rgba(13, 0, 25, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

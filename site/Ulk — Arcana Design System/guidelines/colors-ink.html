@@ -1,0 +1,23 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Encre — texte améthyste" subtitle="Trois niveaux d'encre sur papier. Dark Amethyst = primaire." -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--ar-paper); font-family: var(--ar-font-ui); }
+  .card { padding: 22px 32px; display: flex; gap: 14px; }
+  .sw { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .chip { height: 56px; border-radius: 6px; border: 1px solid var(--ar-line); }
+  .name { font-size: 11px; font-weight: 600; color: var(--ar-ink); }
+  .hex { font-size: 10px; letter-spacing: .04em; color: var(--ar-ink-3); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="sw"><div class="chip" style="background:var(--ar-ink)"></div><div class="name">ink</div><div class="hex">#1A0033</div></div>
+    <div class="sw"><div class="chip" style="background:var(--ar-ink-2)"></div><div class="name">ink-2</div><div class="hex">#3D2159</div></div>
+    <div class="sw"><div class="chip" style="background:var(--ar-ink-3)"></div><div class="name">ink-3</div><div class="hex">#7A6A92</div></div>
+  </div>
+</body>
+</html>
