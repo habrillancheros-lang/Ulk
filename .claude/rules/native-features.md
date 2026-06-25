@@ -15,17 +15,20 @@ Executes multiple agents sequentially. Used by: task-runner, vision, bruce, blac
 Rule: Always group commits — never create one PR per task/file.
 
 ## Auto Memory — Inter-Session Persistence
-8 agents use persistent memory via `.claude/agents/` with `memory: local`:
-- **gandalf** — Context %, alerts, zone, recommendations
+9 agents use persistent memory via `.claude/agents/` with `memory: local` (liste canonique : `.claude/rules/agents-authoring.md` § *Agents avec mémoire persistante*) :
 - **bruce** — Project state, stack, last/next task, user preferences
 - **godspeed** — Diagnostic cache (expires on new commit)
+- **gandalf** — Context %, alerts, zone, recommendations
 - **task-runner** — Velocity metrics, category adjustments, recurring blockers
 - **2b3** — Recurring issues (lint, console.logs), simplification success rate
 - **isaac** — API decisions, target Apple platforms, signing setup, phases
-- **andreide** — Web stack, API source, flutter vs kotlin, Android form factors, phases
+- **alex** — Music-tech preferences, trusted sources, advised-project history
 - **tony** — User stack preferences, avoided tech, experience level, project history
+- **agathe** — Design taste, design system state, project history
 
-Memory stored in `~/.claude/projects/<project>/memory/` with MEMORY.md index + topic files.
+Memory stored in `~/.claude/agent-memory-local/<agent>/` (agent-scoped, not project-scoped).
+
+> ⚠️ Distinct de la mémoire auto **native** Claude Code (`autoMemoryEnabled`, feature flag serveur, store opaque hors git). La mémoire ulk est **explicite, scoped et versionnée** — voir la carte `docs/backlog/2026-06-25-NOTE-auto-memory-vs-ulk/CARD.md`.
 
 ## `/schedule` — Scheduled Tasks
 ```bash
