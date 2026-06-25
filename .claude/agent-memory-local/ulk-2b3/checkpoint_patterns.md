@@ -24,3 +24,12 @@ metadata:
   - Deux commits atomiques : chore(site) décommissionnement 90 fichiers + feat(codex) 11 agents TOML.
   - `site/.DS_Store` reste untracked non stagé — ignoré (.gitignore couvre les .DS_Store globalement).
   - registry.json + registry.md modifiés non stagés (unstaged worktree) — hors périmètre de cette session.
+- last_checkpoint: 2026-06-25T00:00:00Z
+- session_notes_2026_06_25:
+  - Commit 3c663966 : bootstrap site vitrine Arcana (34 fichiers, 1464 insertions).
+  - Scope = 100% untracked (aucun fichier tracked modifié) — DOC_MODE faru auto-détecté.
+  - Bug copy corrigé : index.astro "un office, une compétence, un office" → "un pouvoir".
+  - CARD.md spec-site-arcana : todo → wip (plugin hyperfocale non patché, prérequis bloquant).
+  - Note structurelle : numérotation agents dans [sphere].astro (flatMap order) vs generate-content.mjs (registry.id order) — désynchronisation potentielle à corriger avant go-live.
+  - set:html dans Icon.astro : dict statique, pas d'injection utilisateur — sécurisé.
+  - console.log dans generate-content.mjs:92 — script CLI, non bloquant.

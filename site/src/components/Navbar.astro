@@ -4,43 +4,74 @@ interface Props {
 }
 const { current } = Astro.props;
 
-const links = [
+const navLinks = [
   { href: '/pantheon/', label: 'Panthéon' },
-  { href: '/docs/',     label: 'Docs' },
-  { href: '/install/',  label: 'Install' },
+  { href: '/#pipeline',  label: 'Pipeline' },
+  { href: '/#spheres',   label: 'Les 9 sphères' },
 ];
 ---
 
 <header class="navbar">
-  <div class="navbar-inner container">
+  <nav class="navbar-inner container">
     <a href="/" class="brand" aria-label="Ulk — accueil">
       <span class="brand-name">Ulk</span>
     </a>
 
-    <nav aria-label="Navigation principale">
-      <ul class="nav-links">
-        {links.map(l => (
-          <li>
-            <a
-              href={l.href}
-              class={`nav-link ${current === l.href ? 'nav-link--active' : ''}`}
-              aria-current={current === l.href ? 'page' : undefined}
-            >
-              {l.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div class="navbar-right">
+      {navLinks.map(l => (
+        <a
+          href={l.href}
+          class={`nav-link ${current === l.href ? 'nav-link--active' : ''}`}
+          aria-current={current === l.href ? 'page' : undefined}
+        >
+          {l.label}
+        </a>
+      ))}
 
-    <a href="/install/" class="cta">Installer</a>
-  </div>
+      <button
+        id="theme-toggle"
+        class="theme-btn"
+        aria-label="Basculer le thème"
+      >
+        <span class="theme-orb" aria-hidden="true"></span>
+        <span id="theme-label">Clair</span>
+      </button>
+
+      <a
+        href="https://github.com/izo/ulk"
+        class="github-btn"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+      </a>
+    </div>
+  </nav>
 </header>
+
+<script>
+  const btn   = document.getElementById('theme-toggle');
+  const label = document.getElementById('theme-label');
+  const root  = document.documentElement;
+
+  function applyTheme(theme: string) {
+    root.dataset.theme = theme;
+    localStorage.setItem('ulk-theme', theme);
+    if (label) label.textContent = theme === 'dark' ? 'Clair' : 'Sombre';
+  }
+
+  // Label initial
+  applyTheme(root.dataset.theme ?? 'dark');
+
+  btn?.addEventListener('click', () => {
+    applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+</script>
 
 <style>
 .navbar {
   position: sticky;
-  top: 5px; /* compense le liseré */
+  top: 0;
   z-index: 50;
   background: var(--ar-glass);
   backdrop-filter: var(--ar-glass-blur);
@@ -51,7 +82,10 @@ const links = [
 .navbar-inner {
   display: flex;
   align-items: center;
-  gap: var(--ar-space-2xl);
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   height: 56px;
 }
 
@@ -59,45 +93,76 @@ const links = [
 
 .brand-name {
   font-family: var(--ar-font-display);
-  font-size: 28px;
+  font-size: 26px;
   color: var(--ar-ink);
   line-height: 1;
-  text-transform: none;
 }
 
-.nav-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.navbar-right {
   display: flex;
-  gap: var(--ar-space-xl);
-  flex: 1;
+  align-items: center;
+  gap: 26px;
 }
 
 .nav-link {
   font-family: var(--ar-font-ui);
   font-size: 12px;
-  font-weight: 500;
-  letter-spacing: var(--ar-track-ui);
+  letter-spacing: 0.04em;
   color: var(--ar-ink-2);
   text-decoration: none;
   transition: color var(--ar-motion-fast);
 }
 .nav-link:hover,
-.nav-link--active { color: var(--ar-ink); }
+.nav-link--active { color: var(--ar-magenta-ink); }
 
-.cta {
+/* Toggle thème — bouton texte avec orbe demi-lune */
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--ar-line-strong);
+  border-radius: 3px;
+  padding: 6px 11px;
+  font-family: var(--ar-font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ar-ink-3);
+  transition: border-color var(--ar-motion-fast), color var(--ar-motion-fast);
+}
+.theme-btn:hover {
+  border-color: var(--ar-magenta-ink);
+  color: var(--ar-magenta-ink);
+}
+.theme-btn:hover .theme-orb {
+  border-color: var(--ar-magenta-ink);
+}
+
+.theme-orb {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  flex-shrink: 0;
+}
+
+/* GitHub — bouton primaire compact */
+.github-btn {
   font-family: var(--ar-font-ui);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: var(--ar-track-ui);
+  letter-spacing: 0.04em;
   color: var(--ar-surface);
   background: var(--ar-ink);
   padding: 8px 16px;
-  border-radius: var(--ar-radius-sm);
+  border-radius: 3px;
   text-decoration: none;
-  transition: background var(--ar-motion-fast), color var(--ar-motion-fast);
+  transition: background var(--ar-motion-fast);
   white-space: nowrap;
 }
-.cta:hover { background: var(--ar-magenta-ink); }
+.github-btn:hover { background: var(--ar-magenta-ink); }
 </style>

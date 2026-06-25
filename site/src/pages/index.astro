@@ -1,87 +1,203 @@
 ---
 import Base from '../layouts/Base.astro';
 import TarotCard from '../components/TarotCard.astro';
+import Icon from '../components/Icon.astro';
 import { SPHERES } from '../data/spheres';
 
-// Teaser : 3 sphères phares
-const featured = SPHERES.filter(s =>
-  ['souverains', 'juges', 'forgerons'].includes(s.key)
-);
+const QUICKSTART = [
+  { step: '01', title: 'Installer',      code: 'brew install izo/tap/ulk\nulk install' },
+  { step: '02', title: 'Convoquer',      code: 'claude\n> /ulk:bruce go' },
+  { step: '03', title: 'Laisser œuvrer', code: '# 98 agents · 9 sphères\n# prêts dans ~/.claude/' },
+];
+
+const PIPELINE = [
+  { n: '01', title: 'Convoquer',  agent: 'Souverains', sphere: 'souverains', body: "Bruce diagnostique, décompose, délègue. La campagne commence." },
+  { n: '02', title: 'Conseiller', agent: 'Oracles',    sphere: 'oracles',    body: "Les Oracles lisent l'avenir du produit avant la première ligne." },
+  { n: '03', title: 'Forger',     agent: 'Forgerons',  sphere: 'forgerons',  body: "Le code prend forme. iOS, Android, API, front — battus au feu." },
+  { n: '04', title: 'Juger',      agent: 'Juges',      sphere: 'juges',      body: "Dix axes d'audit. Rien ne franchit le seuil sans verdict." },
+  { n: '05', title: 'Garder',     agent: 'Gardiens',   sphere: 'gardiens',   body: "Contexte, hygiène, déploiement. Les sentinelles veillent." },
+];
+
+const heroA = SPHERES.find(s => s.key === 'souverains')!;
+const heroB = SPHERES.find(s => s.key === 'forgerons')!;
+const heroC = SPHERES.find(s => s.key === 'oracles')!;
 ---
 
 <Base title="Accueil" current="/">
-  <!-- Hero -->
-  <section class="hero container">
+
+  <!-- ── Hero : tirage ── -->
+  <section class="hero container" id="hero">
     <div class="hero-text">
-      <p class="ar-kicker">78 agents · 9 sphères</p>
-      <h1 class="ar-hero">
+      <p class="ar-kicker">Open Source · Claude Code</p>
+      <h1 class="ar-hero hero-h1">
         Le Panthéon des<br />
         <span class="accent">agents IA</span>
       </h1>
-      <p class="ar-lede">
+      <p class="ar-lede hero-lede">
         Ulk est une boîte à outils IA open source pour Claude Code.
         Chaque agent est une arcane — un office, une compétence, un pouvoir.
       </p>
       <div class="hero-actions">
-        <a href="/install/" class="btn-primary">Installer</a>
-        <a href="/pantheon/" class="btn-ghost">Voir le Panthéon</a>
+        <a href="/install/" class="btn-primary">Installer ulk</a>
+        <a href="/pantheon/" class="btn-ghost">Voir le Panthéon →</a>
       </div>
     </div>
 
-    <div class="hero-cards" aria-hidden="true">
-      {featured.map((s, i) => (
-        <div class={`hero-card hero-card--${i}`}>
-          <TarotCard
-            number={s.number}
-            name={s.name}
-            role={s.role}
-            sphere={s.key}
-            img={s.img}
-            count={s.agents.length}
-            href={`/pantheon/${s.key}/`}
-          />
+    <div class="hero-fan" aria-hidden="true">
+      <div class="hero-fan__card hero-fan__card--left">
+        <TarotCard
+          number={heroB.number}
+          name={heroB.name}
+          role={heroB.role}
+          sphere={heroB.key}
+          img={heroB.img}
+          href={`/pantheon/${heroB.key}/`}
+        />
+      </div>
+      <div class="hero-fan__card hero-fan__card--center">
+        <TarotCard
+          number={heroA.number}
+          name={heroA.name}
+          role={heroA.role}
+          sphere={heroA.key}
+          img={heroA.img}
+          count={heroA.agents.length}
+          href={`/pantheon/${heroA.key}/`}
+        />
+      </div>
+      <div class="hero-fan__card hero-fan__card--right">
+        <TarotCard
+          number={heroC.number}
+          name={heroC.name}
+          role={heroC.role}
+          sphere={heroC.key}
+          img={heroC.img}
+          href={`/pantheon/${heroC.key}/`}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Quick Start ── -->
+  <section class="section-qs container" id="quickstart">
+    <p class="ar-kicker">Démarrer en 30 secondes</p>
+    <div class="qs-grid">
+      {QUICKSTART.map(q => (
+        <div class="qs-card">
+          <div class="qs-header">
+            <span class="qs-step">{q.step}</span>
+            <span class="qs-title">{q.title}</span>
+          </div>
+          <pre class="qs-code">{q.code}</pre>
         </div>
       ))}
     </div>
   </section>
 
-  <!-- Teaser sphères -->
-  <section class="section-spheres container">
-    <h2 class="ar-display section-title">9 Sphères de pouvoir</h2>
-    <div class="spheres-grid">
-      {SPHERES.map(s => (
-        <a href={`/pantheon/${s.key}/`} class="sphere-row">
-          <span class="sphere-num ar-numeral">{s.number}</span>
-          <span class="sphere-name ar-display">{s.name}</span>
-          <span class="sphere-role ar-label">{s.role}</span>
-          <span class="sphere-count ar-label">{s.agents.length}</span>
+  <!-- ── Pipeline ── -->
+  <section class="section-pipeline container" id="pipeline">
+    <p class="ar-kicker">Le pipeline</p>
+    <h2 class="ar-display pipeline-h2">Un cycle de projet, cinq offices</h2>
+    <div class="pipeline-grid">
+      {PIPELINE.map(p => (
+        <a href={`/pantheon/${p.sphere}/`} class="pipeline-card" data-sphere={p.sphere}>
+          <div class="pipeline-card-header">
+            <span class="pipeline-icon">
+              <Icon sphere={p.sphere} size={20} />
+            </span>
+            <span class="pipeline-n">{p.n}</span>
+          </div>
+          <div class="pipeline-title">{p.title}</div>
+          <div class="pipeline-agent">{p.agent}</div>
+          <p class="pipeline-body">{p.body}</p>
         </a>
       ))}
     </div>
-    <div class="section-cta">
-      <a href="/pantheon/" class="btn-primary">Explorer le Panthéon</a>
+  </section>
+
+  <!-- ── 9 Sphères grid 3×3 ── -->
+  <section class="section-spheres container" id="spheres">
+    <div class="spheres-header">
+      <div>
+        <p class="ar-kicker">Les 9 sphères</p>
+        <h2 class="ar-display spheres-h2">Le panthéon, carte par carte</h2>
+        <p class="spheres-lede">
+          Chaque sphère préside à un office — diagnostiquer, concevoir, forger,
+          juger, garder, communiquer, financer, connecter, orchestrer.
+        </p>
+      </div>
+      <a href="/pantheon/" class="spheres-link">Tirer les cartes →</a>
+    </div>
+    <div class="spheres-tarot-grid">
+      {SPHERES.map(s => (
+        <TarotCard
+          number={s.number}
+          name={s.name}
+          role={s.role}
+          sphere={s.key}
+          img={s.img}
+          count={s.agents.length}
+          href={`/pantheon/${s.key}/`}
+        />
+      ))}
     </div>
   </section>
+
+  <!-- ── Bruce Band ── -->
+  <div class="bruce-band-outer">
+    <a href="/pantheon/souverains/" class="bruce-band">
+      <div class="bruce-band__bg" aria-hidden="true">
+        <img src="/illustrations/souverains-thumb.webp" alt="" class="bruce-band__img" />
+        <div class="bruce-band__scrim"></div>
+        <div class="bruce-band__frame"></div>
+      </div>
+      <div class="bruce-band__inner">
+        <div class="bruce-band__copy">
+          <p class="bruce-band__kicker">Arcane 25 · Souverains</p>
+          <h2 class="bruce-band__title">
+            Vous n'avez qu'un nom<br />
+            à retenir&nbsp;: Bruce.
+          </h2>
+          <p class="bruce-band__sub">
+            Bruce orchestre les 77 autres — diagnostique, décompose, délègue.
+            Une seule commande pour tout démarrer.
+          </p>
+        </div>
+        <span class="bruce-band__cta">Convoquer Bruce ▸</span>
+      </div>
+    </a>
+  </div>
+
 </Base>
 
 <style>
-/* Hero */
+/* ────────────────────────────
+   Hero
+──────────────────────────── */
 .hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr auto;
   gap: var(--ar-space-4xl);
   align-items: center;
   padding-top: var(--ar-space-5xl);
   padding-bottom: var(--ar-space-5xl);
 }
+
 .accent { color: var(--ar-magenta-ink); }
-.hero-text { max-width: 540px; }
+
+.hero-text { max-width: 520px; }
+
+.hero-h1 { font-size: clamp(46px, 5.6vw, 74px); }
+
+.hero-lede { max-width: 44ch; }
+
 .hero-actions {
   display: flex;
   gap: var(--ar-space-lg);
   margin-top: var(--ar-space-2xl);
   flex-wrap: wrap;
 }
+
 .btn-primary {
   font-family: var(--ar-font-ui);
   font-size: 14px;
@@ -94,6 +210,7 @@ const featured = SPHERES.filter(s =>
   transition: background var(--ar-motion-fast);
 }
 .btn-primary:hover { background: var(--ar-magenta-ink); }
+
 .btn-ghost {
   font-family: var(--ar-font-ui);
   font-size: 14px;
@@ -105,51 +222,358 @@ const featured = SPHERES.filter(s =>
   text-decoration: none;
   transition: border-color var(--ar-motion-fast), color var(--ar-motion-fast);
 }
-.btn-ghost:hover { border-color: var(--ar-ink); color: var(--ar-ink); }
+.btn-ghost:hover { border-color: var(--ar-magenta-ink); color: var(--ar-magenta-ink); }
 
-/* Éventail de cartes */
-.hero-cards {
+/* Éventail */
+.hero-fan {
   position: relative;
-  height: 420px;
+  width: 500px;
+  height: 480px;
+  flex-shrink: 0;
 }
-.hero-card {
-  position: absolute;
-  width: 160px;
-}
-.hero-card--0 { left: 40px;  top: 20px;  transform: rotate(-13deg); z-index: 1; }
-.hero-card--1 { left: 130px; top: 0;     transform: rotate(0deg);   z-index: 3; }
-.hero-card--2 { left: 220px; top: 20px;  transform: rotate(13deg);  z-index: 1; }
 
-/* Section sphères */
-.section-spheres { padding-top: var(--ar-space-5xl); }
-.section-title {
-  font-size: var(--ar-text-h2);
+.hero-fan__card { position: absolute; }
+
+.hero-fan__card--left {
+  width: 188px;
+  left: 2%;
+  top: 62px;
+  transform: rotate(-11deg);
+  transform-origin: bottom center;
+  z-index: 1;
+}
+
+.hero-fan__card--center {
+  width: 218px;
+  left: 50%;
+  top: 6px;
+  margin-left: -109px;
+  z-index: 2;
+}
+
+.hero-fan__card--right {
+  width: 188px;
+  right: 2%;
+  top: 62px;
+  transform: rotate(11deg);
+  transform-origin: bottom center;
+  z-index: 1;
+}
+
+/* ────────────────────────────
+   Quick Start
+──────────────────────────── */
+.section-qs {
+  padding: 44px 0;
+}
+
+.qs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-top: var(--ar-space-lg);
+}
+
+.qs-card {
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-line-strong);
+  border-radius: var(--ar-radius-lg);
+  padding: 18px 18px 6px;
+}
+
+.qs-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.qs-step {
+  font-family: var(--ar-font-numeral);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ar-magenta-ink);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.qs-title {
+  font-family: var(--ar-font-serif);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ar-ink);
+}
+
+.qs-code {
+  font-family: 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ar-aqua-ink);
+  background: var(--ar-surface-2);
+  border: 1px solid var(--ar-line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* ────────────────────────────
+   Pipeline
+──────────────────────────── */
+.section-pipeline {
+  padding: 44px 0;
+  scroll-margin-top: 80px;
+}
+
+.pipeline-h2 {
+  font-size: 34px;
+  margin-top: var(--ar-space-sm);
   margin-bottom: var(--ar-space-2xl);
 }
-.spheres-grid {
-  border-top: 1px solid var(--ar-line);
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.pipeline-card {
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-line-strong);
+  border-radius: var(--ar-radius-lg);
+  padding: 18px 16px;
+  text-decoration: none;
   display: flex;
   flex-direction: column;
+  transition: border-color var(--ar-motion-base), transform var(--ar-motion-base), box-shadow var(--ar-motion-base);
 }
-.sphere-row {
-  display: grid;
-  grid-template-columns: 40px 1fr 1fr 40px;
-  align-items: center;
-  gap: var(--ar-space-xl);
-  padding: var(--ar-space-lg) 0;
-  border-bottom: 1px solid var(--ar-line);
-  text-decoration: none;
-  transition: background var(--ar-motion-fast);
+.pipeline-card:hover {
+  border-color: var(--ar-magenta-ink);
+  transform: translateY(var(--ar-lift-agent));
+  box-shadow: var(--ar-shadow-raised);
 }
-.sphere-row:hover { background: var(--ar-surface-2); }
-.sphere-num { font-size: 20px; color: var(--ar-magenta-ink); }
-.sphere-name { font-size: 20px; }
-.sphere-role { color: var(--ar-ink-3); }
-.sphere-count { text-align: right; }
-.section-cta { margin-top: var(--ar-space-3xl); }
 
-@media (max-width: 768px) {
+.pipeline-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.pipeline-icon { color: var(--ar-aqua-ink); }
+
+.pipeline-n {
+  font-family: var(--ar-font-numeral);
+  font-size: 16px;
+  color: var(--ar-ink-3);
+  line-height: 1;
+}
+
+.pipeline-title {
+  font-family: var(--ar-font-display);
+  font-size: 20px;
+  color: var(--ar-ink);
+  line-height: 1;
+  margin-top: 12px;
+}
+
+.pipeline-agent {
+  font-family: var(--ar-font-serif);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ar-magenta-ink);
+  margin-top: 4px;
+}
+
+.pipeline-body {
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-body-sm);
+  color: var(--ar-ink-3);
+  line-height: 1.5;
+  margin: var(--ar-space-sm) 0 0;
+}
+
+/* ────────────────────────────
+   9 Sphères
+──────────────────────────── */
+.section-spheres {
+  padding: 48px 0 16px;
+  scroll-margin-top: 80px;
+}
+
+.spheres-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--ar-space-2xl);
+  gap: var(--ar-space-xl);
+}
+
+.spheres-h2 {
+  font-size: clamp(34px, 4vw, 48px);
+  margin-top: var(--ar-space-sm);
+  margin-bottom: 8px;
+}
+
+.spheres-lede {
+  font-family: var(--ar-font-serif);
+  font-size: 17px;
+  color: var(--ar-ink-2);
+  max-width: 54ch;
+  line-height: var(--ar-lh-body);
+  margin: 0;
+}
+
+.spheres-link {
+  font-family: var(--ar-font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ar-magenta-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--ar-motion-fast);
+  padding-bottom: 4px;
+}
+.spheres-link:hover { color: var(--ar-magenta); }
+
+.spheres-tarot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+/* ────────────────────────────
+   Bruce Band
+──────────────────────────── */
+.bruce-band-outer {
+  padding: 40px var(--ar-space-xl) 56px;
+}
+
+.bruce-band {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  max-width: 1180px;
+  margin: 0 auto;
+  background: var(--ar-ink);
+  border: 1px solid var(--ar-ink);
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.bruce-band__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bruce-band__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  opacity: 0.5;
+}
+
+.bruce-band__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 0, 20, 0.94) 30%,
+    rgba(10, 0, 20, 0.6) 100%
+  );
+}
+
+.bruce-band__frame {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(255, 0, 255, 0.24);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+.bruce-band__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: clamp(28px, 5vw, 48px);
+}
+
+.bruce-band__copy { flex: 1; min-width: 200px; }
+
+.bruce-band__kicker {
+  font-family: var(--ar-font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #F4B8EE;
+  margin: 0 0 8px;
+}
+
+.bruce-band__title {
+  font-family: var(--ar-font-display);
+  font-size: clamp(30px, 4vw, 44px);
+  color: #F4ECFF;
+  line-height: 1.1;
+  margin: 0 0 var(--ar-space-xl);
+}
+
+.bruce-band__sub {
+  font-family: var(--ar-font-serif);
+  font-style: italic;
+  font-size: 17px;
+  color: #D6C8EE;
+  max-width: 50ch;
+  line-height: var(--ar-lh-body);
+  margin: 0;
+}
+
+.bruce-band__cta {
+  font-family: ui-monospace, 'Menlo', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F4ECFF;
+  border: 1px solid var(--ar-magenta-ink);
+  border-radius: 3px;
+  padding: 12px 20px;
+  box-shadow: 0 0 18px rgba(255, 0, 255, 0.3);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: box-shadow var(--ar-motion-fast), background var(--ar-motion-fast);
+}
+.bruce-band:hover .bruce-band__cta {
+  background: rgba(255, 0, 255, 0.15);
+  box-shadow: 0 0 28px rgba(255, 0, 255, 0.5);
+}
+
+/* ────────────────────────────
+   Responsive
+──────────────────────────── */
+@media (max-width: 1100px) {
+  .pipeline-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
-  .hero-cards { display: none; }
+  .hero-fan { display: none; }
+  .qs-grid { grid-template-columns: 1fr; }
+  .pipeline-grid { grid-template-columns: repeat(2, 1fr); }
+  .spheres-tarot-grid { grid-template-columns: repeat(2, 1fr); }
+  .bruce-band__inner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 540px) {
+  .pipeline-grid { grid-template-columns: 1fr; }
+  .spheres-tarot-grid { grid-template-columns: 1fr; }
+  .spheres-header { flex-direction: column; align-items: flex-start; }
 }
 </style>

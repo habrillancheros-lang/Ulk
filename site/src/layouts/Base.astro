@@ -1,5 +1,6 @@
 ---
 import Navbar from '../components/Navbar.astro';
+import '../styles/global.css';
 
 interface Props {
   title: string;
@@ -17,7 +18,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,29 +26,84 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonicalURL} />
     <title>{title} — Ulk</title>
 
-    <!-- Tokens + styles globaux -->
-    <link rel="stylesheet" href="/styles/global.css" />
-
     <!-- Favicon (logo seal) -->
     <link rel="icon" type="image/png" href="/logo/ulk-seal.png" />
+    <!-- Anti-FOUC : applique le thème stocké avant le premier rendu -->
+    <script is:inline>
+      const t = localStorage.getItem('ulk-theme');
+      if (t) document.documentElement.dataset.theme = t;
+    </script>
   </head>
   <body>
+    <!-- Liseré de page (5px magenta) -->
+    <div class="page-lisere" aria-hidden="true"></div>
     <Navbar current={current} />
     <main>
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="container">
-        <span class="ar-label">Ulk v7 · MIT · CC0 engravings</span>
+      <div class="footer-inner container">
+        <div class="footer-left">
+          <span class="footer-brand">Ulk</span>
+          <span class="footer-tagline">Panthéon d'agents IA pour Claude Code.</span>
+        </div>
+        <div class="footer-right">
+          Gravures CC0 · Met Museum &amp; BnF — Icônes <span class="footer-streamline">Streamline Pixel</span> (CC BY 4.0)
+        </div>
       </div>
     </footer>
   </body>
 </html>
 
 <style is:global>
+.page-lisere {
+  height: 5px;
+  background: var(--ar-magenta-ink);
+  box-shadow: 0 0 14px rgba(255, 0, 255, 0.35);
+}
+
 .site-footer {
   border-top: 1px solid var(--ar-line);
-  padding: var(--ar-space-xl) 0;
+  background: var(--ar-surface);
   margin-top: var(--ar-space-5xl);
 }
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.footer-brand {
+  font-family: var(--ar-font-display);
+  font-size: 22px;
+  color: var(--ar-ink);
+}
+
+.footer-tagline {
+  font-family: var(--ar-font-serif);
+  font-size: 13px;
+  color: var(--ar-ink-3);
+  margin-left: 6px;
+}
+
+.footer-right {
+  font-family: var(--ar-font-ui);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ar-ink-3);
+  text-align: right;
+}
+
+.footer-streamline { color: var(--ar-aqua-ink); }
 </style>

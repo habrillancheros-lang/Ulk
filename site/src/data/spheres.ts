@@ -24,7 +24,7 @@ export const SPHERES: Sphere[] = [
     number: 'I',
     name: 'Les Souverains',
     role: 'Orchestration',
-    img: '/illustrations/souverains-duotone.webp',
+    img: '/illustrations/souverains-thumb.webp',
     agents: ['blackemperor', 'bruce', 'loki', 'lovecraft', 'thor'],
   },
   {
@@ -32,7 +32,7 @@ export const SPHERES: Sphere[] = [
     number: 'II',
     name: 'Les Oracles',
     role: 'Stratégie & conseil',
-    img: '/illustrations/oracles-duotone.webp',
+    img: '/illustrations/oracles-thumb.webp',
     agents: ['obiwan', 'tony', 'astride', 'agathe', 'frodo', 'benjamin'],
   },
   {
@@ -40,7 +40,7 @@ export const SPHERES: Sphere[] = [
     number: 'III',
     name: 'Les Forgerons',
     role: 'Build & création',
-    img: '/illustrations/forgerons-duotone.webp',
+    img: '/illustrations/forgerons-thumb.webp',
     agents: ['stark', 'brique', 'khadgar', 'visual-auditor', 'happy', 'isaac', 'andreide', 'georges', 'vinci'],
   },
   {
@@ -48,7 +48,7 @@ export const SPHERES: Sphere[] = [
     number: 'IV',
     name: 'Les Juges',
     role: 'Audit & sécurité',
-    img: '/illustrations/juges-duotone.webp',
+    img: '/illustrations/juges-thumb.webp',
     agents: ['sargeras', 'ed209', 'harper', 'harvey', 'alex', 'amiral', 'a11y-auditor', 'hardcode', 'feedback-loop', 'minitel', 'vision'],
   },
   {
@@ -56,7 +56,7 @@ export const SPHERES: Sphere[] = [
     number: 'V',
     name: 'Les Scribes',
     role: 'Documentation',
-    img: '/illustrations/scribes-duotone.webp',
+    img: '/illustrations/scribes-thumb.webp',
     agents: ['shuri', 'strange', 'agamotto', 'analyze-astro', 'analyze-next', 'analyze-nuxt', 'analyze-spip', 'analyze-swiftui'],
   },
   {
@@ -64,7 +64,7 @@ export const SPHERES: Sphere[] = [
     number: 'VI',
     name: 'Les Gardiens',
     role: 'Contexte & hygiène',
-    img: '/illustrations/gardiens-duotone.webp',
+    img: '/illustrations/gardiens-thumb.webp',
     agents: ['2b3', 'verify', 'robocop', 'task-runner', 'gandalf', 'godspeed', 'xavier', 'ci-guard', 'doc-reset', 'test-e2e', 'test-unit'],
   },
   {
@@ -72,7 +72,7 @@ export const SPHERES: Sphere[] = [
     number: 'VII',
     name: 'Les Messagers',
     role: 'Sync & déploiement',
-    img: '/illustrations/messagers-duotone.webp',
+    img: '/illustrations/messagers-thumb.webp',
     agents: ['bifrost', 'brigitte', 'jean-claude', 'routine', 'deploy-aws', 'deploy-cloudflare', 'deploy-docker', 'deploy-fly', 'deploy-netlify', 'deploy-vercel'],
   },
   {
@@ -80,7 +80,7 @@ export const SPHERES: Sphere[] = [
     number: 'VIII',
     name: 'Les Intendants',
     role: 'Infrastructure VPS',
-    img: '/illustrations/intendants-duotone.webp',
+    img: '/illustrations/intendants-thumb.webp',
     agents: [
       'orchestrateur-vps', 'audit-vps', 'securite-vps', 'reseau-vps', 'docker-vps',
       'deploiement-vps', 'cicd-vps', 'monitoring-vps', 'backups-vps', 'couts-ressources-vps',
@@ -93,7 +93,7 @@ export const SPHERES: Sphere[] = [
     number: 'IX',
     name: 'Les Économes',
     role: 'Coûts & trésor',
-    img: '/illustrations/economes-duotone.webp',
+    img: '/illustrations/economes-thumb.webp',
     agents: ['picsou'],
   },
 ];

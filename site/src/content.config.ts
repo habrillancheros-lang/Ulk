@@ -1,8 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import hyperfocale from '@izo/hyperfocale';
-
-const { baseSeriesSchema } = hyperfocale;
+import { baseSeriesSchema } from '@izo/hyperfocale';
 
 // agents — collection gérée par @izo/hyperfocale (Content Layer post-patch v0.6.0)
 // Générer le contenu : npm run gen (scripts/generate-content.mjs)
