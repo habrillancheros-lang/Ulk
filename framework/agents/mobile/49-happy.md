@@ -14,6 +14,7 @@ extends:
   - _shared/context-protocol.md
 sphere: forgerons
 epithet: "ciseleur de contrats d'API"
+loads_skills: avoid-ai-writing
 ---
 
 # Happy - Architecte API Exhaustif

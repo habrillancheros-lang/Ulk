@@ -24,6 +24,7 @@ refuses:
   - "bash:git merge --no-ff main*"
 sphere: souverains
 epithet: "marteau des nuits ouvrées"
+loads_skills: avoid-ai-writing
 ---
 
 # Thor — Autonomous Overnight Executor

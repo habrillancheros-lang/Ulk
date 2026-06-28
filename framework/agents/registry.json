@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-25",
+  "generated": "2026-06-28",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 78,
@@ -27,7 +27,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 20000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "docs/07-spec/spec.md",
@@ -67,7 +69,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 16000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [
         "linear",
         "notion",
@@ -111,7 +115,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -148,7 +154,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 15000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "MEMORY.md",
@@ -200,7 +208,8 @@
         "identify-assumptions",
         "prioritize-assumptions",
         "ab-test-analysis",
-        "cohort-analysis"
+        "cohort-analysis",
+        "avoid-ai-writing"
       ],
       "loads_mcps": [],
       "loads_files": [],
@@ -238,7 +247,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -274,7 +285,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 15000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "docs/07-spec/spec.md",
@@ -328,7 +341,8 @@
       "loads_skills": [
         "hallmark",
         "figma-use",
-        "figma-implement-design"
+        "figma-implement-design",
+        "avoid-ai-writing"
       ],
       "loads_mcps": [],
       "loads_files": [
@@ -368,7 +382,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 14000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "docs/design.md"
@@ -407,7 +423,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 12000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "docs/07-spec/spec.md",
@@ -448,7 +466,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 30000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "CLAUDE.md",
@@ -488,7 +508,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -534,7 +556,8 @@
         "ux-movement-design",
         "laws-of-ux-design",
         "creative-director",
-        "design-md"
+        "design-md",
+        "avoid-ai-writing"
       ],
       "loads_mcps": [],
       "loads_files": [
@@ -575,7 +598,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -613,7 +638,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -647,7 +674,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -683,7 +712,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 20000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "CLAUDE.md"
@@ -721,7 +752,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -758,7 +791,8 @@
       "cost": null,
       "context_budget": 20000,
       "loads_skills": [
-        "laws-of-ux-design"
+        "laws-of-ux-design",
+        "avoid-ai-writing"
       ],
       "loads_mcps": [],
       "loads_files": [],
@@ -831,7 +865,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 10000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "framework/agents/_shared/base-rules.md"
@@ -869,7 +905,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 9000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "framework/agents/_shared/auditor-base.md"
@@ -909,7 +947,8 @@
       "cost": null,
       "context_budget": 9000,
       "loads_skills": [
-        "ux-writing"
+        "ux-writing",
+        "avoid-ai-writing"
       ],
       "loads_mcps": [],
       "loads_files": [
@@ -950,7 +989,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -986,7 +1027,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 20000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "docs/spec.md",
@@ -1026,7 +1069,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -1062,7 +1107,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 8000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "docs/todo.md",
@@ -1202,7 +1249,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -1317,7 +1366,9 @@
       "stack": null,
       "cost": null,
       "context_budget": 6000,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [
         "framework/agents/_shared/verify-protocol.md"
@@ -1390,7 +1441,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -1427,7 +1480,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -1464,7 +1519,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -1540,7 +1597,8 @@
       "loads_skills": [
         "resend-cli",
         "react-email",
-        "email-best-practices"
+        "email-best-practices",
+        "avoid-ai-writing"
       ],
       "loads_mcps": [],
       "loads_files": [],
@@ -1579,7 +1637,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -1801,7 +1861,9 @@
       "stack": null,
       "cost": null,
       "context_budget": null,
-      "loads_skills": [],
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
       "loads_mcps": [],
       "loads_files": [],
       "mcp_cap_strategy": null,
@@ -2300,7 +2362,8 @@
         "ux-movement-design",
         "laws-of-ux-design",
         "creative-director",
-        "design-md"
+        "design-md",
+        "avoid-ai-writing"
       ],
       "loads_mcps": [],
       "loads_files": [

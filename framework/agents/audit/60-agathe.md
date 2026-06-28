@@ -31,7 +31,7 @@ permissions_scope:
   - "docs/reports/agathe-*.md"
 context_budget: 10000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: hallmark, hue, figma-implement-design, figma-use, logo-generator, ux-movement-design, laws-of-ux-design, creative-director, design-md
+loads_skills: hallmark, hue, figma-implement-design, figma-use, logo-generator, ux-movement-design, laws-of-ux-design, creative-director, design-md, avoid-ai-writing
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 sphere: juges

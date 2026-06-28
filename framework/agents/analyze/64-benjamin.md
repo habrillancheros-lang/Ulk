@@ -14,6 +14,7 @@ extends:
   - _shared/stack-detection.md
 sphere: oracles
 epithet: "avocat du doute fécond"
+loads_skills: avoid-ai-writing
 ---
 
 # Benjamin — Devil's Advocate & DD Lens

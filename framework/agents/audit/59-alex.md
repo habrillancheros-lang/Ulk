@@ -16,6 +16,7 @@ extends:
   - _shared/obsidian-doc-protocol.md
 sphere: juges
 epithet: "diapason des plateformes musicales"
+loads_skills: avoid-ai-writing
 ---
 
 # Alex — Conseiller-Auditeur Musitech

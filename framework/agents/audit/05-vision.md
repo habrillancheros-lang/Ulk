@@ -29,6 +29,7 @@ permissions_scope:
   - "docs/reports/**"
 sphere: juges
 epithet: "lapidaire du code superflu"
+loads_skills: avoid-ai-writing
 ---
 
 # Agent Vision — Audit & Simplification

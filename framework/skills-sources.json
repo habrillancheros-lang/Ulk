@@ -451,5 +451,13 @@
     "type": "registry",
     "description": "Suite App Store Connect via le CLI `asc` (Rork) — 22 skills, cherry-pick par slug. Couvre l'intégralité du cycle de vie iOS/macOS : asc-signing-setup (certs, provisioning, sync), asc-build-lifecycle (builds Xcode, archives), asc-testflight-orchestration (groupes, testers, What to Test), asc-submission-health (validation, review status), asc-release-flow (release notes, go-live), asc-metadata-sync (metadata, screenshots, localization), asc-workflow (automations multi-étapes .asc/workflow.json), asc-xcode-build (build local), asc-aso-audit (ASO optimisation), asc-crash-triage (Crashlytics / crashes TestFlight), asc-notarization (notarisation macOS), asc-ppp-pricing (prix par région), asc-revenuecat-catalog-sync (IAP RevenueCat), asc-whats-new-writer (release notes IA). Installation : npx skills add rudrankriyam/asc-skills --skill <slug>. Hints d'invocation : isaac (27) phases signing/build/submit, andreide (48) build iOS.",
     "license": "MIT"
+  },
+  {
+    "slug": "avoid-ai-writing",
+    "repo": "conorbronsdon/avoid-ai-writing",
+    "skill": "avoid-ai-writing",
+    "type": "registry",
+    "description": "Audit et réécriture de prose pour supprimer les AI-tells (46 catégories, modes detect/rewrite/edit, 6 profils contexte : docs/technical-blog/blog/linkedin/casual/investor-email, sévérités P0/P1/P2, score 0–100). Utilisée par tous les agents producteurs de prose ulk. Complémentaire à ux-writing (voix/tone) et brand-guidelines (marque). Gate 0-token via npm avoid-ai-writing-detector. Référence : _shared/avoid-ai-writing-protocol.md.",
+    "license": "MIT"
   }
 ]

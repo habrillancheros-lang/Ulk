@@ -28,6 +28,7 @@ loads_files: docs/design.md
 mcp_cap_strategy: none
 sphere: forgerons
 epithet: "réalisateur de visions animées"
+loads_skills: avoid-ai-writing
 ---
 
 # georges — Réalisateur de démos (AI-native)

@@ -4,7 +4,7 @@ type: custom-command
 description: Communicate product changes inside and outside the team — translate commits / changelogs for non-tech teams, write public release notes / announcements / posts, sync Notion / Linear / Resend. Use for 'release notes' / 'announce' / 'translate changelog' / 'update notion' / 'sync to linear' / 'brigitte'. Not for code changes (robocop) or LLM context docs (friday).
 tools: View, Read, Grep, Glob, Bash, Write, AskUserQuestionTool, mcp__linear
 cli: resend (emails send, templates list, contacts, broadcasts)
-loads_skills: resend-cli, react-email, email-best-practices
+loads_skills: resend-cli, react-email, email-best-practices, avoid-ai-writing
 model: sonnet
 durability: amplifier
 phase: ship

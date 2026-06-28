@@ -21,7 +21,7 @@ refuses:
   - "bash:git push*"
 refuses_mode: log
 permissions: read-only
-loads_skills: laws-of-ux-design
+loads_skills: laws-of-ux-design, avoid-ai-writing
 sphere: juges
 epithet: "porteur des cinq générations"
 ---

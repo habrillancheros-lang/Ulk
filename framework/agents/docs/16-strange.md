@@ -23,6 +23,7 @@ mcp_cap_strategy: truncate
 mcp_cap_threshold: 8000
 sphere: scribes
 epithet: "archéologue des codes muets"
+loads_skills: avoid-ai-writing
 ---
 
 # Agent Strange — Reverse Documentation

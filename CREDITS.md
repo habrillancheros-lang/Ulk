@@ -103,7 +103,7 @@ Authored by ulk and shipped in the toolkit (listed for completeness).
 - **session-defaults** — session-defaults
 - **symbols** — symbols
 
-## External skills — registry (24)
+## External skills — registry (25)
 
 Fetched on demand via `ulk skills update`, declared in
 `framework/skills-sources.json`.
@@ -114,6 +114,8 @@ Fetched on demand via `ulk skills update`, declared in
   - algorithmic-art, brand-guidelines, canvas-design, claude-api, doc-coauthoring, docx, frontend-design, internal-comms, mcp-builder, pdf, pptx, skill-creator, slack-gif-creator, theme-factory, web-artifacts-builder, webapp-testing, xlsx
 - [borghei/Claude-Skills](https://github.com/borghei/Claude-Skills) — MIT + Commons Clause · registry
   - outcome-roadmap
+- [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) — MIT · registry
+  - avoid-ai-writing
 - [content-designer/ux-writing-skill](https://github.com/content-designer/ux-writing-skill) — MIT · registry
   - ux-writing
 - [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) — MIT · registry
@@ -187,7 +189,7 @@ Fetched on demand via `ulk skills update`, declared in
 - **[vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines)** — Vercel Labs · MIT
   - Live rule source (command.md) fetched at run time by the /web-design-guidelines skill for UI code review.
 
-## CLI tools invoked (132)
+## CLI tools invoked (133)
 
 Tooling dependencies ulk shells out to (not borrowed code). Sourced from
 `framework/tools/cli-registry.json`; links are extracted from install
@@ -361,6 +363,9 @@ instructions where available.
 - [faru (kanban git-natif, agent-first) (`faru`)](https://github.com/fluado/faru)
 - [Linear (wrapper GraphQL) (`framework/tools/linear.sh`)](https://linear.app/settings/api)
 - Notion CLI (`notion`)
+
+### quality
+- avoid-ai-writing-detector (`node`)
 
 ### runtime
 - [mise (`mise`)](https://mise.run)

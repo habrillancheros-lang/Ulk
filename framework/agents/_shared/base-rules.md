@@ -183,6 +183,29 @@ Tous les agents et skills doivent appliquer ces 4 règles :
 >
 > **Forme canonique** : un agent qui déclare `caveman: true` **doit** aussi lister `extends: _shared/caveman-protocol.md`. Exception : `caveman: false` avec commentaire justificatif (ex: `65-verify` requiert un rapport structuré complet).
 
+### Prose Quality — Anti-Tells IA
+
+> Référence complète : `_shared/avoid-ai-writing-protocol.md` · Skill : `avoid-ai-writing` (conorbronsdon, MIT).
+
+Tout agent producteur de prose (rapports, specs, release notes, microcopy) doit éviter les patterns suivants. Les violations P0 tuent la crédibilité du livrable — elles signalent immédiatement une sortie LLM brute.
+
+**Tells P0 (bannir sans exception) :**
+- Sycophantie d'entrée : "Excellente question !", "Certainement !", "Je serais ravi de…", "Absolument !"
+- Opening pompeux : "In today's rapidly evolving landscape", "Dans un monde en constante évolution…"
+- Mystification : "Delve into", "Embark on", "Leverage synergies", "Foster innovation"
+- Inflation de signification : "It's not just X, it's Y — and beyond", "Not merely X but also Y, Z"
+- Conclusions creuses : "In conclusion, X matters", "As we move forward", "The future of X is bright"
+- Acknowledgment loop : "Great point!", "That's a fascinating perspective", "I understand your concern"
+
+**Tells P1 (flaggés en cluster ≥2 dans un même paragraphe) :**
+- Em-dash abusif (`—`) comme substitut de ponctuation normale
+- `Robust`, `Comprehensive`, `Innovative`, `Cutting-edge` sans preuve concrète
+- Transitions scolaires : "Furthermore, Moreover, Additionally, However,"
+- Questions rhétoriques : "But what does this mean for X?"
+- Formules d'atténuation : "It's worth noting that…", "It should be mentioned that…"
+
+**Intégration automatique :** les agents déclarant `loads_skills: …, avoid-ai-writing` peuvent invoquer `/avoid-ai-writing detect` avant de retourner leur output final. Profil conseillé : `technical-blog` pour rapports/audits, `docs` pour documentation structurée. Référence : `_shared/avoid-ai-writing-protocol.md`.
+
 ### Délégation micro-tâches — LLM local (apfel / ollama)
 
 > Détails complets : `_shared/local-llm-protocol.md`. Optionnel — fallback Claude si absent.

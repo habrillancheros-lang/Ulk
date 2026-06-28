@@ -23,6 +23,7 @@ mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 sphere: souverains
 epithet: "empereur aux cinq masques"
+loads_skills: avoid-ai-writing
 ---
 
 # Black Emperor - Orchestrateur Unifié

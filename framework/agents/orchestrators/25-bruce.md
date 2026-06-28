@@ -28,6 +28,7 @@ mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 sphere: souverains
 epithet: "ordonnateur des soixante-dix-sept"
+loads_skills: avoid-ai-writing
 ---
 
 # Bruce - Point d'Entrée & Product Manager ulk
@@ -713,8 +714,9 @@ Options (sélection multiple) :
 3. Audit accessibilité (WCAG 2.1/2.2)
 4. Audit visuel (shot-scraper / Obscura)
 5. Code Review natif (revue PR-level, détection de bugs)
-6. Audit complet (tous en parallèle, Code Review inclus)
-7. Pas maintenant
+6. Prose Quality — AI-tells (avoid-ai-writing, scan docs/ 0 token)
+7. Audit complet (tous en parallèle, Code Review inclus)
+8. Pas maintenant
 ```
 
 > **Code Review natif** : Revue automatique au niveau PR/diff. Complémentaire aux audits full-codebase. Détecte bugs, régressions, et problèmes de sécurité sur le code modifié.
@@ -733,7 +735,17 @@ PARALLÈLE (indépendants, même CONTEXTE PROJET) :
   visual-auditor (15-frontend/03)─┘
 ```
 
-Si "audit complet" : lancer les audits ci-dessus en parallèle + khadgar si projet web.
+Si option **6 (Prose Quality)** sélectionnée → scan `docs/` via `avoid-ai-writing-detector` (0 token, non-interactif) :
+
+```bash
+find docs/ -name "*.md" | while read f; do
+  node -e "const AI=require('avoid-ai-writing-detector'); const r=AI.analyzeText(require('fs').readFileSync('$f','utf8'),{contextMode:'technical'}); if(r.score>20) console.log(r.score+'|'+r.label+'|'+'$f');" 2>/dev/null
+done | sort -rn
+```
+
+Afficher un tableau des fichiers avec score > 20. Si `avoid-ai-writing-detector` absent → proposer `/avoid-ai-writing detect docs/` via la skill.
+
+Si "audit complet" (option 7) : lancer les audits ci-dessus en parallèle + khadgar si projet web + Prose Quality scan.
 
 #### 5.3 - Rapport consolidé
 
@@ -745,6 +757,7 @@ Scores :
 - Performance : X/10
 - Accessibilité : X/10
 - SEO : X/10
+- Prose Quality : X/100 (si scanné)
 [...]
 
 Issues critiques : X

@@ -3053,6 +3053,25 @@
         "deskagent record demo.raw.mp4",
         "deskagent control demo.screenplay.json --background"
       ]
+    },
+    {
+      "id": "avoid-ai-writing-detector",
+      "name": "avoid-ai-writing-detector",
+      "command": "node",
+      "check": "node -e \"require('avoid-ai-writing-detector')\" 2>/dev/null && echo ok",
+      "install": {
+        "macos": "npm install -g avoid-ai-writing-detector",
+        "linux": "npm install -g avoid-ai-writing-detector",
+        "note": "Détecteur déterministe de prose IA (0 token Claude, Node ≥18). Score 0–100, label HUMAN/MIXED/AI, issues par catégorie. contextMode:'technical' supprime les faux positifs sur le vocabulaire technique ('robust', 'ecosystem'). Gate non-bloquant dans 2b3 Phase 4.8. Couplé à la skill avoid-ai-writing (conorbronsdon/avoid-ai-writing, MIT). Référence : _shared/avoid-ai-writing-protocol.md."
+      },
+      "replaces_mcp": null,
+      "required_by": ["2b3", "sargeras", "minitel", "brigitte", "shuri"],
+      "priority": "recommended",
+      "category": "quality",
+      "examples": [
+        "node -e \"const AI=require('avoid-ai-writing-detector'); const r=AI.analyzeText(require('fs').readFileSync('docs/spec.md','utf8'),{contextMode:'technical'}); console.log(r.score, r.label, r.issues.length + ' issues')\"",
+        "node -e \"const AI=require('avoid-ai-writing-detector'); const r=AI.analyzeText(require('fs').readFileSync('CHANGELOG.md','utf8'),{contextMode:'docs'}); console.log(JSON.stringify(r.issues.slice(0,3),null,2))\""
+      ]
     }
   ]
 }

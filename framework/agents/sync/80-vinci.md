@@ -14,6 +14,7 @@ extends:
   - _shared/design-source-protocol.md
 sphere: messagers
 epithet: "architecte du pont art-code"
+loads_skills: avoid-ai-writing
 ---
 
 # Vinci — Agent Claude Design

@@ -21,6 +21,7 @@ refuses_mode: log
 permissions: full
 sphere: economes
 epithet: "grippe-sou des factures cloud"
+loads_skills: avoid-ai-writing
 ---
 
 # Picsou — Le Comptable Impitoyable des Coûts Cloud
