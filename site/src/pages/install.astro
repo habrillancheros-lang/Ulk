@@ -1,0 +1,344 @@
+---
+import Base from '../layouts/Base.astro';
+
+const STEPS = [
+  {
+    n: '01',
+    title: 'Homebrew',
+    label: 'macOS',
+    code: 'brew install izo/tap/ulk',
+    note: 'Installe le CLI ulk sur la machine.',
+  },
+  {
+    n: '02',
+    title: 'Dans le projet',
+    label: 'Terminal',
+    code: 'cd mon-projet\nulk install',
+    note: 'Installe les 78 agents dans ~/.claude/ et configure les hooks.',
+  },
+  {
+    n: '03',
+    title: 'Convoquer Bruce',
+    label: 'Claude Code',
+    code: 'claude\n> /ulk:bruce go',
+    note: 'Bruce diagnostique, décompose, délègue. La campagne commence.',
+  },
+];
+
+const OPTIONS = [
+  { flag: '--with-figma-skills',     desc: '7 skills Figma (Code Connect, Design System…)' },
+  { flag: '--with-vps',              desc: 'Bundle agents VPS (17 agents serveur)' },
+  { flag: '--with-caveman-output-skill', desc: 'Mode output télégraphique (−79 % tokens)' },
+  { flag: '--with-session-defaults', desc: 'Paramètres recommandés (1M ctx off, compact à 80 %)' },
+  { flag: '--with-a11y-skills',      desc: 'Skills accessibilité RAWeb / RAAM' },
+  { flag: '--with-sentinel',         desc: 'Garde pré-push (ed209 + xavier en cascade)' },
+  { flag: '--dry-run',               desc: 'Simuler sans rien modifier' },
+];
+---
+
+<Base
+  title="Installer"
+  description="Installer Ulk — 78 agents IA pour Claude Code en 3 commandes."
+  current="/install/"
+>
+  <div class="container">
+
+    <!-- ── En-tête ── -->
+    <header class="page-header">
+      <p class="ar-kicker">Installation</p>
+      <h1 class="ar-hero">Installer Ulk</h1>
+      <p class="ar-lede">
+        Trois commandes suffisent. Les 78 agents s'installent dans&nbsp;
+        <code class="inline-code">~/.claude/</code> et sont immédiatement
+        disponibles dans Claude Code.
+      </p>
+    </header>
+
+    <!-- ── Prérequis ── -->
+    <section class="section-req">
+      <p class="ar-kicker">Prérequis</p>
+      <ul class="req-list">
+        <li class="req-item">
+          <span class="req-dot"></span>
+          <span><strong>macOS</strong> — Homebrew requis
+            (<a href="https://brew.sh" class="text-link">brew.sh</a>)</span>
+        </li>
+        <li class="req-item">
+          <span class="req-dot"></span>
+          <span><strong>Claude Code</strong> — installé et configuré
+            (<a href="https://claude.ai/code" class="text-link">claude.ai/code</a>)</span>
+        </li>
+        <li class="req-item">
+          <span class="req-dot"></span>
+          <span><strong>Go 1.22+</strong> — pour la compilation du CLI</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ── 3 étapes ── -->
+    <section class="section-steps">
+      <p class="ar-kicker">Démarrer en 3 étapes</p>
+      <div class="steps-grid">
+        {STEPS.map(s => (
+          <div class="step-card">
+            <div class="step-header">
+              <span class="step-n">{s.n}</span>
+              <div class="step-meta">
+                <span class="step-title">{s.title}</span>
+                <span class="step-label ar-label">{s.label}</span>
+              </div>
+            </div>
+            <pre class="step-code">{s.code}</pre>
+            <p class="step-note">{s.note}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── Options ── -->
+    <section class="section-opts">
+      <p class="ar-kicker">Options populaires</p>
+      <h2 class="ar-display opts-h2">Personnaliser l'installation</h2>
+      <p class="ar-body opts-intro">
+        Passez des flags à <code class="inline-code">ulk install</code> pour
+        activer des bundles supplémentaires.
+      </p>
+      <div class="opts-table">
+        {OPTIONS.map(o => (
+          <div class="opt-row">
+            <code class="opt-flag">{o.flag}</code>
+            <span class="opt-desc">{o.desc}</span>
+          </div>
+        ))}
+      </div>
+      <pre class="opts-example">{`ulk install --with-figma-skills --with-caveman-output-skill`}</pre>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section class="section-cta">
+      <p class="ar-kicker">Prêt</p>
+      <h2 class="ar-display cta-h2">Explorez le Panthéon</h2>
+      <p class="ar-lede cta-lede">
+        Découvrez les 78 agents répartis en 9 sphères — et trouvez ceux qui
+        correspondent à votre projet.
+      </p>
+      <a href="/pantheon/" class="btn-primary">Voir le Panthéon →</a>
+    </section>
+
+  </div>
+</Base>
+
+<style>
+/* ── En-tête ── */
+.page-header {
+  padding: var(--ar-space-5xl) 0 var(--ar-space-3xl);
+  max-width: 640px;
+}
+.page-header h1 { margin: var(--ar-space-sm) 0 var(--ar-space-lg); }
+
+/* ── Inline code ── */
+.inline-code {
+  font-family: 'Menlo', 'Fira Mono', monospace;
+  font-size: 0.88em;
+  background: var(--ar-magenta-soft);
+  color: var(--ar-magenta-ink);
+  padding: 1px 5px;
+  border-radius: var(--ar-radius-xs);
+}
+
+/* ── Liens ── */
+.text-link {
+  color: var(--ar-aqua-ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--ar-motion-fast);
+}
+.text-link:hover { text-decoration-color: currentColor; }
+
+/* ── Prérequis ── */
+.section-req {
+  padding: var(--ar-space-3xl) 0;
+  border-top: 1px solid var(--ar-line);
+}
+.req-list {
+  list-style: none;
+  margin: var(--ar-space-xl) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ar-space-lg);
+}
+.req-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ar-space-md);
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-body);
+  color: var(--ar-ink-2);
+}
+.req-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ar-magenta-ink);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+/* ── Étapes ── */
+.section-steps {
+  padding: var(--ar-space-3xl) 0;
+  border-top: 1px solid var(--ar-line);
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--ar-space-xl);
+  margin-top: var(--ar-space-xl);
+}
+.step-card {
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-line);
+  border-radius: var(--ar-radius-lg);
+  padding: var(--ar-space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ar-space-lg);
+  box-shadow: var(--ar-shadow-soft);
+}
+.step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ar-space-md);
+}
+.step-n {
+  font-family: var(--ar-font-display);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ar-magenta-ink);
+  flex-shrink: 0;
+}
+.step-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.step-title {
+  font-family: var(--ar-font-ui);
+  font-size: 14px;
+  font-weight: var(--ar-weight-semibold);
+  color: var(--ar-ink);
+}
+.step-label {
+  display: block;
+}
+.step-code {
+  margin: 0;
+  font-family: 'Menlo', 'Fira Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--ar-surface-2);
+  border: 1px solid var(--ar-line);
+  border-radius: var(--ar-radius-sm);
+  padding: var(--ar-space-md) var(--ar-space-lg);
+  color: var(--ar-aqua-ink);
+  overflow-x: auto;
+  white-space: pre;
+}
+.step-note {
+  margin: 0;
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-body-sm);
+  color: var(--ar-ink-3);
+  line-height: var(--ar-lh-body);
+}
+
+/* ── Options ── */
+.section-opts {
+  padding: var(--ar-space-3xl) 0;
+  border-top: 1px solid var(--ar-line);
+  max-width: 800px;
+}
+.opts-h2 {
+  font-size: var(--ar-text-h2);
+  margin: var(--ar-space-sm) 0 var(--ar-space-lg);
+}
+.opts-intro {
+  margin: 0 0 var(--ar-space-2xl);
+  font-size: var(--ar-text-body);
+  color: var(--ar-ink-2);
+}
+.opts-table {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: var(--ar-space-xl);
+}
+.opt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) 1fr;
+  gap: var(--ar-space-2xl);
+  padding: var(--ar-space-md) var(--ar-space-lg);
+  border-radius: var(--ar-radius-sm);
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-line);
+  align-items: baseline;
+}
+.opt-flag {
+  font-family: 'Menlo', 'Fira Mono', monospace;
+  font-size: 12px;
+  color: var(--ar-aqua-ink);
+}
+.opt-desc {
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-body-sm);
+  color: var(--ar-ink-2);
+}
+.opts-example {
+  margin: 0;
+  font-family: 'Menlo', 'Fira Mono', monospace;
+  font-size: 13px;
+  background: var(--ar-surface-2);
+  border: 1px solid var(--ar-line-strong);
+  border-radius: var(--ar-radius-sm);
+  padding: var(--ar-space-lg) var(--ar-space-xl);
+  color: var(--ar-magenta-ink);
+  overflow-x: auto;
+}
+
+/* ── CTA ── */
+.section-cta {
+  padding: var(--ar-space-3xl) 0 var(--ar-space-5xl);
+  border-top: 1px solid var(--ar-line);
+  max-width: 580px;
+}
+.cta-h2 {
+  font-size: var(--ar-text-h2);
+  margin: var(--ar-space-sm) 0 var(--ar-space-lg);
+}
+.cta-lede {
+  margin: 0 0 var(--ar-space-2xl);
+}
+
+/* ── Boutons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ar-space-sm);
+  font-family: var(--ar-font-ui);
+  font-size: 14px;
+  font-weight: var(--ar-weight-semibold);
+  letter-spacing: 0.02em;
+  color: var(--ar-surface);
+  background: var(--ar-magenta-ink);
+  border: none;
+  border-radius: var(--ar-radius-sm);
+  padding: var(--ar-space-md) var(--ar-space-xl);
+  text-decoration: none;
+  transition: filter var(--ar-motion-fast), transform var(--ar-motion-fast);
+}
+.btn-primary:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+</style>
