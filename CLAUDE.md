@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ulk** is an AI-assisted development toolkit — a monorepo of 78 agents for Claude Code (47 core actifs + 30 bundles opt-in).
+**ulk** is an AI-assisted development toolkit — a monorepo of 77 agents for Claude Code (actifs) + 21 archivés dans `framework/agents/_archived/`.
 
 - **framework/agents/** — Agent definitions (custom commands)
 - **framework/packages/core** — Shared TypeScript library (parser, types, GitHub client)
@@ -13,6 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **framework/cheatheet/** — Doc generator (Node.js, no dependencies)
 - **install.sh** — Wrapper 21 lignes → `ulk install` (Go CLI, `framework/cli/`)
 - **framework/cli/** — CLI Go : installateur, modules typés, bundles CLI, `ulk install-deps`, `ulk check --impact`, `ulk dashboard` (TUI Bubble Tea + export HTML)
+- **site/** — Site vitrine Arcana (Astro 7, statique, `https://ulk.regrets.app`)
 
 ## Essential Commands
 
@@ -29,6 +30,28 @@ ulk export --target codex|gemini|mistral|all     # Export context for multi-LLM 
 ```
 
 Options et community skills : @.claude/rules/install-reference.md
+
+## Site Vitrine (site/)
+
+Astro 7 statique — design system Arcana, 9 sphères, 77 fiches agents.
+
+```bash
+cd site
+npm run dev       # Dev server http://localhost:4321
+npm run build     # Build statique → site/dist/
+npm run preview   # Preview du build
+npm run gen       # Génère src/content/agents/** depuis framework/agents/registry.json (idempotent)
+```
+
+**Architecture site :**
+- `src/data/spheres.ts` — **source de vérité** du mapping agents→sphères (9 sphères : souverains, oracles, forgerons, juges, scribes, gardiens, messagers, intendants, economes). Différent des catégories du registry — adaptation intentionnelle.
+- `src/content/agents/<sphère>/<slug>/index.md` — contenu généré par `npm run gen`, ne pas éditer manuellement.
+- `@registry` — alias Vite → `framework/agents/registry.json` (source de données)
+- `@izo/hyperfocale` — intégration Astro custom (routing `/agents/[sphere]/[agent]/`, pagination)
+- `src/components/` — `AgentCard`, `TarotCard`, `Badge`, `Icon`, `Navbar`
+- `src/styles/global.css` — tokens design system Arcana
+
+**Règle** : toute modification du roster d'agents → régénérer `registry.json` (`node framework/cheatheet/generate-registry.cjs`) **puis** `npm run gen` dans `site/`.
 
 ## Build, Test & Lint
 
