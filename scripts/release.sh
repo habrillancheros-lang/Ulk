@@ -2,21 +2,33 @@
 # ulk release — local equivalent of the release.yml GitHub Actions workflow
 #
 # Usage:
-#   scripts/release.sh <version>          # full release (tag + goreleaser)
-#   scripts/release.sh <version> --dry    # snapshot build, no publish, no tag
+#   scripts/release.sh <version>           # full release (tag + goreleaser)
+#   scripts/release.sh <version> --dry     # snapshot build, no publish, no tag
+#   scripts/release.sh <version> --yes     # non-interactive (skip confirmation)
+#   scripts/release.sh <version> --yes --dry
 #
 # Prerequisites:
 #   GITHUB_TOKEN       — GitHub personal access token (write:packages + contents:write)
+#                        Fallback: $(gh auth token) si gh CLI configuré
 #   HOMEBREW_TAP_TOKEN — GitHub token for izo/homebrew-tap (contents:write)
 #
 # Examples:
-#   scripts/release.sh v6.1.0
-#   scripts/release.sh v6.1.0 --dry
+#   scripts/release.sh v7.1.0
+#   scripts/release.sh v7.1.0 --yes        # invocable depuis Claude Code / CI
+#   scripts/release.sh v7.1.0 --dry
 
 set -euo pipefail
 
 VERSION="${1:-}"
-DRY="${2:-}"
+DRY=""
+YES=""
+
+for arg in "${@:2}"; do
+  case "$arg" in
+    --dry) DRY=1 ;;
+    --yes|-y) YES=1 ;;
+  esac
+done
 
 # ── Validation ────────────────────────────────────────────────────────────────
 
@@ -43,7 +55,7 @@ fi
 
 # ── Dry run branch ────────────────────────────────────────────────────────────
 
-if [ "$DRY" = "--dry" ]; then
+if [ -n "$DRY" ]; then
   echo "→ Dry run: snapshot build (no tag, no publish)"
   cd "$CLI_DIR"
   goreleaser build --snapshot --clean
@@ -81,11 +93,19 @@ if [ "$PKG_VERSION" != "$SEMVER" ] || [ "$README_VERSION" != "$SEMVER" ]; then
   exit 1
 fi
 
+# GITHUB_TOKEN : fallback automatique via gh CLI si configuré
+if [ -z "${GITHUB_TOKEN:-}" ]; then
+  if command -v gh >/dev/null 2>&1; then
+    GITHUB_TOKEN="$(gh auth token 2>/dev/null)" || true
+  fi
+fi
 if [ -z "${GITHUB_TOKEN:-}" ]; then
   echo "Error: GITHUB_TOKEN is not set" >&2
   echo "  export GITHUB_TOKEN=<your-token>  # needs: contents:write" >&2
+  echo "  ou: gh auth login  (gh CLI)" >&2
   exit 1
 fi
+export GITHUB_TOKEN
 
 if [ -z "${HOMEBREW_TAP_TOKEN:-}" ]; then
   echo "Error: HOMEBREW_TAP_TOKEN is not set" >&2
@@ -94,8 +114,13 @@ if [ -z "${HOMEBREW_TAP_TOKEN:-}" ]; then
 fi
 
 if git tag | grep -qx "$VERSION"; then
-  echo "Error: tag $VERSION already exists" >&2
-  exit 1
+  TAG_COMMIT="$(git rev-list -n 1 "$VERSION")"
+  HEAD_COMMIT="$(git rev-parse HEAD)"
+  if [ "$TAG_COMMIT" != "$HEAD_COMMIT" ]; then
+    echo "Error: tag $VERSION already exists but points to $TAG_COMMIT (HEAD is $HEAD_COMMIT)" >&2
+    exit 1
+  fi
+  echo "→ Tag $VERSION already on HEAD — skip tag creation"
 fi
 
 # ── Confirm ───────────────────────────────────────────────────────────────────
@@ -115,10 +140,12 @@ echo "│  · Publish GitHub Release                       │"
 echo "│  · Update izo/homebrew-tap formula              │"
 echo "└─────────────────────────────────────────────────┘"
 echo ""
-read -r -p "Proceed? [y/N] " CONFIRM
-if [[ ! "$CONFIRM" =~ ^[Yy]$ ]]; then
-  echo "Aborted."
-  exit 0
+if [ -z "$YES" ]; then
+  read -r -p "Proceed? [y/N] " CONFIRM
+  if [[ ! "$CONFIRM" =~ ^[Yy]$ ]]; then
+    echo "Aborted."
+    exit 0
+  fi
 fi
 
 # ── Tests ─────────────────────────────────────────────────────────────────────
@@ -133,10 +160,12 @@ echo "✓ Tests passed"
 
 cd "$REPO_ROOT"
 echo ""
-echo "→ Tagging $VERSION..."
-git tag "$VERSION"
-git push origin "$VERSION"
-echo "✓ Tag pushed"
+if ! git tag | grep -qx "$VERSION"; then
+  echo "→ Tagging $VERSION..."
+  git tag "$VERSION"
+  git push origin "$VERSION"
+  echo "✓ Tag pushed"
+fi
 
 # ── GoReleaser ────────────────────────────────────────────────────────────────
 
