@@ -134,6 +134,10 @@ Agents : `ed209` · `sargeras` · `2b3` · `ci-guard` · `lovecraft-memory-captu
 
 Audit : `gandalf` (34) · skill `/context-audit` (score 0-100). Référence : `_shared/context-hygiene-protocol.md`.
 
+## Pacing (rythme énergétique)
+
+Pendant **humain** de l'hygiène de contexte : répartir l'effort dans le temps pour éviter l'épuisement de l'**utilisateur** (origine douleur/fatigue chronique, adopté par la communauté autiste). 5 règles : incréments digestes · points d'arrêt reprenables · anti boom-bust · prévisibilité · rythme fixé par l'humain (signal `pacing: low|normal|deep`). Hérité par tous les agents (`base-rules.md`), gardé par `gandalf` (34) Phase 1.8. Référence : `_shared/pacing-protocol.md`.
+
 ## Concision — Anti-patterns
 
 | Anti-pattern | Impact | Remplacement |

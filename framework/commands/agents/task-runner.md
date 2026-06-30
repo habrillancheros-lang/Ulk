@@ -10,6 +10,7 @@ phase: build
 invocation: /ulk:task-runner or "task-runner"
 extends:
   - _shared/base-rules.md
+  - _shared/pacing-protocol.md
   - _shared/update-protocol.md
   - _shared/context-protocol.md
   - _shared/cli-tools-protocol.md
