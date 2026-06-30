@@ -101,6 +101,45 @@ func startWatcher(claudeDir string, b *broadcaster) {
 	}()
 }
 
+// ── CSRF / DNS-rebinding guard ──────────────────────────────────────────────
+
+// sameOriginGuard rejects cross-origin and cross-host requests to mutating
+// endpoints. The dashboard binds to 127.0.0.1, yet a malicious web page open in
+// the user's browser can still POST to http://127.0.0.1:PORT (CSRF), and a
+// hostname that resolves to 127.0.0.1 bypasses the bind entirely (DNS
+// rebinding). Validating Host blocks rebinding (the attacker's hostname never
+// matches a loopback host); validating Origin (when present) blocks the classic
+// cross-origin POST. A missing Origin means a non-browser client (curl, local
+// script) — allowed once Host has passed, since browsers always send Origin on
+// cross-origin POSTs. Returns true when the request may proceed.
+func sameOriginGuard(r *http.Request, port int) bool {
+	loopbackHosts := []string{
+		fmt.Sprintf("127.0.0.1:%d", port),
+		fmt.Sprintf("localhost:%d", port),
+	}
+	hostOK := false
+	for _, h := range loopbackHosts {
+		if r.Host == h {
+			hostOK = true
+			break
+		}
+	}
+	if !hostOK {
+		return false
+	}
+
+	origin := r.Header.Get("Origin")
+	if origin == "" {
+		return true
+	}
+	for _, h := range loopbackHosts {
+		if origin == "http://"+h {
+			return true
+		}
+	}
+	return false
+}
+
 // ── ServeLocal ────────────────────────────────────────────────────────────────
 
 func ServeLocal(port int, noOpen bool) error {
@@ -173,6 +212,14 @@ func ServeLocal(port int, noOpen bool) error {
 	mux.HandleFunc("/api/action", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			http.Error(w, "method not allowed", 405)
+			return
+		}
+
+		// CSRF / DNS-rebinding defense: this endpoint runs sh -c, brew, and
+		// RemoveAll, so refuse any request that did not originate from the
+		// loopback dashboard itself.
+		if !sameOriginGuard(r, port) {
+			http.Error(w, "forbidden origin", http.StatusForbidden)
 			return
 		}
 
