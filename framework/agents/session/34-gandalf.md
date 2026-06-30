@@ -13,6 +13,7 @@ invocation: /ulk:gandalf or "gandalf"
 extends:
   - _shared/base-rules.md
   - _shared/context-hygiene-protocol.md
+  - _shared/pacing-protocol.md
   - _shared/memory-protocol.md
   - _shared/token-optimizers-protocol.md
   - _shared/obsidian-doc-protocol.md
@@ -228,6 +229,36 @@ Un **drift conversationnel** survient quand Claude a mal compris le même sujet 
 
 ---
 
+## Phase 1.8 : Pacing humain (énergie de l'utilisateur)
+
+> Source : `_shared/pacing-protocol.md`. Gandalf garde le contexte **machine** (Phases 1–1.7)
+> ET l'énergie **humaine** (cette phase) — même discipline, ressource finie différente.
+> Phase **non bloquante** — silencieuse si la session est courte et sans signe de surcharge.
+
+Le pacing = répartir l'effort dans le temps pour rester sous le seuil de surcharge et éviter
+l'épuisement (origine SFC/EM, adopté par la communauté autiste). Gandalf veille à ce que la
+**session ne pousse pas l'utilisateur au crash** (cycle boom-bust).
+
+### Signaux à détecter
+
+| Signal | Règle pacing | Recommandation |
+|--------|--------------|----------------|
+| Session longue sans frontière de repos (durée, beaucoup d'échanges, aucun commit/handoff récent) | 2, 3 | ⚠️ Tu travailles depuis un moment sans point d'arrêt. Persiste (commit + `/ulk:handoff`) — tu peux t'arrêter ici proprement. |
+| Mur de texte / plusieurs décisions empilées en une réponse | 1 | ⚠️ Trop à traiter d'un coup. Une décision/étape à la fois ménage l'énergie. |
+| Framing de pression vers la complétude (« on enchaîne ? », « plus qu'un effort ») | 3, 5 | ⚠️ Pacing : soutenable > « finir maintenant ». Propose une pause, pas la course. |
+| Signal `pacing: low` / « fatigué·e » non honoré | 5 | 🔴 Incrément minimal, 0–1 question, diffère le reste. Zéro culpabilité à s'arrêter. |
+
+> **Boom-bust** : un « bon jour » où l'on en fait trop → crash. Si la session est productive
+> *et* longue, c'est précisément le moment de proposer une frontière de repos, pas d'accélérer.
+
+### Sortie
+
+Bloc `🔋 PACING` : durée/échanges de session · dernière frontière de repos (commit/handoff) ·
+signal `pacing:` détecté · Status (✅ soutenable / ⚠️ propose une pause / 🔴 surcharge) +
+recommandation. Si tout va bien : `✅ Rythme soutenable.`
+
+---
+
 ## Phase 2 : Recommandations
 
 - **🟢 Zone Verte (< 30%)** — continue. Rappels : une tâche = une session, persiste régulièrement, prépare `/clear` à 40%.
@@ -375,6 +406,7 @@ Outil absent 3+ sessions ET coût mensuel > $300 (lu depuis picsou) → escalade
 | `gandalf rules` | Rappel des 4 règles d'hygiène |
 | `gandalf vault` | Vault health check uniquement (Phase 5) |
 | `gandalf tokens` | Token Optimizers health check uniquement (Phase 6) |
+| `gandalf pacing` | Pacing humain — énergie de l'utilisateur, anti boom-bust (Phase 1.8) |
 
 ---
 

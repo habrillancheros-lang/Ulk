@@ -76,8 +76,9 @@ extends:
 
 | `_shared/` file | Agents concernés |
 |----------------|-----------------|
-| `base-rules.md` | Tous les agents (référence implicitement `context-hygiene-protocol.md`) |
+| `base-rules.md` | Tous les agents (référence implicitement `context-hygiene-protocol.md` et `pacing-protocol.md`) |
 | `context-hygiene-protocol.md` | Orchestrateurs, agents session, audit (déclarer explicitement) |
+| `pacing-protocol.md` | Orchestrateurs et agents session/interaction longue (bruce, task-runner, 2b3, gandalf) — respecter l'énergie de l'utilisateur (anti boom-bust, points d'arrêt, signal `pacing:`) |
 | `update-protocol.md` | Agents qui modifient spec.md/todo.md |
 | `stack-detection.md` | Agents qui analysent des projets |
 | `context-protocol.md` | Orchestrateurs et sous-agents recevant un contexte |
@@ -172,6 +173,7 @@ Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opu
 
 - `base-rules.md` — conventions de base, formats, scoring (référence l'hygiène de contexte)
 - `context-hygiene-protocol.md` — **4 règles obligatoires** : `/rewind`, `/clear`, sub-agents, `/compact` proactif
+- `pacing-protocol.md` — **pacing (rythme énergétique)** : respecter l'énergie de l'utilisateur (5 règles, anti boom-bust, signal `pacing:`) — pendant humain de l'hygiène de contexte
 - `update-protocol.md` — mises à jour incrémentales (jamais de réécriture complète)
 - `context-protocol.md` — passage de contexte inter-agents (économise 3-10K tokens)
 - `agent-teams.md` — coordination parallèle

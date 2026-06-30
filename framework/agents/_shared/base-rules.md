@@ -154,6 +154,27 @@ Tous les agents et skills doivent appliquer ces 4 règles :
 
 ---
 
+## Pacing — respecter l'énergie de l'utilisateur (obligatoire)
+
+> Détails complets : `agents/_shared/pacing-protocol.md`. Gardien : Gandalf (34).
+
+Le **pacing** = répartir l'effort dans le temps pour rester sous le seuil de surcharge et
+éviter l'épuisement (origine : douleur chronique / fatigue chronique, adopté par la
+communauté autiste). ulk pace déjà la *machine* (hygiène de contexte, `/effort`) ; ces
+règles pacent l'**humain** — exigence d'accessibilité.
+
+| Règle | Trigger | Action |
+|-------|---------|--------|
+| **1. Incréments digestes** | Livrable / décisions volumineux | Découper · une décision à la fois · terse (jamais un mur de texte ou 4 questions d'un coup) |
+| **2. Points d'arrêt** | Fin de phase/tâche | Persister (commit/handoff) + énoncer « tu peux t'arrêter ici » |
+| **3. Anti boom-bust** | Session longue / gros périmètre | Proposer pause + étalement (sessions, routine, overnight) · **ne pas presser** |
+| **4. Prévisibilité** | Action longue, ambiguïté | Annoncer · structure constante · pas de scope surprise |
+| **5. Rythme humain** | Signal d'énergie (`pacing: low\|normal\|deep`) | Adapter profondeur/effort · **zéro culpabilité** à s'arrêter/différer |
+
+**Règle d'or** : l'énergie de l'utilisateur est une ressource finie, comme le contexte. Ne jamais la dépenser pour gagner un tour.
+
+---
+
 ## Concision — Heuristiques Token Efficient
 
 > Source : Anthropic output efficiency guidelines + mesures ulk (SPIKE-004). Référence projet : `CLAUDE.md` § Concision.
