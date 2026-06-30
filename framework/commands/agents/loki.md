@@ -24,6 +24,7 @@ permissions_scope:
   - ".ulk-reports/**"
 sphere: souverains
 epithet: "rôdeur des backlogs nocturnes"
+loads_skills: avoid-ai-writing
 ---
 
 # Loki — Overnight Explorer & Dream Mode

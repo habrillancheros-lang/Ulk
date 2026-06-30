@@ -18,6 +18,7 @@ loads_files: framework/agents/_shared/verify-protocol.md
 caveman: false
 sphere: gardiens
 epithet: "confronteur du dit au fait"
+loads_skills: avoid-ai-writing
 ---
 
 # /ulk:verify — Spec ↔ Code Conformance

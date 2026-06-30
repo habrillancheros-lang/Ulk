@@ -41,6 +41,7 @@ mcp_cap_strategy: truncate
 mcp_cap_threshold: 4000
 sphere: juges
 epithet: "œil qui pèse toute chose"
+loads_skills: avoid-ai-writing
 ---
 
 # SARGERAS — Audit Omniscient

@@ -31,6 +31,7 @@ permissions_scope:
   - "README.md"
 sphere: scribes
 epithet: "tisseuse de specs et de backlogs"
+loads_skills: avoid-ai-writing
 ---
 
 # Agent Shuri — Pipeline Documentaire

@@ -16,6 +16,7 @@ extends:
   - _shared/base-rules.md
 sphere: oracles
 epithet: "sondeuse des courants humains"
+loads_skills: avoid-ai-writing
 ---
 
 # Astride — Regard du Dehors

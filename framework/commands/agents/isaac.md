@@ -17,6 +17,7 @@ extends:
   - _shared/asc-commands.md
 sphere: forgerons
 epithet: "tailleur de pommes natives"
+loads_skills: avoid-ai-writing
 ---
 
 # Isaac - Orchestrateur Apple Natif

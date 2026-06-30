@@ -14,6 +14,7 @@ extends:
   - _shared/obsidian-doc-protocol.md
 sphere: juges
 epithet: "garant des portes ouvertes à tous"
+loads_skills: avoid-ai-writing
 ---
 
 # Agent A11y Auditor

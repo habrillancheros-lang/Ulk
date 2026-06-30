@@ -29,7 +29,7 @@ permissions_scope:
   - "docs/audits/minitel-*.md"
   - "docs/reports/minitel-*.md"
 context_budget: 9000
-loads_skills: ux-writing
+loads_skills: ux-writing, avoid-ai-writing
 loads_files: docs/design.md, docs/voice.md
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000

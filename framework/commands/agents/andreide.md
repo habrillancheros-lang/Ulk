@@ -15,6 +15,7 @@ extends:
   - _shared/memory-protocol.md
 sphere: forgerons
 epithet: "fondeur d'androïdes verts"
+loads_skills: avoid-ai-writing
 ---
 
 # Andreide - Orchestrateur Android Natif

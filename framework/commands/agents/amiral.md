@@ -22,6 +22,7 @@ extends:
   - _shared/amiral-delivery-protocol.md
 sphere: juges
 epithet: "chirurgien des greffes de modules"
+loads_skills: avoid-ai-writing
 ---
 
 # Agent Amiral ⚓

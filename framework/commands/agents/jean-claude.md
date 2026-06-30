@@ -14,6 +14,7 @@ extends:
   - _shared/cli-tools-protocol.md
 sphere: messagers
 epithet: "karatéka des tickets entrants"
+loads_skills: avoid-ai-writing
 ---
 
 # Jean-Claude — Agent Support

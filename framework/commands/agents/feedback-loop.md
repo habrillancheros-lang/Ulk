@@ -11,6 +11,7 @@ extends:
   - _shared/base-rules.md
 sphere: juges
 epithet: "mémoire des erreurs récidivistes"
+loads_skills: avoid-ai-writing
 ---
 
 # feedback-loop — Boucle de rétroaction agents

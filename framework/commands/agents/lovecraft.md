@@ -68,6 +68,7 @@ managed-agents:
           since: {type: string, description: "Date ISO YYYY-MM-DD — filtre depuis"}
 sphere: souverains
 epithet: "seigneur des mémoires englouties"
+loads_skills: avoid-ai-writing
 ---
 
 # Agent Lovecraft — Hub Documentation Obsidian

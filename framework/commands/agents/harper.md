@@ -30,6 +30,7 @@ mcp_cap_strategy: truncate
 mcp_cap_threshold: 4000
 sphere: juges
 epithet: "instigatrice de procès croisés"
+loads_skills: avoid-ai-writing
 ---
 
 # HARPER — Adversarial Review

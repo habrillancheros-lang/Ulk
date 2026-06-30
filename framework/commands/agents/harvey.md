@@ -19,6 +19,7 @@ loads_files: framework/agents/_shared/auditor-base.md
 caveman: false
 sphere: juges
 epithet: "juge au double visage"
+loads_skills: avoid-ai-writing
 ---
 
 # /ulk:harvey — Two-Face · Le jury à deux verdicts

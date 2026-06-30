@@ -28,7 +28,7 @@ permissions_scope:
   - "framework/community-skills/**"
 context_budget: 14000
 loads_files: docs/design.md, docs/design-wireframe/_index.md
-loads_skills: hallmark, hue, figma-use, figma-create-design-system-rules, ux-movement-design, laws-of-ux-design, creative-director, design-md
+loads_skills: hallmark, hue, figma-use, figma-create-design-system-rules, ux-movement-design, laws-of-ux-design, creative-director, design-md, avoid-ai-writing
 mcp_cap_strategy: summarize
 mcp_cap_threshold: 4000
 sphere: forgerons

@@ -32,6 +32,7 @@ permissions_scope:
   - "docs/**"
 sphere: oracles
 epithet: "augure des fondations techniques"
+loads_skills: avoid-ai-writing
 ---
 
 # Tony — Ingénieur en Chef ulk
