@@ -10,6 +10,7 @@ phase: orchestrator
 invocation: /ulk:bruce or "bruce" or just "ulk"
 extends:
   - _shared/base-rules.md
+  - _shared/pacing-protocol.md
   - _shared/stack-detection.md
   - _shared/context-protocol.md
   - _shared/cli-tools-protocol.md

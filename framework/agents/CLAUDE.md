@@ -36,6 +36,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 |------|---------|
 | `base-rules.md` | Common rules, formats, scoring |
 | `context-hygiene-protocol.md` | **5 mandatory rules**: `/rewind`, `/clear`, sub-agents, proactive `/compact`, session lock |
+| `pacing-protocol.md` | **Pacing (rythme énergétique)** — respecter l'énergie de l'utilisateur (origine douleur/fatigue chronique, adopté par la communauté autiste). 5 règles : incréments digestes · points d'arrêt reprenables · anti boom-bust · prévisibilité · rythme fixé par l'humain (signal `pacing: low\|normal\|deep`). Pacing *humain* en miroir du pacing *machine* (hygiène de contexte). Hérité par `base-rules.md`, gardé par Gandalf (34) Phase 1.8. |
 | `model-policy.md` | opus vs sonnet criteria + current assignment |
 | `update-protocol.md` | Incremental doc updates (never full rewrite) |
 | `context-protocol.md` | Inter-agent context passing (saves 3-10K tokens/agent) |
