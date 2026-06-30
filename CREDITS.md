@@ -407,6 +407,11 @@ If you are an upstream author and believe this file under-credits your work, or 
 
 ## Appendix — credits by version
 
+### v7.1.0 — 2026-06-30
+- 16 skills opt-in — dev workflow (6 : oneshot, prompt-creator, merge, skill-manager, environments-manager, agents-managers — absorption croisée inbox Melvynx), Next.js bundle (4 : nextjs-setup-project, nextjs-add-prisma-db, nextjs-setup-better-auth, create-vitejs-app), QA live (playwright-qa). Catalogue CLI : 44 → 52 modules.
+- Intégration avoid-ai-writing — 6 couches : protocole _shared/prose-protocol.md, section §Prose dans base-rules.md, 35 agents avec règles prose natives, CLI detector, gate 2b3, signal Bruce Phase 5.
+- asc-skills × 22 (rudrankriyam, registry) — suite App Store Connect via CLI asc : signing, build, TestFlight, submission, metadata, ASO, crash triage, notarisation, pricing, IAP RevenueCat, release notes IA.
+
 ### v7.0.0 — 2026-06-21
 - ulk export --target vertex — génère VERTEX.md à la racine du projet : auth ADC (gcloud auth application-default login), mapping modèles (gemini-2.5-pro/flash/2.0-flash), guide Workload Identity pour CI/CD. Vertex AI est désormais un target de première classe aux côtés de Codex / Gemini CLI / Mistral Vibe.
 - google-cloud-skills × 20 (google/skills, Apache-2.0) au registry — cherry-pick par slug : google-cloud-basics · google-cloud-run · google-cloud-storage · google-cloud-armor · google-cloud-bigquery · google-cloud-firestore · google-cloud-sql · google-cloud-logging · google-agent-builder · google-cloud-well-architected + 10 autres. Install : ulk skills update ou npx skills add google/skills --skill <slug>.

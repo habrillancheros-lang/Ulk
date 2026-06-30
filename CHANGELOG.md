@@ -7,6 +7,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.1.0] — 2026-06-30
+
+> Trois axes : hardening sécurité CLI (SHA256 fail-closed, CWE-78, 7 Dependabot résolus), site vitrine Arcana (Astro 7, 78 fiches agents), et extension du framework (vinci #80, 16 skills opt-in, pacing protocol, intégration avoid-ai-writing 35 agents).
+
+### Added
+
+- **`vinci` (#80)** — agent Claude Design générique : point d'entrée unique pour les workflows design impliquant hallmark, hue, figma, open-design. 6 modes : `list`, `sync`, `impl`, `audit`, `card`, `dashboard`.
+- **16 skills opt-in** — dev workflow (6 : `oneshot`, `prompt-creator`, `merge`, `skill-manager`, `environments-manager`, `agents-managers` — absorption croisée inbox Melvynx), Next.js bundle (4 : `nextjs-setup-project`, `nextjs-add-prisma-db`, `nextjs-setup-better-auth`, `create-vitejs-app`), QA live (`playwright-qa`). Catalogue CLI : 44 → **52 modules**.
+- **Site vitrine Arcana** (`site/`) — Astro 7 statique, design system Ulk–Arcana, 9 sphères, 78 fiches agents (`/agents/[sphere]/[agent]/`), page `/install/`. Plugin `@izo/hyperfocale` (routing, pagination). `https://ulk.regrets.app`.
+- **`_shared/pacing-protocol.md`** — protocole pacing (rythme énergétique) : 5 règles (incréments digestes, points d'arrêt reprenables, anti boom-bust, prévisibilité, rythme fixé par l'humain). Signal `pacing: low|normal|deep`. Hérité par `base-rules.md`, gardé par gandalf (34) Phase 1.8.
+- **Intégration `avoid-ai-writing`** — 6 couches : protocole `_shared/prose-protocol.md`, section §Prose dans `base-rules.md`, 35 agents avec règles prose natives, CLI detector, gate 2b3, signal Bruce Phase 5.
+- **`asc-skills × 22`** (rudrankriyam, registry) — suite App Store Connect via CLI `asc` : signing, build, TestFlight, submission, metadata, ASO, crash triage, notarisation, pricing, IAP RevenueCat, release notes IA.
+- **`_shared/routines-protocol.md`** — protocole Cloud Routines (`/schedule`, agent `routine 53`).
+
+### Changed
+
+- **`_shared/base-rules.md`** — §Prose (`avoid-ai-writing`) + §Pacing.
+- **`framework/agents/CLAUDE.md`** — table protocols étendue (`pacing-protocol.md`).
+- **`.claude/rules/agents-authoring.md`** — documentation pacing + `extends:` guidance.
+- **`gandalf` (34)** — Phase 1.8 : garde le pacing (signal `pacing:` → adapter le rythme de sortie).
+- **`bruce` (25), `2b3` (08), `task-runner` (04)** — référence `pacing-protocol.md`.
+- **Biome** — migration 2.4.x → **2.5.1** (`schema`, `rules.preset: none`, exclusions `dist/` + `*.d.ts`).
+- **`CLAUDE.md` racine** — section Pacing + count agents corrigé (78, était 98 sur index.astro).
+- **Registry** — `registry.json` + `registry.md` régénérés (78 agents, date 2026-06-30).
+
+### Fixed
+
+- **Biome hook** — `files.includes` avec `!**/dist/**` + `!**/*.d.ts` + `overrides` redondant : hook pre-commit stable sur les dist/ compilés.
+- **`install.sh` compte agents** — `index.astro` affichait `98 agents` → corrigé `78`.
+- **Conflits merge registry** — `registry.json` + `registry.md` (date 2026-06-28 vs 2026-06-30) résolus.
+
+### Security
+
+- **`self-update` durci** (`c5341d2a`) — SHA256 vérifié **fail-closed** avant extraction, staging temp imprévisible, guard path-traversal tar. CWE-494/367/377/22.
+- **`InstallCmdAllowed` factorisé** (`7d1bbd93`) — comble le gap CWE-78 sur `exec.Command` ; whitelist centralisée + confirm/checksum.
+- **`gstack` vendorisé supprimé** (`ed15e2ae`) — 7 alertes Dependabot résolues.
+- **`npx -y` supprimé** (`048b9794`) — CWE-494 (téléchargement sans vérification).
+- **yaml CVE-2026-33532** (`9d1127de`) — override npm `^2.8.3`.
+
 ## [7.0.0] — 2026-06-21
 
 > Trois chantiers structurants : support Gemini via Vertex AI ADC, intégration GCP native (skills, MCP Toolbox, Developer Knowledge MCP), et refonte de l'architecture agents (policy de modèles, durabilité, context manifests).
