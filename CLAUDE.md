@@ -156,6 +156,12 @@ Outils : `/caveman` (skill output — mode télégraphique) · `rtk proxy <cmd>`
 
 Câblage : **2b3** Phase 4.7 (non-bloquant) · **bruce** Phase 5.0 (bloque audits coûteux si CRITICAL) · **task-runner** Phase 3.1.5 (bloque wip→done si CRITICAL). Spec : `_shared/verify-protocol.md`.
 
+## Review & Simplify Gate
+
+Review + simplification systématiques sur le **diff** (jamais le repo). Profondeur adaptative : XS/S → 1× `feature-dev:code-reviewer` · M → `/pr-review-toolkit:review-pr` · L/XL → Quality Review de `/feature-dev`.
+
+Câblage : **task-runner** Phase 3.1.6 (gate dur wip→done) · **2b3** Phase 4.5 (backstop checkpoint) · convention **base-rules** (édition ad-hoc) · filet hook Stop opt-in (`--with-review-gate`). Spec : `_shared/review-gate-protocol.md`.
+
 ## Plugins Officiels Anthropic
 
 Référence : `_shared/plugins-protocol.md`. Clés : `/feature-dev` · `/simplify` · `/commit` · `/pr-review-toolkit:review-pr` · `/frontend-design` · `/claude-md-improver`.

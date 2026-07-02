@@ -62,6 +62,7 @@ Ou depuis le dépôt cloné :
 ./install.sh --with-managed-agents           # + Managed Agents Anthropic (sessions cloud, 5 agents portés)
 ./install.sh --with-faru                     # + mode faru (kanban git-natif agent-first)
 ./install.sh --with-sentinel                 # + hook Sentinel (cascade pre-push/pre-deploy)
+./install.sh --with-review-gate              # + filet Stop review-gate (rappelle /code-review + /simplify si code changé sans review)
 ./install.sh --with-code-graph               # + Code Review Graph MCP (gain -8.2× audits monorepo)
 
 # Bundles CLIs (opt-in)
