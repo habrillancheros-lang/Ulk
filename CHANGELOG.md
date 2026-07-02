@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Review & Simplify Gate** (`_shared/review-gate-protocol.md`) — review + simplification rendues **systématiques sur le diff** (plus opt-in par phase). Profondeur adaptative par taille de tâche : XS/S → 1× `feature-dev:code-reviewer` · M → `/pr-review-toolkit:review-pr` · L/XL → Quality Review de `/feature-dev` (anti-doublon). Trois niveaux d'enforcement : gate dur **task-runner** Phase 3.1.6 (bloque `wip→done` sur findings 🔴), backstop **2b3** Phase 4.5, convention **base-rules** (édition ad-hoc). Filet mécanique opt-in `--with-review-gate` : hook Stop pur shell (0 token) qui rappelle `/code-review` + `/simplify` si un fichier non-doc a changé sans review récente.
+
 ## [7.1.0] — 2026-06-30
 
 > Trois axes : hardening sécurité CLI (SHA256 fail-closed, CWE-78, 7 Dependabot résolus), site vitrine Arcana (Astro 7, 78 fiches agents), et extension du framework (vinci #80, 16 skills opt-in, pacing protocol, intégration avoid-ai-writing 35 agents).
