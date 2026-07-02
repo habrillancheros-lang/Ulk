@@ -211,6 +211,16 @@ if [ -f "$INDEX_SRC" ]; then
   sed "s/__VERSION__/$VERSION/g" "$INDEX_SRC" | ssh vps "cat > /data/ulk-releases/index.html && chmod 644 /data/ulk-releases/index.html"
   echo "✓ Landing page updated → $VERSION"
 fi
+
+# Deploy the self-hosted pixel font used by the landing page wordmark (no Google runtime dep).
+# Idempotent: the font rarely changes, but re-pushing keeps a rebuilt VPS reproducible.
+FONT_SRC="$REPO_ROOT/scripts/releases-assets/geist-pixel.woff2"
+if [ -f "$FONT_SRC" ]; then
+  ssh vps "mkdir -p /data/ulk-releases/fonts"
+  rsync -az "$FONT_SRC" "vps:/data/ulk-releases/fonts/geist-pixel.woff2"
+  ssh vps "chmod 644 /data/ulk-releases/fonts/geist-pixel.woff2"
+  echo "✓ Landing page font deployed (geist-pixel.woff2)"
+fi
 echo "✓ Uploaded: https://releases.regrets.app/$VERSION/" # nocheck
 
 echo ""
