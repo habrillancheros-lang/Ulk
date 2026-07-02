@@ -11,6 +11,7 @@
 #   GITHUB_TOKEN       — GitHub personal access token (write:packages + contents:write)
 #                        Fallback: $(gh auth token) si gh CLI configuré
 #   HOMEBREW_TAP_TOKEN — GitHub token for izo/homebrew-tap (contents:write)
+#                        Fallback: $(gh auth token) si gh CLI a un accès write sur le tap
 #
 # Examples:
 #   scripts/release.sh v7.1.0
@@ -107,11 +108,22 @@ if [ -z "${GITHUB_TOKEN:-}" ]; then
 fi
 export GITHUB_TOKEN
 
+# HOMEBREW_TAP_TOKEN : fallback automatique via gh CLI si configuré.
+# Le token gh doit avoir un accès en écriture sur izo/homebrew-tap (scope `repo`) —
+# c'est le cas d'un PAT/OAuth gh du propriétaire du tap. Évite d'exiger un secret
+# dédié quand gh est déjà authentifié avec les droits suffisants.
+if [ -z "${HOMEBREW_TAP_TOKEN:-}" ]; then
+  if command -v gh >/dev/null 2>&1; then
+    HOMEBREW_TAP_TOKEN="$(gh auth token 2>/dev/null)" || true
+  fi
+fi
 if [ -z "${HOMEBREW_TAP_TOKEN:-}" ]; then
   echo "Error: HOMEBREW_TAP_TOKEN is not set" >&2
   echo "  export HOMEBREW_TAP_TOKEN=<your-token>  # needs: contents:write on izo/homebrew-tap" >&2
+  echo "  ou: gh auth login  (gh CLI, si le compte a un accès write sur le tap)" >&2
   exit 1
 fi
+export HOMEBREW_TAP_TOKEN
 
 if git tag | grep -qx "$VERSION"; then
   TAG_COMMIT="$(git rev-list -n 1 "$VERSION")"
