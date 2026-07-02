@@ -289,6 +289,16 @@ var All = []Installable{
 		scriptSrc: "sentinel.sh",
 		configSrc: "sentinel.json",
 	},
+	&HookModule{
+		base: base{key: "review-gate", flag: "--with-review-gate", label: "review-gate", description: "filet Stop : rappelle /code-review + /simplify si code changé sans review récente", category: "hooks",
+			pedagogy: Pedagogy{
+				Why:     "Rappelle /code-review + /simplify à l'arrêt de session si un fichier non-doc a changé sans review récente.",
+				Unlocks: "Enforcement hors-agent (0 token) qui comble l'édition ad-hoc hors workflow.",
+				Without: "Une édition ad-hoc hors des workflows task-runner/2b3 peut committer sans revue.",
+			}},
+		scriptSrc: "review-gate.sh",
+		configSrc: "review-gate.json",
+	},
 
 	// --- Optional skills (continued) ---
 	&SkillModule{

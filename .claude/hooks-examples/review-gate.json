@@ -1,0 +1,19 @@
+{
+  "_comment": "Review gate filet for ulk. Stop hook: reminds to run /code-review or /simplify when non-doc files changed without a fresh review marker (.ulk/review-cleared < 30min) or a review-overridden commit trailer. Non-blocking, pure bash, 0 Claude tokens. See framework/agents/_shared/review-gate-protocol.md.",
+  "_install": "Run ./install.sh --with-review-gate. The hook script (framework/tools/hooks/review-gate.sh) is copied to ~/.claude/hooks/ and this block is merged into ~/.claude/settings.json.",
+
+  "hooks": {
+    "Stop": [
+      {
+        "_comment": "Remind to review the diff if code/tests/config changed without a fresh review.",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f ~/.claude/hooks/review-gate.sh ] && bash ~/.claude/hooks/review-gate.sh stop || true"
+          }
+        ]
+      }
+    ]
+  }
+}

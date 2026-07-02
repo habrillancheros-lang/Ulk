@@ -18,6 +18,8 @@ extends:
   - _shared/obsidian-doc-protocol.md
   - _shared/faru-protocol.md
   - _shared/tdd-protocol.md
+  - _shared/verify-protocol.md
+  - _shared/review-gate-protocol.md
   - _shared/context-manifest-protocol.md
   - _shared/caveman-protocol.md
 context_budget: 10000
@@ -400,6 +402,62 @@ trailer: verify-override-reason: <motif>
 ```
 
 Mode `obsidian` / `coexist` : skip cette étape (verify ne supporte que les cartes Faru avec sections structurées).
+
+### 3.1.6 - Pre-done review + simplify gate
+
+> `AUCUNE TRANSITION wip → done SANS UN PASSAGE REVIEW + SIMPLIFY SUR LE DIFF.`
+> Scopé au diff, profondeur adaptée à la taille de la carte. Référent : `_shared/review-gate-protocol.md`.
+
+**Anti-doublon** : si la tâche a été implémentée via `/feature-dev` (M/L/XL,
+Phase 2.0), sa Quality Review (3× code-reviewer //) a déjà couvert review +
+simplification → logger `review: via /feature-dev` et sauter directement en 3.2.
+
+**Sinon, selon `effort:` de la carte :**
+
+| Taille | Simplify | Review |
+|--------|----------|--------|
+| **XS / S** | `/simplify` (scope diff) | **1×** `feature-dev:code-reviewer` sur le diff |
+| **M** | `/simplify` | `/pr-review-toolkit:review-pr code errors` (code-reviewer + silent-failure-hunter) |
+| **L / XL** | *(déjà couvert par `/feature-dev`)* | *(idem)* |
+
+1. **Simplify** — `/simplify` sur les fichiers du diff. Si tests cassent →
+   `git checkout` sur les fichiers simplifiés (rollback), continuer. **Jamais bloquant.**
+2. **Review** — lancer le mécanisme de la ligne correspondante. Le verdict juge le
+   **diff**, pas le récit (cf. `verify-protocol.md` § *Ne pas faire confiance au rapport*).
+
+**Décision** (cf. `review-gate-protocol.md` § Review) :
+
+| Finding | Action |
+|---------|--------|
+| 🔴 bug / faille, confiance ≥ high | **Blocage** — présenter, fix ou override motivé |
+| 🟠 qualité / maintenabilité | Signaler, non bloquant |
+| 🟡 style | Logger, non bloquant |
+
+**Si blocage** :
+
+```
+🔴 Review gate — N finding(s) bloquant(s) sur ce diff
+
+[fichier:ligne — description + fix proposé]
+
+Options :
+1. Fix maintenant — je résous puis on remarque done
+2. Voir le rapport complet
+3. Marquer done quand même (override, motif requis)
+```
+
+Si override (`3`) → trailers de commit `review-overridden: <slug>` +
+`review-override-reason: <motif>`.
+
+**Marqueur filet** (si `--with-review-gate` installé) : une fois le gate passé
+(clean ou override), poser le marqueur pour désamorcer le hook Stop :
+
+```bash
+mkdir -p .ulk && touch .ulk/review-cleared
+```
+
+Mode `obsidian` / `coexist` : gate allégé — `/simplify` seul (pas de carte à
+scoper pour la review adaptative), review au checkpoint 2b3.
 
 ### 3.2 - Mise à jour du statut
 
