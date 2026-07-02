@@ -295,6 +295,15 @@ Référence : framework/agents/_shared/multi-provider-protocol.md § Vertex AI A
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 func exportCopyFile(src, dst string) error {
+	// Guard against self-copy: when `ulk export` runs from the repo root, the
+	// source and destination resolve to the same path. Opening dst with O_TRUNC
+	// would wipe the file to 0 bytes before src is read (issue #187). The file is
+	// already in place, so treat it as a no-op.
+	if absSrc, aerr := filepath.Abs(src); aerr == nil {
+		if absDst, berr := filepath.Abs(dst); berr == nil && absSrc == absDst {
+			return nil
+		}
+	}
 	if err := os.MkdirAll(filepath.Dir(dst), 0755); err != nil {
 		return err
 	}
