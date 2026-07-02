@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.2.0] — 2026-07-02
+
 ### Added
 
-- **Review & Simplify Gate** (`_shared/review-gate-protocol.md`) — review + simplification rendues **systématiques sur le diff** (plus opt-in par phase). Profondeur adaptative par taille de tâche : XS/S → 1× `feature-dev:code-reviewer` · M → `/pr-review-toolkit:review-pr` · L/XL → Quality Review de `/feature-dev` (anti-doublon). Trois niveaux d'enforcement : gate dur **task-runner** Phase 3.1.6 (bloque `wip→done` sur findings 🔴), backstop **2b3** Phase 4.5, convention **base-rules** (édition ad-hoc). Filet mécanique opt-in `--with-review-gate` : hook Stop pur shell (0 token) qui rappelle `/code-review` + `/simplify` si un fichier non-doc a changé sans review récente.
+- **Review & Simplify Gate** (`_shared/review-gate-protocol.md`) — review + simplification rendues **systématiques sur le diff** (plus opt-in par phase). Profondeur adaptative par taille de tâche : XS/S → 1× `feature-dev:code-reviewer` · M → `/pr-review-toolkit:review-pr` · L/XL → Quality Review de `/feature-dev` (anti-doublon). Trois niveaux d'enforcement : gate dur **task-runner** Phase 3.1.6 (bloque `wip→done` sur findings 🔴), backstop **2b3** Phase 4.5, convention **base-rules** (édition ad-hoc). Filet mécanique opt-in `--with-review-gate` : hook Stop pur shell (0 token) qui rappelle `/code-review` + `/simplify` si un fichier non-doc a changé sans review récente. Catalogue CLI : 52 → **53 modules**.
 
 ## [7.1.0] — 2026-06-30
 

@@ -407,6 +407,9 @@ If you are an upstream author and believe this file under-credits your work, or 
 
 ## Appendix — credits by version
 
+### v7.2.0 — 2026-07-02
+- Review & Simplify Gate (_shared/review-gate-protocol.md) — review + simplification rendues systématiques sur le diff (plus opt-in par phase). Profondeur adaptative par taille de tâche : XS/S → 1× feature-dev:code-reviewer · M → /pr-review-toolkit:review-pr · L/XL → Quality Review de /feature-dev (anti-doublon). Trois niveaux d'enforcement : gate dur task-runner Phase 3.1.6 (bloque wip→done sur findings 🔴), backstop 2b3 Phase 4.5, convention base-rules (édition ad-hoc). Filet mécanique opt-in --with-review-gate : hook Stop pur shell (0 token) qui rappelle /code-review + /simplify si un fichier non-doc a changé sans review récente. Catalogue CLI : 52 → 53 modules.
+
 ### v7.1.0 — 2026-06-30
 - 16 skills opt-in — dev workflow (6 : oneshot, prompt-creator, merge, skill-manager, environments-manager, agents-managers — absorption croisée inbox Melvynx), Next.js bundle (4 : nextjs-setup-project, nextjs-add-prisma-db, nextjs-setup-better-auth, create-vitejs-app), QA live (playwright-qa). Catalogue CLI : 44 → 52 modules.
 - Intégration avoid-ai-writing — 6 couches : protocole _shared/prose-protocol.md, section §Prose dans base-rules.md, 35 agents avec règles prose natives, CLI detector, gate 2b3, signal Bruce Phase 5.
