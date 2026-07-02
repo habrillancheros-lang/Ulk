@@ -137,6 +137,31 @@ Avant **tout** énoncé de succès, de complétion ou de « ça marche » — qu
 
 ---
 
+## Review & Simplify Gate — systématique sur le diff
+
+> Détails, profondeur adaptative et enforcement : `agents/_shared/review-gate-protocol.md`.
+
+**Loi** : après **tout changement de code non trivial** — et avant de le déclarer
+terminé, de committer, ou de passer à la suite — l'agent lance une passe
+**review + simplify scopée au diff** (jamais au repo entier).
+
+- **Simplify** : `/simplify` sur les fichiers modifiés. Rollback (`git checkout`) si
+  les tests cassent. Non bloquant.
+- **Review** : au minimum **1×** `feature-dev:code-reviewer` sur le diff ; escalade
+  vers `/pr-review-toolkit:review-pr` (M) ou la Quality Review de `/feature-dev`
+  (L/XL). Un finding 🔴 bug/faille à confiance ≥ high **bloque** — présenter, fixer,
+  ou override motivé.
+
+**Exceptions** (pas de gate) : changement purement documentaire, config triviale,
+regénération d'artefact (registry, commands). En cas de doute → lancer le gate.
+
+> Le gate est *déjà câblé* dans task-runner (Phase 3.1.6) et 2b3 (checkpoint,
+> Phase 4/4.5). Cette règle couvre l'**édition ad-hoc** faite hors de ces workflows :
+> un agent qui édite du code directement ne saute pas la review sous prétexte qu'aucun
+> orchestrateur ne la lui a imposée.
+
+---
+
 ## Hygiène de contexte (obligatoire)
 
 > Détails complets : `agents/_shared/context-hygiene-protocol.md`
