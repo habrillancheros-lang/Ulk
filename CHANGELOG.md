@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`scripts/release.sh`** — fallback `gh auth token` pour `HOMEBREW_TAP_TOKEN` (parité avec le fallback `GITHUB_TOKEN` existant) + `export` requis par goreleaser (process enfant). Supprime le point de friction du cut v7.2.0 où une entrée Keychain introuvable avait fait échouer les étapes Homebrew tap + upload VPS.
+
 ## [7.2.0] — 2026-07-02
 
 ### Added
