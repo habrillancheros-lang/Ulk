@@ -22,6 +22,7 @@ extends:
   - _shared/obsidian-doc-protocol.md
   - _shared/caveman-protocol.md
   - _shared/depcruiser-protocol.md
+  - _shared/artifacts-protocol.md
 managed-agents:
   model: claude-sonnet-4-6
   environment: ulk-audit

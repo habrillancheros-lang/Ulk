@@ -14,6 +14,7 @@ extends:
   - _shared/cli-tools-protocol.md
   - _shared/auditor-base.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/artifacts-protocol.md
 refuses:
   - "bash:git push --force*"
   - "bash:rm -rf*"

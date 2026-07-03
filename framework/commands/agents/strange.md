@@ -17,6 +17,7 @@ extends:
   - _shared/strange-prompt-mode.md
   - _shared/obsidian-doc-protocol.md
   - _shared/context-manifest-protocol.md
+  - _shared/artifacts-protocol.md
 context_budget: 30000
 loads_files: CLAUDE.md, README.md
 mcp_cap_strategy: truncate

@@ -304,6 +304,21 @@ Réflexes principaux : créer/éditer `.docx`/`.pptx`/`.xlsx` (skills `docx`/`pp
 
 ---
 
+## Artifacts Claude Code (livrables visuels partageables)
+
+> Détails + décision : `_shared/artifacts-protocol.md`.
+
+Capacité **native** Claude Code (beta, orgs Team/Enterprise) : publier le travail d'une session
+comme **page web live, versionnée, partageable dans l'org** (outil `Artifact`). Un agent qui
+produit un livrable *destiné au partage* (audit, walkthrough de PR, incident, statut, dashboard,
+variations UX) **propose** un artifact **en plus** du rapport `.md` — jamais à la place : la
+vérité du repo reste le Markdown versionné (git, diffable). Authoring via `artifact-design` /
+`web-artifacts-builder` ; page **self-contained** (CSP stricte). **Publier = action sortante** :
+confirmer avant la 1ʳᵉ publication, **jamais** de secrets/tokens/hostnames internes. Absent hors
+Team/Enterprise → retomber sur `visual-explainer` (HTML local) sans bloquer.
+
+---
+
 ## Conventions de nommage des fichiers
 
 | Type | Pattern | Emplacement |

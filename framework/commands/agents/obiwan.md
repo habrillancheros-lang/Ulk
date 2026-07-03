@@ -14,6 +14,7 @@ extends:
   - _shared/context-protocol.md
   - _shared/auditor-base.md
   - _shared/obsidian-doc-protocol.md
+  - _shared/artifacts-protocol.md
 context_budget: 12000
 loads_skills: product-marketing, pricing, customer-research, competitor-profiling, creative-director, design-md, cpo-advisor, outcome-roadmap, opportunity-solution-tree, identify-assumptions, prioritize-assumptions, ab-test-analysis, cohort-analysis, avoid-ai-writing
 sphere: oracles
