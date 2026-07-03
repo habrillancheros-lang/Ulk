@@ -29,7 +29,7 @@ chaque livrable avant de continuer — rien n'est validé sans être lu.
 
 ## 3. Exécution — l'agent spécialisé
 
-Selon le besoin, Bruce route vers l'un des 78 agents :
+Selon le besoin, Bruce route vers l'un des <!-- ulk:count:roster -->78<!-- /ulk:count --> agents :
 
 | Besoin | Agent |
 |--------|-------|

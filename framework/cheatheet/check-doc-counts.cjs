@@ -43,6 +43,11 @@ const TARGETS = [
 	"framework/agents/_shared/model-policy.md",
 	"framework/agents/_shared/behavioral-eval-protocol.md",
 	"README.md",
+	// Site Astro — corps Markdown uniquement (les .astro et le frontmatter YAML
+	// ne supportent pas les HTML-comments : à dériver via l'alias @registry).
+	"site/src/content/docs/concepts-spheres.md",
+	"site/src/content/docs/workflow.md",
+	"site/src/content/docs/demarrage.md",
 ];
 
 // ─── Dérivation depuis le registry ───────────────────────────────────────────

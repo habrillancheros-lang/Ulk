@@ -90,8 +90,13 @@ générateur d'export (suivi séparé).
 
 ## Reste — extensions (suivi optionnel)
 
-- **Site Astro** (`site/src/content/docs/*`) : counts prose en dur non encore
-  marqués — étendre `TARGETS` (vérifier le rendu des HTML-comments en Astro MD).
+- **Site Astro — corps Markdown** : ✅ **fait** (2026-07-04) — 4 marqueurs sur
+  `concepts-spheres.md`, `workflow.md`, `demarrage.md` (2). Build Astro validé
+  (98 pages) : les HTML-comments sont préservés mais invisibles au rendu.
+- **Site Astro — `.astro` + frontmatter YAML** : ~9 counts (install, Base, index,
+  docs, pantheon) + 1 frontmatter (`concepts-spheres.md:3`). Les HTML-comments n'y
+  sont **pas** valides (strings TS/JSX, YAML) → à **dériver via l'alias `@registry`**
+  (`import registry from '@registry'` → `{registry.count}`), pas via marqueur.
 - **Export multi-LLM** (`AGENTS.md`, `GEMINI.md`) : dériver le count dans le
   générateur `ulk export` plutôt que via marqueur (fichiers générés).
 

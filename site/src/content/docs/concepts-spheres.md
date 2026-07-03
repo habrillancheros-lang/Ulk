@@ -7,7 +7,7 @@ order: 1
 
 # Les 9 sphères
 
-Les 78 agents ne forment pas une liste plate : ils sont répartis en
+Les <!-- ulk:count:roster -->78<!-- /ulk:count --> agents ne forment pas une liste plate : ils sont répartis en
 **9 sphères**, chacune une vocation. La sphère répond à la question
 « à quel moment du cycle de vie cet agent intervient-il ? ».
 

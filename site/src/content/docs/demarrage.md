@@ -7,7 +7,7 @@ order: 1
 
 # Démarrage
 
-Ulk est une boîte à outils IA pour Claude Code : **78 agents spécialisés**,
+Ulk est une boîte à outils IA pour Claude Code : **<!-- ulk:count:roster -->78<!-- /ulk:count --> agents spécialisés**,
 un CLI Go, et un jeu de skills et de hooks. Trois commandes suffisent pour
 être opérationnel.
 
@@ -47,4 +47,4 @@ vers le bon agent.
 
 - Comprendre l'enchaînement des agents → [Le workflow](/docs/workflow/)
 - La liste des commandes du CLI → [Référence CLI](/docs/cli/)
-- Explorer les 78 agents → [le Panthéon](/pantheon/)
+- Explorer les <!-- ulk:count:roster -->78<!-- /ulk:count --> agents → [le Panthéon](/pantheon/)
