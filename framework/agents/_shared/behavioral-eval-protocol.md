@@ -94,5 +94,5 @@ l'agent réagit sous pression : les deux se vérifient au même moment.
 ## Périmètre initial (~6 agents discipline-critiques)
 
 2b3 (08) · verify (65) · robocop (11) · task-runner (04) · + les gates W1 (TDD) et
-W2 (verification). Ne pas viser les 77 agents — seuls ceux dont la valeur **est** la
+W2 (verification). Ne pas viser les 78 agents — seuls ceux dont la valeur **est** la
 discipline méritent un eval comportemental.
