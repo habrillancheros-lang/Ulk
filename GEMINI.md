@@ -6,14 +6,14 @@
 
 ## Présentation
 
-ulk est un monorepo de **78 agents IA spécialisés**, architecturé autour de Claude Code et portable vers Gemini CLI via ce fichier + les sous-agents dans `.gemini/agents/`.
+ulk est un monorepo de **<!-- ulk:count:roster -->78<!-- /ulk:count --> agents IA spécialisés**, architecturé autour de Claude Code et portable vers Gemini CLI via ce fichier + les sous-agents dans `.gemini/agents/`.
 
 Gemini CLI reconnaît automatiquement ce fichier `GEMINI.md` ainsi que les sous-agents dans `.gemini/agents/<name>.md`.
 
 ## Structure du projet
 
 ```
-framework/agents/         # 78 agents source (format Claude Code)
+framework/agents/         # agents source (format Claude Code)
   _shared/               # Protocoles partagés
   orchestrators/         # Bruce, Blackemperor, Tony, Obiwan
   audit/                 # Sargeras, ED-209, Harper, Vision

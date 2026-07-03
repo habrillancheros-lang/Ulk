@@ -1,6 +1,6 @@
 ---
 title: Les 9 sphères
-description: La carte du Panthéon — comment les 78 agents sont répartis par vocation.
+description: La carte du Panthéon — comment les agents sont répartis par vocation.
 section: Concepts
 order: 1
 ---

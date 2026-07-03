@@ -98,10 +98,24 @@ générateur d'export (suivi séparé).
   `{registry.count}` (templates), sur `Base.astro`, `index.astro`, `install.astro`
   (×4), `docs/index.astro`, `pantheon/index.astro` (×2). Build validé (98 pages),
   HTML de sortie propre (aucun artefact, count piloté par le registry au build).
-- **Frontmatter YAML `.md`** : reste `concepts-spheres.md:3` (`description:`) — ni
-  marqueur ni `@registry` possibles en YAML → reformuler pour retirer le nombre.
-- **Export multi-LLM** (`AGENTS.md`, `GEMINI.md`) : dériver le count dans le
-  générateur `ulk export` plutôt que via marqueur (fichiers générés).
+- **Frontmatter YAML `.md`** : ✅ **fait** (2026-07-04) — `concepts-spheres.md:3`
+  (`description:`) reformulé sans nombre (ni marqueur ni `@registry` en YAML).
+- **Multi-LLM `AGENTS.md` / `GEMINI.md`** : ✅ **fait** (2026-07-04). ⚠️ **Diagnostic
+  initial corrigé** : ces fichiers ne sont **pas générés** — `exportCodex`/`exportGemini`
+  (`export.go`) sont des **no-op** (« maintained manually »). Traités comme prose
+  manuelle : marqueur `roster` sur la ligne descriptive, count retiré des blocs
+  d'arborescence (marqueur visible en code-block). `VERTEX.md`, lui, est bien généré
+  et **dérive déjà** le count du registry (`buildVertexMD`, test
+  `TestBuildVertexMD_AgentCountReflectsRegistry`).
+
+## Couverture finale (2026-07-04)
+
+Toutes les surfaces de count vivantes sont gardées :
+- **25 marqueurs** `ulk:count` vérifiés par `check-doc-counts` (repo + site docs + AGENTS/GEMINI), gate pre-push.
+- **9 dérivations `@registry`** au build (site `.astro`).
+- **`VERTEX.md`** dérivé nativement (Go).
+- Retraits ciblés là où ni marqueur ni dérivation ne s'appliquent (frontmatter YAML, arborescences).
+- Historique daté (CHANGELOG, `docs/audits/*`) préservé.
 
 ## Alternatives écartées
 
