@@ -190,7 +190,7 @@ ulk est désormais portable vers trois CLI IA alternatives via `ulk export`. Les
 
 | Fichier | Plateforme | Contenu |
 |---------|-----------|---------|
-| `AGENTS.md` | OpenAI Codex CLI + Mistral Vibe | 78 agents groupés, 14 KB (limite 32 KiB Codex) |
+| `AGENTS.md` | OpenAI Codex CLI + Mistral Vibe | <!-- ulk:count:roster -->78<!-- /ulk:count --> agents groupés, 14 KB (limite 32 KiB Codex) |
 | `GEMINI.md` | Google Gemini CLI | Contexte + 6 sous-agents dans `.gemini/agents/` |
 | `.vibe/agents/` | Mistral Vibe | 6 configs TOML (mistral-medium-3-5 / small-3-1 / nemo) |
 | `.gemini/agents/` | Gemini CLI | 6 agents Markdown (bruce · godspeed · sargeras · 2b3 · task-runner · verify) |

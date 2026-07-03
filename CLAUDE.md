@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ulk** is an AI-assisted development toolkit — a monorepo of 78 agents for Claude Code (actifs) + 21 archivés dans `framework/agents/_archived/`.
+**ulk** is an AI-assisted development toolkit — a monorepo of <!-- ulk:count:roster -->78<!-- /ulk:count --> agents for Claude Code (actifs) + 21 archivés dans `framework/agents/_archived/`.
 
 - **framework/agents/** — Agent definitions (custom commands)
 - **framework/packages/core** — Shared TypeScript library (parser, types, GitHub client)
@@ -25,6 +25,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 node framework/cheatheet/generate-registry.cjs   # Regenerate framework/agents/registry.json + registry.md
 node framework/cheatheet/generate-commands.cjs   # Regenerate commands/ from agents/ (auto-run by install.sh)
 node framework/cheatheet/generate-credits.cjs    # Regenerate CREDITS.md
+node framework/cheatheet/check-doc-counts.cjs    # Vérifie les counts d'agents dans la prose vs registry (--fix pour resync)
 ./install.sh                                     # Install agents (compile + run ulk install)
 ./uninstall.sh                                   # Remove installation
 ulk install --audit-only                         # Audit pré-install → .ulk-reports/audit-<ts>.json
@@ -37,7 +38,7 @@ Options et community skills : @.claude/rules/install-reference.md
 
 ## Site Vitrine (site/)
 
-Astro 7 statique — design system Arcana, 9 sphères, 78 fiches agents.
+Astro 7 statique — design system Arcana, 9 sphères, <!-- ulk:count:roster -->78<!-- /ulk:count --> fiches agents.
 
 ```bash
 cd site
@@ -178,7 +179,7 @@ Capacité **native** (beta, orgs Team/Enterprise) : publier le travail d'une ses
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.
 
-Pivot agents (prochain #: **81**) — catalogue complet : `framework/agents/registry.json` + `registry.md` :
+Pivot agents (prochain #: **<!-- ulk:count:next-id -->81<!-- /ulk:count -->**) — catalogue complet : `framework/agents/registry.json` + `registry.md` :
 
 | # | Agent | Rôle |
 |---|-------|------|
@@ -203,7 +204,7 @@ Pivot agents (prochain #: **81**) — catalogue complet : `framework/agents/regi
 
 Agent models: **opus+xhigh** (orchestrateurs, audits lourds) · **haiku+low** (godspeed 00, gandalf 34) · **sonnet** (tous les autres). **fable** (Claude Fable 5, tier au-dessus d'opus, 2× prix) : session-only via `/model fable` — jamais en frontmatter sans justification mesurée. Session recommandée : `/model opus`. **Ne pas** utiliser `CLAUDE_CODE_SUBAGENT_MODEL`. Référence : `_shared/model-policy.md` · authoring : `.claude/rules/agents-authoring.md`.
 
-**Durabilité agents** (frontmatter `durability:` — *See, Act, Correct*, Wulveryck) — chaque agent est classé **amplificateur** (gagne en valeur quand le modèle progresse → `KEEP`), **compensateur** (contourne une limite actuelle → dette transitoire, `sunset_when` requis) ou **mixed**. Roster actuel : 75 amplificateurs / 2 mixed / 1 compensateur (78 agents). Rejouer l'audit à chaque sortie de modèle (kata `2026-06-05-kata-agent-durability-audit`). Réf : `_shared/model-policy.md` § Durabilité · `docs/audits/durability-2026-06-05.md`.
+**Durabilité agents** (frontmatter `durability:` — *See, Act, Correct*, Wulveryck) — chaque agent est classé **amplificateur** (gagne en valeur quand le modèle progresse → `KEEP`), **compensateur** (contourne une limite actuelle → dette transitoire, `sunset_when` requis) ou **mixed**. Roster actuel : <!-- ulk:count:dur-amplifier -->75<!-- /ulk:count --> amplificateurs / <!-- ulk:count:dur-mixed -->2<!-- /ulk:count --> mixed / <!-- ulk:count:dur-compensatory -->1<!-- /ulk:count --> compensateur (<!-- ulk:count:roster -->78<!-- /ulk:count --> agents). Rejouer l'audit à chaque sortie de modèle (kata `2026-06-05-kata-agent-durability-audit`). Réf : `_shared/model-policy.md` § Durabilité · `docs/audits/durability-2026-06-05.md`.
 
 **Archivage (2026-06-09)** : 21 agents archivés dans `framework/agents/_archived/` (traîne morte epic consolidation-maturité v7). Fusions : picsou (56) = ex-killbill + ex-picsou (26) ; benjamin (64) absorbe rodin (46). Agents persona préservés (alex 59, astride 40, brigitte 24). Rapports : `docs/audits/archivage-roster-2026-06-09.md` + `archivage-justifications-2026-06-09.md`.
 

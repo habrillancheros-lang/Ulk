@@ -42,6 +42,7 @@ fi
 if command -v node >/dev/null 2>&1; then
   node --test framework/tests/cheatheet.test.mjs || { echo "✗ cheatheet tests" >&2; exit 1; }
   node --test framework/tests/agents-golden.test.mjs || { echo "✗ agents-golden tests" >&2; exit 1; }
+  node --test framework/tests/check-doc-counts.test.mjs || { echo "✗ check-doc-counts tests" >&2; exit 1; }
 
   # --- 3. TS workspaces (si node_modules présent) ---
   if [ -d node_modules ]; then

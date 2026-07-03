@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this directory.
 
 ## Overview
 
-78 specialized AI agent definitions for the ulk toolkit. Each agent is a Markdown file with YAML frontmatter defining a focused, autonomous sub-agent for Claude Code.
+<!-- ulk:count:roster -->78<!-- /ulk:count --> specialized AI agent definitions for the ulk toolkit. Each agent is a Markdown file with YAML frontmatter defining a focused, autonomous sub-agent for Claude Code.
 
 ## Agent Definition Structure
 
@@ -26,9 +26,10 @@ Full spec: `.claude/rules/agents-authoring.md`
 
 > Auto-generated — do not edit manually.
 
-- **Machine-readable**: `registry.json` — 78 agents, full frontmatter
+- **Machine-readable**: `registry.json` — <!-- ulk:count:roster -->78<!-- /ulk:count --> agents, full frontmatter
 - **Human-readable**: `registry.md` — table by category
 - **Regenerate**: `node framework/cheatheet/generate-registry.cjs`
+- **Check counts (anti-dérive)**: `node framework/cheatheet/check-doc-counts.cjs` — vérifie que les counts d'agents dans la prose restent alignés sur le registry ; `--fix` pour resynchroniser. Chaque nombre est encadré d'un marqueur HTML-comment `ulk:count:<clé>` (clés : `roster` · `dur-amplifier`/`dur-mixed`/`dur-compensatory` · `model-opus`/`model-sonnet`/`model-haiku` · `next-id`). Câblé au hook pre-push. NE PAS marquer l'historique (CHANGELOG, `docs/audits/*`) ni les générés (`AGENTS.md`/`GEMINI.md`). Voir `docs/backlog/2026-07-04-feat-derive-agent-counts-from-registry`.
 
 ## Shared Protocols (_shared/)
 
@@ -101,8 +102,8 @@ Policy (ULK-072): an agent must not stay in `specials/` for more than 2 versions
 
 ## Model Distribution
 
-- **opus** (22 agents): orchestration complexe, analyse multi-fichiers, génération architectures, design system from-scratch, devil's advocate, killswitch destructif. See `_shared/model-policy.md`.
-- **haiku** (2 agents): diagnostic structuré read-only (godspeed, gandalf) — output JSON/tableau, sans génération créative.
+- **opus** (<!-- ulk:count:model-opus -->22<!-- /ulk:count --> agents): orchestration complexe, analyse multi-fichiers, génération architectures, design system from-scratch, devil's advocate, killswitch destructif. See `_shared/model-policy.md`.
+- **haiku** (<!-- ulk:count:model-haiku -->2<!-- /ulk:count --> agents): diagnostic structuré read-only (godspeed, gandalf) — output JSON/tableau, sans génération créative.
 - **sonnet** (all others): tâches focalisées, audits ciblés, automation.
 
 Never hardcode model versions — use aliases `fable` / `opus` / `sonnet` / `haiku` only. `fable` (Claude Fable 5, 2× le prix d'opus) est **session-only** (`/model fable`) — pas d'attribution frontmatter sans justification mesurée (`_shared/model-policy.md` § fable).

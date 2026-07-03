@@ -1,7 +1,7 @@
 ---
 title: Dériver les counts d'agents depuis le registry (anti-dérive)
 type: feat
-status: todo
+status: done
 assigned: Mathieu Drouet
 created: 2026-07-04
 edited: 2026-07-04
@@ -66,14 +66,34 @@ grepper aveuglément `[0-9]+ agents`.
 > ⚠️ Exclure par construction : `CHANGELOG.md`, `docs/audits/*`, `docs/research/*`,
 > `model-policy.md:78` (chantier daté). Ces counts sont des **faits historiques**.
 
+## Résolution (2026-07-04)
+
+Mécanisme anti-dérive livré et opérationnel. `check-doc-counts.cjs` dérive
+roster / durabilité / modèles / next-id du registry et vérifie 19 marqueurs
+atomiques ; cycle détection→`--fix` prouvé ; test node (7 cas) câblé au hook
+pre-push ; suite complète 589/589.
+
+**Décision de conception** : marqueurs **atomiques** (un nombre = un marqueur)
+plutôt que par phrase → un seul script sert FR/EN/HTML sans connaître la prose
+autour. `AGENTS.md`/`GEMINI.md` **retirés de TARGETS** : ce sont des **générés**
+(`ulk export`) — les marquer serait écrasé ; leur count doit être dérivé dans le
+générateur d'export (suivi séparé).
+
 ## Definition of Done
 
-- [ ] `check-doc-counts.cjs` : dérive roster / durabilité / modèles / prochain-ID depuis registry
-- [ ] Mode vérif (exit 1 sur divergence) + mode `--fix`
-- [ ] Marqueurs posés sur les emplacements vivants recensés (historique exclu)
-- [ ] Câblé en test node CI (échoue si dérive)
-- [ ] Golden tests verts + doc du mécanisme dans `framework/agents/CLAUDE.md`
-- [ ] `README` / `AGENTS.md` / `GEMINI.md` / site couverts (surfaces publiques)
+- [x] `check-doc-counts.cjs` : dérive roster / durabilité / modèles / next-id depuis registry
+- [x] Mode vérif (exit 1 sur divergence) + mode `--fix` (cycle prouvé)
+- [x] 19 marqueurs posés sur les emplacements vivants (historique + générés exclus)
+- [x] Câblé au hook pre-push (`scripts/hooks/pre-push`) — échoue si dérive
+- [x] Tests verts (589/589) + doc dans `framework/agents/CLAUDE.md` + Essential Commands
+- [x] `README.md` couvert (surface publique manuelle)
+
+## Reste — extensions (suivi optionnel)
+
+- **Site Astro** (`site/src/content/docs/*`) : counts prose en dur non encore
+  marqués — étendre `TARGETS` (vérifier le rendu des HTML-comments en Astro MD).
+- **Export multi-LLM** (`AGENTS.md`, `GEMINI.md`) : dériver le count dans le
+  générateur `ulk export` plutôt que via marqueur (fichiers générés).
 
 ## Alternatives écartées
 
