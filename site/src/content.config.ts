@@ -19,4 +19,19 @@ const agents = defineCollection({
   }),
 });
 
-export const collections = { agents };
+// docs — pages de documentation, content-collections natives Astro
+// Navigation pilotée par le frontmatter : `section` groupe dans la sidebar,
+// `order` trie à l'intérieur de la section. Réordonner = éditer un nombre.
+const docs = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/docs' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    section: z.string().default('Guide'),
+    order: z.number().default(99),
+    draft: z.boolean().default(false),
+    published: z.boolean().default(true),
+  }),
+});
+
+export const collections = { agents, docs };

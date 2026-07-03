@@ -1,0 +1,219 @@
+---
+import Base from './Base.astro';
+import { getPublishedDocs, groupBySection, sortSections } from '../data/docs-nav';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** id de l'entrée docs courante (ex. "demarrage" ou "reference/cli") */
+  currentSlug?: string;
+}
+
+const { title, description, currentSlug } = Astro.props;
+
+const entries = await getPublishedDocs();
+const grouped = groupBySection(entries);
+const sections = sortSections([...grouped.keys()]);
+---
+
+<Base title={title} description={description} current="/docs/">
+  <div class="container docs-shell">
+
+    <!-- ── Sidebar ── -->
+    <aside class="docs-sidebar" aria-label="Sommaire de la documentation">
+      <a href="/docs/" class={`docs-nav-home ${!currentSlug ? 'is-active' : ''}`}>
+        Documentation
+      </a>
+      {sections.map(section => (
+        <div class="docs-nav-group">
+          <p class="docs-nav-section ar-label">{section}</p>
+          <ul class="docs-nav-list">
+            {grouped.get(section)!.map(e => (
+              <li>
+                <a
+                  href={`/docs/${e.id}/`}
+                  class={`docs-nav-link ${currentSlug === e.id ? 'is-active' : ''}`}
+                  aria-current={currentSlug === e.id ? 'page' : undefined}
+                >
+                  {e.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </aside>
+
+    <!-- ── Contenu ── -->
+    <article class="docs-content prose">
+      <slot />
+    </article>
+
+  </div>
+</Base>
+
+<style>
+.docs-shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: var(--ar-space-4xl);
+  align-items: start;
+  padding-top: var(--ar-space-3xl);
+  padding-bottom: var(--ar-space-5xl);
+}
+
+/* ── Sidebar ── */
+.docs-sidebar {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+  border-right: 1px solid var(--ar-line);
+  padding-right: var(--ar-space-lg);
+}
+.docs-nav-home {
+  display: block;
+  font-family: var(--ar-font-display);
+  font-size: 18px;
+  color: var(--ar-ink);
+  text-decoration: none;
+  margin-bottom: var(--ar-space-xl);
+  transition: color var(--ar-motion-fast);
+}
+.docs-nav-home:hover,
+.docs-nav-home.is-active { color: var(--ar-magenta-ink); }
+
+.docs-nav-group { margin-bottom: var(--ar-space-xl); }
+.docs-nav-section {
+  display: block;
+  color: var(--ar-ink-3);
+  margin-bottom: var(--ar-space-sm);
+}
+.docs-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.docs-nav-link {
+  display: block;
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-body-sm);
+  color: var(--ar-ink-2);
+  text-decoration: none;
+  padding: 4px 0 4px 11px;
+  border-left: 2px solid transparent;
+  transition: color var(--ar-motion-fast), border-color var(--ar-motion-fast);
+}
+.docs-nav-link:hover { color: var(--ar-ink); }
+.docs-nav-link.is-active {
+  color: var(--ar-magenta-ink);
+  border-left-color: var(--ar-magenta-ink);
+}
+
+/* ── Prose ── */
+.docs-content { max-width: 720px; }
+.prose :global(h1) {
+  font-family: var(--ar-font-display);
+  font-size: var(--ar-text-h1);
+  line-height: var(--ar-lh-tight);
+  color: var(--ar-ink);
+  margin: 0 0 var(--ar-space-lg);
+}
+.prose :global(h2) {
+  font-family: var(--ar-font-display);
+  font-size: var(--ar-text-h2);
+  line-height: var(--ar-lh-snug);
+  color: var(--ar-ink);
+  margin: var(--ar-space-3xl) 0 var(--ar-space-md);
+  padding-top: var(--ar-space-lg);
+  border-top: 1px solid var(--ar-line);
+}
+.prose :global(h3) {
+  font-family: var(--ar-font-ui);
+  font-size: 16px;
+  font-weight: var(--ar-weight-semibold);
+  color: var(--ar-ink);
+  margin: var(--ar-space-2xl) 0 var(--ar-space-sm);
+}
+.prose :global(p),
+.prose :global(li) {
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-body);
+  line-height: var(--ar-lh-body);
+  color: var(--ar-ink-2);
+}
+.prose :global(p) { margin: 0 0 var(--ar-space-lg); }
+.prose :global(ul),
+.prose :global(ol) { margin: 0 0 var(--ar-space-lg); padding-left: var(--ar-space-xl); }
+.prose :global(li) { margin-bottom: var(--ar-space-xs); }
+.prose :global(a) {
+  color: var(--ar-aqua-ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--ar-motion-fast);
+}
+.prose :global(a:hover) { text-decoration-color: currentColor; }
+.prose :global(strong) { color: var(--ar-ink); font-weight: var(--ar-weight-semibold); }
+.prose :global(code) {
+  font-family: 'Menlo', 'Fira Mono', monospace;
+  font-size: 0.86em;
+  background: var(--ar-magenta-soft);
+  color: var(--ar-magenta-ink);
+  padding: 1px 5px;
+  border-radius: var(--ar-radius-xs);
+}
+.prose :global(pre) {
+  font-family: 'Menlo', 'Fira Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--ar-surface-2);
+  border: 1px solid var(--ar-line);
+  border-radius: var(--ar-radius-sm);
+  padding: var(--ar-space-lg) var(--ar-space-xl);
+  overflow-x: auto;
+  margin: 0 0 var(--ar-space-lg);
+}
+.prose :global(pre code) {
+  background: none;
+  color: var(--ar-aqua-ink);
+  padding: 0;
+  font-size: inherit;
+}
+.prose :global(blockquote) {
+  margin: 0 0 var(--ar-space-lg);
+  padding: var(--ar-space-sm) var(--ar-space-xl);
+  border-left: 2px solid var(--ar-magenta-ink);
+  color: var(--ar-ink-3);
+  font-style: italic;
+}
+.prose :global(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 var(--ar-space-lg);
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-body-sm);
+}
+.prose :global(th),
+.prose :global(td) {
+  text-align: left;
+  padding: var(--ar-space-sm) var(--ar-space-md);
+  border-bottom: 1px solid var(--ar-line);
+  color: var(--ar-ink-2);
+}
+.prose :global(th) { color: var(--ar-ink); font-family: var(--ar-font-ui); font-size: 12px; }
+.prose :global(hr) { border: none; border-top: 1px solid var(--ar-line); margin: var(--ar-space-2xl) 0; }
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .docs-shell { grid-template-columns: 1fr; gap: var(--ar-space-xl); }
+  .docs-sidebar {
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--ar-line);
+    padding-right: 0;
+    padding-bottom: var(--ar-space-lg);
+  }
+}
+</style>

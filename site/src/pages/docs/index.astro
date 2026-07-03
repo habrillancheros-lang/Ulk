@@ -1,0 +1,72 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { getPublishedDocs, groupBySection, sortSections } from '../../data/docs-nav';
+
+const entries = await getPublishedDocs();
+const grouped = groupBySection(entries);
+const sections = sortSections([...grouped.keys()]);
+---
+
+<DocsLayout
+  title="Documentation"
+  description="Documentation de Ulk — guides, référence CLI et concepts du Panthéon d'agents."
+>
+  <h1>Documentation</h1>
+  <p class="ar-lede doc-index-lede">
+    Guides d'usage, référence CLI et concepts qui gouvernent le Panthéon
+    des 78 agents. Commencez par le démarrage, puis explorez à votre rythme.
+  </p>
+
+  {sections.map(section => (
+    <section class="doc-index-section">
+      <h2>{section}</h2>
+      <div class="doc-index-grid">
+        {grouped.get(section)!.map(e => (
+          <a href={`/docs/${e.id}/`} class="doc-index-card">
+            <span class="doc-index-title">{e.data.title}</span>
+            {e.data.description && (
+              <span class="doc-index-desc">{e.data.description}</span>
+            )}
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</DocsLayout>
+
+<style>
+.doc-index-lede { margin-bottom: var(--ar-space-2xl); }
+.doc-index-section { margin-bottom: var(--ar-space-xl); }
+.doc-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--ar-space-md);
+}
+.doc-index-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--ar-space-lg);
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-line);
+  border-radius: var(--ar-radius-md);
+  text-decoration: none;
+  transition: border-color var(--ar-motion-fast), transform var(--ar-motion-fast);
+}
+.doc-index-card:hover {
+  border-color: var(--ar-magenta-ink);
+  transform: translateY(-1px);
+}
+.doc-index-title {
+  font-family: var(--ar-font-ui);
+  font-size: 14px;
+  font-weight: var(--ar-weight-semibold);
+  color: var(--ar-ink);
+}
+.doc-index-desc {
+  font-family: var(--ar-font-serif);
+  font-size: var(--ar-text-body-sm);
+  color: var(--ar-ink-3);
+  line-height: var(--ar-lh-body);
+}
+</style>
