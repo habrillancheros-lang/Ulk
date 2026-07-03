@@ -241,21 +241,16 @@ Implémentation du blocage : dans Phase 0, si `docs/design.md` absent, **STOP** 
 
 **Note legacy** : ancien `DESIGN.md` racine (format google-labs-code) — si présent, lire en complément mais `docs/design.md` est la source canonique. Migration : Stark/Agamotto consolident dans `docs/design.md` au prochain passage.
 
-**Étape B — Export Claude Design (si fourni en input)**
+**Étape B — Input Claude Design (si fourni)**
 
-Si l'input de l'utilisateur est un fichier `.claude-design.json` ou un fichier `.html` avec attribut `data-claude-design` :
-- Traiter comme un export Claude Design → lire `_shared/claude-design-protocol.md`
-- Extraire tokens + composants + screens depuis l'export
-- Continuer comme le mode `html` avec les données extraites
+- **HTML standalone** exporté depuis Claude Design fourni en input direct → le
+  traiter comme n'importe quel input HTML → shadcn/ui (mode `html` ci-dessous).
+  Aucun format propriétaire à parser.
+- **Synchronisation d'un projet Claude Design** (découverte des maquettes, Spec
+  Cards, suivi d'implémentation, drift) → déléguer à **vinci (80)** via l'outil
+  `DesignSync`, pas à brique.
 
-```bash
-# Détection automatique :
-# Input *.claude-design.json → bundle JSON
-# Input *.html contenant data-claude-design → HTML standalone
-```
-
-> Nécessite `./install.sh --with-claude-design-skills` (opt-in, format en beta).
-> Si non installé, afficher : "Export Claude Design détecté — activez avec --with-claude-design-skills"
+Voir `_shared/claude-design-protocol.md`.
 
 **Étape C — Design system rules Figma (précision Tailwind)**
 
