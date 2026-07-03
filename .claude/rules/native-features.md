@@ -57,3 +57,10 @@ Depuis Claude Code 2.1.154 (Opus 4.8). Claude écrit dynamiquement des scripts d
 | Verrou | plan payant + preview | disponible partout |
 
 Règle ulk : *Dynamic Workflows pour la masse mécanique homogène ; bruce/blackemperor pour l'arbitrage et le routage spécialisé.* Les deux se composent — un orchestrateur ulk peut déléguer une phase de migration brute à un dynamic workflow. À surveiller (backlog, pas d'intégration tant que la feature reste en preview + gated par plan).
+
+## Artifacts — pages web live/partageables (natif, 2026-06-18)
+Une session publie son travail comme **artifact** : page web *live, versionnée, partageable dans l'org* construite depuis le contexte complet de la session (outil `Artifact`). Republication = nouvelle version au même lien (historique + restauration). Cas d'usage : walkthrough de PR, dashboard, page d'incident/postmortem, findings sécurité liés à `file:line`, carte d'archi, récap « ce qui a mergé ».
+
+**Disponibilité** : beta, orgs **Claude Team / Enterprise** ; CLI + desktop ; pages visibles dans tout navigateur. **Privé à l'auteur par défaut**, partage org explicite, jamais public. Aucun install/flag — capacité native du harness.
+
+**Positionnement ulk** : la vérité du repo reste le Markdown versionné (`docs/audits/*.md`, `docs/backlog/*/CARD.md`) ; l'artifact est une *vue partageable par-dessus*, jamais un remplacement. Coexistence : `visual-explainer` (HTML local offline) · skill `web-artifacts-builder`/`artifact-design` (authoring du HTML) · natif (hébergé/partagé). Publier = action sortante → confirmer avant la 1ʳᵉ publication, **jamais** de secrets/tokens/hostnames internes. Agents à livrables (ed209, sargeras, 2b3, robocop, bruce, obiwan, picsou, verify, stark, strange) le **proposent** en plus du rapport. Protocole : `framework/agents/_shared/artifacts-protocol.md`.

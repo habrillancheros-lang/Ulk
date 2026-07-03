@@ -19,6 +19,7 @@ extends:
   - _shared/worktree-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/caveman-protocol.md
+  - _shared/artifacts-protocol.md
 sphere: gardiens
 epithet: "pacificateur des builds en flammes"
 ---

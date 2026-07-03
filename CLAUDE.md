@@ -170,6 +170,10 @@ Câblage : **task-runner** Phase 3.1.6 (gate dur wip→done) · **2b3** Phase 4.
 
 Référence : `_shared/plugins-protocol.md`. Clés : `/feature-dev` · `/simplify` · `/commit` · `/pr-review-toolkit:review-pr` · `/frontend-design` · `/claude-md-improver`.
 
+## Artifacts (Claude Code natif)
+
+Capacité **native** (beta, orgs Team/Enterprise) : publier le travail d'une session comme **page web live, versionnée, partageable dans l'org** via l'outil `Artifact` (aucun install). Les agents à livrables (ed209 52, sargeras 45, 2b3 08, robocop 11, bruce 25, obiwan 61, picsou 56, verify 65, stark 58, strange 16) **proposent** un artifact **en plus** du rapport `.md` — la vérité repo reste le Markdown versionné. Publier = action sortante (confirmer, pas de secrets). Coexistence : `visual-explainer` (HTML local) · `web-artifacts-builder`/`artifact-design` (authoring) · natif (hébergé). Protocole : `_shared/artifacts-protocol.md`.
+
 ## Agent System
 
 Primary entry: `/ulk:bruce` (or `"bruce"`) — auto-detects project state, orchestrates all agents.

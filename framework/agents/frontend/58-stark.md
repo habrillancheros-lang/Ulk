@@ -15,6 +15,7 @@ extends:
   - _shared/memory-protocol.md
   - _shared/design-source-protocol.md
   - _shared/update-protocol.md
+  - _shared/artifacts-protocol.md
 refuses:
   - "bash:git push --force*"
   - "bash:rm -rf*"
