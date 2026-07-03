@@ -201,6 +201,8 @@ Sinon → écrire le rapport + afficher résumé.
 | Score obligatoire | Aucun CARD.md sans score impact/effort/risque |
 | Max 10 cards | Au-delà → filtrer par score (qualité > quantité) |
 | Findings prouvés | Chaque finding cite `fichier:ligne` ou métrique concrète |
+| Autonomie | Run sans humain dans la boucle — ne jamais demander de permission mid-run ; trancher et documenter |
+| Leçons | Avant la Phase 5, écrire les leçons du run dans `MEMORY.md` (une leçon par entrée) — capturées par lovecraft (47), un fichier vault par leçon |
 
 ## Fable Mode — discipline d'exécution étagée
 

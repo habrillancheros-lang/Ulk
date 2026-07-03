@@ -5,6 +5,7 @@
 Les agents ulk utilisent des **alias relatifs** dans leur frontmatter :
 
 ```yaml
+model: fable   # → tier frontier au-dessus d'Opus (actuellement claude-fable-5) — voir § fable ci-dessous
 model: opus    # → dernier Claude Opus disponible (actuellement claude-opus-4-8)
 model: sonnet  # → dernier Claude Sonnet disponible (actuellement claude-sonnet-4-6)
 model: haiku   # → dernier Claude Haiku disponible (actuellement claude-haiku-4-5)
@@ -12,6 +13,10 @@ model: haiku   # → dernier Claude Haiku disponible (actuellement claude-haiku-
 
 **Avantage** : les agents bénéficient automatiquement des nouveaux modèles sans modification des fichiers.
 Ne jamais hardcoder une version (`claude-opus-4-5`, `claude-sonnet-4-6`) — utiliser uniquement l'alias.
+
+> **Exception — manifests `managed-agents:` (2026-06-10)** : la règle alias-only s'applique au champ `model:`. Les sections `managed-agents:` (sargeras, ed209, 2b3, ci-guard, lovecraft) pinnent une version **délibérément** — un run cloud non supervisé doit être reproductible ; un alias qui glisse change le comportement d'un run nocturne sans signal. Bump manuel des pins à chaque sortie de modèle, via le kata durabilité.
+
+> **Fable 5 ≠ nouvel Opus (2026-06-09)** : Claude Fable 5 (`claude-fable-5`) est un **nouveau tier au-dessus d'Opus** (classe Mythos), pas une montée de version d'Opus. L'alias `opus` continue donc de résoudre vers `claude-opus-4-8` — aucun agent ne bascule automatiquement. Prix : $10/$50 par MTok (**2×** Opus 4.8), contexte 1M, sortie 128K. Surface API identique à Opus 4.8 sauf un breaking change : `thinking: {type: "disabled"}` explicite → 400 (omettre le paramètre). Son jumeau **Mythos 5** (safeguards levés, Project Glasswing) n'a pas d'accès API public — hors périmètre ulk.
 
 ---
 
@@ -46,6 +51,31 @@ effort: xhigh   # opus — orchestration, audit, raisonnement complexe (surcharg
 ---
 
 ## Critères de décision
+
+### `model: fable` — quand ?
+
+**Par défaut : jamais en frontmatter.** Fable 5 coûte 2× Opus pour un gain qui ne se justifie que sur les chantiers les plus exigeants. Conformément à la règle d'or du roster (la soustraction est le mode par défaut), l'usage canonique est **session-level** : `/model fable` au démarrage d'une session exceptionnelle, pas une attribution permanente d'agent.
+
+| Usage | Mécanisme |
+|-------|-----------|
+| Chantier massif ponctuel (migration multi-fichiers, refactor long-horizon) | `/model fable` en session — les sous-agents `model: sonnet/haiku` gardent leur alias |
+| Pipelines overnight autonomes (thor 74, loki 75) | **Décision 2026-06-10 (kata run #3) : rester `opus`.** Bascule frontmatter uniquement sur bench mesuré (run identique opus vs fable, qualité/coût) ou prix fable ÷ 2 — conditions de réouverture, pas de tâche bloquante |
+| Review adversariale (harper 66), audits lourds (sargeras 45) | Rester `opus` — bascule uniquement si le kata prouve un gain net au double du prix |
+
+Règle : **toute attribution `model: fable` en frontmatter doit être justifiée dans ce fichier** avec une mesure coût/gain (pas une intuition), comme pour les attributions opus.
+
+### Adaptation des prompts à Fable 5 (sessions `/model fable`)
+
+Fable 5 suit les instructions plus littéralement et raisonne mieux par défaut — les prompts écrits pour compenser les limites d'Opus le **dégradent** au lieu de l'aider.
+
+1. **Alléger avant de réinstruire.** Tester le comportement par défaut, puis ne réintroduire que les instructions dont l'absence dégrade mesurablement. Supprimer les listes énumératives prescriptives (« CRITICAL: tu DOIS… », étapes micro-détaillées) héritées des générations précédentes.
+2. **`effort` est le réglage principal.** `high` par défaut, `xhigh` pour le critique, `medium`/`low` pour le routinier. Si une tâche aboutit mais traîne → baisser d'un cran avant de toucher au prompt. **Décision 2026-06-10 (kata run #3)** : cette règle concerne l'effort **de session** (sessions fable, réglé par prompt via `/effort`) — elle ne remet pas en cause le `effort: xhigh` frontmatter des 22 agents opus, qui tournent sur Opus 4.8 (alias inchangé). La gradation ulk implémente déjà le mapping : haiku→`low` (routinier) · sonnet→`high` défaut · opus→`xhigh` (critique). À réévaluer seulement si l'alias `opus` rebascule vers un tier Fable-class.
+3. **Trois blocs système requis** — deux existent déjà dans `base-rules.md` (hérités par tous les agents) : anti-suringénierie (§ Changements chirurgicaux) · brevity (§ Concision) · **frontières diagnostic ≠ action** (§ Frontières, ajouté 2026-06-10).
+4. **Runs longs autonomes** (thor 74, loki 75, Managed Agents) : exiger l'audit de chaque claim contre un **résultat d'outil réel** (pas de déclaration sans preuve d'exécution) ; rappeler « tu opères en autonomie — ne demande pas de permission » ; prévoir des timeouts clients longs (tours de plusieurs minutes à heures).
+5. **Mémoire** : un fichier `.md` de leçons par run, une leçon par fichier — compatible direct avec le vault `docs/_memory/` (lovecraft 47).
+6. **Piège `reasoning_extraction`** : toute instruction du type « explique ton raisonnement dans la réponse » peut déclencher un refus + fallback silencieux vers Opus 4.8. **À purger des agents et skills.** État du scan 2026-06-10 : 1 seule occurrence, dans la skill vendorée `community-skills/figma/figma-code-connect/SKILL.md:92` (fichier upstream Figma — non modifié pour éviter le drift, à signaler à la prochaine mise à jour vendor).
+
+Chantier d'application sur les 77 agents : `docs/backlog/2026-06-10-task-fable-5-agent-audit/CARD.md` (fusionné avec le kata durabilité run #3).
 
 ### `model: opus` — quand ?
 
@@ -228,6 +258,8 @@ Le kata `2026-06-05-kata-agent-durability-audit` vérifie les conditions à chaq
 > vérifient au même moment.
 
 **Derniers runs :** run #1 `2026-06-05` (baseline, Sonnet 3.x) · run #2 `2026-06-09` (Claude 4.x — Sonnet 4.6 + Opus 4.8 · aucun SUNSET-NOW · 2 SUNSET-CANDIDATE inchangés).
+
+**À planifier — run #3 (trigger : Fable 5, 2026-06-09)** : la sortie d'un tier frontier au-dessus d'Opus est exactement l'événement d'invalidation visé par la règle de gouvernance 4. À évaluer en priorité : les SUNSET-CANDIDATES (un modèle 2× plus capable compresse-t-il/synthétise-t-il nativement ?) et les candidats `model: fable` (thor, loki — mesure coût/gain).
 
 ```
 1. Revue à chaque génération majeure (Opus X → Opus X+1) — retester les SUNSET-CANDIDATES
