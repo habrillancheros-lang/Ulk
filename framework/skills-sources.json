@@ -475,5 +475,29 @@
     "type": "registry",
     "description": "Migration d'un projet FoundationModels des APIs OS 26 vers OS 27/Xcode 27 — Private Cloud Compute, shared execution, fenêtres de contexte, image input, modes tool-calling, dynamic profiles, contrôles de reasoning, transcripts, custom executors. Rudrank Riyam, MIT. Hint d'invocation : isaac (27) sur un projet Swift existant (mode ENHANCE) utilisant FoundationModels.",
     "license": "MIT"
+  },
+  {
+    "slug": "fable-mode",
+    "repo": "mrtooher/fable-mode",
+    "skill": "fable-mode",
+    "type": "registry",
+    "description": "Discipline d'exécution étagée (mrtooher, MIT) — impose sur les tâches multi-fichiers/sources/sessions : plan étagé écrit (1 artefact vérifiable/étape), délégation parallèle des étapes indépendantes (1 niveau), vérification FAILABLE à chaque étape (test passe / fichier existe / source lue — jamais « ça a l'air bon »), auto-critique sceptique avant livraison (confirmer puis signaler — un flag non vérifié est lui-même une erreur). Garde-fous : seuil 3 warnings, remplacements ancrés, signaler le hors-portée. NE PAS activer sur une tâche simple en une passe. Variante inline (modèle courant). Équivalent in-prompt léger des Dynamic Workflows ; complémentaire à verify (65) et benjamin (64). Porteurs canoniques : bruce (25), obiwan (61), blackemperor (18), thor (74), loki (75). Voir _shared/fable-mode-protocol.md. ⚠️ sans rapport avec le modèle Fable 5 ni le Fast mode.",
+    "license": "MIT"
+  },
+  {
+    "slug": "fable-sonnet",
+    "repo": "mrtooher/fable-mode",
+    "skill": "fable-sonnet",
+    "type": "registry",
+    "description": "Variante de fable-mode (mrtooher, MIT) qui exécute la discipline d'exécution étagée dans un sous-agent épinglé Claude Sonnet — équilibre coût/raisonnement pour le travail volumineux délégué. Le pinning est porté par la skill (ne PAS utiliser CLAUDE_CODE_SUBAGENT_MODEL). Voir _shared/fable-mode-protocol.md.",
+    "license": "MIT"
+  },
+  {
+    "slug": "fable-haiku",
+    "repo": "mrtooher/fable-mode",
+    "skill": "fable-haiku",
+    "type": "registry",
+    "description": "Variante de fable-mode (mrtooher, MIT) qui exécute la discipline d'exécution étagée dans un sous-agent épinglé Claude Haiku — travail à fort volume, sensible au coût. Le pinning est porté par la skill (ne PAS utiliser CLAUDE_CODE_SUBAGENT_MODEL). Voir _shared/fable-mode-protocol.md.",
+    "license": "MIT"
   }
 ]

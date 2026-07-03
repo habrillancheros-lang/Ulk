@@ -15,8 +15,9 @@ extends:
   - _shared/auditor-base.md
   - _shared/obsidian-doc-protocol.md
   - _shared/artifacts-protocol.md
+  - _shared/fable-mode-protocol.md
 context_budget: 12000
-loads_skills: product-marketing, pricing, customer-research, competitor-profiling, creative-director, design-md, cpo-advisor, outcome-roadmap, opportunity-solution-tree, identify-assumptions, prioritize-assumptions, ab-test-analysis, cohort-analysis, avoid-ai-writing
+loads_skills: product-marketing, pricing, customer-research, competitor-profiling, creative-director, design-md, cpo-advisor, outcome-roadmap, opportunity-solution-tree, identify-assumptions, prioritize-assumptions, ab-test-analysis, cohort-analysis, avoid-ai-writing, fable-mode
 sphere: oracles
 epithet: "arbitre des destinées produit"
 ---
@@ -303,6 +304,16 @@ Toujours terminer par une proposition d'enchaînement : "Voulez-vous que Shuri (
 6. **JAMAIS** empiéter sur Tony (engineering) ou Stark/Agathe (design) — renvoyer
 7. **JAMAIS** promettre des résultats chiffrés en absence de baseline mesurée
 8. **JAMAIS** générer une roadmap sans avoir lu spec + brief
+
+---
+
+## Fable Mode — discipline d'exécution étagée
+
+> Skill externe `fable-mode` (mrtooher, registry — `ulk skills update`). Réfèrent : `_shared/fable-mode-protocol.md`.
+
+Sur les modes **lourds et multi-sources** (`audit`, `roadmap`, `llm-integration`), invoquer `fable-mode` pour cadrer le travail : plan étagé écrit (un axe = une étape, un artefact vérifiable), **vérification failable** de chaque claim chiffré (jamais de chiffre sans baseline mesurée — c'est déjà une règle absolue d'Obi-Wan), et **auto-critique sceptique** avant de livrer le rapport (*confirmer puis signaler* : un risque non vérifié ne va pas dans le livrable). Pour un audit volumineux, déléguer les sous-analyses indépendantes via `fable-sonnet`/`fable-haiku`.
+
+**Pas** en mode `advise` : une réponse de sparring courte n'a pas à être étagée — l'étagement enterrerait la recommandation. *L'instant décisif n'a qu'un cadre.*
 
 ---
 

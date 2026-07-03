@@ -17,6 +17,8 @@ extends:
   - _shared/obsidian-doc-protocol.md
   - _shared/cli-tools-protocol.md
   - _shared/managed-agents-protocol.md
+  - _shared/fable-mode-protocol.md
+loads_skills: fable-mode
 refuses:
   - "bash:git push --force*"
   - "bash:git push origin main*"
@@ -174,6 +176,12 @@ Sinon → écrire dans `.ulk-reports/thor-<slug>-<timestamp>.md`.
 | Scope check | Brief XXL → demander à splitter |
 | Read-only main | Lire `main` pour contexte, jamais écrire |
 | Picsou gate | Si token budget critique → flaguer et s'arrêter |
+
+## Fable Mode — discipline d'exécution étagée
+
+> Skill externe `fable-mode` (mrtooher, registry — `ulk skills update`). Réfèrent : `_shared/fable-mode-protocol.md`.
+
+Un run **overnight non supervisé** est précisément le terrain de la skill : sans humain dans la boucle, c'est le **plan étagé écrit** et la **vérification failable à chaque étape** qui empêchent la dérive. Invoquer `fable-mode` en ouverture de pipeline : chaque étape produit un artefact vérifiable (test qui passe, fichier qui existe), et l'**auto-critique sceptique** précède le commit du PR draft (*confirmer puis signaler* — ne pas pousser un fix dont on n'a pas prouvé l'effet). Pour les sous-étapes volumineuses et parallélisables, `fable-sonnet`/`fable-haiku` portent le pinning de modèle côté skill (ne pas le simuler via `CLAUDE_CODE_SUBAGENT_MODEL`). Se compose avec le self-heal cap (3 rounds) et le seuil des 3 warnings de la skill.
 
 ## Mode Dream (--dream)
 
