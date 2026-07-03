@@ -2,7 +2,9 @@ package cmd
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -326,7 +328,7 @@ func exportCopyFile(src, dst string) error {
 			}
 		}
 		if rerr != nil {
-			if rerr.Error() == "EOF" {
+			if errors.Is(rerr, io.EOF) {
 				break
 			}
 			return rerr
