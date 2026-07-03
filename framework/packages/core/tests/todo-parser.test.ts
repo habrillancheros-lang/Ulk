@@ -69,7 +69,7 @@ describe("parseTodoFile", () => {
 
 	it("parses kanban settings block", () => {
 		expect(result.kanbanSettings).toBeDefined();
-		// biome-ignore lint/style/noNonNullAssertion: test context guarantees non-null
+		// test context guarantees non-null (asserted defined above)
 		const settings = JSON.parse(result.kanbanSettings!);
 		expect(settings["kanban-plugin"]).toBe("board");
 		expect(settings["monoboard-background-gradient"]).toBe("retroFuture");

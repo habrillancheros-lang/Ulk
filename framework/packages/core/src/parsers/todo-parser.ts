@@ -111,7 +111,7 @@ function parseItem(line: string, columnStatus: TodoStatus): TodoItem | null {
 	const tags: string[] = [];
 	let tagMatch: RegExpExecArray | null;
 	const tagRe = new RegExp(TAG_RE.source, "g");
-	// biome-ignore lint/suspicious/noAssignInExpressions: idiomatic while-regex pattern
+	// idiomatic while-regex pattern (assignment in condition)
 	while ((tagMatch = tagRe.exec(rest)) !== null) {
 		const tag = tagMatch[1];
 		// Skip effort tags, and the card ID if it appears as a tag

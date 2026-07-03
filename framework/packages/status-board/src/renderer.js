@@ -69,7 +69,7 @@ function box(title, content, width = 62) {
 }
 
 function stripAnsi(str) {
-	// biome-ignore lint/suspicious/noControlCharactersInRegex: intentional ANSI escape strip
+	// intentional ANSI escape strip (control char in regex is deliberate)
 	return str.replace(/\x1b\[[0-9;]*m/g, "");
 }
 

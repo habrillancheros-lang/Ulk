@@ -18,7 +18,7 @@ const mockExecFile = execFile as unknown as ReturnType<typeof vi.fn>;
  */
 function mockSuccess(payload: unknown): void {
 	mockExecFile.mockImplementationOnce(
-		// biome-ignore lint/complexity/noBannedTypes: vitest mock callback typing
+		// vitest mock callback typing (Function matches execFile's callback shape)
 		(_cmd: string, _args: string[], _opts: unknown, cb: Function) => {
 			cb(null, JSON.stringify(payload), "");
 		},
@@ -30,7 +30,7 @@ function mockSuccess(payload: unknown): void {
  */
 function mockSuccessRaw(output: string): void {
 	mockExecFile.mockImplementationOnce(
-		// biome-ignore lint/complexity/noBannedTypes: vitest mock callback typing
+		// vitest mock callback typing (Function matches execFile's callback shape)
 		(_cmd: string, _args: string[], _opts: unknown, cb: Function) => {
 			cb(null, `${output}\n`, "");
 		},
@@ -42,7 +42,7 @@ function mockSuccessRaw(output: string): void {
  */
 function mockFailure(message: string): void {
 	mockExecFile.mockImplementationOnce(
-		// biome-ignore lint/complexity/noBannedTypes: vitest mock callback typing
+		// vitest mock callback typing (Function matches execFile's callback shape)
 		(_cmd: string, _args: string[], _opts: unknown, cb: Function) => {
 			cb(new Error(message), "", message);
 		},
@@ -58,7 +58,7 @@ const RAW_ISSUE = {
 	state: "OPEN",
 	labels: [{ name: "bug" }, { name: "P1" }],
 	assignees: [{ login: "octocat" }],
-	url: "https://github.com/owner/repo/issues/42",
+	url: "https://github.com/owner/repo/issues/42", // nocheck — test fixture
 	createdAt: "2026-01-01T00:00:00Z",
 	updatedAt: "2026-01-02T00:00:00Z",
 };
@@ -78,7 +78,7 @@ const RAW_PR_OPEN = {
 	state: "OPEN",
 	headRefName: "feat/my-feature",
 	baseRefName: "main",
-	url: "https://github.com/owner/repo/pull/7",
+	url: "https://github.com/owner/repo/pull/7", // nocheck — test fixture
 	isDraft: false,
 	createdAt: "2026-02-01T00:00:00Z",
 	updatedAt: "2026-02-02T00:00:00Z",
@@ -129,7 +129,7 @@ describe("GitHubClient.listIssues", () => {
 		expect(issue.state).toBe("open");
 		expect(issue.labels).toEqual(["bug", "P1"]);
 		expect(issue.assignees).toEqual(["octocat"]);
-		expect(issue.url).toBe("https://github.com/owner/repo/issues/42");
+		expect(issue.url).toBe("https://github.com/owner/repo/issues/42"); // nocheck — test fixture
 		expect(issue.createdAt).toBe("2026-01-01T00:00:00Z");
 		expect(issue.updatedAt).toBe("2026-01-02T00:00:00Z");
 	});
@@ -178,7 +178,7 @@ describe("GitHubClient.listIssues", () => {
 
 	it("rejects on invalid JSON output", async () => {
 		mockExecFile.mockImplementationOnce(
-			// biome-ignore lint/complexity/noBannedTypes: vitest mock callback typing
+			// vitest mock callback typing (Function matches execFile's callback shape)
 			(_cmd: string, _args: string[], _opts: unknown, cb: Function) => {
 				cb(null, "not valid json", "");
 			},
@@ -276,7 +276,7 @@ describe("GitHubClient.getPR", () => {
 		expect(pr.number).toBe(7);
 		expect(pr.state).toBe("open");
 		expect(pr.body).toBe("Feature description");
-		expect(pr.url).toBe("https://github.com/owner/repo/pull/7");
+		expect(pr.url).toBe("https://github.com/owner/repo/pull/7"); // nocheck — test fixture
 		expect(pr.createdAt).toBe("2026-02-01T00:00:00Z");
 		expect(pr.updatedAt).toBe("2026-02-02T00:00:00Z");
 	});
