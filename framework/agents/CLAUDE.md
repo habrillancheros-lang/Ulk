@@ -63,6 +63,7 @@ Full spec: `.claude/rules/agents-authoring.md`
 | `context-manifest-protocol.md` | ULK-CM1 : frontmatter étendu `context_budget` + `loads_skills` + `mcp_cap_strategy`. Bruce calcule la somme avant routing pour prévenir le context rot. |
 | `multi-provider-protocol.md` | Portabilité Multi-LLM V6 : Codex CLI (AGENTS.md) · Gemini CLI (GEMINI.md + .gemini/agents/) · Mistral Vibe (.vibe/agents/). Mapping modèles opus/sonnet/haiku par provider. |
 | `anthropic-skills-protocol.md` | **Skills officielles Anthropic** (`anthropics/skills`, 17 skills, préfixe `anthropic-` en registry) installées en **global** via `ulk skills update` → disponibles à tous les agents. Catalogue + règles de coexistence (docx/pdf/pptx/xlsx vs pandoc, frontend-design vs hallmark, webapp-testing vs mb/shot-scraper). Référencé depuis `base-rules.md`. |
+| `artifacts-protocol.md` | **Artifacts Claude Code** (capacité native, beta Team/Enterprise) : publier le travail d'une session comme page web live/versionnée/partageable via l'outil `Artifact`. Décision quand *proposer* un artifact (audit, walkthrough PR, incident, statut, dashboard, variations UX), coexistence (repo `.md` = source · `visual-explainer` = HTML local · `web-artifacts-builder`/`artifact-design` = authoring · natif = hébergé), sécurité (publier = action sortante, confirmation, pas de secrets). Hints : ed209 (52), sargeras (45), 2b3 (08), robocop (11), bruce (25), obiwan (61), picsou (56), verify (65), stark (58), strange (16). Référencé depuis `base-rules.md`. |
 
 ## Workflow Templates (blueprints/ · bundles/)
 

@@ -13,6 +13,7 @@ extends:
   - _shared/faru-protocol.md
   - _shared/obsidian-doc-protocol.md
   - _shared/context-manifest-protocol.md
+  - _shared/artifacts-protocol.md
 context_budget: 6000
 loads_files: framework/agents/_shared/verify-protocol.md
 caveman: false

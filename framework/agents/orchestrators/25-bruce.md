@@ -22,6 +22,7 @@ extends:
   - _shared/banner-mode-protocol.md
   - _shared/triple-questioning.md
   - _shared/update-check-protocol.md
+  - _shared/artifacts-protocol.md
 context_budget: 16000
 loads_mcps: linear, notion, figma
 loads_files: docs/spec.md, docs/todo.md, CLAUDE.md
