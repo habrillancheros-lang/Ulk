@@ -99,6 +99,20 @@ charge pas par défaut. **Ne pas faire confiance au résumé** (cf. `verify-prot
 si le résumé affirme « tests verts », le diff et les tests restent vérifiables dans le
 package.
 
+À la réception de ce résumé, le contrôleur **logge le dispatch** dans la piste d'audit
+des sous-agents (1 appel local, 0 token) — il en extrait `status`, `tests`, `commits`,
+`report` :
+
+```bash
+framework/tools/subagent-handoff/ledger.sh \
+  --agent "$AGENT" --model "$MODEL" --slug "$SLUG" --status "$STATUS" \
+  --tests "$TESTS" --report "$REPORT" --commits "$COMMITS"
+```
+
+C'est le pendant *gouvernance* du handoff : le handoff sort le **contenu** du contexte,
+le ledger enregistre le **fait** du dispatch et son issue. Voir
+`subagent-ledger-protocol.md`.
+
 ---
 
 ## Câblage
@@ -106,6 +120,7 @@ package.
 | Fichier | Rôle |
 |---------|------|
 | `dynamic-workflows-protocol.md` | Les `agent()` d'un Workflow échangent brief/diff/rapport via ce protocole (renvoi) |
+| `subagent-ledger-protocol.md` | Le contrôleur logge chaque dispatch (`ledger.sh`) — piste d'audit, 0 token (renvoi) |
 | `agent-teams.md` | Les teammates écrivent leurs rapports en fichiers ; le lead lit les résumés (renvoi) |
 | `task-runner (04)` | Hint au dispatch direct (Phase 2.0) : préférer le handoff par fichiers pour les gros diffs |
 | `worktree-protocol.md` | Même discipline `MAIN_REPO` absolu ; le workspace cohabite avec les worktrees |
