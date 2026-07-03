@@ -1,7 +1,7 @@
 ---
 title: Astride — conformité frontmatter (description 384 chars, phase define, context_budget)
 type: improve
-status: todo
+status: done
 assigned: Mathieu Drouet
 created: 2026-07-03
 edited: 2026-07-03
@@ -30,12 +30,12 @@ L'agent charge une skill (`loads_skills: avoid-ai-writing`) ; le manifest permet
 
 ## Critères d'acceptation
 
-- [ ] Description ≤ 200 caractères, conservant : verbe d'action initial, ≥ 5 déclencheurs distincts, synonymes ` / `, exclusion « Not for … (sargeras) / (vision) »
-- [ ] `python3 framework/tools/description-audit.py` → score astride ≥ 7/10
-- [ ] `phase:` corrigée OU justification du `define` ajoutée dans § Notes
-- [ ] `context_budget` ajouté au frontmatter (voir `_shared/context-manifest-protocol.md`)
-- [ ] `node framework/cheatheet/generate-registry.cjs` relancé, registry.json/registry.md à jour
-- [ ] `node --test framework/tests/agents-golden.test.mjs` passe
+- [x] Description ≤ 200 caractères, conservant : verbe d'action initial, ≥ 5 déclencheurs distincts, synonymes ` / `, exclusion « Not for … (sargeras) / (vision) »
+- [x] `python3 framework/tools/description-audit.py` → score astride ≥ 7/10
+- [x] `phase:` corrigée OU justification du `define` ajoutée dans § Notes
+- [x] `context_budget` ajouté au frontmatter (voir `_shared/context-manifest-protocol.md`)
+- [x] `node framework/cheatheet/generate-registry.cjs` relancé, registry.json/registry.md à jour
+- [x] `node --test framework/tests/agents-golden.test.mjs` passe
 
 ## Références
 

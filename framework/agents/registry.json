@@ -659,14 +659,15 @@
       "file": "agents/audit/40-astride.md",
       "category": "audit",
       "model": "sonnet",
-      "phase": "define",
-      "description": "Audit organizational dynamics and human factors — reads code for bus factor, governance gaps, gender lens, user exclusion, UX friction, churn signals, team misalignment (Palo Alto systemic approach, RSE, social dialogue). Use for 'strategic audit' / 'organizational review' / 'human audit' / 'user frustration' / 'astride'. Not for technical audit (sargeras) or code quality (vision).",
+      "phase": "review, define",
+      "description": "Audit organizational & human dynamics in code: bus factor, governance, gender lens, exclusion, churn. Use for 'organizational review' / 'human audit' / 'astride'. Not for technical audit (sargeras).",
       "tools": [
         "Read",
         "Glob",
         "Grep",
         "Task",
-        "AskUserQuestionTool"
+        "AskUserQuestionTool",
+        "Write"
       ],
       "invocation": "/ulk:astride or \"astride\"",
       "triggers": null,
@@ -674,7 +675,7 @@
       "outputs": null,
       "stack": null,
       "cost": null,
-      "context_budget": null,
+      "context_budget": 8000,
       "loads_skills": [
         "avoid-ai-writing"
       ],

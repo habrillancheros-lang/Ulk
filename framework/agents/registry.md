@@ -48,7 +48,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:agathe` | **opus**·xhigh | 🔍review, 🎭orchestrator | Design system guardian — reviews visual consistency, typography, palette, lay... |
 | `/ulk:alex` | sonnet | 🔍review | Audit and advise on music-tech projects — Laravel / AI / music APIs (Spotify,... |
 | `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité + greffe de modules entre projets. mode=audit (défa... |
-| `/ulk:astride` | sonnet | 💡define | Audit organizational dynamics and human factors — reads code for bus factor, ... |
+| `/ulk:astride` | sonnet | 🔍review, 💡define | Audit organizational & human dynamics in code: bus factor, governance, gender... |
 | `/ulk:ed209` | **opus**·xhigh | 🔍review | Audit de securite applicative exhaustif. 10 axes (secrets, injection, auth, a... |
 | `/ulk:feedback-loop` | sonnet | 🔍review | Detect recurring failure patterns across sessions — reverted commits, robocop... |
 | `/ulk:frodo` | **opus**·xhigh | 🔍review | Audit UX/UI across 5 generations (Boomers → Gen Alpha) — friction, cognitive ... |

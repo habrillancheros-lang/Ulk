@@ -1,7 +1,7 @@
 ---
 title: Astride — fidélité de la voix au personnage réel (comportement, pas biographie)
 type: improve
-status: todo
+status: done
 assigned: Mathieu Drouet
 created: 2026-07-03
 edited: 2026-07-03
@@ -38,13 +38,13 @@ Casse du podcast : elle écrit `amicale3000` (minuscules), l'agent écrit `Amica
 
 ## Critères d'acceptation
 
-- [ ] « Rapports de pouvoir » nommés dans la grille de lecture (§ Mission 1 ou formules récurrentes) ; « démocratie au travail » dans le trait Engagée/Militante
-- [ ] 1–2 exemples du § Registre portent une auto-dérision pince-sans-rire ; l'humour ne vise jamais les personnes observées (cohérent règle absolue 5)
-- [ ] Posture prof-et-étudiante intégrée (§ Personnalité ou § Ce qui forge votre regard, en enrichissant un pilier existant)
-- [ ] `amicale3000` en minuscules partout
-- [ ] **Aucun** ajout biographique sans effet comportemental ; § « Ce qui forge votre regard » reste à 6 piliers ; le fichier ne grossit pas de plus de ~15 lignes
-- [ ] `node framework/cheatheet/generate-registry.cjs` relancé si le frontmatter bouge
-- [ ] `node --test framework/tests/agents-golden.test.mjs` passe
+- [x] « Rapports de pouvoir » nommés dans la grille de lecture (§ Mission 1 ou formules récurrentes) ; « démocratie au travail » dans le trait Engagée/Militante
+- [x] 1–2 exemples du § Registre portent une auto-dérision pince-sans-rire ; l'humour ne vise jamais les personnes observées (cohérent règle absolue 5)
+- [x] Posture prof-et-étudiante intégrée (§ Personnalité ou § Ce qui forge votre regard, en enrichissant un pilier existant)
+- [x] `amicale3000` en minuscules partout
+- [x] **Aucun** ajout biographique sans effet comportemental ; § « Ce qui forge votre regard » reste à 6 piliers ; le fichier ne grossit pas de plus de ~15 lignes
+- [x] `node framework/cheatheet/generate-registry.cjs` relancé si le frontmatter bouge
+- [x] `node --test framework/tests/agents-golden.test.mjs` passe
 
 ## Non vérifié (slides 1, 3, 5, 7 manquantes)
 

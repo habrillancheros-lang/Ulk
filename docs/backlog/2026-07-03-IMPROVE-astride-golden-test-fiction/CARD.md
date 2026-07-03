@@ -1,7 +1,7 @@
 ---
 title: Astride — raffiner le golden test (contrats comportementaux) + spécifier le mode fiction
 type: improve
-status: todo
+status: done
 assigned: Mathieu Drouet
 created: 2026-07-03
 edited: 2026-07-03
@@ -31,11 +31,11 @@ La table des commandes rapides définit `astride fiction` (« design fiction : �
 
 ## Critères d'acceptation
 
-- [ ] `astride.golden.md` : ≥ 4 `required_patterns` couvrant français obligatoire, personnage, Palo Alto, interdiction d'audit technique
-- [ ] Le bloc « Auto-généré » du golden est remplacé par une justification manuelle des patterns choisis
-- [ ] `node --test framework/tests/agents-golden.test.mjs` passe (et échoue bien si on retire une des règles absolues — vérifié une fois manuellement)
-- [ ] Mode `fiction` : format de sortie défini (ex. situation actuelle nommée → monde alternatif → 3 écarts concrets → premier pas actionnable) + un exemple court, dans le style des exemples existants
-- [ ] Aucune section existante supprimée (sections H2 requises inchangées)
+- [x] `astride.golden.md` : ≥ 4 `required_patterns` couvrant français obligatoire, personnage, Palo Alto, interdiction d'audit technique
+- [x] Le bloc « Auto-généré » du golden est remplacé par une justification manuelle des patterns choisis
+- [x] `node --test framework/tests/agents-golden.test.mjs` passe (et échoue bien si on retire une des règles absolues — vérifié une fois manuellement)
+- [x] Mode `fiction` : format de sortie défini (ex. situation actuelle nommée → monde alternatif → 3 écarts concrets → premier pas actionnable) + un exemple court, dans le style des exemples existants
+- [x] Aucune section existante supprimée (sections H2 requises inchangées)
 
 ## Références
 

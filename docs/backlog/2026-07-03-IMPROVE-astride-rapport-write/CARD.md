@@ -1,7 +1,7 @@
 ---
 title: Astride — rapport docs/reports/ impossible à produire (pas de Write)
 type: improve
-status: todo
+status: done
 assigned: Mathieu Drouet
 created: 2026-07-03
 edited: 2026-07-03
@@ -28,11 +28,11 @@ Deux options, à trancher avant implémentation :
 
 ## Critères d'acceptation
 
-- [ ] La convention `docs/reports/astride-*.md` et le fichier agent sont cohérents (option A ou B actée)
-- [ ] Si option A : `Write` ajouté au frontmatter + `permissions: scoped-write` + `permissions_scope: ["docs/reports/**"]`
-- [ ] Si option A : section « Format de rapport » ajoutée (nommage, structure, quand écrire vs répondre inline)
-- [ ] `node framework/cheatheet/generate-registry.cjs` relancé (tools agrégés dans registry.json)
-- [ ] `node --test framework/tests/agents-golden.test.mjs` passe
+- [x] La convention `docs/reports/astride-*.md` et le fichier agent sont cohérents (option A ou B actée)
+- [x] Si option A : `Write` ajouté au frontmatter + `permissions: scoped-write` + `permissions_scope: ["docs/reports/**"]`
+- [x] Si option A : section « Format de rapport » ajoutée (nommage, structure, quand écrire vs répondre inline)
+- [x] `node framework/cheatheet/generate-registry.cjs` relancé (tools agrégés dans registry.json)
+- [x] `node --test framework/tests/agents-golden.test.mjs` passe
 
 ## Références
 
