@@ -93,10 +93,13 @@ générateur d'export (suivi séparé).
 - **Site Astro — corps Markdown** : ✅ **fait** (2026-07-04) — 4 marqueurs sur
   `concepts-spheres.md`, `workflow.md`, `demarrage.md` (2). Build Astro validé
   (98 pages) : les HTML-comments sont préservés mais invisibles au rendu.
-- **Site Astro — `.astro` + frontmatter YAML** : ~9 counts (install, Base, index,
-  docs, pantheon) + 1 frontmatter (`concepts-spheres.md:3`). Les HTML-comments n'y
-  sont **pas** valides (strings TS/JSX, YAML) → à **dériver via l'alias `@registry`**
-  (`import registry from '@registry'` → `{registry.count}`), pas via marqueur.
+- **Site Astro — `.astro`** : ✅ **fait** (2026-07-04) — 9 counts dérivés via
+  `import registry from '@registry'` → `${registry.count}` (strings TS/attributs) et
+  `{registry.count}` (templates), sur `Base.astro`, `index.astro`, `install.astro`
+  (×4), `docs/index.astro`, `pantheon/index.astro` (×2). Build validé (98 pages),
+  HTML de sortie propre (aucun artefact, count piloté par le registry au build).
+- **Frontmatter YAML `.md`** : reste `concepts-spheres.md:3` (`description:`) — ni
+  marqueur ni `@registry` possibles en YAML → reformuler pour retirer le nombre.
 - **Export multi-LLM** (`AGENTS.md`, `GEMINI.md`) : dériver le count dans le
   générateur `ulk export` plutôt que via marqueur (fichiers générés).
 

@@ -1,6 +1,7 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import { getPublishedDocs, groupBySection, sortSections } from '../../data/docs-nav';
+import registry from '@registry';
 
 const entries = await getPublishedDocs();
 const grouped = groupBySection(entries);
@@ -14,7 +15,7 @@ const sections = sortSections([...grouped.keys()]);
   <h1>Documentation</h1>
   <p class="ar-lede doc-index-lede">
     Guides d'usage, référence CLI et concepts qui gouvernent le Panthéon
-    des 78 agents. Commencez par le démarrage, puis explorez à votre rythme.
+    des {registry.count} agents. Commencez par le démarrage, puis explorez à votre rythme.
   </p>
 
   {sections.map(section => (

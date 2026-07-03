@@ -2,11 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import TarotCard from '../../components/TarotCard.astro';
 import { SPHERES } from '../../data/spheres';
+import registry from '@registry';
 ---
 
 <Base
   title="Panthéon"
-  description="Les 9 sphères de pouvoir du Panthéon Ulk — 78 agents organisés en arcanes."
+  description={`Les 9 sphères de pouvoir du Panthéon Ulk — ${registry.count} agents organisés en arcanes.`}
   current="/pantheon/"
 >
   <div class="container">
@@ -14,7 +15,7 @@ import { SPHERES } from '../../data/spheres';
       <p class="ar-kicker">Panthéon</p>
       <h1 class="ar-hero">Les 9 Sphères</h1>
       <p class="ar-lede">
-        78 agents regroupés en 9 familles d'arcanes.
+        {registry.count} agents regroupés en 9 familles d'arcanes.
         Chaque sphère gouverne un domaine du développement assisté par IA.
       </p>
     </header>
