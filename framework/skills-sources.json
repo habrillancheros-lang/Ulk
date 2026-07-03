@@ -459,5 +459,21 @@
     "type": "registry",
     "description": "Audit et réécriture de prose pour supprimer les AI-tells (46 catégories, modes detect/rewrite/edit, 6 profils contexte : docs/technical-blog/blog/linkedin/casual/investor-email, sévérités P0/P1/P2, score 0–100). Utilisée par tous les agents producteurs de prose ulk. Complémentaire à ux-writing (voix/tone) et brand-guidelines (marque). Gate 0-token via npm avoid-ai-writing-detector. Référence : _shared/avoid-ai-writing-protocol.md.",
     "license": "MIT"
+  },
+  {
+    "slug": "foundation-models-app-builder",
+    "repo": "rudrankriyam/Foundation-Models-Framework-Example",
+    "skill": "foundation-models-app-builder",
+    "type": "registry",
+    "description": "Recettes Swift self-contained pour construire des apps avec le framework Apple FoundationModels (modèle on-device, iOS 26+/macOS 26+) — sessions, structured/guided generation, dynamic schemas, tool calling, RAG, voice, HealthKit, App Intents, multilingue. Rudrank Riyam, MIT. DISTINCT d'apfel (qui expose FoundationModels en CLI pour les micro-tâches d'ulk) : ici on génère le code de l'app finale. Hint d'invocation : isaac (27) Phase 2-3 quand l'app embarque de l'IA on-device.",
+    "license": "MIT"
+  },
+  {
+    "slug": "foundation-models-os27-updater",
+    "repo": "rudrankriyam/Foundation-Models-Framework-Example",
+    "skill": "foundation-models-os27-updater",
+    "type": "registry",
+    "description": "Migration d'un projet FoundationModels des APIs OS 26 vers OS 27/Xcode 27 — Private Cloud Compute, shared execution, fenêtres de contexte, image input, modes tool-calling, dynamic profiles, contrôles de reasoning, transcripts, custom executors. Rudrank Riyam, MIT. Hint d'invocation : isaac (27) sur un projet Swift existant (mode ENHANCE) utilisant FoundationModels.",
+    "license": "MIT"
   }
 ]
