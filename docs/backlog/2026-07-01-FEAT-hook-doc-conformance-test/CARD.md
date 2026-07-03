@@ -1,11 +1,11 @@
 ---
 title: W3 — Test de conformité doc↔code des hooks (anti-entropie interne)
 type: task
-status: todo
+status: done
 assigned: robocop
 description: Ajouter un test qui parse les modes/options documentés dans les protocoles _shared/ des hooks (sentinel d'abord) et échoue si le code du hook ne les implémente pas — aurait attrapé automatiquement la divergence mode:gate documenté mais absent. Applique la philosophie de verify (65) à l'outillage de ulk lui-même.
 created: 2026-07-01
-edited: 2026-07-01
+edited: 2026-07-04
 links:
   - "[[2026-07-01-milestone-anti-entropy-gates]]"
 priority: medium
@@ -65,9 +65,31 @@ par sentinel, un seul couple.
 
 ## Critères de done
 
-- [ ] Test qui échoue si un mode documenté n'est pas implémenté (rejoue `mode: gate` pré-W1 → rouge)
-- [ ] Test qui signale un mode implémenté mais non documenté (dérive inverse)
-- [ ] Message d'échec cité `file:line`, actionnable
-- [ ] Branché dans la CI (build rouge sur divergence)
-- [ ] Paramétrable (protocole, hook) pour extension future — sans sur-ingénierie
-- [ ] Vert une fois W1 mergé (`mode: gate` implémenté)
+- [x] Test qui échoue si un mode documenté n'est pas implémenté (rejoue `mode: gate` pré-W1 → rouge)
+- [x] Test qui signale un mode implémenté mais non documenté (dérive inverse)
+- [x] Message d'échec cité `file:line`, actionnable
+- [x] Branché dans la CI (build rouge sur divergence)
+- [x] Paramétrable (protocole, hook) pour extension future — sans sur-ingénierie
+- [x] Vert une fois W1 mergé (`mode: gate` implémenté)
+
+## Implémentation (2026-07-04) · clôt l'epic
+
+| Surface | Changement |
+|---|---|
+| `framework/tests/hooks-conformance.test.mjs` (nouveau) | Parseurs purs `parseContracts` / `implementedModes` / `checkConformance` + test réel sur sentinel + **4 méta-tests** (mode manquant, mode non documenté, commentaire ignoré, affectation ≠ branche) |
+| `framework/agents/_shared/sentinel-protocol.md` | Bloc `<!-- ulk:hook-contract -->` machine-lisible (source de vérité des modes) |
+| `scripts/hooks/pre-push` | CI : `hooks-conformance` + `sentinel-hook` (W1/W2, non câblés jusqu'ici) ajoutés au gate |
+
+Mécanisme : un protocole déclare `<!-- ulk:hook-contract / hook: … / modes: … -->` ; le test
+extrait les modes documentés et vérifie que **chaque mode a une branche `mode == "x"`** (ou est
+le défaut) dans le hook, et qu'aucun mode implémenté n'est absent de la doc. Paramétrable :
+ajouter un bloc-contrat à un autre protocole suffit (refusal-scope, update-check…).
+
+Vérification : `node --test framework/tests/hooks-conformance.test.mjs` → 6/6 · suite globale 866/866.
+
+### Durcissement issu du gate review (feature-dev:code-reviewer)
+
+1 finding réel : le regex `==?` **confondait affectation et branche** — `remind` ne « comptait »
+que via sa ligne de défaut, pas via une vraie branche. Séparation en `branches` (via `==`) +
+`dflt` (1ʳᵉ affectation littérale) ; un méta-test prouve désormais qu'une réaffectation `mode = "gate"`
+ne simule pas une branche. Le `off` reste validé par le test réel (supprimer sa branche → rouge).
