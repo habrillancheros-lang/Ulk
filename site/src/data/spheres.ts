@@ -9,6 +9,15 @@ export type SphereKey =
   | 'souverains' | 'oracles' | 'forgerons' | 'juges' | 'scribes'
   | 'gardiens' | 'messagers' | 'intendants' | 'economes';
 
+/**
+ * Archétypes produit (Boris Cherny, 2026) — axe orthogonal aux sphères :
+ * les sphères découpent par fonction, les archétypes par moment du cycle
+ * de vie produit. Voir docs/research/archetypes-cherny-2026-06-30.md.
+ * prototyper → builder → sweeper → grower → maintainer
+ */
+export type Archetype =
+  | 'prototyper' | 'builder' | 'sweeper' | 'grower' | 'maintainer';
+
 export interface Sphere {
   key: SphereKey;
   number: string;
@@ -16,6 +25,8 @@ export interface Sphere {
   role: string;
   img: string;
   agents: string[];
+  /** Archétype Cherny dominant de la sphère (centre de gravité du cycle de vie). */
+  archetype: Archetype;
 }
 
 export const SPHERES: Sphere[] = [
@@ -26,6 +37,7 @@ export const SPHERES: Sphere[] = [
     role: 'Orchestration',
     img: '/illustrations/souverains-thumb.webp',
     agents: ['blackemperor', 'bruce', 'loki', 'lovecraft', 'thor'],
+    archetype: 'grower',
   },
   {
     key: 'oracles',
@@ -34,6 +46,7 @@ export const SPHERES: Sphere[] = [
     role: 'Stratégie & conseil',
     img: '/illustrations/oracles-thumb.webp',
     agents: ['obiwan', 'tony', 'astride', 'agathe', 'frodo', 'benjamin'],
+    archetype: 'grower',
   },
   {
     key: 'forgerons',
@@ -42,6 +55,7 @@ export const SPHERES: Sphere[] = [
     role: 'Build & création',
     img: '/illustrations/forgerons-thumb.webp',
     agents: ['stark', 'brique', 'khadgar', 'visual-auditor', 'happy', 'isaac', 'andreide', 'georges', 'vinci'],
+    archetype: 'builder',
   },
   {
     key: 'juges',
@@ -50,6 +64,7 @@ export const SPHERES: Sphere[] = [
     role: 'Audit & sécurité',
     img: '/illustrations/juges-thumb.webp',
     agents: ['sargeras', 'ed209', 'harper', 'harvey', 'alex', 'amiral', 'a11y-auditor', 'hardcode', 'feedback-loop', 'minitel', 'vision'],
+    archetype: 'maintainer',
   },
   {
     key: 'scribes',
@@ -58,6 +73,7 @@ export const SPHERES: Sphere[] = [
     role: 'Documentation',
     img: '/illustrations/scribes-thumb.webp',
     agents: ['shuri', 'strange', 'agamotto', 'analyze-astro', 'analyze-next', 'analyze-nuxt', 'analyze-spip', 'analyze-swiftui'],
+    archetype: 'sweeper',
   },
   {
     key: 'gardiens',
@@ -66,6 +82,7 @@ export const SPHERES: Sphere[] = [
     role: 'Contexte & hygiène',
     img: '/illustrations/gardiens-thumb.webp',
     agents: ['2b3', 'verify', 'robocop', 'task-runner', 'gandalf', 'godspeed', 'xavier', 'ci-guard', 'doc-reset', 'test-e2e', 'test-unit'],
+    archetype: 'sweeper',
   },
   {
     key: 'messagers',
@@ -74,6 +91,7 @@ export const SPHERES: Sphere[] = [
     role: 'Sync & déploiement',
     img: '/illustrations/messagers-thumb.webp',
     agents: ['bifrost', 'brigitte', 'jean-claude', 'routine', 'deploy-aws', 'deploy-cloudflare', 'deploy-docker', 'deploy-fly', 'deploy-netlify', 'deploy-vercel'],
+    archetype: 'maintainer',
   },
   {
     key: 'intendants',
@@ -87,6 +105,7 @@ export const SPHERES: Sphere[] = [
       'incidents-vps', 'migration-vps', 'documentation-vps', 'compliance-vps',
       'cleanup-vps', 'environnements-vps', 'installateur-vps',
     ],
+    archetype: 'maintainer',
   },
   {
     key: 'economes',
@@ -95,6 +114,7 @@ export const SPHERES: Sphere[] = [
     role: 'Coûts & trésor',
     img: '/illustrations/economes-thumb.webp',
     agents: ['picsou'],
+    archetype: 'maintainer',
   },
 ];
 
@@ -102,4 +122,9 @@ export const SPHERE_BY_KEY = Object.fromEntries(SPHERES.map(s => [s.key, s])) as
 
 export function sphereForAgent(slug: string): Sphere | undefined {
   return SPHERES.find(s => s.agents.includes(slug));
+}
+
+/** Sphères dont l'archétype Cherny dominant correspond. */
+export function spheresForArchetype(archetype: Archetype): Sphere[] {
+  return SPHERES.filter(s => s.archetype === archetype);
 }

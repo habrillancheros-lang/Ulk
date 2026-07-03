@@ -1,0 +1,66 @@
+---
+title: W2 — Verify (65) dans la cascade sentinel pre-push (spec↔code bloquant hors-prompt)
+type: task
+status: todo
+assigned: bruce
+description: Câbler verify (65) dans la cascade pre-push du sentinel afin que la conformité spec↔code (l'axe anti-entropie) devienne réellement bloquante au niveau harness, et pas seulement une instruction prompt de task-runner/bruce que l'agent peut ignorer ou override.
+created: 2026-07-01
+edited: 2026-07-01
+links:
+  - "[[2026-07-01-milestone-anti-entropy-gates]]"
+  - "[[2026-07-01-FEAT-sentinel-mode-gate]]"
+priority: high
+effort: M
+tags: [ulk, hooks, sentinel, verify, anti-entropy]
+---
+
+# W2 — Verify dans la cascade pre-push
+
+**ANTI-ENTROPY-W2** · [P1] · dépend de W1 (`mode: gate`)
+
+## Problème
+
+Les gates verify (65) existent (task-runner 3.1.5 bloque `wip→done`, bruce 5.0 bloque les
+audits) mais sont **prompt-level** : c'est l'agent qui décide de suivre son propre prompt,
+avec un override à chaque étape. À l'inverse, `sentinel.sh` est un **vrai hook harness** qui
+peut bloquer un `git push`… mais sa cascade est `xavier`+`ed209` (contexte/sécu) — **verify
+n'y est jamais**. Résultat : le seul rempart hors-prompt ne garde pas l'entropie produit.
+
+## Quoi faire
+
+### 1. Ajouter verify à la cascade pre-push (opt-in)
+
+Étendre la cascade pre-push de `xavier → ed209` à `xavier → ed209 → verify` **quand** le
+projet est en mode faru **et** qu'au moins une carte est touchée par le diff staged. Réutiliser
+la détection de cartes touchées déjà écrite dans 2b3 Phase 4.7.1.
+
+### 2. Bloquant seulement en `mode: gate` + CRITICAL
+
+- `mode: log`/`remind` : verify tourne, informe, **ne bloque pas** le push (flux rapide intact).
+- `mode: gate` (W1) : un finding **CRITICAL** de verify manque de preuve `pass` → push bloqué,
+  message listant les cartes en dérive + `docs/audits/verify-<slug>.md`.
+
+### 3. Périmètre restreint (KISS, règle #4)
+
+Ne déclencher que si des cartes faru sont réellement impactées. Aucune carte touchée →
+verify skip, log `⏭️`. Pas de verify sur un push de doc/config. Pas de nouveau flag : réutiliser
+`.ulk/config.json` (`sentinel.mode`) et le mode doc (`faru`).
+
+## Fichiers concernés
+
+| Fichier | Action |
+|---|---|
+| `framework/tools/hooks/sentinel.sh` | Cascade pre-push += `verify` si faru + cartes touchées |
+| `framework/agents/_shared/sentinel-protocol.md` | Documenter la cascade étendue + condition faru |
+| `framework/agents/_shared/verify-protocol.md` | Noter le point d'entrée hook (preuve `pass` émise) |
+| `framework/agents/session/65-verify.md` | Émettre la ligne de preuve `sentinel-log.jsonl` en fin de run |
+
+## Critères de done
+
+- [ ] Cascade pre-push inclut verify uniquement en mode faru + cartes touchées
+- [ ] `mode: log`/`remind` : verify informe sans bloquer (flux rapide intact)
+- [ ] `mode: gate` + CRITICAL sans preuve `pass` → push bloqué, message pédagogique
+- [ ] Aucune carte touchée → skip silencieux (`⏭️`), pas de faux positif sur push doc/config
+- [ ] verify émet sa preuve dans `sentinel-log.jsonl` (contrat W1)
+- [ ] Golden test verify inchangé + test hook cascade étendue
+- [ ] Documenté dans sentinel-protocol.md + verify-protocol.md
