@@ -28,6 +28,8 @@ Agents **non portables** sans refactoring : agents interactifs (`AskUserQuestion
 
 ### 2.1 Frontmatter `managed-agents:`
 
+> **Pinning volontaire** : le champ `model:` du manifest managed pinne une version exacte (ex. `claude-sonnet-4-6`), par exception à la règle alias-only de `model-policy.md` — reproductibilité des runs autonomes. Le bump des pins fait partie de la checklist de sortie de modèle (kata durabilité).
+
 Ajouter un bloc `managed-agents:` dans le frontmatter YAML de l'agent source (`framework/agents/<category>/<name>.md`).
 
 **Champs disponibles :**
@@ -256,6 +258,14 @@ ulk install --audit-only --with-managed-agents   # → .ulk-reports/ma-audit-<ts
 **IDs agents** : `.ulk/managed-agents/ids.json` — format `{ "agents": { "ed209": "agt_xxx", ... } }`. Ce fichier est gitignored. Les IDs sont provisionnés via l'API Anthropic lors du déploiement.
 
 ---
+
+## 3bis. Runs longs — règles (Fable 5)
+
+Les sessions managed sont des runs autonomes de longue durée (tours de plusieurs **minutes à heures**). Trois règles, héritées de `model-policy.md` § *Adaptation des prompts à Fable 5* :
+
+1. **Claim-audit** — chaque affirmation du rapport de sortie doit tracer vers un résultat d'outil réel (sortie de commande, diff, test exécuté). Pas de preuve d'exécution → pas de claim.
+2. **Autonomie explicite** — le prompt système des orchestrateurs (`orchestrators/<name>.ts`) inclut le rappel : *« tu opères en autonomie, ne demande pas de permission »*. Sans lui, l'agent peut bloquer le run sur une question sans humain pour répondre.
+3. **Timeouts clients longs** — configurer les timeouts côté client (ant CLI, orchestrateur TS) pour des tours de minutes à heures ; un timeout court tue silencieusement un run sain.
 
 ## 4. Anti-patterns
 

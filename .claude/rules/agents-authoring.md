@@ -88,7 +88,7 @@ extends:
 | `memory-protocol.md` | Agents avec mémoire persistante |
 | `simplify-principles.md` | Agents avec mode simplification |
 | `obsidian-doc-protocol.md` | Agents qui touchent `docs/spec*`, `docs/todo.md`, `docs/_memory/**` (Shuri 01, Task Runner 04, Bruce 25, 2b3 08, Lovecraft 47, Godspeed 00, …) — format Obsidian + CLIs `notesmd-cli` / `curl.md` / `defuddle` / `pandoc` |
-| `curl-md-protocol.md` | Agents qui consultent / extraient une URL (Strange 16, Shuri 01, Obi-Wan 61, Tony 50, Stark 58, Agathe 60, Jean-Claude 63, SEO-auditor 32, …) — `curl.md` est le premier réflexe ; remplace `WebFetch` et `defuddle parse <url>` |
+| `curl-md-protocol.md` | Agents qui consultent / extraient une URL (Strange 16, Shuri 01, Obi-Wan 61, Tony 50, Stark 58, Agathe 60, Jean-Claude 63, …) — `curl.md` est le premier réflexe ; remplace `WebFetch` et `defuddle parse <url>` |
 | `faru-protocol.md` | Agents qui gèrent specs/tasks en mode faru (Shuri 01, Task Runner 04, 2b3 08) — détection `DOC_MODE`, branches `docs/backlog/` vs `docs/todo.md` |
 
 ## Phase (champ obligatoire)
@@ -97,8 +97,8 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
 
 | Phase | Usage |
 |-------|-------|
-| `define` | Ideation, spec, cadrage (tony, rodin, shuri mode=spec) |
-| `plan` | Décomposition, roadmap (shuri mode=todo, ranma, decomposer) |
+| `define` | Ideation, spec, cadrage (tony, benjamin, shuri mode=spec) |
+| `plan` | Décomposition, roadmap (shuri mode=todo, bruce Phase 2) |
 | `build` | Implémentation, génération (task-runner, brique, happy, isaac, andreide) |
 | `verify` | Tests, validation visuelle (test-unit, test-e2e, visual-auditor) |
 | `review` | Audits, qualité, diagnostic (sargeras, vision, godspeed, a11y/perf/seo) |
@@ -152,6 +152,8 @@ Référence complète : `agents/_shared/model-policy.md`
 | Génération de specs/architectures (tony, happy) | Lint, type-check, commit |
 
 Ne jamais hardcoder de version de modèle — utiliser uniquement les alias `opus` / `sonnet`.
+
+**`model: fable`** (Claude Fable 5, tier au-dessus d'opus, 2× prix) : **pas d'attribution frontmatter par défaut** — usage session-only via `/model fable`. Toute attribution frontmatter exige une justification mesurée coût/gain dans `_shared/model-policy.md` § fable.
 
 ## Agents avec mémoire persistante (`.claude/agents/`)
 

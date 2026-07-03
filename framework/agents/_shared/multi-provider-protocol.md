@@ -62,9 +62,12 @@ ulk est architecturé autour du format Claude Code (frontmatter YAML + custom-co
 
 | Alias ulk | Claude Code | OpenAI Codex | Gemini CLI | Mistral Vibe |
 |-----------|-------------|--------------|------------|--------------|
+| `fable` | claude-fable-5 | o3 *(fallback)* | gemini-2.5-pro *(fallback)* | mistral-medium-3-5 *(fallback)* |
 | `opus` | claude-opus-4-8 | o3 | gemini-2.5-pro | mistral-medium-3-5 |
 | `sonnet` | claude-sonnet-4-6 | gpt-4o | gemini-2.5-flash | mistral-small-3-1 |
 | `haiku` | claude-haiku-4-5 | gpt-4o-mini | gemini-2.0-flash | mistral-nemo |
+
+> `fable` (tier frontier au-dessus d'opus, session-only par défaut — voir `model-policy.md` § fable) n'a pas d'équivalent chez les autres providers : `ulk export` retombe sur le top tier de chaque plateforme.
 
 ## Format des sous-agents Gemini (`.gemini/agents/<name>.md`)
 
