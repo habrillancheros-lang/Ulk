@@ -1,11 +1,11 @@
 ---
 title: Resync du count d'agents 77→78 — résidus vivants ambigus
-type: chore
-status: todo
+type: spec
+status: done
 assigned: Mathieu Drouet
 created: 2026-07-04
 edited: 2026-07-04
-description: Traiter les occurrences "77 agents" vivantes restantes qui exigent un arbitrage (ventilation durabilité, numérotation) et non un simple remplacement de count, suite au fix #221.
+description: "Traiter les occurrences "77 agents" vivantes restantes qui exigent un arbitrage (ventilation durabilité, numérotation) et non un simple remplacement de count, suite au fix #221."
 ---
 
 # Resync du count d'agents 77→78 — résidus vivants ambigus
@@ -53,11 +53,28 @@ counts "77→78" en une seule passe cohérente. Réf : kata
 `docs/research/*` — ces "77 agents" décrivent l'état du roster à un instant
 daté ; les réécrire falsifierait le journal.
 
+## Résolution (2026-07-04)
+
+**La prémisse « vinci non classé » était fausse.** La vérité terrain du registry
+(`jq '.agents[].durability'`) donne **75 amplifier / 2 mixed / 1 compensatory = 78** :
+vinci (80) porte déjà `durability: amplifier` dans son frontmatter. L'audit
+n'avait donc pas à être rejoué — seule la **prose dérivée** (model-policy, CLAUDE.md)
+était en retard sur le source. Réaligner suffisait.
+
+**Écart sur la numérotation** : la carte visait `prochain #: 77 → 80`, mais vinci
+**occupe déjà #80**. Le vrai prochain libre est **81** (77–79 = buffer, 80 = vinci).
+`agents-authoring.md:123` portait le même bug (« premier libre = 80 ») → corrigé
+lui aussi.
+
+**Note durable** : ces counts sont de la prose écrite à la main dérivée du registry
+→ ils re-dériveront. Fix pérenne éventuel = générer le count/la ventilation depuis
+`registry.json` plutôt que les maintenir en dur (backlog séparé si souhaité).
+
 ## Definition of Done
 
-- [ ] Audit durabilité rejoué pour vinci (80) → ventilation recalculée
-- [ ] `model-policy.md` §220/§222 : count + ventilation cohérents (78 roster)
-- [ ] `CLAUDE.md` § Durabilité + § Agent System : ventilation à jour
-- [ ] `CLAUDE.md` numérotation `prochain #: 77` → `80`
-- [ ] `node framework/cheatheet/generate-registry.cjs` + golden tests verts
-- [ ] Historique (`CHANGELOG`, `docs/audits/*`) laissé intact
+- [x] ~~Audit durabilité rejoué~~ → **déjà à jour dans le source** : vinci = amplifier (75/2/1=78)
+- [x] `model-policy.md` §220 (86 entrées — 78 agents + 8 skills) / §222 (75/2/1, 78) cohérents
+- [x] `CLAUDE.md` § Durabilité (75/2/1, 78 agents) + § site vitrine (78 fiches) à jour
+- [x] `CLAUDE.md` numérotation `prochain #: 77` → **81** (pas 80 : vinci occupe 80) + `agents-authoring.md:123`
+- [x] `generate-registry.cjs` = no-op (aucun frontmatter touché) + golden 552/552 verts
+- [x] Historique préservé : `CHANGELOG`, `docs/audits/*`, `model-policy.md:78` (chantier daté 2026-06-10)

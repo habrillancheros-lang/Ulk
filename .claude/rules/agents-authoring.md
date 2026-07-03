@@ -120,7 +120,7 @@ Indique dans quelle phase du cycle de développement l'agent opère. Référence
 
 - **Garde-fou CLAUDE.md** : un nouvel agent s'enregistre dans `registry.json` via `generate-registry.cjs`. **Ne JAMAIS ajouter de description d'agent en prose dans CLAUDE.md** — l'index racine est borné aux agents pivots (≤ 20 lignes) et se régénère depuis `registry.md`. Tout ajout dans CLAUDE.md fait grossir le contexte de toutes les sessions.
 
-- **Numérotation** : séquence `agents/NN-nom.md`. **Plage v7+ : 80–99** (premier libre = 80). Les IDs 77–79 sont un buffer non alloué.
+- **Numérotation** : séquence `agents/NN-nom.md`. **Plage v7+ : 80–99** (premier libre = 81 ; 80 = vinci). Les IDs 77–79 sont un buffer non alloué.
   Trous historiques (ne pas réutiliser) : 07, 09, 10, 12-15, 19-20, 22-23, 26, 28-33, 35-39, 42-44, 46, 51, 55, 63, 70. Voir `_shared/numbering-policy.md` pour la justification complète.
   > ⚠️ **Ne jamais attribuer un numéro manuellement** — `generate-registry.cjs` détecte les collisions et échoue en exit(1). Le golden test `agents-golden.test.mjs` valide l'unicité des IDs globaux en CI (CONSOLIDATION-2).
 - **Sous-dossiers collections** (préfixes de groupe, namespace distinct des fichiers racine) :

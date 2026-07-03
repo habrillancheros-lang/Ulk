@@ -217,9 +217,9 @@ sunset_when: "<condition d'invalidation>"        # requis si compensatory — ex
 
 Règle : **tout agent `compensatory` DOIT déclarer une `sunset_when`** (sinon la dette entre non-tracée).
 
-### Distribution (85 entrées — 77 agents + 8 skills ulk)
+### Distribution (86 entrées — 78 agents + 8 skills ulk)
 
-> ⚠️ La ventilation 5-scores ci-dessous date de l'audit de durabilité 2026-06-05 (98 agents, **pré-archivage**). Le roster actuel est de **77 agents** (74 amplificateurs / 2 mixed / 1 compensateur, cf. `CLAUDE.md` § Durabilité). Rejouer le kata `2026-06-05-kata-agent-durability-audit` pour recalculer la ventilation fine.
+> ⚠️ La ventilation 5-scores ci-dessous date de l'audit de durabilité 2026-06-05 (98 agents, **pré-archivage**). Le roster actuel est de **78 agents** (75 amplificateurs / 2 mixed / 1 compensateur, cf. `CLAUDE.md` § Durabilité). Rejouer le kata `2026-06-05-kata-agent-durability-audit` pour recalculer la ventilation fine.
 
 | Score | Catégorie | Nb | Verdict |
 |---|---|---|---|
