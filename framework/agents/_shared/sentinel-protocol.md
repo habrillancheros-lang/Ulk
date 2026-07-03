@@ -48,6 +48,16 @@ Déclenché sur toute commande Bash contenant :
 **Cascade** :
 1. **Xavier** `check` — valider projet + comptes (bon git remote, bon email, bon scope)
 2. **ED-209** `mode=quick` — scan de sécurité rapide (< 5 min, axes 1-3 : secrets, injection, auth)
+3. **Verify** (65) — *conditionnel* (W2) : conformité spec↔code des cartes poussées
+
+> **Extension verify (W2)** — le hook ajoute **verify** à la cascade pre-push
+> **uniquement si** : (a) le projet est faru (`docs/backlog/` présent) **et** (b) au
+> moins une `docs/backlog/**/CARD.md` fait partie de ce qui est poussé (range `@{u}..HEAD`
+> ou staged). Sinon → verify n'est pas requis (skip silencieux) : pas de gate spec sur un
+> push de doc/config. En `mode: gate`, verify doit alors émettre une preuve `pass`
+> (exit 0 = zéro CRITICAL) ; un finding CRITICAL (exit 1 → `fail`) bloque le push. En
+> `log`/`remind`, verify est seulement listé (informe, ne bloque pas au-delà du flag).
+> La détection git échoue **fail-open** (verify non requis) — le gate xavier+ed209 tient.
 
 ### pre-deploy (Picsou → ED-209)
 
@@ -114,8 +124,79 @@ Configuré dans `.ulk/config.json` sous la clé `sentinel` :
 | Mode | Comportement |
 |------|-------------|
 | `log` | Log l'événement, laisse passer sans interrompre |
-| `remind` | Bloque avec les instructions (défaut) |
-| `gate` | Bloque ; le flag seul ne suffit pas — exige une entrée dans `sentinel-log.jsonl` prouvant que les checks ont tourné |
+| `remind` | Bloque avec les instructions ; le flag `.ulk/sentinel-cleared` suffit à déverrouiller (défaut) |
+| `gate` | Bloque ; le flag **ne suffit pas** — exige une **preuve fraîche** (`result: pass`) dans `sentinel-log.jsonl` pour **chaque** agent de la cascade |
+
+En `remind`, le flag `.ulk/sentinel-cleared` (créé par `touch`) débloque : simple,
+mais falsifiable (le même agent qui devait lancer les checks peut créer le flag sans
+les lancer). En `gate`, le flag est **ignoré** — seule une preuve de travail émise par
+chaque agent de la cascade autorise le passage. C'est le mode *tamper-evident*.
+
+### Contrat machine-lisible (W3)
+
+Ce bloc est la **source de vérité** des modes exposés, vérifiée contre le code par
+`framework/tests/hooks-conformance.test.mjs` : tout mode listé ici doit avoir une branche
+de décision dans le hook, et tout mode branché dans le hook doit être listé ici. Il aurait
+attrapé la divergence `mode: gate` documenté-mais-absent (pré-W1). Tenir la table ci-dessus
+et ce bloc synchronisés.
+
+<!-- ulk:hook-contract
+hook: framework/tools/hooks/sentinel.sh
+modes: log, remind, gate, off
+-->
+
+---
+
+## Lignes de preuve (mode `gate`)
+
+En `gate`, chaque agent de la cascade **écrit une ligne de preuve** dans
+`sentinel-log.jsonl` en fin de run. Le hook exige, pour laisser passer, une preuve
+`result: pass` **par agent** de la cascade, **fraîche** (`ts` dans la fenêtre
+`cleared_ttl_seconds`, défaut 1800 s).
+
+**Schéma de la ligne de preuve :**
+
+```json
+{ "ts": "2026-07-04T18:00:00Z", "agent": "ed209", "result": "pass", "trigger": "pre-push" }
+```
+
+| Champ | Requis | Valeur |
+|-------|--------|--------|
+| `ts` | ✅ | horodatage UTC `%Y-%m-%dT%H:%M:%SZ` (sans fraction de seconde) |
+| `agent` | ✅ | `xavier` · `ed209` · `picsou` (nom de l'agent de la cascade) |
+| `result` | ✅ | `pass` (autorise) · `fail` (n'autorise pas — bloque) |
+| `trigger` | recommandé | `pre-push` · `pre-deploy` (contexte, non vérifié par le hook) |
+
+**Écriture (fin de run de l'agent), append-only :**
+
+```bash
+printf '%s\n' "$(python3 -c 'import json,time; print(json.dumps({
+  "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+  "agent": "ed209", "result": "pass", "trigger": "pre-push"}))')" \
+  >> .ulk-reports/sentinel-log.jsonl
+```
+
+> **Cascade complète requise** : `pre-push` exige `xavier`+`ed209`, `pre-deploy`
+> exige `picsou`+`ed209`. Une preuve manquante ou périmée → le hook nomme le check
+> absent et bloque. Un `result: fail` ne débloque jamais.
+>
+> **Fraîcheur bornée des deux côtés** : une preuve compte si `0 ≤ (now − ts) < ttl`.
+> La borne basse neutralise un `ts` dans le futur (forgé ou horloge en avance) qui
+> resterait « frais » indéfiniment.
+>
+> **Isolation de cascade** : le hook exige que le champ `trigger` de la preuve
+> corresponde au contexte courant. Une preuve `ed209 pre-deploy` ne satisfait **pas**
+> un `pre-push` — chaque check doit avoir tourné dans son contexte.
+>
+> **Fail-closed sur log illisible** : un `sentinel-log.jsonl` corrompu (non décodable)
+> ⇒ aucune preuve prouvable ⇒ **bloque** (le gate ne s'ouvre pas sur un log abîmé).
+> Seul un crash du code du hook lui-même déclenche le fail-safe `exit 0` — « pas de
+> preuve » et « bug du hook » ne sont jamais confondus.
+>
+> **Tamper-evident, pas tamper-proof** : rien n'empêche techniquement un `echo` d'une
+> fausse preuve, mais la triche devient une ligne explicite et auditable dans le log —
+> l'objectif du principe #2 de l'epic anti-entropie (rendre la divergence *coûteuse et
+> visible*, pas impossible).
 
 ---
 

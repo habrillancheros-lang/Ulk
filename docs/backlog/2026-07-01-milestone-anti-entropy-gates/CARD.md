@@ -1,11 +1,11 @@
 ---
 title: Epic — Durcir les gates anti-entropie (hors-prompt, infalsifiables, auto-vérifiés)
 type: milestone
-status: todo
+status: done
 assigned: bruce
 description: Suite à l'analyse du post « L'IA code vite… parfois trop vite » (Marc Tallec) — transformer les gardes anti-entropie ulk (verify 65, sentinel) de discipline prompt-level en contraintes harness-level tamper-evident, et se prémunir contre l'entropie interne (divergence doc↔code) par un test de conformité.
 created: 2026-07-01
-edited: 2026-07-01
+edited: 2026-07-04
 links:
   - "[[2026-07-01-FEAT-sentinel-mode-gate]]"
   - "[[2026-07-01-FEAT-verify-in-pre-push-cascade]]"

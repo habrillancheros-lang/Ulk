@@ -1,11 +1,11 @@
 ---
 title: W2 — Verify (65) dans la cascade sentinel pre-push (spec↔code bloquant hors-prompt)
 type: task
-status: todo
+status: done
 assigned: bruce
 description: Câbler verify (65) dans la cascade pre-push du sentinel afin que la conformité spec↔code (l'axe anti-entropie) devienne réellement bloquante au niveau harness, et pas seulement une instruction prompt de task-runner/bruce que l'agent peut ignorer ou override.
 created: 2026-07-01
-edited: 2026-07-01
+edited: 2026-07-04
 links:
   - "[[2026-07-01-milestone-anti-entropy-gates]]"
   - "[[2026-07-01-FEAT-sentinel-mode-gate]]"
@@ -57,10 +57,33 @@ verify skip, log `⏭️`. Pas de verify sur un push de doc/config. Pas de nouve
 
 ## Critères de done
 
-- [ ] Cascade pre-push inclut verify uniquement en mode faru + cartes touchées
-- [ ] `mode: log`/`remind` : verify informe sans bloquer (flux rapide intact)
-- [ ] `mode: gate` + CRITICAL sans preuve `pass` → push bloqué, message pédagogique
-- [ ] Aucune carte touchée → skip silencieux (`⏭️`), pas de faux positif sur push doc/config
-- [ ] verify émet sa preuve dans `sentinel-log.jsonl` (contrat W1)
-- [ ] Golden test verify inchangé + test hook cascade étendue
-- [ ] Documenté dans sentinel-protocol.md + verify-protocol.md
+- [x] Cascade pre-push inclut verify uniquement en mode faru + cartes touchées
+- [x] `mode: log`/`remind` : verify informe sans bloquer (flux rapide intact)
+- [x] `mode: gate` + CRITICAL sans preuve `pass` → push bloqué, message pédagogique
+- [x] Aucune carte touchée → skip silencieux (`⏭️`), pas de faux positif sur push doc/config
+- [x] verify émet sa preuve dans `sentinel-log.jsonl` (contrat W1)
+- [x] Golden test verify inchangé + test hook cascade étendue
+- [x] Documenté dans sentinel-protocol.md + verify-protocol.md
+
+## Implémentation (2026-07-04) · dépend de W1
+
+| Surface | Changement |
+|---|---|
+| `framework/tools/hooks/sentinel.sh` | `_pushed_cards()` (staged + range `@{u}..HEAD` avec fallback `origin/HEAD`/`origin/main`/`master`) → `cascade += ["verify"]` si faru + carte poussée ; message + log tracent les cartes ; détection **fail-open** |
+| `framework/agents/session/65-verify.md` | § *Preuve Sentinel* : émission `pass`/`fail` (exit 0/1) en fin de run, trigger `pre-push` |
+| `framework/agents/_shared/sentinel-protocol.md` | § *Extension verify (W2)* dans la cascade pre-push (conditions faru + cartes) |
+| `framework/agents/_shared/verify-protocol.md` | Ligne câblage `sentinel.sh` + encadré prompt-level vs harness-level + évolution v1.2 |
+| `framework/tests/sentinel-hook.test.mjs` | +7 tests W2 : gate exige verify, verify pass débloque, skip sans carte, non-faru, remind, **carte committée (range)**, **premier push branche neuve (fallback)**, fail-open |
+
+Vérification : `node --test framework/tests/sentinel-hook.test.mjs` → 24/24 · suite globale 853/853.
+
+### Durcissements issus du gate review (feature-dev:code-reviewer)
+
+2 findings réels (liés), corrigés :
+
+1. **Premier push d'une branche neuve non couvert** — `@{u}..HEAD` échoue sans upstream
+   (cas d'usage courant : task-runner crée une branche, commit un CARD.md, premier push).
+   `_push_range()` ajoute un fallback `origin/HEAD` → `origin/main`/`origin/master`.
+2. **Tests n'exerçaient que le chemin `--cached`** (fausse confiance sur le range) — ajout de
+   deux tests avec repo git réel + remote bare : carte **committée** (range `@{u}..HEAD`) et
+   **premier push branche neuve** (fallback). Prouvent le correctif #1.

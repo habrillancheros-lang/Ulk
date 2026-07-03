@@ -267,6 +267,14 @@ Si le rapport est trop confus ou si l'agent dérive : `/rewind` au début de la 
 | **`robocop (11)`** | Pas concerné (corrige les builds, pas la conformité spec) |
 | **`khadgar (02)`** | Coexiste : QA fonctionnelle ≠ verify spec. Les deux peuvent être enchaînés. |
 | **`sargeras (45)`** | Audit transversal ≠ verify carte. Sargeras peut citer verify mais ne le remplace pas. |
+| **`sentinel.sh` (hook, W2)** | Point d'entrée **harness** : en cascade pre-push faru + cartes touchées, verify émet une preuve `pass`/`fail` dans `sentinel-log.jsonl` (exit 0 → `pass`, exit 1 → `fail`). En `mode: gate`, un CRITICAL bloque le `git push` hors-prompt. Voir `_shared/sentinel-protocol.md` § *Extension verify*. |
+
+> **Prompt-level vs harness-level** : les câblages 2b3 / bruce / task-runner ci-dessus
+> sont *prompt-level* (l'agent choisit de suivre son prompt, override possible). Le point
+> d'entrée `sentinel.sh` (W2) est *harness-level* : le hook bloque réellement le push en
+> `mode: gate`, sans dépendre du bon vouloir de l'agent. C'est l'axe anti-entropie de
+> l'epic `2026-07-01-milestone-anti-entropy-gates` (règle #3 : déplacer la contrainte hors
+> du prompt quand elle compte).
 
 ---
 
@@ -288,6 +296,9 @@ Si le rapport est trop confus ou si l'agent dérive : `/rewind` au début de la 
 - **v1.0** — protocole de base, slash command, câblage 2b3 phase 4.7
 - **v1.1** (cet ajout) — câblage `bruce` Phase 5.0 (pre-audit gate, bloque si CRITICAL)
   + `task-runner` Phase 3.1.5 (pre-done gate, override possible avec motif)
+- **v1.2** (2026-07-04, W2) — point d'entrée **harness** : `sentinel.sh` ajoute verify à
+  la cascade pre-push (faru + cartes poussées), preuve `pass`/`fail` dans `sentinel-log.jsonl`,
+  bloquant en `mode: gate`. Premier gate verify réellement hors-prompt.
 - **v2.0** (envisagé) — mode `--ci` (json output, exit code != 0 sur CRITICAL) pour les routines cloud
 
 Source d'inspiration : `src/core/templates/workflows/verify-change.ts` d'OpenSpec

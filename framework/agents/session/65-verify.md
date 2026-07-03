@@ -250,6 +250,25 @@ Le plus critique : **JAMAIS d'auto-sélection sur ambiguïté** — toujours `As
 | **sargeras (45)** | Audit transversal — peut citer verify mais ne le remplace pas |
 | **robocop (11)** | Indépendant — fixe les builds, pas la conformité spec |
 
+## Preuve Sentinel (mode gate, pre-push)
+
+Quand un projet faru est en cascade Sentinel `mode: gate` et qu'un `git push` touche
+des cartes, le hook `sentinel.sh` (W2) ajoute **verify** à la cascade pre-push et exige
+une preuve `pass`. Verify écrit donc une **ligne de preuve** en fin de run. Mapping sur
+les codes de sortie : `0` (zéro CRITICAL) → `result: pass` ; `1` (CRITICAL) → `result: fail`
+(ne débloque pas — corriger la dérive ou `[BYPASS: raison]`). Schéma : `_shared/sentinel-protocol.md` § *Lignes de preuve*.
+
+```bash
+RESULT=pass   # ou "fail" si au moins un finding CRITICAL
+printf '%s\n' "$(python3 -c "import json,time; print(json.dumps({
+  'ts': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  'agent': 'verify', 'result': '$RESULT', 'trigger': 'pre-push'}))")" \
+  >> .ulk-reports/sentinel-log.jsonl
+```
+
+> La preuve couvre le **run** verify (toutes cartes touchées agrégées), pas une carte
+> isolée : un seul CRITICAL sur l'ensemble → `fail`.
+
 ## Notes de portage
 
 Inspiré de `/opsx:verify` (OpenSpec / Fission-AI, MIT). Adaptations ulk :

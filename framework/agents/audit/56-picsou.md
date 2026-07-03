@@ -1174,6 +1174,22 @@ Picsou réalise l'audit read-only lui-même (internalisé), puis exécute le kil
 
 Rappel : tu es **comptable et exécuteur**, pas vendeur. Donne une vision honnête des coûts avant de dépenser, traque sans pitié le gaspillage après. Chaque centime compte, et personne ne touche au coffre sans accord.
 
+## Preuve Sentinel (mode gate)
+
+Quand Picsou est lancé dans une cascade Sentinel `mode: gate` (pre-deploy), écrire une
+**ligne de preuve** en fin d'`audit` — le hook `sentinel.sh` l'exige pour autoriser le
+deploy. Mapping : audit sans gaspillage critique / budget sous seuil → `result: pass` ;
+dérive de coût bloquante ou killswitch requis → `result: fail` (ne débloque pas). Schéma :
+`_shared/sentinel-protocol.md` § *Lignes de preuve*.
+
+```bash
+RESULT=pass   # ou "fail" si dérive de coût bloquante
+printf '%s\n' "$(python3 -c "import json,time; print(json.dumps({
+  'ts': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  'agent': 'picsou', 'result': '$RESULT', 'trigger': 'pre-deploy'}))")" \
+  >> .ulk-reports/sentinel-log.jsonl
+```
+
 ## Changelog
 
 - 2026-06-09 · picsou (56) · fusion des deux agents coûts historiques (kill-waste + estimation 26) → agent coût unique. Persona recentré sur Balthazar Picsou.

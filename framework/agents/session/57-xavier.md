@@ -331,3 +331,19 @@ Hook bash pur `.claude/hooks-examples/xavier-session-check.json` : lit `.claude/
 - **Bruce (25)** : appelle Xavier au démarrage si carte absente (propose `init`).
 - **2b3 (08)** : met à jour `last_session` de la mémoire globale au commit final.
 - **Gandalf (34)** : signale carte absente sur un projet avec git remote (suggère `xavier init`).
+
+## Preuve Sentinel (mode gate)
+
+Quand Xavier est lancé dans une cascade Sentinel `mode: gate` (pre-push), écrire une
+**ligne de preuve** en fin de `check` — le hook `sentinel.sh` l'exige pour autoriser le
+push. Mapping : verdict `OK` → `result: pass` ; `MISMATCH` → `result: fail` (ne débloque
+pas ; `NEW-MACHINE` → laisser l'utilisateur trancher avant d'émettre `pass`). Schéma :
+`_shared/sentinel-protocol.md` § *Lignes de preuve*.
+
+```bash
+RESULT=pass   # ou "fail" si verdict MISMATCH
+printf '%s\n' "$(python3 -c "import json,time; print(json.dumps({
+  'ts': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  'agent': 'xavier', 'result': '$RESULT', 'trigger': 'pre-push'}))")" \
+  >> .ulk-reports/sentinel-log.jsonl
+```
