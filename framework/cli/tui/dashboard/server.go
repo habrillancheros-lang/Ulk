@@ -75,12 +75,17 @@ func startWatcher(claudeDir string, b *broadcaster) {
 	skillsDir := filepath.Join(claudeDir, "skills")
 	mcpJSON := filepath.Join(claudeDir, "mcp.json")
 
-	_ = watcher.Add(skillsDir)
-	_ = watcher.Add(mcpJSON)
+	if err := watcher.Add(skillsDir); err != nil {
+		_, _ = fmt.Fprintf(os.Stderr, "dashboard: watcher inactif sur %s: %v\n", skillsDir, err)
+	}
+	if err := watcher.Add(mcpJSON); err != nil {
+		_, _ = fmt.Fprintf(os.Stderr, "dashboard: watcher inactif sur %s: %v\n", mcpJSON, err)
+	}
 
 	go func() {
 		defer watcher.Close()
 		debounce := time.NewTimer(0)
+		defer debounce.Stop()
 		<-debounce.C // drain initial fire
 
 		for {
