@@ -1,7 +1,7 @@
 ---
 title: exportCopyFile — remplacer la boucle Read/Write manuelle par io.Copy
 type: chore
-status: todo
+status: done
 assigned: Mathieu Drouet
 created: 2026-07-03
 edited: 2026-07-03
@@ -66,10 +66,10 @@ de lecture/écriture propagées), sans buffer manuel ni sentinelle EOF à gérer
 
 ## Critères d'acceptation
 
-- [ ] Boucle Read/Write remplacée par `io.Copy` dans `exportCopyFile`
-- [ ] Import `errors` retiré s'il n'est plus référencé dans le fichier
-- [ ] `go build ./...` ✅ · `go vet ./cmd/` ✅ · `go test ./cmd/` ✅ (189 tests)
-- [ ] Garde anti-self-copy (#187) préservée et toujours testée
+- [x] Boucle Read/Write remplacée par `io.Copy` dans `exportCopyFile`
+- [x] Import `errors` retiré (devenu orphelin après le refactor)
+- [x] `go build ./...` ✅ · `go vet ./cmd/` ✅ · `go test ./cmd/` ✅ (189 tests)
+- [x] Garde anti-self-copy (#187) préservée et toujours testée (`TestExportCopyFile_SelfCopyPreservesContent` PASS)
 
 ## Priorité
 

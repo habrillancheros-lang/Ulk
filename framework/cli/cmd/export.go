@@ -2,7 +2,6 @@ package cmd
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -319,20 +318,8 @@ func exportCopyFile(src, dst string) error {
 		return err
 	}
 	defer out.Close()
-	buf := make([]byte, 32*1024)
-	for {
-		n, rerr := in.Read(buf)
-		if n > 0 {
-			if _, werr := out.Write(buf[:n]); werr != nil {
-				return werr
-			}
-		}
-		if rerr != nil {
-			if errors.Is(rerr, io.EOF) {
-				break
-			}
-			return rerr
-		}
+	if _, err := io.Copy(out, in); err != nil {
+		return err
 	}
 	return nil
 }
