@@ -103,7 +103,7 @@ Authored by ulk and shipped in the toolkit (listed for completeness).
 - **session-defaults** — session-defaults
 - **symbols** — symbols
 
-## External skills — registry (26)
+## External skills — registry (27)
 
 Fetched on demand via `ulk skills update`, declared in
 `framework/skills-sources.json`.
@@ -136,6 +136,8 @@ Fetched on demand via `ulk skills update`, declared in
   - pandoc
 - [MobAI-App/desktop-recorder-skill](https://github.com/MobAI-App/desktop-recorder-skill) — MIT · registry
   - desktop-recorder
+- [mrtooher/fable-mode](https://github.com/mrtooher/fable-mode) — MIT · registry
+  - fable-haiku, fable-mode, fable-sonnet
 - [neondatabase/agent-skills](https://github.com/neondatabase/agent-skills) — Apache-2.0 · registry
   - neon-postgres
 - [neondatabase/postgres-skills](https://github.com/neondatabase/postgres-skills) — Apache-2.0 · registry
