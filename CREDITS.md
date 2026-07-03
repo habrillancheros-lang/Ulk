@@ -103,7 +103,7 @@ Authored by ulk and shipped in the toolkit (listed for completeness).
 - **session-defaults** — session-defaults
 - **symbols** — symbols
 
-## External skills — registry (25)
+## External skills — registry (26)
 
 Fetched on demand via `ulk skills update`, declared in
 `framework/skills-sources.json`.
@@ -148,6 +148,8 @@ Fetched on demand via `ulk skills update`, declared in
   - agent-email-inbox, email-best-practices, react-email, resend, resend-cli
 - [rudrankriyam/asc-skills](https://github.com/rudrankriyam/asc-skills) — MIT · registry
   - asc-skills
+- [rudrankriyam/Foundation-Models-Framework-Example](https://github.com/rudrankriyam/Foundation-Models-Framework-Example) — MIT · registry
+  - foundation-models-app-builder, foundation-models-os27-updater
 - [shadcn/improve](https://github.com/shadcn/improve) — MIT · registry
   - improve
 - [shadcn/ui](https://github.com/shadcn/ui) — MIT · registry
@@ -433,6 +435,9 @@ If you are an upstream author and believe this file under-credits your work, or 
 
 ### v6.1.0 — 2026-06-12
 - Comptes d'agents alignés sur registry.json (77) : CLAUDE.md, framework/agents/CLAUDE.md, README.md, AGENTS.md, GEMINI.md, site (BaseLayout, docs, pantheon, ia), model-policy.md, credits-manual.json, portail releases.
+- Audit Fable 5 du roster — passe exécutée (2026-06-10) — durabilité run #3 (docs/audits/durability-2026-06-10.md : 0 SUNSET-NOW, file WATCH réduite à godspeed+xavier par l'archivage, gandalf seul SUNSET-CANDIDATE) · allègement : verdict « défaut OK » (marqueurs = labels de sévérité, pas d'instructions) · scan reasoning_extraction : 0 occurrence non-vendorée · règles runs longs câblées dans thor (74), loki (75) et managed-agents-protocol.md § 3bis · invariant « une leçon = un fichier vault » dans memory-protocol.md. Restent ouverts : benchs effort xhigh et thor/loki fable (carte en wip).
+- Adaptation prompts Fable 5 (2026-06-10) — règles canoniques dans model-policy.md § *Adaptation des prompts à Fable 5* : alléger avant de réinstruire · effort comme réglage principal · piège reasoning_extraction (« explique ton raisonnement » → refus + fallback Opus 4.8 ; scan : 1 occurrence vendorée Figma, flaguée) · règles runs longs (claim-audit contre résultats d'outils, rappel autonomie, timeouts longs) · leçons mémoire 1 fichier/run. Nouveau bloc base-rules.md § *Frontières — diagnostic ≠ action* (hérité par tous les agents ; anti-suringénierie et brevity y existaient déjà). Chantier roster : docs/backlog/2026-06-10-task-fable-5-agent-audit/CARD.md (fusionné avec kata durabilité run #3).
+- Intégration Claude Fable 5 (sortie 2026-06-09) — Fable 5 (claude-fable-5, classe Mythos) est un nouveau tier au-dessus d'Opus ($10/$50 par MTok, 2× Opus 4.8 ; contexte 1M ; surface API identique à Opus 4.8 sauf thinking: {type: "disabled"} explicite → 400). L'alias opus continue de résoudre vers claude-opus-4-8 — aucun agent ne bascule. Politique : fable est session-only (/model fable), pas d'attribution frontmatter sans mesure coût/gain ; candidats à évaluer au kata durabilité run #3 (thor 74, loki 75). Mythos 5 (safeguards levés, Project Glasswing) : pas d'accès API public, hors périmètre. Mises à jour :
 - docs/site-docs/{token-economy,reference}.md, session-defaults skill + install-reference.md — défaut effort + mentions 1M context rendues version-agnostiques (4.7/4.8).
 - framework/community-skills/hardcode-audit/ — skill /hardcode-audit (scan), :fix (migration .env + constantes nommées), :install (hook).
 

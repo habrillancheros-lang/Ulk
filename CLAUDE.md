@@ -96,7 +96,7 @@ Browser routing: *URL text → `curl.md` · stateful/login/form → `mb` · one-
 | `pandoc` | required | conversions multi-format |
 | `rtk` | required | compression sortie commandes verbose |
 
-LLM-local: `apfel` + `ollama gemma3:1b` — micro-tâches gratuites. Protocole : `_shared/local-llm-protocol.md`.
+LLM-local: `apfel` — micro-tâches gratuites (Apple Intelligence on-device). Protocole : `_shared/local-llm-protocol.md`.
 Faru (doc-mode par défaut) : `docs/backlog/YYYY-MM-DD-TYPE-SLUG/CARD.md`. Protocole : `_shared/faru-protocol.md`.
 Mode documentaire : `faru` (défaut) · `coexist` · `obsidian` (legacy). Déclaré dans frontmatter `CLAUDE.md`.
 MCP-only : Figma. CLI-first : Linear (`framework/tools/linear.sh`), Notion (`brew install notion-cli`).
