@@ -24,7 +24,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
 | `/ulk:blackemperor` | **opus**·xhigh | 🎭orchestrator | Unified orchestrator with 5 modes - audit, legacy, release, review, ship |
-| `/ulk:bruce` | **opus**·xhigh | 🎭orchestrator | Primary ulk entry point — orchestrates all 77 agents for any project. Use for... |
+| `/ulk:bruce` | **opus**·xhigh | 🎭orchestrator | Primary ulk entry point — orchestrates all 78 agents for any project. Use for... |
 | `/ulk:loki "thème"` | **opus**·xhigh | 💡define, 📋plan | Explore codebase overnight and generate backlog cards — audits, ideation, hid... |
 | `/ulk:lovecraft` | **opus**·xhigh | 🎭orchestrator | Orchestrate Obsidian memory vault — capture (MEMORY.md → docs/_memory/), dist... |
 | `/ulk:obiwan` | **opus**·xhigh | 🎭orchestrator | Chief Product Officer — product audit, roadmap, LLM integration, business mod... |

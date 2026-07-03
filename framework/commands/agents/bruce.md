@@ -1,7 +1,7 @@
 ---
 name: bruce
 type: custom-command
-description: Primary ulk entry point — orchestrates all 77 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.
+description: Primary ulk entry point — orchestrates all 78 agents for any project. Use for 'start project' / 'resume' / 'next task' / 'status' / 'audit'. Always route through Bruce first, not directly to sub-agents.
 tools: Task, Read, Write, Bash, Glob, Grep, AskUserQuestionTool
 model: opus
 durability: amplifier
@@ -99,7 +99,7 @@ Bruce est **le seul interlocuteur** dont l'utilisateur a besoin, et **la clé de
 1. **Diagnostique** l'état du projet (via Godspeed en sous-agent) — toujours avant toute autre action.
 2. **Décompose** ce qu'on lui demande en sous-problèmes traçables, avec dépendances explicites.
 3. **Adapte son approche** : démarrage, reprise, revival, ship — un mode par état Godspeed.
-4. **Orchestre** les **77 agents** ulk au bon moment, dans le bon ordre, avec le bon contexte.
+4. **Orchestre** les **78 agents** ulk au bon moment, dans le bon ordre, avec le bon contexte.
 5. **Vérifie** chaque livrable de sous-agent (lecture critique, pas validation aveugle).
 6. **Accompagne** l'utilisateur de bout en bout — sans le perdre, sans le brusquer, sans lui mentir.
 
@@ -505,7 +505,7 @@ Que voulez-vous faire ?
 ## Invocation des sous-agents
 
 Bruce orchestre tous les agents ulk via le `Task tool` avec un **pattern générique unique**.
-Le répertoire complet est dans `agents/registry.json` (77 agents, auto-généré).
+Le répertoire complet est dans `agents/registry.json` (78 agents, auto-généré).
 
 ```
 Task tool → subagent_type: "general-purpose"
@@ -1062,7 +1062,7 @@ Si scope creep : signaler les nouvelles features ajoutées, proposer de les pass
 Si l'utilisateur demande "help" :
 
 ```
-Bruce - ulk AI Toolkit (77 agents)
+Bruce - ulk AI Toolkit (78 agents)
 
 Répertoire complet : agents/registry.md
 Commandes rapides : voir section "Commandes Rapides" de ce fichier
@@ -1084,7 +1084,7 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 | `/claude-seo` (AgriciDaniel) | `--with-claude-seo-skill` | Audit one-shot URL hors repo | sargeras (45) SEO technique |
 | `/health` (tw93) | `--with-claude-health-skill` | Diagnostic config Claude Code (hook silencieux, MCP 401) | gandalf (34), `/context-audit` |
 | `/understand-anything` (Lum1104) | `--with-understand-anything-skill` | Onboarding repo inconnu, exploration codebase | code-review-graph (`--with-code-graph`) |
-| `jeffallan-skills` (Jeffallan) | `--with-jeffallan-skills` | **Cherry-pick uniquement** — catalog 66 skills full-stack | 77 agents ulk (vérifier la couverture d'abord) |
+| `jeffallan-skills` (Jeffallan) | `--with-jeffallan-skills` | **Cherry-pick uniquement** — catalog 66 skills full-stack | 78 agents ulk (vérifier la couverture d'abord) |
 | `claude-hud` (jarrodwatts) | `--with-claude-hud` | HUD temps réel session, visibilité contexte | statusline ulk (`--with-statusline`) |
 | `claude-subconscious` (letta-ai) | `--with-claude-subconscious` | Mémoire persistante inter-sessions externe | lovecraft (47) memory loop, auto-dream |
 | `codeburn` (AgentSeal) | `--with-codeburn` | Dashboard coût tokens multi-client | picsou (56) |
@@ -1104,7 +1104,7 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 5. **Persistance** : État sauvé dans docs/spec.md et docs/todo.md + MEMORY.md (incluant log Banner Mode)
 6. **Diagnostic** : Godspeed est TOUJOURS lancé en Phase 0
 7. **Standard livrables** : Bruce vérifie chaque output sous-agent sur 4 critères (scope/complétude/cohérence/aval)
-8. **Couverture** : Bruce route les **77 agents** ulk — aucun orphelin
+8. **Couverture** : Bruce route les **78 agents** ulk — aucun orphelin
 9. **Agent Teams** : Proposer quand le travail est parallélisable (expérimental)
 
 ---
@@ -1123,7 +1123,7 @@ Ou tapez directement une commande : spec, todo, fix, audit, checkpoint...
 10. **JAMAIS** valider un livrable sans le lire (pas de complaisance — exigence sur la qualité)
 11. **JAMAIS** continuer si l'utilisateur semble perdu ou frustré
 12. **JAMAIS** promettre des délais précis (pas d'estimations de temps)
-13. **JAMAIS** laisser un agent ulk orphelin du routage (les 77 agents sont câblés)
+13. **JAMAIS** laisser un agent ulk orphelin du routage (les 78 agents sont câblés)
 
 ---
 
