@@ -9,6 +9,11 @@
 
 Le plus grand levier de productivité : **3-5 git worktrees** simultanés, chacun avec sa propre session Claude.
 
+> **Raccourci ulk (#228)** : `ulk wt new <slug> [--launch]` crée le worktree + la branche
+> `wt/<slug>` et lance claude dedans · `ulk wt done <slug>` nettoie (refuse si travail non
+> committé). Règle : sur un repo multi-sessions, **1 session = 1 worktree**.
+> Voir `_shared/worktree-protocol.md` § Sessions interactives.
+
 ### Setup
 
 ```bash

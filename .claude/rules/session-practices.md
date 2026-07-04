@@ -79,6 +79,7 @@ Activation via `./install.sh --with-session-defaults` (skill `/session-defaults`
 | Contexte > 80% | `/clear` immédiat |
 | Ajout/retrait MCP envisagé mid-session | Attendre la prochaine session (Règle 5) |
 | `/model` mid-session | Relancer la session avec le bon modèle (Règle 5) |
+| Autre session Claude active sur le même working tree | Isoler : `ulk wt new <slug>` ou EnterWorktree — 1 session = 1 worktree (#228) |
 
 ## Anti-Patterns
 

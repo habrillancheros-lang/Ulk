@@ -1,6 +1,38 @@
 # Worktree Isolation Protocol
 
-> Référence pour les agents qui déclarent `isolation: worktree` dans leur frontmatter (Claude Code 2.1.49+).
+> Référence pour les agents qui déclarent `isolation: worktree` dans leur frontmatter (Claude Code 2.1.49+),
+> et pour l'isolation des **sessions interactives** (`ulk wt`, #228).
+
+## Sessions interactives — 1 session = 1 worktree (#228)
+
+Plusieurs sessions Claude sur le **même working tree** se marchent dessus :
+un `checkout` concurrent bascule la branche de *tout* l'arbre (git est
+mono-branche par arbre), un `git add -A` embarque le travail non committé
+d'une autre session, un `npm run prepare` concurrent écrase `.git/hooks/`.
+
+**Règle** : sur un repo travaillé par plusieurs sessions, chaque session
+interactive démarre dans son propre worktree.
+
+```bash
+ulk wt new issue-228            # crée ../<repo>-wt-issue-228 (branche wt/issue-228)
+ulk wt new issue-228 --launch   # idem, puis lance claude dedans
+ulk wt list                     # worktrees du repo courant
+ulk wt done issue-228           # supprime le worktree une fois le travail committé
+```
+
+Politique `wt done` : on protège le **travail**, pas la branche — un worktree
+sale (fichiers non committés) bloque la suppression (`--force` pour passer
+outre) ; une branche non mergée survit (`git branch -d` fail-safe, signalé).
+
+Alternatives équivalentes : l'outil natif `EnterWorktree` (la session s'isole
+elle-même, worktree sous `.claude/worktrees/`) ou `git worktree add` manuel
+(voir `claude-code-mastery.md` §1).
+
+**Filet de détection** (opt-in `--with-worktree-guard`) : hook SessionStart
+`worktree-guard.sh` — lockfiles `.ulk/sessions/<session_id>` dans le repo
+principal, purge par PID mort ou âge > 24h, avertissement propose-only si une
+autre session vivante partage l'arbre. 0 token hors collision. Une session déjà
+dans un worktree lié ne locke pas et n'est jamais avertie.
 
 ## Principe
 

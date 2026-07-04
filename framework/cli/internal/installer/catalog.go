@@ -299,6 +299,16 @@ var All = []Installable{
 		scriptSrc: "review-gate.sh",
 		configSrc: "review-gate.json",
 	},
+	&HookModule{
+		base: base{key: "worktree-guard", flag: "--with-worktree-guard", label: "worktree-guard", description: "détecte les sessions Claude concurrentes sur un même working tree → recommande un worktree (#228)", category: "hooks",
+			pedagogy: Pedagogy{
+				Why:     "Deux sessions Claude sur le même working tree se marchent dessus : checkout concurrent, add croisé, hooks écrasés.",
+				Unlocks: "Avertissement SessionStart : recommande `ulk wt new` si une autre session est active.",
+				Without: "Les collisions entre sessions ne sont détectées qu'après coup, au diff ou au commit cassé.",
+			}},
+		scriptSrc: "worktree-guard.sh",
+		configSrc: "worktree-guard.json",
+	},
 
 	// --- Optional skills (continued) ---
 	&SkillModule{
