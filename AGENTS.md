@@ -1,9 +1,11 @@
 # ulk — AI-Assisted Development Toolkit
 
-> **Compatible avec** : OpenAI Codex CLI · Mistral Vibe · Google Gemini CLI (voir aussi `GEMINI.md`)
+> **Compatible avec** : Mistral Vibe
 >
-> ulk est un monorepo de **<!-- ulk:count:roster -->78<!-- /ulk:count --> agents IA spécialisés** pour Claude Code, portable vers d'autres CLI LLM.
+> ulk est un monorepo de **<!-- ulk:count:roster -->78<!-- /ulk:count --> agents IA spécialisés** pour Claude Code, portable vers Mistral Vibe.
 > Ce fichier fournit le contexte projet pour que l'agent puisse travailler efficacement dans ce repo.
+>
+> **Dossier trusté requis** : Vibe ne lit ce fichier que si le dossier est trusté (`vibe` → trust prompt). Sans trust : aucun contexte projet n'est chargé.
 
 ## Qu'est-ce qu'ulk ?
 
@@ -230,12 +232,10 @@ notesmd-cli               # Vault Obsidian sans app desktop
 | `ux-writing` | minitel (67) | UX writing / microcopy standards |
 | `gstack` | isaac (27) | Browser headless QA + équipe virtuelle 23 spécialistes (garrytan/gstack, MIT, 103k★) |
 
-## Multi-LLM — Ce fichier est partagé entre Codex et Mistral Vibe
+## Mistral Vibe — Ce fichier est le contexte projet de Vibe
 
-Si tu utilises **OpenAI Codex CLI** : ce fichier est lu automatiquement depuis la racine git. Les agents ulk sont disponibles comme inspiration de prompts spécialisés.
+Vibe lit `AGENTS.md` à la racine du repo au démarrage de session, **uniquement si le dossier est trusté** (`vibe` → trust prompt). Sans trust, aucun contexte projet n'est chargé.
 
-Si tu utilises **Mistral Vibe** : ce fichier est lu au démarrage de session. Pour les configs agents Mistral, voir `.vibe/agents/`.
+Pour les sous-agents Vibe (configs TOML), voir `.vibe/agents/*.toml` — régénérables via `ulk export --target mistral`.
 
-Si tu utilises **Google Gemini CLI** : voir `GEMINI.md` + `.gemini/agents/` pour les sous-agents natifs.
-
-> Référence protocole : `framework/agents/_shared/multi-provider-protocol.md`
+> Référence protocole : `framework/agents/_shared/vibe-protocol.md`

@@ -27,7 +27,8 @@ required_patterns:
   - "panel"
   - "cross"
   - "ulk ma"
-  - "codex"
+  - "command -v vibe"
+  - "vibe -p"
   - "Reviewer A"
   - "Reviewer B"
   - "moyenne"
@@ -66,8 +67,9 @@ forbidden_patterns:
   motivé la création de l'agent.
 - **`fallback`** : graceful degradation obligatoire (base-rules) — si le provider
   externe est injoignable, on retombe sur panel sans échec silencieux.
-- **`ulk ma` + `codex`** : les deux chemins concrets du mode cross. S'ils
-  disparaissent, le mode cross devient une promesse vide.
+- **`vibe -p` + `ulk ma`** : les deux chemins concrets du mode cross (Wave Vibe
+  2026-07 : Vibe remplace Codex comme reviewer B). S'ils disparaissent, le mode
+  cross devient une promesse vide.
 - **`secret`** : garde-fou de sécurité — ne jamais transmettre de secrets à un
   provider externe. Invariant non négociable.
 - **Distinction `verify (65)` / `ed209 (52)`** : Harvey *note la qualité*

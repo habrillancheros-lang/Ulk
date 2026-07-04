@@ -55,7 +55,6 @@ var reconcileTargets = []string{
 	"framework/agents/registry.md",
 	"CLAUDE.md",
 	"AGENTS.md",
-	"GEMINI.md",
 	"README.md",
 	"framework/agents/CLAUDE.md",
 }

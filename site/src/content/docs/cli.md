@@ -43,11 +43,13 @@ ulk skills update            # récupérer / mettre à jour
 ## Multi-LLM
 
 ```bash
-ulk export --target codex|gemini|mistral|all
+ulk export --target vibe
 ```
 
-Génère le contexte des agents pour d'autres CLIs (`AGENTS.md`, `GEMINI.md`,
-`.gemini/agents/`…), afin de porter le Panthéon hors de Claude Code.
+Génère les configs TOML des 8 sous-agents pivots pour Mistral Vibe
+(`.vibe/agents/`), dérivées de `registry.json`,
+afin de porter le Panthéon hors de Claude Code. `AGENTS.md` (contexte
+projet lu par Vibe) est maintenu à la main.
 
 ## Tableau de bord
 

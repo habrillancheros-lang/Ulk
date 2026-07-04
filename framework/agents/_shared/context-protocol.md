@@ -74,8 +74,9 @@ Après que spec-writer (ou le premier agent) termine :
 ### 2. Prompt enrichi pour les sous-agents
 
 ```
-Task tool → subagent_type: "code-auditor"
-Prompt: "Audit code complet. CONTEXTE PROJET:
+Task tool → subagent_type: "general-purpose"
+Prompt: "Read agents/05-vision.md then follow its instructions. Mode: audit.
+CONTEXTE PROJET:
 - Stack: Nuxt 3 + Nitro
 - Langages: TypeScript, Vue 3
 - DB: PostgreSQL via Prisma

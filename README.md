@@ -104,7 +104,7 @@ ulk migrate                   # migration state.json v0→v1
 ulk self-update [--check]     # mise à jour binaire avec vérification SHA256
 ulk install-deps              # installer les CLIs manquants (sélecteur interactif)
 ulk dashboard [--serve]       # TUI dashboard — CLIs, Skills, Agents, mises à jour
-ulk export --target all       # exporter le contexte ulk pour Codex CLI / Gemini CLI / Mistral Vibe
+ulk export --target vibe      # exporter le contexte ulk pour Mistral Vibe
 ulk ma <agent> "<prompt>"     # Managed Agents Anthropic — session cloud SSE
 ulk completion bash|zsh|fish  # autocomplétion shell
 ```
@@ -184,26 +184,22 @@ Skills installées via le marketplace Claude Code intégré (pas via `install.sh
 - **`pm-skills`** (phuryn / Pawel Huryn, MIT) — marketplace de 68 skills PM / 9 plugins (canon Teresa Torres / Cagan / Savoia). Cherry-pick : seuls `pm-product-discovery` (OST, assumption testing) + `pm-data-analytics` (A/B, cohortes) comblent des trous — les 7 autres redondent obiwan (61) / marketing-maestro (36) / frodo (62) / shuri (01). Hint : obiwan (61).
   Install : `/plugin marketplace add phuryn/pm-skills` puis `/plugin install pm-product-discovery pm-data-analytics`
 
-## Multi-LLM (v6) — Codex CLI · Gemini CLI · Mistral Vibe
+## Mistral Vibe (V7)
 
-ulk est désormais portable vers trois CLI IA alternatives via `ulk export`. Les fichiers de contexte et sous-agents sont versionnés dans le repo.
+ulk est portable vers Mistral Vibe via `ulk export`. Les fichiers de contexte et sous-agents sont versionnés dans le repo.
 
 | Fichier | Plateforme | Contenu |
 |---------|-----------|---------|
-| `AGENTS.md` | OpenAI Codex CLI + Mistral Vibe | <!-- ulk:count:roster -->78<!-- /ulk:count --> agents groupés, 14 KB (limite 32 KiB Codex) |
-| `GEMINI.md` | Google Gemini CLI | Contexte + 6 sous-agents dans `.gemini/agents/` |
-| `.vibe/agents/` | Mistral Vibe | 6 configs TOML (mistral-medium-3-5 / small-3-1 / nemo) |
-| `.gemini/agents/` | Gemini CLI | 6 agents Markdown (bruce · godspeed · sargeras · 2b3 · task-runner · verify) |
+| `AGENTS.md` | Mistral Vibe | <!-- ulk:count:roster -->78<!-- /ulk:count --> agents groupés — contexte projet lu par Vibe (dossier trusté requis), maintenu à la main |
+| `.vibe/agents/` | Mistral Vibe | 8 configs TOML générées depuis registry.json (alias API `-latest`) |
 
 ```bash
-ulk export --target codex    # → AGENTS.md
-ulk export --target gemini   # → GEMINI.md + .gemini/agents/
-ulk export --target mistral  # → .vibe/agents/
-ulk export --target all      # → tous les formats
-ulk export --target all --output /path/to/project  # → autre répertoire
+ulk export --target vibe     # → .vibe/agents/*.toml (8 pivots)
+ulk export --target vibe --agents bruce,godspeed   # → sélection custom
+ulk export --target vibe --output /path/to/project # → autre répertoire
 ```
 
-Protocole : `framework/agents/_shared/multi-provider-protocol.md`
+Protocole : `framework/agents/_shared/vibe-protocol.md`
 
 ## Managed Agents (Anthropic beta)
 
