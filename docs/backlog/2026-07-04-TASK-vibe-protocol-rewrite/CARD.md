@@ -52,7 +52,8 @@ l'analyse vidéo terrain.
 
 - [ ] `framework/agents/audit/73-harvey.md` — `extends: _shared/multi-provider-protocol.md`
       + prose l.250-251 → `vibe-protocol.md`
-- [ ] `framework/agents/audit/45-sargeras.md` — référence à vérifier/mettre à jour
+      (seul agent avec ce `extends:` — sargeras 45 ne cite AGENTS.md que comme
+      fichier de conventions générique à auditer, l.182/l.428 : ne pas toucher)
 - [ ] `framework/agents/CLAUDE.md` — ligne de table `multi-provider-protocol.md`
 - [ ] `CLAUDE.md` (racine) — § « Multi-LLM Support (V6) » → § « Mistral Vibe (V7) » :
       commande export, table mapping réduite, lien protocole
