@@ -3,7 +3,6 @@ package cmd
 import (
 	"encoding/json"
 	"fmt"
-	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -12,23 +11,24 @@ import (
 )
 
 var exportCmd = &cobra.Command{
-	Use:   "export --target mistral|all",
-	Short: "Export ulk agent context for other LLM CLIs",
-	Long: `Generate context files from framework/agents/registry.json for use with
-Mistral Vibe (.vibe/agents/). AGENTS.md at the repo root is the Vibe context
-file — maintained manually, not generated.
+	Use:   "export --target vibe",
+	Short: "Export ulk agent context for Mistral Vibe",
+	Long: `Generate .vibe/agents/*.toml from framework/agents/registry.json + the agent
+bodies, for use with Mistral Vibe. AGENTS.md at the repo root is the Vibe
+context file — maintained manually, not generated.
 
 Examples:
-  ulk export --target mistral
-  ulk export --target all
-  ulk export --target all --output /path/to/project --dry-run`,
+  ulk export --target vibe
+  ulk export --target vibe --agents bruce,godspeed
+  ulk export --target vibe --output /path/to/project --dry-run`,
 	RunE: runExport,
 }
 
 func init() {
 	f := exportCmd.Flags()
-	f.String("target", "", "Target CLI: mistral or all (required)")
+	f.String("target", "", "Target CLI: vibe (required)")
 	f.String("output", ".", "Output directory (default: current directory)")
+	f.String("agents", "", "Comma-separated agent names (default: the 8 pivot agents)")
 	f.Bool("dry-run", false, "Simulate without writing files")
 	_ = exportCmd.MarkFlagRequired("target")
 	rootCmd.AddCommand(exportCmd)
@@ -73,91 +73,28 @@ func runExport(cmd *cobra.Command, _ []string) error {
 		fmt.Printf("[dry-run] Source: %s (%d agents)\n", registryPath, len(registry.Agents))
 	}
 
-	switch target {
-	case "mistral", "all":
-		// "all" is an alias of "mistral" — Vibe is the only remaining export target.
-		return exportMistral(registry, sourceDir, output, dryRun)
-	case "codex", "gemini", "vertex":
-		return fmt.Errorf("target %q retiré — ulk est désormais 100%% Claude Code + Mistral Vibe ; voir framework/agents/_shared/vibe-protocol.md", target)
-	default:
-		return fmt.Errorf("unknown target %q — use mistral or all", target)
-	}
-}
-
-// ─── Mistral Vibe ─────────────────────────────────────────────────────────────
-
-func exportMistral(registry agentRegistry, sourceDir, output string, dryRun bool) error {
-	vibeAgentsDir := filepath.Join(output, ".vibe", "agents")
-	srcAgentsDir := filepath.Join(sourceDir, ".vibe", "agents")
-
-	srcEntries, err := os.ReadDir(srcAgentsDir)
-	if err != nil {
-		if dryRun {
-			fmt.Printf("[dry-run] no .vibe/agents/ source found at %s (skipped)\n", srcAgentsDir)
-		}
-		return nil
-	}
-
-	if !dryRun {
-		if err := os.MkdirAll(vibeAgentsDir, 0755); err != nil {
-			return err
-		}
-	}
-
-	count := 0
-	for _, e := range srcEntries {
-		if e.IsDir() || !strings.HasSuffix(e.Name(), ".toml") {
-			continue
-		}
-		src := filepath.Join(srcAgentsDir, e.Name())
-		dst := filepath.Join(vibeAgentsDir, e.Name())
-		if dryRun {
-			fmt.Printf("[dry-run] would copy %s → %s\n", src, dst)
-		} else {
-			if err := exportCopyFile(src, dst); err != nil {
-				return fmt.Errorf("copy %s: %w", e.Name(), err)
+	agentsFlag, _ := cmd.Flags().GetString("agents")
+	agents := vibePivots
+	if agentsFlag != "" {
+		agents = nil
+		for _, name := range strings.Split(agentsFlag, ",") {
+			if name = strings.TrimSpace(name); name != "" {
+				agents = append(agents, name)
 			}
 		}
-		count++
 	}
 
-	if dryRun {
-		fmt.Printf("[dry-run] would write .vibe/agents/ (%d TOML configs)\n", count)
-	} else {
-		fmt.Printf("✓ wrote .vibe/agents/ (%d TOML configs)\n", count)
+	switch target {
+	case "vibe", "mistral":
+		// "mistral" reste un alias silencieux pour une release, puis sera retiré.
+		return exportVibe(registry, sourceDir, output, agents, dryRun)
+	case "codex", "gemini", "vertex":
+		return fmt.Errorf("target %q retiré — ulk est désormais 100%% Claude Code + Mistral Vibe ; voir framework/agents/_shared/vibe-protocol.md", target)
+	case "all":
+		return fmt.Errorf(`target "all" retiré — une seule cible : vibe`)
+	default:
+		return fmt.Errorf("unknown target %q — use vibe", target)
 	}
-	return nil
-}
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-func exportCopyFile(src, dst string) error {
-	// Guard against self-copy: when `ulk export` runs from the repo root, the
-	// source and destination resolve to the same path. Opening dst with O_TRUNC
-	// would wipe the file to 0 bytes before src is read (issue #187). The file is
-	// already in place, so treat it as a no-op.
-	if absSrc, aerr := filepath.Abs(src); aerr == nil {
-		if absDst, berr := filepath.Abs(dst); berr == nil && absSrc == absDst {
-			return nil
-		}
-	}
-	if err := os.MkdirAll(filepath.Dir(dst), 0755); err != nil {
-		return err
-	}
-	in, err := os.Open(src)
-	if err != nil {
-		return err
-	}
-	defer in.Close()
-	out, err := os.OpenFile(dst, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
-	if err != nil {
-		return err
-	}
-	defer out.Close()
-	if _, err := io.Copy(out, in); err != nil {
-		return err
-	}
-	return nil
 }
 
 func loadAgentRegistry(path string) (agentRegistry, error) {

@@ -104,7 +104,7 @@ ulk migrate                   # migration state.json v0→v1
 ulk self-update [--check]     # mise à jour binaire avec vérification SHA256
 ulk install-deps              # installer les CLIs manquants (sélecteur interactif)
 ulk dashboard [--serve]       # TUI dashboard — CLIs, Skills, Agents, mises à jour
-ulk export --target all       # exporter le contexte ulk pour Mistral Vibe
+ulk export --target vibe      # exporter le contexte ulk pour Mistral Vibe
 ulk ma <agent> "<prompt>"     # Managed Agents Anthropic — session cloud SSE
 ulk completion bash|zsh|fish  # autocomplétion shell
 ```
@@ -191,12 +191,12 @@ ulk est portable vers Mistral Vibe via `ulk export`. Les fichiers de contexte et
 | Fichier | Plateforme | Contenu |
 |---------|-----------|---------|
 | `AGENTS.md` | Mistral Vibe | <!-- ulk:count:roster -->78<!-- /ulk:count --> agents groupés — contexte projet lu par Vibe (dossier trusté requis), maintenu à la main |
-| `.vibe/agents/` | Mistral Vibe | 6 configs TOML (mistral-medium-3-5 / small-3-1 / nemo) |
+| `.vibe/agents/` | Mistral Vibe | 8 configs TOML générées depuis registry.json (alias API `-latest`) |
 
 ```bash
-ulk export --target mistral  # → .vibe/agents/
-ulk export --target all      # → alias de mistral
-ulk export --target all --output /path/to/project  # → autre répertoire
+ulk export --target vibe     # → .vibe/agents/*.toml (8 pivots)
+ulk export --target vibe --agents bruce,godspeed   # → sélection custom
+ulk export --target vibe --output /path/to/project # → autre répertoire
 ```
 
 Protocole : `framework/agents/_shared/multi-provider-protocol.md`
