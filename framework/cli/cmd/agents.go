@@ -65,6 +65,13 @@ var reconcileTargets = []string{
 // "94 agents IA", "98 agents", "94 specialized AI agent definitions".
 var declaredCountRe = regexp.MustCompile(`(?i)(\d{2,3})\s+(?:specialized\s+(?:ai\s+)?agents?|agents?)`)
 
+// rosterMarkerRe capture le compteur porté par le marqueur canonique
+// `<!-- ulk:count:roster -->N<!-- /ulk:count -->`. Ce marqueur est la source de
+// vérité (check-doc-counts.cjs) : quand il est présent, il prime sur la prose,
+// laquelle peut légitimement citer d'autres nombres ("17 agents VPS", "21 agents
+// archivés") que declaredCountRe attraperait à tort.
+var rosterMarkerRe = regexp.MustCompile(`<!--\s*ulk:count:roster\s*-->(\d+)<!--\s*/ulk:count\s*-->`)
+
 func runAgentsStats(cmd *cobra.Command, _ []string) error {
 	jsonOut, _ := cmd.Flags().GetBool("json")
 	withUsage, _ := cmd.Flags().GetBool("usage")
@@ -364,13 +371,22 @@ func declaredAgentCount(path string) (int, bool) {
 	if err != nil {
 		return 0, false
 	}
+	// Le marqueur canonique prime sur la prose quand il est présent.
+	if m := rosterMarkerRe.FindSubmatch(data); m != nil {
+		return atoiBytes(m[1]), true
+	}
 	m := declaredCountRe.FindSubmatch(data)
 	if m == nil {
 		return 0, false
 	}
+	return atoiBytes(m[1]), true
+}
+
+// atoiBytes convertit une suite de chiffres ASCII en entier (sans allocation).
+func atoiBytes(b []byte) int {
 	n := 0
-	for _, c := range m[1] {
+	for _, c := range b {
 		n = n*10 + int(c-'0')
 	}
-	return n, true
+	return n
 }

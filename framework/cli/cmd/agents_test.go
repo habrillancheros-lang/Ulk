@@ -21,6 +21,9 @@ func TestDeclaredAgentCount(t *testing.T) {
 		{"registry-md", "**98 agents** — machine-readable: `agents/registry.json`", 98, true},
 		{"agents-claude-md", "94 specialized AI agent definitions for the ulk toolkit.", 94, true},
 		{"no-count", "This file declares no agent count at all.", 0, false},
+		// Le marqueur canonique prime sur une prose citant un autre nombre d'agents.
+		{"marker-over-prose", "monorepo of <!-- ulk:count:roster -->78<!-- /ulk:count --> agents + 21 agents archivés · 17 agents VPS", 78, true},
+		{"marker-alone", "roster: <!-- ulk:count:roster -->78<!-- /ulk:count -->", 78, true},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
