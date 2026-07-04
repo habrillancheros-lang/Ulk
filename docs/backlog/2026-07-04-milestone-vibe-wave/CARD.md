@@ -1,7 +1,8 @@
 ---
 title: Wave — Vibe · ulk 100% Claude Code + Mistral Vibe
 type: milestone
-status: todo
+status: done
+completed: 2026-07-04
 issue: 260
 assigned: bruce
 description: Recentrer la portabilité multi-LLM d'ulk sur un seul provider secondaire — Mistral Vibe (souverain, AGENTS.md + skills standard, free tier généreux). Gemini CLI, Vertex AI et Codex CLI sortent du périmètre.
@@ -73,9 +74,9 @@ tags: [ulk, vibe, mistral, multi-llm, souverainete, purge, export]
 
 ## Critères de done (wave)
 
-- [ ] `grep -ri "gemini\|codex\|vertex"` sur les surfaces vivantes (CLI, agents/_shared, CLAUDE.md, README, site) ne retourne que les exclusions listées dans les garde-fous
-- [ ] `ulk export --target vibe` génère `.vibe/agents/*.toml` depuis registry.json (idempotent)
-- [ ] `AGENTS.md` = fichier contexte Mistral Vibe, maintenu à la main, garde `ulk:count` markers
-- [ ] `_shared/vibe-protocol.md` existe, `multi-provider-protocol.md` supprimé, zéro référence orpheline
-- [ ] `cd framework/cli && go test ./...` vert · `node --test framework/tests/` vert · `node framework/cheatheet/check-doc-counts.cjs` vert
-- [ ] Progression trackée dans `vibe-milestones.md`
+- [x] `grep -ri "gemini\|codex\|vertex"` sur les surfaces vivantes (CLI, agents/_shared, CLAUDE.md, README, site) ne retourne que les exclusions listées dans les garde-fous
+- [x] `ulk export --target vibe` génère `.vibe/agents/*.toml` depuis registry.json (idempotent)
+- [x] `AGENTS.md` = fichier contexte Mistral Vibe, maintenu à la main, garde `ulk:count` markers
+- [x] `_shared/vibe-protocol.md` existe, `multi-provider-protocol.md` supprimé, zéro référence orpheline
+- [x] `cd framework/cli && go test ./...` vert · `node --test framework/tests/` vert · `node framework/cheatheet/check-doc-counts.cjs` vert
+- [x] Progression trackée dans `vibe-milestones.md`
