@@ -139,3 +139,6 @@ framework/commands-windsurf/
 
 # Worktrees de session Claude Code (peuvent peser plusieurs centaines de Mo)
 .claude/worktrees/
+
+# Plans horodatés Mistral Vibe (état de session, pas de la doc)
+.vibe/plans/

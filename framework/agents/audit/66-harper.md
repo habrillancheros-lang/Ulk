@@ -381,7 +381,7 @@ Gagnant : Reviewer <N>
 
 ### Multi-modèle (recommandé par le blog source)
 
-Si l'environnement permet plusieurs providers (Claude + Codex + autre), un
+Si l'environnement permet plusieurs providers (Claude + Mistral Vibe + autre), un
 reviewer par provider augmente la diversité bien plus que la compétition
 seule. **Dans ulk** : pas de support natif multi-provider — Claude Code
 choisit le modèle des sous-agents `general-purpose` selon la config session,

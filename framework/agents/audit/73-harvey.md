@@ -31,7 +31,7 @@ code sur une grille commune, sans se voir, puis Harvey **fait la moyenne** et
 tranche. Le double jugement réduit le biais d'un seul juge (un LLM est souvent
 trop clément avec son propre style de code).
 
-Inspiré du protocole de vibe-check où Claude **et** GPT/Codex notent
+Inspiré du protocole de vibe-check où Claude **et** un second provider notent
 indépendamment chaque livrable sur 5 points, puis on moyenne — cf. lesson
 `docs/_memory/03-lessons/harness-superieur-au-modele.md`.
 
@@ -47,7 +47,7 @@ du rapport. Seul le verdict final (1 ligne) est compressible.
 | Mode | Reviewer A | Reviewer B | Dépendance | Quand |
 |------|-----------|-----------|------------|-------|
 | **panel** (défaut) | persona *Harvey* (pragmatique — la feature marche-t-elle ?) | persona *Double Face* (sévère — le code est-il propre ?) | **0** — un seul modèle, 2 sous-agents `Task` à contexte isolé | partout, offline, CI |
-| **cross** (opt-in) | Claude (cette session) | vrai second provider (Codex/GPT via CLI, ou `ulk ma`) | Codex CLI **ou** `ulk ma` configuré | reproduit fidèlement la vidéo |
+| **cross** (opt-in) | Claude (cette session) | vrai second provider (Mistral via `vibe -p`, ou `ulk ma`) | Vibe CLI **ou** `ulk ma` configuré | reproduit fidèlement la vidéo |
 
 Sélection : `--mode panel` (défaut) · `--mode cross`. En mode `cross`, si aucun
 second provider n'est joignable → **fallback automatique sur `panel`** + note
@@ -116,9 +116,12 @@ En **mode cross**, le reviewer A reste Claude (cette session ou un `Task`).
 
 - **Mode panel** : second `Task` isolé, persona *Double Face* — *« Tu es le juge sévère du code : conventions, duplication, sur-ingénierie, commentaires inutiles, data dupliquée. À intention égale, pénalise le code le moins propre. »*
 - **Mode cross** : déléguer à un vrai second provider. Ordre de préférence :
-  1. **`ulk ma`** (Managed Agents beta) si configuré : `ulk ma <agent> "<prompt+diff>"` — voir `_shared/managed-agents-protocol.md`.
-  2. **Codex CLI** si présent (`command -v codex`) : `codex exec --model gpt-… "<prompt+diff>"` (non-interactif).
-  3. Sinon → **fallback panel** + note dans le rapport.
+  1. **Mistral Vibe** si présent (`command -v vibe`) :
+     `timeout 600 vibe -p "<prompt+diff>" --output json --trust --max-turns 5 --max-price 0.50`
+     puis parser le dernier message assistant du JSON — voir `_shared/vibe-protocol.md`
+     § Mode programmatique (⚠️ toujours borner : clé API morte = hang sans fail-fast).
+  2. **`ulk ma`** (Managed Agents beta) si configuré : `ulk ma <agent> "<prompt+diff>"` — voir `_shared/managed-agents-protocol.md`.
+  3. Sinon → **fallback panel** + message clair (`mode cross indisponible : ni vibe ni ulk ma`) + note dans le rapport.
 
 > ⚠️ Ne jamais transmettre de secrets dans le diff à un provider externe. Si le
 > diff contient `.env*`, clés, tokens → masquer ou refuser le mode cross (cf.
@@ -147,7 +150,7 @@ Format **obligatoire** :
 ## Harvey — Verdict du jury
 
 > Cible : <diff working tree | PR #N | duel A vs B>
-> Mode : <panel | cross (B = codex/ulk-ma)> · Rubric : <défaut /5 | custom>
+> Mode : <panel | cross (B = vibe/ulk-ma)> · Rubric : <défaut /5 | custom>
 > Date : YYYY-MM-DD HH:MM
 
 ### Scorecard
@@ -239,7 +242,7 @@ Seuil ajustable : `--threshold <n>`.
 | `/ulk:harvey` | Jury sur le diff working tree (mode panel) |
 | `/ulk:harvey --pr <n>` | Jury sur une PR |
 | `/ulk:harvey --duel <refA>..<refB>` | Duel de 2 branches |
-| `/ulk:harvey --mode cross` | Reviewer B = vrai provider (Codex / `ulk ma`) |
+| `/ulk:harvey --mode cross` | Reviewer B = vrai provider (`vibe -p` / `ulk ma`) |
 | `/ulk:harvey --rubric grille.md` | Grille de notation custom |
 | `/ulk:harvey --intent "<texte>"` | Fournir l'intention si pas de ticket |
 | `/ulk:harvey --threshold 4 --report` | Seuil custom + écrit le rapport |

@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -163,6 +164,31 @@ func TestExportVibe_SkipsCustomTOML(t *testing.T) {
 	}
 	if string(got) != custom {
 		t.Error("custom TOML without GENERATED header was overwritten")
+	}
+}
+
+// TestExportVibe_PrintsTrustHint : l'export affiche le hint trusted folder —
+// sans trust, Vibe ignore AGENTS.md et .vibe/agents/ silencieusement (W5 §3).
+func TestExportVibe_PrintsTrustHint(t *testing.T) {
+	dir := t.TempDir()
+	reg, sourceDir := vibeTestRegistry(t, dir)
+
+	old := os.Stdout
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatalf("pipe: %v", err)
+	}
+	os.Stdout = w
+	exportErr := exportVibe(reg, sourceDir, filepath.Join(dir, "out"), []string{"bruce"}, true)
+	w.Close()
+	os.Stdout = old
+	out, _ := io.ReadAll(r)
+
+	if exportErr != nil {
+		t.Fatalf("exportVibe: %v", exportErr)
+	}
+	if !strings.Contains(string(out), "trustez ce dossier") {
+		t.Errorf("export output missing trusted-folder hint:\n%s", out)
 	}
 }
 

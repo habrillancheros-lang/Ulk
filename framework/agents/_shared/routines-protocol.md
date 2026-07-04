@@ -242,6 +242,27 @@ Voir `_shared/managed-agents-protocol.md` pour la checklist de portage complète
 
 ---
 
+## Routine sur Vibe (ROUT-VIBE-001) — alternative souveraine
+
+Pour les tâches **non-critiques** (veille, rapports, classification), le mode
+programmatique de Mistral Vibe est une alternative souveraine aux Managed Agents —
+coût ~0 sur les modèles Mistral, données hors périmètre Anthropic/OpenAI :
+
+```bash
+# cron → vibe -p → parse JSON
+OUT=$(timeout 600 vibe -p "<prompt>" --output json --trust --max-turns 10 --max-price 0.50)
+echo "$OUT" | jq -r '.[] | select(.role=="assistant") | .content' | tail -1
+```
+
+Règles (voir `_shared/vibe-protocol.md` § Mode programmatique) :
+- **Toujours** borner : `--max-turns` + `--max-price` + `timeout(1)` shell —
+  une clé API morte fait pendre `vibe -p` (retry/backoff 720s, pas de fail-fast).
+- `--trust` obligatoire sinon aucun contexte projet (échec silencieux).
+- `--auto-approve` si la routine exécute du bash hors allowlist.
+- Réserver aux tâches non-critiques : tool calling moins mature que Claude Code.
+
+---
+
 ## Migration vers Managed Agents (ROUT-MA-003)
 
 Les routines Claude Code locales (CC Routine, `/schedule`) des agents portés en Managed Agents

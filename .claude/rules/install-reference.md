@@ -94,6 +94,13 @@ paths:
 ./install.sh --wizard                     # Forcer le wizard interactif même sur reinstall
 ```
 
+## Mistral Vibe (export)
+
+`ulk export --target vibe` génère `.vibe/agents/*.toml` (8 pivots) depuis
+`registry.json`. ⚠️ **Dans Vibe, trustez le dossier du projet** (`vibe` → trust
+prompt, ou `--trust` en mode `-p`) — sinon `AGENTS.md` et `.vibe/agents/` sont
+ignorés **silencieusement**. Protocole : `framework/agents/_shared/vibe-protocol.md`.
+
 ## CLIs requises en base
 
 NotesMD CLI (Yakitrak, communautaire) — CLI Go vault Obsidian sans app desktop (CI / headless / hooks). Priority `required`, depuis 2026-04-29. Source : github.com/Yakitrak/notesmd-cli (MIT).
