@@ -53,7 +53,7 @@ grepper aveuglément `[0-9]+ agents`.
 
 ## Emplacements vivants recensés (à marquer)
 
-- `scripts/releases-index.html` — surface publique releases.regrets.app
+- ~~`scripts/releases-index.html`~~ — migré vers le repo `regrets.app` le 2026-07-04 (#236) ; le count `ulk:count:roster` en a été retiré (description intemporelle), plus de surface à marquer
 - `CLAUDE.md` (racine) — § Overview · § Durabilité (ventilation) · site vitrine (fiches) · numérotation `prochain #`
 - `framework/agents/CLAUDE.md` — « 78 specialized » · registry note
 - `framework/agents/_shared/model-policy.md` — §220 distribution · §222 roster · § distribution modèles (`opus (22)`, `haiku (2)`)

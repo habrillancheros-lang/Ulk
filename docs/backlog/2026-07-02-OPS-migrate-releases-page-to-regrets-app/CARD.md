@@ -1,11 +1,11 @@
 ---
 title: "Migrer la page de releases + hosting vers le repo regrets.app"
 type: ops
-status: todo
+status: done
 issue: 236
 assigned: Mathieu Drouet
 created: 2026-07-02
-edited: 2026-07-02
+edited: 2026-07-04
 description: Découpler la landing page releases.regrets.app (source + assets + déploiement) d'ulk vers un repo dédié regrets.app — elle héberge désormais plusieurs produits (ulk, Grismantel).
 ---
 
@@ -41,13 +41,29 @@ Repo dédié **`regrets.app`** (déjà pressenti — cf `~/Dev/Astro/regrets-app
 
 ## Critères d'acceptation
 
-- [ ] Source de la page + assets + déploiement vivent dans le repo `regrets.app`
-- [ ] `ulk release` **ne régénère plus** `index.html` (retirer le bloc landing de `ulk/scripts/release.sh`) ; ulk ne pousse plus que ses binaires sous `/__VERSION__/`
-- [ ] Chaque produit (ulk, Grismantel, …) a sa carte avec sa propre version, bumpable indépendamment
-- [ ] Le déploiement de la page est idempotent et documenté dans `regrets.app`
-- [ ] Aucune régression : `releases.regrets.app` sert toujours ulk + Grismantel + le font
+- [x] Source de la page + assets + déploiement vivent dans le repo `regrets.app`
+- [x] `ulk release` **ne régénère plus** `index.html` (retirer le bloc landing de `ulk/scripts/release.sh`) ; ulk ne pousse plus que ses binaires sous `/__VERSION__/`
+- [x] Chaque produit (ulk, Grismantel, …) a sa carte avec sa propre version, bumpable indépendamment
+- [x] Le déploiement de la page est idempotent et documenté dans `regrets.app`
+- [x] Aucune régression : `releases.regrets.app` sert toujours ulk + Grismantel + le font
 
 ## Notes
 
-- Deploy actuel : `ssh vps "cat > /data/ulk-releases/index.html"` + `rsync` du font sous `/data/ulk-releases/fonts/`.
-- Tant que la migration n'est pas faite, éditer la page = éditer `ulk/scripts/releases-index.html` puis `ulk release` (ou pousser manuellement). Voir `ulk/scripts/RELEASES-PAGE.md`.
+- **2026-07-04 — migration exécutée et déployée** (go utilisateur, deploy inclus) :
+  - `regrets.app` : commit `a8e34ba` (branche `feat/releases-landing`) — `releases/`
+    avec `index.template.html` (placeholders `__<PRODUIT>_VERSION__` /
+    `__<PRODUIT>_VERSION_BARE__`), `versions.env` (ULK v7.2.0, Grismantel v1.1.0),
+    `deploy.sh` idempotent (`--dry-run` validé), `assets/geist-pixel.woff2`, `README.md`.
+  - `ulk` : bloc landing retiré de `scripts/release.sh` (+ rappel bump post-release),
+    `releases-index.html` + `releases-assets/` supprimés, `RELEASES-PAGE.md` → tombstone,
+    `check-doc-counts.cjs` ne cible plus la page.
+  - Marqueur `ulk:count:roster` retiré du template migré (il n'était resynchronisé que
+    par ulk) — description ulk rendue intemporelle.
+- **2026-07-04 — non-régression vérifiée live** : `feat/releases-landing` mergée dans
+  `main` de regrets.app (`14bfb15`, poussée), `deploy.sh` exécuté. Page servie :
+  ulk v7.2.0 (badge + 4 liens binaires), Grismantel v1.1.0 (DMG 200, appcast 200),
+  police `/fonts/geist-pixel.woff2` 200, `/v7.2.0/checksums.txt` 200, aucun
+  placeholder actif non rendu (les 2 restants sont dans le bloc commenté « Nouveau
+  produit »).
+- Deploy historique (avant migration) : `ssh vps "cat > /data/ulk-releases/index.html"` +
+  `rsync` du font sous `/data/ulk-releases/fonts/`.
