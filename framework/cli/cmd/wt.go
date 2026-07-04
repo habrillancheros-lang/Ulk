@@ -112,13 +112,16 @@ func wtCreate(startDir, slug, branch, base string) (string, error) {
 		return "", fmt.Errorf("le chemin %s existe déjà — `ulk wt done %s` d'abord, ou choisissez un autre slug", path, slug)
 	}
 	// Branche existante → réutiliser ; sinon la créer depuis base.
+	// addErr distinct : un `_, err =` dans les branches assignerait le err
+	// shadowé par l'init du if, et l'échec de worktree add serait avalé.
+	var addErr error
 	if _, err := wtGit(mainRepo, "rev-parse", "--verify", "refs/heads/"+branch); err == nil {
-		_, err = wtGit(mainRepo, "worktree", "add", path, branch)
+		_, addErr = wtGit(mainRepo, "worktree", "add", path, branch)
 	} else {
-		_, err = wtGit(mainRepo, "worktree", "add", "-b", branch, path, base)
+		_, addErr = wtGit(mainRepo, "worktree", "add", "-b", branch, path, base)
 	}
-	if err != nil {
-		return "", err
+	if addErr != nil {
+		return "", addErr
 	}
 	return path, nil
 }

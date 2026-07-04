@@ -74,6 +74,27 @@ func TestWtCreateRejectsInvalidSlug(t *testing.T) {
 	}
 }
 
+func TestWtCreatePropagatesGitFailure(t *testing.T) {
+	repo := newTestRepo(t)
+
+	// Base inexistante → `git worktree add -b` échoue, l'erreur doit remonter
+	// (régression : shadowing de err avalait l'échec et retournait succès).
+	if _, err := wtCreate(repo, "bad-base", "", "refs/heads/nope"); err == nil {
+		t.Fatal("wtCreate a retourné succès avec une base inexistante")
+	}
+	if _, err := os.Stat(wtPath(repo, "bad-base")); err == nil {
+		t.Error("un worktree a été créé malgré l'échec attendu")
+	}
+
+	// Branche existante déjà checkout dans un autre worktree → add échoue aussi.
+	if _, err := wtCreate(repo, "busy", "", "HEAD"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := wtCreate(repo, "busy-two", "wt/busy", "HEAD"); err == nil {
+		t.Fatal("wtCreate a retourné succès avec une branche déjà checkout ailleurs")
+	}
+}
+
 func TestWtCreateRejectsDuplicatePath(t *testing.T) {
 	repo := newTestRepo(t)
 	if _, err := wtCreate(repo, "dup", "", "HEAD"); err != nil {
