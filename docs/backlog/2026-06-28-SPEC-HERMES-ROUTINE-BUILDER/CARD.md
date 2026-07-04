@@ -2,6 +2,7 @@
 title: "Routine-Builder — adaptation de routine (53)"
 type: spec
 status: todo
+issue: 262
 assigned: Mathieu Drouet
 description: Skill Hermes qui convertit n'importe quelle skill en cronjob Hermes. Port quasi gratuit car le cron est natif dans Hermes — quick win P1.
 created: 2026-06-28

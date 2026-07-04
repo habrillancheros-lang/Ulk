@@ -2,6 +2,7 @@
 title: "VPS-Pipeline — fusion des 17 agents VPS ULK"
 type: spec
 status: todo
+issue: 259
 assigned: Mathieu Drouet
 description: 1 skill Hermes qui remplace les 17 agents VPS ULK (audit, sécurité, Docker, deploy, monitoring, backups…). Hermes possède déjà hostinger-vps-optimizer (~80%) — ce card structure et complète les 20% manquants.
 created: 2026-06-28

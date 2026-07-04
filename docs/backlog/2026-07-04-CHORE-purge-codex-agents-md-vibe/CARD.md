@@ -2,6 +2,7 @@
 title: W2 — Purge Codex CLI · AGENTS.md devient le fichier contexte Vibe
 type: chore
 status: todo
+issue: 240
 assigned: task-runner
 description: Retirer le support OpenAI Codex CLI (cible export, mappings, limite 32 KiB) et réattribuer AGENTS.md comme fichier contexte Mistral Vibe — Vibe lit AGENTS.md à la racine quand le folder est trusté.
 created: 2026-07-04

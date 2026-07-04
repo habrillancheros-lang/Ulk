@@ -2,6 +2,7 @@
 title: "`vault-memory` — adaptation de lovecraft (47)"
 type: spec
 status: todo
+issue: 256
 assigned: Mathieu Drouet
 description: Skill Hermes qui capture, distille et harmonise la mémoire dans mdr-vault selon la structure PARA. Consolidation REM-style (merge doublons, archive obsolète, reconstruit MOC). FIT NATIF — Hermes vit déjà dans un vault Obsidian, c'est une amplification directe.
 created: 2026-06-28

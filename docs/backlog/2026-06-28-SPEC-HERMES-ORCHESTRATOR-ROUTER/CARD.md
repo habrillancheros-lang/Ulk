@@ -2,6 +2,7 @@
 title: "`orchestrator-router` — adaptation de bruce (25) + blackemperor (18)"
 type: spec
 status: todo
+issue: 248
 assigned: Mathieu Drouet
 description: Skill Hermes qui détecte l'intention d'une requête et route vers le bon bundle de skills, avec les 5 modes de blackemperor (audit/legacy/release/review/ship) comme presets préconfigurés. Remplace l'interface interactive par une détection autonome.
 created: 2026-06-28

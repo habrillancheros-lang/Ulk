@@ -2,6 +2,7 @@
 title: "status --json : exposer la triade de versions (binaire / contenu / installé)"
 type: improve
 status: todo
+issue: 257
 assigned: Mathieu Drouet
 created: 2026-07-02
 edited: 2026-07-02

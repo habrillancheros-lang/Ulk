@@ -2,6 +2,7 @@
 title: W4 — vibe-protocol.md mono-provider + sweep des références
 type: task
 status: todo
+issue: 246
 assigned: task-runner
 description: Réécrire _shared/multi-provider-protocol.md en _shared/vibe-protocol.md (un seul provider secondaire — Mistral Vibe) et sweeper toutes les références — agents, CLAUDE.md, README, install-reference, site.
 created: 2026-07-04

@@ -2,6 +2,7 @@
 title: "Alignment AIDD — Être iso avec le Manifeste AI-Driven Development"
 type: feature
 status: todo
+issue: 243
 assigned: ""
 created: 2026-07-04
 links:

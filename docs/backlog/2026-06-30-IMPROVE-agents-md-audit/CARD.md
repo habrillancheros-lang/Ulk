@@ -2,6 +2,7 @@
 title: AGENTS.md — Audit et correctifs
 type: improve
 status: todo
+issue: 235
 assigned: Mathieu Drouet
 created: 2026-06-30
 edited: 2026-06-30

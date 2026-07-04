@@ -2,6 +2,7 @@
 title: "Verify Conformance — adaptation de verify (65)"
 type: spec
 status: todo
+issue: 238
 assigned: Mathieu Drouet
 description: Vérifie la conformité spec↔code selon les axes completeness × correctness × coherence, avec 3 niveaux de sévérité. Gate avant tout audit coûteux (security-audit, code-audit).
 created: 2026-06-28

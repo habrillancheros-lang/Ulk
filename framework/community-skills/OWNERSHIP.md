@@ -112,6 +112,17 @@ Quand le trigger se produit, ouvrir une issue GitHub ulk et assigner le responsa
 | Trigger | Nouvelle version Gemini API · Nouveaux modèles image Google · Breaking changes google-genai SDK |
 | Fréquence estimée | ~1-2x/an · Repo actif (dernière MAJ avril 2026) |
 
+### sync-issues (1 skill, ulk-owned)
+| Champ | Valeur |
+|-------|--------|
+| Dossier | `community-skills/sync-issues/` |
+| Moteur | `framework/tools/sync-issues.sh` (0 token, réutilisable hook/cron) |
+| Source | ulk (interne) |
+| Licence | MIT |
+| Responsable | **@izo** (mainteneur ulk) |
+| Trigger | Changement du schéma frontmatter Faru (`issue:`) · Breaking change `gh` CLI JSON |
+| Fréquence estimée | Rarement (contrat stable) · test `framework/tests/sync-issues.test.mjs` |
+
 ### Context Audit (1 skill)
 | Champ | Valeur |
 |-------|--------|

@@ -2,6 +2,7 @@
 title: "ulk agents list --json : registre d'agents lisible par les cockpits externes"
 type: spec
 status: todo
+issue: 251
 assigned: Mathieu Drouet
 created: 2026-07-02
 edited: 2026-07-02

@@ -2,6 +2,7 @@
 title: Site vitrine/docs ulk — Arcana (Astro 7 + hyperfocale)
 type: spec
 status: wip
+issue: 237
 assigned: shuri
 description: Recréer le site ulk (décommissionné, PR #212) comme vitrine/docs Astro 7, contenu géré via le plugin privé @izo/hyperfocale, design importé du design system Claude "Ulk — Arcana". Cadrage produit par Obi-Wan (61), reco stack par Tony (50).
 created: 2026-06-24

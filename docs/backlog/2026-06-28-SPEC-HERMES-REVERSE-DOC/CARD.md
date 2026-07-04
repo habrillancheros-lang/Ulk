@@ -2,6 +2,7 @@
 title: "reverse-doc — adaptation de strange (16)"
 type: spec
 status: todo
+issue: 258
 assigned: Mathieu Drouet
 description: Skill Hermes qui reconstitue toute la documentation d'un projet depuis son code source et la stocke en notes vault PARA.
 created: 2026-06-28

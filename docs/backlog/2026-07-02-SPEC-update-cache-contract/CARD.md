@@ -2,6 +2,7 @@
 title: "update-cache.json : figer le schéma en contrat public versionné"
 type: spec
 status: todo
+issue: 271
 assigned: Mathieu Drouet
 created: 2026-07-02
 edited: 2026-07-02

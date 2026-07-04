@@ -2,6 +2,7 @@
 title: "overnight-exec — adaptation de thor (74) + loki (75)"
 type: spec
 status: todo
+issue: 275
 assigned: Mathieu Drouet
 description: Skill Hermes d'exécution ou d'exploration autonome de nuit — mode exec (brief→livrable via delegate_task) ou mode dream (exploration→cards backlog). Mappe directement sur delegate_task + cron, combinaison la plus naturelle pour Hermes.
 created: 2026-06-28

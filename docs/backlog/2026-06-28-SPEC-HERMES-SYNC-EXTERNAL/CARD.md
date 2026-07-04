@@ -2,6 +2,7 @@
 title: "sync-external — adaptation de bifrost (21) + brigitte (24)"
 type: spec
 status: todo
+issue: 245
 assigned: Mathieu Drouet
 description: Skill Hermes de sync bidirectionnel Notion ↔ vault et génération de comms/changelog, fusion de bifrost et brigitte.
 created: 2026-06-28

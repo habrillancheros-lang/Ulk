@@ -2,6 +2,7 @@
 title: "Code Audit — adaptation de vision (05)"
 type: spec
 status: todo
+issue: 267
 assigned: Mathieu Drouet
 description: Audit code étendu couvrant architecture, qualité, sécurité de surface et performance. Inclut un mode simplify pour les refactorisations ciblées. Port de vision (05) en skill Hermes.
 created: 2026-06-28

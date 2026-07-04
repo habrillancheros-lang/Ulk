@@ -2,6 +2,7 @@
 title: "stack-analyze — fusion de 5 analyseurs ULK"
 type: spec
 status: todo
+issue: 239
 assigned: Mathieu Drouet
 description: Skill Hermes unifiée qui inventorie les composants d'un projet selon sa stack détectée (Astro/Next/Nuxt/SPIP/SwiftUI), fusion volontaire de 5 analyseurs ULK.
 created: 2026-06-28

@@ -2,6 +2,7 @@
 title: Wave — Vibe · ulk 100% Claude Code + Mistral Vibe
 type: milestone
 status: todo
+issue: 260
 assigned: bruce
 description: Recentrer la portabilité multi-LLM d'ulk sur un seul provider secondaire — Mistral Vibe (souverain, AGENTS.md + skills standard, free tier généreux). Gemini CLI, Vertex AI et Codex CLI sortent du périmètre.
 created: 2026-07-04

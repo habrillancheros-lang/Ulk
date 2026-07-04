@@ -2,6 +2,7 @@
 title: "hardcode-scan — adaptation de hardcode"
 type: spec
 status: todo
+issue: 247
 assigned: Mathieu Drouet
 description: Skill Hermes qui scanne un dépôt pour détecter et corriger les données hardcodées (secrets, URLs env-spécifiques, magic values).
 created: 2026-06-28

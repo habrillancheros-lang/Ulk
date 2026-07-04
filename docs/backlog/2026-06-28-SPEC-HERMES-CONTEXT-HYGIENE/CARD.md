@@ -2,6 +2,7 @@
 title: "Context Hygiene — adaptation de gandalf (34)"
 type: spec
 status: todo
+issue: 261
 assigned: Mathieu Drouet
 description: Surveille l'usage du contexte dans les sessions Hermes, applique la discipline de session (alerte à 50%, blocage à 80%). Port de gandalf (34) en skill autonome légère.
 created: 2026-06-28

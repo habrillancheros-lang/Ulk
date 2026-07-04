@@ -2,6 +2,7 @@
 title: "Épic — Adaptation du framework ULK vers Hermes Agent"
 type: milestone
 status: todo
+issue: 255
 assigned: Mathieu Drouet
 description: Porter l'ossature ULK (pipeline, orchestration, task-runner, mémoire-vault) vers le modèle skills + delegate_task + cron de Hermes Agent. 27 cards de couverture.
 created: 2026-06-28

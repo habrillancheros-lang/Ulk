@@ -2,6 +2,7 @@
 title: "engineering-advisor — adaptation de tony (50)"
 type: spec
 status: todo
+issue: 250
 assigned: Mathieu Drouet
 description: Skill Hermes qui analyse un brief ou un codebase existant et recommande stack + architecture via questionnaire structuré, puis délègue la rédaction de spec à une sous-tâche.
 created: 2026-06-28

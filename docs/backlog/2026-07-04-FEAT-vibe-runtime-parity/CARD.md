@@ -2,6 +2,7 @@
 title: W5 — Parité runtime Vibe · skills, plans, trusted folder, mode JSON, harvey cross
 type: feat
 status: todo
+issue: 254
 assigned: task-runner
 description: Rendre l'expérience ulk réellement utilisable sous Vibe au quotidien — skills standard vérifiées, .vibe/plans/ gitignoré, hint trusted folder à l'export, mode programmatique JSON câblé dans routines et harvey mode cross.
 created: 2026-07-04

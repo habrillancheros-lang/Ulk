@@ -2,6 +2,7 @@
 title: "CI Fix — adaptation de ci-guard (54)"
 type: spec
 status: todo
+issue: 272
 assigned: Mathieu Drouet
 description: Auto-fix des échecs CI GitHub Actions dans Hermes. S'appuie sur la skill github existante pour lire les logs, diagnostiquer, proposer ou appliquer un correctif via delegate_task.
 created: 2026-06-28

@@ -1,0 +1,52 @@
+---
+title: "Alignment AIDD — Être iso avec le Manifeste AI-Driven Development"
+type: task
+status: todo
+created: 2026-07-04
+edited: 2026-07-04
+issue: 232
+description: "Carte générée depuis GH issue #232."
+priority: P2
+effort: M
+tags: [ulk]
+---
+
+# Alignment AIDD — Être iso avec le Manifeste AI-Driven Development
+
+## Contexte
+
+Généré automatiquement depuis [#232]() par `sync-issues.sh`.
+
+## Contexte
+Ulk doit être complètement iso avec le manifeste **AIDD (AI-Driven Development)** — https://www.ai-driven-development.org/
+
+## Les 4 Valeurs
+1. **Method over Model** — Miser sur la méthode, pas sur le modèle
+2. **Ownership over Delegation** — Tu possèdes ce que tu livres, même écrit par l'IA
+3. **Understanding over Acceptance** — N'accepte pas ce que tu ne comprends pas
+4. **Outcome over Output** — Écrire du code est facile. Construire un produit ne l'est pas
+
+## Les 12 Principes
+1. Ship in verified increments
+2. Start from a clear spec
+3. Plan before generation
+4. Decompose until delegable
+5. Craft context with the care we give code
+6. Capture learning for reuse
+7. Own every shipped change
+8. Do not delegate what you cannot evaluate
+9. Improve the system before forcing the model
+10. Rebuild context when coherence drops
+11. Treat AI failure as a signal
+12. Make the practice transferable
+
+## Objectif
+Auditer et aligner Ulk sur ces valeurs et principes — que le projet incarne pleinement la méthode AIDD plutôt que du "vibe coding".
+
+## Tâches
+
+- [ ] Détailler le périmètre
+
+## Definition of Done
+
+- Issue [#232]() résolue et fermée

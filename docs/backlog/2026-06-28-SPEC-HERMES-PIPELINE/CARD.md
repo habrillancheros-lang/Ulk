@@ -2,6 +2,7 @@
 title: "`pipeline` — adaptation de bruce (25) + concept pipeline ULK"
 type: spec
 status: todo
+issue: 241
 assigned: Mathieu Drouet
 description: Skill Hermes qui orchestre l'exécution d'un projet en phases séquentielles DEFINE→PLAN→BUILD→VERIFY→REVIEW→SHIP, chaque phase chargeant un bundle de skills via delegate_task. Adaptation du pipeline structurant de bruce (25) en skill autonome stateful.
 created: 2026-06-28

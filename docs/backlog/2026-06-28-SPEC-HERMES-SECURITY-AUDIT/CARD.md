@@ -2,6 +2,7 @@
 title: "Security Audit — adaptation de ed209 (52)"
 type: spec
 status: todo
+issue: 265
 assigned: Mathieu Drouet
 description: Audit sécurité applicatif OWASP complet (secrets, injection, auth, IDOR, dépendances vulnérables). Port d'ed209 (52) en skill Hermes. Modèle opus, invocation explicite uniquement.
 created: 2026-06-28

@@ -2,6 +2,7 @@
 title: "Migrer la page de releases + hosting vers le repo regrets.app"
 type: ops
 status: todo
+issue: 236
 assigned: Mathieu Drouet
 created: 2026-07-02
 edited: 2026-07-02

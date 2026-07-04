@@ -2,6 +2,7 @@
 title: "`checkpoint` — adaptation de 2b3 (08)"
 type: spec
 status: todo
+issue: 273
 assigned: Mathieu Drouet
 description: Skill Hermes qui joue le rôle de gate qualité après toute modification notable : typecheck + lint + tests + doc update + security scan, rapport dans le vault. GAP HISTORIQUE #2 — déclenchable à la demande ou par cron (daily).
 created: 2026-06-28

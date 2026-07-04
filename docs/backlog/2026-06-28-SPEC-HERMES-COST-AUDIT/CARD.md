@@ -2,6 +2,7 @@
 title: "cost-audit — adaptation de picsou (56)"
 type: spec
 status: todo
+issue: 270
 assigned: Mathieu Drouet
 description: Skill Hermes qui estime les coûts d'hébergement, audite la dépense cloud et compare les providers, avec focus VPS Hostinger.
 created: 2026-06-28

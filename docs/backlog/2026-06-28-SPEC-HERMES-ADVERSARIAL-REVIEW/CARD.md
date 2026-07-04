@@ -2,6 +2,7 @@
 title: "adversarial-review — adaptation de harper (38) + harvey (jury)"
 type: spec
 status: todo
+issue: 268
 assigned: Mathieu Drouet
 description: Skill Hermes qui spawn ≥2 sous-agents concurrents via delegate_task pour challenger un livrable — mode réfutation ou jury 2 juges indépendants. Fusion harper + harvey en une seule skill.
 created: 2026-06-28

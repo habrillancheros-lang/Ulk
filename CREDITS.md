@@ -11,7 +11,7 @@ CLI registry, skills sources, vendored skill frontmatter, and a small
 curated file for inspirations and site design. To update it, change the
 underlying source and run `node framework/cheatheet/generate-credits.cjs`.
 
-## Vendored skills — third-party (38)
+## Vendored skills — third-party (39)
 
 Skills whose content is bundled in `framework/community-skills/`, credited
 to their upstream authors.
@@ -82,6 +82,8 @@ to their upstream authors.
   - skill-manager
 - **swift** — Paul Hudson · MIT · [github.com/twostraws/wwdc](https://github.com/twostraws/wwdc) · swift-6.1
   - ios-accessibility, swift-architecture, swift-concurrency-pro, swift-security, swift-testing-pro, swiftdata-pro, swiftui-pro
+- **sync-issues** — (attribution pending)
+  - sync-issues
 - **tech-debt-audit** — MIT · [github.com/ksimback/tech-debt-skill](https://github.com/ksimback/tech-debt-skill) · main@2026-05-08
   - tech-debt-audit
 - **token-efficient** — drona23 · MIT · [github.com/drona23/claude-token-efficient](https://github.com/drona23/claude-token-efficient) · 2026-05-15

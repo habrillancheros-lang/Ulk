@@ -2,6 +2,7 @@
 title: "`task-runner` — adaptation de task-runner (04)"
 type: spec
 status: todo
+issue: 266
 assigned: Mathieu Drouet
 description: Skill Hermes qui lit un backlog de tâches depuis une note vault (frontmatter), exécute tâche par tâche, marque l'avancement in-place, et déclenche checkpoint après chaque tâche complétée. GAP HISTORIQUE #1 — pas d'équivalent Hermes avant cette card.
 created: 2026-06-28

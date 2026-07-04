@@ -2,6 +2,7 @@
 title: "Project-Audit — adaptation de sargeras (45)"
 type: spec
 status: todo
+issue: 252
 assigned: Mathieu Drouet
 description: Skill Hermes qui réalise un audit omniscient 10 axes scoré sur un projet et écrit le rapport dans le vault. Modèle opus, effort M.
 created: 2026-06-28

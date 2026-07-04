@@ -2,6 +2,7 @@
 title: "apple-dev — adaptation de isaac (27) + happy (49)"
 type: spec
 status: todo
+issue: 244
 assigned: Mathieu Drouet
 description: Skill Hermes qui génère un starter kit Swift 6 / SwiftUI compilable (iOS/macOS/watchOS) et conçoit des API REST/GraphQL adaptées. Fusion isaac + happy, forte valeur pour Mathieu qui code en Swift.
 created: 2026-06-28

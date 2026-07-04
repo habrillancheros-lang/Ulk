@@ -2,6 +2,7 @@
 title: "doc-repair — adaptation de doc-reset"
 type: spec
 status: todo
+issue: 263
 assigned: Mathieu Drouet
 description: Skill Hermes qui audite et répare la documentation du vault (notes orphelines, frontmatter manquant, liens cassés).
 created: 2026-06-28

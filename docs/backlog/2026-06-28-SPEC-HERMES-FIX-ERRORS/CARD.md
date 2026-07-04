@@ -2,6 +2,7 @@
 title: "Fix-Errors — adaptation de robocop (11)"
 type: spec
 status: todo
+issue: 242
 assigned: Mathieu Drouet
 description: Skill Hermes qui lit un rapport d'erreurs (runtime, compilation, tests, lint, CI) et applique les corrections. Modèle sonnet/opus, jugement ouvert. GAP #3 de la transposition.
 created: 2026-06-28

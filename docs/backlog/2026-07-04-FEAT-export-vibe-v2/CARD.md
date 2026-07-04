@@ -2,6 +2,7 @@
 title: W3 — ulk export --target vibe v2 · générateur TOML depuis registry.json
 type: feat
 status: todo
+issue: 253
 assigned: task-runner
 description: Remplacer la copie manuelle de 6 TOML par un vrai générateur — .vibe/agents/*.toml dérivés de registry.json pour les agents pivots, schéma TOML Vibe complet, mapping modèles rafraîchi (Devstral 2 déprécié).
 created: 2026-07-04

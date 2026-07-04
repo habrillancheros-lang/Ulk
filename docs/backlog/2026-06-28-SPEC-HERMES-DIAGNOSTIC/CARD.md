@@ -2,6 +2,7 @@
 title: "Diagnostic — adaptation de godspeed (00)"
 type: spec
 status: todo
+issue: 264
 assigned: Mathieu Drouet
 description: Skill Hermes qui scanne un projet ou dossier du vault, détecte la stack et classifie l'état courant (NEW/PLANNED/IN_PROGRESS/DONE/BLOCKED). Read-only, haiku.
 created: 2026-06-28

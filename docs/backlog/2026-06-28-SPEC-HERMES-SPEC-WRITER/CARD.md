@@ -2,6 +2,7 @@
 title: "Spec-Writer — adaptation de shuri (01)"
 type: spec
 status: todo
+issue: 269
 assigned: Mathieu Drouet
 description: Skill Hermes qui génère specs, todos et CLAUDE.md à partir d'un brief, et les écrit comme notes Obsidian avec frontmatter PARA. Peut déléguer l'exécution via delegate_task.
 created: 2026-06-28

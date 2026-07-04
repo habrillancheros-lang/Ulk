@@ -2,6 +2,7 @@
 title: "devils-advocate — adaptation de benjamin (64)"
 type: spec
 status: todo
+issue: 249
 assigned: Mathieu Drouet
 description: Skill Hermes de sparring socratique et due diligence — challenge les hypothèses, force à justifier les décisions, détecte les angles morts. Port le plus propre du lot (raisonnement pur, zéro dépendance externe).
 created: 2026-06-28
