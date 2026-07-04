@@ -24,34 +24,34 @@ le canal d'auth entreprise de Gemini) sortent du périmètre de portabilité.
 
 ### CLI Go (`framework/cli/`)
 
-- [ ] `cmd/export.go` — retirer les cases `gemini` et `vertex`, les fonctions
+- [x] `cmd/export.go` — retirer les cases `gemini` et `vertex`, les fonctions
       `exportGemini` / `exportVertex`, mettre à jour `Use:`, l'aide, les exemples
       et le message d'erreur `unknown target`
-- [ ] `cmd/export_test.go` — retirer/adapter les tests Gemini + Vertex
-- [ ] `cmd/agents.go`, `cmd/install.go`, `internal/installer/catalog.go` —
+- [x] `cmd/export_test.go` — retirer/adapter les tests Gemini + Vertex
+- [x] `cmd/agents.go`, `cmd/install.go`, `internal/installer/catalog.go` —
       sweeper les références (`grep -rn -i "gemini\|vertex" framework/cli/`)
-- [ ] `go test ./...` vert
+- [x] `go test ./...` vert
 
 ### Fichiers générés / maintenus
 
-- [ ] Supprimer `GEMINI.md` (racine)
-- [ ] Supprimer `.gemini/agents/` (6 sous-agents portés)
-- [ ] Supprimer `VERTEX.md` s'il a été généré (aucune trace au moment de la carte)
-- [ ] `framework/cheatheet/check-doc-counts.cjs` — retirer `GEMINI.md` de la liste
+- [x] Supprimer `GEMINI.md` (racine)
+- [x] Supprimer `.gemini/agents/` (6 sous-agents portés)
+- [x] Supprimer `VERTEX.md` s'il a été généré (aucune trace au moment de la carte)
+- [x] `framework/cheatheet/check-doc-counts.cjs` — retirer `GEMINI.md` de la liste
       des fichiers gardés (l.49) + adapter le commentaire l.37-39 (VERTEX.md)
 
 ### Documentation vivante
 
-- [ ] `CLAUDE.md` (racine) § Multi-LLM Support — colonnes Gemini/Vertex de la table
+- [x] `CLAUDE.md` (racine) § Multi-LLM Support — colonnes Gemini/Vertex de la table
       de mapping, ligne `gcloud`/ADC, commande `ulk export --target …`
-- [ ] `.claude/rules/install-reference.md` — section « gcloud CLI (Google Cloud SDK) —
+- [x] `.claude/rules/install-reference.md` — section « gcloud CLI (Google Cloud SDK) —
       opt-in pour Vertex AI ADC » (le flow ADC pour *Gemini via Vertex* sort ;
       l'ADC utilisé par les google-cloud-skills reste documenté dans `gcp-protocol.md`)
-- [ ] `AGENTS.md` — retirer la mention « Google Gemini CLI (voir aussi GEMINI.md) »
+- [x] `AGENTS.md` — retirer la mention « Google Gemini CLI (voir aussi GEMINI.md) »
       du header (le repositionnement complet est fait en W2)
-- [ ] `README.md` — sweep
-- [ ] `site/src/content/docs/cli.md` — commande export + prose
-- [ ] `_shared/multi-provider-protocol.md` — **ne pas** réécrire ici (c'est W4) ;
+- [x] `README.md` — sweep
+- [x] `site/src/content/docs/cli.md` — commande export + prose
+- [x] `_shared/multi-provider-protocol.md` — **ne pas** réécrire ici (c'est W4) ;
       seulement vérifier qu'aucun lien ne casse entre W1 et W4
 
 ## Garde-fous — ne PAS toucher
@@ -66,7 +66,7 @@ le canal d'auth entreprise de Gemini) sortent du périmètre de portabilité.
 
 ## Critères de done
 
-- [ ] `ulk export --target gemini` et `--target vertex` → erreur explicite « target retiré, voir vibe-protocol »
-- [ ] `git ls-files | grep -i "gemini\|vertex"` → vide (hors garde-fous)
-- [ ] `grep -rn -i "gemini\|vertex" framework/cli/ CLAUDE.md README.md site/src/` → vide
-- [ ] `go test ./...` + `node --test framework/tests/` + `check-doc-counts.cjs` verts
+- [x] `ulk export --target gemini` et `--target vertex` → erreur explicite « target retiré, voir vibe-protocol »
+- [x] `git ls-files | grep -i "gemini\|vertex"` → vide (hors garde-fous)
+- [x] `grep -rn -i "gemini\|vertex" framework/cli/ CLAUDE.md README.md site/src/` → vide
+- [x] `go test ./...` + `node --test framework/tests/` + `check-doc-counts.cjs` verts
