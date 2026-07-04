@@ -16,7 +16,7 @@
     "gen:credits": "node framework/cheatheet/generate-credits.cjs",
     "gen:credits:check": "node framework/cheatheet/generate-credits.cjs --check",
     "lint": "biome check framework/packages framework/cheatheet",
-    "prepare": "cp scripts/hooks/* .git/hooks/ && chmod +x .git/hooks/pre-commit .git/hooks/pre-push"
+    "prepare": "HOOKS_DIR=$(git rev-parse --git-path hooks) && cp scripts/hooks/* \"$HOOKS_DIR\"/ && chmod +x \"$HOOKS_DIR\"/pre-commit \"$HOOKS_DIR\"/pre-push"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.16"

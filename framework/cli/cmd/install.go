@@ -49,6 +49,7 @@ type installFlags struct {
 	withRefusalScope        bool
 	withSentinel            bool
 	withReviewGate          bool
+	withWorktreeGuard       bool
 	withStatusline          bool
 	withFaru                bool
 	withoutFaru             bool
@@ -151,6 +152,7 @@ func init() {
 	f.Bool("with-refusal-scope", false, "Install refusal-scope PreToolUse enforcer hook")
 	f.Bool("with-sentinel", false, "Install Sentinel cascade hook (pre-push + pre-deploy gates)")
 	f.Bool("with-review-gate", false, "Install review-gate Stop hook (reminds /code-review + /simplify when non-doc files changed without a fresh review — 0 tokens)")
+	f.Bool("with-worktree-guard", false, "Install worktree-guard SessionStart hook (warns when another Claude session shares the working tree, recommends ulk wt — 0 tokens)")
 	f.Bool("with-statusline", false, "Install ulk statusline (cwd · model · ctx% · P0 Kanban · git hash)")
 	f.Bool("with-faru", false, "Install faru kanban CLI (default since 2026-05-18; flag kept for compat)")
 	f.Bool("without-faru", false, "Skip faru install (keeps project in obsidian legacy mode)")
@@ -441,6 +443,7 @@ func parseInstallFlags(cmd *cobra.Command) (installFlags, error) {
 	boolFlag("with-refusal-scope", &flags.withRefusalScope)
 	boolFlag("with-sentinel", &flags.withSentinel)
 	boolFlag("with-review-gate", &flags.withReviewGate)
+	boolFlag("with-worktree-guard", &flags.withWorktreeGuard)
 	boolFlag("with-statusline", &flags.withStatusline)
 	boolFlag("with-faru", &flags.withFaru)
 	boolFlag("without-faru", &flags.withoutFaru)
@@ -540,6 +543,7 @@ func applyFlags(flags installFlags, state *installer.State) {
 	set("refusal-scope", flags.withRefusalScope)
 	set("sentinel", flags.withSentinel)
 	set("review-gate", flags.withReviewGate)
+	set("worktree-guard", flags.withWorktreeGuard)
 	set("statusline", flags.withStatusline)
 	set("faru", flags.withFaru)
 	set("handoff-hook", flags.withHandoff)
