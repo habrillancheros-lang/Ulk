@@ -1,7 +1,7 @@
 ---
 title: "Migrer la page de releases + hosting vers le repo regrets.app"
 type: ops
-status: wip
+status: done
 issue: 236
 assigned: Mathieu Drouet
 created: 2026-07-02
@@ -45,11 +45,11 @@ Repo dédié **`regrets.app`** (déjà pressenti — cf `~/Dev/Astro/regrets-app
 - [x] `ulk release` **ne régénère plus** `index.html` (retirer le bloc landing de `ulk/scripts/release.sh`) ; ulk ne pousse plus que ses binaires sous `/__VERSION__/`
 - [x] Chaque produit (ulk, Grismantel, …) a sa carte avec sa propre version, bumpable indépendamment
 - [x] Le déploiement de la page est idempotent et documenté dans `regrets.app`
-- [ ] Aucune régression : `releases.regrets.app` sert toujours ulk + Grismantel + le font
+- [x] Aucune régression : `releases.regrets.app` sert toujours ulk + Grismantel + le font
 
 ## Notes
 
-- **2026-07-04 — migration exécutée** (sans déploiement, sur décision utilisateur) :
+- **2026-07-04 — migration exécutée et déployée** (go utilisateur, deploy inclus) :
   - `regrets.app` : commit `a8e34ba` (branche `feat/releases-landing`) — `releases/`
     avec `index.template.html` (placeholders `__<PRODUIT>_VERSION__` /
     `__<PRODUIT>_VERSION_BARE__`), `versions.env` (ULK v7.2.0, Grismantel v1.1.0),
@@ -59,8 +59,11 @@ Repo dédié **`regrets.app`** (déjà pressenti — cf `~/Dev/Astro/regrets-app
     `check-doc-counts.cjs` ne cible plus la page.
   - Marqueur `ulk:count:roster` retiré du template migré (il n'était resynchronisé que
     par ulk) — description ulk rendue intemporelle.
-- **Reste à faire (dernier critère)** : merger `feat/releases-landing` dans `regrets.app`,
-  lancer `releases/deploy.sh`, vérifier ulk + Grismantel + font sur
-  `https://releases.regrets.app/`, puis passer la carte en `done`.
+- **2026-07-04 — non-régression vérifiée live** : `feat/releases-landing` mergée dans
+  `main` de regrets.app (`14bfb15`, poussée), `deploy.sh` exécuté. Page servie :
+  ulk v7.2.0 (badge + 4 liens binaires), Grismantel v1.1.0 (DMG 200, appcast 200),
+  police `/fonts/geist-pixel.woff2` 200, `/v7.2.0/checksums.txt` 200, aucun
+  placeholder actif non rendu (les 2 restants sont dans le bloc commenté « Nouveau
+  produit »).
 - Deploy historique (avant migration) : `ssh vps "cat > /data/ulk-releases/index.html"` +
   `rsync` du font sous `/data/ulk-releases/fonts/`.
