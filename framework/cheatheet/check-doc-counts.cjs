@@ -39,7 +39,6 @@ const NEW_ID_MAX = 99;
 // NB : AGENTS.md / GEMINI.md sont MAINTENUS À LA MAIN (ulk export les skip pour
 // l'idempotence, cf. export.go) → marqueurs, comme tout fichier de prose.
 const TARGETS = [
-	"scripts/releases-index.html",
 	"CLAUDE.md",
 	"framework/agents/CLAUDE.md",
 	"framework/agents/_shared/model-policy.md",

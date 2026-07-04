@@ -205,22 +205,9 @@ rsync -avz --include="*.tar.gz" --include="*.zip" --include="checksums.txt" \
   "vps:$RELEASE_DIR/"
 ssh vps "chmod 644 $RELEASE_DIR/* && chmod 755 $RELEASE_DIR"
 
-# Regenerate the landing page (index.html) pointing at the new version
-INDEX_SRC="$REPO_ROOT/scripts/releases-index.html"
-if [ -f "$INDEX_SRC" ]; then
-  sed "s/__VERSION__/$VERSION/g" "$INDEX_SRC" | ssh vps "cat > /data/ulk-releases/index.html && chmod 644 /data/ulk-releases/index.html"
-  echo "✓ Landing page updated → $VERSION"
-fi
-
-# Deploy the self-hosted pixel font used by the landing page wordmark (no Google runtime dep).
-# Idempotent: the font rarely changes, but re-pushing keeps a rebuilt VPS reproducible.
-FONT_SRC="$REPO_ROOT/scripts/releases-assets/geist-pixel.woff2"
-if [ -f "$FONT_SRC" ]; then
-  ssh vps "mkdir -p /data/ulk-releases/fonts"
-  rsync -az "$FONT_SRC" "vps:/data/ulk-releases/fonts/geist-pixel.woff2"
-  ssh vps "chmod 644 /data/ulk-releases/fonts/geist-pixel.woff2"
-  echo "✓ Landing page font deployed (geist-pixel.woff2)"
-fi
+# NB : la landing page (index.html + police) vit désormais dans le repo
+# regrets.app (releases/ — source, versions.env, deploy.sh). ulk ne pousse
+# plus que ses binaires sous /$VERSION/. Voir scripts/RELEASES-PAGE.md.
 echo "✓ Uploaded: https://releases.regrets.app/$VERSION/" # nocheck
 
 echo ""
@@ -228,3 +215,6 @@ echo "✓ Release $VERSION published"
 echo "  GitHub   : https://github.com/izo/Ulk/releases/tag/$VERSION" # nocheck
 echo "  VPS      : https://releases.regrets.app/$VERSION/" # nocheck
 echo "  Homebrew : brew upgrade ulk"
+echo ""
+echo "ℹ️  Landing page : bumper ULK_VERSION=$VERSION dans regrets.app/releases/versions.env"
+echo "   puis ./deploy.sh (repo regrets.app) — la page n'est plus régénérée par ulk release."
