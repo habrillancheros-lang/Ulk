@@ -1,7 +1,7 @@
 # GCP Protocol — ulk v7
 
 > Référence pour les agents et sessions ciblant Google Cloud Platform.
-> Auth ADC : voir `_shared/multi-provider-protocol.md` § Vertex AI ADC.
+> Auth ADC (gcloud application-default) : documentée ci-dessous § Auth — l'export Vertex AI a été retiré d'ulk (Wave Vibe, 2026-07).
 
 ## MCP Toolbox for Databases
 
@@ -137,8 +137,7 @@ ulk skills update  # récupère les entrées du registry (voir skills-sources.js
 
 | Besoin | Agent/Outil |
 |--------|------------|
-| Auth ADC | `gcloud auth application-default login` (voir `multi-provider-protocol.md`) |
-| Modèles Gemini | `ulk export --target vertex` → `VERTEX.md` |
+| Auth ADC | `gcloud auth application-default login` |
 | Audit sécurité GCP | ed209 (52) + skill `google-cloud-armor` |
 | Estimation coûts GCP | picsou (56) mode=estimate + skill `google-cloud-bigquery` |
 | Arbitrage stack GCP | tony (50) mode=from-scratch + skill `google-cloud-well-architected` |

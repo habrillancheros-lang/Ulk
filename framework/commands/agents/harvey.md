@@ -12,7 +12,7 @@ extends:
   - _shared/base-rules.md
   - _shared/auditor-base.md
   - _shared/context-protocol.md
-  - _shared/multi-provider-protocol.md
+  - _shared/vibe-protocol.md
   - _shared/managed-agents-protocol.md
 context_budget: 9000
 loads_files: framework/agents/_shared/auditor-base.md
@@ -247,7 +247,7 @@ Seuil ajustable : `--threshold <n>`.
 ## Notes de portage
 
 Conçu pour ulk à partir du protocole de vibe-check Claude-vs-GPT (review vidéo
-Opus 4.8). En **mode cross**, dépend du support multi-provider ulk
-(`_shared/multi-provider-protocol.md`) et des Managed Agents
+Opus 4.8). En **mode cross**, dépend du support Mistral Vibe ulk
+(`_shared/vibe-protocol.md`) et des Managed Agents
 (`_shared/managed-agents-protocol.md`). Le **mode panel** ne dépend de rien et
 fonctionne en CI / offline — c'est le défaut délibéré.

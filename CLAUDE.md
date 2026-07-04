@@ -236,7 +236,7 @@ Skills essentielles :
 - `/context-audit` — health score 0-100
 - Token optimization bundle : `--with-caveman-output-skill` · `--with-session-defaults` · `--with-context-mode` · `--with-caveman-shrink` · `--with-code-graph`
 
-## Multi-LLM Support (V6)
+## Mistral Vibe (V7)
 
 `ulk export --target vibe [--agents <liste>]` — génère `.vibe/agents/*.toml` (8 pivots par défaut) depuis registry.json + corps des agents (AGENTS.md maintenu à la main). `mistral` reste un alias silencieux pour une release ; `all` retiré.
 
@@ -247,7 +247,7 @@ Skills essentielles :
 | sonnet | claude-sonnet-4-6 | mistral-small-latest |
 | haiku | claude-haiku-4-5 | ministral-8b-latest |
 
-Protocole : `_shared/multi-provider-protocol.md`.
+Protocole : `_shared/vibe-protocol.md`.
 
 ## Cloud Routines
 

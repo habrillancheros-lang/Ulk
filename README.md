@@ -184,7 +184,7 @@ Skills installées via le marketplace Claude Code intégré (pas via `install.sh
 - **`pm-skills`** (phuryn / Pawel Huryn, MIT) — marketplace de 68 skills PM / 9 plugins (canon Teresa Torres / Cagan / Savoia). Cherry-pick : seuls `pm-product-discovery` (OST, assumption testing) + `pm-data-analytics` (A/B, cohortes) comblent des trous — les 7 autres redondent obiwan (61) / marketing-maestro (36) / frodo (62) / shuri (01). Hint : obiwan (61).
   Install : `/plugin marketplace add phuryn/pm-skills` puis `/plugin install pm-product-discovery pm-data-analytics`
 
-## Multi-LLM (v6) — Mistral Vibe
+## Mistral Vibe (V7)
 
 ulk est portable vers Mistral Vibe via `ulk export`. Les fichiers de contexte et sous-agents sont versionnés dans le repo.
 
@@ -199,7 +199,7 @@ ulk export --target vibe --agents bruce,godspeed   # → sélection custom
 ulk export --target vibe --output /path/to/project # → autre répertoire
 ```
 
-Protocole : `framework/agents/_shared/multi-provider-protocol.md`
+Protocole : `framework/agents/_shared/vibe-protocol.md`
 
 ## Managed Agents (Anthropic beta)
 
