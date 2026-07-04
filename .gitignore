@@ -136,3 +136,6 @@ bin/
 framework/commands-cursor/
 framework/commands-codex/
 framework/commands-windsurf/
+
+# Worktrees de session Claude Code (peuvent peser plusieurs centaines de Mo)
+.claude/worktrees/
