@@ -49,7 +49,7 @@ func TestDeclaredAgentCountMissingFile(t *testing.T) {
 }
 
 // TestReconcileTargetsMatchRegistry ancre le check anti-drift dans le gate de test :
-// chaque doc déclarant un nombre d'agents (CLAUDE.md, README, AGENTS/GEMINI…) doit
+// chaque doc déclarant un nombre d'agents (CLAUDE.md, README, AGENTS…) doit
 // correspondre au registre. registry.json est la source unique ; toute dérive échoue ici.
 // Régénérer / corriger via : ulk agents stats (réconciliation).
 func TestReconcileTargetsMatchRegistry(t *testing.T) {

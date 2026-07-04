@@ -43,11 +43,11 @@ ulk skills update            # récupérer / mettre à jour
 ## Multi-LLM
 
 ```bash
-ulk export --target codex|gemini|mistral|all
+ulk export --target codex|mistral|all
 ```
 
-Génère le contexte des agents pour d'autres CLIs (`AGENTS.md`, `GEMINI.md`,
-`.gemini/agents/`…), afin de porter le Panthéon hors de Claude Code.
+Génère le contexte des agents pour d'autres CLIs (`AGENTS.md`,
+`.vibe/agents/`…), afin de porter le Panthéon hors de Claude Code.
 
 ## Tableau de bord
 

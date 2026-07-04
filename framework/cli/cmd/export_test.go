@@ -57,24 +57,6 @@ func TestTruncateRuneSafe_PureASCII(t *testing.T) {
 	}
 }
 
-func TestBuildVertexMD_ContainsADCInstructions(t *testing.T) {
-	md := buildVertexMD(agentRegistry{})
-
-	checks := []string{
-		"gcloud auth application-default login",
-		"VERTEX.md",
-		"gemini-2.5-pro",
-		"gemini-2.5-flash",
-		"gemini-2.0-flash",
-		"Vertex AI",
-	}
-	for _, want := range checks {
-		if !strings.Contains(md, want) {
-			t.Errorf("buildVertexMD: missing %q", want)
-		}
-	}
-}
-
 // TestExportCopyFile_SelfCopyPreservesContent guards against issue #187:
 // when src and dst resolve to the same path (export run from the repo root),
 // the copy must be a no-op and MUST NOT truncate the file to 0 bytes.
@@ -123,16 +105,5 @@ func TestExportCopyFile_DistinctPathsCopies(t *testing.T) {
 	}
 	if string(got) != content {
 		t.Errorf("copy mismatch: got %q, want %q", got, content)
-	}
-}
-
-func TestBuildVertexMD_AgentCountReflectsRegistry(t *testing.T) {
-	reg := agentRegistry{Agents: []agentEntry{
-		{Name: "bruce", Model: "opus"},
-		{Name: "godspeed", Model: "haiku"},
-	}}
-	md := buildVertexMD(reg)
-	if !strings.Contains(md, "Total agents : 2") {
-		t.Errorf("buildVertexMD: agent count not reflected in output")
 	}
 }

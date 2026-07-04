@@ -31,7 +31,7 @@ node framework/cheatheet/check-doc-counts.cjs    # Vérifie les counts d'agents 
 ulk install --audit-only                         # Audit pré-install → .ulk-reports/audit-<ts>.json
 ulk clean [--dry-run]                            # Supprimer les fichiers orphelins
 ulk skills list / update [--dry-run]             # External skills (framework/skills-sources.json)
-ulk export --target codex|gemini|mistral|all     # Export context for multi-LLM CLIs
+ulk export --target codex|mistral|all            # Export context for multi-LLM CLIs
 ```
 
 Options et community skills : @.claude/rules/install-reference.md
@@ -238,16 +238,15 @@ Skills essentielles :
 
 ## Multi-LLM Support (V6)
 
-`ulk export --target codex|gemini|mistral|vertex|all` — génère `AGENTS.md`, `GEMINI.md`, `.gemini/agents/`, `.vibe/agents/`, `VERTEX.md`.
+`ulk export --target codex|mistral|all` — génère `AGENTS.md`, `.vibe/agents/`.
 
-| Alias | Claude Code | Codex | Gemini / Vertex AI | Mistral |
-|-------|-------------|-------|---------------------|---------|
-| fable | claude-fable-5 | o3 *(fallback)* | gemini-2.5-pro *(fallback)* | mistral-medium-3-5 *(fallback)* |
-| opus | claude-opus-4-8 | o3 | gemini-2.5-pro | mistral-medium-3-5 |
-| sonnet | claude-sonnet-4-6 | gpt-4o | gemini-2.5-flash | mistral-small-3-1 |
-| haiku | claude-haiku-4-5 | gpt-4o-mini | gemini-2.0-flash | mistral-nemo |
+| Alias | Claude Code | Codex | Mistral |
+|-------|-------------|-------|---------|
+| fable | claude-fable-5 | o3 *(fallback)* | mistral-medium-3-5 *(fallback)* |
+| opus | claude-opus-4-8 | o3 | mistral-medium-3-5 |
+| sonnet | claude-sonnet-4-6 | gpt-4o | mistral-small-3-1 |
+| haiku | claude-haiku-4-5 | gpt-4o-mini | mistral-nemo |
 
-Vertex AI : mêmes model IDs, auth via ADC (`gcloud auth application-default login`) — pas de `GEMINI_API_KEY`. Voir `VERTEX.md` généré par `--target vertex`.
 Protocole : `_shared/multi-provider-protocol.md`.
 
 ## Cloud Routines

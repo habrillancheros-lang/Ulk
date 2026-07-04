@@ -1,7 +1,8 @@
 ---
 title: W1 — Purge Gemini CLI + Vertex AI
 type: chore
-status: todo
+status: done
+completed: 2026-07-04
 issue: 274
 assigned: task-runner
 description: Retirer intégralement le support Gemini CLI et Vertex AI — cibles export, GEMINI.md, .gemini/agents/, génération VERTEX.md, section gcloud ADC, colonnes de mapping — sans toucher aux garde-fous Google Cloud.

@@ -33,11 +33,10 @@ const NEW_ID_MAX = 99;
 // Fichiers "vivants" porteurs de counts, relatifs à la racine du repo.
 // NE PAS ajouter ici :
 //   - l'historique daté (CHANGELOG, docs/audits/*, docs/research/*) ;
-//   - les fichiers GÉNÉRÉS (registry.json/md, commands/* via generate-*.cjs ;
-//     VERTEX.md via `ulk export`, déjà dérivé du registry) — leur count se
-//     corrige dans le générateur, pas ici.
-// NB : AGENTS.md / GEMINI.md sont MAINTENUS À LA MAIN (ulk export les skip pour
-// l'idempotence, cf. export.go) → marqueurs, comme tout fichier de prose.
+//   - les fichiers GÉNÉRÉS (registry.json/md, commands/* via generate-*.cjs) —
+//     leur count se corrige dans le générateur, pas ici.
+// NB : AGENTS.md est MAINTENU À LA MAIN (ulk export le skip pour l'idempotence,
+// cf. export.go) → marqueurs, comme tout fichier de prose.
 const TARGETS = [
 	"scripts/releases-index.html",
 	"CLAUDE.md",
@@ -46,7 +45,6 @@ const TARGETS = [
 	"framework/agents/_shared/behavioral-eval-protocol.md",
 	"README.md",
 	"AGENTS.md",
-	"GEMINI.md",
 	// Site Astro — corps Markdown uniquement (les .astro et le frontmatter YAML
 	// ne supportent pas les HTML-comments : à dériver via l'alias @registry).
 	"site/src/content/docs/concepts-spheres.md",

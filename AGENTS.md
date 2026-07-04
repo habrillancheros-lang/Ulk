@@ -1,6 +1,6 @@
 # ulk — AI-Assisted Development Toolkit
 
-> **Compatible avec** : OpenAI Codex CLI · Mistral Vibe · Google Gemini CLI (voir aussi `GEMINI.md`)
+> **Compatible avec** : OpenAI Codex CLI · Mistral Vibe
 >
 > ulk est un monorepo de **<!-- ulk:count:roster -->78<!-- /ulk:count --> agents IA spécialisés** pour Claude Code, portable vers d'autres CLI LLM.
 > Ce fichier fournit le contexte projet pour que l'agent puisse travailler efficacement dans ce repo.
