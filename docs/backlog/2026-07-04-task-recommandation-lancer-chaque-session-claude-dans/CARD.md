@@ -65,7 +65,7 @@ elle-même) et `git worktree add` manuel.
 - [x] `ulk wt new|list|done` + 6 tests Go (suite complète verte)
 - [x] Hook worktree-guard + fixture + module installateur + flag
 - [x] Doc (protocole, mastery, session-practices, install-reference)
-- [ ] Review du diff (gate) puis merge → main
+- [x] Review du diff (gate : 1 Critical `err` shadowé corrigé + test) puis merge → main (`d5a3bc39` + `39e81013`, merge no-ff, 390 tests Go verts post-merge)
 - [ ] Fermer #228
 
 ## Definition of Done
