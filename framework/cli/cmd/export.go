@@ -12,13 +12,13 @@ import (
 )
 
 var exportCmd = &cobra.Command{
-	Use:   "export --target codex|mistral|all",
+	Use:   "export --target mistral|all",
 	Short: "Export ulk agent context for other LLM CLIs",
 	Long: `Generate context files from framework/agents/registry.json for use with
-other AI CLI tools: OpenAI Codex CLI (AGENTS.md) and Mistral Vibe (.vibe/agents/).
+Mistral Vibe (.vibe/agents/). AGENTS.md at the repo root is the Vibe context
+file — maintained manually, not generated.
 
 Examples:
-  ulk export --target codex
   ulk export --target mistral
   ulk export --target all
   ulk export --target all --output /path/to/project --dry-run`,
@@ -27,7 +27,7 @@ Examples:
 
 func init() {
 	f := exportCmd.Flags()
-	f.String("target", "", "Target CLI: codex, mistral, or all (required)")
+	f.String("target", "", "Target CLI: mistral or all (required)")
 	f.String("output", ".", "Output directory (default: current directory)")
 	f.Bool("dry-run", false, "Simulate without writing files")
 	_ = exportCmd.MarkFlagRequired("target")
@@ -74,35 +74,14 @@ func runExport(cmd *cobra.Command, _ []string) error {
 	}
 
 	switch target {
-	case "codex":
-		return exportCodex(registry, output, dryRun)
-	case "mistral":
+	case "mistral", "all":
+		// "all" is an alias of "mistral" — Vibe is the only remaining export target.
 		return exportMistral(registry, sourceDir, output, dryRun)
-	case "gemini", "vertex":
+	case "codex", "gemini", "vertex":
 		return fmt.Errorf("target %q retiré — ulk est désormais 100%% Claude Code + Mistral Vibe ; voir framework/agents/_shared/vibe-protocol.md", target)
-	case "all":
-		if err := exportCodex(registry, output, dryRun); err != nil {
-			return err
-		}
-		return exportMistral(registry, sourceDir, output, dryRun)
 	default:
-		return fmt.Errorf("unknown target %q — use codex, mistral, or all", target)
+		return fmt.Errorf("unknown target %q — use mistral or all", target)
 	}
-}
-
-// ─── Codex CLI ────────────────────────────────────────────────────────────────
-
-func exportCodex(registry agentRegistry, output string, dryRun bool) error {
-	// AGENTS.md is maintained manually — richer than what the generator can produce.
-	// ulk export --target codex is a no-op for this file to preserve idempotence.
-	_ = registry
-	destPath := filepath.Join(output, "AGENTS.md")
-	if dryRun {
-		fmt.Printf("[dry-run] %s skipped (maintained manually — see multi-provider-protocol.md)\n", destPath)
-	} else {
-		fmt.Printf("ℹ AGENTS.md skipped (maintained manually — edit directly to update)\n")
-	}
-	return nil
 }
 
 // ─── Mistral Vibe ─────────────────────────────────────────────────────────────

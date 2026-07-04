@@ -28,7 +28,7 @@ const path = require("node:path");
  *
  * Adapters consume this and decide where to write + how to format.
  * Claude Code adapter is a verbatim passthrough (current behavior).
- * Other adapters (Cursor, Codex, …) can rewrite the frontmatter.
+ * Other adapters (Mistral Vibe, …) can rewrite the frontmatter.
  */
 
 const FRONTMATTER_RE = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/;

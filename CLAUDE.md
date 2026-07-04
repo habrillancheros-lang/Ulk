@@ -31,7 +31,7 @@ node framework/cheatheet/check-doc-counts.cjs    # Vérifie les counts d'agents 
 ulk install --audit-only                         # Audit pré-install → .ulk-reports/audit-<ts>.json
 ulk clean [--dry-run]                            # Supprimer les fichiers orphelins
 ulk skills list / update [--dry-run]             # External skills (framework/skills-sources.json)
-ulk export --target codex|mistral|all            # Export context for multi-LLM CLIs
+ulk export --target mistral|all                  # Export context for Mistral Vibe
 ```
 
 Options et community skills : @.claude/rules/install-reference.md
@@ -238,14 +238,14 @@ Skills essentielles :
 
 ## Multi-LLM Support (V6)
 
-`ulk export --target codex|mistral|all` — génère `AGENTS.md`, `.vibe/agents/`.
+`ulk export --target mistral|all` — génère `.vibe/agents/` (AGENTS.md maintenu à la main).
 
-| Alias | Claude Code | Codex | Mistral |
-|-------|-------------|-------|---------|
-| fable | claude-fable-5 | o3 *(fallback)* | mistral-medium-3-5 *(fallback)* |
-| opus | claude-opus-4-8 | o3 | mistral-medium-3-5 |
-| sonnet | claude-sonnet-4-6 | gpt-4o | mistral-small-3-1 |
-| haiku | claude-haiku-4-5 | gpt-4o-mini | mistral-nemo |
+| Alias | Claude Code | Mistral |
+|-------|-------------|---------|
+| fable | claude-fable-5 | mistral-medium-3-5 *(fallback)* |
+| opus | claude-opus-4-8 | mistral-medium-3-5 |
+| sonnet | claude-sonnet-4-6 | mistral-small-3-1 |
+| haiku | claude-haiku-4-5 | mistral-nemo |
 
 Protocole : `_shared/multi-provider-protocol.md`.
 

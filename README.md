@@ -104,7 +104,7 @@ ulk migrate                   # migration state.json v0→v1
 ulk self-update [--check]     # mise à jour binaire avec vérification SHA256
 ulk install-deps              # installer les CLIs manquants (sélecteur interactif)
 ulk dashboard [--serve]       # TUI dashboard — CLIs, Skills, Agents, mises à jour
-ulk export --target all       # exporter le contexte ulk pour Codex CLI / Mistral Vibe
+ulk export --target all       # exporter le contexte ulk pour Mistral Vibe
 ulk ma <agent> "<prompt>"     # Managed Agents Anthropic — session cloud SSE
 ulk completion bash|zsh|fish  # autocomplétion shell
 ```
@@ -184,19 +184,18 @@ Skills installées via le marketplace Claude Code intégré (pas via `install.sh
 - **`pm-skills`** (phuryn / Pawel Huryn, MIT) — marketplace de 68 skills PM / 9 plugins (canon Teresa Torres / Cagan / Savoia). Cherry-pick : seuls `pm-product-discovery` (OST, assumption testing) + `pm-data-analytics` (A/B, cohortes) comblent des trous — les 7 autres redondent obiwan (61) / marketing-maestro (36) / frodo (62) / shuri (01). Hint : obiwan (61).
   Install : `/plugin marketplace add phuryn/pm-skills` puis `/plugin install pm-product-discovery pm-data-analytics`
 
-## Multi-LLM (v6) — Codex CLI · Mistral Vibe
+## Multi-LLM (v6) — Mistral Vibe
 
-ulk est désormais portable vers deux CLI IA alternatives via `ulk export`. Les fichiers de contexte et sous-agents sont versionnés dans le repo.
+ulk est portable vers Mistral Vibe via `ulk export`. Les fichiers de contexte et sous-agents sont versionnés dans le repo.
 
 | Fichier | Plateforme | Contenu |
 |---------|-----------|---------|
-| `AGENTS.md` | OpenAI Codex CLI + Mistral Vibe | <!-- ulk:count:roster -->78<!-- /ulk:count --> agents groupés, 14 KB (limite 32 KiB Codex) |
+| `AGENTS.md` | Mistral Vibe | <!-- ulk:count:roster -->78<!-- /ulk:count --> agents groupés — contexte projet lu par Vibe (dossier trusté requis), maintenu à la main |
 | `.vibe/agents/` | Mistral Vibe | 6 configs TOML (mistral-medium-3-5 / small-3-1 / nemo) |
 
 ```bash
-ulk export --target codex    # → AGENTS.md
 ulk export --target mistral  # → .vibe/agents/
-ulk export --target all      # → tous les formats
+ulk export --target all      # → alias de mistral
 ulk export --target all --output /path/to/project  # → autre répertoire
 ```
 
