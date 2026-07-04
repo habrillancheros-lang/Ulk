@@ -261,6 +261,7 @@ Protocole : `_shared/multi-provider-protocol.md`.
 - Mastery tips: `_shared/claude-code-mastery.md`
 - Upgrade: `git pull && ./install.sh`
 - Knowledge vault : `docs/_memory/` (auto-généré par lovecraft, ne pas éditer ici)
+- Alignement **AIDD** (Manifeste AI-Driven Development, ai-driven-development.org) : audité 13/16 iso — `docs/audits/aidd-alignment-2026-07-04.md`
 - Budget cible CLAUDE.md : < 2 500 tokens (hors @-imports). Garder `## Agent System` borné aux pivots, `## Skills` borné aux essentielles — le catalogue complet est dans install-reference.md + registry.md.
 
 <!-- vault:begin -->
