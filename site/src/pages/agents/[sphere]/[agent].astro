@@ -24,7 +24,18 @@ const agentSlug = entry.id.split('/')[1];
 const agentTitle = agentSlug.charAt(0).toUpperCase() + agentSlug.slice(1);
 
 // Lecture du vrai fichier agent framework pour la modale
-const __root = path.resolve(fileURLToPath(import.meta.url), '../../../../../');
+// Résolution robuste : marche en dev (source) ET en build (dist/)
+function findRepoRoot(url: string): string {
+  let dir = path.dirname(fileURLToPath(url));
+  for (let i = 0; i < 10; i++) {
+    if (fs.existsSync(path.join(dir, 'framework/agents/registry.json'))) return dir;
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  return path.resolve(fileURLToPath(import.meta.url), '../../../../../');
+}
+const __root = findRepoRoot(import.meta.url);
 const registryPath = path.join(__root, 'framework/agents/registry.json');
 const registry = JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
 const agentFileMap: Record<string, string> = {};
@@ -92,7 +103,10 @@ const AGENT_ILLUSTRATIONS: Record<string, string> = {
   isaac: '/illustrations/agents/isaac.jpg',
   brique: '/illustrations/agents/brique.jpg',
   happy: '/illustrations/agents/happy.jpg',
-  andreide: '/illustrations/agents/andreide.jpg',
+  atreides: '/illustrations/agents/atreides.jpg',
+  hardcode: '/illustrations/agents/hardcode.jpg',
+  'feedback-loop': '/illustrations/agents/feedback-loop.jpg',
+  vision: '/illustrations/agents/vision.jpg',
   georges: '/illustrations/agents/georges.jpg',
   astride: '/illustrations/agents/astride.jpg',
   agathe: '/illustrations/agents/agathe.jpg',
@@ -108,55 +122,55 @@ const agentIllu = AGENT_ILLUSTRATIONS[agentSlug] ?? SPHERE_ILLU[sphereKey] ?? nu
 // Crédits sous chaque illustration
 const ILLU_CREDITS: Record<string, string> = {
   // DC Comics
-  bruce: 'Artwork © DC Comics — modifié par IA (style Gustave Doré)',
-  harvey: 'Artwork © DC Comics — modifié par IA (style Gustave Doré)',
-  godspeed: 'Artwork © DC Comics — modifié par IA (style Gustave Doré)',
+  bruce: 'Artwork © DC Comics',
+  harvey: 'Artwork © DC Comics',
+  godspeed: 'Artwork © DC Comics',
   // Marvel
-  loki: 'Artwork © Marvel Comics — modifié par IA (style Gustave Doré)',
-  thor: 'Artwork © Marvel Comics — modifié par IA (style Gustave Doré)',
-  blackemperor: 'Artwork © Marvel Comics — modifié par IA (style Gustave Doré)',
-  tony: 'Artwork © Marvel Comics — modifié par IA (style Gustave Doré)',
-  agamotto: 'Artwork © Marvel Comics — modifié par IA (style Gustave Doré)',
-  shuri: 'Artwork © Marvel Comics — modifié par IA (style Gustave Doré)',
-  strange: 'Artwork © Marvel Comics — modifié par IA (style Gustave Doré)',
-  stark: 'Artwork © Marvel Comics — modifié par IA (style Gustave Doré)',
-  happy: 'Artwork © Marvel Comics — modifié par IA (style Gustave Doré)',
-  bifrost: 'Artwork © Marvel Comics — modifié par IA (style Gustave Doré)',
-  xavier: 'Artwork © Marvel Comics — modifié par IA (style Gustave Doré)',
+  loki: 'Artwork © Marvel Comics',
+  thor: 'Artwork © Marvel Comics',
+  blackemperor: 'Artwork © Marvel Comics',
+  tony: 'Artwork © Marvel Comics',
+  agamotto: 'Artwork © Marvel Comics',
+  shuri: 'Artwork © Marvel Comics',
+  strange: 'Artwork © Marvel Comics',
+  stark: 'Artwork © Marvel Comics',
+  happy: 'Artwork © Marvel Comics',
+  bifrost: 'Artwork © Marvel Comics',
+  xavier: 'Artwork © Marvel Comics',
   // Warner / LOTR
-  frodo: 'Artwork © Warner Bros. — modifié par IA (style Gustave Doré)',
-  gandalf: 'Artwork © Warner Bros. — modifié par IA (style Gustave Doré)',
+  frodo: 'Artwork © Warner Bros.',
+  gandalf: 'Artwork © Warner Bros.',
   // Lucasfilm
-  obiwan: 'Artwork © Lucasfilm — modifié par IA (style Gustave Doré)',
+  obiwan: 'Artwork © Lucasfilm',
   // Blizzard
-  sargeras: 'Artwork © Blizzard Entertainment — modifié par IA (style Gustave Doré)',
-  brigitte: 'Artwork © Blizzard Entertainment — modifié par IA (style Gustave Doré)',
-  khadgar: 'Artwork © Blizzard Entertainment — modifié par IA (style Gustave Doré)',
+  sargeras: 'Artwork © Blizzard Entertainment',
+  brigitte: 'Artwork © Blizzard Entertainment',
+  khadgar: 'Artwork © Blizzard Entertainment',
   // Orion Pictures
-  robocop: 'Artwork © Orion Pictures — modifié par IA (style Gustave Doré)',
-  ed209: 'Artwork © Orion Pictures — modifié par IA (style Gustave Doré)',
+  robocop: 'Artwork © Orion Pictures',
+  ed209: 'Artwork © Orion Pictures',
   // Disney
-  picsou: 'Artwork © Disney — modifié par IA (style Gustave Doré)',
+  picsou: 'Artwork © Disney',
   // EA / Dead Space
-  isaac: 'Artwork © Electronic Arts — modifié par IA (style Gustave Doré)',
+  isaac: 'Artwork © Electronic Arts',
   // Gearbox
-  brique: 'Artwork © Gearbox Software — modifié par IA (style Gustave Doré)',
+  brique: 'Artwork © Gearbox Software',
   // Square Enix
-  '2b3': 'Artwork © Square Enix — modifié par IA (style Gustave Doré)',
+  '2b3': 'Artwork © Square Enix',
   // Domaine public
-  lovecraft: 'Photo — Domaine public — modifié par IA (style Gustave Doré)',
-  vinci: 'Artwork — Domaine public — modifié par IA (style Gustave Doré)',
+  lovecraft: 'Photo — Domaine public',
+  vinci: 'Artwork — Domaine public',
   // Autres
-  'jean-claude': 'Photo © — modifié par IA (style Gustave Doré)',
-  minitel: 'Photo © France Télécom — modifié par IA (style Gustave Doré)',
-  harper: 'Artwork © — modifié par IA (style Gustave Doré)',
-  alex: 'Artwork © — modifié par IA (style Gustave Doré)',
-  amiral: 'Artwork © — modifié par IA (style Gustave Doré)',
-  andreide: 'Artwork © — modifié par IA (style Gustave Doré)',
-  georges: 'Artwork © — modifié par IA (style Gustave Doré)',
-  astride: 'Artwork © — modifié par IA (style Gustave Doré)',
-  agathe: 'Artwork © — modifié par IA (style Gustave Doré)',
-  benjamin: 'Artwork © — modifié par IA (style Gustave Doré)',
+  'jean-claude': 'Photo ©',
+  minitel: 'Photo © France Télécom',
+  harper: 'Artwork ©',
+  alex: 'Artwork ©',
+  amiral: 'Artwork ©',
+  atreides: 'Artwork © Warner Bros. — Dune',
+  georges: 'Artwork ©',
+  astride: 'Artwork ©',
+  agathe: 'Artwork ©',
+  benjamin: 'Artwork © Marvel Comics',
 };
 const SPHERE_CREDITS: Record<string, string> = {
   souverains: 'Gravure CC0 — The Reign of Jupiter, anonyme (~1550) — Met Museum',
@@ -179,35 +193,47 @@ const agentCredit = ILLU_CREDITS[agentSlug] ?? SPHERE_CREDITS[sphereKey] ?? '';
 >
   <div class="container">
 
-    <!-- Hero fiche -->
-    <header class="agent-hero">
-      <nav class="breadcrumb" aria-label="Fil d'Ariane">
-        <a href="/pantheon/">Panthéon</a>
-        <span aria-hidden="true">›</span>
-        <a href={`/pantheon/${sphereKey}/`}>{sphereName}</a>
-        <span aria-hidden="true">›</span>
-        <span>{agentTitle}</span>
-      </nav>
-
+    <!-- Hero fiche → TarotCard -->
+    <header class="agent-hero agent-hero--card">
       {agentIllu && (
-        <div class="agent-illu-wrap">
-          <div class="agent-illu" role="img" aria-label={`Illustration de ${agentSlug}`}>
-            <img src={agentIllu} alt="" class="agent-illu__img" />
-            <div class="agent-illu__scrim"></div>
-            <div class="agent-illu__frame"></div>
-          </div>
-          {agentCredit && (
-            <p class="agent-illu__credit">{agentCredit}</p>
-          )}
+        <div class="agent-card-bg" role="img" aria-label={`Illustration de ${agentTitle}`}>
+          <img src={agentIllu} alt="" class="agent-card-bg__img" />
+          <div class="agent-card-bg__scrim"></div>
+          <div class="agent-card-bg__frame"></div>
+          <div class="agent-card-bg__reflet"></div>
         </div>
       )}
 
-      <div class="hero-header">
-        <div class="hero-numeral">{number}</div>
-        <div class="hero-meta">
-          <h1 class="ar-hero agent-title">{agentTitle}</h1>
-          <p class="agent-epithet">{title}</p>
-          <div class="hero-badges">
+      <div class="agent-card-content">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="/pantheon/">Panthéon</a>
+          <span aria-hidden="true">›</span>
+          <a href={`/pantheon/${sphereKey}/`}>{sphereName}</a>
+          <span aria-hidden="true">›</span>
+          <span>{agentTitle}</span>
+        </nav>
+
+        <!-- Citation spéciale : Benjamin (Uncle Ben) -->
+        {agentSlug === 'benjamin' && (
+          <blockquote class="agent-card-quote">
+            <p>« With great power comes great responsibility. »</p>
+            <cite>— Benjamin Parker (Uncle Ben)</cite>
+          </blockquote>
+        )}
+
+        <!-- Citation : Vision -->
+        {agentSlug === 'vision' && (
+          <blockquote class="agent-card-quote">
+            <p>« Even an android can cry. »</p>
+            <cite>— Vision (Marvel Comics)</cite>
+          </blockquote>
+        )}
+
+        <div class="agent-card-body">
+          <div class="agent-card-numeral">{number}</div>
+          <h1 class="agent-card-name">{agentTitle}</h1>
+          <p class="agent-card-epithet">{title}</p>
+          <div class="agent-card-badges">
             <Badge model={model as any}>{model.charAt(0).toUpperCase() + model.slice(1)}</Badge>
             <span class="sphere-chip">
               <Icon sphere={sphereKey} size={12} />
@@ -217,6 +243,9 @@ const agentCredit = ILLU_CREDITS[agentSlug] ?? SPHERE_CREDITS[sphereKey] ?? '';
               <span class={`durability-chip durability-chip--${durability}`}>{durability}</span>
             )}
           </div>
+          {agentCredit && (
+            <p class="agent-card-credit">{agentCredit}</p>
+          )}
         </div>
       </div>
     </header>
@@ -252,144 +281,210 @@ const agentCredit = ILLU_CREDITS[agentSlug] ?? SPHERE_CREDITS[sphereKey] ?? '';
 </Base>
 
 <style>
-/* ── Breadcrumb ── */
+/* ── Agent Hero: TarotCard ── */
+.agent-hero--card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto var(--ar-space-2xl);
+  aspect-ratio: 0.72;
+  border-radius: var(--ar-radius-xl);
+  overflow: hidden;
+  background: var(--ar-ink);
+  box-shadow: var(--ar-shadow-card);
+}
+
+/* Fond image */
+.agent-card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.agent-card-bg__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  filter: var(--ar-engraving-filter);
+  opacity: 0.85;
+}
+
+/* Scrim vertical type tarot (sombre haut + bas, clair milieu) */
+.agent-card-bg__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 0, 20, 0.62) 0%,
+    rgba(10, 0, 20, 0) 22%,
+    rgba(10, 0, 20, 0) 48%,
+    rgba(10, 0, 20, 0.78) 82%,
+    rgba(10, 0, 20, 0.94) 100%
+  );
+}
+
+/* Cadre inset magenta */
+.agent-card-bg__frame {
+  position: absolute;
+  inset: 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 0, 255, 0.30);
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Reflet holographique au survol */
+.agent-card-bg__reflet {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: inherit;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    118deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.10) 44%,
+    rgba(255, 0, 255, 0.16) 50%,
+    rgba(0, 229, 255, 0.12) 56%,
+    transparent 68%
+  );
+  background-size: 250% 250%;
+  background-position: 0% 0%;
+  opacity: 0;
+  transition: background-position 700ms ease, opacity 280ms ease;
+}
+.agent-hero--card:hover .agent-card-bg__reflet {
+  opacity: 1;
+  background-position: 100% 100%;
+}
+
+/* Contenu superposé */
+.agent-card-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 20px;
+}
+
+.agent-card-content .breadcrumb {
+  color: rgba(255, 255, 255, 0.60);
+  margin: 0;
+}
+.agent-card-content .breadcrumb a {
+  color: rgba(255, 255, 255, 0.80);
+}
+.agent-card-content .breadcrumb a:hover {
+  color: #F4B8EE;
+}
+
+.agent-card-body {
+  text-align: center;
+  margin-top: auto;
+  padding: 12px 0 0;
+}
+
+.agent-card-numeral {
+  font-family: var(--ar-font-numeral);
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #F4B8EE;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+  line-height: 1;
+  user-select: none;
+}
+
+.agent-card-name {
+  font-family: var(--ar-font-display);
+  font-size: clamp(28px, 4vw, 42px);
+  color: #F4ECFF;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+  line-height: 1.05;
+  margin: 8px 0 4px;
+}
+
+.agent-card-epithet {
+  font-family: var(--ar-font-serif);
+  font-size: 16px;
+  font-style: italic;
+  color: #C9B8E8;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.agent-card-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.agent-card-badges :global(.badge) {
+  border-color: rgba(255, 255, 255, 0.30);
+}
+.agent-card-badges .sphere-chip {
+  color: #F4B8EE;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.agent-card-badges .durability-chip {
+  color: #C9B8E8;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.agent-card-badges .durability-chip--amplifier {
+  border-color: #5BE7FA;
+  color: #5BE7FA;
+}
+
+.agent-card-credit {
+  font-family: var(--ar-font-ui);
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.40);
+  text-align: center;
+  margin: 12px 0 0;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+/* Citations superposées sur la carte */
+.agent-card-quote {
+  font-family: var(--ar-font-serif);
+  font-size: 15px;
+  font-style: italic;
+  color: #F4B8EE;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  border-left: 2px solid rgba(255, 0, 255, 0.40);
+  margin: auto 0 8px;
+  padding: 8px 0 8px 14px;
+  line-height: 1.5;
+}
+.agent-card-quote cite {
+  display: block;
+  font-size: 11px;
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.50);
+  margin-top: 2px;
+}
+
+/* ── Breadcrumb (hors carte) ── */
 .breadcrumb {
   display: flex;
   align-items: center;
   gap: 8px;
   font-family: var(--ar-font-ui);
   font-size: 12px;
-  color: var(--ar-ink-3);
-  margin-top: var(--ar-space-3xl);
-  margin-bottom: var(--ar-space-2xl);
 }
 .breadcrumb a {
-  color: var(--ar-ink-2);
   text-decoration: none;
   transition: color var(--ar-motion-fast);
 }
-.breadcrumb a:hover { color: var(--ar-magenta-ink); }
-
-/* ── Agent Hero Illustration ── */
-.agent-illu-wrap {
-  margin-bottom: var(--ar-space-2xl);
-}
-.agent-illu {
-  position: relative;
-  width: 100%;
-  height: 280px;
-  border-radius: var(--ar-radius-xl);
-  overflow: hidden;
-  background: var(--ar-ink);
-}
-.agent-illu__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  filter: var(--ar-engraving-filter);
-  opacity: 0.85;
-}
-.agent-illu__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(10, 0, 20, 0.88) 20%,
-    rgba(10, 0, 20, 0.30) 60%,
-    rgba(10, 0, 20, 0.05) 100%
-  );
-}
-.agent-illu__frame {
-  position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(255, 0, 255, 0.20);
-  border-radius: 7px;
-  pointer-events: none;
-}
-
-.agent-illu__credit {
-  font-family: var(--ar-font-ui);
-  font-size: 10px;
-  color: var(--ar-ink-3);
-  letter-spacing: 0.04em;
-  text-align: right;
-  margin: 6px 2px 0;
-  line-height: 1.4;
-}
-
-/* ── Hero ── */
-.agent-hero { margin-bottom: var(--ar-space-4xl); }
-
-.hero-header {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--ar-space-2xl);
-}
-
-.hero-numeral {
-  font-family: var(--ar-font-numeral);
-  font-size: clamp(72px, 12vw, 120px);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--ar-magenta-ink);
-  line-height: 1;
-  flex-shrink: 0;
-  opacity: 0.22;
-  user-select: none;
-}
-
-.hero-meta { padding-top: 4px; }
-
-.agent-title {
-  color: var(--ar-ink);
-  margin: 0 0 var(--ar-space-sm);
-}
-
-.agent-epithet {
-  font-family: var(--ar-font-serif);
-  font-size: 18px;
-  font-style: italic;
-  color: var(--ar-ink-3);
-  margin: 0 0 var(--ar-space-lg);
-}
-
-.hero-badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.sphere-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--ar-font-ui);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--ar-ink-2);
-  border: 1px solid var(--ar-line-strong);
-  border-radius: var(--ar-radius-xs);
-  padding: 3px 8px;
-}
-
-.durability-chip {
-  font-family: var(--ar-font-ui);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  border-radius: var(--ar-radius-xs);
-  border: 1px solid var(--ar-line-strong);
-  color: var(--ar-ink-3);
-}
-.durability-chip--amplifier { border-color: var(--ar-aqua-ink); color: var(--ar-aqua-ink); }
 
 /* ── Body ── */
 .agent-body {
@@ -590,27 +685,55 @@ body.modal-open {
   width: 100%;
 }
 
+/* ── Sphere & durability chips (hors carte, usage global) ── */
+.sphere-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--ar-font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border: 1px solid var(--ar-line-strong);
+  border-radius: var(--ar-radius-xs);
+  padding: 3px 8px;
+}
+
+.durability-chip {
+  font-family: var(--ar-font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--ar-radius-xs);
+  border: 1px solid var(--ar-line-strong);
+  color: var(--ar-ink-3);
+}
+.durability-chip--amplifier { border-color: var(--ar-aqua-ink); color: var(--ar-aqua-ink); }
+
 /* ── Responsive ── */
 @media (max-width: 600px) {
-  .hero-header { flex-direction: column; gap: var(--ar-space-md); }
-  .hero-numeral { font-size: 64px; }
-  .agent-illu { height: 200px; }
+  .agent-hero--card {
+    max-width: 100%;
+    aspect-ratio: 0.78;
+  }
+  .agent-card-name { font-size: 26px; }
+  .agent-card-epithet { font-size: 14px; }
+  .agent-card-numeral { font-size: 42px; }
 }
 
 @media (max-width: 480px) {
   .breadcrumb { font-size: 11px; gap: 6px; flex-wrap: wrap; }
-  .agent-title { font-size: 32px !important; }
-  .agent-epithet { font-size: 15px; }
   .invocation-block { flex-direction: column; align-items: flex-start; gap: 10px; }
   .invocation-code { font-size: 13px; word-break: break-all; }
   .prose { font-size: 15px; }
   .prose :global(h2) { font-size: 20px; }
-  .hero-numeral { font-size: 48px; }
   .sphere-chip { font-size: 10px; }
   .durability-chip { font-size: 9px; }
   .btn-ghost { width: 100%; text-align: center; }
-  .agent-illu { height: 160px; border-radius: var(--ar-radius-lg); }
-  .agent-illu__frame { inset: 6px; }
+  .agent-hero--card { aspect-ratio: 0.82; }
 }
 </style>
 
