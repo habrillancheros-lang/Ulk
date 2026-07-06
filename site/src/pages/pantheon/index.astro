@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TarotCard from '../../components/TarotCard.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SPHERES } from '../../data/spheres';
 import registry from '@registry';
 ---
@@ -11,6 +12,9 @@ import registry from '@registry';
   current="/pantheon/"
 >
   <div class="container">
+    <Breadcrumb crumbs={[
+      { label: 'Panthéon' },
+    ]} />
     <header class="page-header">
       <p class="ar-kicker">Panthéon</p>
       <h1 class="ar-hero">Les 9 Sphères</h1>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import AgentCard from '../../components/AgentCard.astro';
+import TarotCard from '../../components/TarotCard.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SPHERES, type SphereKey } from '../../data/spheres';
 import registry from '@registry';
 
@@ -19,6 +20,93 @@ const agentMap = Object.fromEntries(agentData.map((a: any) => [a.name, a]));
 
 // Index numérotation globale
 const allAgents = SPHERES.flatMap(s => s.agents);
+
+// Illustrations agents (même source que la fiche agent)
+const AGENT_ILLUSTRATIONS: Record<string, string> = {
+  bruce: '/illustrations/agents/bruce.jpg',
+  loki: '/illustrations/agents/loki.jpg',
+  lovecraft: '/illustrations/agents/lovecraft.jpg',
+  thor: '/illustrations/agents/thor.jpg',
+  blackemperor: '/illustrations/agents/blackemperor.jpg',
+  obiwan: '/illustrations/agents/obiwan.jpg',
+  tony: '/illustrations/agents/tony.jpg',
+  frodo: '/illustrations/agents/frodo.jpg',
+  gandalf: '/illustrations/agents/gandalf.jpg',
+  agamotto: '/illustrations/agents/agamotto.jpg',
+  shuri: '/illustrations/agents/shuri.jpg',
+  strange: '/illustrations/agents/strange.jpg',
+  robocop: '/illustrations/agents/robocop.jpg',
+  bifrost: '/illustrations/agents/bifrost.jpg',
+  brigitte: '/illustrations/agents/brigitte.jpg',
+  'jean-claude': '/illustrations/agents/jean-claude.jpg',
+  picsou: '/illustrations/agents/picsou.jpg',
+  stark: '/illustrations/agents/stark.jpg',
+  khadgar: '/illustrations/agents/khadgar.jpg',
+  vinci: '/illustrations/agents/vinci.jpg',
+  ed209: '/illustrations/agents/ed209.jpg',
+  harper: '/illustrations/agents/harper.jpg',
+  harvey: '/illustrations/agents/harvey.jpg',
+  alex: '/illustrations/agents/alex.jpg',
+  amiral: '/illustrations/agents/amiral.jpg',
+  minitel: '/illustrations/agents/minitel.jpg',
+  isaac: '/illustrations/agents/isaac.jpg',
+  brique: '/illustrations/agents/brique.jpg',
+  happy: '/illustrations/agents/happy.jpg',
+  atreides: '/illustrations/agents/atreides.jpg',
+  hardcode: '/illustrations/agents/hardcode.jpg',
+  'feedback-loop': '/illustrations/agents/feedback-loop.jpg',
+  vision: '/illustrations/agents/vision.jpg',
+  georges: '/illustrations/agents/georges.jpg',
+  astride: '/illustrations/agents/astride.jpg',
+  agathe: '/illustrations/agents/agathe.jpg',
+  benjamin: '/illustrations/agents/benjamin.jpg',
+  godspeed: '/illustrations/agents/godspeed.jpg',
+  xavier: '/illustrations/agents/xavier.jpg',
+  '2b3': '/illustrations/agents/2b3.jpg',
+  sargeras: '/illustrations/agents/sargeras.jpg',
+  'deploy-vercel': '/illustrations/agents/deploy-vercel.jpg',
+  'deploy-cloudflare': '/illustrations/agents/deploy-cloudflare.jpg',
+  'deploy-aws': '/illustrations/agents/deploy-aws.jpg',
+  'deploy-docker': '/illustrations/agents/deploy-docker.jpg',
+  'deploy-fly': '/illustrations/agents/deploy-fly.jpg',
+  'deploy-netlify': '/illustrations/agents/deploy-netlify.jpg',
+  'analyze-swiftui': '/illustrations/agents/analyze-swiftui.jpg',
+  'analyze-spip': '/illustrations/agents/analyze-spip.jpg',
+  'analyze-nuxt': '/illustrations/agents/analyze-nuxt.jpg',
+  'analyze-next': '/illustrations/agents/analyze-next.jpg',
+  'analyze-astro': '/illustrations/agents/analyze-astro.jpg',
+  routine: '/illustrations/agents/routine.jpg',
+  'audit-vps': '/illustrations/agents/audit-vps.jpg',
+  'backups-vps': '/illustrations/agents/backups-vps.jpg',
+  'cicd-vps': '/illustrations/agents/cicd-vps.jpg',
+  'cleanup-vps': '/illustrations/agents/cleanup-vps.jpg',
+  'compliance-vps': '/illustrations/agents/compliance-vps.jpg',
+  'couts-ressources-vps': '/illustrations/agents/couts-ressources-vps.jpg',
+  'deploiement-vps': '/illustrations/agents/deploiement-vps.jpg',
+  'docker-vps': '/illustrations/agents/docker-vps.jpg',
+  'documentation-vps': '/illustrations/agents/documentation-vps.jpg',
+  'environnements-vps': '/illustrations/agents/environnements-vps.jpg',
+  'incidents-vps': '/illustrations/agents/incidents-vps.jpg',
+  'installateur-vps': '/illustrations/agents/installateur-vps.jpg',
+  'migration-vps': '/illustrations/agents/migration-vps.jpg',
+  'monitoring-vps': '/illustrations/agents/monitoring-vps.jpg',
+  'orchestrateur-vps': '/illustrations/agents/orchestrateur-vps.jpg',
+  'reseau-vps': '/illustrations/agents/reseau-vps.jpg',
+  'securite-vps': '/illustrations/agents/securite-vps.jpg',
+  'test-unit': '/illustrations/agents/test-unit.jpg',
+  'test-e2e': '/illustrations/agents/test-e2e.jpg',
+};
+const SPHERE_ILLU: Record<string, string> = {
+  souverains: '/illustrations/souverains-thumb.webp',
+  oracles: '/illustrations/oracles-thumb.webp',
+  forgerons: '/illustrations/forgerons-thumb.webp',
+  juges: '/illustrations/juges-thumb.webp',
+  scribes: '/illustrations/scribes-thumb.webp',
+  gardiens: '/illustrations/gardiens-thumb.webp',
+  messagers: '/illustrations/messagers-thumb.webp',
+  intendants: '/illustrations/intendants-thumb.webp',
+  economes: '/illustrations/economes-thumb.webp',
+};
 ---
 
 <Base
@@ -27,6 +115,10 @@ const allAgents = SPHERES.flatMap(s => s.agents);
   current="/pantheon/"
 >
   <div class="container">
+    <Breadcrumb crumbs={[
+      { label: 'Panthéon', href: '/pantheon/' },
+      { label: sphere.name },
+    ]} />
     <!-- En-tête sphère -->
     <header class="sphere-header">
       <div class="sphere-hero">
@@ -48,13 +140,12 @@ const allAgents = SPHERES.flatMap(s => s.agents);
         const number = String(globalIndex + 1).padStart(2, '0');
         if (!agent) return null;
         return (
-          <AgentCard
+          <TarotCard
             number={number}
-            name={agent.name}
+            name={agent.name.charAt(0).toUpperCase() + agent.name.slice(1)}
+            role={agent.description?.split('.')[0] ?? agent.model ?? ''}
             sphere={sphereKey as SphereKey}
-            sphereLabel={sphere.name}
-            model={agent.model ?? 'sonnet'}
-            description={agent.description}
+            img={AGENT_ILLUSTRATIONS[agent.name] ?? SPHERE_ILLU[sphereKey] ?? sphere.img}
             href={`/agents/${sphereKey}/${agent.name}/`}
           />
         );

@@ -1,0 +1,51 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  crumbs: Crumb[];
+}
+
+const { crumbs } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  <a href="/" class="crumb-link">Accueil</a>
+  {crumbs.map(crumb => (
+    <>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      {crumb.href
+        ? <a href={crumb.href} class="crumb-link">{crumb.label}</a>
+        : <span class="crumb-current">{crumb.label}</span>
+      }
+    </>
+  ))}
+</nav>
+
+<style>
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ar-font-ui);
+  font-size: 12px;
+  padding-top: var(--ar-space-3xl);
+  margin-bottom: var(--ar-space-2xl);
+}
+.crumb-link {
+  color: var(--ar-ink-2);
+  text-decoration: none;
+  transition: color var(--ar-motion-fast);
+}
+.crumb-link:hover { color: var(--ar-magenta-ink); }
+.crumb-sep {
+  color: var(--ar-ink-3);
+  user-select: none;
+  line-height: 1;
+}
+.crumb-current {
+  color: var(--ar-ink-3);
+}
+</style>

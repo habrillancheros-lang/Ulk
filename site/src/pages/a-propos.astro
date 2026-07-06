@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import registry from '@registry';
+---
+
+<Base title="À propos" current="/a-propos/">
+  <div class="container prose a-propos">
+    <Breadcrumb crumbs={[
+      { label: 'À propos' },
+    ]} />
+    <h1>À propos d'Ulk</h1>
+
+    <p>
+      <strong>Ulk</strong> est une boîte à outils IA open source pour <strong>Claude Code</strong> et <strong>Mistral Vibe</strong>.
+      Un panthéon de <strong>{registry.count} agents spécialisés</strong> — chaque agent est une arcane, un office,
+      une compétence, un pouvoir.
+    </p>
+
+    <p>
+      Développé par <strong>regrets.app</strong>, Ulk est conçu pour couvrir tout le cycle de développement :
+      de l'orchestration à l'audit, en passant par le frontend, le mobile, le déploiement et l'infrastructure VPS.
+    </p>
+
+    <h2>Les 9 sphères</h2>
+
+    <ul>
+      <li><strong>I · Souverains</strong> — Orchestration</li>
+      <li><strong>II · Oracles</strong> — Stratégie &amp; conseil</li>
+      <li><strong>III · Forgerons</strong> — Build &amp; création</li>
+      <li><strong>IV · Juges</strong> — Audit &amp; sécurité</li>
+      <li><strong>V · Scribes</strong> — Documentation</li>
+      <li><strong>VI · Gardiens</strong> — Contexte &amp; hygiène</li>
+      <li><strong>VII · Messagers</strong> — Sync &amp; déploiement</li>
+      <li><strong>VIII · Intendants</strong> — Infrastructure VPS</li>
+      <li><strong>IX · Économes</strong> — Coûts &amp; trésor</li>
+    </ul>
+
+    <h2>Code source</h2>
+
+    <p>
+      Ulk est open source sous licence MIT.
+      <br />
+      <a href="https://github.com/izo/ulk" target="_blank" rel="noopener noreferrer">github.com/izo/ulk →</a>
+    </p>
+
+    <h2>Crédits</h2>
+
+    <p>
+      Icônes Streamline Pixel (CC BY 4.0, streamlinehq.com).
+      <br />
+      <em>Mentions des illustrations : à venir.</em>
+    </p>
+  </div>
+</Base>
+
+<style>
+.a-propos {
+  max-width: 680px;
+  margin: var(--ar-space-5xl) auto;
+  padding-bottom: var(--ar-space-5xl);
+}
+.a-propos h1 {
+  font-family: var(--ar-font-display);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--ar-ink);
+  margin-bottom: var(--ar-space-xl);
+  line-height: 1.1;
+}
+.a-propos h2 {
+  font-family: var(--ar-font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ar-ink);
+  margin: var(--ar-space-3xl) 0 var(--ar-space-sm);
+}
+.a-propos p {
+  font-family: var(--ar-font-serif);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ar-ink-2);
+  margin: 0 0 var(--ar-space-md);
+}
+.a-propos ul {
+  font-family: var(--ar-font-serif);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ar-ink-2);
+  list-style: none;
+  padding: 0;
+}
+.a-propos ul li {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--ar-line);
+}
+.a-propos ul li:last-child {
+  border-bottom: none;
+}
+.a-propos a {
+  color: var(--ar-magenta-ink);
+  text-decoration: none;
+}
+.a-propos a:hover {
+  text-decoration: underline;
+}
+</style>

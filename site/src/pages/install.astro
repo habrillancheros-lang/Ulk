@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import registry from '@registry';
 
 const STEPS = [
@@ -43,6 +44,10 @@ const OPTIONS = [
   current="/install/"
 >
   <div class="container">
+
+    <Breadcrumb crumbs={[
+      { label: 'Installer' },
+    ]} />
 
     <!-- ── En-tête ── -->
     <header class="page-header">

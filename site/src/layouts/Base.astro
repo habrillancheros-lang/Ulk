@@ -49,10 +49,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <div class="footer-inner container">
         <div class="footer-left">
           <span class="footer-brand">Ulk</span>
-          <span class="footer-tagline">Panthéon d'agents IA pour Claude Code.</span>
+          <span class="footer-tagline">est une production <a href="https://regrets.app" class="footer-link">regrets.app</a></span>
         </div>
         <div class="footer-right">
-          Gravures CC0 · Met Museum &amp; BnF — Icônes <span class="footer-streamline">Streamline Pixel</span> (CC BY 4.0)
+          <a href="https://github.com/izo/ulk" class="footer-link footer-github" target="_blank" rel="noopener noreferrer">GitHub →</a>
+          <span class="footer-sep" aria-hidden="true">·</span>
         </div>
       </div>
     </footer>
@@ -109,5 +110,20 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   text-align: right;
 }
 
-.footer-streamline { color: var(--ar-aqua-ink); }
+.footer-link {
+  color: var(--ar-ink-2);
+  text-decoration: none;
+  transition: color var(--ar-motion-fast);
+}
+.footer-link:hover { color: var(--ar-magenta-ink); }
+
+.footer-github {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.footer-sep {
+  color: var(--ar-line-strong);
+  margin: 0 6px;
+}
 </style>
