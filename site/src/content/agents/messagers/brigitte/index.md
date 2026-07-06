@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Messagers** · Sync & déploiement · Agent 52
 
-## brigitte
+## Brigitte
 
 *traductrice pour les mortels*
 

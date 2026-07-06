@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Juges** · Audit & sécurité · Agent 22
 
-## ed209
+## Ed209
 
 *exécuteur aux dix canons*
 

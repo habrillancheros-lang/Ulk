@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Oracles** · Stratégie & conseil · Agent 07
 
-## tony
+## Tony
 
 *augure des fondations techniques*
 

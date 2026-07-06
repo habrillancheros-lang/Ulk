@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Juges** · Audit & sécurité · Agent 24
 
-## harvey
+## Harvey
 
 *juge au double visage*
 

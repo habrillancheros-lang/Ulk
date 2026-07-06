@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Scribes** · Documentation · Agent 38
 
-## analyze-spip
+## Analyze-spip
 
 *exégète des squelettes*
 

@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 76
 
-## environnements-vps
+## Environnements-vps
 
 *cloisonneur des trois royaumes*
 

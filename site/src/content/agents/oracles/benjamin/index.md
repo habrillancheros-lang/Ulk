@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Oracles** · Stratégie & conseil · Agent 11
 
-## benjamin
+## Benjamin
 
 *avocat du doute fécond*
 

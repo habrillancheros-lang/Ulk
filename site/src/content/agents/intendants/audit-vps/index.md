@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 62
 
-## audit-vps
+## Audit-vps
 
 *arpenteur du domaine serveur*
 

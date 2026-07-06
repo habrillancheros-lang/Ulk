@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 69
 
-## backups-vps
+## Backups-vps
 
 *enfouisseur de trésors restaurables*
 

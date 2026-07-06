@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 70
 
-## couts-ressources-vps
+## Couts-ressources-vps
 
 *comptable des ressources vives*
 

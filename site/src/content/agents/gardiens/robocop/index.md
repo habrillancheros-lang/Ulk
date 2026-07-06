@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Gardiens** · Contexte & hygiène · Agent 42
 
-## robocop
+## Robocop
 
 *pacificateur des builds en flammes*
 

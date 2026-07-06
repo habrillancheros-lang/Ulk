@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Messagers** · Sync & déploiement · Agent 51
 
-## bifrost
+## Bifrost
 
 *arc-en-ciel tendu vers Notion*
 

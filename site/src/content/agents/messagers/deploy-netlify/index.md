@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Messagers** · Sync & déploiement · Agent 59
 
-## deploy-netlify
+## Deploy-netlify
 
 *livreur des sites statiques*
 

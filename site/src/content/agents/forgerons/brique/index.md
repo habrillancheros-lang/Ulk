@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Forgerons** · Build & création · Agent 13
 
-## brique
+## Brique
 
 *bâtisseuse brique à brique*
 

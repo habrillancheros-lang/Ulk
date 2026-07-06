@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 74
 
-## compliance-vps
+## Compliance-vps
 
 *notaire des accès et des traces*
 

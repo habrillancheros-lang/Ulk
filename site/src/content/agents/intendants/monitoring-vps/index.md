@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 68
 
-## monitoring-vps
+## Monitoring-vps
 
 *guetteur des courbes et des alertes*
 

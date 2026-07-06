@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 66
 
-## deploiement-vps
+## Deploiement-vps
 
 *maître d'œuvre des mises en service*
 

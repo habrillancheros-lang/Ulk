@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Scribes** · Documentation · Agent 33
 
-## strange
+## Strange
 
 *archéologue des codes muets*
 

@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Scribes** · Documentation · Agent 39
 
-## analyze-swiftui
+## Analyze-swiftui
 
 *anatomiste des vues SwiftUI*
 

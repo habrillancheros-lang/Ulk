@@ -10,7 +10,7 @@ durability: "compensatory"
 
 > **Les Gardiens** · Contexte & hygiène · Agent 44
 
-## gandalf
+## Gandalf
 
 *barrière des quatre-vingts pour cent*
 

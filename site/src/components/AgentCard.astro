@@ -32,7 +32,7 @@ const dark = !!img;
       <Badge model={model} onDark={dark}>{model.charAt(0).toUpperCase() + model.slice(1)}</Badge>
     </div>
     <div class="body">
-      <div class="agent-name">{name}</div>
+      <div class="agent-name">{name.charAt(0).toUpperCase() + name.slice(1)}</div>
       {sphereLabel && <div class="sphere-label">{sphereLabel}</div>}
       {description && <div class="agent-desc">{description}</div>}
       <div class="agent-icon">

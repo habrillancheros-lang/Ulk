@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 67
 
-## cicd-vps
+## Cicd-vps
 
 *mécanicien des livraisons continues*
 

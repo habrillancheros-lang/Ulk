@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Scribes** · Documentation · Agent 36
 
-## analyze-next
+## Analyze-next
 
 *déchiffreur des deux routeurs*
 

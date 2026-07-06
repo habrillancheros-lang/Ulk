@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Messagers** · Sync & déploiement · Agent 60
 
-## deploy-vercel
+## Deploy-vercel
 
 *courrier des previews éphémères*
 

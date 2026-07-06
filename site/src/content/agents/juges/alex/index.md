@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Juges** · Audit & sécurité · Agent 25
 
-## alex
+## Alex
 
 *diapason des plateformes musicales*
 

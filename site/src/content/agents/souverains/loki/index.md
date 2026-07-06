@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Souverains** · Orchestration · Agent 03
 
-## loki
+## Loki
 
 *rôdeur des backlogs nocturnes*
 

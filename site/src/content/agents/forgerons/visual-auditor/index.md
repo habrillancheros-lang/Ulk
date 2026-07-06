@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Forgerons** · Build & création · Agent 15
 
-## visual-auditor
+## Visual-auditor
 
 *rétine aux mille captures*
 

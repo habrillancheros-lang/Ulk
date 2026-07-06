@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Forgerons** · Build & création · Agent 14
 
-## khadgar
+## Khadgar
 
 *inquisiteur des interfaces vivantes*
 

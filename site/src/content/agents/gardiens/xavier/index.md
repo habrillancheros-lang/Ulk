@@ -10,7 +10,7 @@ durability: "mixed"
 
 > **Les Gardiens** · Contexte & hygiène · Agent 46
 
-## xavier
+## Xavier
 
 *télépathe des bons comptes*
 

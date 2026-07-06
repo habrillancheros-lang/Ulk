@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Souverains** · Orchestration · Agent 04
 
-## lovecraft
+## Lovecraft
 
 *seigneur des mémoires englouties*
 

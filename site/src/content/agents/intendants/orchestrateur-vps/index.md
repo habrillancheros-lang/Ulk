@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 61
 
-## orchestrateur-vps
+## Orchestrateur-vps
 
 *régisseur des seize offices*
 

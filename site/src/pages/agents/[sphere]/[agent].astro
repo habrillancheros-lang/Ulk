@@ -73,7 +73,6 @@ const SPHERE_ILLU: Record<string, string> = {
   economes: '/illustrations/economes-thumb.webp',
 };
 const AGENT_ILLUSTRATIONS: Record<string, string> = {
-  // Pop culture / mythologie
   bruce: '/illustrations/agents/bruce.jpg',
   loki: '/illustrations/agents/loki.jpg',
   lovecraft: '/illustrations/agents/lovecraft.jpg',
@@ -114,18 +113,14 @@ const AGENT_ILLUSTRATIONS: Record<string, string> = {
   godspeed: '/illustrations/agents/godspeed.jpg',
   xavier: '/illustrations/agents/xavier.jpg',
   '2b3': '/illustrations/agents/2b3.jpg',
-  // Illustration spécifique
   sargeras: '/illustrations/agents/sargeras.jpg',
 };
 const agentIllu = AGENT_ILLUSTRATIONS[agentSlug] ?? SPHERE_ILLU[sphereKey] ?? null;
 
-// Crédits sous chaque illustration
 const ILLU_CREDITS: Record<string, string> = {
-  // DC Comics
   bruce: 'Artwork © DC Comics',
   harvey: 'Artwork © DC Comics',
   godspeed: 'Artwork © DC Comics',
-  // Marvel
   loki: 'Artwork © Marvel Comics',
   thor: 'Artwork © Marvel Comics',
   blackemperor: 'Artwork © Marvel Comics',
@@ -137,30 +132,20 @@ const ILLU_CREDITS: Record<string, string> = {
   happy: 'Artwork © Marvel Comics',
   bifrost: 'Artwork © Marvel Comics',
   xavier: 'Artwork © Marvel Comics',
-  // Warner / LOTR
   frodo: 'Artwork © Warner Bros.',
   gandalf: 'Artwork © Warner Bros.',
-  // Lucasfilm
   obiwan: 'Artwork © Lucasfilm',
-  // Blizzard
   sargeras: 'Artwork © Blizzard Entertainment',
   brigitte: 'Artwork © Blizzard Entertainment',
   khadgar: 'Artwork © Blizzard Entertainment',
-  // Orion Pictures
   robocop: 'Artwork © Orion Pictures',
   ed209: 'Artwork © Orion Pictures',
-  // Disney
   picsou: 'Artwork © Disney',
-  // EA / Dead Space
   isaac: 'Artwork © Electronic Arts',
-  // Gearbox
   brique: 'Artwork © Gearbox Software',
-  // Square Enix
   '2b3': 'Artwork © Square Enix',
-  // Domaine public
   lovecraft: 'Photo — Domaine public',
   vinci: 'Artwork — Domaine public',
-  // Autres
   'jean-claude': 'Photo ©',
   minitel: 'Photo © France Télécom',
   harper: 'Artwork ©',
@@ -193,18 +178,43 @@ const agentCredit = ILLU_CREDITS[agentSlug] ?? SPHERE_CREDITS[sphereKey] ?? '';
 >
   <div class="container">
 
-    <!-- Hero fiche → TarotCard -->
-    <header class="agent-hero agent-hero--card">
-      {agentIllu && (
-        <div class="agent-card-bg" role="img" aria-label={`Illustration de ${agentTitle}`}>
-          <img src={agentIllu} alt="" class="agent-card-bg__img" />
-          <div class="agent-card-bg__scrim"></div>
-          <div class="agent-card-bg__frame"></div>
-          <div class="agent-card-bg__reflet"></div>
-        </div>
-      )}
+    <!-- Layout 2 colonnes : TarotCard à gauche, contenu à droite -->
+    <div class="agent-page">
 
-      <div class="agent-card-content">
+      <!-- Colonne gauche : TarotCard -->
+      <aside class="agent-page-card">
+        <div class="tarot-card agent-tarot" role="img" aria-label={`Illustration de ${agentTitle}`}>
+          <img src={agentIllu} alt="" class="tarot-card__img" />
+          <div class="tarot-card__scrim"></div>
+          <div class="tarot-card__frame"></div>
+          <div class="tarot-card__reflet"></div>
+
+          <div class="tarot-card__numeral">{number}</div>
+          <div class="tarot-card__meta">
+            <div class="tarot-card__name">{agentTitle}</div>
+            <div class="tarot-card__role">{title}</div>
+          </div>
+        </div>
+
+        <div class="agent-card-badges">
+          <Badge model={model as any}>{model.charAt(0).toUpperCase() + model.slice(1)}</Badge>
+          <span class="sphere-chip">
+            <Icon sphere={sphereKey} size={12} />
+            {sphereName}
+          </span>
+          {durability && (
+            <span class={`durability-chip durability-chip--${durability}`}>{durability}</span>
+          )}
+        </div>
+
+        {agentCredit && (
+          <p class="tarot-card__credit">{agentCredit}</p>
+        )}
+      </aside>
+
+      <!-- Colonne droite : contenu de la fiche -->
+      <div class="agent-page-body">
+
         <nav class="breadcrumb" aria-label="Fil d'Ariane">
           <a href="/pantheon/">Panthéon</a>
           <span aria-hidden="true">›</span>
@@ -213,106 +223,88 @@ const agentCredit = ILLU_CREDITS[agentSlug] ?? SPHERE_CREDITS[sphereKey] ?? '';
           <span>{agentTitle}</span>
         </nav>
 
-        <!-- Citation spéciale : Benjamin (Uncle Ben) -->
+        <!-- Citation : Benjamin -->
         {agentSlug === 'benjamin' && (
-          <blockquote class="agent-card-quote">
+          <blockquote class="agent-quote">
             <p>« With great power comes great responsibility. »</p>
             <cite>— Benjamin Parker (Uncle Ben)</cite>
           </blockquote>
         )}
-
         <!-- Citation : Vision -->
         {agentSlug === 'vision' && (
-          <blockquote class="agent-card-quote">
+          <blockquote class="agent-quote">
             <p>« Even an android can cry. »</p>
             <cite>— Vision (Marvel Comics)</cite>
           </blockquote>
         )}
 
-        <div class="agent-card-body">
-          <div class="agent-card-numeral">{number}</div>
-          <h1 class="agent-card-name">{agentTitle}</h1>
-          <p class="agent-card-epithet">{title}</p>
-          <div class="agent-card-badges">
-            <Badge model={model as any}>{model.charAt(0).toUpperCase() + model.slice(1)}</Badge>
-            <span class="sphere-chip">
-              <Icon sphere={sphereKey} size={12} />
-              {sphereName}
-            </span>
-            {durability && (
-              <span class={`durability-chip durability-chip--${durability}`}>{durability}</span>
-            )}
-          </div>
-          {agentCredit && (
-            <p class="agent-card-credit">{agentCredit}</p>
-          )}
+        <!-- Contenu markdown -->
+        <div class="prose">
+          <Content />
         </div>
-      </div>
-    </header>
 
-    <!-- Corps -->
-    <div class="agent-body">
+        <button id="modal-trigger" class="modal-btn">Voir la fiche agent complète →</button>
 
-      <!-- Markdown auto-généré (affiché sur la page) -->
-      <div class="prose">
-        <Content />
+        <dialog id="agent-modal" class="agent-modal">
+          <div class="agent-modal__content">
+            <div class="agent-modal__header">
+              <h2 class="agent-modal__title">{agentTitle}</h2>
+              <button class="agent-modal__close" id="modal-close" aria-label="Fermer">✕</button>
+            </div>
+            <div class="prose agent-modal__body" set:html={agentHtml}></div>
+          </div>
+        </dialog>
+
+        <nav class="agent-nav" aria-label="Navigation sphère">
+          <a href={`/pantheon/${sphereKey}/`} class="btn-ghost">← {sphereName}</a>
+        </nav>
       </div>
 
-      <button id="modal-trigger" class="modal-btn">Voir la fiche agent complète →</button>
-
-      <!-- Modale : vrai fichier agent du framework -->
-      <dialog id="agent-modal" class="agent-modal">
-        <div class="agent-modal__content">
-          <div class="agent-modal__header">
-            <h2 class="agent-modal__title">{agentTitle}</h2>
-            <button class="agent-modal__close" id="modal-close" aria-label="Fermer">✕</button>
-          </div>
-          <div class="prose agent-modal__body" set:html={agentHtml}></div>
-        </div>
-      </dialog>
     </div>
-
-    <!-- Navigation retour -->
-    <nav class="agent-nav" aria-label="Navigation sphère">
-      <a href={`/pantheon/${sphereKey}/`} class="btn-ghost">← {sphereName}</a>
-    </nav>
 
   </div>
 </Base>
 
 <style>
-/* ── Agent Hero: TarotCard ── */
-.agent-hero--card {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
-  margin: 0 auto var(--ar-space-2xl);
-  aspect-ratio: 0.72;
-  border-radius: var(--ar-radius-xl);
-  overflow: hidden;
-  background: var(--ar-ink);
-  box-shadow: var(--ar-shadow-card);
+/* ── Page layout 2 colonnes ── */
+.agent-page {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--ar-space-3xl);
+  align-items: start;
+  padding-top: var(--ar-space-3xl);
 }
 
-/* Fond image */
-.agent-card-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+/* ── Colonne gauche : TarotCard ── */
+.agent-page-card {
+  position: sticky;
+  top: var(--ar-space-3xl);
 }
-.agent-card-bg__img {
+
+.tarot-card.agent-tarot {
+  position: relative;
+  aspect-ratio: 0.62;
+  width: 100%;
+  border-radius: var(--ar-radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--ar-ink);
+  background: var(--ar-ink);
+  box-shadow: var(--ar-shadow-card);
+  display: block;
+  text-decoration: none;
+}
+
+.tarot-card__img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center 20%;
   filter: var(--ar-engraving-filter);
-  opacity: 0.85;
 }
 
-/* Scrim vertical type tarot (sombre haut + bas, clair milieu) */
-.agent-card-bg__scrim {
+.tarot-card__scrim {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -327,8 +319,7 @@ const agentCredit = ILLU_CREDITS[agentSlug] ?? SPHERE_CREDITS[sphereKey] ?? '';
   );
 }
 
-/* Cadre inset magenta */
-.agent-card-bg__frame {
+.tarot-card__frame {
   position: absolute;
   inset: 7px;
   border-radius: 6px;
@@ -337,193 +328,146 @@ const agentCredit = ILLU_CREDITS[agentSlug] ?? SPHERE_CREDITS[sphereKey] ?? '';
   pointer-events: none;
 }
 
-/* Reflet holographique au survol */
-.agent-card-bg__reflet {
+.tarot-card__reflet {
   position: absolute;
   inset: 0;
   z-index: 5;
   pointer-events: none;
   border-radius: inherit;
   mix-blend-mode: screen;
-  background: linear-gradient(
-    118deg,
-    transparent 32%,
-    rgba(255, 255, 255, 0.10) 44%,
-    rgba(255, 0, 255, 0.16) 50%,
-    rgba(0, 229, 255, 0.12) 56%,
-    transparent 68%
-  );
+  background: linear-gradient(118deg, transparent 32%, rgba(255,255,255,0.10) 44%, rgba(255,0,255,0.16) 50%, rgba(0,229,255,0.12) 56%, transparent 68%);
   background-size: 250% 250%;
   background-position: 0% 0%;
   opacity: 0;
   transition: background-position 700ms ease, opacity 280ms ease;
 }
-.agent-hero--card:hover .agent-card-bg__reflet {
+.tarot-card.agent-tarot:hover .tarot-card__reflet {
   opacity: 1;
   background-position: 100% 100%;
 }
 
-/* Contenu superposé */
-.agent-card-content {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 16px 20px;
-}
-
-.agent-card-content .breadcrumb {
-  color: rgba(255, 255, 255, 0.60);
-  margin: 0;
-}
-.agent-card-content .breadcrumb a {
-  color: rgba(255, 255, 255, 0.80);
-}
-.agent-card-content .breadcrumb a:hover {
-  color: #F4B8EE;
-}
-
-.agent-card-body {
+.tarot-card__numeral {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
   text-align: center;
-  margin-top: auto;
-  padding: 12px 0 0;
-}
-
-.agent-card-numeral {
+  z-index: 7;
   font-family: var(--ar-font-numeral);
-  font-size: clamp(48px, 8vw, 80px);
   font-weight: 500;
+  font-size: clamp(22px, 3.5vw, 28px);
   letter-spacing: 0.08em;
   color: #F4B8EE;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
   line-height: 1;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.7);
   user-select: none;
 }
 
-.agent-card-name {
+.tarot-card__meta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0 14px 18px;
+  z-index: 7;
+  text-align: center;
+}
+
+.tarot-card__name {
   font-family: var(--ar-font-display);
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: clamp(18px, 2.8vw, 24px);
   color: #F4ECFF;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
   line-height: 1.05;
-  margin: 8px 0 4px;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.8);
 }
 
-.agent-card-epithet {
-  font-family: var(--ar-font-serif);
-  font-size: 16px;
-  font-style: italic;
+.tarot-card__role {
+  font-family: var(--ar-font-ui);
+  font-size: 10px;
+  letter-spacing: 0.04em;
   color: #C9B8E8;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
-  margin: 0;
+  margin-top: 5px;
   line-height: 1.4;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.6);
 }
 
-.agent-card-badges {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-.agent-card-badges :global(.badge) {
-  border-color: rgba(255, 255, 255, 0.30);
-}
-.agent-card-badges .sphere-chip {
-  color: #F4B8EE;
-  border-color: rgba(255, 255, 255, 0.25);
-}
-.agent-card-badges .durability-chip {
-  color: #C9B8E8;
-  border-color: rgba(255, 255, 255, 0.25);
-}
-.agent-card-badges .durability-chip--amplifier {
-  border-color: #5BE7FA;
-  color: #5BE7FA;
-}
-
-.agent-card-credit {
+.tarot-card__credit {
   font-family: var(--ar-font-ui);
   font-size: 9px;
-  color: rgba(255, 255, 255, 0.40);
-  text-align: center;
-  margin: 12px 0 0;
+  color: var(--ar-ink-3);
+  margin: 10px 0 0;
   letter-spacing: 0.04em;
   line-height: 1.4;
+  text-align: center;
 }
 
-/* Citations superposées sur la carte */
-.agent-card-quote {
-  font-family: var(--ar-font-serif);
-  font-size: 15px;
-  font-style: italic;
-  color: #F4B8EE;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
-  border-left: 2px solid rgba(255, 0, 255, 0.40);
-  margin: auto 0 8px;
-  padding: 8px 0 8px 14px;
-  line-height: 1.5;
+/* Badges sous la carte */
+.agent-page-card .agent-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  justify-content: center;
 }
-.agent-card-quote cite {
-  display: block;
-  font-size: 11px;
-  font-style: normal;
-  color: rgba(255, 255, 255, 0.50);
-  margin-top: 2px;
+.agent-page-card .agent-card-badges :global(.badge) {
+  border-color: var(--ar-line-strong);
+}
+.agent-page-card .agent-card-badges .sphere-chip {
+  color: var(--ar-ink-2);
+  border-color: var(--ar-line-strong);
+}
+.agent-page-card .agent-card-badges .durability-chip {
+  border-color: var(--ar-line-strong);
+}
+.agent-page-card .agent-card-badges .durability-chip--amplifier {
+  border-color: var(--ar-aqua-ink);
+  color: var(--ar-aqua-ink);
 }
 
-/* ── Breadcrumb (hors carte) ── */
+/* ── Colonne droite : contenu ── */
+.agent-page-body {
+  min-width: 0;
+}
+
 .breadcrumb {
   display: flex;
   align-items: center;
   gap: 8px;
   font-family: var(--ar-font-ui);
   font-size: 12px;
+  color: var(--ar-ink-3);
+  margin-top: 0;
+  margin-bottom: var(--ar-space-xl);
 }
 .breadcrumb a {
+  color: var(--ar-ink-2);
   text-decoration: none;
   transition: color var(--ar-motion-fast);
 }
+.breadcrumb a:hover { color: var(--ar-magenta-ink); }
 
-/* ── Body ── */
-.agent-body {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--ar-space-3xl);
-  max-width: 760px;
-}
-
-.invocation-block {
-  background: var(--ar-surface-2);
-  border: 1px solid var(--ar-line-strong);
-  border-left: 3px solid var(--ar-magenta-ink);
-  border-radius: var(--ar-radius-sm);
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.invocation-label {
-  font-family: var(--ar-font-ui);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+/* ── Citations ── */
+.agent-quote {
+  font-family: var(--ar-font-serif);
+  font-size: 17px;
+  font-style: italic;
   color: var(--ar-magenta-ink);
-  white-space: nowrap;
-  margin: 0;
+  border-left: 3px solid var(--ar-magenta-ink);
+  background: var(--ar-magenta-soft);
+  border-radius: var(--ar-radius-sm);
+  margin: 0 0 var(--ar-space-2xl);
+  padding: var(--ar-space-md) var(--ar-space-xl);
+  line-height: 1.6;
+}
+.agent-quote cite {
+  display: block;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--ar-ink-3);
+  margin-top: var(--ar-space-sm);
 }
 
-.invocation-code {
-  font-family: var(--ar-font-mono);
-  font-size: 15px;
-  color: var(--ar-ink);
-  background: none;
-}
-
-/* ── Prose Markdown ── */
+/* ── Prose ── */
 .prose {
   font-family: var(--ar-font-serif);
   font-size: 16px;
@@ -561,21 +505,6 @@ const agentCredit = ILLU_CREDITS[agentSlug] ?? SPHERE_CREDITS[sphereKey] ?? '';
 .prose :global(pre code) { color: var(--ar-ink); }
 .prose :global(strong) { color: var(--ar-ink); font-weight: 600; }
 
-/* ── Nav retour ── */
-.agent-nav { padding: var(--ar-space-4xl) 0; }
-.btn-ghost {
-  font-family: var(--ar-font-ui);
-  font-size: 13px;
-  color: var(--ar-ink-2);
-  text-decoration: none;
-  border: 1px solid var(--ar-line-strong);
-  padding: 10px 20px;
-  border-radius: var(--ar-radius-sm);
-  display: inline-block;
-  transition: border-color var(--ar-motion-fast), color var(--ar-motion-fast);
-}
-.btn-ghost:hover { border-color: var(--ar-ink); color: var(--ar-ink); }
-
 /* ── Modal ── */
 .modal-btn {
   font-family: var(--ar-font-ui);
@@ -591,6 +520,7 @@ const agentCredit = ILLU_CREDITS[agentSlug] ?? SPHERE_CREDITS[sphereKey] ?? '';
   width: 100%;
   text-align: center;
   letter-spacing: 0.04em;
+  margin-top: var(--ar-space-lg);
 }
 .modal-btn:hover {
   filter: brightness(1.12);
@@ -678,14 +608,28 @@ const agentCredit = ILLU_CREDITS[agentSlug] ?? SPHERE_CREDITS[sphereKey] ?? '';
   flex: 1;
 }
 
-/* Verrouillage scroll quand la modale est ouverte */
 body.modal-open {
   overflow: hidden;
   position: fixed;
   width: 100%;
 }
 
-/* ── Sphere & durability chips (hors carte, usage global) ── */
+/* ── Nav retour ── */
+.agent-nav { padding: var(--ar-space-3xl) 0 0; }
+.btn-ghost {
+  font-family: var(--ar-font-ui);
+  font-size: 13px;
+  color: var(--ar-ink-2);
+  text-decoration: none;
+  border: 1px solid var(--ar-line-strong);
+  padding: 10px 20px;
+  border-radius: var(--ar-radius-sm);
+  display: inline-block;
+  transition: border-color var(--ar-motion-fast), color var(--ar-motion-fast);
+}
+.btn-ghost:hover { border-color: var(--ar-ink); color: var(--ar-ink); }
+
+/* ── Chips ── */
 .sphere-chip {
   display: inline-flex;
   align-items: center;
@@ -698,8 +642,8 @@ body.modal-open {
   border: 1px solid var(--ar-line-strong);
   border-radius: var(--ar-radius-xs);
   padding: 3px 8px;
+  color: var(--ar-ink-2);
 }
-
 .durability-chip {
   font-family: var(--ar-font-ui);
   font-size: 10px;
@@ -714,26 +658,16 @@ body.modal-open {
 .durability-chip--amplifier { border-color: var(--ar-aqua-ink); color: var(--ar-aqua-ink); }
 
 /* ── Responsive ── */
-@media (max-width: 600px) {
-  .agent-hero--card {
-    max-width: 100%;
-    aspect-ratio: 0.78;
+@media (max-width: 800px) {
+  .agent-page {
+    grid-template-columns: 1fr;
+    gap: var(--ar-space-2xl);
   }
-  .agent-card-name { font-size: 26px; }
-  .agent-card-epithet { font-size: 14px; }
-  .agent-card-numeral { font-size: 42px; }
-}
-
-@media (max-width: 480px) {
-  .breadcrumb { font-size: 11px; gap: 6px; flex-wrap: wrap; }
-  .invocation-block { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .invocation-code { font-size: 13px; word-break: break-all; }
-  .prose { font-size: 15px; }
-  .prose :global(h2) { font-size: 20px; }
-  .sphere-chip { font-size: 10px; }
-  .durability-chip { font-size: 9px; }
-  .btn-ghost { width: 100%; text-align: center; }
-  .agent-hero--card { aspect-ratio: 0.82; }
+  .agent-page-card {
+    position: static;
+    max-width: 280px;
+    margin: 0 auto;
+  }
 }
 </style>
 
@@ -755,7 +689,6 @@ body.modal-open {
     document.body.classList.remove('modal-open');
   });
 
-  // Fermeture au clic sur le fond (hors zone .agent-modal__content)
   modal.addEventListener('click', (e) => {
     const rect = modal.querySelector('.agent-modal__content').getBoundingClientRect();
     if (

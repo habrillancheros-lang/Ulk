@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Oracles** · Stratégie & conseil · Agent 06
 
-## obiwan
+## Obiwan
 
 *arbitre des destinées produit*
 

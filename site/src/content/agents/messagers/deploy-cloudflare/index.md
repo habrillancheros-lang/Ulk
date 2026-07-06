@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Messagers** · Sync & déploiement · Agent 56
 
-## deploy-cloudflare
+## Deploy-cloudflare
 
 *héraut de la bordure du monde*
 

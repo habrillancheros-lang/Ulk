@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Forgerons** · Build & création · Agent 19
 
-## georges
+## Georges
 
 *réalisateur de visions animées*
 

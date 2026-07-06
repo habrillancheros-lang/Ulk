@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Scribes** · Documentation · Agent 34
 
-## agamotto
+## Agamotto
 
 *liseur des maquettes endormies*
 

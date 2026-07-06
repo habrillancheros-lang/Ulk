@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Économes** · Coûts & trésor · Agent 78
 
-## picsou
+## Picsou
 
 *grippe-sou des factures cloud*
 

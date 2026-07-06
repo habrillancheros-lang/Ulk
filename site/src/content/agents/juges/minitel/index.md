@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Juges** · Audit & sécurité · Agent 30
 
-## minitel
+## Minitel
 
 *plume des parcours sans friction*
 

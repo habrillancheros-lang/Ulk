@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 63
 
-## securite-vps
+## Securite-vps
 
 *serrurier des portes du bastion*
 

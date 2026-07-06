@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Forgerons** · Build & création · Agent 17
 
-## isaac
+## Isaac
 
 *tailleur de pommes natives*
 

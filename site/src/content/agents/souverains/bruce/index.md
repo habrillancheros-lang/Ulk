@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Souverains** · Orchestration · Agent 02
 
-## bruce
+## Bruce
 
 *ordonnateur des soixante-dix-sept*
 

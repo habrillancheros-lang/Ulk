@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Souverains** · Orchestration · Agent 01
 
-## blackemperor
+## Blackemperor
 
 *empereur aux cinq masques*
 

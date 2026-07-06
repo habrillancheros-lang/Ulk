@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Forgerons** · Build & création · Agent 16
 
-## happy
+## Happy
 
 *ciseleur de contrats d'API*
 

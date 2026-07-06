@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Oracles** · Stratégie & conseil · Agent 09
 
-## agathe
+## Agathe
 
 *vigie de la ligne juste*
 

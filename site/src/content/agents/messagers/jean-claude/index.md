@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Messagers** · Sync & déploiement · Agent 53
 
-## jean-claude
+## Jean-claude
 
 *karatéka des tickets entrants*
 

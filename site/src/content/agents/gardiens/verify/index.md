@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Gardiens** · Contexte & hygiène · Agent 41
 
-## verify
+## Verify
 
 *confronteur du dit au fait*
 

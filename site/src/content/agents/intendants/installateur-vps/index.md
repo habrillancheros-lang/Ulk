@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 77
 
-## installateur-vps
+## Installateur-vps
 
 *semeur de services à la demande*
 

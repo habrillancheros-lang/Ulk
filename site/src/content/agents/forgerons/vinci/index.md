@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Forgerons** · Build & création · Agent 20
 
-## vinci
+## Vinci
 
 *architecte du pont art-code*
 

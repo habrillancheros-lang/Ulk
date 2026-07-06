@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Juges** · Audit & sécurité · Agent 26
 
-## amiral
+## Amiral
 
 *chirurgien des greffes de modules*
 

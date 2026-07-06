@@ -1,6 +1,6 @@
 ---
 generated-by: cheatheet/generate-registry.cjs
-date: 2026-07-04
+date: 2026-07-06
 spec: agents/_shared/discovery-protocol.md
 ---
 
@@ -44,7 +44,6 @@ Prompt: "Read [agent.file] then follow its instructions.
 
 | Agent | Modèle | Phase | Mission |
 |-------|--------|-------|---------|
-| `/ulk:a11y-auditor` | sonnet | 🔍review | Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le co... |
 | `/ulk:agathe` | **opus**·xhigh | 🔍review, 🎭orchestrator | Design system guardian — reviews visual consistency, typography, palette, lay... |
 | `/ulk:alex` | sonnet | 🔍review | Audit and advise on music-tech projects — Laravel / AI / music APIs (Spotify,... |
 | `/ulk:amiral` | sonnet | 🔍review | Audit de généralisabilité + greffe de modules entre projets. mode=audit (défa... |
@@ -55,6 +54,7 @@ Prompt: "Read [agent.file] then follow its instructions.
 | `/ulk:hardcode` | sonnet | 🔍review | Scan and fix hardcoded data — secrets/API keys, env-specific URLs/IPs, magic ... |
 | `/ulk:harper` | **opus**·xhigh | 🔍review | Adversarial review — spawns ≥ 2 competing sub-agents to find flaws in code / ... |
 | `/ulk:harvey` | **opus**·xhigh | 🔍review | Review code with a two-judge jury — two reviewers independently score a rubri... |
+| `/ulk:kaotoxin` | sonnet | 🔍review | Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le co... |
 | `/ulk:minitel` | sonnet | 🔨build, 🔍review | Write microcopy and audit UX flows — copy, errors, empty states, onboarding, ... |
 | `/ulk:picsou` | **opus**·xhigh | 🚀ship | Estimate hosting costs, compare providers, audit cloud spend and kill waste —... |
 | `/ulk:sargeras` | **opus**·xhigh | 🔍review | Audit omniscient complet d'un projet. Auto-detecte le stack, la structure, le... |

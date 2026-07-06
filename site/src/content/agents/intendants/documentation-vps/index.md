@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 73
 
-## documentation-vps
+## Documentation-vps
 
 *chroniqueur des salles machines*
 

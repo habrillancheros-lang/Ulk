@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Scribes** · Documentation · Agent 35
 
-## analyze-astro
+## Analyze-astro
 
 *scruteur des îles d'Astro*
 

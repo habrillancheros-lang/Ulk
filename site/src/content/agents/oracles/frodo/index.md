@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Oracles** · Stratégie & conseil · Agent 10
 
-## frodo
+## Frodo
 
 *porteur des cinq générations*
 

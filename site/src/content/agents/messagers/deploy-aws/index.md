@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Messagers** · Sync & déploiement · Agent 55
 
-## deploy-aws
+## Deploy-aws
 
 *émissaire des nuées d'Amazon*
 

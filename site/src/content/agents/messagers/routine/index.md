@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Messagers** · Sync & déploiement · Agent 54
 
-## routine
+## Routine
 
 *horloger des rites récurrents*
 

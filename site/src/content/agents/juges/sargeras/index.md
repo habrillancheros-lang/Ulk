@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Juges** · Audit & sécurité · Agent 21
 
-## sargeras
+## Sargeras
 
 *œil qui pèse toute chose*
 

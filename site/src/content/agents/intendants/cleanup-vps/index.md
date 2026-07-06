@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 75
 
-## cleanup-vps
+## Cleanup-vps
 
 *balayeur des caves du serveur*
 

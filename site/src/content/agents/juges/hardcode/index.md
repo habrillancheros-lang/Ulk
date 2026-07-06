@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Juges** · Audit & sécurité · Agent 28
 
-## hardcode
+## Hardcode
 
 *débusqueur de secrets en dur*
 

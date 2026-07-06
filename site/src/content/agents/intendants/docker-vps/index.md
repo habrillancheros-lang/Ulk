@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 65
 
-## docker-vps
+## Docker-vps
 
 *charpentier des conteneurs*
 

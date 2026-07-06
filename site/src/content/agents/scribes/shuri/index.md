@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Scribes** · Documentation · Agent 32
 
-## shuri
+## Shuri
 
 *tisseuse de specs et de backlogs*
 

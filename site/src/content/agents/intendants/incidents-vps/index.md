@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 71
 
-## incidents-vps
+## Incidents-vps
 
 *urgentiste des nuits de panne*
 

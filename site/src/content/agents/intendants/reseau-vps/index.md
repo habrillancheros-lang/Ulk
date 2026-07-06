@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 64
 
-## reseau-vps
+## Reseau-vps
 
 *aiguilleur des routes chiffrées*
 

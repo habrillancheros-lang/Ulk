@@ -10,7 +10,7 @@ durability: "mixed"
 
 > **Les Gardiens** · Contexte & hygiène · Agent 45
 
-## godspeed
+## Godspeed
 
 *foudre du premier diagnostic*
 

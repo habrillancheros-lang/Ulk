@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Messagers** · Sync & déploiement · Agent 58
 
-## deploy-fly
+## Deploy-fly
 
 *coursier volant des backends*
 

@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Gardiens** · Contexte & hygiène · Agent 48
 
-## doc-reset
+## Doc-reset
 
 *rebouteux des documentations brisées*
 

@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Intendants** · Infrastructure VPS · Agent 72
 
-## migration-vps
+## Migration-vps
 
 *passeur d'infrastructures entières*
 

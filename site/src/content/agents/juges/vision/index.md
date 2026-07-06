@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Juges** · Audit & sécurité · Agent 31
 
-## vision
+## Vision
 
 *lapidaire du code superflu*
 

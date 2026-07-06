@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Juges** · Audit & sécurité · Agent 29
 
-## feedback-loop
+## Feedback-loop
 
 *mémoire des erreurs récidivistes*
 

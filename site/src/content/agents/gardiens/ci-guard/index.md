@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Gardiens** · Contexte & hygiène · Agent 47
 
-## ci-guard
+## Ci-guard
 
 *veilleur des pipelines verts*
 

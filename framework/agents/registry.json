@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-04",
+  "generated": "2026-07-06",
   "generator": "cheatheet/generate-registry.cjs",
   "spec": "agents/_shared/discovery-protocol.md",
   "count": 78,
@@ -484,45 +484,6 @@
       "epithet": "archéologue des codes muets"
     },
     {
-      "id": 6,
-      "uid": "06",
-      "name": "a11y-auditor",
-      "file": "agents/audit/06-a11y-auditor.md",
-      "category": "audit",
-      "model": "sonnet",
-      "phase": "review",
-      "description": "Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le code, exécute des outils automatisés, vérifie les critères manuels, génère un rapport détaillé et crée les tâches de correction. Utiliser pour auditer l'accessibilité, vérifier la conformité WCAG, ou préparer un site pour un audit externe.",
-      "tools": [
-        "View",
-        "Read",
-        "Grep",
-        "Glob",
-        "Bash",
-        "Write",
-        "MultiEdit",
-        "Task"
-      ],
-      "invocation": "/ulk:a11y-auditor or \"a11y-auditor\"",
-      "triggers": null,
-      "inputs": null,
-      "outputs": null,
-      "stack": null,
-      "cost": null,
-      "context_budget": null,
-      "loads_skills": [
-        "avoid-ai-writing"
-      ],
-      "loads_mcps": [],
-      "loads_files": [],
-      "mcp_cap_strategy": null,
-      "mcp_cap_threshold": null,
-      "effort": null,
-      "durability": "amplifier",
-      "sunset_when": null,
-      "sphere": "juges",
-      "epithet": "garant des portes ouvertes à tous"
-    },
-    {
       "id": 60,
       "uid": "60",
       "name": "agathe",
@@ -921,6 +882,45 @@
       "sunset_when": null,
       "sphere": "juges",
       "epithet": "juge au double visage"
+    },
+    {
+      "id": 6,
+      "uid": "06",
+      "name": "kaotoxin",
+      "file": "agents/audit/06-kaotoxin.md",
+      "category": "audit",
+      "model": "sonnet",
+      "phase": "review",
+      "description": "Audit complet d'accessibilité selon les standards WCAG 2.1/2.2. Analyse le code, exécute des outils automatisés, vérifie les critères manuels, génère un rapport détaillé et crée les tâches de correction. Utiliser pour auditer l'accessibilité, vérifier la conformité WCAG, ou préparer un site pour un audit externe.",
+      "tools": [
+        "View",
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write",
+        "MultiEdit",
+        "Task"
+      ],
+      "invocation": "/ulk:kaotoxin or \"a11y-auditor\"",
+      "triggers": null,
+      "inputs": null,
+      "outputs": null,
+      "stack": null,
+      "cost": null,
+      "context_budget": null,
+      "loads_skills": [
+        "avoid-ai-writing"
+      ],
+      "loads_mcps": [],
+      "loads_files": [],
+      "mcp_cap_strategy": null,
+      "mcp_cap_threshold": null,
+      "effort": null,
+      "durability": "amplifier",
+      "sunset_when": null,
+      "sphere": "juges",
+      "epithet": "garant des portes ouvertes à tous"
     },
     {
       "id": 67,

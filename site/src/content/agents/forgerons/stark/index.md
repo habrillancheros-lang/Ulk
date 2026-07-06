@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Forgerons** · Build & création · Agent 12
 
-## stark
+## Stark
 
 *forgeur d'armures graphiques*
 

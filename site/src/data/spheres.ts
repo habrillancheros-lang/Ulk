@@ -63,7 +63,7 @@ export const SPHERES: Sphere[] = [
     name: 'Les Juges',
     role: 'Audit & sécurité',
     img: '/illustrations/juges-thumb.webp',
-    agents: ['sargeras', 'ed209', 'harper', 'harvey', 'alex', 'amiral', 'a11y-auditor', 'hardcode', 'feedback-loop', 'minitel', 'vision'],
+    agents: ['sargeras', 'ed209', 'harper', 'harvey', 'alex', 'amiral', 'kaotoxin', 'hardcode', 'feedback-loop', 'minitel', 'vision'],
     archetype: 'maintainer',
   },
   {

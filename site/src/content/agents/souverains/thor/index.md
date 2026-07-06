@@ -10,7 +10,7 @@ durability: "amplifier"
 
 > **Les Souverains** · Orchestration · Agent 05
 
-## thor
+## Thor
 
 *marteau des nuits ouvrées*
 
