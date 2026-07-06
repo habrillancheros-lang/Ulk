@@ -1,7 +1,25 @@
 /* ULK · ARCANA — Feuille globale
    Importe les 4 couches du design system dans l'ordre requis. */
 
-@import url('https://fonts.googleapis.com/css2?family=Jacquard+24&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Font-face: Basteleur (self-hosted, SIL OFL) ── */
+@font-face {
+  font-family: 'Basteleur';
+  src: url('/fonts/Basteleur-Bold.woff2') format('woff2'),
+       url('/fonts/Basteleur-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Basteleur';
+  src: url('/fonts/Basteleur-Moonlight.woff2') format('woff2'),
+       url('/fonts/Basteleur-Moonlight.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ── Tokens ── */
 :root {
@@ -24,7 +42,7 @@
   --ar-engraving-filter: grayscale(1) contrast(1.07) brightness(1.05) sepia(0.42) hue-rotate(226deg) saturate(1.7);
 
   /* Typography */
-  --ar-font-display: 'Jacquard 24', 'UnifrakturCook', serif;
+  --ar-font-display: 'Basteleur', serif;
   --ar-font-serif:   'EB Garamond', Georgia, 'Times New Roman', serif;
   --ar-font-ui:      'Inter', ui-sans-serif, system-ui, sans-serif;
   --ar-font-numeral: 'EB Garamond', Georgia, serif;
@@ -149,3 +167,40 @@ body::before {
 
 /* ── Container ── */
 .container { max-width: 1280px; margin: 0 auto; padding: 0 var(--ar-space-xl); }
+
+/* ── Mobile footer responsive ── */
+@media (max-width: 720px) {
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .footer-left { flex-wrap: wrap; }
+  .footer-right { text-align: left; }
+  .footer-tagline { font-size: 12px; margin-left: 0; }
+}
+
+@media (max-width: 540px) {
+  .container { padding: 0 var(--ar-space-lg); }
+  .footer-inner { padding-top: 20px; padding-bottom: 20px; }
+  .footer-brand { font-size: 20px; }
+  .footer-tagline { font-size: 11px; }
+  .footer-right { font-size: 9px; }
+}
+
+/* ── Typo mobile ── */
+@media (max-width: 540px) {
+  :root {
+    --ar-text-h1: 32px;
+    --ar-text-h2: 26px;
+    --ar-text-lede: 17px;
+    --ar-text-body: 15px;
+    --ar-text-body-sm: 12px;
+    --ar-text-card: 18px;
+  }
+  .ar-hero { font-size: clamp(32px, 8.5vw, 46px) !important; }
+  .ar-label { font-size: 9px; }
+  .ar-kicker { font-size: 9px; }
+}
+
+/* ── Mobile 375px ── */
+@media (max-width: 400px) {
+  .container { padding: 0 var(--ar-space-md); }
+  :root { --ar-space-xl: 16px; --ar-space-lg: 12px; --ar-space-md: 10px; }
+}

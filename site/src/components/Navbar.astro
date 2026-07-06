@@ -18,7 +18,13 @@ const navLinks = [
       <span class="brand-name">Ulk</span>
     </a>
 
-    <div class="navbar-right">
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <div class="navbar-right" id="navbar-menu">
       {navLinks.map(l => (
         <a
           href={l.href}
@@ -67,6 +73,25 @@ const navLinks = [
   btn?.addEventListener('click', () => {
     applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
   });
+
+  // Hamburger toggle
+  const hamburger = document.getElementById('hamburger');
+  const menu = document.getElementById('navbar-menu');
+  hamburger?.addEventListener('click', () => {
+    const expanded = hamburger.getAttribute('aria-expanded') === 'true' ? false : true;
+    hamburger.setAttribute('aria-expanded', String(expanded));
+    menu?.classList.toggle('open');
+    document.body.classList.toggle('menu-open');
+  });
+
+  // Fermer au clic sur un lien
+  menu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger?.setAttribute('aria-expanded', 'false');
+      menu?.classList.remove('open');
+      document.body.classList.remove('menu-open');
+    });
+  });
 </script>
 
 <style>
@@ -99,6 +124,36 @@ const navLinks = [
   line-height: 1;
 }
 
+/* Hamburger — caché en desktop */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 8px 4px;
+  z-index: 60;
+}
+.hamburger-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--ar-ink);
+  border-radius: 2px;
+  transition: transform var(--ar-motion-fast), opacity var(--ar-motion-fast);
+}
+.hamburger[aria-expanded="true"] .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger[aria-expanded="true"] .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+.hamburger[aria-expanded="true"] .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 .navbar-right {
   display: flex;
   align-items: center;
@@ -112,6 +167,7 @@ const navLinks = [
   color: var(--ar-ink-2);
   text-decoration: none;
   transition: color var(--ar-motion-fast);
+  padding: 8px 0; /* Larger touch target */
 }
 .nav-link:hover,
 .nav-link--active { color: var(--ar-magenta-ink); }
@@ -166,4 +222,63 @@ const navLinks = [
   white-space: nowrap;
 }
 .github-btn:hover { background: var(--ar-magenta-ink); }
+
+/* ───── Mobile (<= 860px) ───── */
+@media (max-width: 860px) {
+  .hamburger { display: flex; }
+
+  .navbar-right {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    background: var(--ar-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ar-motion-base);
+  }
+  .navbar-right.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .nav-link {
+    font-size: 20px;
+    padding: 12px 24px;
+  }
+
+  .theme-btn {
+    font-size: 13px;
+    padding: 10px 20px;
+  }
+
+  .github-btn {
+    font-size: 16px;
+    padding: 12px 28px;
+  }
+}
+
+/* ───── Petit mobile (<= 480px) ───── */
+@media (max-width: 480px) {
+  .navbar-right.open {
+    gap: 24px;
+  }
+  .nav-link {
+    font-size: 18px;
+    padding: 10px 20px;
+  }
+}
+
+/* Empêcher le scroll quand le menu est ouvert */
+:global(body.menu-open) {
+  overflow: hidden;
+}
 </style>

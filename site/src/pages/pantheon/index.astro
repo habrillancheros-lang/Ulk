@@ -49,4 +49,19 @@ import registry from '@registry';
   gap: var(--ar-space-2xl);
   padding-bottom: var(--ar-space-5xl);
 }
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .page-header { padding: var(--ar-space-4xl) 0 var(--ar-space-2xl); }
+  .page-header h1 { font-size: clamp(32px, 8vw, 40px) !important; }
+}
+
+@media (max-width: 540px) {
+  .page-header { max-width: 100%; }
+  .spheres-grid { grid-template-columns: 1fr 1fr; gap: var(--ar-space-xl); }
+}
+
+@media (max-width: 400px) {
+  .spheres-grid { grid-template-columns: 1fr; }
+}
 </style>

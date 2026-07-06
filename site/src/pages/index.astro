@@ -473,7 +473,7 @@ const heroC = SPHERES.find(s => s.key === 'oracles')!;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 14%;
+  object-position: center;
   opacity: 0.5;
 }
 
@@ -576,5 +576,27 @@ const heroC = SPHERES.find(s => s.key === 'oracles')!;
   .pipeline-grid { grid-template-columns: 1fr; }
   .spheres-tarot-grid { grid-template-columns: 1fr; }
   .spheres-header { flex-direction: column; align-items: flex-start; }
+  .hero { padding-top: var(--ar-space-3xl); padding-bottom: var(--ar-space-3xl); }
+  .hero-text { max-width: 100%; }
+  .hero-h1 { font-size: clamp(36px, 10vw, 46px) !important; }
+  .hero-lede { max-width: 100%; }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-ghost { width: 100%; text-align: center; }
+  .pipeline-h2 { font-size: 28px; }
+  .spheres-h2 { font-size: 30px; }
+  .spheres-lede { font-size: 15px; }
+  .spheres-link { align-self: flex-start; }
+  .bruce-band__title { font-size: 28px; }
+  .bruce-band__sub { font-size: 15px; }
+  .bruce-band__inner { padding: clamp(20px, 4vw, 36px); }
+  .bruce-band__cta { width: 100%; text-align: center; }
+}
+
+@media (max-width: 400px) {
+  .qs-grid { grid-template-columns: 1fr; }
+  .qs-card { padding: 14px 14px 4px; }
+  .qs-code { font-size: 12px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; }
+  .pipeline-h2 { font-size: 24px; }
+  .bruce-band-outer { padding: 24px var(--ar-space-lg) 40px; }
 }
 </style>

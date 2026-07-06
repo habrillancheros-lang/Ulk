@@ -24,6 +24,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#0D0019" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F4F0FB" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="canonical" href={canonicalURL} />
     <title>{title} — Ulk</title>
 

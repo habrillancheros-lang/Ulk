@@ -216,4 +216,21 @@ const sections = sortSections([...grouped.keys()]);
     padding-bottom: var(--ar-space-lg);
   }
 }
+
+@media (max-width: 540px) {
+  .docs-shell { padding-top: var(--ar-space-xl); }
+  .docs-nav-home { font-size: 16px; }
+  .docs-nav-link { font-size: 13px; padding: 6px 0 6px 11px; }
+  .docs-content { max-width: 100%; }
+  .prose :global(h1) { font-size: 28px; }
+  .prose :global(h2) { font-size: 22px; }
+  .prose :global(pre) { font-size: 12px; padding: var(--ar-space-md) var(--ar-space-lg); }
+  .prose :global(table) { font-size: 12px; display: block; overflow-x: auto; }
+}
+
+@media (max-width: 400px) {
+  .docs-shell { gap: var(--ar-space-lg); }
+  .prose :global(h2) { font-size: 20px; }
+  .prose :global(p), .prose :global(li) { font-size: 14px; }
+}
 </style>

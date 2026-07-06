@@ -10,11 +10,10 @@
     "gen": "node scripts/generate-content.mjs"
   },
   "dependencies": {
-    "@izo/hyperfocale": "file:../../../../../../private/tmp/claude-501/-Users-izo-Dev-Docs-Ulk/a127ee30-ce35-40fb-b40b-3ad977ee95bb/scratchpad/hyperfocale/izo-hyperfocale-0.6.0.tgz",
-    "astro": "^7.0.0"
+    "astro": "^7.0.0",
+    "marked": "^18.0.5"
   },
   "allowScripts": {
-    "file:/private/tmp/claude-501/-Users-izo-Dev-Docs-Ulk/a127ee30-ce35-40fb-b40b-3ad977ee95bb/scratchpad/hyperfocale/izo-hyperfocale-0.6.0.tgz": true,
     "esbuild@0.28.1": true,
     "sharp@0.34.5": true
   }

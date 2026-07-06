@@ -84,7 +84,7 @@ const allAgents = SPHERES.flatMap(s => s.agents);
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center;
   filter: var(--ar-engraving-filter);
   opacity: 0.85;
 }
@@ -125,4 +125,23 @@ const allAgents = SPHERES.flatMap(s => s.agents);
   transition: border-color var(--ar-motion-fast), color var(--ar-motion-fast);
 }
 .btn-ghost:hover { border-color: var(--ar-ink); color: var(--ar-ink); }
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .sphere-hero { height: 240px; }
+  .sphere-meta { padding: var(--ar-space-xl); }
+  .sphere-title { font-size: clamp(30px, 7vw, 40px) !important; }
+}
+
+@media (max-width: 540px) {
+  .sphere-hero { height: 200px; border-radius: var(--ar-radius-lg); margin-top: var(--ar-space-xl); }
+  .sphere-meta { padding: var(--ar-space-lg); }
+  .sphere-title { font-size: clamp(26px, 8vw, 34px) !important; }
+  .agents-grid { grid-template-columns: 1fr; gap: var(--ar-space-lg); }
+  .btn-ghost { width: 100%; text-align: center; }
+}
+
+@media (max-width: 400px) {
+  .sphere-hero { height: 180px; }
+}
 </style>
